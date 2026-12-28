@@ -2,26 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class cdc extends x9c {
-    public TLRPC.EncryptedMessage message;
-    public int qts;
+public final class cdc extends ibc {
+    public long new_creator_id;
 
     @Override
     public final String getName() {
-        return "updateNewEncryptedMessage";
+        return "messageActionNewCreatorPending";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.EncryptedMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.qts = inputSerializedData.readInt32(z);
+        this.new_creator_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(314359194);
-        this.message.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.qts);
+        outputSerializedData.writeInt32(-1333866363);
+        outputSerializedData.writeInt64(this.new_creator_id);
     }
 }

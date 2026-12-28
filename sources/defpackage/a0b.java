@@ -1,20 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-public final class a0b extends ay1 {
-    public final s1b f;
+import org.telegram.tgnet.tl.TL_stars;
+public final class a0b implements Runnable {
+    public final byte a;
+    public final g5b b;
+    public final TL_stars.TL_starGiftUnique c;
 
-    public a0b(s1b s1bVar, Context context, yw5 yw5Var, Bundle bundle) {
-        super(context, yw5Var, bundle);
-        this.f = s1bVar;
+    public a0b(g5b g5bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = g5bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override
-    public final void b(boolean z) {
-        t7 t7Var = this.f.e0;
-        if (t7Var != null) {
-            t7Var.setShowSearchProgress(z);
+    public final void run() {
+        byte b = this.a;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        g5b g5bVar = this.b;
+        switch (b) {
+            case 0:
+                if (g5bVar instanceof dl9) {
+                    ((dl9) g5bVar).s(tL_starGiftUnique);
+                    return;
+                }
+                return;
+            default:
+                if (g5bVar instanceof dl9) {
+                    ((dl9) g5bVar).s(tL_starGiftUnique);
+                    return;
+                }
+                return;
         }
     }
 }

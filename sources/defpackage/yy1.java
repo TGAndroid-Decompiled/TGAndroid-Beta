@@ -1,96 +1,138 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Wallet.c;
-public final class yy1 implements lhe {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+public final class yy1 implements TextWatcher {
+    public boolean a;
+    public boolean b;
+    public String c;
+    public boolean d;
+    public boolean e;
+    public final ChatActivityEnterView f;
 
-    public yy1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public yy1(ChatActivityEnterView chatActivityEnterView) {
+        this.f = chatActivityEnterView;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        byte b = this.a;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
-                boolean[] zArr = (boolean[]) obj6;
-                cue cueVar = (cue) obj5;
-                String str = (String) obj4;
-                Boolean bool = (Boolean) obj;
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                float f = ChatActivityEnterView.s9;
-                fy1 fy1Var = chatActivityEnterView.r6;
-                boolean z = false;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    chatActivityEnterView.Q0 = System.currentTimeMillis();
-                    cueVar.run();
-                    long p3 = chatActivityEnterView.p3(str, new xq1(chatActivityEnterView, bool, num, num2, (byte) 4));
-                    if (num.intValue() == 0) {
-                        z = true;
-                    }
-                    chatActivityEnterView.q6 = z;
-                    an.r(fy1Var);
-                    an.i3(fy1Var, p3 + 500);
+    public final void afterTextChanged(android.text.Editable r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yy1.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        mq3 mq3Var;
+        if (!this.d) {
+            ChatActivityEnterView chatActivityEnterView = this.f;
+            if (chatActivityEnterView.x3) {
+                if (chatActivityEnterView.o1 && (mq3Var = chatActivityEnterView.m1) != null && mq3Var.p()) {
                     return;
                 }
-                return;
-            case 1:
-                c cVar = (c) obj7;
-                qhe qheVar = (qhe) obj6;
-                byte[] bArr = (byte[]) obj5;
-                re5 re5Var = (re5) obj4;
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                b4c b4cVar = (b4c) obj3;
-                int i = cVar.a;
-                if (tL_error != null) {
-                    if (!"WALLET_PROOF_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        String str2 = tL_error.text;
-                        if (str2 == null) {
-                            str2 = "NULL_ERROR";
-                        }
-                        qheVar.a(str2);
-                        return;
-                    }
-                    return;
+                this.c = charSequence.toString();
+            }
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        int currentPage;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        if (!this.d) {
+            ChatActivityEnterView chatActivityEnterView = this.f;
+            oz1 oz1Var = chatActivityEnterView.Y0;
+            if (oz1Var == null) {
+                currentPage = gj7.f1().getInt("selected_page", 0);
+            } else {
+                currentPage = oz1Var.getCurrentPage();
+            }
+            if (currentPage != 0 && (chatActivityEnterView.B3 || chatActivityEnterView.C3)) {
+                z = true;
+            } else {
+                z = false;
+            }
+            boolean isEmpty = TextUtils.isEmpty(charSequence);
+            if (i2 != 0 ? isEmpty : !isEmpty) {
+                if (z) {
+                    chatActivityEnterView.U1(false, true);
                 }
-                cVar.G0(walletState);
-                new hf5(i, c.E(), cVar.A()).q(mfe.h(i).e(), bArr, re5Var, qheVar);
-                cVar.f0();
-                return;
-            default:
-                k1f k1fVar = (k1f) obj7;
-                c cVar2 = (c) obj6;
-                TLRPC.User user = (TLRPC.User) obj5;
-                String str3 = (String) obj4;
-                String str4 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                qhe qheVar2 = (qhe) obj3;
-                if (!c.b(k1fVar.f, cVar2.A())) {
-                    qheVar2.a("WALLET_CHANGED");
-                    return;
+            }
+            if (chatActivityEnterView.a0 != chatActivityEnterView.I0.getLineCount()) {
+                if (chatActivityEnterView.I0.getLineCount() >= 4) {
+                    z3 = true;
                 } else {
-                    cVar2.u0(user, str3, 0L, str4, null, k1fVar.e, null, new xze(k1fVar, qheVar2, (byte) 2), null);
-                    return;
+                    z3 = false;
                 }
+                if (chatActivityEnterView.a0 >= 4) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                if (z3 != z4) {
+                    z5 = true;
+                } else {
+                    z5 = false;
+                }
+                this.e = z5;
+                if (!chatActivityEnterView.W && chatActivityEnterView.I0.getMeasuredWidth() > 0) {
+                    chatActivityEnterView.n1(chatActivityEnterView.a0, chatActivityEnterView.I0.getLineCount());
+                }
+                int lineCount = chatActivityEnterView.I0.getLineCount();
+                chatActivityEnterView.a0 = lineCount;
+                if (lineCount > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
+                    z6 = true;
+                } else {
+                    z6 = false;
+                }
+                chatActivityEnterView.j2(z6);
+                if (chatActivityEnterView.a0 > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
+                    z7 = true;
+                } else {
+                    z7 = false;
+                }
+                chatActivityEnterView.q2(z7);
+            } else {
+                this.e = false;
+            }
+            if (chatActivityEnterView.K3 == 1) {
+                return;
+            }
+            if (chatActivityEnterView.t3 && !chatActivityEnterView.G0 && !chatActivityEnterView.H0 && !chatActivityEnterView.J3 && !chatActivityEnterView.P2 && chatActivityEnterView.R2 == null && i3 > i2 && charSequence.length() > 0 && charSequence.length() == i + i3 && charSequence.charAt(charSequence.length() - 1) == '\n') {
+                this.b = true;
+            }
+            chatActivityEnterView.P2 = false;
+            chatActivityEnterView.Q(true);
+            CharSequence q1 = nm.q1(charSequence.toString());
+            if (chatActivityEnterView.R3 != null && !chatActivityEnterView.J3) {
+                int i4 = i3 + 1;
+                if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
+                    chatActivityEnterView.Q3 = true;
+                }
+                yz1 yz1Var = chatActivityEnterView.R3;
+                if (i2 <= i4 && i3 - i2 <= 2) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                yz1Var.p0(charSequence, z2, false);
+            }
+            if (chatActivityEnterView.K3 != 2 && i3 - i2 > 1) {
+                this.a = true;
+            }
+            if (chatActivityEnterView.R2 == null && !chatActivityEnterView.Z2 && q1.length() != 0 && chatActivityEnterView.u3 < System.currentTimeMillis() - 5000 && !chatActivityEnterView.J3) {
+                chatActivityEnterView.u3 = System.currentTimeMillis();
+                yz1 yz1Var2 = chatActivityEnterView.R3;
+                if (yz1Var2 != null) {
+                    yz1Var2.K0();
+                }
+            }
+            chatActivityEnterView.Q2();
         }
     }
 }

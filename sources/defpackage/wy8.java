@@ -1,84 +1,84 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
 import android.view.View;
-public final class wy8 extends hy8 {
-    public final hp d;
-    public final vj9 e;
-    public final bp0 f;
-    public float h;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ProfileActivity;
+public final class wy8 extends ag9 {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public wy8(View view, krd krdVar) {
-        super(krdVar);
-        vj9 vj9Var = new vj9(view);
-        this.e = vj9Var;
-        vj9Var.d(null, true, false);
-        vj9Var.t = 650.0f;
-        vj9Var.e(false, 0.69f);
-        vj9Var.p.setStrokeWidth(an.M(1.5f));
-        this.f = new bp0(260L, view, d93.h);
-        hp hpVar = new hp(true, false, false);
-        this.d = hpVar;
-        hpVar.x(an.o());
-        hpVar.w(an.M(13.0f));
-        hpVar.b = 17;
-        int u0 = ord.u0(ord.c6, krdVar);
-        if (this.b != u0) {
-            ord.G1(this.a, u0, false);
-            this.b = u0;
+    public wy8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
+
+    @Override
+    public final void a(RecyclerView recyclerView, int i) {
+        boolean z;
+        View m;
+        byte b = this.a;
+        boolean z2 = true;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    nm.x1(profileActivity.getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            default:
+                if (i == 1) {
+                    nm.x1(profileActivity.getParentActivity().getCurrentFocus());
+                }
+                if (profileActivity.J0 && i != 2) {
+                    profileActivity.J0 = false;
+                }
+                if (i == 0 && !profileActivity.J1 && (m = profileActivity.c.m(0)) != null) {
+                    profileActivity.X3(m, 0.0f);
+                }
+                tta ttaVar = profileActivity.X0;
+                if (ttaVar != null) {
+                    if (i != 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    profileActivity.C1 = z;
+                    if (z || profileActivity.t2) {
+                        z2 = false;
+                    }
+                    ttaVar.setEnabled(z2);
+                }
+                my8 my8Var = profileActivity.R;
+                boolean z3 = profileActivity.a.M1;
+                my8Var.getClass();
+                return;
         }
     }
 
     @Override
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        this.d.C = i;
-    }
-
-    public final float b() {
-        return this.f.e;
-    }
-
-    public final void c(int i) {
-        this.d.u(i);
-        this.e.o = i;
-    }
-
-    public final void d(float f) {
-        if (this.h != f) {
-            this.h = f;
-            Rect bounds = getBounds();
-            int i = (int) this.h;
-            this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ProfileActivity profileActivity = this.b;
+                ym5 ym5Var = profileActivity.a0;
+                boolean z = true;
+                if (ym5Var != null) {
+                    ym5Var.f(true);
+                }
+                profileActivity.T1();
+                if (profileActivity.F1 != null && !profileActivity.G1 && profileActivity.c.M0() > profileActivity.G4 - 8) {
+                    profileActivity.n2(false);
+                }
+                my8 my8Var = profileActivity.R;
+                if (my8Var.getY() > 0.0f) {
+                    z = false;
+                }
+                my8Var.setPinnedToTop(z);
+                profileActivity.g4();
+                return;
+            default:
+                return;
         }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float f = this.f.e;
-        if (f < 1.0f) {
-            sx3.b(canvas, this.d, 1.0f - f);
-        }
-        if (f > 0.0f) {
-            float exactCenterX = getBounds().exactCenterX();
-            float exactCenterY = getBounds().exactCenterY();
-            canvas.save();
-            canvas.scale(f, f, exactCenterX, exactCenterY);
-            this.e.a(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        Rect bounds = getBounds();
-        int i = (int) this.h;
-        this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
-        int M = an.M(11.0f);
-        int centerX = rect.centerX();
-        int centerY = rect.centerY();
-        this.e.f(centerX - M, centerY - M, centerX + M, centerY + M);
     }
 }

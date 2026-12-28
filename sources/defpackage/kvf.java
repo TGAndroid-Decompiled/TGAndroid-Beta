@@ -1,11 +1,30 @@
 package defpackage;
-public final class kvf {
-    public static final kvf b = new kvf(new jvf("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final kvf c = new kvf(new jvf("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
 
-    public kvf(Throwable th) {
-        th.getClass();
-        this.a = th;
+import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
+public final class kvf implements WebMessagePayloadBoundaryInterface {
+    public final byte[] a;
+
+    public kvf(byte[] bArr) {
+        this.a = bArr;
+    }
+
+    @Override
+    public final byte[] getAsArrayBuffer() {
+        return this.a;
+    }
+
+    @Override
+    public final String getAsString() {
+        throw new IllegalStateException("Expected 0, but type is 1");
+    }
+
+    @Override
+    public final String[] getSupportedFeatures() {
+        return new String[0];
+    }
+
+    @Override
+    public final int getType() {
+        return 1;
     }
 }

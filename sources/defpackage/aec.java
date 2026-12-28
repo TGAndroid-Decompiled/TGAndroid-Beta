@@ -1,25 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class aec extends x9c {
-    public ArrayList<i7c> quick_replies;
+import org.telegram.tgnet.TLObject;
+public class aec extends ibc {
+    public long auto_setting_from;
+    public int period;
 
     @Override
     public final String getName() {
-        return "updateQuickReplies";
+        return "messageActionSetMessagesTTL";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.quick_replies = Vector.deserialize(inputSerializedData, new b1c((byte) 11), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.period = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.auto_setting_from = inputSerializedData.readInt64(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-112784718);
-        Vector.serialize(outputSerializedData, this.quick_replies);
+        outputSerializedData.writeInt32(1007897979);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.period);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.auto_setting_from);
+        }
     }
 }

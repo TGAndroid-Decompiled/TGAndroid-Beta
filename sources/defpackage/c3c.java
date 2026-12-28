@@ -5,49 +5,40 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class c3c extends TLObject {
-    public String country;
-    private int flags;
-    public long hash;
-    public boolean need_check;
-    public TLRPC.TL_textWithEntities text;
-
-    public static c3c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1197736753 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (c3c) TLObject.TLdeserialize("factCheck", tLObject, inputSerializedData, i, z);
-    }
+    public long client_id;
+    public String first_name;
+    public int flags;
+    public String last_name;
+    public TLRPC.TL_textWithEntities note;
+    public String phone;
 
     @Override
     public final String getName() {
-        return "factCheck";
+        return "inputPhoneContact";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.need_check = TLObject.hasFlag(readInt32, 1);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.country = inputSerializedData.readString(z);
-            this.text = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.client_id = inputSerializedData.readInt64(z);
+        this.phone = inputSerializedData.readString(z);
+        this.first_name = inputSerializedData.readString(z);
+        this.last_name = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.note = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        this.hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1197736753);
-        int flag = TLObject.setFlag(this.flags, 1, this.need_check);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.country);
-            this.text.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1780335806);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.client_id);
+        outputSerializedData.writeString(this.phone);
+        outputSerializedData.writeString(this.first_name);
+        outputSerializedData.writeString(this.last_name);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.note.serializeToStream(outputSerializedData);
         }
-        outputSerializedData.writeInt64(this.hash);
     }
 }

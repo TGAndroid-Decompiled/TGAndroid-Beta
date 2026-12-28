@@ -1,76 +1,157 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-public class z9f extends mbh {
-    public final WindowInsetsController a;
-    public final Window b;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class z9f extends TextureView implements TextureView.SurfaceTextureListener {
+    public ccf a;
+    public lk4 b;
+    public final ie9 c;
+    public int d;
+    public int e;
+    public jgb f;
+    public y9f h;
+    public int n;
+    public int r;
+    public tn0 s;
 
-    public z9f(Window window, g9a g9aVar) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    public z9f(ccf ccfVar, Context context) {
+        super(context);
+        this.c = new Object();
+        this.a = ccfVar;
+        setSurfaceTextureListener(this);
+    }
+
+    public final void a(float f, float f2, float f3, float f4) {
+        ie9 ie9Var = this.c;
+        ie9Var.a = f;
+        ie9Var.b = f2;
+        ie9Var.c = f3;
+        ie9Var.d = f4;
+    }
+
+    public Bitmap getUiBlurBitmap() {
+        yn0 yn0Var;
+        lk4 lk4Var = this.b;
+        if (lk4Var == null || (yn0Var = lk4Var.M) == null) {
+            return null;
+        }
+        synchronized (yn0Var.n) {
+            if (!yn0Var.q) {
+                return null;
+            }
+            return yn0Var.p;
+        }
+    }
+
+    public int getVideoHeight() {
+        return this.e;
+    }
+
+    public int getVideoWidth() {
+        return this.d;
     }
 
     @Override
-    public final void a() {
-        this.a.hide(519);
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int i3;
+        if (this.b == null && surfaceTexture != null && this.a != null) {
+            lk4 lk4Var = new lk4(surfaceTexture, new uce(this, (byte) 21), this.f, this.s, i, i2);
+            this.b = lk4Var;
+            lk4Var.f(this.n, this.r);
+            lk4 lk4Var2 = this.b;
+            tn0 tn0Var = this.s;
+            yn0 yn0Var = lk4Var2.M;
+            if (yn0Var != null) {
+                tn0 tn0Var2 = yn0Var.t;
+                if (tn0Var2 != null && tn0Var2.m != null) {
+                    tn0Var2.m = null;
+                }
+                yn0Var.t = tn0Var;
+                if (tn0Var != null && tn0Var.m != yn0Var) {
+                    tn0Var.m = yn0Var;
+                    tn0Var.d();
+                }
+            }
+            int i4 = this.d;
+            if (i4 != 0 && (i3 = this.e) != 0) {
+                lk4 lk4Var3 = this.b;
+                lk4Var3.getClass();
+                lk4Var3.postRunnable(new ik4(lk4Var3, i4, i3, (byte) 0));
+            }
+            this.b.b(true, true, false);
+            y9f y9fVar = this.h;
+            if (y9fVar != null) {
+                y9fVar.a(this.b);
+            }
+        }
     }
 
     @Override
-    public boolean b() {
-        this.a.setSystemBarsAppearance(0, 0);
-        if ((this.a.getSystemBarsAppearance() & 16) == 0) {
-            return false;
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        lk4 lk4Var = this.b;
+        if (lk4Var != null) {
+            lk4Var.postRunnable(new jk4(lk4Var, (byte) 0));
+            this.b = null;
+            return true;
         }
         return true;
     }
 
     @Override
-    public boolean c() {
-        this.a.setSystemBarsAppearance(0, 0);
-        if ((this.a.getSystemBarsAppearance() & 8) == 0) {
-            return false;
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        lk4 lk4Var = this.b;
+        if (lk4Var != null) {
+            lk4Var.postRunnable(new ik4(lk4Var, i, i2, (byte) 1));
+            this.b.b(false, true, false);
+            this.b.postRunnable(new dwe(this, (byte) 14));
         }
-        return true;
     }
 
-    @Override
-    public final void d() {
-        i(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override
-    public final void e(boolean z) {
-        if (z) {
-            h(8192);
-            this.a.setSystemBarsAppearance(8, 8);
-            return;
+    public void setDelegate(y9f y9fVar) {
+        this.h = y9fVar;
+        lk4 lk4Var = this.b;
+        if (lk4Var != null) {
+            if (y9fVar == null) {
+                lk4Var.c(null);
+            } else {
+                y9fVar.a(lk4Var);
+            }
         }
-        i(8192);
-        this.a.setSystemBarsAppearance(0, 8);
+    }
+
+    public void setHDRInfo(jgb jgbVar) {
+        this.f = jgbVar;
+        lk4 lk4Var = this.b;
+        if (lk4Var != null) {
+            lk4Var.postRunnable(new mj4(lk4Var, jgbVar, (byte) 5));
+        }
     }
 
     @Override
-    public void f() {
-        this.b.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(4096);
+    public void setTransform(Matrix matrix) {
+        super.setTransform(matrix);
+        lk4 lk4Var = this.b;
+        if (lk4Var != null) {
+            int width = getWidth();
+            int height = getHeight();
+            yn0 yn0Var = lk4Var.M;
+            if (yn0Var != null) {
+                Matrix matrix2 = yn0Var.v;
+                matrix.invert(matrix2);
+                float f = width;
+                float f2 = height;
+                matrix2.preScale(f, f2);
+                matrix2.postScale(1.0f / f, 1.0f / f2);
+                yn0Var.c(matrix2);
+                lk4Var.b(false, false, false);
+            }
+        }
     }
 
     @Override
-    public final void g() {
-        this.a.show(519);
-    }
-
-    public final void h(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

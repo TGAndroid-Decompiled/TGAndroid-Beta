@@ -1,15 +1,28 @@
 package defpackage;
-public final class ajf {
-    public static final ajf a;
-    public static final ajf[] b;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new ajf[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
+public final class ajf implements Runnable {
+    public final byte a;
+    public final AudioManager b;
+
+    public ajf(AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = audioManager;
     }
 
-    public static ajf[] values() {
-        return (ajf[]) b.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.b;
+        switch (b) {
+            case 0:
+                VoIPService.E(audioManager);
+                return;
+            default:
+                VoipAudioManager.a(audioManager);
+                return;
+        }
     }
 }

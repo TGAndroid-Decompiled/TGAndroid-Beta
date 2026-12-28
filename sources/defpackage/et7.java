@@ -1,18 +1,18 @@
 package defpackage;
-public enum et7 implements zd9 {
-    UNKNOWN_OS(0),
-    ANDROID(1),
-    IOS(2),
-    WEB(3);
-    
-    public final byte a;
 
-    et7(int i) {
-        this.a = i;
+import android.content.Context;
+public final class et7 implements e8f {
+    public final st7 a;
+    public final boolean b;
+
+    public et7(st7 st7Var, boolean z) {
+        this.a = st7Var;
+        this.b = z;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final Object a(Object obj) {
+        boolean z = this.b;
+        return this.a.p1((Context) obj, z);
     }
 }

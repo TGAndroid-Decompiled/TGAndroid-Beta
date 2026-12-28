@@ -1,18 +1,9 @@
 package defpackage;
-public enum zcg implements vzg {
-    REASON_UNKNOWN(0),
-    REASON_MISSING(1),
-    REASON_UPGRADE(2),
-    REASON_INVALID(3);
-    
-    public final byte a;
+public abstract class zcg {
+    public static final dm5 a = new dm5((byte) 19);
 
-    zcg(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final String toString() {
-        return "<" + zcg.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public static final void a(m36 m36Var, uga ugaVar) {
+        ugaVar.getClass();
+        uy5.a(ugaVar.e(), ylb.b);
     }
 }

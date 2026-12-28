@@ -1,40 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class qjd extends TLMethod {
-    public NativeByteBuffer bytes;
-    public long file_id;
-    public int file_part;
-
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final void freeResources() {
-        NativeByteBuffer nativeByteBuffer;
-        if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
-            nativeByteBuffer.reuse();
-            this.bytes = null;
-        }
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "upload.saveFilePart";
+        return "account.cancelPasswordEmail";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1291540959);
-        outputSerializedData.writeInt64(this.file_id);
-        outputSerializedData.writeInt32(this.file_part);
-        outputSerializedData.writeByteBuffer(this.bytes);
+        outputSerializedData.writeInt32(-1043606090);
     }
 }

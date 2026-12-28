@@ -1,17 +1,17 @@
 package defpackage;
-public final class c4g implements t68 {
-    public static final c4g a = new Object();
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public abstract class c4g {
+    public static final ExecutorService a;
 
     static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        zy7 zy7Var = new zy7();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), zy7Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }
 }

@@ -1,131 +1,18 @@
 package defpackage;
+public final class n01 {
+    public final int a;
+    public final int b;
+    public final short c;
+    public final boolean d;
+    public final int e;
+    public final int f;
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import java.util.ArrayList;
-public final class n01 extends oe4 {
-    public final RectF o;
-    public final Rect p;
-    public final p01 q;
-
-    public n01(p01 p01Var, p01 p01Var2) {
-        super(p01Var2);
-        this.q = p01Var;
-        this.o = new RectF();
-        this.p = new Rect();
-    }
-
-    @Override
-    public final int g(float f, float f2) {
-        m01 c;
-        p01 p01Var = this.q;
-        if (p01Var.b) {
-            ArrayList<o01> tabs = p01Var.getTabs();
-            if (!tabs.isEmpty() && (c = p01Var.c(tabs.get(0))) != null) {
-                float c2 = c.c();
-                RectF rectF = this.o;
-                p01Var.d(rectF, c2);
-                Rect bounds = c.l.getBounds();
-                if (!bounds.isEmpty() && bounds.contains((int) (f - rectF.left), (int) (f2 - rectF.centerY()))) {
-                    return 2;
-                }
-                if (rectF.contains(f, f2)) {
-                    return 1;
-                }
-                return -1;
-            }
-            return -1;
-        }
-        return -1;
-    }
-
-    @Override
-    public final void h(ArrayList arrayList) {
-        p01 p01Var = this.q;
-        if (p01Var.b) {
-            ArrayList<o01> tabs = p01Var.getTabs();
-            if (tabs.isEmpty() || p01Var.c(tabs.get(0)) == null) {
-                return;
-            }
-            arrayList.add(1);
-            arrayList.add(2);
-        }
-    }
-
-    @Override
-    public final boolean k(int i, int i2) {
-        if (i2 == 16) {
-            p01 p01Var = this.q;
-            ArrayList<o01> tabs = p01Var.getTabs();
-            if (!tabs.isEmpty()) {
-                o01 o01Var = tabs.get(0);
-                if (i == 1) {
-                    p01Var.b();
-                    return true;
-                } else if (i == 2) {
-                    p01Var.g(o01Var, new wo0((byte) 2));
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void l(int i, v4 v4Var) {
-        o01 o01Var;
-        m01 c;
-        String k;
-        String k2;
-        p01 p01Var = this.q;
-        ArrayList<o01> tabs = p01Var.getTabs();
-        if (tabs.isEmpty()) {
-            o01Var = null;
-        } else {
-            o01Var = tabs.get(0);
-        }
-        if (o01Var == null) {
-            c = null;
-        } else {
-            c = p01Var.c(o01Var);
-        }
-        v4Var.i("android.widget.Button");
-        v4Var.b(s4.e);
-        String str = "";
-        Rect rect = this.p;
-        if (c == null) {
-            rect.set(0, 0, 1, 1);
-            v4Var.h(rect);
-            v4Var.j("");
-            v4Var.p(false);
-            return;
-        }
-        float c2 = c.c();
-        RectF rectF = this.o;
-        p01Var.d(rectF, c2);
-        if (o01Var.b() != null) {
-            str = o01Var.b();
-        }
-        if (i == 2) {
-            Rect bounds = c.l.getBounds();
-            rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
-            v4Var.h(rect);
-            if (TextUtils.isEmpty(str)) {
-                k2 = qo6.M0(2131751964, null);
-            } else {
-                k2 = w50.k(new StringBuilder(qo6.M0(2131751964, null)), ", ", str);
-            }
-            v4Var.j(k2);
-            return;
-        }
-        rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        v4Var.h(rect);
-        if (TextUtils.isEmpty(str)) {
-            k = qo6.M0(2131747382, null);
-        } else {
-            k = w50.k(new StringBuilder(qo6.M0(2131747382, null)), ", ", str);
-        }
-        v4Var.j(k);
+    public n01(int i, long j, int i2, int i3, boolean z, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
+        this.e = i4;
+        this.f = i5;
     }
 }

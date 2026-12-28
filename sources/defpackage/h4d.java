@@ -1,28 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class h4d extends TLMethod {
-    public TLRPC.InputPeer participant;
-    public TLRPC.InputPeer peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class h4d extends g4d {
+    public long hash;
+    public ArrayList<TLRPC.Document> ringtones;
 
     @Override
     public final String getName() {
-        return "messages.deleteParticipantReactions";
+        return "account.savedRingtones";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.ringtones = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1598550792);
-        this.peer.serializeToStream(outputSerializedData);
-        this.participant.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1041683259);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.ringtones);
     }
 }

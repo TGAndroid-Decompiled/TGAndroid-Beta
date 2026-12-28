@@ -1,11 +1,15 @@
 package defpackage;
-public final class lv5 {
-    public int a;
-    public int b;
-    public byte c;
-    public boolean d;
+public final class lv5 extends xu5 {
+    public jz7 a;
+    public boolean b;
 
-    public final String toString() {
-        return String.format("%s[version=%s, totalTagSize=%d]", lv5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
+    @Override
+    public final xu5 a(Object obj) {
+        c(1, obj);
+        return this;
+    }
+
+    public final void c(int r8, java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lv5.c(int, java.lang.Object):void");
     }
 }

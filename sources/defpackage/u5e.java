@@ -1,20 +1,77 @@
 package defpackage;
-public final class u5e {
-    public ci3 a;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public boolean k;
-    public t5e m;
-    public boolean o;
-    public long p;
-    public boolean q;
-    public long[] f = new long[0];
-    public int[] g = new int[0];
-    public int[] h = new int[0];
-    public long[] i = new long[0];
-    public boolean[] j = new boolean[0];
-    public boolean[] l = new boolean[0];
-    public final te8 n = new te8();
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stars;
+public final class u5e extends TLMethod {
+    public ArrayList<hpc> attributes;
+    public long attributes_hash;
+    public int flags;
+    public ArrayList<Long> gift_ids;
+    public int limit;
+    public String offset;
+    public String query;
+    public boolean sort_by_num;
+    public boolean sort_by_price;
+    public boolean sort_desc;
+    public boolean stars_only;
+    public boolean ton_only;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_stars.resaleStarGifts.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "payments.getResaleStarGiftsMerged";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1831727789);
+        int flag = TLObject.setFlag(this.flags, 2, this.sort_by_price);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.sort_by_num);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 16, this.sort_desc);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 32, this.stars_only);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 64, this.ton_only);
+        this.flags = flag5;
+        ArrayList<hpc> arrayList = this.attributes;
+        boolean z2 = false;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag6 = TLObject.setFlag(flag5, 8, z);
+        this.flags = flag6;
+        String str = this.query;
+        if (str != null && !str.isEmpty()) {
+            z2 = true;
+        }
+        int flag7 = TLObject.setFlag(flag6, 128, z2);
+        this.flags = flag7;
+        outputSerializedData.writeInt32(flag7);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.attributes_hash);
+        }
+        Vector.serializeLong(outputSerializedData, this.gift_ids);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.attributes);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeString(this.query);
+        }
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+    }
 }

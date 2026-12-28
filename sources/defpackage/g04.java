@@ -1,59 +1,13 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class g04 extends ShapeDrawable {
-    public final byte a = 1;
-    public final EditTextBoldCursor b;
-
-    public g04(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
-        super(rectShape);
-        this.b = editTextBoldCursor;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+public final class g04 extends FrameLayout {
+    public cg0 a;
+    public int b;
 
     @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                super.draw(canvas);
-                editTextBoldCursor.K0 = true;
-                return;
-            default:
-                if (editTextBoldCursor.h1) {
-                    editTextBoldCursor.K0 = true;
-                    return;
-                } else {
-                    super.draw(canvas);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 1:
-                return an.M(this.b.m0 + 20);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 1:
-                return an.M(this.b.I0);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    public g04(EditTextBoldCursor editTextBoldCursor) {
-        this.b = editTextBoldCursor;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.max(nm.M(170.0f), (nm.q.y * 0.34999996f) - nm.M(142.0f)), 1073741824));
     }
 }

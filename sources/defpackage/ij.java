@@ -1,26 +1,38 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import java.util.ArrayList;
-public final class ij implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.NumberTextView;
+public final class ij implements TextWatcher {
+    public final short a;
+    public final NumberTextView b;
 
-    public ij(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public ij(int i, NumberTextView numberTextView) {
+        this.a = i;
+        this.b = numberTextView;
     }
 
     @Override
-    public final void onClick(android.content.DialogInterface r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ij.onClick(android.content.DialogInterface, int):void");
+    public final void afterTextChanged(Editable editable) {
+        boolean z = false;
+        int codePointCount = this.a - Character.codePointCount(editable, 0, editable.length());
+        NumberTextView numberTextView = this.b;
+        if (codePointCount < 30) {
+            if (numberTextView.getVisibility() == 0) {
+                z = true;
+            }
+            numberTextView.a(codePointCount, z);
+            nm.W3(numberTextView, true);
+            return;
+        }
+        nm.W3(numberTextView, false);
     }
 
-    public ij(Object obj, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = arrayList;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

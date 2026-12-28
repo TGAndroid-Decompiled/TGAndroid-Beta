@@ -1,43 +1,32 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class bw7 implements View.OnClickListener {
-    public final byte a;
-    public final gw7 b;
-
-    public bw7(gw7 gw7Var, byte b) {
-        this.a = b;
-        this.b = gw7Var;
+import android.app.Notification;
+import android.media.session.MediaSession;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public abstract class bw7 {
+    public static Notification.MediaStyle a() {
+        return new Notification.MediaStyle();
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        gw7 gw7Var = this.b;
-        switch (b) {
-            case 0:
-                fw7 fw7Var = gw7Var.k2;
-                HashSet hashSet = gw7Var.X1;
-                if (hashSet.size() != 0 && fw7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : gw7Var.c2.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    fw7Var.a(arrayList);
-                    gw7Var.dismiss();
-                    return;
-                }
-                return;
-            default:
-                gw7Var.X1.clear();
-                gw7Var.S1.d.b(true);
-                gw7Var.X0(true, false);
-                return;
+    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
+        if (iArr != null) {
+            e(mediaStyle, iArr);
         }
+        if (mediaSessionCompat$Token != null) {
+            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
+        }
+        return mediaStyle;
+    }
+
+    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
+        mediaStyle.setMediaSession(token);
+    }
+
+    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
+        builder.setStyle(mediaStyle);
+    }
+
+    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
+        mediaStyle.setShowActionsInCompactView(iArr);
     }
 }

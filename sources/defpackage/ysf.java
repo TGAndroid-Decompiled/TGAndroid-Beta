@@ -1,18 +1,23 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ysf {
-    public static final int a = 0;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
+public final class ysf extends BitmapDrawable {
+    public final List a;
 
-    static {
-        ysf.class.getClassLoader();
+    public ysf(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
             return null;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        if (list != null && !list.isEmpty()) {
+            return new ysf(bitmap, list);
+        }
+        return new BitmapDrawable(bitmap);
     }
 }

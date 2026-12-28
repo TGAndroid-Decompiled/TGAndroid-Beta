@@ -2,163 +2,115 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.CheckBoxBase;
-public class wk2 extends View {
-    public final CheckBoxBase a;
-    public Drawable b;
-    public int c;
+import android.util.StateSet;
+import android.view.MotionEvent;
+public final class wk2 extends vo {
+    public final Rect s;
+    public Drawable w;
+    public boolean x;
 
-    public wk2(int i, krd krdVar, Context context) {
-        super(context);
-        this.a = new CheckBoxBase(i, krdVar, this);
+    public wk2(Context context) {
+        super(context, false, false, false);
+        this.s = new Rect();
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.a.f(-1, z, z2);
-    }
-
-    public final void b(int i, int i2, int i3) {
-        this.a.h(i, i2, i3);
-    }
-
-    public CheckBoxBase getCheckBoxBase() {
-        return this.a;
-    }
-
-    public boolean getDrawUnchecked() {
-        return this.a.z;
-    }
-
-    public float getProgress() {
-        return this.a.getProgress();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.l = true;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.l = false;
+    public Rect getClickBounds() {
+        return this.s;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        if (this.b != null) {
-            int measuredWidth = getMeasuredWidth() >> 1;
-            int measuredHeight = getMeasuredHeight() >> 1;
-            Drawable drawable = this.b;
-            drawable.setBounds(xr1.z(2, measuredWidth, drawable), xr1.y(2, measuredHeight, this.b), xr1.w(2, measuredWidth, this.b), xr1.j(2, measuredHeight, this.b));
-            this.b.draw(canvas);
-            Paint paint = new Paint();
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(an.M(1.2f));
-            paint.setColor(ord.v0(null, ord.O6, false));
-            canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - an.M(1.5f), paint);
-            return;
-        }
-        this.a.a(canvas);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.a.q);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.e(0, 0, i3 - i, i4 - i2);
-    }
-
-    public void setCirclePaintProvider(g45 g45Var) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.I == g45Var) {
-            return;
-        }
-        checkBoxBase.I = g45Var;
-        checkBoxBase.b();
-    }
-
-    public void setDrawBackgroundAsArc(int i) {
-        this.a.d(i);
-    }
-
-    public void setDrawUnchecked(boolean z) {
-        this.a.k(z);
-    }
-
-    public void setDuration(long j) {
-        this.a.J = j;
-    }
-
-    @Override
-    public void setEnabled(boolean z) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.k != z) {
-            checkBoxBase.k = z;
-            checkBoxBase.b();
-        }
-        super.setEnabled(z);
-    }
-
-    public void setForbidden(boolean z) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.n == z) {
-            return;
-        }
-        checkBoxBase.n = z;
-        checkBoxBase.b();
-    }
-
-    public void setIcon(int i) {
-        if (i != this.c) {
-            this.c = i;
-            if (i == 0) {
-                this.b = null;
-                return;
+        if (this.w != null) {
+            Rect bounds = getDrawable().getBounds();
+            Rect rect = this.s;
+            rect.set(bounds);
+            int ceil = (int) Math.ceil(getDrawable().c());
+            if (getDrawable().b == 3) {
+                rect.right = rect.left + ceil;
+            } else if (getDrawable().b == 5) {
+                rect.left = rect.right - ceil;
+            } else if (getDrawable().b == 17) {
+                int i = (rect.left + rect.right) / 2;
+                int i2 = ceil / 2;
+                rect.left = i - i2;
+                rect.right = i + i2;
             }
-            Drawable mutate = getContext().getDrawable(i).mutate();
-            this.b = mutate;
-            qsd.x(this, mutate, ord.O6, null, PorterDuff.Mode.MULTIPLY);
+            rect.left -= getPaddingLeft();
+            rect.top -= getPaddingTop();
+            rect.right = getPaddingRight() + rect.right;
+            rect.bottom = getPaddingBottom() + rect.bottom;
+            this.w.setBounds(rect);
+            this.w.draw(canvas);
         }
+        super.onDraw(canvas);
     }
 
-    public void setNum(int i) {
-        String str;
-        CheckBoxBase checkBoxBase = this.a;
-        if (i >= 0) {
-            checkBoxBase.getClass();
-            str = String.valueOf(i + 1);
-        } else if (checkBoxBase.p != null) {
-            str = checkBoxBase.E;
-        } else {
-            str = null;
-        }
-        String str2 = checkBoxBase.E;
-        if (str2 == null) {
-            if (str == null) {
-                return;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean contains = getClickBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+        if (motionEvent.getAction() == 0 && contains) {
+            this.x = true;
+            Drawable drawable = this.w;
+            if (drawable != null) {
+                drawable.setHotspot(motionEvent.getX(), motionEvent.getY());
+                this.w.setState(new int[]{16842919, 16842910});
             }
-        } else if (str2.equals(str)) {
-            return;
+            invalidate();
+            return contains;
         }
-        checkBoxBase.E = str;
-        checkBoxBase.b();
+        if (motionEvent.getAction() == 1) {
+            if (this.x && contains) {
+                callOnClick();
+            }
+            this.x = false;
+            Drawable drawable2 = this.w;
+            if (drawable2 != null) {
+                drawable2.setState(StateSet.NOTHING);
+                return contains;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.x = false;
+            Drawable drawable3 = this.w;
+            if (drawable3 != null) {
+                drawable3.setState(StateSet.NOTHING);
+            }
+        }
+        return contains;
     }
 
-    public void setProgressDelegate(xk2 xk2Var) {
-        this.a.F = xk2Var;
+    @Override
+    public void setBackground(Drawable drawable) {
+        Drawable drawable2 = this.w;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.w = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+        invalidate();
+    }
+
+    @Override
+    public void setBackgroundDrawable(Drawable drawable) {
+        Drawable drawable2 = this.w;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.w = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.w && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

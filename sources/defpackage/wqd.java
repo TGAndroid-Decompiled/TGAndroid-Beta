@@ -1,45 +1,27 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.view.View;
-import java.util.ArrayList;
-public final class wqd {
-    public final View a;
-    public final ArrayList b;
-    public final Runnable c;
-    public Runnable d;
-    public final Bitmap e;
-    public final Matrix f;
-    public float g;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class wqd extends TLMethod {
+    public h2c channel;
+    public int id;
 
-    public wqd(View view, Runnable runnable) {
-        this.g = 1.0f;
-        this.a = view;
-        this.b = null;
-        this.c = null;
-        this.d = runnable;
-        this.e = null;
-        this.f = null;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return qzc.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public wqd(ArrayList arrayList, dr1 dr1Var) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = arrayList;
-        this.c = null;
-        this.d = dr1Var;
-        this.e = null;
-        this.f = null;
+    @Override
+    public final String getName() {
+        return "channels.getMessageAuthor";
     }
 
-    public wqd(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = null;
-        this.c = runnable;
-        this.d = runnable2;
-        this.f = matrix;
-        this.e = bitmap;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-320691994);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

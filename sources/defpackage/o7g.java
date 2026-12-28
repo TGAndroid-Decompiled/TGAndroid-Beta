@@ -1,17 +1,82 @@
 package defpackage;
-public final class o7g implements t68 {
-    public static final o7g a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import java.util.Collection;
+import java.util.Iterator;
+public final class o7g extends lja {
+    public final hr2 b;
+    public final s9g c;
+
+    public o7g(s9g s9gVar, hr2 hr2Var) {
+        super((byte) 3);
+        this.c = s9gVar;
+        hr2Var.getClass();
+        this.b = hr2Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (d3Var.hasNext()) {
+                d3Var.next();
+                d3Var.remove();
+            } else {
+                return;
+            }
         }
-        throw new ClassCastException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj && !this.b.keySet().equals(obj)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection != null) {
+            int size = collection.size();
+            collection.clear();
+            this.c.d -= size;
+            if (size > 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
     }
 }

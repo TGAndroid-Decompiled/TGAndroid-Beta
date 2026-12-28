@@ -1,19 +1,29 @@
 package defpackage;
-public final class w00 implements ag4, q23 {
-    public final i10 a;
 
-    @Override
-    public final void P(int i, float f, float f2, bg4 bg4Var) {
-        this.a.a1();
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class w00 implements View.OnClickListener {
+    public final byte a;
+    public final qy0 b;
+
+    public w00(qy0 qy0Var, byte b) {
+        this.a = b;
+        this.b = qy0Var;
     }
 
     @Override
-    public final void m(long j) {
-        i10 i10Var = this.a;
-        i10Var.b1(j, i10Var.q2);
-    }
-
-    @Override
-    public final void e0(float f, int i) {
+    public final void onClick(View view) {
+        byte b = this.a;
+        qy0 qy0Var = this.b;
+        switch (b) {
+            case 0:
+                qy0Var.run();
+                return;
+            default:
+                RectF rectF = ProfileActivity.o7;
+                qy0Var.run();
+                return;
+        }
     }
 }

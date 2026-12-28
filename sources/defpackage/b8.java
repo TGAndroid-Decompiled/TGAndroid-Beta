@@ -1,35 +1,28 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class b8 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final c8 e;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+public final class b8 implements Runnable {
+    public final byte a;
+    public final ActionBarOverlayLayout b;
 
-    public b8(c8 c8Var, boolean z, int i, int i2, int i3) {
-        this.e = c8Var;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public b8(ActionBarOverlayLayout actionBarOverlayLayout, byte b) {
+        this.a = b;
+        this.b = actionBarOverlayLayout;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        if (this.a) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final void run() {
+        byte b = this.a;
+        ActionBarOverlayLayout actionBarOverlayLayout = this.b;
+        switch (b) {
+            case 0:
+                actionBarOverlayLayout.b();
+                actionBarOverlayLayout.Q = actionBarOverlayLayout.d.animate().translationY(0.0f).setListener(actionBarOverlayLayout.R);
+                return;
+            default:
+                actionBarOverlayLayout.b();
+                actionBarOverlayLayout.Q = actionBarOverlayLayout.d.animate().translationY(-actionBarOverlayLayout.d.getHeight()).setListener(actionBarOverlayLayout.R);
+                return;
         }
-        int i = this.b;
-        int i2 = this.c;
-        int f2 = gr2.f(f, i, i2);
-        c8 c8Var = this.e;
-        c8Var.setTextColor(f2);
-        c8Var.setIconColor(gr2.f(f, this.d, i2));
     }
 }

@@ -1,5 +1,25 @@
 package defpackage;
 
-import android.graphics.drawable.StateListDrawable;
-public final class drd extends StateListDrawable {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class drd extends TLMethod {
+    public h2c channel;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "channels.leaveChannel";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-130635115);
+        this.channel.serializeToStream(outputSerializedData);
+    }
 }

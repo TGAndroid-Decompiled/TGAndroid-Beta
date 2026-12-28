@@ -1,85 +1,112 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class zg implements DialogInterface.OnCancelListener {
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class zg implements TextView.OnEditorActionListener {
     public final byte a;
-    public final int b;
+    public final Object b;
     public final Object c;
-    public final Object d;
 
-    public zg(int i, int[] iArr, hc6 hc6Var) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = iArr;
-        this.d = hc6Var;
+    public zg(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        int[] iArr;
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        int b;
+        int b2;
+        byte b3 = this.a;
+        kg9 kg9Var = null;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b3) {
             case 0:
-                ro1 ro1Var = (ro1) obj;
-                for (int i2 : (int[]) obj2) {
-                    if (i2 != 0) {
-                        ConnectionsManager.getInstance(i).cancelRequest(i2, true);
+                ze zeVar = (ze) obj2;
+                xg xgVar = (xg) obj;
+                if ((i != 6 && keyEvent.getKeyCode() != 66) || !zeVar.isShowing()) {
+                    return false;
+                }
+                xgVar.u(zeVar, 0);
+                return true;
+            case 1:
+                yk1 yk1Var = (yk1) obj2;
+                z9b z9bVar = (z9b) obj;
+                if (i != 5) {
+                    return false;
+                }
+                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                fk1 fk1Var = new fk1(yk1Var, twoStepVerificationActivity, (byte) 1);
+                twoStepVerificationActivity.c0 = (byte) 1;
+                twoStepVerificationActivity.e0 = fk1Var;
+                yk1Var.J0.setLoading(true);
+                twoStepVerificationActivity.F0(new gk1(yk1Var, z9bVar, twoStepVerificationActivity, (byte) 1));
+                return true;
+            case 2:
+                l82 l82Var = (l82) obj;
+                o82 o82Var = (o82) ((m82) obj2).e;
+                qje qjeVar = o82Var.O;
+                if (i != 5) {
+                    return false;
+                }
+                View I = qjeVar.I(l82Var);
+                if (I != null) {
+                    kg9Var = qjeVar.W(I);
+                }
+                if (kg9Var != null && (b = kg9Var.b()) != -1) {
+                    int i2 = b - o82Var.I0;
+                    int i3 = o82Var.e0;
+                    if (i2 == i3 - 1) {
+                        if (i3 < o82Var.b0) {
+                            o82Var.d0();
+                        } else {
+                            o82Var.d.j(l82Var.getTextView());
+                        }
+                    } else {
+                        kg9 N = qjeVar.N(b + 1);
+                        if (N != null) {
+                            View view = N.a;
+                            if (view instanceof lq8) {
+                                ((lq8) view).getTextView().requestFocus();
+                            }
+                        }
                     }
                 }
-                if (ro1Var != null) {
-                    ro1Var.run();
-                    return;
-                }
-                return;
-            case 1:
-                hc6 hc6Var = (hc6) obj;
-                String str = LaunchActivity.I1;
-                ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
-                if (hc6Var != null) {
-                    hc6Var.run();
-                    return;
-                }
-                return;
-            case 2:
-                ((kq7) obj2).getConnectionsManager().cancelRequest(i, true);
-                ((e) obj).setVisibleDialog(null);
-                return;
+                return true;
             default:
-                rge rgeVar = (rge) obj;
-                ((boolean[]) obj2)[0] = true;
-                int i3 = rgeVar.b;
-                ConnectionsManager.getInstance(i3).cancelRequest(i, true);
-                wz4 wz4Var = rgeVar.c;
-                String str2 = rgeVar.d;
-                c0 c0Var = new c0(wz4Var, i3, (byte) 1);
-                ?? tLMethod = new TLMethod();
-                ?? tLObject = new TLObject();
-                tLObject.username = str2;
-                tLMethod.collectible = tLObject;
-                ConnectionsManager.getInstance(i3).sendRequest(tLMethod, new ed5(c0Var, (byte) 2));
-                return;
+                fq8 fq8Var = (fq8) obj;
+                iq8 iq8Var = ((gq8) obj2).d;
+                if (i != 5) {
+                    return false;
+                }
+                qje qjeVar2 = iq8Var.c;
+                View I2 = qjeVar2.I(fq8Var);
+                if (I2 != null) {
+                    kg9Var = qjeVar2.W(I2);
+                }
+                if (kg9Var != null && (b2 = kg9Var.b()) != -1) {
+                    int i4 = b2 - iq8Var.r0;
+                    int i5 = iq8Var.H;
+                    if (i4 == i5 - 1) {
+                        if (i5 < iq8Var.n) {
+                            iq8Var.p0();
+                        } else {
+                            nm.x1(fq8Var.getTextView());
+                        }
+                    } else {
+                        kg9 N2 = iq8Var.c.N(b2 + 1);
+                        if (N2 != null) {
+                            View view2 = N2.a;
+                            if (view2 instanceof lq8) {
+                                ((lq8) view2).getTextView().requestFocus();
+                            }
+                        }
+                    }
+                }
+                return true;
         }
-    }
-
-    public zg(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-    }
-
-    public zg(boolean[] zArr, rge rgeVar, int i) {
-        this.a = (byte) 3;
-        this.c = zArr;
-        this.d = rgeVar;
-        this.b = i;
     }
 }

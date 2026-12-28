@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class yeh {
-    public final byte a = 1;
+public final class yeh implements mz7 {
+    public static final yeh a = new Object();
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return ((hoh) this).b.toString();
-            default:
-                return super.toString();
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,32 +1,33 @@
 package defpackage;
+public final class wh5 implements Runnable {
+    public final byte a;
+    public final xh5 b;
 
-import android.view.View;
-public interface wh5 {
-    void A();
+    public wh5(xh5 xh5Var, byte b) {
+        this.a = b;
+        this.b = xh5Var;
+    }
 
-    int E(Object obj);
-
-    void G(zh5 zh5Var);
-
-    float I();
-
-    int K();
-
-    void N(int i, boolean z);
-
-    int c(View view);
-
-    boolean g();
-
-    Object i(int i);
-
-    void q();
-
-    void s();
-
-    void v(float f, float f2, int i, int i2);
-
-    boolean w(float f);
-
-    void z();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        xh5 xh5Var = this.b;
+        switch (b) {
+            case 0:
+                int width = xh5Var.getWidth();
+                int height = xh5Var.getHeight();
+                if (xh5Var.w && !xh5Var.y && width > 0 && height > 0 && !xh5Var.a.isEmpty() && xh5Var.I > 0.0f && xh5Var.b() && Math.abs(Math.log((width / height) / xh5Var.I)) > 0.06d) {
+                    xh5Var.f(true);
+                    return;
+                }
+                return;
+            default:
+                if (xh5Var.y) {
+                    xh5Var.g();
+                    xh5Var.post(new wh5(xh5Var, (byte) 0));
+                    return;
+                }
+                return;
+        }
+    }
 }

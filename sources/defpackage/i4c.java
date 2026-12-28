@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
 public final class i4c extends h4c {
-    public TLRPC.InputPeer peer;
-
     @Override
     public final String getName() {
-        return "inputDialogPeer";
+        return "inputGroupCall";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = TLRPC.InputPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-55902537);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-659913713);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

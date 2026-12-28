@@ -1,31 +1,31 @@
 package defpackage;
+public final class v64 {
+    public final String a;
 
-import org.telegram.tgnet.TLRPC;
-public final class v64 extends xq {
-    public final j94 c;
-
-    public v64(j94 j94Var) {
-        this.c = j94Var;
+    public v64(String str) {
+        if (str != null) {
+            this.a = str;
+        } else {
+            i1g.h("name is null");
+            throw null;
+        }
     }
 
-    @Override
-    public final int i(int i) {
-        j94 j94Var = this.c;
-        e94 e94Var = j94Var.D0;
-        to9 adapter = j94Var.H0.getAdapter();
-        b94 b94Var = j94Var.C0;
-        if (adapter == b94Var) {
-            if (i == 0) {
-                return b94Var.d;
-            }
-            if (i == b94Var.s || (b94Var.h.get(i) != null && !(b94Var.h.get(i) instanceof TLRPC.Document))) {
-                return b94Var.d;
-            }
-            return 1;
-        } else if (i != e94Var.y && (e94Var.r.get(i) == null || (e94Var.r.get(i) instanceof TLRPC.Document))) {
-            return 1;
-        } else {
-            return b94Var.d;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof v64)) {
+            return false;
+        }
+        return this.a.equals(((v64) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() ^ 1000003;
+    }
+
+    public final String toString() {
+        return h50.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
     }
 }

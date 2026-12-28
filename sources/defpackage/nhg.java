@@ -1,18 +1,48 @@
 package defpackage;
-public final class nhg implements t68 {
-    public static final nhg a = new Object();
-    public static final cj4 b = new cj4("imageFormat", w50.o(kuf.i(jwf.class, new bvf(1))));
-    public static final cj4 c = new cj4("originalImageSize", w50.o(kuf.i(jwf.class, new bvf(2))));
-    public static final cj4 d = new cj4("compressedImageSize", w50.o(kuf.i(jwf.class, new bvf(3))));
-    public static final cj4 e = new cj4("isOdmlImage", w50.o(kuf.i(jwf.class, new bvf(4))));
+public final class nhg extends teg {
+    public static final nhg r = new nhg(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
+
+    public nhg(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        n2h n2hVar = (n2h) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, n2hVar.a);
-        u68Var.a(c, n2hVar.b);
-        u68Var.a(d, null);
-        u68Var.a(e, null);
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int g() {
+        return this.n;
+    }
+
+    @Override
+    public final Object get(int i) {
+        u9i.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int h() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

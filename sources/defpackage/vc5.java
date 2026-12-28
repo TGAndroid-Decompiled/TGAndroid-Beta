@@ -1,49 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.Signature;
-import android.util.Log;
-public final class vc5 {
-    public static vc5 b;
-    public final Context a;
+import android.view.View;
+public final class vc5 implements View.OnClickListener {
+    public final byte a;
+    public final fd5 b;
 
-    public vc5(Context context) {
-        this.a = context.getApplicationContext();
+    public vc5(fd5 fd5Var, byte b) {
+        this.a = b;
+        this.b = fd5Var;
     }
 
-    public static vc5 a(Context context) {
-        vc5 vc5Var;
-        g4h.h(context);
-        synchronized (vc5.class) {
-            vc5Var = b;
-            if (vc5Var == null) {
-                ahh.a(context);
-                vc5Var = new vc5(context);
-                b = vc5Var;
-            }
-        }
-        return vc5Var;
-    }
-
-    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vc5.b(android.content.pm.PackageInfo, boolean):boolean");
-    }
-
-    public static qyg c(PackageInfo packageInfo, qyg... qygVarArr) {
-        Signature[] signatureArr = packageInfo.signatures;
-        if (signatureArr != null) {
-            if (signatureArr.length != 1) {
-                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
-                return null;
-            }
-            x3h x3hVar = new x3h(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < qygVarArr.length; i++) {
-                if (qygVarArr[i].equals(x3hVar)) {
-                    return qygVarArr[i];
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        fd5 fd5Var = this.b;
+        switch (b) {
+            case 0:
+                if (!fd5Var.a() && !fd5Var.d) {
+                    fd5Var.d = false;
+                    if (!fd5Var.f) {
+                        fd5Var.f = true;
+                        fd5Var.b.c();
+                    }
+                    if (!fd5Var.e) {
+                        fd5Var.a.dismiss();
+                        return;
+                    }
+                    return;
                 }
-            }
+                return;
+            default:
+                if (!fd5Var.a() && !fd5Var.d) {
+                    fd5Var.d = false;
+                    if (!fd5Var.f) {
+                        fd5Var.f = true;
+                        fd5Var.b.c();
+                    }
+                    if (!fd5Var.e) {
+                        fd5Var.a.dismiss();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return null;
     }
 }

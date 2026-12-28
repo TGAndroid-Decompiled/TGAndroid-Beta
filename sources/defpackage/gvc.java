@@ -2,25 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gvc extends TLMethod {
-    public boolean offline;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class gvc extends zsc {
+    public int msg_id;
+    public cic peer;
 
     @Override
     public final String getName() {
-        return "account.updateStatus";
+        return "updateGeoLiveViewed";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1713919532);
-        outputSerializedData.writeBool(this.offline);
+        outputSerializedData.writeInt32(-2027964103);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

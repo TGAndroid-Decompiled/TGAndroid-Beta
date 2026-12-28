@@ -1,59 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class d98 implements Runnable {
-    public final uab H;
-    public final Context a;
-    public final int b;
-    public final TL_stars.TL_starGiftUnique c;
-    public final long d;
-    public final krd e;
-    public final qhe f;
-    public final x51 h;
-    public final long n;
-    public final TLRPC.TL_textWithEntities r;
-    public final boolean s;
-    public final Runnable w;
-    public final Runnable x;
-    public final d99 y;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class d98 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final u98 c;
 
-    public d98(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, krd krdVar, qhe qheVar, x51 x51Var, long j2, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, Runnable runnable, Runnable runnable2, d99 d99Var, uab uabVar) {
-        this.a = context;
-        this.b = i;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.e = krdVar;
-        this.f = qheVar;
-        this.h = x51Var;
-        this.n = j2;
-        this.r = tL_textWithEntities;
-        this.s = z;
-        this.w = runnable;
-        this.x = runnable2;
-        this.y = d99Var;
-        this.H = uabVar;
+    public d98(u98 u98Var, boolean z, byte b) {
+        this.a = b;
+        this.c = u98Var;
+        this.b = z;
     }
 
     @Override
-    public final void run() {
-        Context context = this.a;
-        int i = this.b;
-        long j = this.n;
-        TLRPC.TL_textWithEntities tL_textWithEntities = this.r;
-        boolean z = this.s;
-        krd krdVar = this.e;
-        qhe qheVar = this.f;
-        x51 x51Var = this.h;
-        l98 l98Var = new l98(context, i, j, tL_textWithEntities, z, krdVar, qheVar, x51Var, this.w, this.x, this.y, this.H);
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        Boolean valueOf = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
-        qheVar.a(Boolean.TRUE);
-        ?? tLMethod = new TLMethod();
-        tLMethod.slug = tL_starGiftUnique.slug;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new gd5(qheVar, i, context, krdVar, x51Var, valueOf, this.d, l98Var));
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        u98 u98Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = u98Var.Q;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    u98Var.Q = null;
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = u98Var.Q;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    u98Var.Q = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        u98 u98Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = u98Var.Q;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        u98Var.R.setVisibility(4);
+                        return;
+                    } else {
+                        u98Var.P.getContentView().setVisibility(4);
+                        return;
+                    }
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = u98Var.Q;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        u98Var.T.setVisibility(4);
+                        return;
+                    } else {
+                        u98Var.S.setVisibility(4);
+                        return;
+                    }
+                }
+                return;
+        }
     }
 }

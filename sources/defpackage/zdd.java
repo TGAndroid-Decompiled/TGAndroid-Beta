@@ -1,40 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class zdd extends TLMethod {
-    public long hash;
-
+import org.telegram.tgnet.Vector;
+public final class zdd extends xdd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1359565892) {
-            if (i != -617358640) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.auctions = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject = tLObject2;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-9);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.posts_between = inputSerializedData.readInt32(z);
         }
-        return (joc) TLObject.TLdeserialize("payments.StarGiftActiveAuctions", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "payments.getStarGiftActiveAuctions";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1513074355);
-        outputSerializedData.writeInt64(this.hash);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.start_delay = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.between_delay = inputSerializedData.readInt32(z);
+        }
+        this.messages = Vector.deserialize(inputSerializedData, new ncd((byte) 5), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 }

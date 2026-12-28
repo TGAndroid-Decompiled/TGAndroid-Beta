@@ -1,200 +1,182 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
-public final class q8f extends Layout {
-    public final p8f a;
+import android.animation.AnimatorSet;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.widget.FrameLayout;
+import java.lang.ref.WeakReference;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.security.MessageDigest;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class q8f implements c44 {
+    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
+    public boolean a;
+    public int b;
+    public Object c;
 
-    public q8f(p8f p8fVar) {
-        super(p8fVar.a, r8f.b, Math.max(1, p8fVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
-        this.a = p8fVar;
+    public q8f(MessageDigest messageDigest, int i) {
+        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
+        this.c = messageDigest;
+        this.b = i;
     }
 
-    @Override
-    public final int getBottomPadding() {
-        return 0;
+    public static long b(int i, boolean z, byte[] bArr) {
+        long j = bArr[0] & 255;
+        if (z) {
+            j &= ~d[i - 1];
+        }
+        for (int i2 = 1; i2 < i; i2++) {
+            j = (j << 8) | (bArr[i2] & 255);
+        }
+        return j;
     }
 
-    @Override
-    public final int getEllipsisCount(int i) {
-        return 0;
-    }
-
-    @Override
-    public final int getEllipsisStart(int i) {
-        return 0;
-    }
-
-    @Override
-    public final boolean getLineContainsTab(int i) {
+    public final boolean a() {
+        l54 l54Var;
+        uy1 uy1Var;
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        if (chatActivityEnterView.p4) {
+            if ((chatActivityEnterView.r4 || (uy1Var = chatActivityEnterView.I0) == null || uy1Var.length() <= 0) && (l54Var = chatActivityEnterView.Y0.C0) != null && l54Var.b() > 0 && !chatActivityEnterView.c4) {
+                return true;
+            }
+            return false;
+        }
         return false;
     }
 
-    @Override
-    public final int getLineCount() {
-        return this.a.g.length;
-    }
-
-    @Override
-    public final int getLineDescent(int i) {
-        return 0;
-    }
-
-    @Override
-    public final Layout.Directions getLineDirections(int i) {
-        return null;
-    }
-
-    @Override
-    public final int getLineForOffset(int i) {
-        int i2 = 0;
-        while (true) {
-            p8f p8fVar = this.a;
-            float[][] fArr = p8fVar.g;
-            if (i2 < fArr.length) {
-                int i3 = i2 + 1;
-                if (i < p8fVar.e[i3]) {
-                    return i2;
-                }
-                i2 = i3;
+    public final boolean c(Bitmap bitmap) {
+        Bitmap bitmap2;
+        int i;
+        if (this.a) {
+            WeakReference weakReference = (WeakReference) this.c;
+            if (weakReference != null) {
+                bitmap2 = (Bitmap) weakReference.get();
             } else {
-                return fArr.length - 1;
+                bitmap2 = null;
             }
-        }
-    }
-
-    @Override
-    public final float getLineLeft(int i) {
-        float[][] fArr = this.a.g;
-        return fArr[Math.max(0, Math.min(i, fArr.length - 1))][0];
-    }
-
-    @Override
-    public final float getLineMax(int i) {
-        return getLineRight(i);
-    }
-
-    @Override
-    public final float getLineRight(int i) {
-        float[][] fArr = this.a.g;
-        float[] fArr2 = fArr[Math.max(0, Math.min(i, fArr.length - 1))];
-        return fArr2[fArr2.length - 1];
-    }
-
-    @Override
-    public final int getLineStart(int i) {
-        p8f p8fVar = this.a;
-        return p8fVar.e[Math.max(0, Math.min(i, p8fVar.g.length))];
-    }
-
-    @Override
-    public final int getLineTop(int i) {
-        p8f p8fVar = this.a;
-        return p8fVar.f[Math.max(0, Math.min(i, p8fVar.g.length))];
-    }
-
-    @Override
-    public final float getLineWidth(int i) {
-        return getLineRight(i) - getLineLeft(i);
-    }
-
-    @Override
-    public final int getOffsetForHorizontal(int i, float f) {
-        float[][] fArr;
-        p8f p8fVar = this.a;
-        int max = Math.max(0, Math.min(i, p8fVar.g.length - 1));
-        float[] fArr2 = p8fVar.g[max];
-        int[] iArr = p8fVar.e;
-        int i2 = iArr[max + 1] - iArr[max];
-        int i3 = 0;
-        for (int i4 = 0; i4 <= i2 && i4 < fArr2.length; i4++) {
-            if (i4 < i2) {
-                int i5 = i4 + 1;
-                if (f >= (fArr2[i4] + fArr2[i5]) / 2.0f) {
-                    i3 = i5;
-                }
-            }
-        }
-        if (i3 == i2 && i2 > 0 && max < fArr.length - 1 && Character.isWhitespace(p8fVar.a.charAt((iArr[max] + i2) - 1))) {
-            i3--;
-        }
-        return iArr[max] + i3;
-    }
-
-    @Override
-    public final int getParagraphDirection(int i) {
-        return 1;
-    }
-
-    @Override
-    public final float getPrimaryHorizontal(int i) {
-        int lineForOffset = getLineForOffset(i);
-        p8f p8fVar = this.a;
-        float[] fArr = p8fVar.g[lineForOffset];
-        return fArr[Math.max(0, Math.min(i - p8fVar.e[lineForOffset], fArr.length - 1))];
-    }
-
-    @Override
-    public final float getSecondaryHorizontal(int i) {
-        return getPrimaryHorizontal(i);
-    }
-
-    @Override
-    public final void getSelectionPath(int i, int i2, Path path) {
-        float lineLeft;
-        float lineRight;
-        Path path2;
-        path.reset();
-        if (i != i2) {
-            if (i2 < i) {
-                i2 = i;
-                i = i2;
-            }
-            int lineForOffset = getLineForOffset(i);
-            int lineForOffset2 = getLineForOffset(i2);
-            int i3 = lineForOffset;
-            while (i3 <= lineForOffset2) {
-                if (i3 == lineForOffset) {
-                    lineLeft = getPrimaryHorizontal(i);
+            if (bitmap2 == bitmap) {
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    i = bitmap.getGenerationId();
                 } else {
-                    lineLeft = getLineLeft(i3);
+                    i = 0;
                 }
-                float f = lineLeft;
-                if (i3 == lineForOffset2) {
-                    lineRight = getPrimaryHorizontal(i2);
+                if (i == this.b) {
+                    return false;
+                }
+                return true;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public final void d() {
+        int i;
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        zua zuaVar = chatActivityEnterView.e2;
+        if (a()) {
+            AnimatorSet animatorSet = chatActivityEnterView.t4;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            chatActivityEnterView.w4 = true;
+            this.a = chatActivityEnterView.r4;
+            chatActivityEnterView.r4 = true;
+            yv7.e().k(yv7.l1, 1);
+            int height = ((((zuaVar.getHeight() - nm.m) - nm.n) - nm.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
+            chatActivityEnterView.v4 = height;
+            if (chatActivityEnterView.J2 == 2) {
+                int M = nm.M(175.0f);
+                Point point = nm.q;
+                if (point.x > point.y) {
+                    i = chatActivityEnterView.q3;
                 } else {
-                    lineRight = getLineRight(i3);
+                    i = chatActivityEnterView.p3;
                 }
-                float f2 = lineRight;
-                if (f2 > f) {
-                    path2 = path;
-                    path2.addRect(f, getLineTop(i3), f2, getLineTop(i3 + 1), Path.Direction.CW);
-                } else {
-                    path2 = path;
-                }
-                i3++;
-                path = path2;
+                chatActivityEnterView.v4 = Math.min(height, M + i);
+            }
+            if (chatActivityEnterView.d9 == null) {
+                chatActivityEnterView.Y0.getLayoutParams().height = chatActivityEnterView.v4;
+            }
+            chatActivityEnterView.Y0.setLayerType(2, null);
+            zuaVar.requestLayout();
+            if (chatActivityEnterView.l6) {
+                zuaVar.setForeground(new oc1(chatActivityEnterView));
+            }
+            this.b = (int) chatActivityEnterView.getTranslationY();
+            yz1 yz1Var = chatActivityEnterView.R3;
+            if (yz1Var != null) {
+                yz1Var.B0();
             }
         }
     }
 
-    @Override
-    public final int getTopPadding() {
-        return 0;
+    public final long e(sd3 sd3Var, boolean z, boolean z2, int i) {
+        int i2;
+        byte[] bArr = (byte[]) this.c;
+        if (!this.a) {
+            if (!sd3Var.g(bArr, 0, 1, z)) {
+                return -1L;
+            }
+            int i3 = bArr[0] & 255;
+            int i4 = 0;
+            while (true) {
+                if (i4 < 8) {
+                    if ((d[i4] & i3) != 0) {
+                        i2 = i4 + 1;
+                        break;
+                    }
+                    i4++;
+                } else {
+                    i2 = -1;
+                    break;
+                }
+            }
+            this.b = i2;
+            if (i2 != -1) {
+                this.a = true;
+            } else {
+                vce.b("No valid varint length mask found");
+                return 0L;
+            }
+        }
+        int i5 = this.b;
+        if (i5 > i) {
+            this.a = false;
+            return -2L;
+        }
+        if (i5 != 1) {
+            sd3Var.g(bArr, 1, i5 - 1, false);
+        }
+        this.a = false;
+        return b(this.b, z2, bArr);
     }
 
-    @Override
-    public final boolean isRtlCharAt(int i) {
-        return false;
+    public final void f(Bitmap bitmap) {
+        WeakReference weakReference;
+        int i;
+        if (bitmap != null) {
+            weakReference = new WeakReference(bitmap);
+        } else {
+            weakReference = null;
+        }
+        this.c = weakReference;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            i = bitmap.getGenerationId();
+        } else {
+            i = 0;
+        }
+        this.b = i;
+        this.a = true;
     }
 
-    @Override
-    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
+    public q8f(FrameLayout frameLayout) {
+        this.c = frameLayout;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
+    public q8f() {
+        this.c = new byte[8];
     }
 }

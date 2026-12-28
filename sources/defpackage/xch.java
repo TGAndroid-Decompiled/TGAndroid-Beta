@@ -1,28 +1,23 @@
 package defpackage;
-public final class xch {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final frf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
 
-    public xch(j4h j4hVar) {
-        this.a = j4hVar.a;
-        this.b = j4hVar.b;
-        this.c = j4hVar.c;
-        this.d = j4hVar.d;
-        this.e = (frf) j4hVar.k;
-        this.f = j4hVar.e;
-        this.g = j4hVar.f;
-        this.h = j4hVar.g;
-        this.i = j4hVar.h;
-        this.j = j4hVar.i;
-        this.k = j4hVar.j;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class xch extends c4 {
+    public static final Parcelable.Creator<xch> CREATOR = new u0h((byte) 17);
+    public final int a;
+    public final nrg b;
+
+    public xch(int i, nrg nrgVar) {
+        this.a = i;
+        this.b = nrgVar;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.k(parcel, 3, this.b, i);
+        wwh.s(parcel, r);
     }
 }

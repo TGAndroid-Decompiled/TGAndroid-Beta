@@ -1,46 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class w61 extends FrameLayout {
-    public int a;
-    public final Rect b;
-    public final go c;
-    public final a71 d;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class w61 extends z28 implements Serializable {
+    public final gx4 a;
+    public final z28 b;
 
-    public w61(a71 a71Var, Context context) {
-        super(context);
-        this.d = a71Var;
-        this.a = -1;
-        this.b = new Rect();
-        this.c = new go(220L, this, d93.h);
+    public w61(gx4 gx4Var, z28 z28Var) {
+        this.a = gx4Var;
+        this.b = z28Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float width = getWidth() / 2.0f;
-        a71 a71Var = this.d;
-        float f = this.c.f(false, a71Var.n.getWidth()) / 2.0f;
-        float y = a71Var.n.getY();
-        float scaleY = 1.0f - a71Var.n.getScaleY();
-        Rect rect = this.b;
-        rect.set((int) (width - (a71Var.n.getScaleX() * f)), (int) ((scaleY * a71Var.n.getHeight()) + y), (int) ((a71Var.n.getScaleX() * f) + width), (int) (a71Var.n.getY() + a71Var.n.getHeight()));
-        a71Var.r.setBounds(rect);
-        a71Var.r.draw(canvas);
-        return super.drawChild(canvas, view, j);
+    public final int compare(Object obj, Object obj2) {
+        gx4 gx4Var = this.a;
+        return this.b.compare(gx4Var.apply(obj), gx4Var.apply(obj2));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        a71 a71Var = this.d;
-        a71Var.n.measure(i, i2);
-        invalidate();
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, an.M(36.0f) + a71Var.n.getMeasuredHeight()), 1073741824));
-        if (this.a < 0) {
-            this.a = getMeasuredHeight();
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof w61) {
+                w61 w61Var = (w61) obj;
+                if (this.a.equals(w61Var.a) && this.b.equals(w61Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return this.b + ".onResultOf(" + this.a + ")";
     }
 }

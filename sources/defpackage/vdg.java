@@ -1,17 +1,10 @@
 package defpackage;
-public final class vdg implements t68 {
-    public static final vdg a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
-    }
+import java.util.ArrayList;
+public interface vdg {
+    ArrayList e(zw5 zw5Var);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void zzb();
+
+    void zzc();
 }

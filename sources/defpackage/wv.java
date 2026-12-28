@@ -1,7 +1,16 @@
 package defpackage;
-public final class wv extends v6b {
+
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.l;
+public final class wv extends View {
     @Override
-    public final int p() {
-        return -1;
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(0.0f, 0.0f, getMeasuredWidth(), 0.0f, l.w1);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(4.0f) + 1);
     }
 }

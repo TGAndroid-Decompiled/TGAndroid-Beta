@@ -1,72 +1,65 @@
 package defpackage;
 
-import android.credentials.CreateCredentialException;
-import android.credentials.CreateCredentialResponse;
-import android.credentials.Credential;
-import android.credentials.GetCredentialException;
-import android.credentials.GetCredentialResponse;
-import android.os.Bundle;
-import android.os.OutcomeReceiver;
-import android.util.Log;
-public final class q73 implements OutcomeReceiver {
-    public final byte a = 1;
-    public final a73 b;
+import java.io.Serializable;
+public abstract class q73 implements Comparable, Serializable {
+    public final Comparable a;
 
-    public q73(a73 a73Var, r73 r73Var) {
-        this.b = a73Var;
+    public q73(Comparable comparable) {
+        this.a = comparable;
     }
 
-    public final void onError(Throwable th) {
-        byte b = this.a;
-        a73 a73Var = this.b;
-        switch (b) {
-            case 0:
-                CreateCredentialException createCredentialException = (CreateCredentialException) th;
-                createCredentialException.getClass();
-                Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
-                String type = createCredentialException.getType();
-                type.getClass();
-                ((kb5) a73Var).v(zlg.a(createCredentialException.getMessage(), type));
-                return;
-            default:
-                GetCredentialException getCredentialException = (GetCredentialException) th;
-                getCredentialException.getClass();
-                Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
-                String type2 = getCredentialException.getType();
-                type2.getClass();
-                a73Var.v(zlg.b(getCredentialException.getMessage(), type2));
-                return;
+    @Override
+    public int compareTo(q73 q73Var) {
+        if (q73Var == o73.d) {
+            return 1;
         }
-    }
-
-    public final void onResult(Object obj) {
-        byte b = this.a;
-        a73 a73Var = this.b;
-        switch (b) {
-            case 0:
-                CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) obj;
-                createCredentialResponse.getClass();
-                Log.i("CredManProvService", "Create Result returned from framework: ");
-                Bundle data = createCredentialResponse.getData();
-                data.getClass();
-                ((kb5) a73Var).onResult(qng.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
-                return;
-            default:
-                GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
-                getCredentialResponse.getClass();
-                Log.i("CredManProvService", "GetCredentialResponse returned from framework");
-                Credential credential = getCredentialResponse.getCredential();
-                credential.getClass();
-                String type = credential.getType();
-                type.getClass();
-                Bundle data2 = credential.getData();
-                data2.getClass();
-                a73Var.onResult(new u45(oog.a(type, data2)));
-                return;
+        if (q73Var == o73.c) {
+            return -1;
         }
+        Comparable comparable = q73Var.a;
+        int i = ab9.c;
+        int compareTo = this.a.compareTo(comparable);
+        if (compareTo != 0) {
+            return compareTo;
+        }
+        return Boolean.compare(this instanceof p73, q73Var instanceof p73);
     }
 
-    public q73(kb5 kb5Var, l63 l63Var, r73 r73Var) {
-        this.b = kb5Var;
+    public void b(StringBuilder sb) {
+        sb.append('(');
+        sb.append(this.a);
+    }
+
+    public void c(StringBuilder sb) {
+        sb.append(this.a);
+        sb.append(']');
+    }
+
+    public Comparable d() {
+        return this.a;
+    }
+
+    public boolean e(Comparable comparable) {
+        int i = ab9.c;
+        if (this.a.compareTo(comparable) < 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof q73) {
+            try {
+                if (compareTo((q73) obj) == 0) {
+                    return true;
+                }
+            } catch (ClassCastException unused) {
+            }
+        }
+        return false;
+    }
+
+    public int hashCode() {
+        return ~this.a.hashCode();
     }
 }

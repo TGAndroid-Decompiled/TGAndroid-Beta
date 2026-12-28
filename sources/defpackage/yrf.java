@@ -1,26 +1,26 @@
 package defpackage;
-public final class yrf extends lof {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public yrf(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class yrf extends FrameLayout {
+    public final asf a;
+
+    public yrf(asf asfVar, Context context) {
+        super(context);
+        this.a = asfVar;
     }
 
     @Override
-    public final Object get(int i) {
-        nih.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        prf prfVar = this.a.j;
+        prfVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (prfVar.d()) {
+            postInvalidateOnAnimation();
+        }
     }
 }

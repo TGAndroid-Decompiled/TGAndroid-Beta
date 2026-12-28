@@ -1,78 +1,33 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
-public final class t0c extends BroadcastReceiver {
-    public final byte a = 0;
-    public Context b;
-    public Object c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class t0c extends TLObject {
+    public double _long;
+    public long access_hash;
+    public int accuracy_radius;
+    public double lat;
 
-    public t0c(hch hchVar) {
-        this.c = hchVar;
-    }
-
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
-        gu0 gu0Var = (gu0) this.c;
-        if (gu0Var != null) {
-            Context context = ((FirebaseMessaging) gu0Var.d).b;
-            this.b = context;
-            context.registerReceiver(this, intentFilter);
-        }
-    }
-
-    public final synchronized void b() {
-        Context context = this.b;
-        if (context != null) {
-            context.unregisterReceiver(this);
-        }
-        this.b = null;
-    }
-
-    @Override
-    public final void onReceive(Context context, Intent intent) {
-        String str = null;
-        switch (this.a) {
-            case 0:
-                gu0 gu0Var = (gu0) this.c;
-                if (gu0Var != null && gu0Var.a()) {
-                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-                    }
-                    gu0 gu0Var2 = (gu0) this.c;
-                    Object obj = gu0Var2.d;
-                    FirebaseMessaging.b(gu0Var2, 0L);
-                    Context context2 = this.b;
-                    if (context2 != null) {
-                        context2.unregisterReceiver(this);
-                    }
-                    this.c = null;
-                    return;
-                }
-                return;
+    public static t0c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1297942941:
+                tLObject = new TLObject();
+                break;
+            case 43446532:
+                tLObject = new TLObject();
+                break;
+            case 286776671:
+                tLObject = new TLObject();
+                break;
+            case 541710092:
+                tLObject = new TLRPC.TL_geoPoint_layer81();
+                break;
             default:
-                Uri data = intent.getData();
-                if (data != null) {
-                    str = data.getSchemeSpecificPart();
-                }
-                if ("com.google.android.gms".equals(str)) {
-                    ((hch) this.c).a();
-                    b();
-                    return;
-                }
-                return;
+                tLObject = null;
+                break;
         }
-    }
-
-    public t0c() {
+        return (t0c) TLObject.TLdeserialize("GeoPoint", tLObject, inputSerializedData, i, z);
     }
 }

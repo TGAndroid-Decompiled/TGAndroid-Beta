@@ -1,240 +1,138 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-public final class un1 {
-    public gi0 a;
-    public float b;
-    public boolean c;
-    public float d;
-    public float e;
-    public long f;
-    public ValueAnimator g;
-    public Rect h;
-    public Rect i;
-    public Rect j;
-    public float k;
-    public float l;
-    public float m;
-    public sn1[] n;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class un1 implements cc9 {
+    public final byte a;
+    public final yv1 b;
+    public final boolean c;
+    public final xa7 d;
 
-    public final boolean a(int i, int i2, int i3) {
-        sn1 sn1Var;
-        Rect rect = this.i;
-        Rect rect2 = this.h;
-        sn1[] sn1VarArr = this.n;
-        if (i3 == 0) {
-            if (rect2.contains(i, i2)) {
-                sn1 sn1Var2 = sn1VarArr[0];
-                if (sn1Var2 != null) {
-                    sn1VarArr[1] = sn1Var2;
-                }
-                sn1 sn1Var3 = new sn1(this, 1);
-                sn1VarArr[0] = sn1Var3;
-                sn1Var3.c = this.k;
-                sn1Var3.b = i;
-                sn1Var3.a();
-                ValueAnimator valueAnimator = this.g;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    return true;
-                }
-            } else if (rect.contains(i, i2)) {
-                sn1 sn1Var4 = sn1VarArr[0];
-                if (sn1Var4 != null) {
-                    sn1VarArr[1] = sn1Var4;
-                }
-                sn1 sn1Var5 = new sn1(this, 2);
-                sn1VarArr[0] = sn1Var5;
-                sn1Var5.d = this.l;
-                sn1Var5.b = i;
-                sn1Var5.a();
-                ValueAnimator valueAnimator2 = this.g;
-                if (valueAnimator2 != null) {
-                    valueAnimator2.cancel();
-                    return true;
-                }
-            } else if (this.j.contains(i, i2)) {
-                sn1 sn1Var6 = new sn1(this, 4);
-                sn1VarArr[0] = sn1Var6;
-                sn1Var6.d = this.l;
-                sn1Var6.c = this.k;
-                sn1Var6.b = i;
-                sn1Var6.a();
-                ValueAnimator valueAnimator3 = this.g;
-                if (valueAnimator3 != null) {
-                    valueAnimator3.cancel();
-                    return true;
-                }
-            } else {
-                if (i2 < rect2.bottom && i2 > rect2.top) {
-                    this.c = true;
-                    this.d = i;
-                    this.e = i2;
-                    this.f = System.currentTimeMillis();
-                    ValueAnimator valueAnimator4 = this.g;
-                    if (valueAnimator4 != null) {
-                        if (valueAnimator4.isRunning()) {
-                            this.a.a(this.k, this.l, true);
-                        }
-                        this.g.cancel();
-                        return true;
-                    }
-                }
-                return false;
-            }
-            return true;
-        }
-        if (i3 == 1 && (sn1Var = sn1VarArr[0]) != null && sn1Var.a != 4) {
-            if (rect2.contains(i, i2) && sn1VarArr[0].a != 1) {
-                sn1 sn1Var7 = new sn1(this, 1);
-                sn1VarArr[1] = sn1Var7;
-                sn1Var7.c = this.k;
-                sn1Var7.b = i;
-                sn1Var7.a();
-                ValueAnimator valueAnimator5 = this.g;
-                if (valueAnimator5 != null) {
-                    valueAnimator5.cancel();
-                    return true;
-                }
-            } else if (rect.contains(i, i2) && sn1VarArr[0].a != 2) {
-                sn1 sn1Var8 = new sn1(this, 2);
-                sn1VarArr[1] = sn1Var8;
-                sn1Var8.d = this.l;
-                sn1Var8.b = i;
-                sn1Var8.a();
-                ValueAnimator valueAnimator6 = this.g;
-                if (valueAnimator6 != null) {
-                    valueAnimator6.cancel();
-                }
-            }
-            return true;
-        }
-        return false;
+    public un1(yv1 yv1Var, boolean z, xa7 xa7Var, byte b) {
+        this.a = b;
+        this.b = yv1Var;
+        this.c = z;
+        this.d = xa7Var;
     }
 
-    public final boolean b(int i, int i2) {
-        sn1 sn1Var;
-        boolean z;
-        if (this.c || (sn1Var = this.n[i2]) == null) {
-            return false;
-        }
-        byte b = sn1Var.a;
-        float f = sn1Var.c;
-        float f2 = sn1Var.d;
-        int i3 = sn1Var.b;
-        if (b == 1) {
-            float f3 = f - ((i3 - i) / this.b);
-            this.k = f3;
-            if (f3 < 0.0f) {
-                this.k = 0.0f;
-                f3 = 0.0f;
-            }
-            float f4 = this.l;
-            float f5 = this.m;
-            if (f4 - f3 < f5) {
-                this.k = f4 - f5;
-            }
-            z = true;
-        } else {
-            z = false;
-        }
-        if (b == 2) {
-            float f6 = f2 - ((i3 - i) / this.b);
-            this.l = f6;
-            if (f6 > 1.0f) {
-                this.l = 1.0f;
-                f6 = 1.0f;
-            }
-            float f7 = this.k;
-            float f8 = this.m;
-            if (f6 - f7 < f8) {
-                this.l = f7 + f8;
-            }
-            z = true;
-        }
-        if (b == 4) {
-            float f9 = (i3 - i) / this.b;
-            float f10 = f - f9;
-            this.k = f10;
-            float f11 = f2 - f9;
-            this.l = f11;
-            if (f10 < 0.0f) {
-                this.k = 0.0f;
-                f11 = f2 - f;
-                this.l = f11;
-            }
-            if (f11 > 1.0f) {
-                this.l = 1.0f;
-                this.k = 1.0f - (f2 - f);
-            }
-            z = true;
-        }
-        if (z) {
-            this.a.A(true, false, false);
-        }
-        return true;
-    }
-
-    public final boolean c(int i, MotionEvent motionEvent) {
-        ValueAnimator valueAnimator;
-        ValueAnimator valueAnimator2;
-        float f;
-        float f2;
-        sn1[] sn1VarArr = this.n;
-        if (i == 0) {
-            if (this.c) {
-                this.c = false;
-                float x = this.d - motionEvent.getX();
-                float y = this.e - motionEvent.getY();
-                if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.f < 300) {
-                    if (Math.sqrt((y * y) + (x * x)) < an.M(10.0f)) {
-                        float f3 = (this.d - gi0.o1) / this.b;
-                        float f4 = this.l;
-                        float f5 = this.k;
-                        float f6 = f4 - f5;
-                        float f7 = f6 / 2.0f;
-                        float f8 = f3 - f7;
-                        float f9 = f3 + f7;
-                        if (f8 < 0.0f) {
-                            f = f6;
-                            f2 = 0.0f;
-                        } else {
-                            if (f9 > 1.0f) {
-                                f8 = 1.0f - f6;
-                                f = 1.0f;
-                            } else {
-                                f = f9;
+    @Override
+    public final void e(long j, kfc kfcVar) {
+        byte b = this.a;
+        xa7 xa7Var = this.d;
+        boolean z = this.c;
+        switch (b) {
+            case 0:
+                final yv1 yv1Var = this.b;
+                yv1Var.getClass();
+                if (kfcVar != null && kfcVar.reaction != null && j != yv1Var.getUserConfig().e() && z) {
+                    final ArrayList arrayList = new ArrayList(1);
+                    arrayList.add(xa7Var);
+                    TLObject f2 = yv1Var.getMessagesController().f2(j);
+                    final ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(f2);
+                    final TLRPC.ChannelParticipant[] channelParticipantArr = new TLRPC.ChannelParticipant[1];
+                    ?? tLMethod = new TLMethod();
+                    tLMethod.channel = gj7.k1(yv1Var.e);
+                    tLMethod.participant = gj7.r1(f2);
+                    yv1Var.getConnectionsManager().sendRequestTyped(tLMethod, new lc((byte) 0), new w7f() {
+                        @Override
+                        public final void a(Object obj, Object obj2) {
+                            switch (r5) {
+                                case 0:
+                                    k6d k6dVar = (k6d) obj;
+                                    TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                                    yv1 yv1Var2 = yv1Var;
+                                    TLRPC.ChannelParticipant[] channelParticipantArr2 = channelParticipantArr;
+                                    if (k6dVar != null) {
+                                        yv1Var2.getMessagesController().q4(k6dVar.users, false);
+                                        yv1Var2.getMessagesController().j4(k6dVar.chats, false);
+                                        channelParticipantArr2[0] = k6dVar.participant;
+                                    } else {
+                                        yv1Var2.getClass();
+                                    }
+                                    int i = yv1Var2.k4;
+                                    sd sdVar = new sd((byte) 10);
+                                    new xh3(yv1Var2, yv1Var2.e, arrayList, arrayList2, channelParticipantArr2, yv1Var2.i7, (int) yv1Var2.b(), i, true, sdVar).show();
+                                    return;
+                                default:
+                                    k6d k6dVar2 = (k6d) obj;
+                                    TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                                    yv1 yv1Var3 = yv1Var;
+                                    TLRPC.ChannelParticipant[] channelParticipantArr3 = channelParticipantArr;
+                                    if (k6dVar2 != null) {
+                                        yv1Var3.getMessagesController().q4(k6dVar2.users, false);
+                                        yv1Var3.getMessagesController().j4(k6dVar2.chats, false);
+                                        channelParticipantArr3[0] = k6dVar2.participant;
+                                    }
+                                    int i2 = yv1Var3.k4;
+                                    sd sdVar2 = new sd((byte) 10);
+                                    new xh3(yv1Var3, yv1Var3.e, arrayList, arrayList2, channelParticipantArr3, yv1Var3.i7, (int) yv1Var3.b(), i2, true, sdVar2).show();
+                                    return;
                             }
-                            f2 = f8;
                         }
-                        this.g = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        this.a.a(f2, f, true);
-                        this.g.addUpdateListener(new tn(this, f5, f2, f4, f, (byte) 1));
-                        this.g.setInterpolator(gi0.G1);
-                        this.g.start();
-                    }
+                    });
+                    yv1Var.T5(true);
+                    return;
                 }
-                return true;
-            }
-            sn1 sn1Var = sn1VarArr[0];
-            if (sn1Var != null && (valueAnimator2 = sn1Var.e) != null) {
-                valueAnimator2.cancel();
-            }
-            sn1VarArr[0] = null;
-            sn1 sn1Var2 = sn1VarArr[1];
-            if (sn1Var2 != null) {
-                sn1VarArr[0] = sn1Var2;
-                sn1VarArr[1] = null;
-            }
-            return false;
+                return;
+            default:
+                if (kfcVar != null && kfcVar.reaction != null) {
+                    final yv1 yv1Var2 = this.b;
+                    if (j != yv1Var2.getUserConfig().e() && z) {
+                        final ArrayList arrayList3 = new ArrayList(1);
+                        arrayList3.add(xa7Var);
+                        TLObject f22 = yv1Var2.getMessagesController().f2(j);
+                        final ArrayList arrayList4 = new ArrayList(1);
+                        arrayList4.add(f22);
+                        final TLRPC.ChannelParticipant[] channelParticipantArr2 = new TLRPC.ChannelParticipant[1];
+                        ?? tLMethod2 = new TLMethod();
+                        tLMethod2.channel = gj7.k1(yv1Var2.e);
+                        tLMethod2.participant = gj7.r1(f22);
+                        yv1Var2.getConnectionsManager().sendRequestTyped(tLMethod2, new lc((byte) 0), new w7f() {
+                            @Override
+                            public final void a(Object obj, Object obj2) {
+                                switch (r5) {
+                                    case 0:
+                                        k6d k6dVar = (k6d) obj;
+                                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                                        yv1 yv1Var22 = yv1Var2;
+                                        TLRPC.ChannelParticipant[] channelParticipantArr22 = channelParticipantArr2;
+                                        if (k6dVar != null) {
+                                            yv1Var22.getMessagesController().q4(k6dVar.users, false);
+                                            yv1Var22.getMessagesController().j4(k6dVar.chats, false);
+                                            channelParticipantArr22[0] = k6dVar.participant;
+                                        } else {
+                                            yv1Var22.getClass();
+                                        }
+                                        int i = yv1Var22.k4;
+                                        sd sdVar = new sd((byte) 10);
+                                        new xh3(yv1Var22, yv1Var22.e, arrayList3, arrayList4, channelParticipantArr22, yv1Var22.i7, (int) yv1Var22.b(), i, true, sdVar).show();
+                                        return;
+                                    default:
+                                        k6d k6dVar2 = (k6d) obj;
+                                        TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                                        yv1 yv1Var3 = yv1Var2;
+                                        TLRPC.ChannelParticipant[] channelParticipantArr3 = channelParticipantArr2;
+                                        if (k6dVar2 != null) {
+                                            yv1Var3.getMessagesController().q4(k6dVar2.users, false);
+                                            yv1Var3.getMessagesController().j4(k6dVar2.chats, false);
+                                            channelParticipantArr3[0] = k6dVar2.participant;
+                                        }
+                                        int i2 = yv1Var3.k4;
+                                        sd sdVar2 = new sd((byte) 10);
+                                        new xh3(yv1Var3, yv1Var3.e, arrayList3, arrayList4, channelParticipantArr3, yv1Var3.i7, (int) yv1Var3.b(), i2, true, sdVar2).show();
+                                        return;
+                                }
+                            }
+                        });
+                        yv1Var2.T5(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        sn1 sn1Var3 = sn1VarArr[1];
-        if (sn1Var3 != null && (valueAnimator = sn1Var3.e) != null) {
-            valueAnimator.cancel();
-        }
-        sn1VarArr[1] = null;
-        return false;
     }
 }

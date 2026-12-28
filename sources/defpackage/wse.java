@@ -1,22 +1,18 @@
 package defpackage;
-
-import android.content.Context;
-public final class wse extends rqd {
-    public final xse P;
-
-    public wse(xse xseVar, Context context) {
-        super(context);
-        this.P = xseVar;
-    }
+public final class wse extends zua {
+    public boolean a0;
 
     @Override
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.P.b();
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+    public final void onMeasure(int i, int i2) {
+        J();
+        if (getKeyboardHeight() == 0 && !this.a0) {
+            int i3 = gj7.f1().getInt("kbd_height", nm.M(200.0f));
+            this.f = i3;
+            setPadding(0, 0, 0, i3);
+        } else {
+            this.a0 = true;
+            setPadding(0, 0, 0, 0);
+        }
+        super.onMeasure(i, i2);
     }
 }

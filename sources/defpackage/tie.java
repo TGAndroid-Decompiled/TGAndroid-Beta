@@ -1,4 +1,8 @@
 package defpackage;
-public abstract class tie extends hv9 {
-    public static final int a = 0;
+
+import java.util.HashSet;
+public interface tie {
+    void addColorKeys(HashSet hashSet);
+
+    void updateColors();
 }

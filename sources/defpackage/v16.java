@@ -1,23 +1,26 @@
 package defpackage;
+public abstract class v16 {
+    public static final Integer a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class v16 extends c4 {
-    public static final Parcelable.Creator<v16> CREATOR = new mag((byte) 0);
-
-    public final boolean equals(Object obj) {
-        if (this == obj || (obj instanceof v16)) {
-            return true;
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        g6h.s(parcel, g6h.r(parcel, 20293));
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

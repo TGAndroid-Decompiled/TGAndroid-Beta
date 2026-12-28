@@ -2,32 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class u0d extends TLMethod {
-    public TLRPC.InputChannel community;
-    private int flags;
-    public TLRPC.InputPeer peer;
-    public boolean reject;
-
+public final class u0d extends n0d {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    public final String getName() {
+        return "userStatusOnline";
     }
 
     @Override
-    public final String getName() {
-        return "communities.togglePeerLinkRequestApproval";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.expires = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1937630808);
-        int flag = TLObject.setFlag(this.flags, 1, this.reject);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.community.serializeToStream(outputSerializedData);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-306628279);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

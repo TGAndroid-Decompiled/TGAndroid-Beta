@@ -1,4 +1,4 @@
 package defpackage;
 public interface fz4 {
-    void a();
+    boolean b(uu6 uu6Var);
 }

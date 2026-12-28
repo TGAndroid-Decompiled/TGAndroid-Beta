@@ -1,124 +1,66 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.GradientDrawable;
-import android.view.View;
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
-public final class c99 extends View implements ha9 {
-    public final float[] H;
-    public boolean I;
-    public float J;
-    public float K;
-    public float[] L;
-    public long M;
-    public float N;
-    public int O;
-    public float P;
-    public int Q;
-    public float R;
-    public int S;
-    public final ProfileActivity T;
-    public final int a;
-    public final Rect b;
-    public final Rect c;
-    public final RectF d;
-    public final GradientDrawable e;
-    public final GradientDrawable f;
-    public final ValueAnimator h;
-    public final float[] n;
-    public final Paint r;
-    public final Paint s;
-    public final Paint w;
-    public final GradientDrawable[] x;
-    public final boolean[] y;
+import java.io.InputStream;
+import java.io.RandomAccessFile;
+public final class c99 extends InputStream {
+    public int a;
+    public int b;
+    public final e99 c;
 
-    public c99(org.telegram.ui.ProfileActivity r7, android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c99.<init>(org.telegram.ui.ProfileActivity, android.content.Context):void");
+    public c99(e99 e99Var, b99 b99Var) {
+        this.c = e99Var;
+        this.a = e99Var.e(b99Var.b + 4);
+        this.b = b99Var.c;
     }
 
     @Override
-    public final void a() {
-        Arrays.fill(this.y, false);
-        postInvalidateOnAnimation();
-    }
-
-    @Override
-    public final void b(boolean z) {
-        this.y[!z ? 1 : 0] = true;
-        postInvalidateOnAnimation();
-    }
-
-    @Override
-    public final void c() {
-        RectF rectF = ProfileActivity.o7;
-        this.T.B4(false);
-    }
-
-    @Override
-    public final void d() {
-        invalidate();
-    }
-
-    public final void e(boolean z, float f) {
-        int i = (int) (255.0f * f);
-        this.e.setAlpha(i);
-        this.f.setAlpha(i);
-        this.r.setAlpha((int) (66.0f * f));
-        this.s.setAlpha((int) (85.0f * f));
-        this.w.setAlpha(i);
-        this.K = f;
-        if (!z) {
-            this.J = f;
-        }
-        invalidate();
-    }
-
-    public final void f(boolean z, float f) {
-        if (z != this.I) {
-            this.I = z;
-            ValueAnimator valueAnimator = this.h;
-            valueAnimator.cancel();
-            float f2 = this.J;
-            float[] fArr = this.n;
-            float W1 = an.W1(f2, fArr);
-            float f3 = 1.0f;
-            if (z) {
-                valueAnimator.setDuration(((1.0f - W1) * 250.0f) / f);
-            } else {
-                valueAnimator.setDuration((250.0f * W1) / f);
+    public final int read(byte[] bArr, int i, int i2) {
+        if (bArr != null) {
+            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
+                int i3 = this.b;
+                if (i3 > 0) {
+                    if (i2 > i3) {
+                        i2 = i3;
+                    }
+                    int i4 = this.a;
+                    e99 e99Var = this.c;
+                    int e = e99Var.e(i4);
+                    int i5 = e + i2;
+                    int i6 = e99Var.b;
+                    RandomAccessFile randomAccessFile = e99Var.a;
+                    if (i5 <= i6) {
+                        randomAccessFile.seek(e);
+                        randomAccessFile.readFully(bArr, i, i2);
+                    } else {
+                        int i7 = i6 - e;
+                        randomAccessFile.seek(e);
+                        randomAccessFile.readFully(bArr, i, i7);
+                        randomAccessFile.seek(16L);
+                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
+                    }
+                    this.a = e99Var.e(this.a + i2);
+                    this.b -= i2;
+                    return i2;
+                }
+                return -1;
             }
-            fArr[0] = W1;
-            if (!z) {
-                f3 = 0.0f;
-            }
-            fArr[1] = f3;
-            valueAnimator.start();
+            throw new ArrayIndexOutOfBoundsException();
         }
+        i1g.h("buffer");
+        return 0;
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c99.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
-        Rect rect = this.b;
-        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
-        Rect rect2 = this.c;
-        rect2.set(0, (int) (i2 - (an.M(72.0f) * 0.5f)), i, i2);
-        this.e.setBounds(0, rect.bottom, i, an.M(16.0f) + currentActionBarHeight);
-        RectF rectF = ProfileActivity.o7;
-        this.f.setBounds(0, ((i2 - this.T.k2()) - an.M(72.0f)) - an.M(24.0f), i, rect2.top);
-        GradientDrawable[] gradientDrawableArr = this.x;
-        int i5 = i / 5;
-        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
-        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
+    public final int read() {
+        e99 e99Var = this.c;
+        RandomAccessFile randomAccessFile = e99Var.a;
+        if (this.b == 0) {
+            return -1;
+        }
+        randomAccessFile.seek(this.a);
+        int read = randomAccessFile.read();
+        this.a = e99Var.e(this.a + 1);
+        this.b--;
+        return read;
     }
 }

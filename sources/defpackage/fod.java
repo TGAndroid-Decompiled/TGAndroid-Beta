@@ -1,18 +1,25 @@
 package defpackage;
-public final class fod extends ew6 {
-    public String g;
 
-    public fod(String str) {
-        this.g = str;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class fod extends TLMethod {
+    public long hash;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return f5d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(wxf wxfVar) {
-        wxfVar.o(this);
+    public final String getName() {
+        return "aicompose.getTones";
     }
 
     @Override
-    public final String f() {
-        return "literal=" + this.g;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1412066815);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

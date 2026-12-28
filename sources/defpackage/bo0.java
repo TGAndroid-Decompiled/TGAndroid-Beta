@@ -1,92 +1,77 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.NinePatchDrawable;
-public final class bo0 extends l1g {
-    public NinePatchDrawable d;
-    public long e;
-    public final eo0 g;
-    public final tyb a = new Object();
-    public final Paint b = new Paint(1);
-    public final Rect c = new Rect();
-    public final Bitmap[] f = new Bitmap[1];
+import android.os.Bundle;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PrivacyControlActivity;
+public final class bo0 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
 
-    public bo0(eo0 eo0Var) {
-        this.g = eo0Var;
+    public bo0(int i, long j, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = j;
     }
 
     @Override
-    public final void b(Canvas canvas, wa5 wa5Var) {
-        int i;
-        wa5 w = eo0.w(wa5Var);
-        eo0 eo0Var = this.g;
-        if (Color.alpha(eo0Var.y) != 255 && (w instanceof bb5)) {
-            i = ((bb5) w).b;
-        } else {
-            i = 0;
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(yv1.qa(i, j));
+                    return;
+                }
+                return;
+            case 1:
+                vfa.B(i).q0(tfa.c("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                return;
+            case 2:
+                try {
+                    SQLitePreparedStatement executeFast = xl7.b0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    executeFast.requery();
+                    executeFast.bindLong(1, j);
+                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return;
+                }
+            default:
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    if (j >= 0) {
+                        T2.presentFragment(new PrivacyControlActivity(10, false));
+                        return;
+                    }
+                    long j2 = -j;
+                    if (pe2.V(gj7.w1(i).O0(Long.valueOf(j2)))) {
+                        T2.presentFragment(new vr8(j2));
+                        return;
+                    }
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", j2);
+                    bundle.putInt("type", 3);
+                    uh2 uh2Var = new uh2(bundle);
+                    uh2Var.J0(gj7.w1(i).P0(j2));
+                    T2.presentFragment(uh2Var);
+                    return;
+                }
+                return;
         }
-        c(canvas, gr2.l(eo0Var.y, i));
     }
 
-    public final void c(Canvas canvas, int i) {
-        long j;
-        int i2;
-        eo0 eo0Var = this.g;
-        do0 do0Var = eo0Var.V;
-        if (Color.alpha(i) == 0 && Color.alpha(eo0Var.x) == 0) {
-            return;
-        }
-        if (do0Var.e()) {
-            float f = eo0Var.c / 255.0f;
-            int q1 = ord.q1(f, i);
-            Paint paint = this.b;
-            paint.setColor(q1);
-            int q12 = ord.q1(f * eo0Var.a0, eo0Var.x);
-            if (Color.alpha(q12) != 0) {
-                paint.setShadowLayer(eo0Var.Y, 0.0f, eo0Var.Z, q12);
-            } else {
-                paint.clearShadowLayer();
-            }
-            canvas.drawPath(do0Var.k, paint);
-            return;
-        }
-        tyb tybVar = this.a;
-        tybVar.a = 0L;
-        tybVar.b = false;
-        tybVar.a(i);
-        tybVar.a(eo0Var.x);
-        for (float f2 : do0Var.b) {
-            tybVar.c(f2);
-        }
-        tybVar.c(eo0Var.Y);
-        tybVar.c(0.0f);
-        tybVar.c(eo0Var.Z);
-        if (tybVar.b) {
-            j = -1;
-        } else {
-            j = tybVar.a;
-        }
-        NinePatchDrawable ninePatchDrawable = this.d;
-        Rect rect = this.c;
-        if (ninePatchDrawable == null || this.e != j) {
-            this.e = j;
-            if (Color.alpha(i) == 255) {
-                i2 = i;
-            } else {
-                i2 = 1;
-            }
-            NinePatchDrawable b = m2h.b(this.f, i, do0Var.b, eo0Var.Y, eo0Var.x, eo0Var.Z, i2);
-            this.d = b;
-            b.getPadding(rect);
-        }
-        NinePatchDrawable ninePatchDrawable2 = this.d;
-        Rect rect2 = do0Var.m;
-        ninePatchDrawable2.setBounds(rect2.left - rect.left, rect2.top - rect.top, rect2.right + rect.right, rect2.bottom + rect.bottom);
-        ninePatchDrawable2.setAlpha(eo0Var.c);
-        ninePatchDrawable2.draw(canvas);
+    public bo0(long j, int i, byte b) {
+        this.a = b;
+        this.c = j;
+        this.b = i;
     }
 }

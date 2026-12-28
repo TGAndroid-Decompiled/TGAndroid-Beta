@@ -1,67 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class y0f extends ReplacementSpan {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public float d;
-    public int e;
-    public int f;
-    public a1f h;
-    public a1f n;
-    public final b1f r;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+public final class y0f extends g4a {
+    public final g1f f;
 
-    public y0f(b1f b1fVar, String str, boolean z, boolean z2) {
-        String str2;
-        this.r = b1fVar;
-        this.a = str;
-        if (z) {
-            str2 = b1fVar.T;
-        } else {
-            str2 = "";
-        }
-        this.b = str2;
-        this.c = z2;
-    }
-
-    public final int a() {
-        int i = this.e;
-        return Math.round((b1f.W.getInterpolation(this.r.M) * (this.f - i)) + i);
+    public y0f(g1f g1fVar, Context context, wie wieVar) {
+        super(context, 14.0f, wieVar);
+        this.f = g1fVar;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Canvas canvas2;
-        Paint paint2;
-        int i6;
-        float textSize = paint.getTextSize();
-        if (this.c) {
-            paint.setTextSize((28.0f * textSize) / 44.0f);
+    public final void a(String str) {
+        zcb zcbVar = this.f.w;
+        ycb ycbVar = zcbVar.W;
+        int i = zcbVar.c;
+        if (zcbVar.R != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(zcbVar.R, true);
+            zcbVar.R = 0;
         }
-        float f2 = f - this.d;
-        a1f a1fVar = this.n;
-        if (a1fVar != null) {
-            paint2 = paint;
-            i6 = i4;
-            canvas2 = canvas;
-            a1fVar.b(canvas2, paint2, this.b, f2, i6);
+        if (zcbVar.S != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(zcbVar.S, true);
+            zcbVar.S = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            zcbVar.V = null;
+            zcbVar.J.clear();
+            zcbVar.M.clear();
+            zcbVar.I.clear();
+            zcbVar.e.p(false);
+            zcbVar.f();
         } else {
-            canvas2 = canvas;
-            paint2 = paint;
-            i6 = i4;
+            zcbVar.V = str.toLowerCase();
         }
-        this.h.b(canvas2, paint2, this.a, f2, i6);
-        paint2.setTextSize(textSize);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return a();
+        nm.r(ycbVar);
+        nm.i3(ycbVar, 300L);
     }
 }

@@ -1,23 +1,20 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.concurrent.Callable;
-public final class m33 implements Callable {
-    public final long a;
-    public final n33 b;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+public final class m33 extends m43 {
+    public final Context e;
+    public c43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final l33 i;
 
-    public m33(n33 n33Var, long j) {
-        this.b = n33Var;
-        this.a = j;
-    }
-
-    @Override
-    public final Object call() {
-        de9.i(1, "fatal").putLong("timestamp", this.a);
-        ((zn2) this.b.k.a.a).getClass();
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
-        }
-        return null;
+    public m33(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new l33(this, new Handler(Looper.getMainLooper()), (byte) 0);
     }
 }

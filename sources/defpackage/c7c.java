@@ -2,31 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class c7c extends a7c {
-    public int forwards;
-    public int reactions;
-    public int story_id;
-    public int views;
+public class c7c extends t6c {
+    public static final int constructor = 1484862010;
 
     @Override
-    public final String getName() {
-        return "postInteractionCountersStory";
+    public String getName() {
+        return "inputReplyToStory";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         this.story_id = inputSerializedData.readInt32(z);
-        this.views = inputSerializedData.readInt32(z);
-        this.forwards = inputSerializedData.readInt32(z);
-        this.reactions = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1974989273);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1484862010);
+        this.peer.serializeToStream(outputSerializedData);
         outputSerializedData.writeInt32(this.story_id);
-        outputSerializedData.writeInt32(this.views);
-        outputSerializedData.writeInt32(this.forwards);
-        outputSerializedData.writeInt32(this.reactions);
     }
 }

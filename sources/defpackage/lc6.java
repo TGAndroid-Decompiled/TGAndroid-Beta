@@ -1,25 +1,29 @@
 package defpackage;
-public final class lc6 {
+public final class lc6 implements Runnable {
     public final byte a;
-    public double b;
-    public double c;
-    public double d;
-    public double e;
+    public final sc6 b;
 
-    public lc6(double d, double d2, double d3, double d4) {
-        this.a = (byte) 1;
-        this.b = d;
-        this.c = Math.toRadians(d2);
-        this.d = Math.toRadians(d3);
-        this.e = d4;
+    public lc6(sc6 sc6Var, byte b) {
+        this.a = b;
+        this.b = sc6Var;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                return "RectD{left=" + this.b + ", top=" + this.c + ", right=" + this.d + ", bottom=" + this.e + '}';
+    @Override
+    public final void run() {
+        byte b = this.a;
+        sc6 sc6Var = this.b;
+        switch (b) {
+            case 0:
+                e21.u(sc6Var.getParentActivity(), ki6.M0(2131745718, null));
+                return;
+            case 1:
+                sc6Var.r.d.requestFocus();
+                nm.J3(sc6Var.r.d);
+                return;
             default:
-                return super.toString();
+                sc6Var.r.d.clearFocus();
+                nm.x1(sc6Var.r.d);
+                return;
         }
     }
 }

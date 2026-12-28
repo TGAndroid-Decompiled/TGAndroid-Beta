@@ -1,114 +1,76 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-public final class as7 implements Runnable {
-    public final byte a;
-    public final at7 b;
-    public final long c;
-    public final ts7 d;
+import android.util.SparseArray;
+public enum as7 {
+    UNKNOWN_MOBILE_SUBTYPE(0),
+    GPRS(1),
+    EDGE(2),
+    UMTS(3),
+    CDMA(4),
+    EVDO_0(5),
+    EVDO_A(6),
+    RTT(7),
+    HSDPA(8),
+    HSUPA(9),
+    HSPA(10),
+    IDEN(11),
+    EVDO_B(12),
+    LTE_CA(13),
+    TD_SCDMA(14),
+    IWLAN(15),
+    LTE_CA(16),
+    TD_SCDMA(17),
+    IWLAN(18),
+    LTE_CA(19),
+    COMBINED(100);
+    
+    public static final SparseArray a;
 
-    public as7(at7 at7Var, long j, ts7 ts7Var, byte b) {
-        this.a = b;
-        this.b = at7Var;
-        this.c = j;
-        this.d = ts7Var;
+    static {
+        as7 as7Var;
+        as7 as7Var2;
+        as7 as7Var3;
+        as7 as7Var4;
+        as7 as7Var5;
+        as7 as7Var6;
+        as7 as7Var7;
+        as7 as7Var8;
+        as7 as7Var9;
+        as7 as7Var10;
+        as7 as7Var11;
+        as7 as7Var12;
+        as7 as7Var13;
+        as7 as7Var14;
+        as7 as7Var15;
+        as7 as7Var16;
+        as7 as7Var17;
+        as7 as7Var18;
+        as7 as7Var19;
+        as7 as7Var20;
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, as7Var);
+        sparseArray.put(1, as7Var2);
+        sparseArray.put(2, as7Var3);
+        sparseArray.put(3, as7Var4);
+        sparseArray.put(4, as7Var5);
+        sparseArray.put(5, as7Var6);
+        sparseArray.put(6, as7Var7);
+        sparseArray.put(7, as7Var8);
+        sparseArray.put(8, as7Var9);
+        sparseArray.put(9, as7Var10);
+        sparseArray.put(10, as7Var11);
+        sparseArray.put(11, as7Var12);
+        sparseArray.put(12, as7Var13);
+        sparseArray.put(13, as7Var14);
+        sparseArray.put(14, as7Var15);
+        sparseArray.put(15, as7Var16);
+        sparseArray.put(16, as7Var17);
+        sparseArray.put(17, as7Var18);
+        sparseArray.put(18, as7Var19);
+        sparseArray.put(19, as7Var20);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        SQLiteCursor sQLiteCursor = null;
-        final ts7 ts7Var = this.d;
-        long j = this.c;
-        at7 at7Var = this.b;
-        final int i = 0;
-        switch (b) {
-            case 0:
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = at7Var.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + j, new Object[0]);
-                        if (sQLiteCursor.next()) {
-                            i = sQLiteCursor.intValue(0);
-                        }
-                        sQLiteCursor.dispose();
-                        an.h3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r3;
-                                int i2 = i;
-                                ts7 ts7Var2 = ts7Var;
-                                switch (b2) {
-                                    case 0:
-                                        ts7Var2.a(i2);
-                                        return;
-                                    default:
-                                        ts7Var2.a(i2);
-                                        return;
-                                }
-                            }
-                        });
-                    } catch (Exception e) {
-                        at7Var.p(e, true);
-                        if (sQLiteCursor == null) {
-                            return;
-                        }
-                    }
-                    sQLiteCursor.dispose();
-                    return;
-                } catch (Throwable th) {
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
-                    }
-                    throw th;
-                }
-            default:
-                try {
-                    try {
-                        final int i2 = -1;
-                        if (at7Var.N.f(j) == null) {
-                            sQLiteCursor = at7Var.b.queryFinalized("SELECT folder_id FROM dialogs WHERE did = ?", Long.valueOf(j));
-                            if (sQLiteCursor.next()) {
-                                i2 = sQLiteCursor.intValue(0);
-                            }
-                            sQLiteCursor.dispose();
-                        }
-                        an.h3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r3;
-                                int i22 = i2;
-                                ts7 ts7Var2 = ts7Var;
-                                switch (b2) {
-                                    case 0:
-                                        ts7Var2.a(i22);
-                                        return;
-                                    default:
-                                        ts7Var2.a(i22);
-                                        return;
-                                }
-                            }
-                        });
-                        if (sQLiteCursor == null) {
-                            return;
-                        }
-                    } catch (Exception e2) {
-                        at7Var.p(e2, true);
-                        if (sQLiteCursor == null) {
-                            return;
-                        }
-                    }
-                    sQLiteCursor.dispose();
-                    return;
-                } catch (Throwable th2) {
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
-                    }
-                    throw th2;
-                }
-        }
+    as7(int i) {
     }
 }

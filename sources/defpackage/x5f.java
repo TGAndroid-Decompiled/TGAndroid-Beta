@@ -1,511 +1,308 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Build;
-import android.text.TextUtils;
-import android.util.Base64;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import j$.util.concurrent.atomic.DesugarAtomicInteger;
-import java.net.IDN;
-import java.net.InetAddress;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
-import java.security.SecureRandom;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import java.util.HashSet;
-import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
-public final class x5f implements ax4 {
-    public static x5f A;
-    public static final Object y = new Object();
-    public static x5f z;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final ServerSocket i;
-    public WebView o;
-    public x76 p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+public final class x5f extends FrameLayout implements tie {
+    public final wie a;
+    public final cg0 b;
+    public final eh0 c;
+    public final hua d;
+    public final ImageView e;
+    public final sd0 f;
+    public String h;
+    public int n;
+    public final int r;
+    public int s;
     public int w;
-    public r5f x;
-    public final Object a = new Object();
-    public final ExecutorService j = Executors.newCachedThreadPool();
-    public final ExecutorService k = Executors.newSingleThreadExecutor();
-    public final AtomicInteger l = new AtomicInteger(1);
-    public final HashMap m = new HashMap();
-    public final ArrayDeque n = new ArrayDeque();
+    public final boolean x;
 
-    public x5f(ws3 ws3Var, String str, byte[] bArr) {
-        String o;
-        this.b = ws3Var.c;
-        String str2 = ws3Var.a;
-        this.c = str2;
-        String str3 = ws3Var.b;
-        String n = str3.isEmpty() ? "/" : qz6.n("/", str3, "/");
-        this.d = n;
-        this.e = str;
-        String concat = "https://".concat(str2);
-        this.f = concat;
-        byte[] bArr2 = new byte[32];
-        new SecureRandom().nextBytes(bArr2);
-        String encodeToString = Base64.encodeToString(bArr2, 11);
-        this.h = encodeToString;
-        if (str3.isEmpty()) {
-            o = "tdesktop-web-proxy-bridge-v1\n".concat(str2);
+    public x5f(Context context, wie wieVar) {
+        super(context);
+        int i;
+        float f;
+        float f2;
+        int i2;
+        int i3;
+        float f3;
+        float f4;
+        int i4;
+        int i5;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        this.r = b6f.w0;
+        this.x = true;
+        this.a = wieVar;
+        this.s = aje.u0(aje.s6, wieVar);
+        this.w = aje.u0(aje.h6, wieVar);
+        this.f = new sd0((wie) null);
+        cg0 cg0Var = new cg0(context);
+        this.b = cg0Var;
+        cg0Var.setRoundRadius(nm.M(24.0f));
+        boolean z = ki6.a0;
+        if (z) {
+            i = 5;
         } else {
-            o = qz6.o("tdesktop-web-proxy-bridge-v2\n", str2, "\n", str3);
+            i = 3;
         }
-        Mac mac = Mac.getInstance("HmacSHA256");
-        mac.init(new SecretKeySpec(bArr, "HmacSHA256"));
-        StringBuilder m = ayb.m(concat, n, "?bridge=", Base64.encodeToString(mac.doFinal(o.getBytes(StandardCharsets.UTF_8)), 11), "#android=");
-        m.append(encodeToString);
-        this.g = m.toString();
-        this.i = new ServerSocket(0, 64, InetAddress.getByName("127.0.0.1"));
+        int i6 = i | 48;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 11.0f;
+        }
+        if (z) {
+            f2 = 11.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        addView(cg0Var, nqh.d(48, 48.0f, i6, f, 11.0f, f2, 0.0f));
+        eh0 eh0Var = new eh0(context, (byte) 6);
+        this.c = eh0Var;
+        yv7.i(eh0Var);
+        cke.W(eh0Var, aje.A6, wieVar);
+        eh0Var.setTextSize(17);
+        if (ki6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        eh0Var.setGravity(i2 | 48);
+        boolean z2 = ki6.a0;
+        if (z2) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        int i7 = i3 | 48;
+        if (z2) {
+            f3 = 28.0f;
+        } else {
+            f3 = 72.0f;
+        }
+        if (z2) {
+            f4 = 72.0f;
+        } else {
+            f4 = 28.0f;
+        }
+        addView(eh0Var, nqh.d(-1, 20.0f, i7, f3, 14.5f, f4, 0.0f));
+        hua huaVar = new hua(context);
+        this.d = huaVar;
+        huaVar.setTextSize(14);
+        if (ki6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        huaVar.setGravity(i4 | 48);
+        boolean z3 = ki6.a0;
+        if (z3) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        int i8 = i5 | 48;
+        if (z3) {
+            f5 = 28.0f;
+        } else {
+            f5 = 72.0f;
+        }
+        if (z3) {
+            f6 = 72.0f;
+        } else {
+            f6 = 28.0f;
+        }
+        addView(huaVar, nqh.d(-1, 20.0f, i8, f5, 37.5f, f6, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        cke.s(imageView, aje.g6, wieVar, PorterDuff.Mode.MULTIPLY);
+        imageView.setVisibility(8);
+        boolean z4 = ki6.a0;
+        int i9 = (z4 ? 5 : 3) | 16;
+        if (z4) {
+            f7 = 0.0f;
+        } else {
+            f7 = 16.0f;
+        }
+        if (z4) {
+            f8 = 16.0f;
+        } else {
+            f8 = 0.0f;
+        }
+        addView(imageView, nqh.d(-2, -2.0f, i9, f7, 0.0f, f8, 0.0f));
     }
 
-    public static byte[] f(String str) {
-        byte[] bArr;
-        if (str == null) {
-            return null;
-        }
-        String trim = str.trim();
-        if ((trim.length() == 32 || trim.length() == 34) && trim.matches("[0-9a-fA-F]+")) {
-            int length = trim.length() / 2;
-            bArr = new byte[length];
-            for (int i = 0; i < length; i++) {
-                int i2 = i << 1;
-                bArr[i] = (byte) Integer.parseInt(trim.substring(i2, i2 + 2), 16);
-            }
-        } else {
-            try {
-                bArr = Base64.decode(trim, 10);
-            } catch (Exception unused) {
-                return null;
-            }
-        }
-        if (bArr.length != 16 && (bArr.length != 17 || (bArr[0] & 255) != 221)) {
-            return null;
-        }
-        return bArr;
-    }
-
-    public static ws3 k(String str) {
+    public final void a(String str, TLObject tLObject) {
+        tub tubVar;
+        qzc qzcVar;
         String str2;
-        String str3;
-        String[] split;
-        if (str != null) {
-            int indexOf = str.indexOf(47);
-            if (indexOf >= 0) {
-                str2 = str.substring(0, indexOf);
+        n0d n0dVar;
+        float f;
+        cg0 cg0Var = this.b;
+        hua huaVar = this.d;
+        eh0 eh0Var = this.c;
+        if (tLObject == null && str == null) {
+            this.h = null;
+            eh0Var.k("");
+            huaVar.l("", false);
+            cg0Var.setImageDrawable(null);
+            return;
+        }
+        this.h = str;
+        if (tLObject instanceof qzc) {
+            qzcVar = (qzc) tLObject;
+            tubVar = null;
+        } else if (tLObject instanceof tub) {
+            tubVar = (tub) tLObject;
+            qzcVar = null;
+        } else {
+            tubVar = null;
+            qzcVar = null;
+        }
+        sd0 sd0Var = this.f;
+        if (qzcVar != null) {
+            sd0Var.p(qzcVar);
+        } else if (tubVar != null) {
+            sd0Var.o(tubVar);
+        } else {
+            sd0Var.j(this.n, "#", null, null);
+        }
+        if (qzcVar != null) {
+            str2 = n6f.r(qzcVar);
+        } else {
+            str2 = tubVar.title;
+        }
+        eh0Var.k(str2);
+        if (this.h != null) {
+            huaVar.setTextColor(this.s);
+            huaVar.l(this.h, false);
+            if (cg0Var != null) {
+                cg0Var.g(qzcVar, sd0Var);
+            }
+        } else if (qzcVar != null) {
+            if (qzcVar.bot) {
+                huaVar.setTextColor(this.s);
+                if (qzcVar.bot_chat_history) {
+                    huaVar.l(ki6.M0(2131752889, null), false);
+                } else {
+                    huaVar.l(ki6.M0(2131752890, null), false);
+                }
             } else {
-                str2 = str;
+                long j = qzcVar.id;
+                int i = this.r;
+                if (j != b6f.h(i).e() && (((n0dVar = qzcVar.status) == null || n0dVar.expires <= ConnectionsManager.getInstance(i).getCurrentTime()) && !gj7.w1(i).f0.containsKey(Long.valueOf(qzcVar.id)))) {
+                    huaVar.setTextColor(this.s);
+                    huaVar.l(ki6.d0(i, qzcVar, null, null), false);
+                } else {
+                    huaVar.setTextColor(this.w);
+                    huaVar.l(ki6.M0(2131747391, null), false);
+                }
             }
-            String l = l(str2);
-            if (indexOf >= 0) {
-                str3 = str.substring(indexOf + 1);
+            cg0Var.g(qzcVar, sd0Var);
+        } else if (tubVar != null) {
+            huaVar.setTextColor(this.s);
+            if (pe2.T(tubVar) && !tubVar.megagroup) {
+                int i2 = tubVar.participants_count;
+                if (i2 != 0) {
+                    huaVar.l(ki6.G(i2, "Subscribers", new Object[0]), false);
+                } else if (!pe2.t0(tubVar)) {
+                    huaVar.l(ki6.M0(2131752258, null), false);
+                } else {
+                    huaVar.l(ki6.M0(2131752247, null), false);
+                }
             } else {
-                str3 = "";
-            }
-            if (!TextUtils.isEmpty(l) && str3.length() <= 128) {
-                if (!str3.isEmpty()) {
-                    for (String str4 : str3.split("/", -1)) {
-                        if (!str4.isEmpty() && Character.isLetterOrDigit(str4.charAt(0))) {
-                            for (int i = 0; i < str4.length(); i++) {
-                                char charAt = str4.charAt(i);
-                                if ((charAt < 'A' || charAt > 'Z') && ((charAt < 'a' || charAt > 'z') && ((charAt < '0' || charAt > '9') && charAt != '_' && charAt != '-'))) {
-                                    return null;
-                                }
-                            }
-                        } else {
-                            return null;
-                        }
-                    }
-                }
-                return new ws3(l, str3);
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static String l(String str) {
-        String[] split;
-        if (str == null) {
-            return "";
-        }
-        String trim = str.trim();
-        if (trim.endsWith(".")) {
-            trim = sw2.n(1, 0, trim);
-        }
-        try {
-            String lowerCase = IDN.toASCII(trim, 2).toLowerCase(Locale.US);
-            if (lowerCase.length() <= 253 && lowerCase.indexOf(46) > 0 && !lowerCase.contains(":") && !lowerCase.matches("[0-9.]+")) {
-                for (String str2 : lowerCase.split("\\.", -1)) {
-                    if (str2.isEmpty() || str2.length() > 63 || str2.startsWith("-") || str2.endsWith("-")) {
-                        return "";
-                    }
-                }
-                return lowerCase;
-            }
-        } catch (Exception unused) {
-        }
-        return "";
-    }
-
-    public static int o(String str, String str2) {
-        boolean z2;
-        ws3 k = k(str);
-        byte[] f = f(str2);
-        if (k != null && f != null) {
-            try {
-                z2 = k6f.a("WEB_MESSAGE_LISTENER");
-            } catch (Throwable th) {
-                mk4.g(th, true);
-                z2 = false;
-            }
-            if (z2) {
-                synchronized (y) {
-                    x5f x5fVar = z;
-                    if (x5fVar != null && !x5fVar.i.isClosed() && z.b.equals(k.c) && z.e.equals(str2)) {
-                        return z.i.getLocalPort();
-                    }
-                    x5f x5fVar2 = z;
-                    if (x5fVar2 != null) {
-                        x5fVar2.q();
-                        z = null;
-                    }
-                    try {
-                        x5f x5fVar3 = new x5f(k, str2, f);
-                        z = x5fVar3;
-                        tt ttVar = tt.f;
-                        if (ttVar != null) {
-                            ttVar.d.add(x5fVar3);
-                        }
-                        x5fVar3.j.execute(new u5f(x5fVar3, (byte) 1));
-                        an.h3(new u5f(x5fVar3, (byte) 2));
-                        return z.i.getLocalPort();
-                    } catch (Exception e) {
-                        mk4.g(e, true);
-                        x5f x5fVar4 = z;
-                        if (x5fVar4 != null) {
-                            x5fVar4.q();
-                            z = null;
-                        }
-                    }
+                int i3 = tubVar.participants_count;
+                if (i3 != 0) {
+                    huaVar.l(ki6.G(i3, "Members", new Object[0]), false);
+                } else if (tubVar.has_geo) {
+                    huaVar.l(ki6.M0(2131748281, null), false);
+                } else if (!pe2.t0(tubVar)) {
+                    huaVar.l(ki6.M0(2131748280, null), false);
+                } else {
+                    huaVar.l(ki6.M0(2131748277, null), false);
                 }
             }
+            cg0Var.g(tubVar, sd0Var);
+        } else {
+            cg0Var.setImageDrawable(sd0Var);
         }
-        return 0;
-    }
-
-    public static void p() {
-        synchronized (y) {
-            x5f x5fVar = z;
-            if (x5fVar != null) {
-                x5fVar.q();
-                z = null;
-            }
+        if (tubVar != null && tubVar.forum) {
+            f = 14.0f;
+        } else {
+            f = 24.0f;
         }
+        cg0Var.setRoundRadius(nm.M(f));
+        ImageView imageView = this.e;
+        if (imageView.getVisibility() == 0) {
+            imageView.setVisibility(8);
+            imageView.setImageResource(0);
+            return;
+        }
+        imageView.getVisibility();
     }
 
     @Override
-    public final void b() {
-        an.h3(new u5f(this, (byte) 2));
-    }
-
-    public final void c() {
-        int andUpdate;
-        while (true) {
-            try {
-                Socket accept = this.i.accept();
-                accept.setTcpNoDelay(true);
-                synchronized (this.a) {
-                    if (!this.u && this.m.size() < 64) {
-                        while (true) {
-                            andUpdate = DesugarAtomicInteger.getAndUpdate(this.l, new Object());
-                            if (andUpdate != 0 && !this.m.containsKey(Integer.valueOf(andUpdate))) {
-                                break;
-                            }
-                        }
-                        w5f w5fVar = new w5f(andUpdate, accept);
-                        this.m.put(Integer.valueOf(andUpdate), w5fVar);
-                        if (this.t) {
-                            w5fVar.e = true;
-                            n(1, andUpdate, null);
-                        }
-                        this.j.execute(new f4f(this, w5fVar, (byte) 6));
-                    } else {
-                        try {
-                            accept.close();
-                        } catch (Exception unused) {
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                synchronized (this.a) {
-                    if (this.u) {
-                        return;
-                    }
-                    mk4.g(e, true);
-                    h();
-                    return;
-                }
-            }
-        }
-    }
-
-    public final void d(w5f w5fVar, boolean z2) {
-        boolean z3;
-        synchronized (this.a) {
-            if (this.m.get(Integer.valueOf(w5fVar.a)) != w5fVar) {
-                return;
-            }
-            this.m.remove(Integer.valueOf(w5fVar.a));
-            if (z2 && this.t && w5fVar.e) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            this.a.notifyAll();
-            try {
-                w5fVar.b.close();
-            } catch (Exception unused) {
-            }
-            if (z3) {
-                n(3, w5fVar.a, null);
-            }
-        }
-    }
-
-    public final void e() {
-        boolean z2;
-        synchronized (this.a) {
-            if (!this.u && this.o == null) {
-                tt ttVar = tt.f;
-                if (ttVar != null) {
-                    if (ttVar.a == 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (z2) {
-                        this.v = true;
-                        return;
-                    }
-                }
-                this.v = false;
-                g();
-                try {
-                    WebView webView = new WebView(a.b);
-                    this.o = webView;
-                    this.q = k6f.a("WEB_MESSAGE_ARRAY_BUFFER");
-                    this.r = false;
-                    webView.setBackgroundColor(0);
-                    WebSettings settings = webView.getSettings();
-                    settings.setJavaScriptEnabled(true);
-                    settings.setDomStorageEnabled(false);
-                    settings.setDatabaseEnabled(false);
-                    settings.setAllowFileAccess(false);
-                    settings.setAllowContentAccess(false);
-                    settings.setCacheMode(2);
-                    settings.setJavaScriptCanOpenWindowsAutomatically(false);
-                    settings.setSupportMultipleWindows(false);
-                    settings.setGeolocationEnabled(false);
-                    settings.setMediaPlaybackRequiresUserGesture(true);
-                    settings.setMixedContentMode(1);
-                    if (Build.VERSION.SDK_INT >= 26) {
-                        settings.setSafeBrowsingEnabled(true);
-                    }
-                    webView.setWebViewClient(new pw(this, (byte) 3));
-                    HashSet hashSet = new HashSet();
-                    hashSet.add(this.f);
-                    h6f.a(webView, "TelegramWebProxy", hashSet, new xxe(this, (byte) 5));
-                    webView.loadUrl(this.g);
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    h();
-                }
-            }
-        }
-    }
-
-    public final void g() {
-        WebView webView = this.o;
-        this.o = null;
-        this.p = null;
-        this.r = false;
-        if (webView != null) {
-            try {
-                webView.stopLoading();
-                webView.loadUrl("about:blank");
-                webView.removeAllViews();
-                webView.destroy();
-            } catch (Exception e) {
-                mk4.g(e, true);
-            }
-        }
-    }
-
-    public final void h() {
-        synchronized (this.a) {
-            if (!this.u && !this.v) {
-                this.v = true;
-                int i = 0;
-                this.t = false;
-                this.p = null;
-                this.n.clear();
-                this.w = 0;
-                ArrayList arrayList = new ArrayList(this.m.values());
-                this.m.clear();
-                this.a.notifyAll();
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    try {
-                        ((w5f) obj).b.close();
-                    } catch (Exception unused) {
-                    }
-                }
-                an.h3(new u5f(this, (byte) 3));
-            }
-        }
-    }
-
-    public final void i(String str, x76 x76Var) {
-        x5f x5fVar;
-        if (str != null && str.length() <= 16384) {
-            try {
-                JSONObject c = d6h.c(str);
-                String optString = c.optString("t");
-                if ("tproxy-android-init".equals(optString) && c.optInt("v") == 1 && this.h.equals(c.optString("nonce"))) {
-                    synchronized (this.a) {
-                        if (!this.u && this.p == null) {
-                            this.p = x76Var;
-                            if (this.q) {
-                                this.r = true;
-                                n(16, 0, new byte[]{1});
-                                return;
-                            }
-                            WebView webView = this.o;
-                            yle yleVar = new yle(this, webView, x76Var, (byte) 24);
-                            an.i3(yleVar, 5000L);
-                            try {
-                                x5fVar = this;
-                                try {
-                                    webView.evaluateJavascript("(function(){\n'use strict';\ntry {\n var bridge=window.TelegramWebProxy;\n if(!bridge||typeof bridge.postMessage!=='function'||typeof bridge.onmessage!=='function')return false;\n var nativePost=bridge.postMessage;\n var receive=bridge.onmessage;\n var prefix='tproxy-base64:';\n var maxBytes=1048584;\n var maxChars=1398112;\n function post(value){\n  if(value instanceof ArrayBuffer){\n   if(value.byteLength>maxBytes)throw new Error('WEB proxy frame too large');\n   var bytes=new Uint8Array(value),parts=[];\n   for(var i=0;i<bytes.length;i+=8192){\n    parts.push(String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+8192,bytes.length))));\n   }\n   nativePost.call(bridge,prefix+btoa(parts.join('')));\n  }else nativePost.call(bridge,value);\n }\n function onmessage(event){\n  var data=event.data;\n  if(typeof data==='string'&&data.indexOf(prefix)===0){\n   try {\n    var encoded=data.substring(prefix.length);\n    if(encoded.length>maxChars)throw new Error('WEB proxy frame too large');\n    var binary=atob(encoded);\n    if(binary.length>maxBytes)throw new Error('WEB proxy frame too large');\n    var bytes=new Uint8Array(binary.length);\n    for(var i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);\n    receive.call(bridge,{data:bytes.buffer});\n   }catch(error){nativePost.call(bridge,'{\"t\":\"close\"}');}\n  }else receive.call(bridge,event);\n }\n bridge.postMessage=post;\n bridge.onmessage=onmessage;\n return bridge.postMessage===post&&bridge.onmessage===onmessage;\n}catch(error){return false;}\n})()\n", new t4f(x5fVar, yleVar, webView, x76Var, (byte) 2));
-                                } catch (Exception e) {
-                                    e = e;
-                                    Exception exc = e;
-                                    an.r(yleVar);
-                                    mk4.g(exc, true);
-                                    mk4.d("WEB proxy: Base64 bridge installation threw an exception; transport stopped");
-                                    x5fVar.q();
-                                }
-                            } catch (Exception e2) {
-                                e = e2;
-                                x5fVar = this;
-                            }
-                        }
-                    }
-                } else if ("close".equals(optString) || "failed".equals(c.optString("state"))) {
-                    h();
-                }
-            } catch (Exception unused) {
-            }
-        }
-    }
-
-    public final boolean j(WebView webView) {
-        String url = webView.getUrl();
-        if (url != null) {
-            Uri parse = Uri.parse(url);
-            if ("https".equalsIgnoreCase(parse.getScheme()) && this.c.equalsIgnoreCase(parse.getHost()) && parse.getUserInfo() == null && parse.getPort() == -1 && this.d.equals(parse.getPath())) {
-                return true;
-            }
-            return false;
-        }
+    public final boolean hasOverlappingRendering() {
         return false;
     }
 
-    public final void m(byte[] r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x5f.m(byte[]):void");
+    @Override
+    public final void invalidate() {
+        super.invalidate();
     }
 
-    public final void n(int i, int i2, byte[] bArr) {
-        if (bArr == null) {
-            bArr = new byte[0];
-        }
-        byte[] array = ByteBuffer.allocate(bArr.length + 8).put((byte) i).put((byte) (i2 >> 16)).put((byte) (i2 >> 8)).put((byte) i2).putInt(bArr.length).put(bArr).array();
-        synchronized (this.a) {
-            if (!this.u && this.n.size() < 8192 && this.w <= 67108864 - array.length) {
-                this.n.add(array);
-                this.w += array.length;
-                an.h3(new u5f(this, (byte) 4));
-                return;
-            }
-            h();
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(70.0f), 1073741824));
     }
 
-    public final void q() {
-        synchronized (this.a) {
-            if (this.u) {
-                return;
+    public void setCurrentId(int i) {
+        this.n = i;
+    }
+
+    public void setNameTypeface(Typeface typeface) {
+        this.c.setTypeface(typeface);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i;
+        int i2;
+        try {
+            int i3 = this.s;
+            int i4 = this.w;
+            wie wieVar = this.a;
+            if (this.x) {
+                this.s = aje.u0(aje.s6, wieVar);
+                this.w = aje.u0(aje.h6, wieVar);
             }
-            this.u = true;
-            this.t = false;
-            this.v = false;
-            ArrayList arrayList = new ArrayList(this.m.values());
-            this.m.clear();
-            this.n.clear();
-            this.w = 0;
-            this.a.notifyAll();
-            try {
-                this.i.close();
-            } catch (Exception unused) {
-            }
-            tt ttVar = tt.f;
-            if (ttVar != null) {
-                ttVar.d.remove(this);
-            }
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                try {
-                    ((w5f) obj).b.close();
-                } catch (Exception unused2) {
+            hua huaVar = this.d;
+            if (huaVar != null) {
+                int textColor = huaVar.getTextColor();
+                if (textColor == i4 && i4 != (i2 = this.w)) {
+                    huaVar.setTextColor(i2);
+                } else if (textColor == i3 && i3 != (i = this.s)) {
+                    huaVar.setTextColor(i);
                 }
             }
-            an.h3(new u5f(this, (byte) 0));
-            this.j.shutdownNow();
-            this.k.shutdownNow();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
     @Override
-    public final void a() {
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void setCheckDisabled(boolean z) {
     }
 }

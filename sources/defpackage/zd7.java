@@ -1,26 +1,29 @@
 package defpackage;
 public final class zd7 implements Runnable {
     public final byte a;
-    public final ie7 b;
+    public final gj7 b;
+    public final qzc c;
 
-    public zd7(ie7 ie7Var, byte b) {
+    public zd7(gj7 gj7Var, qzc qzcVar, byte b) {
         this.a = b;
-        this.b = ie7Var;
+        this.b = gj7Var;
+        this.c = qzcVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ie7 ie7Var = this.b;
+        qzc qzcVar = this.c;
+        gj7 gj7Var = this.b;
         switch (b) {
             case 0:
-                ie7Var.e();
+                gj7Var.m1.remove(Long.valueOf(qzcVar.id));
                 return;
             case 1:
-                ie7.k(ie7Var.q, true, true);
+                gj7Var.k3(qzcVar, gj7Var.p1, true, null);
                 return;
             default:
-                ie7Var.e();
+                gj7Var.getContactsController().a(qzcVar);
                 return;
         }
     }

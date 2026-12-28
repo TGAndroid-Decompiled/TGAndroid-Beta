@@ -1,31 +1,22 @@
 package defpackage;
-public final class hy2 implements Runnable {
-    public final byte a;
-    public final ty2 b;
 
-    public hy2(ty2 ty2Var, byte b) {
-        this.a = b;
-        this.b = ty2Var;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class hy2 extends m8 {
+    public final jy2 p;
+
+    public hy2(jy2 jy2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = jy2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ty2 ty2Var = this.b;
-        switch (b) {
-            case 0:
-                ty2Var.m0();
-                return;
-            case 1:
-                if (ty2Var.N) {
-                    ty2Var.d.d.requestFocus();
-                    an.J3(ty2Var.d.d);
-                    return;
-                }
-                return;
-            default:
-                ty2Var.presentFragment(rx1.ra(ty2Var.L), true);
-                return;
+    public final void dismiss() {
+        d(true);
+        my2 my2Var = this.p.a;
+        my2Var.k = null;
+        my2Var.K = false;
+        if (my2Var.R) {
+            my2Var.b();
         }
     }
 }

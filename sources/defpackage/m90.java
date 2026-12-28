@@ -1,10 +1,17 @@
 package defpackage;
+public final class m90 implements mz7 {
+    public static final m90 a = new Object();
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class m90 implements RequestDelegate {
+    static {
+        kf4.c("clientMetrics");
+    }
+
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

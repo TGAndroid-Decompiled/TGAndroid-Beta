@@ -1,31 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class c84 {
-    public final TLRPC.StickerSetCovered a;
-    public final TLRPC.TL_messages_stickerSet b;
-    public final TLRPC.StickerSet c;
-    public final ArrayList d;
-    public final TLRPC.Document e;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
+public final class c84 implements lmb, r69 {
+    public final HashMap a = new HashMap();
+    public ArrayDeque b = new ArrayDeque();
+    public final Executor c;
 
-    public c84(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
-        TLRPC.Document document = null;
-        this.a = null;
-        this.b = tL_messages_stickerSet;
-        this.c = tL_messages_stickerSet.set;
-        this.d = arrayList;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            document = (TLRPC.Document) arrayList.get(0);
-        }
-        this.e = document;
+    public c84(Executor executor) {
+        this.c = executor;
     }
 
-    public c84(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
-        this.a = stickerSetCovered;
-        this.b = null;
-        this.c = stickerSetCovered.set;
-        this.d = arrayList;
-        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
+    public final void a(fn4 fn4Var) {
+        Executor executor = this.c;
+        synchronized (this) {
+            executor.getClass();
+            if (!this.a.containsKey(r83.class)) {
+                this.a.put(r83.class, new ConcurrentHashMap());
+            }
+            ((ConcurrentHashMap) this.a.get(r83.class)).put(fn4Var, executor);
+        }
     }
 }

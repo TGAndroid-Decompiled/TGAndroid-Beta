@@ -2,29 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class j4d extends TLMethod {
-    public int msg_id;
-    public byte[] option;
-    public TLRPC.InputPeer peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class j4d extends TLObject {
+    public String email_pattern;
+    public int length;
 
     @Override
     public final String getName() {
-        return "messages.deletePollAnswer";
+        return "account.sentEmailCode";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.email_pattern = inputSerializedData.readString(z);
+        this.length = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1400568411);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeInt32(-2128640689);
+        outputSerializedData.writeString(this.email_pattern);
+        outputSerializedData.writeInt32(this.length);
     }
 }

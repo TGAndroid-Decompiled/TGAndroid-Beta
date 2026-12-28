@@ -1,33 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class vb8 extends View {
-    public final Paint a;
-    public float b;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
+public final class vb8 extends xb8 {
+    public int K;
+    public final uc8 L;
 
-    public vb8(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(an.M(2.0f));
+    public vb8(uc8 uc8Var, Context context, wie wieVar) {
+        super(context, wieVar);
+        this.L = uc8Var;
+        this.K = 0;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(-6.7f, -7.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(0.71f, 0.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(-2.45f, 7.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(4.79f, 0.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(-2.45f, 0.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(4.79f, 7.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(6.59f, 0.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(-4.27f, -7.0f, this.b)), paint);
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    public final void a() {
+        uc8 uc8Var = this.L;
+        if (uc8Var.getParentActivity() != null) {
+            nm.p3(uc8Var.getParentActivity(), uc8Var.isLightStatusBar());
+        }
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.K != actionBarButtonColor) {
+            ImageView imageView = uc8Var.N;
+            if (imageView != null) {
+                this.K = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = uc8Var.O;
+            if (imageView2 != null) {
+                this.K = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+        }
+        uc8Var.S0();
+        uc8Var.L0();
     }
 }

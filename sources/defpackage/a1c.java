@@ -1,80 +1,56 @@
 package defpackage;
 
-import android.os.Handler;
-import java.util.ArrayList;
-public final class a1c {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class a1c extends TLObject {
+    public long access_hash;
+    public boolean can_change_join_muted;
+    public boolean can_change_messages_enabled;
+    public boolean can_start_video;
+    public boolean creator;
+    public cic default_send_as;
+    public int flags;
+    public long id;
+    public String invite_link;
+    public boolean join_date_asc;
+    public boolean join_muted;
+    public boolean messages_enabled;
+    public int participants_count;
+    public int record_start_date;
+    public boolean record_video_active;
+    public boolean rtmp_stream;
+    public int schedule_date;
+    public boolean schedule_start_subscribed;
+    public long send_paid_messages_stars;
+    public int stream_dc_id;
+    public String title;
+    public int unmuted_video_count;
+    public int unmuted_video_limit;
+    public int version;
 
-    public a1c(Handler handler) {
-        this.a = handler;
-    }
-
-    public static z0c e() {
-        z0c z0cVar;
-        ArrayList arrayList = b;
-        synchronized (arrayList) {
-            if (arrayList.isEmpty()) {
-                z0cVar = new Object();
-            } else {
-                z0cVar = (z0c) arrayList.remove(arrayList.size() - 1);
-            }
+    public static a1c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_groupCall_layer201;
+        switch (i) {
+            case -839330845:
+                tL_groupCall_layer201 = new TLRPC.TL_groupCall_layer201();
+                break;
+            case -711498484:
+                tL_groupCall_layer201 = new TLRPC.TL_groupCall_layer201_2();
+                break;
+            case -273500649:
+                tL_groupCall_layer201 = new TLObject();
+                break;
+            case 1429932961:
+                tL_groupCall_layer201 = new TLObject();
+                break;
+            case 2004925620:
+                tL_groupCall_layer201 = new TLObject();
+                break;
+            default:
+                tL_groupCall_layer201 = null;
+                break;
         }
-        return z0cVar;
-    }
-
-    public final z0c a(int i) {
-        z0c e = e();
-        e.a = this.a.obtainMessage(i);
-        return e;
-    }
-
-    public final z0c b(int i, int i2, int i3) {
-        z0c e = e();
-        e.a = this.a.obtainMessage(i, i2, i3);
-        return e;
-    }
-
-    public final z0c c(int i, Object obj) {
-        z0c e = e();
-        e.a = this.a.obtainMessage(i, obj);
-        return e;
-    }
-
-    public final z0c d(Object obj, int i, int i2, int i3) {
-        z0c e = e();
-        e.a = this.a.obtainMessage(i, i2, i3, obj);
-        return e;
-    }
-
-    public final void f(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void g(Runnable runnable, long j) {
-        this.a.postDelayed(runnable, j);
-    }
-
-    public final void h() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void i(int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        this.a.removeMessages(i);
-    }
-
-    public final void j(int i) {
-        this.a.sendEmptyMessage(i);
-    }
-
-    public final void k(int i, int i2) {
-        this.a.sendEmptyMessageDelayed(i, i2);
+        return (a1c) TLObject.TLdeserialize("GroupCall", tL_groupCall_layer201, inputSerializedData, i, z);
     }
 }

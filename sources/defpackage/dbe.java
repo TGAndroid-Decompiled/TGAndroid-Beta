@@ -1,53 +1,58 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class dbe extends kv2 {
-    public final byte d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class dbe extends TLMethod {
+    public String endpoint;
+    private int flags;
+    public String payload;
+    public boolean post;
+    public String query;
 
-    public dbe(byte b) {
-        super((byte) 3);
-        this.d = b;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1399980519 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (zhd) TLObject.TLdeserialize("toncenter.apiResponse", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void j0(Canvas canvas, m2f m2fVar) {
-        byte b = this.d;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Bitmap a = m2fVar.a();
-                Paint paint = (Paint) this.a;
-                paint.setAlpha(m2fVar.a);
-                canvas.save();
-                canvas.concat(m2fVar.c);
-                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
-                canvas.restore();
-                b(canvas, m2fVar.c(), m2fVar);
-                return;
-            case 1:
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(m2fVar.b());
-                paint2.setAlpha(m2fVar.a);
-                canvas.drawRect(m2fVar.b, paint2);
-                b(canvas, m2fVar.c(), m2fVar);
-                return;
-            default:
-                Paint paint3 = (Paint) obj;
-                paint3.setColor(m2fVar.j);
-                paint3.setAlpha(m2fVar.a);
-                canvas.drawRect(m2fVar.b, paint3);
-                Paint paint4 = (Paint) this.c;
-                paint4.setShader(null);
-                paint4.setColor(m2fVar.e());
-                Bitmap bitmap = m2fVar.k;
-                paint4.setAlpha(m2fVar.a);
-                canvas.save();
-                canvas.concat(m2fVar.d);
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
-                canvas.restore();
-                return;
+    public final String getName() {
+        return "toncenter.performApiRequest";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1921262239);
+        boolean z2 = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.post);
+        this.flags = flag;
+        if (this.query != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        if (this.payload == null) {
+            z2 = false;
+        }
+        int flag3 = TLObject.setFlag(flag2, 4, z2);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeString(this.endpoint);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.query);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.payload);
         }
     }
 }

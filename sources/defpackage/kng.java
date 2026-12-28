@@ -1,37 +1,17 @@
 package defpackage;
-public abstract class kng {
-    public static final int[] a;
+public final class kng implements mz7 {
+    public static final kng a = new Object();
 
     static {
-        int[] iArr = new int[7];
-        a = iArr;
-        try {
-            iArr[3] = 1;
-        } catch (NoSuchFieldError unused) {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        try {
-            a[4] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[2] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[5] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[6] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[1] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
+        throw new ClassCastException();
     }
 }

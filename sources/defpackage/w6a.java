@@ -1,11 +1,6 @@
 package defpackage;
-public enum w6a {
-    P480(480),
-    P360(360);
-    
-    public final short a;
+public interface w6a {
+    void g(float f);
 
-    w6a(int i) {
-        this.a = i;
-    }
+    void i(float f);
 }

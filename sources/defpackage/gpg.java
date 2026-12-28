@@ -1,93 +1,128 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.Process;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-public abstract class gpg {
-    public static void a(ArrayList arrayList) {
-        boolean z;
-        HashMap hashMap = new HashMap(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            qu2 qu2Var = (qu2) obj;
-            na3 na3Var = new na3(qu2Var);
-            for (yh9 yh9Var : qu2Var.b) {
-                boolean z2 = qu2Var.e;
-                oa3 oa3Var = new oa3(yh9Var, z2);
-                if (!hashMap.containsKey(oa3Var)) {
-                    hashMap.put(oa3Var, new HashSet());
-                }
-                Set set = (Set) hashMap.get(oa3Var);
-                if (!set.isEmpty() && !z2) {
-                    throw new IllegalArgumentException("Multiple components provide " + yh9Var + ".");
-                }
-                set.add(na3Var);
-            }
-        }
-        for (Set<na3> set2 : hashMap.values()) {
-            for (na3 na3Var2 : set2) {
-                for (xk3 xk3Var : na3Var2.a.c) {
-                    if (xk3Var.c == 0) {
-                        yh9 yh9Var2 = xk3Var.a;
-                        if (xk3Var.b == 2) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        Set<na3> set3 = (Set) hashMap.get(new oa3(yh9Var2, z));
-                        if (set3 != null) {
-                            for (na3 na3Var3 : set3) {
-                                na3Var2.b.add(na3Var3);
-                                na3Var3.c.add(na3Var2);
-                            }
-                        }
-                    }
+import java.util.List;
+public final class gpg extends c4 {
+    public static final Parcelable.Creator<gpg> CREATOR = new urg((byte) 14);
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final int e;
+    public final String f;
+    public final gpg h;
+    public final qtg n;
+
+    static {
+        Process.myUid();
+        Process.myPid();
+    }
+
+    public gpg(int i, int i2, String str, String str2, String str3, int i3, List list, gpg gpgVar) {
+        wtg wtgVar;
+        wtg wtgVar2;
+        qtg qtgVar;
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.f = str3;
+        this.e = i3;
+        itg itgVar = qtg.b;
+        if (list instanceof dtg) {
+            qtgVar = (qtg) ((dtg) list);
+            if (qtgVar.k()) {
+                Object[] array = qtgVar.toArray(dtg.a);
+                int length = array.length;
+                if (length == 0) {
+                    wtgVar2 = wtg.e;
+                    qtgVar = wtgVar2;
+                } else {
+                    wtgVar = new wtg(length, array);
+                    qtgVar = wtgVar;
                 }
             }
-        }
-        HashSet hashSet = new HashSet();
-        for (Set set4 : hashMap.values()) {
-            hashSet.addAll(set4);
-        }
-        HashSet hashSet2 = new HashSet();
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            na3 na3Var4 = (na3) it.next();
-            if (na3Var4.c.isEmpty()) {
-                hashSet2.add(na3Var4);
-            }
-        }
-        while (!hashSet2.isEmpty()) {
-            na3 na3Var5 = (na3) hashSet2.iterator().next();
-            hashSet2.remove(na3Var5);
-            i++;
-            Iterator it2 = na3Var5.b.iterator();
-            while (it2.hasNext()) {
-                na3 na3Var6 = (na3) it2.next();
-                na3Var6.c.remove(na3Var5);
-                if (na3Var6.c.isEmpty()) {
-                    hashSet2.add(na3Var6);
+        } else {
+            Object[] array2 = list.toArray();
+            int length2 = array2.length;
+            for (int i4 = 0; i4 < length2; i4++) {
+                if (array2[i4] == null) {
+                    i1g.h(emb.j(i4, "at index "));
+                    throw null;
                 }
             }
-        }
-        if (i == arrayList.size()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        Iterator it3 = hashSet.iterator();
-        while (it3.hasNext()) {
-            na3 na3Var7 = (na3) it3.next();
-            if (!na3Var7.c.isEmpty() && !na3Var7.b.isEmpty()) {
-                arrayList2.add(na3Var7.a);
+            if (length2 == 0) {
+                wtgVar2 = wtg.e;
+                qtgVar = wtgVar2;
+            } else {
+                wtgVar = new wtg(length2, array2);
+                qtgVar = wtgVar;
             }
         }
-        throw new RuntimeException("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
+        this.n = qtgVar;
+        this.h = gpgVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof gpg) {
+            gpg gpgVar = (gpg) obj;
+            if (this.a == gpgVar.a && this.b == gpgVar.b && this.e == gpgVar.e && this.c.equals(gpgVar.c) && t4i.a(this.d, gpgVar.d) && t4i.a(this.f, gpgVar.f) && t4i.a(this.h, gpgVar.h) && this.n.equals(gpgVar.n)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.c, this.d, this.f});
+    }
+
+    public final String toString() {
+        String str = this.c;
+        int length = str.length() + 18;
+        String str2 = this.d;
+        if (str2 != null) {
+            length += str2.length();
+        }
+        StringBuilder sb = new StringBuilder(length);
+        sb.append(this.a);
+        sb.append("/");
+        sb.append(str);
+        if (str2 != null) {
+            sb.append("[");
+            if (str2.startsWith(str)) {
+                sb.append((CharSequence) str2, str.length(), str2.length());
+            } else {
+                sb.append(str2);
+            }
+            sb.append("]");
+        }
+        String str3 = this.f;
+        if (str3 != null) {
+            sb.append("/");
+            sb.append(Integer.toHexString(str3.hashCode()));
+        }
+        return sb.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        wwh.l(parcel, 3, this.c);
+        wwh.l(parcel, 4, this.d);
+        wwh.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        wwh.l(parcel, 6, this.f);
+        wwh.k(parcel, 7, this.h, i);
+        wwh.p(parcel, 8, this.n);
+        wwh.s(parcel, r);
     }
 }

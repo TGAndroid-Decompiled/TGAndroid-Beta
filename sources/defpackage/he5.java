@@ -1,30 +1,36 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
-public final class he5 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final String c;
-    public final long d;
-    public final String e;
-    public final byte[] f;
-    public final jhe h;
-    public final c n;
+import org.telegram.tgnet.TLRPC;
+public final class he5 implements w7f {
+    public final byte a;
+    public final mg5 b;
 
-    public he5(c cVar, String str, long j, String str2, byte[] bArr, jhe jheVar) {
-        this.n = cVar;
-        this.c = str;
-        this.d = j;
-        this.e = str2;
-        this.f = bArr;
-        this.h = jheVar;
+    public he5(mg5 mg5Var, byte b) {
+        this.a = b;
+        this.b = mg5Var;
     }
 
     @Override
-    public final synchronized void run() {
-        if (this.a) {
-            return;
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        mg5 mg5Var = this.b;
+        ezc ezcVar = (ezc) obj;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+        switch (b) {
+            case 0:
+                if (ezcVar != null) {
+                    gj7.w1(mg5Var.m1.a).f4(ezcVar, false);
+                } else {
+                    mg5Var.getClass();
+                }
+                nm.h3(new ae5(mg5Var, (byte) 10));
+                return;
+            default:
+                if (ezcVar != null) {
+                    gj7.w1(mg5Var.m1.a).f4(ezcVar, false);
+                    return;
+                }
+                return;
         }
-        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new vi2(this, this.h, (byte) 21));
     }
 }

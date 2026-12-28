@@ -1,100 +1,62 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class hz9 implements w0a {
-    public final sd7 a;
-    public final jn0 b;
-    public final uz9 c;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class hz9 implements u65, jn0 {
+    public final RenderNode a;
+    public final tb9 b;
+    public boolean c;
 
-    public hz9(uz9 uz9Var, sd7 sd7Var, jn0 jn0Var) {
-        this.c = uz9Var;
-        this.a = sd7Var;
-        this.b = jn0Var;
+    public hz9(tb9 tb9Var) {
+        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
+        this.a = renderNode;
+        this.b = tb9Var;
+        float max = Math.max(0.0f, ((((nm.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        renderNode.setPivotX(0.0f);
+        renderNode.setPivotY(0.0f);
+        renderNode.setScaleX(5.0f);
+        renderNode.setScaleY(5.0f);
     }
 
-    @Override
-    public final void a() {
-        sd7 sd7Var = this.a;
-        sd7Var.a = (byte) 3;
-        uz9 uz9Var = this.c;
-        uz9Var.k4.remove(sd7Var);
-        uz9Var.A4(this.b, sd7Var);
-        uz9Var.s3.onContentChanged();
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        if (i > 0 && i2 > 0) {
-            sd7 sd7Var = this.a;
-            sd7Var.j = i;
-            sd7Var.k = i2;
+    public final void a(int i, int i2) {
+        if (!this.c && i > 0 && i2 > 0 && c65.f().a) {
+            int i3 = (i + 4) / 5;
+            int i4 = (i2 + 4) / 5;
+            this.a.setPosition(0, 0, i3, i4);
+            this.c = true;
+            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
+            try {
+                beginRecording.scale(0.2f, 0.2f);
+                this.b.c(beginRecording);
+            } finally {
+                this.a.endRecording();
+                this.c = false;
+            }
         }
-        View L1 = this.c.L1(this.b);
-        if (L1 instanceof r0a) {
-            L1.requestLayout();
-            L1.invalidate();
-        }
     }
 
     @Override
-    public final void c(TLRPC.Photo photo) {
-        int i;
-        int i2;
-        sd7 sd7Var = this.a;
-        sd7Var.g = photo;
-        sd7Var.a = (byte) 2;
-        TLRPC.PhotoSize y = hk4.y(photo.sizes, an.b1(false), false, null, false);
-        if (y != null && (i = y.w) > 0 && (i2 = y.h) > 0) {
-            sd7Var.j = i;
-            sd7Var.k = i2;
-        }
-        jn0 jn0Var = this.b;
-        TL_iv.PageBlock S3 = uz9.S3(jn0Var, sd7Var);
-        if (S3 instanceof TL_iv.pageBlockPhoto) {
-            ((TL_iv.pageBlockPhoto) S3).photo_id = photo.id;
-        }
-        uz9 uz9Var = this.c;
-        uz9Var.k4.remove(sd7Var);
-        uz9Var.x4(jn0Var);
-        uz9Var.s3.onContentChanged();
+    public final in0 b() {
+        return new gz9(this);
     }
 
     @Override
-    public final void d(TLRPC.Document document) {
-        sd7 sd7Var = this.a;
-        sd7Var.h = document;
-        sd7Var.a = (byte) 2;
-        jn0 jn0Var = this.b;
-        TL_iv.PageBlock S3 = uz9.S3(jn0Var, sd7Var);
-        if (S3 instanceof TL_iv.pageBlockVideo) {
-            ((TL_iv.pageBlockVideo) S3).video_id = document.id;
+    public final void n(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        if (c65.f().a && canvas.isHardwareAccelerated()) {
+            canvas.drawRenderNode(this.a);
+        } else {
+            canvas.drawColor(-14933463);
         }
-        uz9 uz9Var = this.c;
-        uz9Var.k4.remove(sd7Var);
-        uz9Var.x4(jn0Var);
-        uz9Var.s3.onContentChanged();
+        canvas.restore();
     }
 
     @Override
-    public final void g(float f) {
-        this.a.f = f;
-        jn0 jn0Var = this.b;
-        uz9 uz9Var = this.c;
-        View L1 = uz9Var.L1(jn0Var);
-        if (L1 instanceof r0a) {
-            L1.requestLayout();
-            L1.invalidate();
-        }
-        uz9Var.s3.onContentChanged();
-    }
-
-    @Override
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void f(TLRPC.Document document) {
+    public final void c(in0 in0Var) {
     }
 }

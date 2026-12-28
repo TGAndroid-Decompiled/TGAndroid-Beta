@@ -1,45 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class e79 extends lh3 {
-    public int F = -1;
-    public final ProfileActivity G;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class e79 {
+    public static final e79[] f = new e79[4];
+    public final int a;
+    public soc b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
 
-    public e79(ProfileActivity profileActivity) {
-        this.G = profileActivity;
-    }
-
-    @Override
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override
-    public final void N() {
-        an.h3(new vp8(this, (byte) 27));
-    }
-
-    @Override
-    public final void P(pp9 pp9Var) {
-        RectF rectF = ProfileActivity.o7;
-        this.G.g4();
-    }
-
-    @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new d79(this, (byte) 0));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-            this.F = this.G.getNotificationCenter().p(null, this.F, true);
+    public e79(int i) {
+        this.a = i;
+        String string = gj7.w1(i).d4.getString("qrBackdrops", null);
+        if (!TextUtils.isEmpty(string)) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.w(string));
+                roc a = roc.a(serializedData, serializedData.readInt32(false), false);
+                if (a instanceof soc) {
+                    this.b = (soc) a;
+                }
+                serializedData.cleanup();
+            } catch (Exception e) {
+                tg4.g(e, true);
+            }
         }
-        super.m();
     }
 }

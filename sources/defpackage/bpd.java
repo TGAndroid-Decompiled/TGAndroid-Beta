@@ -1,67 +1,39 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class bpd extends ReplacementSpan {
-    public ImageReceiver a;
-    public int b;
-    public int c;
-    public final boolean d;
-    public final int e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class bpd extends TLMethod {
+    public boolean auto_code_entry;
+    public String first_name;
+    private int flags;
+    public String last_name;
+    public boolean no_joined_notifications;
+    public String phone_code_hash;
+    public String phone_number;
 
-    public bpd(View view, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.b = i;
-        this.c = i2;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.N0 = true;
-        imageReceiver.e0(bitmap);
-        imageReceiver.r1 = new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN);
-        this.e = i4;
-        this.d = true;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return i5d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = this.b;
-        int i7 = this.c;
-        ImageReceiver imageReceiver = this.a;
-        canvas.save();
-        if (this.d) {
-            imageReceiver.h0((int) f, i4 - (i7 - this.e), i6, i7);
-        } else {
-            imageReceiver.h0((int) f, g19.h(qz6.z(4.0f, i5, i3), i7, 2, i3), i6, i7);
-        }
-        imageReceiver.g(canvas);
-        canvas.restore();
+    public final String getName() {
+        return "auth.signUp";
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        int i3 = this.c;
-        if (fontMetricsInt != null) {
-            if (this.d) {
-                int i4 = this.e;
-                int i5 = -(i3 - i4);
-                fontMetricsInt.ascent = i5;
-                fontMetricsInt.top = i5;
-                fontMetricsInt.descent = i4;
-                fontMetricsInt.bottom = i4;
-            } else {
-                int M = ((-i3) / 2) - an.M(4.0f);
-                fontMetricsInt.ascent = M;
-                fontMetricsInt.top = M;
-                int M2 = (i3 - (i3 / 2)) - an.M(4.0f);
-                fontMetricsInt.descent = M2;
-                fontMetricsInt.bottom = M2;
-            }
-        }
-        return this.b;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1429752041);
+        int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.auto_code_entry);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeString(this.first_name);
+        outputSerializedData.writeString(this.last_name);
     }
 }

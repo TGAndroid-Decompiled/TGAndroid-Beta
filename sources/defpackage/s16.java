@@ -1,59 +1,37 @@
 package defpackage;
-public final class s16 implements fha {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final r16 d;
 
-    public s16(long j, long j2, long j3) {
-        this.d = new r16(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = y1h.a(j3 - j2, j);
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+public final class s16 implements Iterator {
+    public static final s16 a;
+    public static final s16[] b;
+
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new s16[]{r0};
+    }
+
+    public static s16 valueOf(String str) {
+        return (s16) Enum.valueOf(s16.class, str);
+    }
+
+    public static s16[] values() {
+        return (s16[]) b.clone();
     }
 
     @Override
-    public final long a() {
-        return this.b;
-    }
-
-    @Override
-    public final long b() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean c() {
-        return this.d.c();
-    }
-
-    @Override
-    public final boolean d() {
+    public final boolean hasNext() {
         return false;
     }
 
     @Override
-    public final zga e(long j) {
-        return this.d.e(j);
+    public final Object next() {
+        throw new NoSuchElementException();
     }
 
     @Override
-    public final long f(long j) {
-        r16 r16Var = this.d;
-        re reVar = r16Var.b;
-        if (reVar.b == 0) {
-            return -9223372036854775807L;
-        }
-        return reVar.n0(ghe.c(r16Var.a, j));
-    }
-
-    @Override
-    public final int g() {
-        return this.c;
-    }
-
-    @Override
-    public final long h() {
-        return this.d.c;
+    public final void remove() {
+        evh.p("no calls to next() since the last call to remove()", false);
     }
 }

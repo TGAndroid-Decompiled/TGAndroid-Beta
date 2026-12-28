@@ -1,26 +1,29 @@
 package defpackage;
-public abstract class qu {
-    public static final int a;
 
-    static {
-        Object ov9Var;
-        int i;
-        try {
-            String property = System.getProperty("kotlinx.serialization.json.pool.size");
-            property.getClass();
-            ov9Var = dxb.b(property);
-        } catch (Throwable th) {
-            ov9Var = new ov9(th);
+import android.animation.ValueAnimator;
+import org.telegram.ui.l;
+public final class qu implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final l b;
+
+    public qu(l lVar, byte b) {
+        this.a = b;
+        this.b = lVar;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        l lVar = this.b;
+        switch (b) {
+            case 0:
+                lVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                return;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lVar.d1 = floatValue;
+                lVar.u0.setTranslationY(((1.0f - floatValue) * nm.M(51.0f)) + lVar.t0);
+                return;
         }
-        if (ov9Var instanceof ov9) {
-            ov9Var = null;
-        }
-        Integer num = (Integer) ov9Var;
-        if (num != null) {
-            i = num.intValue();
-        } else {
-            i = 2097152;
-        }
-        a = i;
     }
 }

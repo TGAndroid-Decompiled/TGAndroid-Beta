@@ -1,70 +1,135 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public abstract class l41 extends u41 {
-    private k41 button;
-    private int childrenMeasuredWidth;
-    krd resourcesProvider;
-    public j51 timerView;
-    private boolean wrapWidth;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class l41 extends i31 implements tie {
+    public final wie a;
+    public Runnable b;
+    public Runnable c;
+    public n41 d;
+    public final TextView e;
+    public boolean f;
+    public final Drawable h;
+    public final Drawable n;
 
-    public l41(Context context, krd krdVar) {
-        super(context, krdVar);
-        this.resourcesProvider = krdVar;
-    }
-
-    public k41 getButton() {
-        return this.button;
+    public l41(wie wieVar, Context context, boolean z, boolean z2) {
+        super(context);
+        int v0;
+        float f;
+        float f2;
+        this.a = wieVar;
+        int i = aje.pj;
+        if (wieVar != null) {
+            v0 = wieVar.h(i);
+        } else {
+            v0 = aje.v0(null, i, false);
+        }
+        if (z) {
+            TextView textView = new TextView(context);
+            this.e = textView;
+            textView.setBackground(aje.d0((v0 & 16777215) | 419430400, 7, -1));
+            this.h = textView.getBackground();
+            du2.t(textView, 1, 14.0f);
+            vs8.y(textView, i, wieVar, null, 2131743334);
+            textView.setGravity(16);
+            if (z2) {
+                f = 34.0f;
+            } else {
+                f = 12.0f;
+            }
+            if (ki6.a0) {
+                f2 = 12.0f;
+            } else {
+                f2 = f;
+                f = 12.0f;
+            }
+            t1i.a(textView, f2, 8.0f, f, 8.0f);
+            addView(textView, nqh.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        }
+        if (z2) {
+            ImageView imageView = new ImageView(getContext());
+            imageView.setImageResource(2131231007);
+            cke.s(imageView, i, wieVar, PorterDuff.Mode.MULTIPLY);
+            if (!z) {
+                imageView.setBackground(aje.d0((v0 & 16777215) | 419430400, 1, -1));
+                this.n = imageView.getBackground();
+            }
+            t1i.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
+            addView(imageView, nqh.h(56.0f, 48.0f, 16));
+        }
+        setOnClickListener(new j1(this, (byte) 26));
     }
 
     @Override
-    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        k41 k41Var = this.button;
-        if (k41Var != null && view != k41Var) {
-            i2 = xr1.h(12.0f, k41Var.getMeasuredWidth(), i2);
-        }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
-        if (view != this.button) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
+    public final void c() {
+        this.d = null;
+        Runnable runnable = this.c;
+        if (runnable != null && !this.f) {
+            runnable.run();
         }
     }
 
     @Override
-    public void onMeasure(int i, int i2) {
-        this.childrenMeasuredWidth = 0;
-        if (this.wrapWidth) {
-            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
-        }
-        super.onMeasure(i, i2);
-        if (this.button != null && View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
+    public final void d(n41 n41Var) {
+        this.d = n41Var;
+    }
+
+    public final void e(String str) {
+        TextView textView = this.e;
+        if (textView != null) {
+            textView.setText(str);
         }
     }
 
-    public void setButton(k41 k41Var) {
-        k41 k41Var2 = this.button;
-        if (k41Var2 != null) {
-            removeCallback(k41Var2);
-            removeView(this.button);
-        }
-        this.button = k41Var;
-        if (k41Var != null) {
-            addCallback(k41Var);
-            addView(k41Var, 0, tzg.h(-2.0f, -2.0f, 8388629));
+    public final void f() {
+        if (this.d != null) {
+            this.f = true;
+            Runnable runnable = this.b;
+            if (runnable != null) {
+                runnable.run();
+            }
+            n41 n41Var = this.d;
+            if (n41Var != null) {
+                n41Var.b();
+            }
         }
     }
 
-    public void setTimer() {
-        j51 j51Var = new j51(getContext(), this.resourcesProvider);
-        this.timerView = j51Var;
-        j51Var.b = 5000L;
-        addView(j51Var, tzg.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+    @Override
+    public final void updateColors() {
+        int v0;
+        Drawable drawable;
+        try {
+            int i = aje.pj;
+            wie wieVar = this.a;
+            if (wieVar != null) {
+                v0 = wieVar.h(i);
+            } else {
+                v0 = aje.v0(null, i, false);
+            }
+            int i2 = (v0 & 16777215) | 419430400;
+            TextView textView = this.e;
+            if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
+                aje.G1(drawable, i2, true);
+            }
+            Drawable drawable2 = this.n;
+            if (drawable2 != null) {
+                aje.G1(drawable2, i2, true);
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
     }
 
-    public void setWrapWidth() {
-        this.wrapWidth = true;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public l41(wie wieVar, Context context, boolean z) {
+        this(wieVar, context, z, !z);
     }
 }

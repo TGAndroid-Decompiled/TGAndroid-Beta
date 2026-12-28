@@ -1,55 +1,17 @@
 package defpackage;
+public final class wpg implements mz7 {
+    public static final wpg a = new Object();
 
-import java.util.Arrays;
-public final class wpg extends mrg {
-    public final boolean a;
-
-    public wpg(boolean z) {
-        this.a = z;
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        int i;
-        mrg mrgVar = (mrg) obj;
-        int zza = mrgVar.zza();
-        int c = mrg.c((byte) -32);
-        if (c != zza) {
-            return c - mrgVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        wpg wpgVar = (wpg) mrgVar;
-        int i2 = 21;
-        if (true != this.a) {
-            i = 20;
-        } else {
-            i = 21;
-        }
-        if (true != wpgVar.a) {
-            i2 = 20;
-        }
-        return i - i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && wpg.class == obj.getClass() && this.a == ((wpg) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(mrg.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        return mrg.c((byte) -32);
+        throw new ClassCastException();
     }
 }

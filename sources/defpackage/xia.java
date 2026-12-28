@@ -1,35 +1,35 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class xia extends AnimatorListenerAdapter {
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.SessionsActivity;
+public final class xia implements re {
     public final byte a;
-    public final zia b;
+    public final SessionsActivity b;
 
-    public xia(zia ziaVar, byte b) {
+    public xia(SessionsActivity sessionsActivity, byte b) {
         this.a = b;
-        this.b = ziaVar;
+        this.b = sessionsActivity;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void u(ze zeVar, int i) {
         byte b = this.a;
-        zia ziaVar = this.b;
+        SessionsActivity sessionsActivity = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                ziaVar.K = null;
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                ziaVar.K = null;
-                return;
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    sessionsActivity.getParentActivity().startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return;
+                }
             default:
-                super.onAnimationEnd(animator);
-                ziaVar.P = 0.0f;
-                ziaVar.K = null;
-                ziaVar.O = false;
-                ziaVar.d(true, false);
+                sessionsActivity.r0();
                 return;
         }
     }

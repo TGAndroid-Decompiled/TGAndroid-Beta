@@ -1,88 +1,44 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ap7 implements RequestDelegate {
-    public final byte a = 1;
-    public final long b;
-    public final int c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.content.Context;
+public final class ap7 extends v61 {
+    public final byte p0;
+    public final d01 q0;
 
-    public ap7(kq7 kq7Var, TLRPC.User user, long j, qhe qheVar, int i) {
-        this.d = kq7Var;
-        this.e = user;
-        this.b = j;
-        this.f = qheVar;
-        this.c = i;
+    public ap7(d01 d01Var, Context context, wie wieVar, byte b) {
+        super(wieVar, context, true);
+        this.p0 = b;
+        this.q0 = d01Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+    public final float b(float f, float f2) {
+        byte b = this.p0;
+        boolean z = true;
+        d01 d01Var = this.q0;
         switch (b) {
             case 0:
-                kq7 kq7Var = (kq7) obj3;
-                TLRPC.User user = (TLRPC.User) obj2;
-                qhe qheVar = (qhe) obj;
-                ConcurrentHashMap concurrentHashMap = kq7Var.o1;
-                if (tL_error == null) {
-                    mqc mqcVar = (mqc) tLObject;
-                    TLRPC.UserFull userFull = mqcVar.full_user;
-                    int size = mqcVar.users.size();
-                    int i = 0;
-                    while (true) {
-                        if (i < size) {
-                            TLRPC.User user2 = mqcVar.users.get(i);
-                            if (user2 != null) {
-                                long j = user2.id;
-                                if (j == user.id && user2.bot && !user2.min) {
-                                    Integer num = (Integer) concurrentHashMap.get(Long.valueOf(j));
-                                    if (num == null || user2.bot_info_version > num.intValue()) {
-                                        concurrentHashMap.put(Long.valueOf(user2.id), Integer.valueOf(user2.bot_info_version));
-                                    }
-                                }
-                            }
-                            i++;
-                        }
-                    }
-                    kq7Var.q4(mqcVar.users, false);
-                    kq7Var.j4(mqcVar.chats, false);
-                    TLRPC.UserFull userFull2 = mqcVar.full_user;
-                    userFull2.user = kq7Var.b2(Long.valueOf(userFull2.id));
-                    kq7Var.getMessagesStorage().q2(userFull, false);
-                    kq7Var.S1().p0(this.b, userFull.stories);
-                    fj2 e = fj2.e(kq7Var.currentAccount);
-                    TLRPC.UserFull userFull3 = mqcVar.full_user;
-                    e.p(userFull3.id, userFull3.wallpaper);
-                    if (qheVar != null) {
-                        qheVar.a(userFull);
-                    }
-                    an.h3(new n27(kq7Var, userFull, user, this.c, (byte) 1));
-                    return;
+                cp7 cp7Var = (cp7) d01Var;
+                if (cp7Var.h2 != 0.0f) {
+                    z = false;
                 }
-                an.h3(new mk7(kq7Var, user, (byte) 1));
-                return;
+                cp7Var.h2 = f;
+                if (z) {
+                    cp7Var.i2 = new oi2(cp7Var, (byte) 2);
+                    cp7Var.V0(false);
+                }
+                return f;
             default:
-                aa9 aa9Var = (aa9) obj3;
-                aa9Var.getClass();
-                an.h3(new cg(aa9Var, tLObject, (at7) obj2, this.b, this.c, (ArrayList) obj));
-                return;
+                u6f u6fVar = (u6f) d01Var;
+                if (u6fVar.m2 != 0.0f) {
+                    z = false;
+                }
+                u6fVar.m2 = f;
+                if (z) {
+                    u6fVar.n2 = new oi2(u6fVar, (byte) 4);
+                    u6fVar.a1(false);
+                }
+                return f;
         }
-    }
-
-    public ap7(aa9 aa9Var, at7 at7Var, long j, int i, ArrayList arrayList) {
-        this.d = aa9Var;
-        this.e = at7Var;
-        this.b = j;
-        this.c = i;
-        this.f = arrayList;
     }
 }

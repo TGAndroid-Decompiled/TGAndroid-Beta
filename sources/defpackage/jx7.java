@@ -1,19 +1,17 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class jx7 extends x63 {
-    public jx7(x63 x63Var) {
-        super((byte) 0);
-        x63Var.getClass();
-        ((LinkedHashMap) this.a).putAll((LinkedHashMap) x63Var.a);
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
+public final class jx7 extends Switch {
+    public final kx7 e0;
+
+    public jx7(kx7 kx7Var, Context context, wie wieVar) {
+        super(context, wieVar);
+        this.e0 = kx7Var;
     }
 
     @Override
-    public final Object b(w63 w63Var) {
-        return ((LinkedHashMap) this.a).get(w63Var);
-    }
-
-    public jx7() {
-        this(v63.b);
+    public final int a(int i) {
+        return this.e0.a(i);
     }
 }

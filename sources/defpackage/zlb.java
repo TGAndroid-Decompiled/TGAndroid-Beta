@@ -1,40 +1,73 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-public final class zlb extends z91 {
-    @Override
-    public final void e(int i, Object obj, jhe jheVar) {
-        at7.b0(i).a.b(new p89(i, (Integer) obj, (e) jheVar, (byte) 21));
+import android.os.SystemClock;
+import j$.util.Objects;
+public final class zlb {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public long e;
+    public long f;
+    public boolean g;
+    public long h;
+    public final sb0 i;
+
+    public zlb(sb0 sb0Var, int i) {
+        this.i = sb0Var;
+        this.a = i;
     }
 
-    @Override
-    public final void f(int i, Object obj, long j, y91 y91Var) {
-        TLMethod<?> tLMethod;
-        Integer num = (Integer) obj;
-        if (num.intValue() == 1) {
-            ?? tLMethod2 = new TLMethod();
-            tLMethod2.hash = (int) j;
-            tLMethod = tLMethod2;
-        } else if (num.intValue() == 2) {
-            ?? tLMethod3 = new TLMethod();
-            tLMethod3.hash = (int) j;
-            tLMethod = tLMethod3;
-        } else if (num.intValue() == 3) {
-            ?? tLMethod4 = new TLMethod();
-            tLMethod4.hash = (int) j;
-            tLMethod = tLMethod4;
-        } else {
-            ?? tLMethod5 = new TLMethod();
-            tLMethod5.hash = (int) j;
-            tLMethod = tLMethod5;
+    public final void a() {
+        Object l;
+        Object obj;
+        sb0 sb0Var = this.i;
+        cpb cpbVar = (cpb) sb0Var.f;
+        ea4 ea4Var = (ea4) sb0Var.a;
+        if (ea4Var.h() == 2 && ea4Var.s() && ea4Var.v0() == 0) {
+            cne y0 = ea4Var.y0();
+            if (y0.p()) {
+                l = null;
+            } else {
+                l = y0.l(ea4Var.A());
+            }
+            int k0 = ea4Var.k0();
+            int L = ea4Var.L();
+            long b0 = ea4Var.b0();
+            long max = Math.max(0L, ea4Var.o() - Math.max(0L, b0 - ea4Var.k()));
+            if (l != null && k0 == -1) {
+                b0 -= t7f.n0(y0.g(l, (zme) sb0Var.e).e);
+            }
+            ((apb) sb0Var.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            boolean z = this.g;
+            int i = this.a;
+            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+                obj = l;
+                if (b0 == this.e && max == this.f) {
+                    if (elapsedRealtime - this.h >= i) {
+                        ((y94) sb0Var.c).a.w1(new n94(2, new dmb(1, i), 1003));
+                        return;
+                    }
+                    return;
+                }
+            } else {
+                obj = l;
+            }
+            this.g = true;
+            this.h = elapsedRealtime;
+            this.b = obj;
+            this.c = k0;
+            this.d = L;
+            this.e = b0;
+            this.f = max;
+            cpbVar.i(1);
+            cpbVar.k(1, i);
+            return;
         }
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new gp7(y91Var, (byte) 2));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        at7.b0(i).a.b(new p89(i, (TLRPC.TL_messages_emojiGroups) obj2, (Integer) obj, (byte) 22));
+        if (this.g) {
+            cpbVar.i(1);
+        }
+        this.g = false;
     }
 }

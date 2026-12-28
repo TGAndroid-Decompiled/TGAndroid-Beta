@@ -1,93 +1,72 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class zv7 extends Drawable {
-    public yv7 a;
-    public final Paint b;
-    public int c;
-    public int d;
-    public final long e;
-    public int f;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
+public final class zv7 {
+    public final IconCompat a;
+    public final CharSequence b;
+    public final PendingIntent c;
+    public boolean d;
+    public final Bundle e;
+    public ArrayList f;
+    public byte g;
+    public boolean h;
 
-    public zv7() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = 255;
-        this.d = 255;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(an.M(1.0f));
-        this.e = System.currentTimeMillis();
-    }
-
-    public final void a(int i) {
-        if (i != this.f) {
-            int alpha = Color.alpha(i);
-            this.d = alpha;
-            this.b.setColor(gr2.p(i, (int) ((alpha / 255.0f) * this.c)));
+    public zv7(int i, PendingIntent pendingIntent, String str) {
+        IconCompat e;
+        if (i == 0) {
+            e = null;
+        } else {
+            e = IconCompat.e(null, "", i);
         }
-        this.f = i;
+        Bundle bundle = new Bundle();
+        this.d = true;
+        this.h = true;
+        this.a = e;
+        this.b = lw7.c(str);
+        this.c = pendingIntent;
+        this.e = bundle;
+        this.f = null;
+        this.d = true;
+        this.g = (byte) 0;
+        this.h = true;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int min = Math.min(bounds.width(), bounds.height());
-        Paint paint = this.b;
-        canvas.drawCircle(bounds.centerX(), bounds.centerY(), (min >> 1) - an.M(0.5f), paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        canvas.save();
-        long j = this.e;
-        canvas.rotate(((((float) (currentTimeMillis - j)) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - an.M(3.0f), paint);
-        canvas.restore();
-        canvas.save();
-        canvas.rotate(((((float) (currentTimeMillis - j)) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), an.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final Drawable.ConstantState getConstantState() {
-        yv7 yv7Var = this.a;
-        if (yv7Var == null) {
-            ?? constantState = new Drawable.ConstantState();
-            this.a = constantState;
-            return constantState;
+    public final void a(yh9 yh9Var) {
+        ArrayList arrayList = this.f;
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            this.f = arrayList;
         }
-        return yv7Var;
+        arrayList.add(yh9Var);
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return an.M(12.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return an.M(12.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            float f = this.d / 255.0f;
-            this.b.setAlpha((int) (f * i));
+    public final aw7 b() {
+        yh9[] yh9VarArr;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = this.f;
+        if (arrayList3 != null) {
+            int size = arrayList3.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList3.get(i);
+                i++;
+                yh9 yh9Var = (yh9) obj;
+                yh9Var.getClass();
+                arrayList2.add(yh9Var);
+            }
         }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        if (!arrayList.isEmpty()) {
+            yh9[] yh9VarArr2 = (yh9[]) arrayList.toArray(new yh9[arrayList.size()]);
+        }
+        if (arrayList2.isEmpty()) {
+            yh9VarArr = null;
+        } else {
+            yh9VarArr = (yh9[]) arrayList2.toArray(new yh9[arrayList2.size()]);
+        }
+        return new aw7(this.a, this.b, this.c, this.e, yh9VarArr, this.d, this.g, this.h);
     }
 }

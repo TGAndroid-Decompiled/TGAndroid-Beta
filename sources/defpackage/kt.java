@@ -1,303 +1,146 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.graphics.Rect;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class kt extends zo9 {
-    public final byte a;
-    public final Object b;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class kt extends FrameLayout implements uv7 {
+    public final int a;
+    public final kd6 b;
+    public final Runnable c;
 
-    public kt(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public kt(Context context, int i, wie wieVar, Runnable runnable, ed3 ed3Var) {
+        super(context);
+        int i2;
+        this.a = i;
+        this.c = runnable;
+        hx2.r(i).B();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, nqh.e(-1, -2, 17));
+        ImageView imageView = new ImageView(context);
+        int M = nm.M(80.0f);
+        int i3 = aje.E7;
+        ShapeDrawable I = aje.I(M, aje.u0(i3, wieVar));
+        yje M2 = cke.M(i3);
+        imageView.setBackground(I);
+        cke.j(imageView, I, M2, null, wieVar);
+        imageView.setImageResource(2131231611);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        if (ed3Var != null) {
+            i2 = 14;
+        } else {
+            i2 = 0;
+        }
+        linearLayout.addView(imageView, nqh.t(80, 80, 49, 0, i2, 0, 14));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        cke.X(textView, aje.d5, wieVar);
+        textView.setTypeface(nm.o());
+        textView.setGravity(1);
+        textView.setText(ki6.M0(2131754120, null));
+        linearLayout.addView(textView, nqh.t(-1, -2, 1, 32, 0, 32, 9));
+        kd6 kd6Var = new kd6(context, null);
+        this.b = kd6Var;
+        kd6Var.setTextSize(1, 14.0f);
+        cke.X(kd6Var, aje.t6, wieVar);
+        kd6Var.setGravity(1);
+        b();
+        linearLayout.addView(kd6Var, nqh.t(-1, -2, 1, 32, 0, 32, 25));
+        linearLayout.addView(a(2131232067, ki6.N0("ArchiveHintSection1"), ki6.N0("ArchiveHintSection1Info"), wieVar), nqh.t(-1, -2, 7, 32, 0, 32, 16));
+        linearLayout.addView(a(2131232068, ki6.N0("ArchiveHintSection2"), ki6.N0("ArchiveHintSection2Info"), wieVar), nqh.t(-1, -2, 7, 32, 0, 32, 16));
+        linearLayout.addView(a(2131232070, ki6.N0("ArchiveHintSection3"), ki6.N0("ArchiveHintSection3Info"), wieVar), nqh.t(-1, -2, 7, 32, 0, 32, 16));
+        if (ed3Var != null) {
+            v61 h = emb.h(24, wieVar, context, true);
+            h.i(ki6.N0("GotIt"), false, true);
+            h.setOnClickListener(new j1(ed3Var, (byte) 11));
+            linearLayout.addView(h, nqh.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
+        }
+    }
+
+    public final FrameLayout a(int i, String str, String str2, wie wieVar) {
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        ImageView imageView = new ImageView(getContext());
+        int i2 = aje.d5;
+        cke.s(imageView, i2, wieVar, PorterDuff.Mode.SRC_ATOP);
+        imageView.setImageResource(i);
+        frameLayout.addView(imageView, nqh.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(getContext());
+        cke.X(textView, i2, wieVar);
+        textView.setTypeface(nm.o());
+        textView.setTextSize(0, nm.M(14.0f));
+        textView.setText(str);
+        linearLayout.addView(textView, nqh.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        TextView textView2 = new TextView(getContext());
+        cke.X(textView2, aje.t6, wieVar);
+        textView2.setTextSize(0, nm.M(14.0f));
+        textView2.setText(str2);
+        linearLayout.addView(textView2, nqh.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        frameLayout.addView(linearLayout, nqh.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
+        return frameLayout;
+    }
+
+    public final void b() {
+        boolean z;
+        String str;
+        x0c x0cVar = hx2.r(this.a).b0;
+        if (x0cVar != null) {
+            z = x0cVar.keep_archived_unmuted;
+        } else {
+            z = true;
+        }
+        if (z) {
+            str = "ArchiveHintSubtitle";
+        } else {
+            str = "ArchiveHintSubtitleUnmutedMove";
+        }
+        String N0 = ki6.N0(str);
+        int i = aje.Rc;
+        SpannableStringBuilder S2 = nm.S2(N0, i, 0, this.c, null);
+        SpannableString spannableString = new SpannableString(">");
+        Drawable mutate = getContext().getResources().getDrawable(2131232074).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        so2 so2Var = new so2(0, mutate);
+        so2Var.a(i);
+        so2Var.c(nm.M(18.0f));
+        so2Var.I = nm.M(11.0f);
+        so2Var.r = -nm.M(5.0f);
+        spannableString.setSpan(so2Var, 0, spannableString.length(), 33);
+        this.b.setText(nm.L2(S2, spannableString, ">"));
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
-        float[] fArr;
-        int i;
-        int U;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i2;
-        int i3;
-        int i4;
-        byte b = this.a;
-        int i5 = 0;
-        boolean z4 = true;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ot otVar = (ot) obj;
-                int b2 = recyclerView.W(view).b();
-                if (b2 == 0) {
-                    rect.left = an.M(18.0f);
-                }
-                if (b2 == otVar.getAdapter().b() - 1) {
-                    rect.right = an.M(18.0f);
-                    return;
-                }
-                int b3 = otVar.getAdapter().b();
-                if (b3 == 4) {
-                    rect.right = ((otVar.getWidth() - an.M(36.0f)) - (an.M(58.0f) * b3)) / (b3 - 1);
-                    return;
-                } else {
-                    rect.right = an.M(24.0f);
-                    return;
-                }
-            case 1:
-                yt0 yt0Var = (yt0) obj;
-                if (view instanceof v1b) {
-                    yt0Var.a((v1b) view);
-                    int i6 = yt0Var.f.b;
-                    rect.set(0, 0, i6, i6);
-                    return;
-                }
-                rect.left = 0;
-                rect.top = 0;
-                rect.bottom = 0;
-                rect.right = 0;
-                return;
-            case 2:
-                rx1 rx1Var = (rx1) obj;
-                rect.bottom = 0;
-                rect.top = 0;
-                if ((view instanceof zn1) && pxa.B0) {
-                    int M = an.M(2.0f);
-                    rect.bottom = M;
-                    rect.top = M;
-                    return;
-                } else if (view instanceof wf2) {
-                    wf2 wf2Var = (wf2) view;
-                    if (pxa.B0 && rx1Var.H0 != null) {
-                        rx1Var.id(wf2Var, RecyclerView.U(view) - rx1Var.H0.N);
-                    }
-                    rect.top = wf2Var.getCompactMessageSpacing();
-                    qh7 currentMessagesGroup = wf2Var.getCurrentMessagesGroup();
-                    if (currentMessagesGroup != null) {
-                        ArrayList arrayList = currentMessagesGroup.e;
-                        nh7 currentPosition = wf2Var.getCurrentPosition();
-                        if (currentPosition != null && currentPosition.m != null) {
-                            Point point = an.q;
-                            float max = Math.max(point.x, point.y) * 0.5f;
-                            int extraInsetHeight = wf2Var.getExtraInsetHeight();
-                            int i7 = 0;
-                            while (true) {
-                                if (i7 < currentPosition.m.length) {
-                                    extraInsetHeight += (int) Math.ceil(fArr[i7] * max);
-                                    i7++;
-                                } else {
-                                    int round = (Math.round(an.p * 7.0f) * (currentPosition.d - currentPosition.c)) + extraInsetHeight;
-                                    int size = arrayList.size();
-                                    while (true) {
-                                        if (i5 < size) {
-                                            nh7 nh7Var = (nh7) arrayList.get(i5);
-                                            byte b4 = nh7Var.c;
-                                            byte b5 = currentPosition.c;
-                                            if (b4 == b5 && ((nh7Var.a != currentPosition.a || nh7Var.b != currentPosition.b || b4 != b5 || nh7Var.d != currentPosition.d) && b4 == b5)) {
-                                                round = de9.f(4.0f, (int) Math.ceil(max * nh7Var.f), round);
-                                            } else {
-                                                i5++;
-                                            }
-                                        }
-                                    }
-                                    rect.bottom = -round;
-                                    return;
-                                }
-                            }
-                        } else {
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                } else {
-                    return;
-                }
-                break;
-            case 3:
-                if (RecyclerView.U(view) == ((ArrayList) obj).size() - 1) {
-                    rect.bottom = an.M(4.0f);
-                    return;
-                }
-                return;
-            case 4:
-                nt3 nt3Var = (nt3) obj;
-                if (nt3Var.J0 > 0.0f && RecyclerView.U(view) == 0) {
-                    rect.bottom += (int) nt3Var.J0;
-                    return;
-                }
-                return;
-            case 5:
-                if (!((h34) obj).e.C1(RecyclerView.U(view))) {
-                    i5 = an.M(4.0f);
-                }
-                rect.right = i5;
-                rect.bottom = an.M(4.0f);
-                return;
-            case 6:
-                boolean z5 = view instanceof h54;
-                fy fyVar = ((i54) obj).p1;
-                if (z5) {
-                    rect.left = -fyVar.getPaddingLeft();
-                    rect.right = -fyVar.getPaddingRight();
-                    return;
-                }
-                fyVar.getClass();
-                if (RecyclerView.U(view) == 1) {
-                    rect.top = an.M(14.0f);
-                    return;
-                }
-                return;
-            case 7:
-                j94 j94Var = (j94) obj;
-                w74 w74Var = j94Var.T;
-                if (view instanceof dnb) {
-                    rect.left = an.M(5.0f);
-                    rect.right = an.M(5.0f);
-                    if (RecyclerView.U(view) + 1 > j94Var.V.I && !mfe.h(j94Var.g1).p() && !j94Var.Y0) {
-                        rect.top = an.M(10.0f);
-                        return;
-                    }
-                    return;
-                } else if (!(view instanceof oo9) && !(view instanceof b84)) {
-                    if (view instanceof vg0) {
-                        rect.bottom = an.M(12.0f);
-                        return;
-                    }
-                    return;
-                } else {
-                    rect.left = -w74Var.getPaddingLeft();
-                    rect.right = -w74Var.getPaddingRight();
-                    if (view instanceof b84) {
-                        rect.top = an.M(8.0f);
-                        return;
-                    }
-                    return;
-                }
-            case 8:
-                p42 p42Var = (p42) obj;
-                int i8 = p42Var.b;
-                if ((view.getLayoutParams() instanceof qh5) && ((qh5) view.getLayoutParams()).f != 1) {
-                    i = 0;
-                } else {
-                    i = p42Var.b;
-                }
-                rect.set(0, 0, i8, i);
-                return;
-            case 9:
-                rect.left = 0;
-                rect.right = 0;
-                rect.top = 0;
-                rect.bottom = 0;
-                ap9 layoutManager = recyclerView.getLayoutManager();
-                df7 df7Var = ((cf7) obj).m3;
-                if (layoutManager == df7Var.d && (U = RecyclerView.U(view)) != 0 && !df7Var.f.N()) {
-                    if (df7Var.f.I() == null && df7Var.f.Y == null) {
-                        rect.top = an.M(2.0f);
-                    } else {
-                        U--;
-                        xe7 xe7Var = df7Var.d;
-                        xe7Var.z1();
-                        if (U > xe7Var.U) {
-                            rect.top = an.M(2.0f);
-                        }
-                    }
-                    if (!df7Var.d.C1(U)) {
-                        i5 = an.M(2.0f);
-                    }
-                    rect.right = i5;
-                    return;
-                }
-                return;
-            case 10:
-                if (RecyclerView.U(view) == ((fj7) obj).c.size() - 1) {
-                    rect.bottom = an.M(4.0f);
-                    return;
-                }
-                return;
-            case 11:
-                super.d(rect, view, recyclerView, mp9Var);
-                gw7 gw7Var = (gw7) obj;
-                if (RecyclerView.U(view) == gw7Var.W1.size()) {
-                    rect.bottom = gw7Var.f2;
-                    return;
-                }
-                return;
-            case 12:
-                int U2 = RecyclerView.U(view);
-                rk8 rk8Var = (rk8) obj;
-                int i9 = rk8Var.f0;
-                if (U2 >= i9) {
-                    int i10 = rk8Var.j0;
-                    if (U2 < i9 + i10) {
-                        int i11 = U2 - i9;
-                        int i12 = i11 / 3;
-                        if (i12 == 0) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (i12 == (i10 - 1) / 3) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        int i13 = i11 % 3;
-                        if (i13 == 0) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                        if (i13 != 2) {
-                            z4 = false;
-                        }
-                        if (z) {
-                            i2 = an.M(8.0f);
-                        } else {
-                            i2 = 0;
-                        }
-                        rect.top = i2;
-                        if (z2) {
-                            i3 = an.M(8.0f);
-                        } else {
-                            i3 = 0;
-                        }
-                        rect.bottom = i3;
-                        if (z3) {
-                            i4 = an.M(10.0f);
-                        } else {
-                            i4 = 0;
-                        }
-                        rect.left = i4;
-                        if (z4) {
-                            i5 = an.M(10.0f);
-                        }
-                        rect.right = i5;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 13:
-                super.d(rect, view, recyclerView, mp9Var);
-                yka ykaVar = (yka) obj;
-                if (RecyclerView.U(view) == ykaVar.X1.size()) {
-                    rect.bottom = ykaVar.j2;
-                    return;
-                }
-                return;
-            default:
-                super.d(rect, view, recyclerView, mp9Var);
-                gge ggeVar = (gge) obj;
-                if (RecyclerView.U(view) == ggeVar.Z1.size()) {
-                    rect.bottom = ggeVar.j2;
-                    return;
-                }
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.m0) {
+            b();
         }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yv7.f(this.a).b(this, yv7.m0);
+        b();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yv7.f(this.a).n(this, yv7.m0);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(nm.M(400.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
     }
 }

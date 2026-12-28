@@ -1,31 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-public final class u63 implements je9 {
-    public final byte a;
-    public final v9 b;
-
-    public u63(v9 v9Var, byte b) {
-        this.a = b;
-        this.b = v9Var;
-    }
-
-    @Override
-    public final Object mo11get() {
-        byte b = this.a;
-        v9 v9Var = this.b;
+import android.os.Bundle;
+import org.json.JSONObject;
+public class u63 extends z33 {
+    public u63(String str, Bundle bundle, byte b) {
+        super(str, bundle);
         switch (b) {
-            case 0:
-                return new t63((Context) v9Var.a, new Object(), new bbh((byte) 29), (byte) 0);
-            case 1:
-                String packageName = ((Context) v9Var.a).getPackageName();
-                if (packageName == null) {
-                    yaf.i("Cannot return null from a non-@Nullable @Provides method");
-                    return null;
+            case 2:
+                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                if (str.length() > 0) {
+                    return;
                 }
-                return packageName;
+                ji6.l("password should not be empty");
+                throw null;
+            case 3:
+                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+                if (str.length() != 0) {
+                    try {
+                        new JSONObject(str);
+                        return;
+                    } catch (Exception unused) {
+                    }
+                }
+                ji6.l("authenticationResponseJson must not be empty, and must be a valid JSON");
+                throw null;
             default:
-                return new dca(dca.d, (Context) v9Var.a, "com.google.android.datatransport.events");
+                bundle.getClass();
+                if (str.length() > 0) {
+                    return;
+                }
+                ji6.l("type should not be empty");
+                throw null;
         }
     }
 }

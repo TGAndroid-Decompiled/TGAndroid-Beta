@@ -1,32 +1,17 @@
 package defpackage;
+public final class tyg implements mz7 {
+    public static final tyg a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class tyg extends sb5 {
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-        if (queryLocalInterface instanceof dhh) {
-            return (dhh) queryLocalInterface;
-        }
-        return new dhh(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 11925000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.clearcut.service.START";
+        throw new ClassCastException();
     }
 }

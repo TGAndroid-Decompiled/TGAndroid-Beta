@@ -1,54 +1,18 @@
 package defpackage;
+public enum wih implements gag {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class wih {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int indexOf;
-        StringBuilder sb = new StringBuilder(str.length() + (objArr.length << 4));
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i >= length || (indexOf = str.indexOf("%s", i2)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i2, indexOf);
-            sb.append(b(objArr[i]));
-            i2 = indexOf + 2;
-            i++;
-        }
-        sb.append((CharSequence) str, i2, str.length());
-        if (i < length) {
-            String str2 = " [";
-            while (i < objArr.length) {
-                sb.append(str2);
-                sb.append(b(objArr[i]));
-                i++;
-                str2 = ", ";
-            }
-            sb.append(']');
-        }
-        return sb.toString();
+    wih(int i) {
+        this.a = i;
     }
 
-    public static String b(Object obj) {
-        if (obj == null) {
-            return "null";
-        }
-        try {
-            return obj.toString();
-        } catch (Exception e) {
-            String name = obj.getClass().getName();
-            String hexString = Integer.toHexString(System.identityHashCode(obj));
-            String p = qz6.p(name, "@", hexString, new StringBuilder(name.length() + 1 + String.valueOf(hexString).length()));
-            Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(p), (Throwable) e);
-            String name2 = e.getClass().getName();
-            StringBuilder sb = new StringBuilder(p.length() + 8 + name2.length() + 1);
-            qz6.w(sb, "<", p, " threw ", name2);
-            sb.append(">");
-            return sb.toString();
-        }
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

@@ -1,32 +1,26 @@
 package defpackage;
+public final class ha3 extends dob implements ww4 {
+    public Throwable a;
+    public byte b;
+    public final oa3 c;
 
-import android.os.Bundle;
-import android.text.Spanned;
-public abstract class ha3 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
-    public static final String e;
-
-    static {
-        String str = ghe.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
-        e = "4";
+    public ha3(oa3 oa3Var, uy2 uy2Var) {
+        super(1, uy2Var);
+        this.c = oa3Var;
     }
 
-    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
-        Bundle bundle2 = new Bundle();
-        bundle2.putInt(a, spanned.getSpanStart(obj));
-        bundle2.putInt(b, spanned.getSpanEnd(obj));
-        bundle2.putInt(c, spanned.getSpanFlags(obj));
-        bundle2.putInt(d, i);
-        if (bundle != null) {
-            bundle2.putBundle(e, bundle);
-        }
-        return bundle2;
+    @Override
+    public final uy2 create(uy2 uy2Var) {
+        return new ha3(this.c, uy2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        return ((ha3) create((uy2) obj)).invokeSuspend(j4f.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ha3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

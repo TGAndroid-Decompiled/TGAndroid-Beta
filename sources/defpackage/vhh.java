@@ -1,60 +1,41 @@
 package defpackage;
-
-import java.util.logging.Level;
-import java.util.logging.Logger;
 public abstract class vhh {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
+    public static final void a(lc1 lc1Var, uy2 uy2Var, boolean z) {
+        Object g;
+        a4f a4fVar;
+        Object r = lc1Var.r();
+        Throwable f = lc1Var.f(r);
+        if (f != null) {
+            g = new im9(f);
+        } else {
+            g = lc1Var.g(r);
+        }
+        if (z) {
+            uy2Var.getClass();
+            ns3 ns3Var = (ns3) uy2Var;
+            vy2 vy2Var = ns3Var.e;
+            Object obj = ns3Var.h;
+            hz2 context = vy2Var.getContext();
+            Object c = wfg.c(context, obj);
+            if (c != wfg.a) {
+                a4fVar = xdh.c(vy2Var, context, c);
             } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = g19.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
+                a4fVar = null;
+            }
+            try {
+                vy2Var.resumeWith(g);
+                if (a4fVar != null && !a4fVar.S()) {
+                    return;
                 }
+                wfg.a(context, c);
+                return;
+            } catch (Throwable th) {
+                if (a4fVar == null || a4fVar.S()) {
+                    wfg.a(context, c);
+                }
+                throw th;
             }
-            objArr[i2] = sb;
-            i2++;
         }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
-        }
-        return sb2.toString();
+        uy2Var.resumeWith(g);
     }
 }

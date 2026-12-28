@@ -1,149 +1,528 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class hi0 implements p13, m23, Serializable {
-    private final p13 completion;
+import android.accounts.Account;
+import android.content.AttributionSource;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Scope;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
+public abstract class hi0 {
+    public static final sc4[] D = new sc4[0];
+    public boolean A;
+    public volatile yoh B;
+    public final AtomicInteger C;
+    public int a;
+    public long b;
+    public long c;
+    public int d;
+    public long e;
+    public volatile String f;
+    public cz g;
+    public final Context h;
+    public final Looper i;
+    public final kbi j;
+    public final xdg k;
+    public final Object l;
+    public final Object m;
+    public q7g n;
+    public fi0 o;
+    public IInterface p;
+    public final ArrayList q;
+    public rvg r;
+    public byte s;
+    public final vrf t;
+    public final x6b u;
+    public final short v;
+    public final String w;
+    public volatile String x;
+    public volatile g00 y;
+    public vu2 z;
 
-    public hi0(p13 p13Var) {
-        this.completion = p13Var;
+    public hi0(Context context, Looper looper, kbi kbiVar, int i, vrf vrfVar, x6b x6bVar, String str) {
+        Object obj = u75.d;
+        this.f = null;
+        this.l = new Object();
+        this.m = new Object();
+        this.q = new ArrayList();
+        this.s = (byte) 1;
+        this.z = null;
+        this.A = false;
+        this.B = null;
+        this.C = new AtomicInteger(0);
+        dvh.i(context, "Context must not be null");
+        this.h = context;
+        dvh.i(looper, "Looper must not be null");
+        this.i = looper;
+        dvh.i(kbiVar, "Supervisor must not be null");
+        this.j = kbiVar;
+        this.k = new xdg(this, looper);
+        this.v = i;
+        this.t = vrfVar;
+        this.u = x6bVar;
+        this.w = str;
     }
 
-    public p13 create(p13 p13Var) {
-        p13Var.getClass();
-        throw new UnsupportedOperationException("create(Continuation) has not been overridden");
-    }
-
-    @Override
-    public m23 getCallerFrame() {
-        p13 p13Var = this.completion;
-        if (p13Var instanceof m23) {
-            return (m23) p13Var;
+    public final void A(int i, IInterface iInterface) {
+        boolean z;
+        boolean z2;
+        cz czVar;
+        boolean z3 = false;
+        if (i != 4) {
+            z = false;
+        } else {
+            z = true;
         }
+        if (iInterface == null) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        if (z == z2) {
+            z3 = true;
+        }
+        dvh.b(z3);
+        synchronized (this.l) {
+            this.s = i;
+            this.p = iInterface;
+            Bundle bundle = null;
+            if (i != 1) {
+                if (i != 2 && i != 3) {
+                    if (i == 4) {
+                        dvh.h(iInterface);
+                        IInterface iInterface2 = iInterface;
+                        this.c = System.currentTimeMillis();
+                    }
+                } else {
+                    rvg rvgVar = this.r;
+                    if (rvgVar != null && (czVar = this.g) != null) {
+                        String str = (String) czVar.c;
+                        String str2 = (String) czVar.d;
+                        StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 70 + String.valueOf(str2).length());
+                        sb.append("Calling connect() while still connected, missing disconnect() for ");
+                        sb.append(str);
+                        sb.append(" on ");
+                        sb.append(str2);
+                        Log.e("GmsClient", sb.toString());
+                        kbi kbiVar = this.j;
+                        String str3 = (String) this.g.c;
+                        dvh.h(str3);
+                        String str4 = (String) this.g.d;
+                        if (this.w == null) {
+                            this.h.getClass();
+                        }
+                        kbiVar.c(str3, str4, rvgVar, this.g.b);
+                        this.C.incrementAndGet();
+                    }
+                    rvg rvgVar2 = new rvg(this, this.C.get());
+                    this.r = rvgVar2;
+                    String o = o();
+                    String n = n();
+                    boolean p = p();
+                    this.g = new cz(o, n, p, (byte) 15);
+                    if (p && i() < 17895000) {
+                        throw new IllegalStateException("Internal Error, the minimum apk version of this BaseGmsClient is too low to support dynamic lookup. Start service action: ".concat(String.valueOf((String) this.g.c)));
+                    }
+                    kbi kbiVar2 = this.j;
+                    String str5 = (String) this.g.c;
+                    dvh.h(str5);
+                    String str6 = (String) this.g.d;
+                    String str7 = this.w;
+                    if (str7 == null) {
+                        str7 = this.h.getClass().getName();
+                    }
+                    vu2 b = kbiVar2.b(new z4i(str5, str6, this.g.b), rvgVar2, str7);
+                    if (!b.d()) {
+                        cz czVar2 = this.g;
+                        String str8 = (String) czVar2.c;
+                        String str9 = (String) czVar2.d;
+                        StringBuilder sb2 = new StringBuilder(String.valueOf(str8).length() + 34 + String.valueOf(str9).length());
+                        sb2.append("unable to connect to service: ");
+                        sb2.append(str8);
+                        sb2.append(" on ");
+                        sb2.append(str9);
+                        Log.w("GmsClient", sb2.toString());
+                        int i2 = b.b;
+                        if (i2 == -1) {
+                            i2 = 16;
+                        }
+                        if (b.c != null) {
+                            bundle = new Bundle();
+                            bundle.putParcelable("pendingIntent", b.c);
+                        }
+                        int i3 = this.C.get();
+                        i8h i8hVar = new i8h(this, i2, bundle);
+                        xdg xdgVar = this.k;
+                        xdgVar.sendMessage(xdgVar.obtainMessage(7, i3, -1, i8hVar));
+                    }
+                }
+            } else {
+                rvg rvgVar3 = this.r;
+                if (rvgVar3 != null) {
+                    kbi kbiVar3 = this.j;
+                    String str10 = (String) this.g.c;
+                    dvh.h(str10);
+                    String str11 = (String) this.g.d;
+                    if (this.w == null) {
+                        this.h.getClass();
+                    }
+                    kbiVar3.c(str10, str11, rvgVar3, this.g.b);
+                    this.r = null;
+                }
+            }
+        }
+    }
+
+    public void a(fi0 fi0Var) {
+        dvh.i(fi0Var, "Connection progress callbacks cannot be null.");
+        this.o = fi0Var;
+        A(2, null);
+    }
+
+    public IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = yp5.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.identitycredentials.internal.IIdentityCredentialService");
+        if (queryLocalInterface instanceof zp5) {
+            return (zp5) queryLocalInterface;
+        }
+        return new xp5(iBinder);
+    }
+
+    public void c() {
+        this.C.incrementAndGet();
+        ArrayList arrayList = this.q;
+        synchronized (arrayList) {
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                ((z6g) arrayList.get(i)).d();
+            }
+            arrayList.clear();
+        }
+        synchronized (this.m) {
+            this.n = null;
+        }
+        A(1, null);
+    }
+
+    public final void d(String str) {
+        this.f = str;
+        c();
+    }
+
+    public void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        byte b;
+        IInterface iInterface;
+        q7g q7gVar;
+        long j;
+        synchronized (this.l) {
+            b = this.s;
+            iInterface = this.p;
+        }
+        synchronized (this.m) {
+            q7gVar = this.n;
+        }
+        printWriter.append((CharSequence) str).append("mConnectState=");
+        if (b != 1) {
+            if (b != 2) {
+                if (b != 3) {
+                    if (b != 4) {
+                        if (b != 5) {
+                            printWriter.print("UNKNOWN");
+                        } else {
+                            printWriter.print("DISCONNECTING");
+                        }
+                    } else {
+                        printWriter.print("CONNECTED");
+                    }
+                } else {
+                    printWriter.print("LOCAL_CONNECTING");
+                }
+            } else {
+                printWriter.print("REMOTE_CONNECTING");
+            }
+        } else {
+            printWriter.print("DISCONNECTED");
+        }
+        printWriter.append(" mService=");
+        if (iInterface == null) {
+            printWriter.append("null");
+        } else {
+            printWriter.append((CharSequence) l()).append("@").append((CharSequence) Integer.toHexString(System.identityHashCode(iInterface.asBinder())));
+        }
+        printWriter.append(" mServiceBroker=");
+        if (q7gVar == null) {
+            printWriter.println("null");
+        } else {
+            printWriter.append("IGmsServiceBroker@").println(Integer.toHexString(System.identityHashCode(q7gVar.a)));
+        }
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US);
+        if (this.c > 0) {
+            PrintWriter append = printWriter.append((CharSequence) str).append("lastConnectedTime=");
+            long j2 = this.c;
+            String format = simpleDateFormat.format(new Date(j2));
+            j = 0;
+            StringBuilder sb = new StringBuilder(String.valueOf(j2).length() + 1 + String.valueOf(format).length());
+            sb.append(j2);
+            sb.append(" ");
+            sb.append(format);
+            append.println(sb.toString());
+        } else {
+            j = 0;
+        }
+        if (this.b > j) {
+            printWriter.append((CharSequence) str).append("lastSuspendedCause=");
+            int i = this.a;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        printWriter.append((CharSequence) String.valueOf(i));
+                    } else {
+                        printWriter.append("CAUSE_DEAD_OBJECT_EXCEPTION");
+                    }
+                } else {
+                    printWriter.append("CAUSE_NETWORK_LOST");
+                }
+            } else {
+                printWriter.append("CAUSE_SERVICE_DISCONNECTED");
+            }
+            PrintWriter append2 = printWriter.append(" lastSuspendedTime=");
+            long j3 = this.b;
+            String format2 = simpleDateFormat.format(new Date(j3));
+            StringBuilder sb2 = new StringBuilder(String.valueOf(j3).length() + 1 + String.valueOf(format2).length());
+            sb2.append(j3);
+            sb2.append(" ");
+            sb2.append(format2);
+            append2.println(sb2.toString());
+        }
+        if (this.e > j) {
+            printWriter.append((CharSequence) str).append("lastFailedStatus=").append((CharSequence) bch.a(this.d));
+            PrintWriter append3 = printWriter.append(" lastFailedTime=");
+            long j4 = this.e;
+            String format3 = simpleDateFormat.format(new Date(j4));
+            StringBuilder sb3 = new StringBuilder(String.valueOf(j4).length() + 1 + String.valueOf(format3).length());
+            sb3.append(j4);
+            sb3.append(" ");
+            sb3.append(format3);
+            append3.println(sb3.toString());
+        }
+    }
+
+    public sc4[] f() {
+        return D;
+    }
+
+    public Bundle g() {
         return null;
     }
 
-    public final p13 getCompletion() {
-        return this.completion;
+    public Bundle h() {
+        return new Bundle();
     }
 
-    public StackTraceElement getStackTraceElement() {
+    public int i() {
+        return 17895000;
+    }
+
+    public void j(jp5 jp5Var, Set set) {
+        String attributionTag;
+        Bundle h = h();
+        if (Build.VERSION.SDK_INT < 31) {
+            attributionTag = this.x;
+        } else if (this.y == null) {
+            attributionTag = this.x;
+        } else {
+            AttributionSource attributionSource = this.y.a;
+            if (attributionSource == null) {
+                attributionTag = this.x;
+            } else if (attributionSource.getAttributionTag() == null) {
+                attributionTag = this.x;
+            } else {
+                attributionTag = attributionSource.getAttributionTag();
+            }
+        }
+        String str = attributionTag;
+        short s = this.v;
+        int i = v75.a;
+        Scope[] scopeArr = y05.I;
+        Bundle bundle = new Bundle();
+        sc4[] sc4VarArr = y05.J;
+        y05 y05Var = new y05(6, s, i, null, null, scopeArr, bundle, null, sc4VarArr, sc4VarArr, true, 0, false, str);
+        y05Var.d = this.h.getPackageName();
+        y05Var.h = h;
+        if (set != null) {
+            y05Var.f = (Scope[]) set.toArray(new Scope[0]);
+        }
+        if (w()) {
+            y05Var.n = new Account("<<default account>>", "com.google");
+            if (jp5Var != null) {
+                y05Var.e = jp5Var.asBinder();
+            }
+        } else if (this instanceof g8g) {
+            y05Var.n = null;
+        }
+        y05Var.r = D;
+        y05Var.s = f();
+        if (x()) {
+            y05Var.y = true;
+        }
+        try {
+            synchronized (this.m) {
+                q7g q7gVar = this.n;
+                if (q7gVar != null) {
+                    q7gVar.a(new spg(this, this.C.get()), y05Var);
+                } else {
+                    Log.w("GmsClient", "mServiceBroker is null, client disconnected");
+                }
+            }
+        } catch (DeadObjectException e) {
+            Log.w("GmsClient", "IGmsServiceBroker.getService failed", e);
+            int i2 = this.C.get();
+            xdg xdgVar = this.k;
+            xdgVar.sendMessage(xdgVar.obtainMessage(6, i2, 3));
+        } catch (RemoteException e2) {
+            e = e2;
+            Log.w("GmsClient", "IGmsServiceBroker.getService failed", e);
+            u(8, null, null, this.C.get());
+        } catch (SecurityException e3) {
+            throw e3;
+        } catch (RuntimeException e4) {
+            e = e4;
+            Log.w("GmsClient", "IGmsServiceBroker.getService failed", e);
+            u(8, null, null, this.C.get());
+        }
+    }
+
+    public final IInterface k() {
+        IInterface iInterface;
+        synchronized (this.l) {
+            if (this.s != 5) {
+                if (q()) {
+                    IInterface iInterface2 = this.p;
+                    dvh.i(iInterface2, "Client is connected but service is null");
+                    iInterface = iInterface2;
+                } else {
+                    throw new IllegalStateException("Not connected. Call connect() and wait for onConnected() to be called.");
+                }
+            } else {
+                throw new DeadObjectException();
+            }
+        }
+        return iInterface;
+    }
+
+    public String l() {
+        return "com.google.android.gms.identitycredentials.internal.IIdentityCredentialService";
+    }
+
+    public Intent m() {
+        throw new UnsupportedOperationException("Not a sign in API");
+    }
+
+    public String n() {
+        return "com.google.android.gms.identitycredentials.service.START";
+    }
+
+    public String o() {
+        return "com.google.android.gms";
+    }
+
+    public boolean p() {
+        if (i() >= 211700000) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean q() {
+        boolean z;
+        synchronized (this.l) {
+            if (this.s == 4) {
+                z = true;
+            } else {
+                z = false;
+            }
+        }
+        return z;
+    }
+
+    public final boolean r() {
+        boolean z;
+        synchronized (this.l) {
+            byte b = this.s;
+            z = true;
+            if (b != 2 && b != 3) {
+                z = false;
+            }
+        }
+        return z;
+    }
+
+    public void s(vu2 vu2Var) {
+        this.d = vu2Var.b;
+        this.e = System.currentTimeMillis();
+    }
+
+    public void t(int i) {
+        this.a = i;
+        this.b = System.currentTimeMillis();
+    }
+
+    public void u(int i, IBinder iBinder, Bundle bundle, int i2) {
+        y0h y0hVar = new y0h(this, i, iBinder, bundle);
+        xdg xdgVar = this.k;
+        xdgVar.sendMessage(xdgVar.obtainMessage(1, i2, -1, y0hVar));
+    }
+
+    public boolean v() {
+        return true;
+    }
+
+    public boolean w() {
+        return false;
+    }
+
+    public boolean x() {
+        return this instanceof cm9;
+    }
+
+    public final boolean y(int i, int i2, IInterface iInterface) {
+        synchronized (this.l) {
+            if (this.s != i) {
+                return false;
+            }
+            A(i2, iInterface);
+            return true;
+        }
+    }
+
+    public final void z() {
+        byte b;
         int i;
-        String str;
-        Method method;
-        Object invoke;
-        Method method2;
-        Object invoke2;
-        Object obj;
-        Integer num;
-        int i2;
-        de3 de3Var = (de3) getClass().getAnnotation(de3.class);
-        String str2 = null;
-        if (de3Var == null) {
-            return null;
+        synchronized (this.l) {
+            b = this.s;
         }
-        int v = de3Var.v();
-        if (v <= 1) {
-            int i3 = -1;
-            try {
-                Field declaredField = getClass().getDeclaredField("label");
-                declaredField.setAccessible(true);
-                Object obj2 = declaredField.get(this);
-                if (obj2 instanceof Integer) {
-                    num = (Integer) obj2;
-                } else {
-                    num = null;
-                }
-                if (num != null) {
-                    i2 = num.intValue();
-                } else {
-                    i2 = 0;
-                }
-                i = i2 - 1;
-            } catch (Exception unused) {
-                i = -1;
-            }
-            if (i >= 0) {
-                i3 = de3Var.l()[i];
-            }
-            pu7 pu7Var = zmf.b;
-            pu7 pu7Var2 = zmf.a;
-            if (pu7Var == null) {
-                try {
-                    pu7 pu7Var3 = new pu7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
-                    zmf.b = pu7Var3;
-                    pu7Var = pu7Var3;
-                } catch (Exception unused2) {
-                    zmf.b = pu7Var2;
-                    pu7Var = pu7Var2;
-                }
-            }
-            if (pu7Var != pu7Var2 && (method = pu7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = pu7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
-                Method method3 = pu7Var.c;
-                if (method3 != null) {
-                    obj = method3.invoke(invoke2, null);
-                } else {
-                    obj = null;
-                }
-                if (obj instanceof String) {
-                    str2 = obj;
-                }
-            }
-            if (str2 == null) {
-                str = de3Var.c();
-            } else {
-                str = str2 + '/' + de3Var.c();
-            }
-            return new StackTraceElement(str, de3Var.m(), de3Var.f(), i3);
+        if (b == 3) {
+            this.A = true;
+            i = 5;
+        } else {
+            i = 4;
         }
-        throw new IllegalStateException(("Debug metadata version mismatch. Expected: 1, got " + v + ". Please update the Kotlin standard library.").toString());
-    }
-
-    public Object invokeSuspend(Object obj) {
-        q5h.b(obj);
-        return rde.a;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        while (true) {
-            hi0 hi0Var = this;
-            p13 p13Var = hi0Var.completion;
-            p13Var.getClass();
-            try {
-                obj = hi0Var.invokeSuspend(obj);
-                if (obj == l23.a) {
-                    return;
-                }
-            } catch (Throwable th) {
-                obj = new ov9(th);
-            }
-            hi0Var.releaseIntercepted();
-            if (p13Var instanceof hi0) {
-                this = p13Var;
-            } else {
-                p13Var.resumeWith(obj);
-                return;
-            }
-        }
-    }
-
-    public String toString() {
-        StringBuilder sb = new StringBuilder("Continuation at ");
-        Object stackTraceElement = getStackTraceElement();
-        if (stackTraceElement == null) {
-            stackTraceElement = getClass().getName();
-        }
-        sb.append(stackTraceElement);
-        return sb.toString();
-    }
-
-    public p13 create(Object obj, p13 p13Var) {
-        p13Var.getClass();
-        throw new UnsupportedOperationException("create(Any?;Continuation) has not been overridden");
-    }
-
-    public void releaseIntercepted() {
+        xdg xdgVar = this.k;
+        xdgVar.sendMessage(xdgVar.obtainMessage(i, this.C.get(), 16));
     }
 }

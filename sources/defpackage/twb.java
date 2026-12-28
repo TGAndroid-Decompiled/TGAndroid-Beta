@@ -1,22 +1,26 @@
 package defpackage;
-public final class twb implements aa6 {
-    public static final twb a = new Object();
-    public static final p39 b = new p39("kotlin.String", o39.f);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class twb extends qwb {
+    public ArrayList<TLRPC.Reaction> reactions = new ArrayList<>();
 
     @Override
-    public final void b(s50 s50Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        s50Var.k(str);
+    public final String getName() {
+        return "chatReactionsSome";
     }
 
     @Override
-    public final Object c(bsh bshVar) {
-        return bshVar.m();
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.reactions = Vector.deserialize(inputSerializedData, new dpb((byte) 5), z);
     }
 
     @Override
-    public final xqa d() {
-        return b;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1713193015);
+        Vector.serialize(outputSerializedData, this.reactions);
     }
 }

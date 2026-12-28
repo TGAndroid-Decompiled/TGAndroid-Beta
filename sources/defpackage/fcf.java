@@ -1,22 +1,38 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class fcf extends c4 {
-    public static final Parcelable.Creator<fcf> CREATOR = new oa7((byte) 24);
-    public final ArrayList a;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class fcf implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
 
-    public fcf(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
+    public fcf(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = g6h.r(parcel, 20293);
-        g6h.p(parcel, 1, this.a);
-        g6h.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerHolderBase.k(videoPlayerHolderBase);
+                return;
+            case 1:
+                VideoPlayerHolderBase.j(videoPlayerHolderBase);
+                return;
+            case 2:
+                VideoPlayerHolderBase.h(videoPlayerHolderBase);
+                return;
+            case 3:
+                VideoPlayerHolderBase.g(videoPlayerHolderBase);
+                return;
+            case 4:
+                VideoPlayerHolderBase.a(videoPlayerHolderBase);
+                return;
+            default:
+                VideoPlayerHolderBase.f(videoPlayerHolderBase);
+                return;
+        }
     }
 }

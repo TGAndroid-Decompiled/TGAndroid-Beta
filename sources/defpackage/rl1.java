@@ -1,38 +1,47 @@
 package defpackage;
-
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class rl1 implements Runnable {
+public final class rl1 extends ql1 {
     public final byte a;
-    public final jm1 b;
-    public final elb c;
-    public final TwoStepVerificationActivity d;
+    public final char b;
 
-    public rl1(jm1 jm1Var, elb elbVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public rl1(char c, byte b) {
         this.a = b;
-        this.b = jm1Var;
-        this.c = elbVar;
-        this.d = twoStepVerificationActivity;
+        this.b = c;
     }
 
     @Override
-    public final void run() {
+    public final boolean b(char c) {
+        switch (this.a) {
+            case 0:
+                if (c == this.b) {
+                    return true;
+                }
+                return false;
+            default:
+                if (c != this.b) {
+                    return true;
+                }
+                return false;
+        }
+    }
+
+    @Override
+    public final ul1 c() {
+        switch (this.a) {
+            case 0:
+                return new rl1(this.b, (byte) 1);
+            default:
+                return new rl1(this.b, (byte) 0);
+        }
+    }
+
+    public final String toString() {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        elb elbVar = this.c;
-        jm1 jm1Var = this.b;
+        char c = this.b;
         switch (b) {
             case 0:
-                jm1Var.D0.setLoading(false);
-                elbVar.presentFragment(twoStepVerificationActivity);
-                return;
-            case 1:
-                jm1Var.J0.setLoading(false);
-                elbVar.presentFragment(twoStepVerificationActivity);
-                return;
+                return "CharMatcher.is('" + ul1.d(c) + "')";
             default:
-                jm1Var.J0.setLoading(false);
-                elbVar.presentFragment(twoStepVerificationActivity);
-                return;
+                return "CharMatcher.isNot('" + ul1.d(c) + "')";
         }
     }
 }

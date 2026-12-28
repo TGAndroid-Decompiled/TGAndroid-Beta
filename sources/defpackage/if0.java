@@ -1,109 +1,53 @@
 package defpackage;
-public class if0 implements aha {
-    public final byte a;
-    public final long b;
-    public final Object c;
 
-    public if0(long j, long j2) {
-        cha chaVar;
-        this.a = (byte) 2;
-        this.b = j;
-        if (j2 == 0) {
-            chaVar = cha.c;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class if0 extends FrameLayout {
+    public final hf0 a;
+    public boolean b;
+    public boolean c;
+    public d8f d;
+
+    public if0(Activity activity, wie wieVar) {
+        super(activity);
+        int v0;
+        hf0 hf0Var = new hf0(this, activity);
+        this.a = hf0Var;
+        hf0Var.setHapticFeedbackEnabled(true);
+        hf0Var.setImageResource(2131232771);
+        cke.s(hf0Var, aje.Df, wieVar, PorterDuff.Mode.MULTIPLY);
+        hf0Var.setScaleType(ImageView.ScaleType.CENTER);
+        hf0Var.setContentDescription(ki6.M0(2131754916, null));
+        hf0Var.setFocusable(true);
+        hf0Var.setOnClickListener(new z20((byte) 1));
+        addView(hf0Var, nqh.e(36, 36, 17));
+        int v02 = aje.v0(null, aje.c6, false);
+        int M = nm.M(36.0f);
+        int i = aje.X5;
+        if (wieVar != null) {
+            v0 = wieVar.h(i);
         } else {
-            chaVar = new cha(0L, j2);
+            v0 = aje.v0(null, i, false);
         }
-        this.c = new zga(chaVar, chaVar);
+        wu9 g0 = aje.g0(M, v0, v02);
+        yje M2 = cke.M(i);
+        hf0Var.setBackground(g0);
+        cke.j(hf0Var, g0, M2, null, wieVar);
+        hf0Var.setOutlineProvider(new av9(18));
+        hf0Var.setElevation(nm.M(1.0f));
+        hf0Var.setClipToOutline(true);
+        setClickable(true);
     }
 
     @Override
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return true;
-            default:
-                return false;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(42.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(42.0f), 1073741824));
     }
 
-    @Override
-    public final boolean d() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final zga e(long j) {
-        long j2;
-        long j3;
-        byte b = this.a;
-        int i = 1;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                kf0 kf0Var = (kf0) obj;
-                zga b2 = kf0Var.i[0].b(j);
-                while (true) {
-                    cm2[] cm2VarArr = kf0Var.i;
-                    if (i < cm2VarArr.length) {
-                        zga b3 = cm2VarArr[i].b(j);
-                        if (b3.a.b < b2.a.b) {
-                            b2 = b3;
-                        }
-                        i++;
-                    } else {
-                        return b2;
-                    }
-                }
-            case 1:
-                vs4 vs4Var = (vs4) obj;
-                vs4Var.k.getClass();
-                us4 us4Var = vs4Var.k;
-                long[] jArr = (long[]) us4Var.b;
-                long[] jArr2 = (long[]) us4Var.c;
-                int f = ghe.f(jArr, ghe.k((vs4Var.e * j) / 1000000, 0L, vs4Var.j - 1), false);
-                if (f == -1) {
-                    j3 = 0;
-                    j2 = 0;
-                } else {
-                    j2 = jArr[f];
-                    j3 = jArr2[f];
-                }
-                int i2 = vs4Var.e;
-                long j4 = (j2 * 1000000) / i2;
-                long j5 = this.b;
-                cha chaVar = new cha(j4, j3 + j5);
-                if (j4 != j && f != jArr.length - 1) {
-                    int i3 = f + 1;
-                    return new zga(chaVar, new cha((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
-                }
-                return new zga(chaVar, chaVar);
-            default:
-                return (zga) obj;
-        }
-    }
-
-    @Override
-    public final long h() {
-        switch (this.a) {
-            case 0:
-                return this.b;
-            case 1:
-                return ((vs4) this.c).b();
-            default:
-                return this.b;
-        }
-    }
-
-    public if0(long j) {
-        this(j, 0L);
-        this.a = (byte) 2;
-    }
-
-    public if0(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    public void setOnBackspace(d8f d8fVar) {
+        this.d = d8fVar;
     }
 }

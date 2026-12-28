@@ -2,30 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class r0d extends TLMethod {
-    public boolean collapsed;
-    public TLRPC.InputChannel community;
-    private int flags;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+public class r0d extends n0d {
+    int flags;
 
     @Override
     public final String getName() {
-        return "communities.toggleCommunityCollapsedInDialogs";
+        return "userStatusLastWeek";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.by_me = TLObject.hasFlag(readInt32, 1);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-681122838);
-        int flag = TLObject.setFlag(this.flags, 1, this.collapsed);
+        outputSerializedData.writeInt32(1410997530);
+        int flag = TLObject.setFlag(this.flags, 1, this.by_me);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.community.serializeToStream(outputSerializedData);
     }
 }

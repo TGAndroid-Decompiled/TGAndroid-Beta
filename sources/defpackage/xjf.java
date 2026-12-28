@@ -1,13 +1,26 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
-public abstract class xjf {
-    public static final xp a = new Object();
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class xjf extends Drawable {
+    public final int a = -15130842;
 
-    static {
-        Charset charset = StandardCharsets.UTF_8;
-        Pattern pattern = pg1.a;
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.drawColor(this.a);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

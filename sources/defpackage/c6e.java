@@ -1,40 +1,36 @@
 package defpackage;
-public final class c6e {
-    public static final c6e d = new c6e(new t22());
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
 
-    static {
-        String str = ghe.a;
-        e = "1";
-        f = "2";
-        g = "3";
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class c6e extends TLMethod {
+    public long gift_id;
 
-    public c6e(t22 t22Var) {
-        this.a = t22Var.a;
-        this.b = t22Var.b;
-        this.c = t22Var.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1038213101 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.sample_attributes = new ArrayList<>();
+            tLObject2.prices = new ArrayList<>();
+            tLObject2.next_prices = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        if (obj != null && c6e.class == obj.getClass()) {
-            c6e c6eVar = (c6e) obj;
-            if (this.a == c6eVar.a && this.b == c6eVar.b && this.c == c6eVar.c) {
-                return true;
-            }
-        }
-        return false;
+        return (yfd) TLObject.TLdeserialize("payments.starGiftUpgradePreview", tLObject, inputSerializedData, i, z);
     }
 
-    public final int hashCode() {
-        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
+    @Override
+    public final String getName() {
+        return "payments.getStarGiftUpgradePreview";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1667580751);
+        outputSerializedData.writeInt64(this.gift_id);
     }
 }

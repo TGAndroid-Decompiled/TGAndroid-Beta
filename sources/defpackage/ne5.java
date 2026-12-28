@@ -1,64 +1,57 @@
 package defpackage;
+public final class ne5 extends kq {
+    public final byte c;
+    public final mg5 d;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.a;
-import org.telegram.ui.Wallet.c;
-public final class ne5 implements jhe {
-    public final byte a;
-    public final a b;
-
-    public ne5(a aVar, byte b) {
-        this.a = b;
-        this.b = aVar;
+    public ne5(mg5 mg5Var, byte b) {
+        this.c = b;
+        this.d = mg5Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        String str = "NULL_ERROR";
-        a aVar = this.b;
+    public final int i(int i) {
+        int i2;
+        hg5 hg5Var;
+        int i3;
+        int i4;
+        int i5;
+        byte b = this.c;
+        mg5 mg5Var = this.d;
         switch (b) {
             case 0:
-                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
-                String str2 = (String) obj2;
-                c cVar = aVar.d;
-                if (importedWalletProof == null) {
-                    if (str2 != null) {
-                        str = str2;
-                    }
-                    c.o("disable backup: failed to prove challenge: ".concat(str));
-                    return;
+                if (mg5.t5) {
+                    i2 = 6;
+                } else {
+                    i2 = 2;
                 }
-                ?? tLMethod = new TLMethod();
-                tLMethod.new_public_key = aVar.c;
-                ?? tLObject = new TLObject();
-                tLMethod.proof = tLObject;
-                tLObject.signature = importedWalletProof.signature;
-                tLObject.timestamp = importedWalletProof.timestamp;
-                ConnectionsManager.getInstance(cVar.a).sendRequestTyped(tLMethod, new oc((byte) 0), new ne5(aVar, (byte) 1));
-                return;
+                if (!mg5.u5 && i >= (i3 = (hg5Var = mg5Var.H1).K) && i < (i4 = hg5Var.L)) {
+                    int i6 = i4 - i3;
+                    if (i == i4 - 1 && (mg5.t5 || i6 % 2 != 0)) {
+                        i5 = 2;
+                    } else {
+                        i5 = 1;
+                    }
+                    if (mg5.t5) {
+                        if (i6 == 1) {
+                            return 6;
+                        }
+                        if (i6 != 2) {
+                            return 2;
+                        }
+                        return 3;
+                    }
+                    return i5;
+                }
+                return i2;
             default:
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                ?? r5 = (TLRPC.TL_error) obj2;
-                c cVar2 = aVar.d;
-                if (walletState == null) {
-                    StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
-                    if (r5 != 0) {
-                        str = r5;
-                    }
-                    sb.append((Object) str);
-                    c.o(sb.toString());
-                    return;
+                int size = mg5Var.f4.e.size();
+                if (size <= 1 || size == 2) {
+                    return 6;
                 }
-                cVar2.G0(walletState);
-                cVar2.f0();
-                an.i3(new xt3((byte) 8), 1000L);
-                return;
+                if (size == 3 && i != 0 && i != 1) {
+                    return 6;
+                }
+                return 3;
         }
     }
 }

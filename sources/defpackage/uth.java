@@ -1,47 +1,49 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class uth extends c4 {
-    public static final Parcelable.Creator<uth> CREATOR = new zgf((byte) 6);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-
-    public uth(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public abstract class uth {
+    public static int a(ByteBuffer byteBuffer) {
+        int i = 0;
+        for (int i2 = 0; i2 < 8; i2++) {
+            byte b = byteBuffer.get();
+            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
+            if ((b & 128) == 0) {
+                return i;
+            }
+        }
+        return i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static ArrayList b(ByteBuffer byteBuffer) {
+        int remaining;
+        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
+        ArrayList arrayList = new ArrayList();
+        while (asReadOnlyBuffer.hasRemaining()) {
+            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
+            try {
+                byte b = asReadOnlyBuffer.get();
+                int i = (b >> 3) & 15;
+                if (((b >> 2) & 1) != 0) {
+                    asReadOnlyBuffer.get();
+                }
+                if (((b >> 1) & 1) != 0) {
+                    remaining = a(asReadOnlyBuffer);
+                } else {
+                    remaining = asReadOnlyBuffer.remaining();
+                }
+                if (asReadOnlyBuffer.position() + remaining > asReadOnlyBuffer.limit()) {
+                    break;
+                }
+                duplicate.limit(asReadOnlyBuffer.position());
+                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
+                duplicate2.limit(asReadOnlyBuffer.position() + remaining);
+                arrayList.add(new rz7(i, duplicate2));
+                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + remaining);
+            } catch (BufferUnderflowException unused) {
+            }
         }
-        if (!(obj instanceof uth)) {
-            return false;
-        }
-        uth uthVar = (uth) obj;
-        if (this.a == uthVar.a && this.b == uthVar.b && this.c == uthVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        g6h.s(parcel, r);
+        return arrayList;
     }
 }

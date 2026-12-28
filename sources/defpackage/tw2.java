@@ -1,49 +1,30 @@
 package defpackage;
 
-import java.util.function.IntSupplier;
-public final class tw2 extends mw2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+import java.text.Collator;
+import java.util.Comparator;
+public final class tw2 implements Comparator {
+    public final byte a;
+    public final Collator b;
+    public final Object c;
 
-    public final void u() {
-        this.h = 25;
+    public tw2(Object obj, Collator collator, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = collator;
     }
 
-    public final uw2 v(ax2 ax2Var) {
-        boolean z;
-        i8a i8aVar;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            i8aVar = intSupplier;
-        } else {
-            int i = this.d;
-            if (i >= this.f && i <= this.g) {
-                z = true;
-            } else {
-                z = false;
-            }
-            r(z, Integer.valueOf(i));
-            i8aVar = new i8a(this.d);
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        Collator collator = this.b;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                hx2 hx2Var = (hx2) obj3;
+                return collator.compare(n6f.k(hx2Var.getMessagesController().b2(Long.valueOf(((rxb) obj).user_id)), true), n6f.k(hx2Var.getMessagesController().b2(Long.valueOf(((rxb) obj2).user_id)), true));
+            default:
+                xo6 xo6Var = (xo6) obj3;
+                return collator.compare(n6f.k((qzc) xo6Var.f(((rxb) obj).user_id), true), n6f.k((qzc) xo6Var.f(((rxb) obj2).user_id), true));
         }
-        uw2 uw2Var = new uw2(s(), i8aVar, this.f, this.g, this.h, this.a);
-        q(ax2Var, uw2Var);
-        return uw2Var;
-    }
-
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
-    }
-
-    public final void x(int i, int i2) {
-        if (i <= i2) {
-            this.f = i;
-            this.g = i2;
-            return;
-        }
-        po6.j(w50.h(i, i2, "range ", ".."));
     }
 }

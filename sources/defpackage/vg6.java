@@ -1,43 +1,30 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class vg6 implements ve, eo9 {
-    public final byte a;
-    public final kh6 b;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class vg6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final xy5 d = new xy5(this, (byte) 14);
+    public final wg6 e;
 
-    public vg6(kh6 kh6Var, byte b) {
-        this.a = b;
-        this.b = kh6Var;
+    public vg6(wg6 wg6Var) {
+        this.e = wg6Var;
     }
 
     @Override
-    public final boolean e(int i, View view) {
-        kh6 kh6Var = this.b;
-        kh6Var.m1.getOnItemClickListener().e(i, view);
-        if (kh6Var.b2 != 19) {
-            try {
-                view.performHapticFeedback(0);
-            } catch (Exception unused) {
-            }
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            nm.h3(this.d);
         }
-        return false;
-    }
-
-    @Override
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        kh6 kh6Var = this.b;
-        switch (b) {
-            case 0:
-                kh6Var.E2.presentFragment(new PremiumPreviewFragment(0, null));
-                kh6Var.dismiss();
-                dfVar.dismiss();
-                return;
-            default:
-                dfVar.dismiss();
-                kh6Var.V0();
-                return;
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
         }
     }
 }

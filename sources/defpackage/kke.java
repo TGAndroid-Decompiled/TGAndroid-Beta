@@ -1,149 +1,193 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.display.DisplayManager;
-import android.os.Build;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import android.view.Surface;
-public final class kke {
-    public final u07 a;
-    public final pke b;
-    public final short c;
-    public boolean d;
-    public long g;
-    public boolean i;
-    public boolean l;
-    public boolean m;
-    public int e = 0;
-    public long f = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public float j = 1.0f;
-    public y0c k = y0c.a;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class kke implements du5, ze9, htf, re {
+    public final byte a;
+    public final ple b;
 
-    public kke(Context context, u07 u07Var, long j) {
-        this.a = u07Var;
-        this.c = (int) j;
-        this.b = new pke(context);
+    public kke(ple pleVar, byte b) {
+        this.a = b;
+        this.b = pleVar;
     }
 
-    public final int a(long r29, long r31, long r33, long r35, boolean r37, boolean r38, long r39, long r41, defpackage.i11 r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kke.a(long, long, long, long, boolean, boolean, long, long, i11):int");
-    }
-
-    public final boolean b(boolean z) {
-        if (z && (this.e == 3 || (this.m && !this.l))) {
-            this.h = -9223372036854775807L;
-            return true;
-        } else if (this.h == -9223372036854775807L) {
-            return false;
-        } else {
-            this.k.getClass();
-            if (SystemClock.elapsedRealtime() < this.h) {
-                return true;
-            }
-            this.h = -9223372036854775807L;
-            return false;
-        }
-    }
-
-    public final void c(boolean z) {
-        long j;
-        this.i = z;
-        long j2 = this.c;
-        if (j2 > 0) {
-            this.k.getClass();
-            j = SystemClock.elapsedRealtime() + j2;
-        } else {
-            j = -9223372036854775807L;
-        }
-        this.h = j;
-    }
-
-    public final void d() {
-        mke mkeVar;
-        this.d = true;
-        this.k.getClass();
-        this.g = ghe.X(SystemClock.elapsedRealtime());
-        pke pkeVar = this.b;
-        pkeVar.d = true;
-        pkeVar.b();
-        if (!pkeVar.b) {
-            DisplayManager displayManager = (DisplayManager) pkeVar.a.getSystemService("display");
-            mke mkeVar2 = null;
-            if (displayManager != null) {
-                try {
-                    Choreographer choreographer = Choreographer.getInstance();
-                    if (Build.VERSION.SDK_INT >= 33) {
-                        mkeVar = new oke(choreographer, displayManager);
-                    } else {
-                        mkeVar = new mke(choreographer, displayManager);
-                    }
-                    mkeVar2 = mkeVar;
-                } catch (RuntimeException e) {
-                    rmf.h("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
+    @Override
+    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ple pleVar = this.b;
+        if (!(pleVar.G1 instanceof qtf)) {
+            Drawable s = imageReceiver.s();
+            if (z && s != null) {
+                wke wkeVar = pleVar.a;
+                nm.q(s);
+                wkeVar.k(pleVar.Y0(s), s, Float.valueOf(pleVar.q1));
+                if (!z2 && pleVar.K1 && pleVar.B1 == null) {
+                    pleVar.C0.getImageReceiver().E0 = false;
+                    pleVar.v1();
+                    pleVar.C0.getImageReceiver().E0 = true;
                 }
+                pleVar.f1();
             }
-            pkeVar.c = mkeVar2;
-            pkeVar.b = true;
         }
-        mke mkeVar3 = pkeVar.c;
-        if (mkeVar3 != null) {
-            mkeVar3.a();
-        }
-        pkeVar.c(false);
     }
 
-    public final void e(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    this.e = Math.min(this.e, 2);
+    @Override
+    public final void e(float f, float f2, int i, View view) {
+        if (view instanceof od2) {
+            od2 od2Var = (od2) view;
+            boolean O2 = od2Var.O2(f);
+            ple pleVar = this.b;
+            if (O2) {
+                if (od2Var.getMessageObject().b4()) {
+                    pleVar.l1(3, true);
+                    return;
                 } else {
-                    dld.a();
+                    pleVar.l1(1, true);
                     return;
                 }
-            } else {
-                this.e = 0;
             }
-        } else {
-            this.e = 1;
+            pleVar.l1(2, true);
         }
-        this.b.b();
     }
 
-    public final void f(Surface surface) {
-        boolean z;
-        if (surface != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.l = z;
-        this.m = false;
-        pke pkeVar = this.b;
-        if (pkeVar.e != surface) {
-            pkeVar.a();
-            pkeVar.e = surface;
-            pkeVar.c(true);
-        }
-        this.e = Math.min(this.e, 1);
-    }
-
-    public final void g(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        if (f == this.j) {
+    @Override
+    public final void f(int i, int i2) {
+        ple pleVar = this.b;
+        if (!pleVar.J1) {
             return;
         }
-        this.j = f;
-        pke pkeVar = this.b;
-        pkeVar.h = f;
-        pkeVar.c(false);
+        pleVar.C0.getBackground();
+        float f = 1.0f;
+        if (pleVar.G0 != null) {
+            f = (pleVar.C0.getScaleX() - 1.0f) / (pleVar.D1 - 1.0f);
+        }
+        pleVar.C0.setTranslationX(i * f);
+        pleVar.C0.setTranslationY(i2 * f);
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        boolean z;
+        byte b = this.a;
+        ple pleVar = this.b;
+        switch (b) {
+            case 3:
+                pleVar.x0.getActionBarMenuOnItemClick().b(4);
+                return;
+            case 4:
+                pleVar.X0(false);
+                return;
+            case 5:
+                yie yieVar = pleVar.w;
+                if (yieVar.j == 4294967296L) {
+                    yieVar.j = 0L;
+                    yieVar.k = 0L;
+                    yieVar.l = 0L;
+                    yieVar.m = 0L;
+                    pleVar.z1(false);
+                    aje.s1(false, false);
+                }
+                pleVar.x = true;
+                aje.u1(true);
+                pleVar.l1(2, false);
+                return;
+            case 6:
+                yie yieVar2 = pleVar.w;
+                if (aje.c1() && aje.I.m0.d != 0) {
+                    vie vieVar = yieVar2.y;
+                    yieVar2.j = vieVar.d;
+                    yieVar2.k = vieVar.e;
+                    yieVar2.l = vieVar.f;
+                    yieVar2.m = vieVar.g;
+                    yieVar2.n = vieVar.h;
+                    String str = vieVar.c;
+                    yieVar2.o = str;
+                    float f = vieVar.k;
+                    yieVar2.p = f;
+                    pleVar.q1 = f;
+                    if (str != null && !"c".equals(str)) {
+                        int size = pleVar.Z0.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size) {
+                                w1d w1dVar = (w1d) pleVar.Z0.get(i2);
+                                if (w1dVar.pattern && yieVar2.o.equals(w1dVar.slug)) {
+                                    pleVar.b1 = w1dVar;
+                                } else {
+                                    i2++;
+                                }
+                            }
+                        }
+                    } else {
+                        pleVar.b1 = null;
+                    }
+                    pleVar.x = true;
+                    vsf vsfVar = pleVar.O0[1];
+                    if (pleVar.b1 != null) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    vsfVar.a(z, true);
+                    pleVar.z1(false);
+                    aje.s1(false, false);
+                }
+                Drawable background = pleVar.C0.getBackground();
+                if (background instanceof wn7) {
+                    wn7 wn7Var = (wn7) background;
+                    wn7Var.v(100, null);
+                    boolean o = aje.I.o();
+                    float f2 = pleVar.q1;
+                    if (o) {
+                        if (f2 < 0.0f) {
+                            pleVar.C0.getImageReceiver().U(wn7Var.h);
+                        }
+                        s01 s01Var = pleVar.Y0;
+                        if (s01Var != null) {
+                            s01Var.setTwoSided(true);
+                        }
+                    } else if (f2 < 0.0f) {
+                        pleVar.q1 = -f2;
+                    }
+                }
+                s01 s01Var2 = pleVar.Y0;
+                if (s01Var2 != null) {
+                    s01Var2.setProgress(pleVar.q1);
+                }
+                aje.u1(true);
+                pleVar.l1(2, false);
+                return;
+            default:
+                yie yieVar3 = pleVar.w;
+                if (yieVar3.j == 4294967296L) {
+                    yieVar3.j = 0L;
+                    yieVar3.k = 0L;
+                    yieVar3.l = 0L;
+                    yieVar3.m = 0L;
+                    pleVar.z1(false);
+                    aje.s1(false, false);
+                }
+                pleVar.x = true;
+                aje.u1(true);
+                pleVar.l1(2, false);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean z(View view) {
+        return false;
+    }
+
+    @Override
+    public final void p(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void J(int i, Drawable drawable) {
+    }
+
+    @Override
+    public final void r(View view, float f, float f2) {
     }
 }

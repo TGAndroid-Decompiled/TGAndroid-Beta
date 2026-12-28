@@ -1,99 +1,104 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ad extends EditTextBoldCursor {
-    public final byte Q1;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class ad extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
 
-    public ad(aea aeaVar, Context context) {
+    public ad(bd bdVar, Context context) {
         super(context);
-        this.Q1 = (byte) 6;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.Q1) {
-            case 5:
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+        int i;
+        setMinimumHeight(nm.M(55.0f));
+        if (ki6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        int u0 = aje.u0(aje.y8, bdVar.d);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setTextColor(u0);
+        textView.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity(i);
+        int i2 = i | 48;
+        addView(textView, nqh.d(-1, -2.0f, i2, 16.0f, 7.0f, 16.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 12.0f);
+        textView2.setTextColor(aje.q1(0.5f, u0));
+        textView2.setMaxLines(3);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity(i);
+        addView(textView2, nqh.d(-1, -2.0f, i2, 16.0f, 30.0f, 16.0f, 9.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setImageResource(2131232413);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+        addView(imageView, nqh.d(24, 24.0f, (ki6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.Q1) {
-            case 1:
-                super.onDetachedFromWindow();
-                an.x1(this);
-                return;
-            case 2:
-                super.onDetachedFromWindow();
-                an.x1(this);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
+    public static void b(TextView textView, int i) {
+        int i2;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) textView.getLayoutParams();
+        boolean z = ki6.a0;
+        if (z) {
+            i2 = marginLayoutParams.leftMargin;
+        } else {
+            i2 = marginLayoutParams.rightMargin;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.Q1) {
-            case 4:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(64.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+        if (i2 == i) {
+            return;
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.Q1) {
-            case 0:
-                if (motionEvent.getAction() == 1 && !hasFocus()) {
-                    requestFocus();
-                    an.J3(this);
-                }
-                return super.onTouchEvent(motionEvent);
-            case 1:
-            case 2:
-            case 4:
-            case 5:
-            default:
-                return super.onTouchEvent(motionEvent);
-            case 3:
-                if (!isEnabled()) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            case 6:
-                if (!isEnabled()) {
-                    return false;
-                }
-                motionEvent.getAction();
-                return super.onTouchEvent(motionEvent);
-            case 7:
-                if (motionEvent.getAction() == 0 && !an.J3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                return super.onTouchEvent(motionEvent);
-            case 8:
-                if (motionEvent.getAction() == 0 && !an.J3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                return super.onTouchEvent(motionEvent);
+        if (z) {
+            marginLayoutParams.leftMargin = i;
+        } else {
+            marginLayoutParams.rightMargin = i;
         }
+        textView.requestLayout();
     }
 
-    public ad(Context context, byte b) {
-        super(context);
-        this.Q1 = b;
+    public final void a(x4d x4dVar, boolean z) {
+        String str;
+        int i;
+        float f;
+        String str2 = x4dVar.name;
+        TextView textView = this.a;
+        textView.setText(str2);
+        if (!TextUtils.isEmpty(x4dVar.description)) {
+            str = x4dVar.description;
+        } else {
+            str = x4dVar.id;
+        }
+        TextView textView2 = this.b;
+        textView2.setText(str);
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        this.c.setVisibility(i);
+        float f2 = 16.0f;
+        if (z) {
+            f = 44.0f;
+        } else {
+            f = 16.0f;
+        }
+        b(textView, nm.M(f));
+        if (z) {
+            f2 = 44.0f;
+        }
+        b(textView2, nm.M(f2));
     }
 }

@@ -1,8 +1,22 @@
 package defpackage;
-public class f07 extends re3 {
-    public final int a;
+public interface f07 extends oga {
+    long b(long j);
 
-    public f07(java.lang.IllegalStateException r3, defpackage.g07 r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f07.<init>(java.lang.IllegalStateException, g07):void");
-    }
+    long g(ra4[] ra4VarArr, boolean[] zArr, f1a[] f1aVarArr, boolean[] zArr2, long j);
+
+    void h();
+
+    long k(long j, g7a g7aVar);
+
+    void l();
+
+    long m(long j);
+
+    void n(long j);
+
+    long q();
+
+    void r(e07 e07Var, long j);
+
+    xwe s();
 }

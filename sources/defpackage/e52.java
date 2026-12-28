@@ -1,67 +1,81 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-public final class e52 implements Runnable {
+import android.text.InputFilter;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.math.BigDecimal;
+public final class e52 implements InputFilter {
     public final byte a;
-    public final n52 b;
+    public final Object b;
 
-    public e52(n52 n52Var, byte b) {
+    public e52(Object obj, byte b) {
         this.a = b;
-        this.b = n52Var;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        TLRPC.ChatFull P0;
-        TLRPC.Peer peer;
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
         byte b = this.a;
-        n52 n52Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                n52Var.M.O();
-                return;
+                return ((m52) obj).l0(charSequence, i, i2, spanned, i3, i4);
             case 1:
-                n52Var.d0();
-                return;
-            case 2:
-                if (!n52Var.j0) {
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.bot = kq7.w1(n52Var.T).s1(n52Var.O);
-                    tLMethod.peer = kq7.w1(n52Var.T).n1(n52Var.P);
-                    tLMethod.query_id = n52Var.Q;
-                    tLMethod.silent = false;
-                    if (n52Var.R != 0) {
-                        wpa.B(n52Var.T);
-                        int i = n52Var.R;
-                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
-                        tL_inputReplyToMessage.reply_to_msg_id = i;
-                        tLMethod.reply_to = tL_inputReplyToMessage;
-                        if (n52Var.S != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = kq7.w1(n52Var.T).n1(n52Var.S);
-                            tLMethod.reply_to.flags |= 32;
-                        }
-                    } else if (n52Var.S != 0) {
-                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
-                        tLMethod.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = kq7.w1(n52Var.T).n1(n52Var.S);
-                    }
-                    if (n52Var.P < 0 && (P0 = kq7.w1(n52Var.T).P0(-n52Var.P)) != null && (peer = P0.default_send_as) != null) {
-                        tLMethod.send_as = kq7.w1(n52Var.T).q1(peer);
-                    }
-                    ConnectionsManager.getInstance(n52Var.T).sendRequest(tLMethod, new sg(n52Var, (byte) 11));
-                    return;
+                do9 do9Var = (do9) obj;
+                if (!do9Var.q2 || do9Var.m2) {
+                    return null;
                 }
-                return;
-            case 3:
-                n52Var.d.q1(n52Var, 0);
-                n52Var.M.l(false, false);
-                System.currentTimeMillis();
-                return;
+                co9 co9Var = do9Var.i2;
+                if (co9Var != null && charSequence != null && i2 > i && i3 == i4) {
+                    co9Var.F0(charSequence.subSequence(i, i2));
+                }
+                return spanned.subSequence(i3, i4);
+            case 2:
+                vcb vcbVar = (vcb) obj;
+                if (charSequence.length() > 0 && Character.isWhitespace(charSequence.charAt(0))) {
+                    if (TextUtils.isEmpty(vcbVar.getText()) || i3 == 0) {
+                        return "";
+                    }
+                    return charSequence;
+                }
+                return charSequence;
             default:
-                n52Var.M.l(true, false);
-                return;
+                nrf nrfVar = (nrf) obj;
+                String str = spanned.subSequence(0, i3).toString() + ((Object) charSequence.subSequence(i, i2)) + ((Object) spanned.subSequence(i4, spanned.length()));
+                int i5 = 9;
+                BigDecimal valueOf = BigDecimal.valueOf(Long.MAX_VALUE, 9);
+                if (nrfVar.o0) {
+                    BigDecimal r0 = nrfVar.r0();
+                    valueOf = valueOf.multiply(r0);
+                    i5 = nrf.q0(r0);
+                }
+                int max = Math.max(str.indexOf(46), str.indexOf(44));
+                if (max >= 0 && (str.length() - max) - 1 > i5) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (nrf.C0(str).compareTo(valueOf) > 0) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (i == i2) {
+                    return null;
+                }
+                boolean z = false;
+                for (int i6 = 0; i6 < str.length(); i6++) {
+                    char charAt = str.charAt(i6);
+                    if (charAt == '.' || charAt == ',') {
+                        if (z) {
+                            return spanned.subSequence(i3, i4);
+                        }
+                        z = true;
+                    }
+                }
+                if (i3 == 0 && (str.startsWith(".") || str.startsWith(","))) {
+                    return "0" + ((Object) charSequence.subSequence(i, i2));
+                } else if (!str.startsWith("00")) {
+                    return null;
+                } else {
+                    return spanned.subSequence(i3, i4);
+                }
         }
     }
 }

@@ -1,278 +1,169 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.ArrayList;
-public final class kw3 extends gi0 {
-    @Override
-    public final void K() {
-        if (gi0.F1) {
-            ArrayList arrayList = this.d;
-            int i = 0;
-            if (((nh6) arrayList.get(0)).n) {
-                super.K();
-                return;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ProviderInfo;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.util.Log;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+public final class kw3 {
+    public static Boolean d = null;
+    public static String e = null;
+    public static boolean f = false;
+    public static int g = -1;
+    public static Boolean h;
+    public static n9i l;
+    public static lbi m;
+    public final Context a;
+    public static final ThreadLocal i = new ThreadLocal();
+    public static final nc4 j = new nc4((byte) 4);
+    public static final mef k = new Object();
+    public static final czf b = new Object();
+    public static final q5g c = new q5g((byte) 4);
+
+    public kw3(Context context) {
+        this.a = context;
+    }
+
+    public static int a(Context context, String str) {
+        try {
+            ClassLoader classLoader = context.getApplicationContext().getClassLoader();
+            StringBuilder sb = new StringBuilder(str.length() + 61);
+            sb.append("com.google.android.gms.dynamite.descriptors.");
+            sb.append(str);
+            sb.append(".ModuleDescriptor");
+            Class<?> loadClass = classLoader.loadClass(sb.toString());
+            Field declaredField = loadClass.getDeclaredField("MODULE_ID");
+            Field declaredField2 = loadClass.getDeclaredField("MODULE_VERSION");
+            if (!tth.a(declaredField.get(null), str)) {
+                String valueOf = String.valueOf(declaredField.get(null));
+                StringBuilder sb2 = new StringBuilder(valueOf.length() + 50 + str.length() + 1);
+                sb2.append("Module descriptor id '");
+                sb2.append(valueOf);
+                sb2.append("' didn't match expected id '");
+                sb2.append(str);
+                sb2.append("'");
+                Log.e("DynamiteModule", sb2.toString());
+                return 0;
             }
-            int size = arrayList.size();
-            long j = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                nh6 nh6Var = (nh6) obj;
-                if (nh6Var.n) {
-                    long j2 = nh6Var.a.e;
-                    if (j2 > j) {
-                        j = j2;
-                    }
-                }
-            }
-            if (arrayList.size() > 1) {
-                j = ((float) j) * ((jw3) this.l0).l[1];
-            }
-            if (j > 0) {
-                float f = (float) j;
-                if (f != this.p0) {
-                    this.p0 = f;
-                    Animator animator = this.h0;
-                    if (animator != null) {
-                        animator.cancel();
-                    }
-                    ValueAnimator e = gi0.e(this.n0, this.p0, new ug0(this, (byte) 4));
-                    this.h0 = e;
-                    e.start();
-                }
-            }
+            return declaredField2.getInt(null);
+        } catch (ClassNotFoundException unused) {
+            StringBuilder sb3 = new StringBuilder(str.length() + 45);
+            sb3.append("Local module descriptor class for ");
+            sb3.append(str);
+            sb3.append(" not found.");
+            Log.w("DynamiteModule", sb3.toString());
+            return 0;
+        } catch (Exception e2) {
+            Log.e("DynamiteModule", "Failed to load module descriptor class: ".concat(String.valueOf(e2.getMessage())));
+            return 0;
         }
     }
 
-    @Override
-    public final rn1 f(long j, int i, long j2) {
-        float[] fArr = ((jw3) this.l0).l;
-        float f = 1.0f;
-        if (fArr.length >= 2) {
-            char c = 0;
-            if (fArr[0] == 1.0f) {
-                c = 1;
-            }
-            f = fArr[c];
-        }
-        return new rn1(j, j2, this.T0, f, i, this.R, this.S);
+    public static defpackage.kw3 c(android.content.Context r29, defpackage.jw3 r30, java.lang.String r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kw3.c(android.content.Context, jw3, java.lang.String):kw3");
     }
 
-    @Override
-    public final nh6 h(nn1 nn1Var) {
-        return new nh6(nn1Var, false, this.a1);
+    public static int d(android.content.Context r13, java.lang.String r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kw3.d(android.content.Context, java.lang.String, boolean):int");
     }
 
-    @Override
-    public final void n(Canvas canvas) {
-        boolean z;
-        int i;
-        ArrayList arrayList;
+    public static boolean e(Context context) {
         int i2;
-        int i3;
-        ArrayList arrayList2;
-        int i4;
-        float f;
-        int measuredHeight = getMeasuredHeight();
-        int i5 = gi0.u1;
-        int i6 = measuredHeight - i5;
-        int measuredHeight2 = (getMeasuredHeight() - this.F0) - i5;
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        if (this.l0 != null) {
-            int i7 = 0;
-            while (i7 < size) {
-                nh6 nh6Var = (nh6) arrayList3.get(i7);
-                boolean z2 = nh6Var.n;
-                float[] fArr = nh6Var.l;
-                Paint paint = nh6Var.b;
-                float f2 = 0.0f;
-                if (!z2 && nh6Var.o == 0.0f) {
-                    i = i6;
-                    arrayList = arrayList3;
-                    i2 = measuredHeight2;
-                } else {
-                    nh6Var.e.reset();
-                    int length = ((jw3) this.l0).b.length;
-                    long[] jArr = nh6Var.a.a;
-                    nh6Var.f.reset();
-                    int i8 = 0;
-                    int i9 = 0;
-                    while (true) {
-                        z = gi0.E1;
-                        if (i8 >= length) {
-                            break;
-                        }
-                        float f3 = f2;
-                        long[] jArr2 = jArr;
-                        long j = jArr2[i8];
-                        if (j < 0) {
-                            i3 = i6;
-                            arrayList2 = arrayList3;
-                            i4 = measuredHeight2;
-                        } else {
-                            jw3 jw3Var = (jw3) this.l0;
-                            i3 = i6;
-                            float f4 = this.G0 * jw3Var.b[i8];
-                            if (gi0.F1) {
-                                arrayList2 = arrayList3;
-                                f = this.n0;
-                                i4 = measuredHeight2;
-                            } else {
-                                arrayList2 = arrayList3;
-                                i4 = measuredHeight2;
-                                f = (float) jw3Var.e;
-                            }
-                            float f5 = (1.0f - ((((float) j) * jw3Var.l[i7]) / f)) * (i3 - i4);
-                            if (z) {
-                                int i10 = i9 + 1;
-                                if (i9 == 0) {
-                                    fArr[i9] = f4;
-                                    i9 += 2;
-                                    fArr[i10] = f5;
-                                } else {
-                                    fArr[i9] = f4;
-                                    fArr[i10] = f5;
-                                    int i11 = i9 + 3;
-                                    fArr[i9 + 2] = f4;
-                                    i9 += 4;
-                                    fArr[i11] = f5;
-                                }
-                            } else {
-                                Path path = nh6Var.e;
-                                if (i8 == 0) {
-                                    path.moveTo(f4, f5);
-                                } else {
-                                    path.lineTo(f4, f5);
-                                }
-                            }
-                        }
-                        i8++;
-                        f2 = f3;
-                        jArr = jArr2;
-                        i6 = i3;
-                        arrayList3 = arrayList2;
-                        measuredHeight2 = i4;
-                    }
-                    i = i6;
-                    arrayList = arrayList3;
-                    i2 = measuredHeight2;
-                    float f6 = f2;
-                    nh6Var.j = i9;
-                    if (nh6Var.n || nh6Var.o != f6) {
-                        paint.setAlpha((int) (nh6Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr, 0, nh6Var.j, paint);
-                        } else {
-                            canvas.drawPath(nh6Var.e, paint);
-                        }
-                    }
-                }
-                i7++;
-                i6 = i;
-                arrayList3 = arrayList;
-                measuredHeight2 = i2;
+        ApplicationInfo applicationInfo;
+        Boolean bool = Boolean.TRUE;
+        if (bool.equals(null) || bool.equals(h)) {
+            return true;
+        }
+        boolean z = false;
+        if (h == null) {
+            PackageManager packageManager = context.getPackageManager();
+            if (Build.VERSION.SDK_INT >= 29) {
+                i2 = 268435456;
+            } else {
+                i2 = 0;
+            }
+            ProviderInfo resolveContentProvider = packageManager.resolveContentProvider("com.google.android.gms.chimera", i2);
+            if (v75.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
+                z = true;
+            }
+            h = Boolean.valueOf(z);
+            if (z && (applicationInfo = resolveContentProvider.applicationInfo) != null && (applicationInfo.flags & 129) == 0) {
+                Log.i("DynamiteModule", "Non-system-image GmsCore APK, forcing V1");
+                f = true;
             }
         }
+        if (!z) {
+            Log.e("DynamiteModule", "Invalid GmsCore APK, remote loading disabled.");
+        }
+        return z;
     }
 
-    @Override
-    public final void o(Canvas canvas) {
-        int i = this.w0;
-        if (i >= 0 && this.y0) {
-            float f = this.J0;
-            un1 un1Var = this.k0;
-            float f2 = un1Var.l;
-            float f3 = un1Var.k;
-            float f4 = f / (f2 - f3);
-            float f5 = (((jw3) this.l0).b[i] * f4) - ((f3 * f4) - gi0.o1);
-            Paint paint = this.Q;
-            paint.setAlpha((int) (this.r * this.z0));
-            canvas.drawLine(f5, 0.0f, f5, this.L0.bottom, paint);
-            ArrayList arrayList = this.d;
-            this.q0 = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                this.r0 = i2;
-                int i3 = this.r0;
-                if (i3 < this.q0) {
-                    nh6 nh6Var = (nh6) arrayList.get(i3);
-                    boolean z = nh6Var.n;
-                    Paint paint2 = nh6Var.d;
-                    if (z || nh6Var.o != 0.0f) {
-                        float f6 = ((float) nh6Var.a.a[this.w0]) * ((jw3) this.l0).l[this.r0];
-                        float f7 = this.x;
-                        float measuredHeight = (getMeasuredHeight() - this.s) - (((f6 - f7) / (this.w - f7)) * ((getMeasuredHeight() - this.s) - gi0.r1));
-                        paint2.setAlpha((int) (nh6Var.o * 255.0f * this.z0));
-                        Paint paint3 = this.W;
-                        paint3.setAlpha((int) (nh6Var.o * 255.0f * this.z0));
-                        canvas.drawPoint(f5, measuredHeight, paint2);
-                        canvas.drawPoint(f5, measuredHeight, paint3);
-                    }
-                    i2 = this.r0 + 1;
+    public static int f(android.content.Context r14, java.lang.String r15, boolean r16, boolean r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kw3.f(android.content.Context, java.lang.String, boolean, boolean):int");
+    }
+
+    public static void g(ClassLoader classLoader) {
+        try {
+            lbi lbiVar = null;
+            IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(null).newInstance(null);
+            if (iBinder != null) {
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoaderV2");
+                if (queryLocalInterface instanceof lbi) {
+                    lbiVar = (lbi) queryLocalInterface;
                 } else {
-                    return;
+                    lbiVar = new o1g(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
                 }
             }
+            m = lbiVar;
+        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e2) {
+            throw new Exception("Failed to instantiate dynamite loader", e2);
         }
     }
 
-    @Override
-    public final void p(android.graphics.Canvas r22, defpackage.rn1 r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kw3.p(android.graphics.Canvas, rn1):void");
+    public static n9i h(Context context) {
+        n9i n9iVar;
+        synchronized (kw3.class) {
+            n9i n9iVar2 = l;
+            if (n9iVar2 != null) {
+                return n9iVar2;
+            }
+            try {
+                IBinder iBinder = (IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance();
+                if (iBinder == null) {
+                    n9iVar = 0;
+                } else {
+                    IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoader");
+                    if (queryLocalInterface instanceof n9i) {
+                        n9iVar = (n9i) queryLocalInterface;
+                    } else {
+                        n9iVar = new o1g(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
+                    }
+                }
+                if (n9iVar != 0) {
+                    l = n9iVar;
+                    return n9iVar;
+                }
+            } catch (Exception e2) {
+                String message = e2.getMessage();
+                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 45);
+                sb.append("Failed to load IDynamiteLoader from GmsCore: ");
+                sb.append(message);
+                Log.e("DynamiteModule", sb.toString());
+            }
+            return null;
+        }
     }
 
-    @Override
-    public final long r(int i, int i2) {
-        long j;
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty()) {
-            return 0L;
+    public final IBinder b(String str) {
+        try {
+            return (IBinder) this.a.getClassLoader().loadClass(str).newInstance();
+        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException e2) {
+            throw new Exception("Failed to instantiate module class: ".concat(str), e2);
         }
-        int size = arrayList.size();
-        long j2 = 0;
-        for (int i3 = 0; i3 < size; i3++) {
-            if (((nh6) arrayList.get(i3)).n) {
-                j = ((float) ((nn1) ((jw3) this.l0).d.get(i3)).b.t(i, i2)) * ((jw3) this.l0).l[i3];
-            } else {
-                j = 0;
-            }
-            if (j > j2) {
-                j2 = j;
-            }
-        }
-        return j2;
-    }
-
-    @Override
-    public final long s(int i, int i2) {
-        long j;
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty()) {
-            return 0L;
-        }
-        int size = arrayList.size();
-        long j2 = Long.MAX_VALUE;
-        for (int i3 = 0; i3 < size; i3++) {
-            if (((nh6) arrayList.get(i3)).n) {
-                j = (int) (((float) ((nn1) ((jw3) this.l0).d.get(i3)).b.v(i, i2)) * ((jw3) this.l0).l[i3]);
-            } else {
-                j = 2147483647L;
-            }
-            if (j < j2) {
-                j2 = j;
-            }
-        }
-        return j2;
-    }
-
-    @Override
-    public final void t() {
-        this.T0 = true;
-        super.t();
     }
 }

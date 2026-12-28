@@ -1,108 +1,51 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-public class xn4 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public int f;
-    public final int h;
-    public boolean n;
-    public int r;
-    public krd s;
-    public String w;
+import android.content.Context;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+public abstract class xn4 {
+    public static tn4 a;
 
-    public xn4(int i) {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        this.h = i;
-        textPaint.setTypeface(an.o());
-        paint.setStyle(Paint.Style.FILL);
-        if (i < 0) {
-            f = 12.0f;
-        } else {
-            f = i;
-        }
-        textPaint.setTextSize(an.M(f));
+    public static defpackage.lj0 a(android.content.Context r8, defpackage.j9f r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn4.a(android.content.Context, j9f):lj0");
     }
 
-    public final void a() {
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(this.w, this.a, an.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineWidth(0);
-            this.e = this.c.getHeight();
+    public static int b(Context context, int i) {
+        try {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 >= 34) {
+                return SubscriptionManager.getSubscriptionId(i);
+            }
+            boolean z = false;
+            SubscriptionInfo subscriptionInfo = null;
+            int[] iArr = null;
+            if (i2 >= 29) {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                if (subscriptionManager != null) {
+                    iArr = subscriptionManager.getSubscriptionIds(i);
+                }
+                if (iArr != null && iArr.length > 0) {
+                    return iArr[0];
+                }
+            } else {
+                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                    z = true;
+                }
+                if (z) {
+                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                    if (subscriptionManager2 != null) {
+                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
+                    }
+                    if (subscriptionInfo != null) {
+                        return subscriptionInfo.getSubscriptionId();
+                    }
+                }
+            }
+            return -1;
+        } catch (Exception e) {
+            tg4.g(e, true);
+            return -1;
         }
-    }
-
-    @Override
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float f2;
-        a();
-        if (this.n) {
-            this.f = ord.u0(this.r, this.s);
-        }
-        int i7 = this.f;
-        if (i7 == 0) {
-            i7 = paint.getColor();
-        }
-        Paint paint2 = this.b;
-        paint2.setColor(i7);
-        if (an.B(i7) > 0.721f) {
-            i6 = -16777216;
-        } else {
-            i6 = -1;
-        }
-        TextPaint textPaint = this.a;
-        textPaint.setColor(i6);
-        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
-        float M = f + an.M(2.0f);
-        float M2 = (i4 - this.e) + an.M(1.0f);
-        RectF rectF = an.P;
-        rectF.set(M, M2, this.d + M, this.e + M2);
-        float M3 = an.M(4.4f);
-        float M4 = an.M(-4.0f);
-        if (this.h == 8) {
-            f2 = -3.66f;
-        } else {
-            f2 = -2.33f;
-        }
-        rectF.inset(M4, an.M(f2));
-        canvas.drawRoundRect(rectF, M3, M3, paint2);
-        canvas.save();
-        canvas.translate(M, M2);
-        this.c.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        a();
-        return (int) (an.M(10.0f) + this.d);
-    }
-
-    public xn4() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        textPaint.setTypeface(an.o());
-        paint.setStyle(Paint.Style.FILL);
-        textPaint.setTextSize(an.M(10.0f));
     }
 }

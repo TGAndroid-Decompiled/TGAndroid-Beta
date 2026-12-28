@@ -1,48 +1,38 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class i4e extends no9 {
-    public final ArrayList c = new ArrayList();
-    public String d;
-    public final n4e e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class i4e extends TLMethod {
+    private int flags;
+    public int id;
+    public p5c peer;
+    public boolean pm_oneside;
+    public boolean silent;
+    public boolean unpin;
 
-    public i4e(n4e n4eVar) {
-        this.e = n4eVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean D(pp9 pp9Var) {
-        return true;
-    }
-
-    public final void E(ArrayList arrayList, boolean z) {
-        oo9 oo9Var = this.e.r;
-        if (!z) {
-            f();
-            return;
-        }
-        boolean canScrollVertically = oo9Var.canScrollVertically(-1);
-        re8.a(new s82(this, arrayList, (byte) 6), true).c(this);
-        if (!canScrollVertically) {
-            oo9Var.B0(0);
-        }
+    public final String getName() {
+        return "messages.updatePinnedMessage";
     }
 
     @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(defpackage.pp9 r34, int r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i4e.t(pp9, int):void");
-    }
-
-    @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        m4e m4eVar = new m4e(this.e, viewGroup.getContext());
-        m4eVar.setLayoutParams(new bp9(-1, -2));
-        return new pp9(m4eVar);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-760547348);
+        int flag = TLObject.setFlag(this.flags, 1, this.silent);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.unpin);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.pm_oneside);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

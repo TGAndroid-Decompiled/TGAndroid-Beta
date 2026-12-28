@@ -1,42 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class gba implements Runnable {
-    public final byte a;
-    public final iba b;
+import android.content.Context;
+import android.view.View;
+public final class gba extends c3f {
+    public static final int b = 0;
 
-    public gba(iba ibaVar, byte b) {
-        this.a = b;
-        this.b = ibaVar;
+    static {
+        c3f.h(new c3f());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        iba ibaVar = this.b;
-        switch (b) {
-            case 0:
-                ibaVar.o = false;
-                ibaVar.l = false;
-                return;
-            case 1:
-                ibaVar.o = false;
-                return;
-            case 2:
-                ibaVar.k();
-                return;
-            case 3:
-                ibaVar.g(false);
-                return;
-            default:
-                if (!ibaVar.o) {
-                    ibaVar.o = true;
-                    ArrayList arrayList = new ArrayList(ibaVar.j);
-                    at7 b0 = at7.b0(ibaVar.a);
-                    b0.a.b(new zc9(ibaVar, b0, arrayList, (byte) 19));
-                    return;
-                }
-                return;
-        }
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        hba hbaVar = (hba) view;
+        hbaVar.setUser((qzc) d3fVar.H);
+        hbaVar.c(d3fVar.e, false);
+        hbaVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new hba(context, true, false, wieVar, false);
     }
 }

@@ -1,293 +1,240 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.util.SparseArray;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.text.Editable;
+import android.text.TextUtils;
 import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class st1 extends sh5 {
-    public boolean S;
-    public final rx1 T;
+public final class st1 implements p22 {
+    public final yv1 a;
 
-    public st1(rx1 rx1Var, boolean z) {
-        super(z);
-        this.T = rx1Var;
+    public st1(yv1 yv1Var) {
+        this.a = yv1Var;
     }
 
     @Override
-    public final boolean A1(View view) {
-        if (view instanceof wf2) {
-            return !((wf2) view).getMessageObject().a4();
-        }
+    public final void B0() {
+        this.a.e0.W();
+    }
+
+    @Override
+    public final boolean K1() {
         return false;
     }
 
     @Override
-    public final int F() {
-        if (this.S) {
-            return (int) this.T.Y9;
-        }
-        return 0;
-    }
-
-    @Override
-    public final int I() {
-        if (this.S) {
-            return (int) this.T.Y9;
-        }
-        return E();
-    }
-
-    @Override
-    public final int J() {
-        if (this.S) {
-            return (int) ((this.n - this.T.Y9) - B());
-        }
-        return super.J();
-    }
-
-    @Override
-    public final int W0() {
-        return (int) this.T.Y9;
-    }
-
-    @Override
-    public final void a0(vl2 vl2Var, mp9 mp9Var) {
-        pt1 pt1Var;
-        zv1 zv1Var;
-        int i;
-        rx1 rx1Var = this.T;
-        int i2 = rx1Var.Nb;
-        if (i2 != 0 && rx1Var.Ob != Integer.MIN_VALUE && (pt1Var = rx1Var.E0) != null && (zv1Var = rx1Var.H0) != null && !zv1Var.R && !pt1Var.Z1) {
-            vh7 vh7Var = (vh7) rx1Var.L6[0].get(i2);
-            if (vh7Var != null) {
-                i = rx1Var.R6.indexOf(vh7Var);
-            } else {
-                i = -1;
-            }
-            if (i >= 0) {
-                int i3 = rx1Var.H0.N + i;
-                int paddingTop = rx1Var.Ob - rx1Var.E0.getPaddingTop();
-                wf2 V6 = rx1Var.V6();
-                if (V6 != null && pxa.B0) {
-                    rx1Var.id(V6, i);
-                    paddingTop -= V6.getCompactMessageSpacing();
-                }
-                this.y = i3;
-                this.A = paddingTop;
-                this.z = false;
-                wh6 wh6Var = this.B;
-                if (wh6Var != null) {
-                    wh6Var.a = -1;
-                }
-            }
-        }
-        boolean z = a41.a;
-        try {
-            super.a0(vl2Var, mp9Var);
-        } catch (Exception e) {
-            mk4.g(e, true);
-            an.h3(new tq1(this, (byte) 8));
+    public final void W(qzc qzcVar) {
+        String p = n6f.p(qzcVar);
+        yv1 yv1Var = this.a;
+        if (yv1Var.e0 != null && qzcVar != null && !TextUtils.isEmpty(p)) {
+            rs1 rs1Var = yv1Var.e0;
+            rs1Var.setFieldText("@" + p + " ");
+            yv1Var.e0.u1();
         }
     }
 
     @Override
-    public final void h1(int i, int i2, boolean z) {
-        if (!z) {
-            i2 = (int) ((i2 - E()) + this.T.Y9);
-        }
-        super.h1(i, i2, z);
+    public final boolean a0() {
+        return this.a.pa();
     }
 
     @Override
-    public final int j(mp9 mp9Var) {
-        this.S = true;
-        int A0 = A0(mp9Var);
-        this.S = false;
-        return A0;
+    public final void k(o1 o1Var) {
+        this.a.G6(o1Var);
     }
 
     @Override
-    public final int k(mp9 mp9Var) {
-        this.S = true;
-        int B0 = B0(mp9Var);
-        this.S = false;
-        return B0;
-    }
-
-    @Override
-    public final int l(mp9 mp9Var) {
-        this.S = true;
-        int C0 = C0(mp9Var);
-        this.S = false;
-        return C0;
-    }
-
-    @Override
-    public final int n0(int i, vl2 vl2Var, mp9 mp9Var) {
-        int i2;
-        boolean z;
-        int i3;
-        float f;
-        int b;
+    public final void r1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        w51 w51Var;
+        HashMap<Object, Object> hashMap;
         int i4;
-        boolean z2 = false;
-        rx1 rx1Var = this.T;
-        if (i < 0) {
-            float f2 = rx1Var.wa;
-            if (f2 != 0.0f) {
-                float f3 = f2 + i;
-                rx1Var.wa = f3;
-                if (f3 < 0.0f) {
-                    i = (int) f3;
-                    rx1Var.wa = 0.0f;
-                    rx1Var.E0.invalidate();
-                } else {
-                    i = 0;
-                }
+        boolean z5;
+        int i5;
+        int i6;
+        boolean z6;
+        ArrayList arrayList;
+        boolean z7;
+        HashMap<Object, Object> hashMap2;
+        boolean z8;
+        String str;
+        boolean z9;
+        String str2;
+        TLRPC.Message message;
+        yv1 yv1Var = this.a;
+        if (yv1Var.getParentActivity() != null && (w51Var = yv1Var.c2) != null) {
+            boolean z10 = w51Var.K0;
+            xa7 xa7Var = w51Var.O2;
+            yv1Var.M5 = xa7Var;
+            if (xa7Var != null && (message = xa7Var.k) != null) {
+                message.invert_media = z3;
             }
-        }
-        int childCount = rx1Var.E0.getChildCount();
-        int i5 = 0;
-        while (true) {
-            if (i5 < childCount) {
-                View childAt = rx1Var.E0.getChildAt(i5);
-                float f4 = rx1Var.Y9;
-                rx1Var.E0.getClass();
-                int U = RecyclerView.U(childAt);
-                if (rx1Var.zb) {
-                    b = 0;
-                } else {
-                    b = rx1Var.H0.b() - 1;
+            if (i != 8 && i != 7 && (i != 4 || w51Var.s1.getSelectedPhotos().isEmpty())) {
+                w51 w51Var2 = yv1Var.c2;
+                if (w51Var2 != null) {
+                    w51Var2.X(i);
                 }
-                if (U == b) {
-                    if (childAt.getTop() - i > f4) {
-                        i4 = (int) (childAt.getTop() - f4);
-                    } else {
-                        i4 = i;
-                    }
-                    i2 = super.n0(i4, vl2Var, mp9Var);
-                    z = true;
-                } else {
-                    i5++;
-                }
-            } else {
-                i2 = 0;
-                z = false;
-                break;
+                yv1Var.db(i);
+                return;
             }
-        }
-        if (!z) {
-            i2 = super.n0(i, vl2Var, mp9Var);
-        }
-        if (!rx1Var.Nd.f) {
-            SparseArray[] sparseArrayArr = rx1Var.t6;
-            if (sparseArrayArr[0].size() <= 0 && sparseArrayArr[1].size() <= 0 && i > 0 && i2 == 0 && (((yg2.T(rx1Var.e) && !rx1Var.e.megagroup) || (rx1Var.B4 && !zfe.w(rx1Var.f))) && (i3 = rx1Var.k4) != 3 && i3 != 9 && i3 != 1 && rx1Var.E0.getScrollState() == 1)) {
-                pt1 pt1Var = rx1Var.E0;
-                if (!pt1Var.Z1 && !pt1Var.f2 && !rx1Var.m8()) {
-                    if (rx1Var.wa == 0.0f && rx1Var.ya != null) {
-                        ArrayList arrayList = rx1Var.jc;
-                        if (arrayList != null && !arrayList.isEmpty()) {
-                            rx1Var.ya.f((TLRPC.Chat) rx1Var.jc.get(0));
+            w51 w51Var3 = yv1Var.c2;
+            if (w51Var3 != null && i != 8) {
+                w51Var3.V(true);
+            }
+            HashMap<Object, Object> selectedPhotos = yv1Var.c2.s1.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = yv1Var.c2.s1.getSelectedPhotosOrder();
+            if (!selectedPhotos.isEmpty()) {
+                int ceil = (int) Math.ceil(selectedPhotos.size() / 10.0f);
+                int i7 = 0;
+                while (i7 < ceil) {
+                    int i8 = i7 * 10;
+                    int min = Math.min(10, selectedPhotos.size() - i8);
+                    ArrayList arrayList2 = new ArrayList();
+                    int i9 = 0;
+                    while (i9 < min) {
+                        int i10 = i8 + i9;
+                        if (i10 >= selectedPhotosOrder.size()) {
+                            hashMap2 = selectedPhotos;
+                            z8 = z10;
                         } else {
-                            boolean z3 = rx1Var.B4;
-                            eh2 eh2Var = rx1Var.ya;
-                            if (z3) {
-                                eh2Var.g();
-                            } else {
-                                eh2Var.e();
+                            uu6 uu6Var = (uu6) selectedPhotos.get(selectedPhotosOrder.get(i10));
+                            ?? obj = new Object();
+                            obj.b = uu6Var.h;
+                            boolean d = uu6Var.d();
+                            obj.p = d;
+                            boolean z11 = uu6Var.b;
+                            if (z10 && d) {
+                                obj.p = false;
+                                z11 = false;
                             }
+                            if (!z11 && (str2 = uu6Var.h) != null) {
+                                obj.c = str2;
+                                if (!z10 && uu6Var.c()) {
+                                    obj.y = uu6Var.clone();
+                                }
+                            } else {
+                                String str3 = uu6Var.I;
+                                if (str3 != null) {
+                                    obj.c = str3;
+                                }
+                            }
+                            obj.e = uu6Var.c;
+                            obj.f = uu6Var.g;
+                            obj.g = uu6Var.e;
+                            obj.o = z11;
+                            obj.q = uu6Var.i();
+                            hashMap2 = selectedPhotos;
+                            z8 = z10;
+                            obj.z = uu6Var.m;
+                            obj.A = uu6Var.P;
+                            CharSequence charSequence = uu6Var.a;
+                            if (charSequence != null) {
+                                str = charSequence.toString();
+                            } else {
+                                str = null;
+                            }
+                            obj.d = str;
+                            obj.i = uu6Var.n;
+                            obj.j = uu6Var.r;
+                            obj.h = uu6Var.x;
+                            obj.k = uu6Var.s;
+                            obj.r = uu6Var.L;
+                            obj.t = vfa.h(uu6Var.a);
+                            obj.u = uu6Var.M;
+                            obj.w = uu6Var.N;
+                            if (!z8 && uu6Var.c()) {
+                                z9 = true;
+                            } else {
+                                z9 = false;
+                            }
+                            obj.x = z9;
+                            arrayList2.add(obj);
+                            uu6Var.e();
                         }
+                        i9++;
+                        z10 = z8;
+                        selectedPhotos = hashMap2;
                     }
-                    Animator animator = rx1Var.za;
-                    if (animator != null) {
-                        animator.removeAllListeners();
-                        rx1Var.za.cancel();
-                    }
-                    int i6 = (rx1Var.wa > an.M(110.0f) ? 1 : (rx1Var.wa == an.M(110.0f) ? 0 : -1));
-                    float f5 = rx1Var.wa;
-                    if (i6 < 0) {
-                        float M = f5 / an.M(110.0f);
-                        f = (M * 0.45f) + ((1.0f - M) * 0.65f);
+                    HashMap<Object, Object> hashMap3 = selectedPhotos;
+                    boolean z12 = z10;
+                    if (i7 == 0) {
+                        yv1Var.N6(((ufa) arrayList2.get(0)).d, ((ufa) arrayList2.get(0)).i);
+                        z5 = ((ufa) arrayList2.get(0)).t;
                     } else {
-                        int i7 = (f5 > an.M(160.0f) ? 1 : (f5 == an.M(160.0f) ? 0 : -1));
-                        f = 0.05f;
-                        if (i7 < 0) {
-                            float M2 = (rx1Var.wa - an.M(110.0f)) / an.M(50.0f);
-                            f = (M2 * 0.05f) + ((1.0f - M2) * 0.45f);
-                        }
+                        z5 = false;
                     }
-                    float f6 = i * f;
-                    rx1Var.wa += f6;
-                    int i8 = (int) f6;
-                    fm9 fm9Var = fm9.B;
-                    if (fm9Var != null) {
-                        fm9Var.r -= i8;
-                        if (i8 != 0) {
-                            fm9Var.u = true;
+                    xa7 xa7Var2 = yv1Var.M5;
+                    if (xa7Var2 != null && xa7Var2.E5()) {
+                        hd7 hd7Var = yv1Var.D5;
+                        if (hd7Var == null) {
+                            hd7Var = hd7.b(yv1Var.M5.k.suggested_post);
                         }
+                        hd7 hd7Var2 = hd7Var;
+                        j5 accountInstance = yv1Var.getAccountInstance();
+                        int i11 = ceil;
+                        long j3 = yv1Var.q6;
+                        xa7 xa7Var3 = yv1Var.M5;
+                        int i12 = i7;
+                        xa7 xa7Var4 = yv1Var.q4;
+                        pv1 pv1Var = yv1Var.I5;
+                        if (i != 4 && !z4) {
+                            arrayList = arrayList2;
+                            z7 = false;
+                        } else {
+                            arrayList = arrayList2;
+                            z7 = true;
+                        }
+                        i5 = i11;
+                        i6 = i12;
+                        vfa.W(accountInstance, arrayList, j3, xa7Var3, xa7Var4, null, pv1Var, z7, z, null, null, z2, i2, i3, z5, null, yv1Var.h7(), j, z3, j2, yv1Var.t7(), hd7Var2, null, false);
+                    } else {
+                        i5 = ceil;
+                        i6 = i7;
+                        j5 accountInstance2 = yv1Var.getAccountInstance();
+                        long j4 = yv1Var.q6;
+                        xa7 xa7Var5 = yv1Var.K5;
+                        xa7 xa7Var6 = yv1Var.q4;
+                        pv1 pv1Var2 = yv1Var.I5;
+                        if (i != 4 && !z4) {
+                            z6 = false;
+                        } else {
+                            z6 = true;
+                        }
+                        vfa.W(accountInstance2, arrayList2, j4, xa7Var5, xa7Var6, null, pv1Var2, z6, z, yv1Var.M5, null, z2, i2, i3, z5, null, yv1Var.h7(), j, z3, j2, yv1Var.t7(), yv1Var.D5, null, false);
                     }
-                    rx1Var.E0.invalidate();
+                    i7 = i6 + 1;
+                    z10 = z12;
+                    selectedPhotos = hashMap3;
+                    ceil = i5;
                 }
+                hashMap = selectedPhotos;
+                i4 = 0;
+                yv1Var.K4();
+                yv1Var.e0.setFieldText("");
+            } else {
+                hashMap = selectedPhotos;
+                i4 = 0;
             }
-        }
-        int i9 = (rx1Var.wa > 0.0f ? 1 : (rx1Var.wa == 0.0f ? 0 : -1));
-        pt1 pt1Var2 = rx1Var.E0;
-        if (i9 == 0) {
-            pt1Var2.setOverScrollMode(0);
-        } else {
-            pt1Var2.setOverScrollMode(2);
-        }
-        if (rx1Var.ya != null) {
-            bp0 bp0Var = rx1Var.Ld;
-            if (rx1Var.wa > 0.0f && rx1Var.E0.getScrollState() == 1) {
-                z2 = true;
-            }
-            bp0Var.a(z2, true);
-        }
-        return i2;
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
-        this.T.bb = false;
-        zh6 zh6Var = new zh6(recyclerView.getContext(), 0);
-        zh6Var.a = i;
-        v0(zh6Var);
-    }
-
-    @Override
-    public final boolean x0() {
-        return true;
-    }
-
-    @Override
-    public final boolean z1(int i) {
-        int i2;
-        vh7 vh7Var;
-        qh7 D7;
-        byte b;
-        rx1 rx1Var = this.T;
-        zv1 zv1Var = rx1Var.H0;
-        int i3 = zv1Var.N;
-        if (i >= i3 && i < zv1Var.O && (i2 = i - i3) >= 0 && i2 < zv1Var.G().size() && (D7 = rx1Var.D7((vh7Var = (vh7) rx1Var.H0.G().get(i2)))) != null) {
-            ArrayList arrayList = D7.e;
-            nh7 e = D7.e(vh7Var);
-            if (e.a != e.b && (b = e.c) == e.d && b != 0) {
-                int size = arrayList.size();
-                for (int i4 = 0; i4 < size; i4++) {
-                    nh7 nh7Var = (nh7) arrayList.get(i4);
-                    if (nh7Var != e) {
-                        byte b2 = nh7Var.c;
-                        byte b3 = e.c;
-                        if (b2 <= b3 && nh7Var.d >= b3) {
-                            return true;
-                        }
-                    }
+            if (i2 != 0) {
+                int i13 = yv1Var.l4;
+                if (i13 == -1) {
+                    yv1Var.l4 = i4;
+                    i13 = i4;
                 }
+                yv1Var.l4 = hashMap.size() + i13;
+                yv1Var.Fd(true);
             }
         }
-        return false;
+    }
+
+    @Override
+    public final void p0() {
+    }
+
+    @Override
+    public final void K0(Object obj) {
+    }
+
+    @Override
+    public final void N0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

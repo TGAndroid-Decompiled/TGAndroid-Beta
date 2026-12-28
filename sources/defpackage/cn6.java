@@ -1,532 +1,229 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
+import android.content.Context;
+import android.graphics.Point;
+import android.os.Bundle;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.Locale;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.VideoSink;
-public final class cn6 implements ev8 {
-    public static cn6 H;
-    public hv8 a;
-    public ym6 b;
-    public ewb c;
-    public bn6 d;
-    public fv8 e;
-    public en6 f;
-    public zm6 h;
-    public VideoSink n;
-    public k9a r;
-    public boolean s;
-    public final an6 w = new an6(this, (byte) 1);
-    public LaunchActivity x;
-    public boolean y;
+public final class cn6 extends fva {
+    public Boolean H;
+    public int I;
+    public int J;
+    public final po6 K;
+    public final sa9 a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public final TextView e;
+    public final TextView f;
+    public qu3 h;
+    public Bundle n;
+    public String r;
+    public String s;
+    public String w;
+    public int x;
+    public int y;
 
-    public static boolean a(ym6 ym6Var) {
-        hv8 hv8Var;
-        cn6 cn6Var = H;
-        if (ym6Var != null && cn6Var != null && cn6Var.b == ym6Var && (hv8Var = cn6Var.a) != null && hv8Var.f() && cn6Var.a.c != 0) {
-            return true;
+    public cn6(po6 po6Var, Context context) {
+        super(context);
+        int i;
+        this.K = po6Var;
+        setOrientation(1);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(17);
+        FrameLayout frameLayout = new FrameLayout(context);
+        ?? imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setAutoRepeat(true);
+        imageView.f(2131624201, 120, 120, null);
+        frameLayout.addView((View) imageView, nqh.e(120, 120, 1));
+        Point point = nm.q;
+        if (point.x > point.y && !nm.S1()) {
+            i = 8;
+        } else {
+            i = 0;
         }
-        return false;
+        frameLayout.setVisibility(i);
+        linearLayout.addView(frameLayout, nqh.e(-1, -2, 1));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 18.0f);
+        textView.setTypeface(nm.o());
+        textView.setText(ki6.M0(2131745678, null));
+        textView.setGravity(17);
+        textView.setLineSpacing(nm.M(2.0f), 1.0f);
+        linearLayout.addView(textView, nqh.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        textView2.setLineSpacing(nm.M(2.0f), 1.0f);
+        linearLayout.addView(textView2, nqh.t(-2, -2, 1, 12, 8, 12, 0));
+        addView(linearLayout, nqh.l(1.0f, -1, 0));
+        TextView textView3 = new TextView(context);
+        this.f = textView3;
+        g59.p(textView3, 1, "ResetAccountStatus", 2131745674);
+        textView3.setTextSize(1, 14.0f);
+        textView3.setLineSpacing(nm.M(2.0f), 1.0f);
+        addView(textView3, nqh.t(-2, -2, 49, 0, 24, 0, 0));
+        TextView textView4 = new TextView(context);
+        this.e = textView4;
+        textView4.setGravity(1);
+        textView4.setTextSize(1, 20.0f);
+        textView4.setTypeface(nm.o());
+        textView4.setLineSpacing(nm.M(2.0f), 1.0f);
+        addView(textView4, nqh.t(-2, -2, 1, 0, 8, 0, 0));
+        TextView textView5 = new TextView(context);
+        this.d = textView5;
+        textView5.setGravity(17);
+        textView5.setText(ki6.M0(2131745678, null));
+        textView5.setTypeface(nm.o());
+        textView5.setTextSize(1, 15.0f);
+        textView5.setLineSpacing(nm.M(2.0f), 1.0f);
+        textView5.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
+        textView5.setTextColor(-1);
+        addView(textView5, nqh.t(-1, 50, 1, 16, 32, 16, 48));
+        textView5.setOnClickListener(new s35(this, (byte) 28));
     }
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final void E(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override
-    public final boolean E0() {
+    public final boolean b() {
         return true;
     }
 
     @Override
-    public final View F(LaunchActivity launchActivity) {
-        int i;
-        ym6 ym6Var = this.b;
-        if (ym6Var != null) {
-            i = ym6Var.e;
-        } else {
-            i = mfe.w0;
-        }
-        return new zm6(launchActivity, i);
-    }
-
-    @Override
-    public final boolean F0() {
-        return false;
-    }
-
-    @Override
-    public final void G(View view) {
-        if (view == this.h) {
-            bn6 bn6Var = this.d;
-            if (bn6Var != null) {
-                bn6Var.a = null;
-            }
-            this.h = null;
-        }
-        zm6 zm6Var = (zm6) view;
-        rqd rqdVar = zm6Var.c;
-        if (rqdVar != null) {
-            rqdVar.e();
-        }
-        zm6Var.y = false;
-        zm6Var.f(false, false);
-    }
-
-    @Override
-    public final boolean H() {
-        return false;
-    }
-
-    @Override
-    public final void I(View view) {
-        zm6 zm6Var;
-        ym6 ym6Var = this.b;
-        if (ym6Var != null && view == (zm6Var = this.h)) {
-            if (ym6Var instanceof e8a) {
-                this.r = ((e8a) ym6Var).X;
-                this.s = true;
-                zm6Var.a(ym6Var);
-            } else {
-                x7a x7aVar = (x7a) ym6Var;
-                this.n = x7aVar.e0;
-                f().a = this.h.getSink();
-                x7aVar.L(f());
-            }
-            this.b.F(1.0f);
-            e(true);
-        }
-    }
-
-    @Override
-    public final View J() {
-        return null;
-    }
-
-    @Override
-    public final boolean L() {
-        ym6 ym6Var;
-        ewb ewbVar = this.c;
-        if (ewbVar != null && !ewbVar.K0 && (ym6Var = this.b) != null && ewbVar.E0 == ym6Var) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void M(iv8 iv8Var) {
-        ym6 ym6Var = this.b;
-        if (ym6Var == null) {
-            return;
-        }
-        if (ym6Var instanceof e8a) {
-            e8a e8aVar = (e8a) ym6Var;
-            this.r = e8aVar.X;
-            this.s = true;
-            en6 en6Var = new en6(iv8Var);
-            this.f = en6Var;
-            e8aVar.L(en6Var);
-            return;
-        }
-        x7a x7aVar = (x7a) ym6Var;
-        this.e = new fv8(iv8Var);
-        f().a = this.e;
-        this.n = x7aVar.e0;
-        x7aVar.L(f());
-    }
-
-    @Override
-    public final int N() {
-        return 0;
-    }
-
-    @Override
-    public final int R() {
-        rqd rqdVar;
-        int i;
-        zm6 zm6Var;
-        ym6 ym6Var = this.b;
-        if (ym6Var instanceof e8a) {
-            int i2 = ((e8a) ym6Var).Z;
-            if (i2 > 0) {
-                return i2;
-            }
-            return 9;
-        }
-        bn6 bn6Var = this.d;
-        if (bn6Var != null && bn6Var.b > 0) {
-            return this.d.b;
-        }
-        ewb ewbVar = this.c;
-        if (ewbVar != null && (zm6Var = ewbVar.H0) != null) {
-            rqdVar = zm6Var.c;
-        } else {
-            rqdVar = null;
-        }
-        if (rqdVar != null && (i = rqdVar.e) > 0) {
-            return i;
-        }
-        return 9;
-    }
-
-    @Override
-    public final boolean U() {
-        ym6 ym6Var = this.b;
-        if (ym6Var != null && !ym6Var.w) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean V() {
-        return true;
-    }
-
-    @Override
-    public final zw8 X() {
-        return null;
-    }
-
-    @Override
-    public final boolean a0() {
-        return false;
-    }
-
-    @Override
-    public final void b() {
-        if (!this.y) {
-            this.y = true;
-            ym6 ym6Var = this.b;
-            if (ym6Var != null) {
-                ym6Var.F(0.0f);
-            }
-        }
-    }
-
-    public final void d(ym6 ym6Var) {
-        ym6 ym6Var2 = this.b;
-        if (ym6Var2 != ym6Var) {
-            if (ym6Var2 instanceof e8a) {
-                ((e8a) ym6Var2).b0 = null;
-            }
-            this.b = ym6Var;
-            if (ym6Var instanceof e8a) {
-                ((e8a) ym6Var).b0 = new an6(this, (byte) 0);
-            }
-        }
-    }
-
-    public final void e(boolean z) {
-        svb svbVar;
-        int i;
-        ewb ewbVar = this.c;
-        if (ewbVar != null && (svbVar = ewbVar.s) != null) {
-            if (z) {
-                i = 8;
-            } else {
-                i = 0;
-            }
-            svbVar.setVisibility(i);
-        }
-    }
-
-    @Override
-    public final void e0() {
-        boolean z;
-        VideoSink videoSink;
-        this.y = false;
-        ym6 ym6Var = this.b;
-        ewb ewbVar = this.c;
-        if (this.h == null && this.n == null && !this.s) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.a = null;
-        d(null);
-        bn6 bn6Var = this.d;
-        if (bn6Var != null) {
-            bn6Var.a = null;
-        }
-        fv8 fv8Var = this.e;
-        if (fv8Var != null) {
-            fv8Var.a();
-            this.e = null;
-        }
-        if (z && ewbVar != null) {
-            e(false);
-            if ((ym6Var instanceof x7a) && (videoSink = this.n) != null) {
-                ((x7a) ym6Var).L(videoSink);
-            }
-            if ((ym6Var instanceof e8a) && this.s) {
-                ((e8a) ym6Var).L(this.r);
-            }
-            this.n = null;
-            this.r = null;
-            this.s = false;
-            en6 en6Var = this.f;
-            if (en6Var != null) {
-                iv8 iv8Var = en6Var.a;
-                SurfaceTexture surfaceTexture = iv8Var.a;
-                iv8Var.a = null;
-                this.f = null;
-                en6Var.c(surfaceTexture);
-            }
-            this.c = null;
-            ewbVar.o(false);
-            return;
-        }
-        this.c = null;
-        if (ym6Var != null && !ym6Var.w && (ewbVar == null || ewbVar.E0 != ym6Var)) {
-            if (!ym6Var.n && ym6Var != ym6.Q) {
-                ym6Var.h();
-            } else {
-                ym6Var.d();
-            }
-        }
-        en6 en6Var2 = this.f;
-        if (en6Var2 != null) {
-            iv8 iv8Var2 = en6Var2.a;
-            SurfaceTexture surfaceTexture2 = iv8Var2.a;
-            iv8Var2.a = null;
-            this.f = null;
-            en6Var2.c(surfaceTexture2);
-        }
-    }
-
-    public final bn6 f() {
-        bn6 bn6Var = this.d;
-        if (bn6Var == null) {
-            bn6 bn6Var2 = new bn6(this);
-            this.d = bn6Var2;
-            return bn6Var2;
-        }
-        return bn6Var;
-    }
-
-    @Override
-    public final boolean g() {
-        return !this.y;
-    }
-
-    @Override
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override
-    public final void i() {
-        if (this.y) {
-            this.y = false;
-            ym6 ym6Var = this.b;
-            if (ym6Var != null) {
-                ym6Var.F(1.0f);
-            }
-        }
-    }
-
-    @Override
-    public final void i0(View view) {
-        this.h = (zm6) view;
-    }
-
-    @Override
-    public final long j() {
-        return 0L;
-    }
-
-    @Override
-    public final void m(View view) {
-        VideoSink videoSink;
-        e(false);
-        if (view == this.h) {
-            bn6 bn6Var = this.d;
-            if (bn6Var != null) {
-                bn6Var.a = null;
-            }
-            ym6 ym6Var = this.b;
-            if ((ym6Var instanceof x7a) && (videoSink = this.n) != null) {
-                ((x7a) ym6Var).L(videoSink);
-            }
-            ym6 ym6Var2 = this.b;
-            if ((ym6Var2 instanceof e8a) && this.s) {
-                ((e8a) ym6Var2).L(this.r);
-            }
-            this.n = null;
-            this.r = null;
-            this.s = false;
-            this.h = null;
-        }
-    }
-
-    @Override
-    public final int p() {
-        return 0;
-    }
-
-    @Override
-    public final void p0() {
-        LaunchActivity launchActivity;
-        ym6 ym6Var = this.b;
-        if (ym6Var != null) {
-            int i = ym6Var.e;
-            if (!ym6Var.w) {
-                if (i != mfe.w0 && (launchActivity = LaunchActivity.N1) != null) {
-                    launchActivity.P0(i);
-                }
-                e T = LaunchActivity.T();
-                TL_stories.StoryItem t = kq7.w1(i).S1().t(ym6Var.c, ym6Var.b);
-                if (t == null) {
-                    t = ym6Var.a;
-                }
-                if (T != null && t != null && T.getContext() != null) {
-                    T.getOrCreateStoryViewer().E(i, T.getContext(), t, null);
-                    return;
-                }
-                hv8 hv8Var = this.a;
-                if (hv8Var != null) {
-                    hv8Var.b();
-                    return;
-                }
-                return;
-            }
-        }
-        hv8 hv8Var2 = this.a;
-        if (hv8Var2 != null) {
-            hv8Var2.b();
-        }
-    }
-
-    @Override
-    public final void q(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        VideoSink videoSink;
-        if (this.f != null) {
-            ym6 ym6Var = this.b;
-            if ((ym6Var instanceof e8a) && this.s) {
-                ((e8a) ym6Var).L(this.r);
-            }
-            this.r = null;
-            this.s = false;
-            en6 en6Var = this.f;
-            this.f = null;
-            if (en6Var != null) {
-                en6Var.c(surfaceTexture);
-                return;
-            } else {
-                surfaceTexture.release();
-                return;
-            }
-        }
-        fv8 fv8Var = this.e;
-        this.e = null;
-        bn6 bn6Var = this.d;
-        if (bn6Var != null) {
-            bn6Var.a = null;
-        }
-        ym6 ym6Var2 = this.b;
-        if ((ym6Var2 instanceof x7a) && (videoSink = this.n) != null) {
-            ((x7a) ym6Var2).L(videoSink);
-        }
+    public final boolean c(boolean z) {
+        this.K.O1(true, true);
+        nm.r(this.h);
+        this.h = null;
         this.n = null;
-        if (fv8Var != null) {
-            fv8Var.a();
-        }
-        surfaceTexture.release();
-    }
-
-    @Override
-    public final int q0() {
-        rqd rqdVar;
-        int i;
-        zm6 zm6Var;
-        ym6 ym6Var = this.b;
-        if (ym6Var instanceof e8a) {
-            int i2 = ((e8a) ym6Var).a0;
-            if (i2 > 0) {
-                return i2;
-            }
-            return 16;
-        }
-        bn6 bn6Var = this.d;
-        if (bn6Var != null && bn6Var.c > 0) {
-            return this.d.c;
-        }
-        ewb ewbVar = this.c;
-        if (ewbVar != null && (zm6Var = ewbVar.H0) != null) {
-            rqdVar = zm6Var.c;
-        } else {
-            rqdVar = null;
-        }
-        if (rqdVar != null && (i = rqdVar.f) > 0) {
-            return i;
-        }
-        return 16;
-    }
-
-    @Override
-    public final g6a s0() {
-        return null;
-    }
-
-    @Override
-    public final boolean t() {
-        return false;
-    }
-
-    @Override
-    public final float t0() {
-        return 0.0f;
-    }
-
-    @Override
-    public final boolean y() {
         return true;
     }
 
     @Override
-    public final boolean y0() {
-        return false;
+    public String getHeaderName() {
+        return ki6.M0(2131745678, "ResetAccount");
     }
 
     @Override
-    public final boolean z(boolean z, float f, dha dhaVar) {
-        return false;
+    public final void k(Bundle bundle) {
+        Bundle bundle2 = bundle.getBundle("resetview_params");
+        this.n = bundle2;
+        if (bundle2 != null) {
+            m(bundle2, true);
+        }
     }
 
     @Override
-    public final void P() {
+    public final void l(Bundle bundle) {
+        Bundle bundle2 = this.n;
+        if (bundle2 != null) {
+            bundle.putBundle("resetview_params", bundle2);
+        }
     }
 
     @Override
-    public final void H0(int i) {
+    public final void m(Bundle bundle, boolean z) {
+        if (bundle == null) {
+            return;
+        }
+        this.n = bundle;
+        this.r = bundle.getString("phoneFormated");
+        this.s = bundle.getString("phoneHash");
+        this.w = bundle.getString("code");
+        this.x = bundle.getInt("startTime");
+        this.y = bundle.getInt("waitTime");
+        sf8 g = sf8.g();
+        g59.q("ResetAccountInfo", null, 2131745675, new Object[]{ki6.a(g.f("+" + this.r))}, this.c);
+        n();
+        qu3 qu3Var = new qu3(this, (byte) 28);
+        this.h = qu3Var;
+        nm.i3(qu3Var, 1000L);
+    }
+
+    public final void n() {
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        int i4 = this.y;
+        i = ((e) this.K).currentAccount;
+        int currentTime = i4 - (ConnectionsManager.getInstance(i).getCurrentTime() - this.x);
+        int i5 = 0;
+        int max = Math.max(0, currentTime);
+        int i6 = max / 86400;
+        int round = Math.round(max / 86400.0f);
+        int i7 = max / 3600;
+        int i8 = (max / 60) % 60;
+        int i9 = max % 60;
+        TextView textView = this.e;
+        if (i6 >= 2) {
+            textView.setText(ki6.G(round, "Days", new Object[0]));
+        } else {
+            textView.setText(String.format(Locale.getDefault(), "%02d:%02d:%02d", Integer.valueOf(i7), Integer.valueOf(i8), Integer.valueOf(i9)));
+        }
+        if (max == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Boolean bool = this.H;
+        if (bool != null && bool.booleanValue() == z) {
+            return;
+        }
+        sa9 sa9Var = this.a;
+        if (!z) {
+            sa9Var.setAutoRepeat(true);
+            if (!sa9Var.b()) {
+                sa9Var.d();
+            }
+        } else {
+            sa9Var.getAnimatedDrawable().G(0);
+        }
+        if (z) {
+            i2 = 4;
+        } else {
+            i2 = 0;
+        }
+        textView.setVisibility(i2);
+        if (z) {
+            i3 = 4;
+        } else {
+            i3 = 0;
+        }
+        this.f.setVisibility(i3);
+        if (!z) {
+            i5 = 4;
+        }
+        this.d.setVisibility(i5);
+        this.H = Boolean.valueOf(z);
     }
 
     @Override
-    public final void S(float f) {
-    }
-
-    @Override
-    public final void c(long j) {
-    }
-
-    @Override
-    public final void w0(int i, ArrayList arrayList) {
-    }
-
-    @Override
-    public final void x0(Canvas canvas, int i, int i2) {
+    public final void updateColors() {
+        int i = aje.A6;
+        this.b.setTextColor(aje.v0(null, i, false));
+        this.c.setTextColor(aje.v0(null, i, false));
+        this.f.setTextColor(aje.v0(null, i, false));
+        this.e.setTextColor(aje.v0(null, i, false));
+        int v0 = aje.v0(null, aje.Fi, false);
+        int v02 = aje.v0(null, aje.K9, false);
+        TextView textView = this.d;
+        if (textView.getBackground() == null) {
+            int M = nm.M(6.0f);
+            textView.setBackground(aje.h0(M, M, M, M, v0, v02, v02));
+        } else if (v0 != this.I || v02 != this.J) {
+            aje.G1(textView.getBackground(), v0, false);
+            aje.G1(textView.getBackground(), v02, true);
+        }
+        this.I = v0;
+        this.J = v02;
     }
 }

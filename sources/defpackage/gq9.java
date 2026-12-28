@@ -1,13 +1,8 @@
 package defpackage;
+public final class gq9 {
+    public final mq9 a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gq9 extends c4 {
-    public static final Parcelable.Creator<gq9> CREATOR = new oa7((byte) 15);
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        g6h.s(parcel, g6h.r(parcel, 20293));
+    public gq9(mq9 mq9Var) {
+        this.a = mq9Var;
     }
 }

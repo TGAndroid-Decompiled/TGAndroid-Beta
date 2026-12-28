@@ -1,121 +1,87 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class p52 extends rh5 {
-    public final byte Q;
-    public final KeyEvent.Callback R;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.a;
+public final class p52 implements m7, mq5, oq5, re, ni0 {
+    public final a62 a;
 
-    public p52(c35 c35Var) {
-        super(3);
-        this.Q = (byte) 2;
-        this.R = c35Var;
+    public p52(a62 a62Var) {
+        this.a = a62Var;
     }
 
     @Override
-    public final boolean X0() {
-        switch (this.Q) {
-            case 3:
-                if (((bob) this.R).P1 != null && qo6.a0) {
-                    return true;
+    public final boolean a(MotionEvent motionEvent, m85 m85Var) {
+        MotionEvent motionEvent2;
+        a62 a62Var = this.a;
+        if (a62Var.e0 != 0.0f) {
+            motionEvent = MotionEvent.obtain(motionEvent);
+            motionEvent.offsetLocation(0.0f, (-a62Var.e0) / 2.0f);
+            motionEvent2 = motionEvent;
+        } else {
+            motionEvent2 = null;
+        }
+        boolean booleanValue = m85Var.a(motionEvent).booleanValue();
+        if (motionEvent2 != null) {
+            motionEvent2.recycle();
+        }
+        return booleanValue;
+    }
+
+    @Override
+    public final void b() {
+        a62 a62Var = this.a;
+        a62Var.z0 = false;
+        a62Var.y0();
+    }
+
+    @Override
+    public final void c(int i) {
+        View childAt;
+        kg9 W;
+        int M;
+        a62 a62Var = this.a;
+        ov ovVar = a62Var.j0;
+        a62Var.s0();
+        if (i == 1 && !a62Var.f0 && ovVar.getChildCount() > 0 && (childAt = ovVar.getChildAt(0)) != null) {
+            View I = ovVar.I(childAt);
+            if (I == null) {
+                W = null;
+            } else {
+                W = ovVar.W(I);
+            }
+            if (W != null && W.b() == 0) {
+                if (a62Var.J0 == 0) {
+                    M = 0;
+                } else {
+                    M = nm.M(66.0f);
                 }
-                return false;
-            default:
-                return super.X0();
-        }
-    }
-
-    @Override
-    public final void a0(vl2 vl2Var, mp9 mp9Var) {
-        switch (this.Q) {
-            case 2:
-                super.a0(vl2Var, mp9Var);
-                c35 c35Var = (c35) this.R;
-                if (c35Var.b0) {
-                    c35Var.b0 = false;
-                    c35Var.a();
-                    return;
+                int top = childAt.getTop();
+                if (top < (-M)) {
+                    l25 d = a62Var.b0.d();
+                    a62Var.d0 = ((q7i) a.j()).newCameraUpdateLatLngZoom((nq5) d.b, d.a);
+                    ovVar.C0(0, top + M, null);
                 }
-                return;
-            default:
-                super.a0(vl2Var, mp9Var);
-                return;
+            }
         }
     }
 
     @Override
-    public final boolean e() {
-        switch (this.Q) {
-            case 1:
-                if (!((ChatAttachAlertPhotoLayout) this.R).k1 && super.e()) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.e();
+    public final void h(int i) {
+        j85 j85Var = this.a.b0;
+        if (j85Var != null) {
+            if (i == 2) {
+                j85Var.j(0);
+            } else if (i == 3) {
+                j85Var.j(1);
+            } else if (i == 4) {
+                j85Var.j(2);
+            }
         }
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                o52 o52Var = new o52(this, recyclerView.getContext());
-                o52Var.a = i;
-                v0(o52Var);
-                return;
-            case 1:
-                y82 y82Var = new y82(this, recyclerView.getContext());
-                y82Var.a = i;
-                v0(y82Var);
-                return;
-            default:
-                super.u0(recyclerView, mp9Var, i);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x0() {
-        switch (this.Q) {
-            case 0:
-            case 1:
-                return false;
-            default:
-                return super.x0();
-        }
-    }
-
-    @Override
-    public final void y0(mp9 mp9Var, int[] iArr) {
-        switch (this.Q) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.R;
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                if (chatAttachAlertPhotoLayout.C0()) {
-                    int height = chatAttachAlertPhotoLayout.T.getHeight() / 4;
-                    iArr[1] = height;
-                    iArr[0] = height;
-                    return;
-                }
-                super.y0(mp9Var, iArr);
-                return;
-            default:
-                super.y0(mp9Var, iArr);
-                return;
-        }
-    }
-
-    public p52(h42 h42Var, int i, byte b) {
-        super(i);
-        this.Q = b;
-        this.R = h42Var;
-    }
-
-    public p52(bob bobVar) {
-        super(5);
-        this.Q = (byte) 3;
-        this.R = bobVar;
+    public final void u(ze zeVar, int i) {
+        this.a.q0();
     }
 }

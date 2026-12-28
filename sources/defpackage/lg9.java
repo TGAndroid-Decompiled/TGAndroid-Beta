@@ -1,96 +1,97 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class lg9 extends to9 {
-    public final fh9 c;
+import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.recyclerview.widget.RecyclerView;
+public final class lg9 extends r4 {
+    public final byte d = 1;
+    public final Object e;
 
-    public lg9(fh9 fh9Var) {
-        this.c = fh9Var;
+    public lg9(mg9 mg9Var) {
+        this.e = mg9Var;
     }
 
     @Override
-    public final int b() {
-        return this.c.s;
+    public final void b(android.view.View r2, android.view.accessibility.AccessibilityEvent r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lg9.b(android.view.View, android.view.accessibility.AccessibilityEvent):void");
     }
 
     @Override
-    public final int d(int i) {
-        fh9 fh9Var = this.c;
-        pg9 pg9Var = (pg9) fh9Var.n.get(fh9Var.f(i));
-        if (pg9Var.b != null && i == pg9Var.d) {
-            return 0;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(pp9 pp9Var, int i) {
-        String str;
-        int i2;
-        fh9 fh9Var = this.c;
-        pg9 pg9Var = (pg9) fh9Var.n.get(fh9Var.f(i));
-        int i3 = pp9Var.f;
-        View view = pp9Var.a;
-        int i4 = 1;
-        int i5 = 0;
-        if (i3 == 0) {
-            og9 og9Var = (og9) view;
-            String str2 = pg9Var.b;
-            if (fh9Var.x || pg9Var.a != 2) {
-                i4 = 0;
-            }
-            TextView textView = og9Var.b;
-            TextView textView2 = og9Var.a;
-            if (str2 != null) {
-                str = str2.replace('\n', ' ');
-            } else {
-                str = null;
-            }
-            textView2.setText(str);
-            textView2.setTextColor(og9Var.c.y);
-            if (i4 != 0) {
-                i2 = 0;
-            } else {
-                i2 = 8;
-            }
-            textView.setVisibility(i2);
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-            int M = an.M(15.0f);
-            if (i4 != 0) {
-                i5 = an.M(6.0f) + an.M(20.0f) + an.M(12.0f) + ((int) Math.ceil(g19.e(textView, textView.getPaint())));
-            }
-            int i6 = M + i5;
-            if (layoutParams.rightMargin != i6) {
-                layoutParams.rightMargin = i6;
-                textView2.setLayoutParams(layoutParams);
+    public final void c(View view, v4 v4Var) {
+        boolean z;
+        byte b = this.d;
+        Object obj = this.e;
+        View.AccessibilityDelegate accessibilityDelegate = this.a;
+        switch (b) {
+            case 0:
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+                mg9 mg9Var = (mg9) obj;
+                boolean e = mg9Var.e();
+                RecyclerView recyclerView = mg9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    recyclerView.getLayoutManager().T(view, v4Var);
+                    return;
+                }
                 return;
-            }
-            return;
+            default:
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                v4Var.i(dff.class.getName());
+                dff dffVar = (dff) obj;
+                p38 p38Var = dffVar.e;
+                if (p38Var != null && p38Var.b() > 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                accessibilityNodeInfo.setScrollable(z);
+                if (dffVar.canScrollHorizontally(1)) {
+                    v4Var.a(4096);
+                }
+                if (dffVar.canScrollHorizontally(-1)) {
+                    v4Var.a(8192);
+                    return;
+                }
+                return;
         }
-        ArrayList arrayList = pg9Var.c;
-        int i7 = i - pg9Var.d;
-        if (pg9Var.b == null) {
-            i4 = 0;
-        }
-        ((mg9) view).set((TLRPC.Document) arrayList.get(i7 - i4));
     }
 
     @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        View mg9Var;
-        fh9 fh9Var = this.c;
-        if (i == 0) {
-            mg9Var = new og9(fh9Var, viewGroup.getContext());
-            mg9Var.setLayoutParams(new bp9(-1, an.M(44.0f)));
-        } else {
-            mg9Var = new mg9(viewGroup.getContext(), fh9Var.a);
-            mg9Var.setLayoutParams(new bp9(-1, -2));
+    public final boolean d(View view, int i, Bundle bundle) {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                mg9 mg9Var = (mg9) obj;
+                if (super.d(view, i, bundle)) {
+                    return true;
+                }
+                boolean e = mg9Var.e();
+                RecyclerView recyclerView = mg9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    ij2 ij2Var = recyclerView.getLayoutManager().b.b;
+                }
+                return false;
+            default:
+                dff dffVar = (dff) obj;
+                if (super.d(view, i, bundle)) {
+                    return true;
+                }
+                if (i != 4096) {
+                    if (i == 8192 && dffVar.canScrollHorizontally(-1)) {
+                        dffVar.setCurrentItem(dffVar.f - 1);
+                        return true;
+                    }
+                } else if (dffVar.canScrollHorizontally(1)) {
+                    dffVar.setCurrentItem(dffVar.f + 1);
+                    return true;
+                }
+                return false;
         }
-        return new pp9(mg9Var);
+    }
+
+    public lg9(dff dffVar) {
+        this.e = dffVar;
     }
 }

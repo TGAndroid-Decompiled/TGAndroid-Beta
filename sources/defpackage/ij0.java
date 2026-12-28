@@ -1,19 +1,21 @@
 package defpackage;
-public abstract class ij0 extends yz6 {
-    public int[] H;
-    public final long w;
-    public final long x;
-    public sa7 y;
 
-    public ij0(ec3 ec3Var, kc3 kc3Var, cx4 cx4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
-        super(ec3Var, kc3Var, cx4Var, i, obj, j, j2, j5, null);
-        this.w = j3;
-        this.x = j4;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ij0 extends c4 {
+    public static final Parcelable.Creator<ij0> CREATOR = new l3g((byte) 18);
+    public final PendingIntent a;
+
+    public ij0(PendingIntent pendingIntent) {
+        dvh.h(pendingIntent);
+        this.a = pendingIntent;
     }
 
-    public final int d(int i) {
-        int[] iArr = this.H;
-        iArr.getClass();
-        return iArr[i];
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.k(parcel, 1, this.a, i);
+        wwh.s(parcel, r);
     }
 }

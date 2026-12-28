@@ -1,28 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class x2c extends v2c {
-    public ArrayList<String> emoticons;
-    public String keyword;
-
+public final class x2c extends w2c {
     @Override
     public final String getName() {
-        return "emojiKeywordDeleted";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.keyword = inputSerializedData.readString(z);
-        this.emoticons = Vector.deserializeString(inputSerializedData, z);
+        return "inputCheckPasswordEmpty";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(594408994);
-        outputSerializedData.writeString(this.keyword);
-        Vector.serializeString(outputSerializedData, this.emoticons);
+        outputSerializedData.writeInt32(-1736378792);
     }
 }

@@ -1,205 +1,156 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.util.SparseArray;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class fb1 extends FrameLayout {
-    public static final int H = 0;
-    public final i5b a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public SparseArray n;
-    public SparseArray r;
-    public final hk3 s;
-    public final SparseArray w;
-    public final SparseArray x;
-    public final ib1 y;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public abstract class fb1 extends View {
+    public static final int a = 0;
+    public static final int b = 0;
 
-    public fb1(ib1 ib1Var, Context context) {
-        super(context);
-        this.y = ib1Var;
-        this.n = new SparseArray();
-        this.r = new SparseArray();
-        this.w = new SparseArray();
-        this.x = new SparseArray();
-        setWillNotDraw(false);
-        i5b i5bVar = new i5b(context);
-        this.a = i5bVar;
-        if (ib1Var.i0 == 0 && ib1Var.h0) {
-            i5bVar.setOnLongClickListener(new yu(this, (byte) 1));
-            i5bVar.setOnClickListener(new h6(this, (byte) 2));
-        }
-        int i = ord.c6;
-        e4a d0 = ord.d0(ord.v0(null, i, false), 2, -1);
-        msd M = qsd.M(i);
-        i5bVar.setBackground(d0);
-        qsd.j(i5bVar, d0, null, M, null);
-        i5bVar.setTextSize(15);
-        i5bVar.setTypeface(an.o());
-        i5bVar.setGravity(17);
-        qsd.W(i5bVar, ord.A6, null);
-        addView(i5bVar, tzg.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
-        hk3 hk3Var = new hk3(context, new db1(this, context));
-        this.s = hk3Var;
-        ((GestureDetector) hk3Var.b).setIsLongpressEnabled(ib1Var.i0 == 0);
-    }
-
-    public final void a(int i, int i2, int i3, boolean z, boolean z2) {
-        float f;
-        float f2;
-        final float f3;
-        float f4;
-        final float f5;
-        SparseArray sparseArray = this.w;
-        ValueAnimator valueAnimator = (ValueAnimator) sparseArray.get(i);
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float measuredWidth = getMeasuredWidth() / 7.0f;
-        SparseArray sparseArray2 = this.x;
-        hb1 hb1Var = (hb1) sparseArray2.get(i);
-        float f6 = 0.0f;
-        if (hb1Var != null) {
-            float f7 = hb1Var.a;
-            f2 = hb1Var.b;
-            f3 = hb1Var.c;
-            f = f7;
-        } else {
-            f = (measuredWidth / 2.0f) + (i2 * measuredWidth);
-            f2 = f;
-            f3 = 0.0f;
-        }
-        if (z) {
-            float f8 = measuredWidth / 2.0f;
-            f4 = (i2 * measuredWidth) + f8;
-            float f9 = (measuredWidth * i3) + f8;
-            f6 = 1.0f;
-            f5 = f9;
-        } else {
-            f4 = f;
-            f5 = f2;
-        }
-        final ?? obj = new Object();
-        obj.a = f;
-        obj.b = f2;
-        sparseArray2.put(i, obj);
-        if (z2) {
-            ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
-            duration.setInterpolator(tz3.e);
-            final float f10 = f4;
-            final float f11 = f;
-            final float f12 = f2;
-            final float f13 = f6;
-            duration.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                    float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                    float f14 = f10;
-                    float f15 = f11;
-                    float z3 = kl4.z(f14, f15, floatValue, f15);
-                    hb1 hb1Var2 = obj;
-                    hb1Var2.a = z3;
-                    float f16 = f5;
-                    float f17 = f12;
-                    hb1Var2.b = kl4.z(f16, f17, floatValue, f17);
-                    float f18 = f13;
-                    float f19 = f3;
-                    hb1Var2.c = kl4.z(f18, f19, floatValue, f19);
-                    fb1.this.invalidate();
-                }
-            });
-            duration.addListener(new eb1(this, obj, f10, f5, f13, i, z));
-            duration.start();
-            sparseArray.put(i, duration);
-            return;
-        }
-        obj.a = f4;
-        obj.b = f5;
-        obj.c = f6;
-        invalidate();
-    }
-
-    public final void b(float f) {
-        if (this.n != null) {
-            for (int i = 0; i < this.d; i++) {
-                gb1 gb1Var = (gb1) this.n.get(i, null);
-                if (gb1Var != null) {
-                    float f2 = gb1Var.m;
-                    gb1Var.l = kl4.z(gb1Var.n, f2, f, f2);
-                    float f3 = gb1Var.j;
-                    gb1Var.i = kl4.z(gb1Var.k, f3, f, f3);
-                }
-            }
-        }
-        invalidate();
-    }
-
-    public final void c(int i, int i2) {
-        float f;
-        if (this.n != null) {
-            for (int i3 = 0; i3 < this.d; i3++) {
-                gb1 gb1Var = (gb1) this.n.get(i3, null);
-                if (gb1Var != null) {
-                    gb1Var.m = gb1Var.l;
-                    int i4 = gb1Var.h;
-                    if (i4 >= i && i4 <= i2) {
-                        f = 1.0f;
+    public static void a(int i, kgb kgbVar) {
+        aib aibVar;
+        if (kgbVar != null) {
+            try {
+                String string = gj7.w1(i).d4.getString("story_privacy2", null);
+                if (string == null) {
+                    aibVar = new aib();
+                } else {
+                    SerializedData serializedData = new SerializedData(Utilities.w(string));
+                    aibVar = b(serializedData);
+                    serializedData.cleanup();
+                    if (aibVar.f.isEmpty() && aibVar.b.isEmpty()) {
+                        aibVar = new aib();
                     } else {
-                        f = 0.0f;
-                    }
-                    gb1Var.n = f;
-                    gb1Var.j = gb1Var.i;
-                    if (i4 != i && i4 != i2) {
-                        gb1Var.k = 0.0f;
-                    } else {
-                        gb1Var.k = 1.0f;
+                        HashSet hashSet = new HashSet();
+                        hashSet.addAll(aibVar.c);
+                        for (ArrayList arrayList : aibVar.d.values()) {
+                            hashSet.addAll(arrayList);
+                        }
+                        if (!hashSet.isEmpty()) {
+                            xl7 b0 = xl7.b0(i);
+                            b0.a.b(new wz8(b0, hashSet, i, (byte) 25));
+                        }
                     }
                 }
+            } catch (Exception e) {
+                tg4.g(e, true);
+                aibVar = new aib();
+            }
+            kgbVar.E0 = aibVar;
+            kgbVar.F0.clear();
+            kgbVar.F0.addAll(kgbVar.E0.b);
+            if (b6f.h(i).p()) {
+                kgbVar.I0 = gj7.w1(i).d4.getInt("story_period", 86400);
+            } else {
+                kgbVar.I0 = 86400;
             }
         }
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.r != null) {
-            for (int i = 0; i < this.r.size(); i++) {
-                ((ImageReceiver) this.r.valueAt(i)).H();
+    public static aib b(SerializedData serializedData) {
+        boolean z = true;
+        int readInt32 = serializedData.readInt32(true);
+        if (serializedData.readInt32(true) == 481674261) {
+            int readInt322 = serializedData.readInt32(true);
+            ArrayList arrayList = new ArrayList(readInt322);
+            for (int i = 0; i < readInt322; i++) {
+                arrayList.add(b9c.a(serializedData, serializedData.readInt32(true), true));
+            }
+            if (serializedData.readInt32(true) == 481674261) {
+                int readInt323 = serializedData.readInt32(true);
+                ArrayList arrayList2 = new ArrayList(readInt323);
+                for (int i2 = 0; i2 < readInt323; i2++) {
+                    arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
+                }
+                if (serializedData.readInt32(true) == 481674261) {
+                    int readInt324 = serializedData.readInt32(true);
+                    HashMap hashMap = new HashMap();
+                    int i3 = 0;
+                    while (i3 < readInt324) {
+                        long readInt64 = serializedData.readInt64(z);
+                        if (serializedData.readInt32(z) == 481674261) {
+                            int readInt325 = serializedData.readInt32(z);
+                            ArrayList arrayList3 = new ArrayList(readInt325);
+                            int i4 = 0;
+                            while (i4 < readInt325) {
+                                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
+                                i4++;
+                                z = true;
+                            }
+                            hashMap.put(Long.valueOf(readInt64), arrayList3);
+                            i3++;
+                            z = true;
+                        } else {
+                            fn4.g("wrong Vector magic in TL_StoryPrivacy (4)");
+                            return null;
+                        }
+                    }
+                    HashSet hashSet = new HashSet();
+                    hashSet.addAll(arrayList2);
+                    for (ArrayList arrayList4 : hashMap.values()) {
+                        hashSet.addAll(arrayList4);
+                    }
+                    aib aibVar = new aib(readInt32, arrayList, 0);
+                    ArrayList arrayList5 = aibVar.c;
+                    arrayList5.clear();
+                    arrayList5.addAll(arrayList2);
+                    HashMap hashMap2 = aibVar.d;
+                    hashMap2.clear();
+                    hashMap2.putAll(hashMap);
+                    return aibVar;
+                }
+                fn4.g("wrong Vector magic in TL_StoryPrivacy (3)");
+                return null;
+            }
+            fn4.g("wrong Vector magic in TL_StoryPrivacy (2)");
+            return null;
+        }
+        fn4.g("wrong Vector magic in TL_StoryPrivacy");
+        return null;
+    }
+
+    public static void c(SerializedData serializedData, aib aibVar) {
+        int i = aibVar.a;
+        HashMap hashMap = aibVar.d;
+        ArrayList arrayList = aibVar.c;
+        serializedData.writeInt32(i);
+        serializedData.writeInt32(481674261);
+        ArrayList arrayList2 = aibVar.e;
+        serializedData.writeInt32(arrayList2.size());
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            ((b9c) obj).serializeToStream(serializedData);
+        }
+        serializedData.writeInt32(481674261);
+        serializedData.writeInt32(arrayList.size());
+        int size2 = arrayList.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            serializedData.writeInt64(((Long) obj2).longValue());
+        }
+        serializedData.writeInt32(481674261);
+        serializedData.writeInt32(hashMap.size());
+        for (Map.Entry entry : hashMap.entrySet()) {
+            serializedData.writeInt64(((Long) entry.getKey()).longValue());
+            serializedData.writeInt32(481674261);
+            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
+            ArrayList arrayList3 = (ArrayList) entry.getValue();
+            int size3 = arrayList3.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList3.get(i4);
+                i4++;
+                serializedData.writeInt64(((Long) obj3).longValue());
             }
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.r != null) {
-            for (int i = 0; i < this.r.size(); i++) {
-                ((ImageReceiver) this.r.valueAt(i)).J();
-            }
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fb1.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M((this.f * 52) + 44), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return ((GestureDetector) this.s.b).onTouchEvent(motionEvent);
     }
 }

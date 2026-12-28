@@ -1,19 +1,14 @@
 package defpackage;
+public final class bm1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public int d;
+    public int e = 255;
 
-import android.app.Activity;
-public final class bm1 extends ro9 {
-    public final fm1 g0;
-
-    public bm1(fm1 fm1Var, Activity activity, krd krdVar, jm1 jm1Var) {
-        super(activity, krdVar, jm1Var);
-        this.g0 = fm1Var;
-    }
-
-    @Override
-    public final boolean canScrollHorizontally(int i) {
-        if (this.g0.y.T0 && super.canScrollHorizontally(i)) {
-            return true;
-        }
-        return false;
+    public bm1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

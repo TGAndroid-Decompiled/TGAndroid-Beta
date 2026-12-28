@@ -1,102 +1,112 @@
 package defpackage;
 
-import java.util.List;
-public final class kf0 implements mf4 {
-    public final te8 a;
-    public final jf0 b;
-    public final boolean c;
-    public final ceh d;
-    public byte e;
-    public of4 f;
-    public lf0 g;
-    public long h;
-    public cm2[] i;
-    public long j;
-    public cm2 k;
-    public int l;
-    public long m;
-    public long n;
-    public int o;
-    public boolean p;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.ArrayList;
+public final class kf0 implements Parcelable {
+    public static final Parcelable.Creator<kf0> CREATOR = new x41((byte) 4);
+    public final boolean H;
+    public final int[] a;
+    public final ArrayList b;
+    public final int[] c;
+    public final int[] d;
+    public final int e;
+    public final String f;
+    public final int h;
+    public final int n;
+    public final CharSequence r;
+    public final int s;
+    public final CharSequence w;
+    public final ArrayList x;
+    public final ArrayList y;
 
-    public kf0(int i, ceh cehVar) {
-        this.d = cehVar;
-        this.c = (i & 1) == 0;
-        this.a = new te8(12);
-        this.b = new Object();
-        this.f = new ceh((byte) 23);
-        this.i = new cm2[0];
-        this.m = -1L;
-        this.n = -1L;
-        this.l = -1;
-        this.h = -9223372036854775807L;
-    }
-
-    @Override
-    public final int b(defpackage.nf4 r26, defpackage.q41 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kf0.b(nf4, q41):int");
-    }
-
-    @Override
-    public final boolean c(nf4 nf4Var) {
-        te8 te8Var = this.a;
-        ((pg3) nf4Var).e(te8Var.a, 0, 12, false);
-        te8Var.N(0);
-        if (te8Var.o() == 1179011410) {
-            te8Var.O(4);
-            if (te8Var.o() == 541677121) {
-                return true;
+    public kf0(jf0 jf0Var) {
+        String str;
+        int size = jf0Var.a.size();
+        this.a = new int[size * 6];
+        if (jf0Var.g) {
+            this.b = new ArrayList(size);
+            this.c = new int[size];
+            this.d = new int[size];
+            int i = 0;
+            for (int i2 = 0; i2 < size; i2++) {
+                rv4 rv4Var = (rv4) jf0Var.a.get(i2);
+                int i3 = i + 1;
+                this.a[i] = rv4Var.a;
+                ArrayList arrayList = this.b;
+                zt4 zt4Var = rv4Var.b;
+                if (zt4Var != null) {
+                    str = zt4Var.e;
+                } else {
+                    str = null;
+                }
+                arrayList.add(str);
+                int[] iArr = this.a;
+                iArr[i3] = rv4Var.c ? 1 : 0;
+                iArr[i + 2] = rv4Var.d;
+                iArr[i + 3] = rv4Var.e;
+                int i4 = i + 5;
+                iArr[i + 4] = rv4Var.f;
+                i += 6;
+                iArr[i4] = rv4Var.g;
+                this.c[i2] = rv4Var.h.ordinal();
+                this.d[i2] = rv4Var.i.ordinal();
             }
+            this.e = jf0Var.f;
+            this.f = jf0Var.h;
+            this.h = jf0Var.s;
+            this.n = jf0Var.i;
+            this.r = jf0Var.j;
+            this.s = jf0Var.k;
+            this.w = jf0Var.l;
+            this.x = jf0Var.m;
+            this.y = jf0Var.n;
+            this.H = jf0Var.o;
+            return;
         }
-        return false;
+        vce.b("Not on back stack");
+        throw null;
     }
 
     @Override
-    public final void d(long j, long j2) {
-        cm2[] cm2VarArr;
-        this.j = -1L;
-        this.k = null;
-        for (cm2 cm2Var : this.i) {
-            if (cm2Var.l == 0) {
-                cm2Var.j = 0;
-            } else {
-                cm2Var.j = cm2Var.o[ghe.f(cm2Var.n, j, true)];
-            }
-        }
-        if (j == 0) {
-            if (this.i.length == 0) {
-                this.e = (byte) 0;
-                return;
-            } else {
-                this.e = (byte) 3;
-                return;
-            }
-        }
-        this.e = (byte) 6;
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final List e() {
-        vv4 vv4Var = t06.b;
-        return tq9.e;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeIntArray(this.a);
+        parcel.writeStringList(this.b);
+        parcel.writeIntArray(this.c);
+        parcel.writeIntArray(this.d);
+        parcel.writeInt(this.e);
+        parcel.writeString(this.f);
+        parcel.writeInt(this.h);
+        parcel.writeInt(this.n);
+        TextUtils.writeToParcel(this.r, parcel, 0);
+        parcel.writeInt(this.s);
+        TextUtils.writeToParcel(this.w, parcel, 0);
+        parcel.writeStringList(this.x);
+        parcel.writeStringList(this.y);
+        parcel.writeInt(this.H ? 1 : 0);
     }
 
-    @Override
-    public final void f(of4 of4Var) {
-        this.e = (byte) 0;
-        if (this.c) {
-            of4Var = new mq4(of4Var, this.d);
-        }
-        this.f = of4Var;
-        this.j = -1L;
-    }
-
-    @Override
-    public final mf4 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
+    public kf0(Parcel parcel) {
+        this.a = parcel.createIntArray();
+        this.b = parcel.createStringArrayList();
+        this.c = parcel.createIntArray();
+        this.d = parcel.createIntArray();
+        this.e = parcel.readInt();
+        this.f = parcel.readString();
+        this.h = parcel.readInt();
+        this.n = parcel.readInt();
+        Parcelable.Creator creator = TextUtils.CHAR_SEQUENCE_CREATOR;
+        this.r = (CharSequence) creator.createFromParcel(parcel);
+        this.s = parcel.readInt();
+        this.w = (CharSequence) creator.createFromParcel(parcel);
+        this.x = parcel.createStringArrayList();
+        this.y = parcel.createStringArrayList();
+        this.H = parcel.readInt() != 0;
     }
 }

@@ -1,13 +1,10 @@
 package defpackage;
+public final class wr0 {
+    public final long a;
+    public final fac b;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class wr0 extends LinearLayout {
-    public TextView a;
-    public ac b;
-    public String c;
-
-    public String getCommand() {
-        return this.c;
+    public wr0(long j, fac facVar) {
+        this.a = j;
+        this.b = facVar;
     }
 }

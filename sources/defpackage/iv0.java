@@ -1,25 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class iv0 implements jhe {
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class iv0 implements View.OnFocusChangeListener {
     public final byte a;
-    public final rv0 b;
+    public final f38 b;
+    public final EditTextBoldCursor c;
 
-    public iv0(rv0 rv0Var, byte b) {
+    public iv0(f38 f38Var, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = rv0Var;
+        this.b = f38Var;
+        this.c = editTextBoldCursor;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        f38 f38Var = this.b;
+        switch (b) {
             case 0:
-                this.b.x0(false, 0L, (b4c) obj, (TwoStepVerificationActivity) obj2);
+                f38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                return;
+            case 1:
+                f38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             default:
-                wde wdeVar = (wde) obj2;
-                this.b.w0((ArrayList) obj);
+                f38Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
         }
     }

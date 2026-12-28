@@ -1,116 +1,80 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.q;
-public final class jtd implements View.OnClickListener {
-    public final byte a;
-    public int b = 0;
-    public final jud c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class jtd extends TLMethod {
+    public boolean bots_app;
+    public boolean bots_guestchat;
+    public boolean bots_inline;
+    public boolean bots_pm;
+    public boolean channels;
+    public boolean correspondents;
+    private int flags;
+    public boolean forward_chats;
+    public boolean forward_users;
+    public boolean groups;
+    public long hash;
+    public int limit;
+    public int offset;
+    public boolean phone_calls;
 
-    public jtd(jud judVar, byte b) {
-        this.a = b;
-        this.c = judVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1255369827) {
+            if (i != -567906571) {
+                if (i != 1891070632) {
+                    tLObject = null;
+                } else {
+                    ?? tLObject2 = new TLObject();
+                    tLObject2.categories = new ArrayList<>();
+                    tLObject2.chats = new ArrayList<>();
+                    tLObject2.users = new ArrayList<>();
+                    tLObject = tLObject2;
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (p7d) TLObject.TLdeserialize("contacts.TopPeers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        jud judVar = this.c;
-        switch (b) {
-            case 0:
-                judVar.K0.setRotation(this.b);
-                this.b -= 45;
-                judVar.K0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(d93.g).start();
-                ztd[] ztdVarArr = judVar.B0;
-                ztd ztdVar = ztdVarArr[0];
-                if (ztdVar != null) {
-                    Drawable background = ztdVar.getBackground();
-                    if (background instanceof zu7) {
-                        ((zu7) background).y(false);
-                    } else {
-                        mrd mrdVar = judVar.w;
-                        if (judVar.b == 2) {
-                            judVar.m1 += 45;
-                            while (true) {
-                                int i = judVar.m1;
-                                if (i >= 360) {
-                                    judVar.m1 = i - 360;
-                                } else {
-                                    judVar.n1(judVar.e1, 0, true);
-                                }
-                            }
-                        } else if (mrdVar != null) {
-                            mrdVar.n += 45;
-                            while (true) {
-                                int i2 = mrdVar.n;
-                                if (i2 >= 360) {
-                                    mrdVar.n = i2 - 360;
-                                } else {
-                                    ord.s1(false, false);
-                                }
-                            }
-                        }
-                    }
-                }
-                ztd ztdVar2 = ztdVarArr[1];
-                if (ztdVar2 != null) {
-                    Drawable background2 = ztdVar2.getBackground();
-                    if (background2 instanceof zu7) {
-                        ((zu7) background2).y(false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                crd crdVar = judVar.W;
-                judVar.L0.setRotation(this.b);
-                this.b -= 45;
-                judVar.L0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(d93.g).start();
-                mrd mrdVar2 = judVar.w;
-                if (mrdVar2.i) {
-                    if (crdVar.j() != null) {
-                        crdVar.j().y(false);
-                        return;
-                    }
-                    return;
-                }
-                int i3 = mrdVar2.h;
-                int i4 = mrdVar2.e;
-                if (i3 != 0) {
-                    if (i4 == 0) {
-                        i4 = mrdVar2.c;
-                    }
-                    mrdVar2.e = mrdVar2.f;
-                    mrdVar2.f = mrdVar2.g;
-                    mrdVar2.g = i3;
-                    mrdVar2.h = i4;
-                    i3 = i4;
-                } else {
-                    if (i4 == 0) {
-                        i4 = mrdVar2.c;
-                    }
-                    mrdVar2.e = mrdVar2.f;
-                    mrdVar2.f = mrdVar2.g;
-                    mrdVar2.g = i4;
-                }
-                judVar.a0.e(i3, 3);
-                judVar.a0.e(mrdVar2.g, 2);
-                judVar.a0.e(mrdVar2.f, 1);
-                q qVar = judVar.a0;
-                int i5 = mrdVar2.e;
-                if (i5 == 0) {
-                    i5 = mrdVar2.c;
-                }
-                qVar.e(i5, 0);
-                judVar.P0[1].b(0, mrdVar2.e);
-                judVar.P0[1].b(1, mrdVar2.f);
-                judVar.P0[1].b(2, mrdVar2.g);
-                judVar.P0[1].b(3, mrdVar2.h);
-                ord.s1(true, true);
-                judVar.z0.n1();
-                return;
-        }
+    public final String getName() {
+        return "contacts.getTopPeers";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1758168906);
+        int flag = TLObject.setFlag(this.flags, 1, this.correspondents);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.bots_pm);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.bots_inline);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.phone_calls);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.forward_users);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.forward_chats);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 1024, this.groups);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 32768, this.channels);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, 65536, this.bots_app);
+        this.flags = flag9;
+        int flag10 = TLObject.setFlag(flag9, 131072, this.bots_guestchat);
+        this.flags = flag10;
+        outputSerializedData.writeInt32(flag10);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,21 +1,28 @@
 package defpackage;
-public final class ahe implements Runnable {
-    public final byte a;
-    public final bhe b;
-    public final String c;
-    public final boolean d;
-    public final boolean e;
 
-    public ahe(bhe bheVar, String str, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = bheVar;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
+import android.view.Menu;
+public final class ahe implements b66, a66 {
+    public final kx3 a;
+    public final Menu b;
+
+    public ahe(kx3 kx3Var, Menu menu) {
+        this.a = kx3Var;
+        this.b = menu;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ahe.run():void");
+    public final void a(String str) {
+        kx3 kx3Var = this.a;
+        kx3Var.b = str;
+        kx3Var.b(this.b);
+    }
+
+    @Override
+    public final void o(Exception exc) {
+        tg4.d("mlkit: failed to detect language in selection");
+        tg4.g(exc, true);
+        kx3 kx3Var = this.a;
+        kx3Var.b = null;
+        kx3Var.b(this.b);
     }
 }

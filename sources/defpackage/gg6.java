@@ -1,17 +1,29 @@
 package defpackage;
-public final class gg6 {
-    public wf6 a;
-    public cg6 b;
 
-    public final void a(fg6 fg6Var, vf6 vf6Var) {
-        wf6 a = vf6Var.a();
-        wf6 wf6Var = this.a;
-        wf6Var.getClass();
-        if (a.compareTo(wf6Var) < 0) {
-            wf6Var = a;
+import android.content.Context;
+import android.view.View;
+public final class gg6 extends c3f {
+    public static final int b = 0;
+
+    static {
+        c3f.h(new c3f());
+    }
+
+    @Override
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        ((hg6) view).set((jg6) d3fVar.H);
+    }
+
+    @Override
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new hg6(context);
+    }
+
+    @Override
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        if (d3fVar.H == d3fVar2.H) {
+            return true;
         }
-        this.a = wf6Var;
-        this.b.b(fg6Var, vf6Var);
-        this.a = a;
+        return false;
     }
 }

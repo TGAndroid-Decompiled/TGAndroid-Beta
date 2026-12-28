@@ -1,31 +1,29 @@
 package defpackage;
-public final class ld4 implements bl6, qc7 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public ld4(int i, yw8 yw8Var, yw8 yw8Var2) {
-        this.a = i;
-        this.b = yw8Var;
-        this.c = yw8Var2;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class ld4 implements ce4, du5 {
+    public final xd4 a;
+
+    public ld4(xd4 xd4Var) {
+        this.a = xd4Var;
     }
 
     @Override
-    public final void a(z97 z97Var, int i) {
-        ((uc7) this.b).S(z97Var, i, this.a, (rc7) this.c);
+    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (z && !z2) {
+            xd4 xd4Var = this.a;
+            if (xd4Var.h0 >= 1.0f) {
+                xd4Var.post(new kd4(xd4Var, (byte) 1));
+            }
+        }
     }
 
     @Override
-    public final void invoke(Object obj) {
-        xw8 xw8Var = (xw8) obj;
-        byte b = this.a;
-        xw8Var.f(b);
-        xw8Var.B(b, (yw8) this.b, (yw8) this.c);
+    public final void p(ImageReceiver imageReceiver) {
     }
 
-    public ld4(uc7 uc7Var, int i, rc7 rc7Var) {
-        this.b = uc7Var;
-        this.a = i;
-        this.c = rc7Var;
+    @Override
+    public final void J(int i, Drawable drawable) {
     }
 }

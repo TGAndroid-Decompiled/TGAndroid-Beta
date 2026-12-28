@@ -2,27 +2,31 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mxc extends TLMethod {
-    public TLRPC.InputUser bot;
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return unc.a(inputSerializedData, i, z);
-    }
+public final class mxc extends zsc {
+    public int max_id;
+    public cic peer;
+    public int pts;
+    public int pts_count;
 
     @Override
     public final String getName() {
-        return "bots.getProfileWidgetPublicData";
+        return "updateReadHistoryOutbox";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.max_id = inputSerializedData.readInt32(z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1923143539);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(791617983);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

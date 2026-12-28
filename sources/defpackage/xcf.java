@@ -1,12 +1,12 @@
 package defpackage;
+public final class xcf {
+    public final double a;
+    public final int b;
+    public final int c;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class xcf extends dbf {
-    public final TaskCompletionSource b;
-
-    public xcf(TaskCompletionSource taskCompletionSource) {
-        super((byte) 0, false);
-        this.b = taskCompletionSource;
-        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
+    public xcf(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
     }
 }

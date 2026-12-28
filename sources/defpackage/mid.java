@@ -1,28 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class mid extends TLMethod {
-    public ArrayList<TLRPC.InputPeer> id;
+public final class mid extends lid {
+    public NativeByteBuffer bytes;
 
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 28));
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
+            nativeByteBuffer.reuse();
+            this.bytes = null;
+        }
     }
 
     @Override
     public final String getName() {
-        return "stories.getPeerMaxIDs";
+        return "upload.cdnFile";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.bytes = inputSerializedData.readByteBuffer(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2018087280);
-        Vector.serialize(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-1449145777);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

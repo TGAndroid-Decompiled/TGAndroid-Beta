@@ -1,20 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class s7e extends a8e {
-    public final oub S1;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class s7e extends TLMethod {
+    public h4c call;
+    private int flags;
+    public p5c participant;
+    public boolean report_spam;
 
-    public s7e(Context context, String str, String str2, CharSequence charSequence, oub oubVar) {
-        super(context, str, str2, charSequence, null, 0, false, null);
-        this.S1 = oubVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        oub oubVar = this.S1;
-        if (oubVar != null) {
-            oubVar.run();
-        }
+    public final String getName() {
+        return "phone.deleteGroupCallParticipantMessages";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(499117216);
+        int flag = TLObject.setFlag(this.flags, 1, this.report_spam);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.call.serializeToStream(outputSerializedData);
+        this.participant.serializeToStream(outputSerializedData);
     }
 }

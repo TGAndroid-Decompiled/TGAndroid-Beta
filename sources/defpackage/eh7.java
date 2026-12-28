@@ -1,109 +1,209 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-public final class eh7 extends cb4 {
-    public final Paint n;
-    private Path r;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.PrivacySettingsActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.m;
+public final class eh7 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public eh7(fh7 fh7Var, Context context) {
-        super(fh7Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public eh7(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final int a(float f, float f2) {
-        float M = an.M(19.5f);
-        float M2 = an.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float measuredHeight = getMeasuredHeight() - f3;
-        float f4 = (measuredHeight / 2.0f) + M2;
-        if (f > M2 - M && f2 > f4 - M && f < M2 + M && f2 < f4 + M) {
-            return 1;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                gj7 gj7Var = (gj7) this.b;
+                op2 op2Var = (op2) this.c;
+                if (tL_error == null) {
+                    gj7Var.f4((ezc) tLObject, false);
+                    if (op2Var != null) {
+                        nm.h3(op2Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                nm.h3(new jg7((ls7) this.b, tLObject, (aa5) this.c, (byte) 15));
+                return;
+            case 2:
+                nm.h3(new jg7((st7) this.b, tLObject, (ot7) this.c, (byte) 16));
+                return;
+            case 3:
+                st7 st7Var = (st7) this.b;
+                st7Var.getClass();
+                nm.h3(new jg7(st7Var, tLObject, (mud) this.c, (byte) 17));
+                return;
+            case 4:
+                ((c98) this.b).a(tL_error, (fnc) tLObject, (fnc) this.c);
+                return;
+            case 5:
+                nm.h3(new o28((q98) this.b, tL_error, (tnd) this.c, (byte) 4));
+                return;
+            case 6:
+                m mVar = (m) this.b;
+                TLObject tLObject2 = (TLObject) this.c;
+                mVar.getClass();
+                if (tLObject instanceof mgd) {
+                    nm.h3(new wu7(mVar, (mgd) tLObject, (byte) 26));
+                    return;
+                } else {
+                    nm.h3(new va8(mVar, tL_error, tLObject2, (byte) 1));
+                    return;
+                }
+            case 7:
+                m mVar2 = (m) this.b;
+                w6e w6eVar = (w6e) this.c;
+                if (tLObject != null) {
+                    if (tLObject instanceof gfd) {
+                        d8f d8fVar = mVar2.g1;
+                        if (d8fVar != null) {
+                            d8fVar.a((gfd) tLObject);
+                            return;
+                        }
+                        ezc ezcVar = ((gfd) tLObject).updates;
+                        TLRPC.Message[] messageArr = new TLRPC.Message[1];
+                        int size = ezcVar.updates.size();
+                        int i = 0;
+                        while (true) {
+                            if (i < size) {
+                                zsc zscVar = ezcVar.updates.get(i);
+                                if (zscVar instanceof gwc) {
+                                    messageArr[0] = ((gwc) zscVar).message;
+                                } else if (zscVar instanceof dwc) {
+                                    messageArr[0] = ((dwc) zscVar).message;
+                                } else {
+                                    i++;
+                                }
+                            }
+                        }
+                        mVar2.getMessagesController().f4(ezcVar, false);
+                        nm.h3(new wu7(mVar2, messageArr, (byte) 27));
+                        return;
+                    } else if (tLObject instanceof hfd) {
+                        nm.h3(new wu7(mVar2, (hfd) tLObject, (byte) 28));
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                x22 x22Var = mVar2.i1;
+                if (x22Var == null || !((Boolean) x22Var.a(tL_error)).booleanValue()) {
+                    nm.h3(new o28(mVar2, tL_error, w6eVar, (byte) 7));
+                    return;
+                }
+                return;
+            case 8:
+                nm.h3(new t47((m) this.b, tLObject, tL_error, (eld) this.c, (byte) 17));
+                return;
+            case 9:
+                we8 we8Var = (we8) this.b;
+                cib cibVar = (cib) this.c;
+                if (tLObject instanceof ezc) {
+                    gj7.w1(we8Var.x.g2).f4((ezc) tLObject, false);
+                }
+                nm.h3(new pe8(cibVar, (byte) 0));
+                return;
+            case 10:
+                nm.h3(new o28((ir8) this.b, (hr8) this.c, tLObject, (byte) 20));
+                return;
+            case 11:
+                vr8 vr8Var = (vr8) this.b;
+                vr8Var.getClass();
+                nm.h3(new t47(vr8Var, tL_error, tLObject, (dsd) this.c, (byte) 24));
+                return;
+            case 12:
+                nm.h3(new t47((PrivacyControlActivity) this.b, tL_error, tLObject, (boolean[]) this.c, (byte) 26));
+                return;
+            case 13:
+                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) this.b;
+                privacySettingsActivity.getClass();
+                nm.h3(new nd8(privacySettingsActivity, (xfe) this.c, (byte) 29));
+                return;
+            case 14:
+                RectF rectF = ProfileActivity.o7;
+                nm.h3(new t47((ProfileActivity) this.b, tLObject, (g1d) this.c, tL_error, (byte) 29));
+                return;
+            case 15:
+                ProfileActivity profileActivity = (ProfileActivity) this.b;
+                int[] iArr = (int[]) this.c;
+                RectF rectF2 = ProfileActivity.o7;
+                profileActivity.getClass();
+                nm.h3(new xx8(profileActivity, tLObject, tL_error, iArr, (byte) 1));
+                return;
+            case 16:
+                ProfileActivity profileActivity2 = (ProfileActivity) this.b;
+                String str = (String) this.c;
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity2.getClass();
+                nm.h3(new t47(profileActivity2, tL_error, tLObject, str, (byte) 28));
+                return;
+            case 17:
+                nm.h3(new xx8((a09) this.b, tLObject, (g1d) this.c, tL_error, (byte) 4));
+                return;
+            case 18:
+                nm.h3(new o28((loa) this.b, tL_error, (e) this.c, (byte) 26));
+                return;
+            case 19:
+                nm.h3(new d89((kz9) this.b, tLObject, (String) this.c, (byte) 16));
+                return;
+            case 20:
+                nm.h3(new d89((kz9) this.b, tLObject, (vub) this.c, (byte) 15));
+                return;
+            case 21:
+                nm.h3(new xx8((s1a) this.b, tLObject, (ArrayList) this.c, tL_error, (byte) 12));
+                return;
+            case 22:
+                vfa vfaVar = (vfa) this.b;
+                hr1 hr1Var = (hr1) this.c;
+                if (tLObject != null) {
+                    vfaVar.getMessagesController().f4((ezc) tLObject, false);
+                    if (hr1Var != null) {
+                        nm.h3(hr1Var);
+                        return;
+                    }
+                    return;
+                }
+                vfaVar.getClass();
+                return;
+            case 23:
+                nm.h3(new d89((zia) this.b, tL_error, (aqb) this.c, (byte) 27));
+                return;
+            case 24:
+                nm.h3(new d89((aja) this.b, tL_error, (aqb) this.c, (byte) 28));
+                return;
+            case 25:
+                nm.h3(new xx8((cja) this.b, tLObject, tL_error, (tb1) this.c, (byte) 21));
+                return;
+            case 26:
+                zja zjaVar = (zja) this.b;
+                zjaVar.getClass();
+                nm.h3(new xx8((uv7) zjaVar, (TLObject) tL_error, (Object) tLObject, (String) this.c, (byte) 22));
+                return;
+            case 27:
+                nm.h3(new mda((zja) this.b, (ppb) this.c, (byte) 8));
+                return;
+            case 28:
+                nm.h3(new mda((rma) this.b, tLObject, (Context) this.c));
+                return;
+            default:
+                Utilities.d.b(new xx8((eta) this.b, tLObject, tL_error, (s7c) this.c, (byte) 25));
+                return;
         }
-        float f5 = M2 + measuredWidth;
-        if (f > f5 - M && f2 > f4 - M && f < f5 + M && f2 < f4 + M) {
-            return 2;
-        }
-        if (f > M2 && f < measuredWidth && f2 > M2 && f2 < measuredHeight) {
-            return 3;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
-        }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        float O = an.O(5.66f);
-        float M = an.M(2.0f) + O + an.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = an.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = an.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - an.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - an.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (an.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + an.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
     }
 }

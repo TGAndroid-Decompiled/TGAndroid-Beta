@@ -1,37 +1,35 @@
 package defpackage;
 
-import java.util.Set;
-public final class ed0 {
-    public final long a;
-    public final long b;
-    public final Set c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ed0 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final qd0 b;
 
-    public ed0(long j, long j2, Set set) {
-        this.a = j;
-        this.b = j2;
-        this.c = set;
+    public ed0(qd0 qd0Var, byte b) {
+        this.a = b;
+        this.b = qd0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        byte b = this.a;
+        qd0 qd0Var = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                qd0Var.f = false;
+                return;
+            default:
+                if (qd0Var.J) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                qd0Var.x0(false, f);
+                qd0Var.J = false;
+                return;
         }
-        if (obj instanceof ed0) {
-            ed0 ed0Var = (ed0) obj;
-            if (this.a == ed0Var.a && this.b == ed0Var.b && this.c.equals(ed0Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
     }
 }

@@ -1,37 +1,53 @@
 package defpackage;
-public final class i2h extends ydg {
-    private static final i2h zzb;
-    private int zzd;
-    private int zze;
+public abstract class i2h implements Cloneable {
+    public final g4h a;
+    public g4h b;
 
-    static {
-        ?? ydgVar = new ydg();
-        zzb = ydgVar;
-        ydg.k(i2h.class, ydgVar);
-    }
-
-    public static i2h n() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new acg(zzb);
-                }
-                return new ydg();
-            }
-            return new pmg(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", u2g.i});
+    public i2h(g4h g4hVar) {
+        this.a = g4hVar;
+        if (!g4hVar.m()) {
+            this.b = (g4h) g4hVar.d(4);
+        } else {
+            ji6.l("Default instance must be immutable.");
+            throw null;
         }
-        return (byte) 1;
+    }
+
+    public final g4h a() {
+        boolean m = this.b.m();
+        g4h g4hVar = this.b;
+        if (m) {
+            g4hVar.getClass();
+            kch.c.a(g4hVar.getClass()).zzf(g4hVar);
+            g4hVar.j();
+            g4hVar = this.b;
+        }
+        g4hVar.getClass();
+        if (g4h.c(g4hVar, true)) {
+            return g4hVar;
+        }
+        throw new wfh();
+    }
+
+    public final void b() {
+        if (!this.b.m()) {
+            g4h g4hVar = (g4h) this.a.d(4);
+            kch.c.a(g4hVar.getClass()).zzg(g4hVar, this.b);
+            this.b = g4hVar;
+        }
+    }
+
+    public final Object clone() {
+        i2h i2hVar = (i2h) this.a.d(5);
+        boolean m = this.b.m();
+        g4h g4hVar = this.b;
+        if (m) {
+            g4hVar.getClass();
+            kch.c.a(g4hVar.getClass()).zzf(g4hVar);
+            g4hVar.j();
+            g4hVar = this.b;
+        }
+        i2hVar.b = g4hVar;
+        return i2hVar;
     }
 }

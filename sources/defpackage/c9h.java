@@ -1,27 +1,24 @@
 package defpackage;
+public final class c9h extends o9g {
+    public static final c9h n = new c9h(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-import android.content.Context;
-import android.widget.TextView;
-public abstract class c9h {
-    public static pj6 a(Context context, float f, int i, boolean z, krd krdVar) {
-        int i2 = ord.Rc;
-        pj6 pj6Var = new pj6(context, null);
-        pj6Var.setTextSize(1, f);
-        qsd.X(pj6Var, i, krdVar);
-        qsd.G(pj6Var, i2, krdVar);
-        if (z) {
-            pj6Var.setTypeface(an.o());
-        }
-        return pj6Var;
+    public c9h(Object obj, Object[] objArr, int i) {
+        super((byte) 4);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
     }
 
-    public static TextView b(Context context, float f, int i, boolean z, krd krdVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        qsd.X(textView, i, krdVar);
-        if (z) {
-            textView.setTypeface(an.o());
-        }
-        return textView;
+    @Override
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c9h.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

@@ -1,43 +1,35 @@
 package defpackage;
+public final class mj7 implements Runnable {
+    public final byte a;
+    public final xl7 b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final long h;
 
-import android.content.Context;
-public final class mj7 extends z12 {
-    public final z12 C0;
-    public final boolean D0;
-    public final vj7 E0;
-
-    public mj7(vj7 vj7Var, Context context, int i, krd krdVar, z12 z12Var, boolean z) {
-        super(i, krdVar, context, false);
-        this.E0 = vj7Var;
-        this.C0 = z12Var;
-        this.D0 = z;
+    public mj7(xl7 xl7Var, int i, int i2, int i3, int i4, long j) {
+        this.a = (byte) 1;
+        this.b = xl7Var;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = j;
     }
 
     @Override
-    public final boolean b() {
-        return this.C0.b();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mj7.run():void");
     }
 
-    @Override
-    public final boolean c() {
-        return this.C0.c();
-    }
-
-    @Override
-    public final boolean f() {
-        if (this.D0 && this.E0.x0 && this.w <= 0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int getFillColor() {
-        return this.C0.getFillColor();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.C0.j();
+    public mj7(xl7 xl7Var, long j, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.b = xl7Var;
+        this.h = j;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 }

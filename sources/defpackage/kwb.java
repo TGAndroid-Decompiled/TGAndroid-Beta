@@ -1,13 +1,24 @@
 package defpackage;
-public final class kwb implements hf0 {
-    public final cx4 a;
 
-    public kwb(cx4 cx4Var) {
-        this.a = cx4Var;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class kwb extends TLObject {
+    public int onlines;
+
+    @Override
+    public final String getName() {
+        return "chatOnlines";
     }
 
     @Override
-    public final int getType() {
-        return 1718776947;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.onlines = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-264117680);
+        outputSerializedData.writeInt32(this.onlines);
     }
 }

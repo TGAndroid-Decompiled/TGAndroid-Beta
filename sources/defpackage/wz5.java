@@ -1,85 +1,143 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class wz5 extends ReplacementSpan {
-    public final Paint a;
-    public final ImageReceiver b;
-    public final float c;
-    public float d;
-    public final View e;
-    public boolean f;
-    public float h;
-    public int n;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class wz5 extends jf9 {
+    public final b06 c;
 
-    public wz5(float f, int i, View view) {
-        ke keVar = new ke(this, (byte) 11);
-        this.f = true;
-        this.n = 255;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.b = imageReceiver;
-        imageReceiver.d = i;
-        this.c = f;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setShadowLayer(an.M(1.0f), 0.0f, an.M(0.66f), 855638016);
-        View view2 = this.e;
-        if (view2 != view) {
-            if (view2 != null) {
-                view2.removeOnAttachStateChangeListener(keVar);
-                if (this.e.isAttachedToWindow() && !view.isAttachedToWindow()) {
-                    imageReceiver.J();
+    public wz5(b06 b06Var) {
+        this.c = b06Var;
+    }
+
+    @Override
+    public final boolean D(kg9 kg9Var) {
+        int b = kg9Var.b();
+        b06 b06Var = this.c;
+        if (b == b06Var.q1) {
+            if (b06Var.k1.admin_id != b6f.h(b06Var.a).n) {
+                return true;
+            }
+            return false;
+        } else if (b < b06Var.v1 || b >= b06Var.w1) {
+            if (b >= b06Var.H1 && b < b06Var.I1) {
+                return true;
+            }
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    @Override
+    public final int b() {
+        return this.c.L1;
+    }
+
+    @Override
+    public final int d(int i) {
+        b06 b06Var = this.c;
+        if (i != b06Var.p1 && i != b06Var.G1 && i != b06Var.u1 && i != b06Var.n1) {
+            if (i != b06Var.q1) {
+                if (i < b06Var.H1 || i >= b06Var.I1) {
+                    if (i < b06Var.v1 || i >= b06Var.w1) {
+                        if (i != b06Var.r1 && i != b06Var.s1) {
+                            if (i == b06Var.A1) {
+                                return 3;
+                            }
+                            if (i == b06Var.B1) {
+                                return 4;
+                            }
+                            if (i == b06Var.C1) {
+                                return 5;
+                            }
+                            if (i != 0 && i != b06Var.D1 && i != b06Var.E1) {
+                                if (i == b06Var.t1) {
+                                    return 7;
+                                }
+                                if (i == b06Var.F1) {
+                                    return 8;
+                                }
+                                if (i == b06Var.o1) {
+                                    return 9;
+                                }
+                                return 0;
+                            }
+                            return 6;
+                        }
+                        return 2;
+                    }
+                    return 1;
                 }
+                return 1;
             }
-            View view3 = this.e;
-            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
-                imageReceiver.H();
-            }
-            this.e = view;
-            imageReceiver.o0(view);
-            if (view != null) {
-                view.addOnAttachStateChangeListener(keVar);
-            }
+            return 1;
         }
-    }
-
-    public final void a(float f) {
-        float M = an.M(f);
-        this.d = M;
-        this.b.p0((int) M);
+        return 0;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z = this.f;
-        Paint paint2 = this.a;
-        if (z && this.n != paint.getAlpha()) {
-            int alpha = paint.getAlpha();
-            this.n = alpha;
-            paint2.setAlpha(alpha);
-            paint2.setShadowLayer(an.M(1.0f), 0.0f, an.M(0.66f), ord.q1(this.n / 255.0f, 855638016));
-        }
-        float f2 = this.h + f;
-        float f3 = this.c;
-        float M = (((i3 + i5) / 2.0f) + 0.0f) - (an.M(f3) / 2.0f);
-        if (this.f) {
-            RectF rectF = an.P;
-            rectF.set(f2, M, an.M(f3) + f2, an.M(f3) + M);
-            float f4 = this.d;
-            canvas.drawRoundRect(rectF, f4, f4, paint2);
-        }
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.h0(f2, M, an.M(f3), an.M(f3));
-        imageReceiver.setAlpha(paint.getAlpha() / 255.0f);
-        imageReceiver.g(canvas);
+    public final void t(defpackage.kg9 r24, int r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz5.t(kg9, int):void");
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return an.M(this.c);
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        kp4 kp4Var;
+        Context context = viewGroup.getContext();
+        b06 b06Var = this.c;
+        switch (i) {
+            case 1:
+                kp4Var = new zz5(context);
+                break;
+            case 2:
+                int i2 = aje.U6;
+                View ykaVar = new yka(context, aje.v0(null, i2, false), 0);
+                cke.h(i2, null, ykaVar);
+                kp4Var = ykaVar;
+                break;
+            case 3:
+                tz5 tz5Var = new tz5(this, context, b06Var.N1, b06Var, b06Var.a2);
+                tz5Var.setDelegate(new vz5(this));
+                tz5Var.setLayoutParams(new wf9(-1, -2));
+                kp4Var = tz5Var;
+                break;
+            case 4:
+                kp4Var = new a06(b06Var, context);
+                break;
+            case 5:
+                kp4 kp4Var2 = new kp4(context, null);
+                kp4Var2.setIsSingleCell(true);
+                kp4Var2.setViewType(10);
+                kp4Var2.x = false;
+                kp4Var2.setPaddingLeft(nm.M(10.0f));
+                kp4Var = kp4Var2;
+                break;
+            case 6:
+                kp4Var = new g82(context, (byte) 11);
+                break;
+            case 7:
+                kp4Var = new yka(context, (g59) null);
+                break;
+            case 8:
+                ?? frameLayout = new FrameLayout(context);
+                TextView textView = new TextView(context);
+                frameLayout.a = textView;
+                textView.setTextSize(1, 14.0f);
+                cke.X(textView, aje.s6, null);
+                textView.setGravity(1);
+                frameLayout.addView(textView, nqh.d(-1, -2.0f, 16, 60.0f, 0.0f, 60.0f, 0.0f));
+                kp4Var = frameLayout;
+                break;
+            case 9:
+                kp4Var = new yz5(b06Var, context);
+                break;
+            default:
+                kp4Var = new id5(context, b06Var.K0);
+                break;
+        }
+        return ss6.i(kp4Var, kp4Var, -1, -2);
     }
 }

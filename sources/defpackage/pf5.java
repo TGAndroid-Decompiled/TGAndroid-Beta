@@ -1,50 +1,28 @@
 package defpackage;
-public final class pf5 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
 
-    public pf5(int i, int[] iArr, hc6 hc6Var) {
-        this.a = (byte) 5;
-        this.b = i;
-        this.c = iArr;
-        this.d = hc6Var;
-    }
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+public final class pf5 implements uv7 {
+    public final long a;
+    public final LaunchActivity b;
+    public final j5 c;
 
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pf5.a():void");
-    }
-
-    private final void b() {
-        fz8 fz8Var = (fz8) this.c;
-        rx1 rx1Var = ((co1) this.d).b;
-        int i = rx1.Yd;
-        int i2 = this.b;
-        rx1Var.eb(i2);
-        boolean z = true;
-        if (i2 != 1 && i2 != 13) {
-            z = false;
-        }
-        fz8Var.b(z);
+    public pf5(long j, LaunchActivity launchActivity, j5 j5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = j5Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pf5.run():void");
-    }
-
-    public pf5(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-    }
-
-    public pf5(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ne2 ne2Var;
+        a1c a1cVar;
+        if (VoIPService.getSharedInstance() != null) {
+            yv7.e().n(this, yv7.w2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null && (ne2Var = sharedInstance.groupCall) != null && (a1cVar = ne2Var.b) != null && a1cVar.id == this.a && !this.b.isFinishing()) {
+                mg5.O0(this.b, this.c, null, null, false, null);
+            }
+        }
     }
 }

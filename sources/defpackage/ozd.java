@@ -1,26 +1,41 @@
 package defpackage;
-public enum ozd extends u0e {
-    public ozd() {
-        super("SelfClosingStartTag", 41);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ozd extends TLMethod {
+    public long hash;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -963811691) {
+            if (i != 1603398491) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.quick_replies = new ArrayList<>();
+            tLObject2.messages = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (ycd) TLObject.TLdeserialize("messages.QuickReplies", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char d = in1Var.d();
-        pyd pydVar = u0e.a;
-        if (d != '>') {
-            if (d != 65535) {
-                eydVar.m(this);
-                in1Var.q();
-                eydVar.c = u0e.a0;
-                return;
-            }
-            eydVar.l(this);
-            eydVar.c = pydVar;
-            return;
-        }
-        eydVar.i.l = true;
-        eydVar.k();
-        eydVar.c = pydVar;
+    public final String getName() {
+        return "messages.getQuickReplies";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-729550168);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

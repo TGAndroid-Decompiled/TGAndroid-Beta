@@ -1,17 +1,74 @@
 package defpackage;
-public final class dxf implements t68 {
-    public static final dxf a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+import java.util.regex.Pattern;
+public final class dxf {
+    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
+    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
+    public final z68 a = new z68();
+    public final StringBuilder b = new StringBuilder();
+
+    public static String a(z68 z68Var, StringBuilder sb) {
+        boolean z = false;
+        sb.setLength(0);
+        int i = z68Var.b;
+        int i2 = z68Var.c;
+        while (i < i2 && !z) {
+            char c2 = (char) z68Var.a[i];
+            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && ((c2 < '0' || c2 > '9') && c2 != '#' && c2 != '-' && c2 != '.' && c2 != '_'))) {
+                z = true;
+            } else {
+                i++;
+                sb.append(c2);
+            }
+        }
+        z68Var.O(i - z68Var.b);
+        return sb.toString();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public static String b(z68 z68Var, StringBuilder sb) {
+        c(z68Var);
+        if (z68Var.a() == 0) {
+            return null;
         }
-        throw new ClassCastException();
+        String a = a(z68Var, sb);
+        if (!a.isEmpty()) {
+            return a;
+        }
+        return String.valueOf((char) z68Var.A());
+    }
+
+    public static void c(z68 z68Var) {
+        while (true) {
+            for (boolean z = true; z68Var.a() > 0 && z; z = false) {
+                int i = z68Var.b;
+                byte[] bArr = z68Var.a;
+                byte b = bArr[i];
+                char c2 = (char) b;
+                if (c2 != '\t' && c2 != '\n' && c2 != '\f' && c2 != '\r' && c2 != ' ') {
+                    int i2 = z68Var.c;
+                    int i3 = i + 2;
+                    if (i3 <= i2) {
+                        int i4 = i + 1;
+                        if (b == 47 && bArr[i4] == 42) {
+                            while (true) {
+                                int i5 = i3 + 1;
+                                if (i5 >= i2) {
+                                    break;
+                                } else if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
+                                    i3 += 2;
+                                    i2 = i3;
+                                } else {
+                                    i3 = i5;
+                                }
+                            }
+                            z68Var.O(i2 - z68Var.b);
+                        }
+                    }
+                } else {
+                    z68Var.O(1);
+                }
+            }
+            return;
+        }
     }
 }

@@ -1,66 +1,69 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class eae extends em4 {
-    public final nae Y;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class eae extends TLMethod {
+    public String caption;
+    public int flags;
+    public int id;
+    public TLRPC.InputMedia media;
+    public h3c music;
+    public p5c peer;
+    public ArrayList<uac> media_areas = new ArrayList<>();
+    public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
+    public ArrayList<h6c> privacy_rules = new ArrayList<>();
 
-    public eae(nae naeVar, int i, dae daeVar) {
-        super(5, i, daeVar);
-        this.Y = naeVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean A1() {
-        nae naeVar = this.Y;
-        if (naeVar.n.getAdapter() == naeVar.w) {
-            return true;
-        }
-        return false;
+    public final String getName() {
+        return "stories.editStory";
     }
 
     @Override
-    public final boolean X0() {
-        return qo6.a0;
-    }
-
-    @Override
-    public final int n0(int i, vl2 vl2Var, mp9 mp9Var) {
-        int i2;
-        View m;
-        nae naeVar = this.Y;
-        if (naeVar.R) {
-            return super.n0(i, vl2Var, mp9Var);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(744728363);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.media != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        int i3 = 0;
-        if (naeVar.P != null) {
-            return 0;
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        if (this.music != null) {
+            z2 = true;
         }
-        if (naeVar.Q) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                dae daeVar = naeVar.n;
-                View q = q(i3);
-                daeVar.getClass();
-                int U = RecyclerView.U(q);
-                if (U < 1) {
-                    i2 = U;
-                    break;
-                }
-                i3++;
-            }
-            if (i2 == 0 && (m = naeVar.r.m(i2)) != null && m.getTop() - i > an.M(58.0f)) {
-                i = m.getTop() - an.M(58.0f);
-            }
+        int flag2 = TLObject.setFlag(flag, 16, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.media.serializeToStream(outputSerializedData);
         }
-        return super.n0(i, vl2Var, mp9Var);
-    }
-
-    @Override
-    public final boolean x0() {
-        return false;
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.media_areas);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.caption);
+            Vector.serialize(outputSerializedData, this.entities);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.privacy_rules);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.music.serializeToStream(outputSerializedData);
+        }
     }
 }

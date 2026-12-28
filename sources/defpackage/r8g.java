@@ -1,17 +1,37 @@
 package defpackage;
-public final class r8g implements t68 {
-    public static final r8g a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, new djf(1)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class r8g extends p75 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        if (queryLocalInterface instanceof s7g) {
+            return (s7g) queryLocalInterface;
+        }
+        return new s7g(iBinder);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

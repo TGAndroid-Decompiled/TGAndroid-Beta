@@ -1,58 +1,80 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class cie {
-    public final RectF e = new RectF();
-    public final bie a = new bie(0.0f);
-    public final bie b = new bie(0.0f);
-    public final bie c = new bie(0.0f);
-    public final bie d = new bie(0.0f);
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+import java.util.concurrent.CountDownLatch;
+import org.webrtc.Logging;
+import org.webrtc.ThreadUtils;
+import org.webrtc.VideoFrame;
+public final class cie extends qgf implements TextureView.SurfaceTextureListener {
+    public die P;
+    public final Object Q;
+    public boolean R;
+    public boolean S;
+    public int T;
+    public int U;
+    public int V;
 
-    public final boolean a(float f) {
-        boolean z;
-        boolean z2;
-        boolean a = this.a.a(f);
-        if (!this.b.a(f) && !a) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!this.c.a(f) && !z) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (this.d.a(f) || z2) {
-            return true;
-        }
-        return false;
+    public cie(String str) {
+        super(str);
+        this.Q = new Object();
     }
 
-    public final boolean b(float f, float f2, float f3, float f4) {
-        if (!this.a.b(f) && !this.b.b(f2) && !this.c.b(f3) && !this.d.b(f4)) {
-            return false;
+    @Override
+    public final void g(float f) {
+        boolean z;
+        synchronized (this.Q) {
+            if (f == 0.0f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.R = z;
         }
+        super.g(f);
+    }
+
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        synchronized (this.Q) {
+            if (!this.R) {
+                if (this.T != videoFrame.getRotatedWidth() || this.U != videoFrame.getRotatedHeight() || this.V != videoFrame.getRotation()) {
+                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
+                    die dieVar = this.P;
+                    if (dieVar != null) {
+                        dieVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
+                    }
+                    this.T = videoFrame.getRotatedWidth();
+                    this.U = videoFrame.getRotatedHeight();
+                    this.V = videoFrame.getRotation();
+                }
+            }
+        }
+        super.onFrame(videoFrame);
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        a(surfaceTexture, false);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ThreadUtils.checkIsOnMainThread();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        f(new zq3(countDownLatch, (byte) 1), false);
+        ThreadUtils.awaitUninterruptibly(countDownLatch);
         return true;
     }
 
-    public final void c(boolean z) {
-        this.a.c(z);
-        this.b.c(z);
-        this.c.c(z);
-        this.d.c(z);
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
     }
 
-    public final void d(float f, float f2, float f3, float f4) {
-        this.a.d(f);
-        this.b.d(f2);
-        this.c.d(f3);
-        this.d.d(f4);
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        this.a.c = f;
-        this.b.c = f2;
-        this.c.c = f3;
-        this.d.c = f4;
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

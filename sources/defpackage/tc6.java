@@ -1,47 +1,57 @@
 package defpackage;
-
-import org.telegram.ui.LaunchActivity;
 public final class tc6 implements Runnable {
     public final byte a;
-    public final hc6 b;
+    public final zc6 b;
+    public final String c;
 
-    public tc6(hc6 hc6Var, byte b) {
+    public tc6(zc6 zc6Var, String str, byte b) {
         this.a = b;
-        this.b = hc6Var;
+        this.b = zc6Var;
+        this.c = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        hc6 hc6Var = this.b;
+        String str = this.c;
+        zc6 zc6Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.I1;
-                try {
-                    hc6Var.run();
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
+                if ("disable".equalsIgnoreCase(str)) {
+                    zc6Var.y("disablePasscodeRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    zc6Var.y("changePasscodeRow");
+                }
+                if ("auto-lock".equalsIgnoreCase(str)) {
+                    zc6Var.y("autoLockRow");
+                }
+                if ("fingerprint".equalsIgnoreCase(str)) {
+                    zc6Var.y("fingerprintRow");
                     return;
                 }
+                return;
             case 1:
-                String str2 = LaunchActivity.I1;
-                try {
-                    hc6Var.run();
-                    return;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
+                if ("disable".equalsIgnoreCase(str)) {
+                    zc6Var.y("turnPasswordOffRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    zc6Var.y("changePasswordRow");
+                }
+                if ("change-email".equalsIgnoreCase(str)) {
+                    zc6Var.y("emailRow");
                     return;
                 }
+                return;
+            case 2:
+                zc6Var.x(str);
+                return;
             default:
-                String str3 = LaunchActivity.I1;
-                try {
-                    hc6Var.run();
-                    return;
-                } catch (Exception e3) {
-                    mk4.g(e3, true);
+                if (zc6Var.a()) {
+                    zc6Var.x(str);
                     return;
                 }
+                return;
         }
     }
 }

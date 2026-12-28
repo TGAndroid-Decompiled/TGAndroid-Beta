@@ -1,114 +1,171 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
+import android.animation.TimeInterpolator;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class gze implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final Object b;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class gze extends c3f {
+    static {
+        c3f.h(new c3f());
+    }
 
-    public gze(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static d3f i(int i, CharSequence charSequence, boolean z, View.OnClickListener onClickListener, jd6 jd6Var, View.OnClickListener onClickListener2) {
+        d3f M = d3f.M(gze.class);
+        M.d = i;
+        M.m = charSequence;
+        M.f = z;
+        M.u = false;
+        M.E = onClickListener;
+        M.H = jd6Var;
+        M.F = onClickListener2;
+        return M;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ize) obj).n(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                i0f i0fVar = (i0f) obj;
-                i0fVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i0fVar.invalidate();
-                return;
-            case 2:
-                k0f k0fVar = (k0f) obj;
-                Float f = (Float) valueAnimator.getAnimatedValue();
-                k0fVar.w = f.floatValue();
-                k0fVar.f.a(f);
-                View view = k0fVar.a;
-                view.setAlpha(1.0f - k0f.c(0.05f, 0.45f, k0fVar.w));
-                view.setScaleX(1.0f - (k0fVar.w * 0.06f));
-                EditTextBoldCursor editTextBoldCursor = k0fVar.b;
-                editTextBoldCursor.setAlpha(k0f.c(0.3f, 0.9f, k0fVar.w));
-                editTextBoldCursor.setTranslationX((1.0f - k0fVar.w) * w50.d(80.0f, k0fVar.getWidth(), 0));
-                k0fVar.invalidate();
-                return;
-            case 3:
-                ((c1f) obj).G0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 4:
-                b1f b1fVar = (b1f) obj;
-                b1fVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b1fVar.c();
-                return;
-            case 5:
-                o1f o1fVar = (o1f) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                RectF rectF = o1fVar.n;
-                RectF rectF2 = o1fVar.o;
-                if (!o1fVar.s) {
-                    o1fVar.e();
-                    float interpolation = o1fVar.k.getInterpolation(Math.min(1.0f, floatValue * 2.0f));
-                    t42 t42Var = o1fVar.a;
-                    if (t42Var != null) {
-                        t42Var.V0(interpolation);
-                    } else {
-                        View view2 = o1fVar.c;
-                        view2.setTranslationY(view2.getHeight() * interpolation);
-                    }
-                    if (o1fVar.p != null && !rectF2.isEmpty()) {
-                        vye pendingDiamond = o1fVar.p.getPendingDiamond();
-                        if (pendingDiamond != null) {
-                            m6e m6eVar = o1fVar.p;
-                            TL_wallet.walletTransaction wallettransaction = o1fVar.f;
-                            TL_wallet.walletTransaction wallettransaction2 = m6eVar.c0;
-                            if (wallettransaction2 != null && k6e.j(wallettransaction2, wallettransaction) && pendingDiamond.isAttachedToWindow()) {
-                                rectF2.set(o1fVar.d(pendingDiamond));
-                            }
-                        }
-                        float f2 = 1.0f - floatValue;
-                        float centerX = ((rectF2.centerX() - rectF.centerX()) * 0.35f) + rectF.centerX();
-                        float min = Math.min(rectF.centerY(), rectF2.centerY()) - an.M(150.0f);
-                        float f3 = f2 * f2;
-                        float f4 = f2 * 2.0f * floatValue;
-                        float f5 = floatValue * floatValue;
-                        float centerX2 = (rectF2.centerX() * f5) + (centerX * f4) + (rectF.centerX() * f3);
-                        float f6 = f4 * min;
-                        float centerY = (rectF2.centerY() * f5) + f6 + (rectF.centerY() * f3);
-                        o1fVar.c(centerX2, centerY, ((rectF2.width() - rectF.width()) * floatValue) + rectF.width());
-                        if (floatValue < 0.92f) {
-                            o1fVar.j.g(centerX2, centerY);
-                        }
-                        o1fVar.h.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 6:
-                l4f l4fVar = (l4f) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                l4fVar.b0 = floatValue2;
-                l4fVar.c0.setAlpha(floatValue2);
-                l4fVar.invalidate();
-                return;
-            default:
-                tv tvVar = (tv) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tvVar.e0 = floatValue3;
-                tvVar.j(floatValue3);
-                tvVar.f0.setAlpha(tvVar.e0);
-                tvVar.V.setTranslationX(an.M(56.0f) * tvVar.e0);
-                tvVar.S.setTranslationX(an.M(112.0f) * tvVar.e0);
-                tvVar.invalidate();
-                return;
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        jd6 jd6Var;
+        CharSequence cloneSpans;
+        boolean z2;
+        int i;
+        int i2;
+        int i3;
+        boolean z3;
+        int i4;
+        ImageView imageView;
+        hze hzeVar = (hze) view;
+        CharSequence charSequence = d3fVar.m;
+        boolean z4 = d3fVar.f;
+        View.OnClickListener onClickListener = d3fVar.E;
+        Object obj = d3fVar.H;
+        if (obj != null) {
+            jd6Var = (jd6) obj;
+        } else {
+            jd6Var = null;
         }
+        boolean z5 = d3fVar.u;
+        View.OnClickListener onClickListener2 = d3fVar.F;
+        ImageView imageView2 = hzeVar.n;
+        TextView textView = hzeVar.d;
+        eze ezeVar = hzeVar.c;
+        fze fzeVar = hzeVar.f;
+        if (charSequence == null) {
+            cloneSpans = "";
+        } else {
+            cloneSpans = nn.cloneSpans(charSequence);
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(cloneSpans);
+        int i5 = 0;
+        th6[] th6VarArr = (th6[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), th6.class);
+        if (th6VarArr != null) {
+            while (i5 < th6VarArr.length) {
+                int spanStart = spannableStringBuilder.getSpanStart(th6VarArr[i5]);
+                int spanEnd = spannableStringBuilder.getSpanEnd(th6VarArr[i5]);
+                boolean z6 = z5;
+                spannableStringBuilder.removeSpan(th6VarArr[i5]);
+                int i6 = i5;
+                th6 th6Var = th6VarArr[i6];
+                View.OnClickListener onClickListener3 = onClickListener2;
+                th6 th6Var2 = new th6(fzeVar, th6Var.a, th6Var.d, null);
+                th6 th6Var3 = th6VarArr[i6];
+                th6Var2.f = th6Var3.f;
+                th6Var2.h = th6Var3.h;
+                th6Var2.n = th6Var3.n;
+                if (th6Var3.n && ro2.h(aje.u0(aje.A6, hzeVar.a)) > 0.5d) {
+                    float max = Math.max(0.05f, th6VarArr[i6].h);
+                    imageView = imageView2;
+                    th6Var2.a(aje.q1(Math.min(1.0f, 0.07f / max), -1), aje.q1(Math.min(1.0f, 0.115f / max), -1));
+                } else {
+                    imageView = imageView2;
+                }
+                spannableStringBuilder.setSpan(th6Var2, spanStart, spanEnd, 33);
+                i5 = i6 + 1;
+                z5 = z6;
+                onClickListener2 = onClickListener3;
+                imageView2 = imageView;
+            }
+        }
+        View.OnClickListener onClickListener4 = onClickListener2;
+        boolean z7 = z5;
+        ImageView imageView3 = imageView2;
+        if (hzeVar.h && !z4) {
+            z2 = 0;
+            ezeVar.setVisibility(0);
+            fzeVar.setVisibility(0);
+            ViewPropertyAnimator withEndAction = ezeVar.animate().alpha(0.0f).withEndAction(new dwe(hzeVar, (byte) 3));
+            TimeInterpolator timeInterpolator = h63.h;
+            withEndAction.setInterpolator(timeInterpolator).setDuration(320L).start();
+            fzeVar.animate().alpha(1.0f).setInterpolator(timeInterpolator).setDuration(320L).start();
+        } else {
+            z2 = 0;
+            if (z4) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            ezeVar.setVisibility(i);
+            if (!z4) {
+                i2 = 0;
+            } else {
+                i2 = 8;
+            }
+            fzeVar.setVisibility(i2);
+        }
+        hzeVar.h = z4;
+        if (z4) {
+            i3 = z2;
+        } else {
+            i3 = 8;
+        }
+        textView.setVisibility(i3);
+        textView.setOnClickListener(onClickListener);
+        hzeVar.setClipChildren(z4);
+        ezeVar.setText(spannableStringBuilder);
+        fzeVar.setText(spannableStringBuilder);
+        if (!z7 && (th6VarArr == null || th6VarArr.length == 0)) {
+            z3 = true;
+        } else {
+            z3 = z2;
+        }
+        fzeVar.setTextIsSelectable(z3);
+        fzeVar.setOnLinkPressListener(jd6Var);
+        if (onClickListener4 != null) {
+            i4 = z2;
+        } else {
+            i4 = 8;
+        }
+        imageView3.setVisibility(i4);
+        imageView3.setOnClickListener(onClickListener4);
+        hzeVar.b = z;
+        hzeVar.setWillNotDraw(!z);
+    }
+
+    @Override
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        if (TextUtils.equals(d3fVar.m, d3fVar2.m) && d3fVar.f == d3fVar2.f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new hze(context, wieVar);
+    }
+
+    @Override
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        if (d3fVar.d == d3fVar2.d) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

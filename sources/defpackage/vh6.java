@@ -1,68 +1,45 @@
 package defpackage;
 
-import android.view.View;
-import java.util.List;
-public final class vh6 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public List k;
-    public boolean l;
+import android.content.Context;
+import android.os.Bundle;
+public final class vh6 implements gka {
+    public final Bundle a;
 
-    public final void a(View view) {
-        int a;
-        int size = this.k.size();
-        View view2 = null;
-        int i = Integer.MAX_VALUE;
-        for (int i2 = 0; i2 < size; i2++) {
-            View view3 = ((pp9) this.k.get(i2)).a;
-            bp9 bp9Var = (bp9) view3.getLayoutParams();
-            if (view3 != view && !bp9Var.a.j() && (a = (bp9Var.a() - this.d) * this.e) >= 0 && a < i) {
-                view2 = view3;
-                if (a == 0) {
-                    break;
-                }
-                i = a;
-            }
-        }
-        if (view2 == null) {
-            this.d = -1;
-        } else {
-            this.d = ((bp9) view2.getLayoutParams()).a();
-        }
+    public vh6(Context context) {
+        context.getClass();
+        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+        this.a = bundle == null ? Bundle.EMPTY : bundle;
     }
 
-    public final boolean b(mp9 mp9Var) {
-        int i = this.d;
-        if (i >= 0 && i < mp9Var.b()) {
-            return true;
-        }
-        return false;
+    @Override
+    public final Object a(uy2 uy2Var) {
+        return j4f.a;
     }
 
-    public final View c(vl2 vl2Var) {
-        List list = this.k;
-        if (list != null) {
-            int size = list.size();
-            for (int i = 0; i < size; i++) {
-                View view = ((pp9) this.k.get(i)).a;
-                bp9 bp9Var = (bp9) view.getLayoutParams();
-                if (!bp9Var.a.j() && this.d == bp9Var.a()) {
-                    a(view);
-                    return view;
-                }
-            }
-            return null;
+    @Override
+    public final Boolean b() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_enabled")) {
+            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
         }
-        View view2 = vl2Var.k(this.d, Long.MAX_VALUE).a;
-        this.d += this.e;
-        return view2;
+        return null;
+    }
+
+    @Override
+    public final qv3 c() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
+            return new qv3(rih.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), uv3.SECONDS));
+        }
+        return null;
+    }
+
+    @Override
+    public final Double d() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
+            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+        }
+        return null;
     }
 }

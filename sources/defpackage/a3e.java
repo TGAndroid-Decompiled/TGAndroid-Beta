@@ -1,17 +1,33 @@
 package defpackage;
-public final class a3e extends e76 {
-    public final u3e W;
 
-    public a3e(u3e u3eVar, t3e t3eVar) {
-        super(t3eVar);
-        this.W = u3eVar;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class a3e extends TLMethod {
+    public p5c peer;
+    public int shortcut_id;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<Long> random_id = new ArrayList<>();
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean r() {
-        if (this.W.y > 0) {
-            return true;
-        }
-        return false;
+    public final String getName() {
+        return "messages.sendQuickReplyMessages";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1819610593);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        Vector.serializeInt(outputSerializedData, this.id);
+        Vector.serializeLong(outputSerializedData, this.random_id);
     }
 }

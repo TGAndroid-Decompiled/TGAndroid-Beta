@@ -1,34 +1,17 @@
 package defpackage;
-public final class mhh extends oqh {
-    private static final mhh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+public final class mhh implements mz7 {
+    public static final mhh a = new Object();
 
     static {
-        ?? oqhVar = new oqh();
-        zzb = oqhVar;
-        oqh.e(mhh.class, oqhVar);
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
     }
 
     @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new nqh(zzb);
-                }
-                return new oqh();
-            }
-            return new lsh(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", wph.r, "zzf", ceh.r});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

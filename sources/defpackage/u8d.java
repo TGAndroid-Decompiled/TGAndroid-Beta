@@ -1,30 +1,44 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class u8d extends TLMethod {
-    public long hash;
-    public int msg_id;
-    public TLRPC.InputPeer peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return unc.a(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class u8d extends TLObject {
+    public static final int a = 0;
+    public String country_code;
+    private int flags;
+    public ArrayList<String> patterns;
+    public ArrayList<String> prefixes;
 
     @Override
     public final String getName() {
-        return "messages.getWidgetPublicData";
+        return "help.countryCode";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.country_code = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.prefixes = Vector.deserializeString(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.patterns = Vector.deserializeString(inputSerializedData, z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1875194241);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1107543535);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.country_code);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serializeString(outputSerializedData, this.prefixes);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serializeString(outputSerializedData, this.patterns);
+        }
     }
 }

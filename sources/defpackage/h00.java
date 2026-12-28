@@ -1,33 +1,19 @@
 package defpackage;
+public final class h00 implements kc4, vz2 {
+    public final t00 a;
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.ResultReceiver;
-import java.lang.ref.WeakReference;
-public final class h00 extends ResultReceiver {
-    public final WeakReference a;
-    public final int b;
-
-    public h00(m00 m00Var, int i) {
-        super(new Handler(Looper.getMainLooper()));
-        this.a = new WeakReference(m00Var);
-        this.b = i;
+    @Override
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        this.a.a1();
     }
 
     @Override
-    public final void onReceiveResult(int i, Bundle bundle) {
-        m00 m00Var = (m00) this.a.get();
-        if (m00Var != null && !m00Var.Q) {
-            if (this.b == m00Var.f0 && m00Var.e0 >= 0) {
-                if (i == 0) {
-                    m00Var.t();
-                } else if ((i == 3 || i == 1) && !m00Var.g0) {
-                    c00 c00Var = m00Var.h0;
-                    an.r(c00Var);
-                    an.i3(c00Var, 2500L);
-                }
-            }
-        }
+    public final void l(long j) {
+        t00 t00Var = this.a;
+        t00Var.b1(j, t00Var.q2);
+    }
+
+    @Override
+    public final void a0(float f, int i) {
     }
 }

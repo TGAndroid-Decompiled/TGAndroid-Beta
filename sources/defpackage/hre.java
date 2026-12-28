@@ -1,30 +1,39 @@
 package defpackage;
-
-import android.app.Activity;
-import android.content.Intent;
-public final class hre implements ve {
-    public final byte a;
-    public final Activity b;
-    public final Intent c;
-
-    public hre(Activity activity, Intent intent, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = intent;
+public enum hre extends vre {
+    public hre() {
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
     @Override
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        Intent intent = this.c;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                activity.startActivity(intent);
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        char d = xl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    qpe qpeVar = vre.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            fpeVar.m(this);
+                            fpeVar.c = vre.G0;
+                            return;
+                        }
+                        fpeVar.l(this);
+                        fpeVar.j();
+                        fpeVar.c = qpeVar;
+                        return;
+                    }
+                    fpeVar.j();
+                    fpeVar.c = qpeVar;
+                    return;
+                }
+                fpeVar.m(this);
+                fpeVar.c = vre.E0;
                 return;
-            default:
-                activity.startActivity(intent);
-                return;
+            }
+            fpeVar.m(this);
+            fpeVar.c = vre.D0;
+            return;
         }
+        fpeVar.c = vre.A0;
     }
 }

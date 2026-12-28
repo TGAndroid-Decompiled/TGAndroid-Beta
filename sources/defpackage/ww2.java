@@ -1,33 +1,19 @@
 package defpackage;
 
-import java.util.function.LongSupplier;
-public final class ww2 extends mw2 {
-    public long d;
-    public long e;
-    public long f;
+import java.util.ArrayList;
+public final class ww2 implements Runnable {
+    public final byte a;
+    public final hx2 b;
+    public final ArrayList c;
 
-    public final xw2 u(ax2 ax2Var) {
-        boolean z;
-        long j = this.d;
-        if (j >= this.e && j <= this.f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        r(z, Long.valueOf(j));
-        final long j2 = this.d;
-        ?? gv6Var = new gv6(s(), new LongSupplier() {
-            @Override
-            public final long getAsLong() {
-                return j2;
-            }
-        }, this.e, this.f, this.a);
-        q(ax2Var, gv6Var);
-        return gv6Var;
+    public ww2(hx2 hx2Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = hx2Var;
+        this.c = arrayList;
     }
 
-    public final void v() {
-        this.e = 0L;
-        this.f = Long.MAX_VALUE;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ww2.run():void");
     }
 }

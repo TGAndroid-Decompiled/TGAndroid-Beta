@@ -1,63 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.InputFilter;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class ua4 extends LinearLayout {
-    public final o04 a;
-    public final TextView b;
-    public ta4 c;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class ua4 {
+    public boolean a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public int d;
+    public int e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
 
-    public ua4(Context context, krd krdVar) {
-        super(context);
-        setOrientation(0);
-        o04 o04Var = new o04(context, krdVar);
-        this.a = o04Var;
-        o04Var.setLines(1);
-        o04Var.setSingleLine(true);
-        InputFilter[] inputFilterArr = {new sa4(this)};
-        o04Var.setInputType(16384);
-        o04Var.setFilters(inputFilterArr);
-        o04Var.setTextSize(1, 16.0f);
-        qsd.X(o04Var, ord.Fe, krdVar);
-        qsd.G(o04Var, ord.Sc, krdVar);
-        qsd.C(o04Var, ord.fg, krdVar);
-        int i = ord.Ge;
-        qsd.l(o04Var, 34, i, krdVar);
-        qsd.D(o04Var, i, krdVar);
-        qsd.l(o04Var, 30, ord.He, krdVar);
-        qsd.l(o04Var, 36, ord.gg, krdVar);
-        o04Var.setBackground(null);
-        o04Var.setHint(qo6.M0(2131753432, null));
-        o04Var.addTextChangedListener(new d7(this, (byte) 22));
-        o04Var.setImeOptions(6);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 16.0f);
-        qsd.X(textView, ord.d5, krdVar);
-        if (qo6.a0) {
-            LinearLayout.LayoutParams t = tzg.t(-1, -2, 16, 20, 0, 36, 0);
-            t.weight = 1.0f;
-            addView(o04Var, t);
-            addView(textView, tzg.t(-2, -2, 16, 0, 0, 20, 0));
-            return;
+    public final void a(od2 od2Var) {
+        TLRPC.Message message;
+        String str;
+        int parentWidth;
+        String str2;
+        SpannableStringBuilder e = teb.e(new Object[0], 2131750797, false);
+        xa7 messageObject = od2Var.getMessageObject();
+        if (messageObject != null && (message = messageObject.k) != null) {
+            TLRPC.MessageMedia messageMedia = message.media;
+            if (messageMedia instanceof TLRPC.TL_messageMediaStory) {
+                qzc b2 = gj7.w1(od2Var.g6).b2(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
+                if (b2 == null) {
+                    str = "DELETED";
+                } else {
+                    str = b2.first_name;
+                }
+                if (nm.S1()) {
+                    parentWidth = nm.S0();
+                } else {
+                    parentWidth = od2Var.getParentWidth();
+                }
+                int i = (int) (parentWidth * 0.4f);
+                int ceil = (int) Math.ceil(aje.R2.measureText(ki6.M0(2131750388, null).concat(" ")));
+                if (str == null) {
+                    str = "";
+                }
+                String str3 = (String) TextUtils.ellipsize(str.replace('\n', ' '), aje.S2, i - ceil, TextUtils.TruncateAt.END);
+                String M0 = ki6.M0(2131750384, null);
+                int indexOf = M0.indexOf("%1$s");
+                String format = String.format(M0, str3);
+                if (indexOf >= 0) {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
+                    spannableStringBuilder.setSpan(new a3f(nm.o()), indexOf, str3.length() + indexOf, 33);
+                    str2 = spannableStringBuilder;
+                } else {
+                    str2 = format;
+                }
+                TextPaint textPaint = aje.T2;
+                int M = nm.M(10.0f);
+                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                this.b = new StaticLayout(e, textPaint, M + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
+                this.c = new StaticLayout(str2, textPaint, nm.M(10.0f) + ((int) (textPaint.measureText((CharSequence) str2, 0, str2.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
+                this.e = 0;
+                this.h = nm.M(4.0f);
+                this.i = nm.M(12.0f);
+                this.e = (int) du2.i(this.h, 2.0f, nm.M(4.0f) + this.c.getHeight() + nm.M(2.0f) + this.b.getHeight() + nm.M(4.0f), this.e);
+                this.d = od2Var.getExtraTextX() + nm.M(20.0f) + nm.M(12.0f) + Math.max(this.b.getWidth(), this.c.getWidth());
+                return;
+            }
         }
-        addView(textView, tzg.t(-2, -2, 16, 20, 0, 0, 0));
-        addView(o04Var, tzg.t(-1, -2, 16, 36, 0, 20, 0));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), 1073741824));
-    }
-
-    public void setAfterTextChangedListener(ta4 ta4Var) {
-        this.c = ta4Var;
-    }
-
-    public void setCount(int i) {
-        this.b.setText(String.valueOf(i));
+        this.h = nm.M(4.0f);
+        this.i = nm.M(12.0f);
+        this.e = 0;
+        this.d = 0;
     }
 }

@@ -1,50 +1,62 @@
 package defpackage;
+public class cz6 {
+    public static final cz6 i = new cz6(new bz6());
+    public static final String j = "0";
+    public static final String k = "1";
+    public static final String l = "2";
+    public static final String m = "3";
+    public static final String n = "4";
+    public static final String o = "5";
+    public static final String p = "6";
+    public static final String q = "7";
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
 
-import j$.util.Objects;
-public final class cz6 extends px4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
-
-    public cz6(awd awdVar, Object obj, Object obj2) {
-        super(awdVar);
-        this.f = obj;
-        this.g = obj2;
+    public cz6(bz6 bz6Var) {
+        this.a = t7f.n0(bz6Var.a);
+        this.c = t7f.n0(bz6Var.b);
+        this.b = bz6Var.a;
+        this.d = bz6Var.b;
+        this.e = bz6Var.c;
+        this.f = bz6Var.d;
+        this.g = bz6Var.e;
+        this.h = bz6Var.f;
     }
 
-    @Override
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
-        }
-        return this.e.b(obj);
+    public final bz6 a() {
+        ?? obj = new Object();
+        obj.a = this.b;
+        obj.b = this.d;
+        obj.c = this.e;
+        obj.d = this.f;
+        obj.e = this.g;
+        obj.f = this.h;
+        return obj;
     }
 
-    @Override
-    public final xvd f(int i, xvd xvdVar, boolean z) {
-        this.e.f(i, xvdVar, z);
-        if (Objects.equals(xvdVar.b, this.g) && z) {
-            xvdVar.b = h;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return xvdVar;
+        if (!(obj instanceof cz6)) {
+            return false;
+        }
+        cz6 cz6Var = (cz6) obj;
+        if (this.b == cz6Var.b && this.d == cz6Var.d && this.e == cz6Var.e && this.f == cz6Var.f && this.g == cz6Var.g && this.h == cz6Var.h) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        if (Objects.equals(l, this.g)) {
-            return h;
-        }
-        return l;
-    }
-
-    @Override
-    public final zvd m(int i, zvd zvdVar, long j) {
-        this.e.m(i, zvdVar, j);
-        if (Objects.equals(zvdVar.a, this.f)) {
-            zvdVar.a = zvd.p;
-        }
-        return zvdVar;
+    public final int hashCode() {
+        long j2 = this.b;
+        long j3 = this.d;
+        return (((((((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
     }
 }

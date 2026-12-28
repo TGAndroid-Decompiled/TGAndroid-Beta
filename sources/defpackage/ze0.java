@@ -1,17 +1,15 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ze0 {
-    public je0 a;
-    public co5 b;
-    public long c;
-    public long d;
-    public ImageReceiver e;
-    public TLRPC.GroupCallParticipant f;
-    public long g;
-    public TLObject h;
-    public int i;
-    public int j;
+import java.util.Iterator;
+public final class ze0 extends vy2 {
+    public Iterator a;
+    public Object b;
+    public int c;
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= Integer.MIN_VALUE;
+        return zqg.b(null, this);
+    }
 }

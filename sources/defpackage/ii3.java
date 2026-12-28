@@ -1,206 +1,193 @@
 package defpackage;
 
-import android.util.Log;
-import android.view.ViewGroup;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.content.res.AssetManager;
+import android.os.Build;
+import android.os.Handler;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
+import java.util.Collections;
+import java.util.concurrent.Executor;
 public final class ii3 {
-    public final ViewGroup a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public boolean d;
-    public boolean e;
+    public boolean a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public final Serializable f;
+    public final Object g;
+    public Object h;
 
-    public ii3(ViewGroup viewGroup) {
-        viewGroup.getClass();
-        this.a = viewGroup;
-        this.b = new ArrayList();
-        this.c = new ArrayList();
+    public ii3(AssetManager assetManager, Executor executor, c39 c39Var, String str, File file) {
+        this.a = false;
+        this.b = executor;
+        this.c = c39Var;
+        this.g = str;
+        this.f = file;
+        int i = Build.VERSION.SDK_INT;
+        byte[] bArr = null;
+        if (i >= 24 && i <= 34) {
+            switch (i) {
+                case 24:
+                case 25:
+                    bArr = yeg.e;
+                    break;
+                case 26:
+                    bArr = yeg.d;
+                    break;
+                case 27:
+                    bArr = yeg.c;
+                    break;
+                case 28:
+                case 29:
+                case 30:
+                    bArr = yeg.b;
+                    break;
+                case 31:
+                case 32:
+                case 33:
+                case 34:
+                    bArr = yeg.a;
+                    break;
+            }
+        }
+        this.d = bArr;
     }
 
-    public final void a(ArrayList arrayList, boolean z) {
-        if (bz4.K(2)) {
-            Log.v("FragmentManager", "Collecting Effects");
-        }
-        Iterator it = arrayList.iterator();
-        if (!it.hasNext()) {
-            ListIterator listIterator = arrayList.listIterator(arrayList.size());
-            if (!listIterator.hasPrevious()) {
-                if (bz4.K(2)) {
-                    Log.v("FragmentManager", "Executing operations from null to null");
-                }
-                if (!arrayList.isEmpty()) {
-                    t7b t7bVar = (t7b) w50.g(1, arrayList);
-                    throw null;
-                }
-                throw new NoSuchElementException("List is empty.");
+    public final FileInputStream a(AssetManager assetManager, String str) {
+        try {
+            return assetManager.openFd(str).createInputStream();
+        } catch (FileNotFoundException e) {
+            String message = e.getMessage();
+            if (message != null && message.contains("compressed")) {
+                ((c39) this.c).S();
+                return null;
             }
-            t7b t7bVar2 = (t7b) listIterator.previous();
-            throw null;
+            return null;
         }
-        t7b t7bVar3 = (t7b) it.next();
-        throw null;
     }
 
-    public final void b() {
-        if (!this.a.isAttachedToWindow()) {
-            c();
-            this.e = false;
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = new ArrayList(this.c);
-            this.c.clear();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                t7b t7bVar = (t7b) obj;
-                if (this.b.isEmpty()) {
-                    t7bVar.getClass();
-                } else {
-                    throw null;
-                }
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                t7b t7bVar2 = (t7b) obj2;
-                if (this.d) {
-                    if (bz4.K(2)) {
-                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + t7bVar2);
-                    }
-                    t7bVar2.b();
-                    throw null;
-                }
-                if (bz4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + t7bVar2);
-                }
-                t7bVar2.a(this.a);
-                this.d = false;
-                this.c.add(t7bVar2);
-            }
-            if (!this.b.isEmpty()) {
-                e();
-                ArrayList arrayList2 = new ArrayList(this.b);
-                if (arrayList2.isEmpty()) {
-                    return;
-                }
-                this.b.clear();
-                this.c.addAll(arrayList2);
-                if (bz4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
-                }
-                a(arrayList2, this.e);
-                throw null;
-            }
-        }
+    public final void b(int i, Serializable serializable) {
+        ((Executor) this.b).execute(new kg4(this, i, serializable, (byte) 1));
     }
 
     public final void c() {
-        String str;
-        String str2;
-        if (bz4.K(2)) {
-            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
-        }
-        boolean isAttachedToWindow = this.a.isAttachedToWindow();
-        synchronized (this.b) {
-            e();
-            d(this.b);
-            ArrayList arrayList = new ArrayList(this.c);
-            int size = arrayList.size();
-            int i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((t7b) obj).getClass();
-            }
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (i3 < size2) {
-                Object obj2 = arrayList.get(i3);
-                i3++;
-                t7b t7bVar = (t7b) obj2;
-                if (bz4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str2 = "";
-                    } else {
-                        str2 = "Container " + this.a + " is not attached to window. ";
-                    }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + t7bVar);
-                }
-                t7bVar.a(this.a);
-            }
-            ArrayList arrayList2 = new ArrayList(this.b);
-            int size3 = arrayList2.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList2.get(i4);
-                i4++;
-                ((t7b) obj3).getClass();
-            }
-            int size4 = arrayList2.size();
-            while (i < size4) {
-                Object obj4 = arrayList2.get(i);
-                i++;
-                t7b t7bVar2 = (t7b) obj4;
-                if (bz4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str = "";
-                    } else {
-                        str = "Container " + this.a + " is not attached to window. ";
-                    }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + t7bVar2);
-                }
-                t7bVar2.a(this.a);
-            }
-        }
-    }
-
-    public final void d(ArrayList arrayList) {
-        if (arrayList.size() <= 0) {
+        boolean f;
+        int i;
+        m75 m75Var = (m75) this.c;
+        PackageManager packageManager = (PackageManager) this.e;
+        ArrayList arrayList = (ArrayList) this.f;
+        if (this.a) {
             ArrayList arrayList2 = new ArrayList();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((t7b) obj).getClass();
-                hq2.d(null, arrayList2);
-            }
-            List k = bq2.k(bq2.m(arrayList2));
-            int size2 = k.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                s7b s7bVar = (s7b) k.get(i2);
-                s7bVar.getClass();
-                ViewGroup viewGroup = this.a;
-                viewGroup.getClass();
-                if (!s7bVar.a) {
-                    s7bVar.c(viewGroup);
+            if (Build.VERSION.SDK_INT >= 30) {
+                Intent intent = new Intent("android.media.MediaRoute2ProviderService");
+                ArrayList arrayList3 = new ArrayList();
+                for (ResolveInfo resolveInfo : packageManager.queryIntentServices(intent, 0)) {
+                    arrayList3.add(resolveInfo.serviceInfo);
                 }
-                s7bVar.a = true;
+                arrayList2 = arrayList3;
             }
-            return;
+            int i2 = 0;
+            for (ResolveInfo resolveInfo2 : packageManager.queryIntentServices(new Intent("android.media.MediaRouteProviderService"), 0)) {
+                ServiceInfo serviceInfo = resolveInfo2.serviceInfo;
+                if (serviceInfo != null) {
+                    if (q27.c == null) {
+                        f = false;
+                    } else {
+                        f = q27.c().f();
+                    }
+                    if (f && !arrayList2.isEmpty()) {
+                        int size = arrayList2.size();
+                        int i3 = 0;
+                        while (i3 < size) {
+                            Object obj = arrayList2.get(i3);
+                            i3++;
+                            ServiceInfo serviceInfo2 = (ServiceInfo) obj;
+                            if (!serviceInfo.packageName.equals(serviceInfo2.packageName) || !serviceInfo.name.equals(serviceInfo2.name)) {
+                            }
+                        }
+                    }
+                    String str = serviceInfo.packageName;
+                    String str2 = serviceInfo.name;
+                    int size2 = arrayList.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size2) {
+                            ComponentName componentName = ((kh9) arrayList.get(i4)).r;
+                            if (componentName.getPackageName().equals(str) && componentName.getClassName().equals(str2)) {
+                                break;
+                            }
+                            i4++;
+                        } else {
+                            i4 = -1;
+                            break;
+                        }
+                    }
+                    if (i4 < 0) {
+                        kh9 kh9Var = new kh9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
+                        kh9Var.J = new tb9(this, kh9Var);
+                        if (!kh9Var.x) {
+                            kh9Var.x = true;
+                            kh9Var.r();
+                        }
+                        i = i2 + 1;
+                        arrayList.add(i2, kh9Var);
+                        m75Var.a(kh9Var, false);
+                    } else if (i4 >= i2) {
+                        kh9 kh9Var2 = (kh9) arrayList.get(i4);
+                        if (!kh9Var2.x) {
+                            kh9Var2.x = true;
+                            kh9Var2.r();
+                        }
+                        if (kh9Var2.H == null && kh9Var2.x && (((l17) kh9Var2.h) != null || !kh9Var2.w.isEmpty())) {
+                            kh9Var2.q();
+                            kh9Var2.n();
+                        }
+                        i = i2 + 1;
+                        Collections.swap(arrayList, i4, i2);
+                    }
+                    i2 = i;
+                }
+            }
+            if (i2 < arrayList.size()) {
+                for (int size3 = arrayList.size() - 1; size3 >= i2; size3--) {
+                    kh9 kh9Var3 = (kh9) arrayList.get(size3);
+                    n27 d = m75Var.d(kh9Var3);
+                    if (d != null) {
+                        kh9Var3.getClass();
+                        q27.b();
+                        kh9Var3.f = null;
+                        kh9Var3.h(null);
+                        m75Var.m(d, null);
+                        m75Var.a.b(514, d);
+                        m75Var.l.remove(d);
+                    }
+                    arrayList.remove(kh9Var3);
+                    kh9Var3.J = null;
+                    if (kh9Var3.x) {
+                        kh9Var3.x = false;
+                        kh9Var3.r();
+                    }
+                }
+            }
         }
-        t7b t7bVar = (t7b) arrayList.get(0);
-        throw null;
     }
 
-    public final void e() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((t7b) obj).getClass();
-        }
+    public ii3(Context context, m75 m75Var) {
+        this.f = new ArrayList();
+        this.g = new gl(this, (byte) 11);
+        this.h = new bv6(this, (byte) 20);
+        this.b = context;
+        this.c = m75Var;
+        this.d = new Handler();
+        this.e = context.getPackageManager();
     }
 }

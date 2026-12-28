@@ -1,12 +1,40 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public final class htd extends j6b {
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class htd extends TLMethod {
+    public String q;
+
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(true);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -365775695) {
+            if (i != -352114556) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.peers = new ArrayList<>();
+                tLObject2.chats = new ArrayList<>();
+                tLObject2.users = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return (m7d) TLObject.TLdeserialize("contacts.SponsoredPeers", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "contacts.getSponsoredPeers";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1228356717);
+        outputSerializedData.writeString(this.q);
     }
 }

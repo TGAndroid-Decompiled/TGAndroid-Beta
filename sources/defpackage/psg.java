@@ -1,18 +1,6 @@
 package defpackage;
-public enum psg implements zjf {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
-
-    psg(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
+public abstract class psg {
+    public static final void a(int i) {
+        new Integer(i);
     }
 }

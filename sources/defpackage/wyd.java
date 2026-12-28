@@ -1,22 +1,46 @@
 package defpackage;
-public enum wyd extends u0e {
-    public wyd() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class wyd extends TLMethod {
+    public b9c bot;
+    private int flags;
+    public f4c geo_point;
+    public String offset;
+    public p5c peer;
+    public String query;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return kad.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.o()) {
-            eydVar.d(false);
-            zxd zxdVar = eydVar.i;
-            char i = in1Var.i();
-            zxdVar.getClass();
-            zxdVar.y(String.valueOf(i));
-            eydVar.h.append(in1Var.i());
-            eydVar.a(u0e.T);
-            return;
+    public final String getName() {
+        return "messages.getInlineBotResults";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1364105629);
+        int i = this.flags;
+        if (this.geo_point != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        eydVar.h("</");
-        eydVar.c = u0e.O;
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.bot.serializeToStream(outputSerializedData);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.geo_point.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.query);
+        outputSerializedData.writeString(this.offset);
     }
 }

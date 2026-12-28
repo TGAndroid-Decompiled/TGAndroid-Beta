@@ -1,25 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-public final class h5g extends x63 {
-    public final bu7 b;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+public abstract class h5g {
+    public final byte a;
 
-    public h5g(bu7 bu7Var) {
-        super((byte) 4);
-        this.b = bu7Var;
+    public h5g(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final Object a(Object obj) {
-        nnf k61Var;
-        qy5 qy5Var = (qy5) obj;
-        Context b = this.b.b();
-        xb5.b.getClass();
-        if (rc5.a(b) >= 204700000) {
-            k61Var = new jve(b, qy5Var);
-        } else {
-            k61Var = new k61(b, qy5Var);
-        }
-        return new eog(qy5Var, k61Var, fhh.b());
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
+
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(cj9 cj9Var, boolean z);
+
+    public abstract void d(e4g e4gVar);
 }

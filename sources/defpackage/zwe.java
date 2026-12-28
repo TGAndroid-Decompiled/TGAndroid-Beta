@@ -1,28 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-public final class zwe extends cq3 {
-    public final ShapeDrawable K;
-    public final pxe L;
+import java.util.Arrays;
+public final class zwe {
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    public zwe(pxe pxeVar, Context context) {
-        super(context);
-        this.L = pxeVar;
-        this.K = ord.Z(an.M(22.0f), pxeVar.getThemedColor(ord.X5));
+    public zwe(int i, int i2, int i3, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.K;
-            shapeDrawable.getPaint().setColor(this.L.getThemedColor(ord.X5));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && zwe.class == obj.getClass()) {
+                zwe zweVar = (zwe) obj;
+                if (this.a == zweVar.a && this.c == zweVar.c && this.d == zweVar.d && Arrays.equals(this.b, zweVar.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        super.dispatchDraw(canvas);
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
     }
 }

@@ -1,58 +1,56 @@
 package defpackage;
-public final class itf extends vtf {
-    public final transient vtf r;
 
-    public itf(vtf vtfVar) {
-        super((byte) 4);
-        this.r = vtfVar;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.view.WindowManager;
+public final class itf implements SensorEventListener {
+    public final float[] a = new float[3];
+    public final float[] b = new float[3];
+    public int c;
+    public final WindowManager d;
+    public final SensorManager e;
+    public final Sensor f;
+    public boolean h;
+    public htf n;
+
+    public itf(Context context) {
+        this.d = (WindowManager) context.getSystemService("window");
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.e = sensorManager;
+        this.f = sensorManager.getDefaultSensor(1);
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
+    public static float a(int i, int i2) {
+        float f = i;
+        float M = nm.M(16.0f) << 1;
+        float f2 = (f + M) / f;
+        float f3 = i2;
+        return Math.max(f2, (M + f3) / f3);
     }
 
-    @Override
-    public final Object get(int i) {
-        vtf vtfVar = this.r;
-        gdh.a(i, vtfVar.size());
-        return vtfVar.get((vtfVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        vtf vtfVar = this.r;
-        int lastIndexOf = vtfVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+    public final void b(boolean z) {
+        if (this.h != z) {
+            this.h = z;
+            Sensor sensor = this.f;
+            if (sensor != null) {
+                SensorManager sensorManager = this.e;
+                if (z) {
+                    sensorManager.registerListener(this, sensor, 1);
+                } else {
+                    sensorManager.unregisterListener(this);
+                }
+            }
         }
-        return (vtfVar.size() - 1) - lastIndexOf;
     }
 
     @Override
-    public final int lastIndexOf(Object obj) {
-        vtf vtfVar = this.r;
-        int indexOf = vtfVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
-        }
-        return (vtfVar.size() - 1) - indexOf;
+    public final void onSensorChanged(android.hardware.SensorEvent r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.itf.onSensorChanged(android.hardware.SensorEvent):void");
     }
 
     @Override
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override
-    public final vtf y() {
-        return this.r;
-    }
-
-    @Override
-    public final vtf subList(int i, int i2) {
-        vtf vtfVar = this.r;
-        gdh.b(i, i2, vtfVar.size());
-        return vtfVar.subList(vtfVar.size() - i2, vtfVar.size() - i).y();
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

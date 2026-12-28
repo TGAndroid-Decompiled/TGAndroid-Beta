@@ -1,16 +1,6 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-public final class c8f {
-    public Canvas a;
-    public int b;
-    public Object c;
-    public int d;
-    public int e;
-    public Bitmap f;
-    public final Matrix g = new Matrix();
-    public float h;
-    public jq2 i;
+import android.view.View;
+public interface c8f {
+    Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2);
 }

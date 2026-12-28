@@ -1,10 +1,12 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-public final class hv3 implements Handler.Callback {
-    @Override
-    public final boolean handleMessage(Message message) {
-        return true;
+import android.widget.AbsListView;
+public abstract class hv3 {
+    public static boolean a(AbsListView absListView) {
+        return absListView.isSelectedChildViewEnabled();
+    }
+
+    public static void b(AbsListView absListView, boolean z) {
+        absListView.setSelectedChildViewEnabled(z);
     }
 }

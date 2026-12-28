@@ -1,4 +1,6 @@
 package defpackage;
 public interface rca {
-    void a(int i);
+    Object a(uy2 uy2Var, Object obj);
+
+    Object d(Object obj);
 }

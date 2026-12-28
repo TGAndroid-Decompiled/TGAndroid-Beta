@@ -1,39 +1,31 @@
 package defpackage;
-public final class bae {
-    public final kae a;
-    public final nae b;
 
-    public bae(nae naeVar, kae kaeVar) {
-        this.b = naeVar;
-        this.a = kaeVar;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class bae extends TLMethod {
+    public p5c peer;
+    public ArrayList<Integer> stories;
+    public String title;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return xrc.a(inputSerializedData, i, z);
     }
 
-    public final int a() {
-        return this.b.s.w;
+    @Override
+    public final String getName() {
+        return "stories.createAlbum";
     }
 
-    public final void b(boolean z) {
-        nae naeVar = this.b;
-        dae daeVar = naeVar.n;
-        if (z) {
-            to9 adapter = daeVar.getAdapter();
-            iob iobVar = naeVar.w;
-            if (adapter != iobVar) {
-                daeVar.setAdapter(iobVar);
-            } else {
-                return;
-            }
-        } else {
-            to9 adapter2 = daeVar.getAdapter();
-            mae maeVar = naeVar.s;
-            if (adapter2 != maeVar) {
-                daeVar.setAdapter(maeVar);
-            } else {
-                return;
-            }
-        }
-        if (daeVar.getAdapter().b() > 0) {
-            naeVar.r.h1(0, an.M(58.0f) + (-daeVar.getPaddingTop()) + naeVar.I, false);
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1553754395);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
+        Vector.serializeInt(outputSerializedData, this.stories);
     }
 }

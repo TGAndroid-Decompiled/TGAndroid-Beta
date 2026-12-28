@@ -1,52 +1,33 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-public final class nm3 implements Runnable {
-    public final byte a;
-    public final oo3 b;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class nm3 extends bl4 {
+    public final zm3 L0;
 
-    public nm3(oo3 oo3Var, byte b) {
-        this.a = b;
-        this.b = oo3Var;
+    public nm3(zm3 zm3Var, Context context, wie wieVar) {
+        super(context, wieVar);
+        this.L0 = zm3Var;
     }
 
     @Override
-    public final void run() {
-        int i;
-        int i2;
-        byte b = this.a;
-        oo3 oo3Var = this.b;
-        switch (b) {
-            case 0:
-                zp3 zp3Var = oo3Var.S0;
-                if (zp3Var.P && zp3Var.C3().H()) {
-                    zp3Var.I0.h();
-                    return;
-                } else {
-                    zp3Var.Z4(true, true);
-                    return;
-                }
-            case 1:
-                oo3Var.S0.I0.j(0L);
-                return;
-            case 2:
-                Bundle bundle = new Bundle();
-                zp3 zp3Var2 = oo3Var.S0;
-                i = ((e) zp3Var2).currentAccount;
-                bundle.putLong("dialog_id", mfe.h(i).e());
-                bundle.putInt("type", 1);
-                bundle.putInt("start_from", 9);
-                zp3Var2.presentFragment(new xz6(bundle, null));
-                return;
-            default:
-                Bundle bundle2 = new Bundle();
-                zp3 zp3Var3 = oo3Var.S0;
-                i2 = ((e) zp3Var3).currentAccount;
-                bundle2.putLong("dialog_id", mfe.h(i2).e());
-                bundle2.putInt("type", 1);
-                zp3Var3.presentFragment(new xz6(bundle2, null));
-                return;
+    public final void g() {
+        zm3 zm3Var = this.L0;
+        if (!zm3Var.getMessagesController().T3()) {
+            try {
+                performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
+            n41 J = u41.b0(zm3Var).J(2131624018, nm.X2(ki6.a0(null, null, 2131748583, ki6.M0(2131750730, null))), ki6.M0(2131746599, null), 5000, false, new ed3(this, (byte) 13));
+            J.k(true);
+            zm3Var.t3 = J;
         }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.L0.s3 = false;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

@@ -1,49 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.ui.ActionBar.e;
-import org.webrtc.DtmfSender;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-public final class my3 implements NativeLifecycleLock.NativePointerCallable, ve, NativeLifecycleLock.NativeCallable {
-    public final int a;
-    public final int b;
-    public final Object c;
+import android.content.Context;
+import android.media.metrics.EditingSession;
+import android.media.metrics.LogSessionId;
+import android.media.metrics.MediaMetricsManager;
+public final class my3 implements AutoCloseable {
+    public EditingSession a;
+    public boolean b;
 
-    public my3(int i, int i2, Object obj) {
-        this.c = obj;
-        this.a = i;
-        this.b = i2;
+    public my3(Context context) {
+        MediaMetricsManager g = ji6.g(context.getSystemService("media_metrics"));
+        if (g != null) {
+            this.a = g.createEditingSession();
+        }
+    }
+
+    public final LogSessionId a() {
+        EditingSession editingSession = this.a;
+        if (editingSession != null) {
+            return editingSession.getSessionId();
+        }
+        return null;
     }
 
     @Override
-    public final Object call() {
-        Boolean lambda$startRtcEventLog$39;
-        lambda$startRtcEventLog$39 = ((PeerConnection) this.c).lambda$startRtcEventLog$39(this.a, this.b);
-        return lambda$startRtcEventLog$39;
-    }
-
-    @Override
-    public final void o(df dfVar, int i) {
-        f31 h = dfVar.h(-1, true, true);
-        h.d();
-        ?? tLMethod = new TLMethod();
-        tLMethod.offer_msg_id = this.a;
-        int i2 = this.b;
-        ConnectionsManager.getInstance(i2).sendRequestTyped(tLMethod, new e(i2, (e) this.c, h, dfVar));
-    }
-
-    public my3(int i, int i2, e eVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = eVar;
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$insertDtmf$1;
-        lambda$insertDtmf$1 = DtmfSender.lambda$insertDtmf$1((String) this.c, this.a, this.b, j);
-        return lambda$insertDtmf$1;
+    public final void close() {
+        EditingSession editingSession = this.a;
+        if (editingSession != null) {
+            editingSession.close();
+            this.a = null;
+        }
     }
 }

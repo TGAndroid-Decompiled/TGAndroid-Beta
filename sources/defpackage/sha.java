@@ -1,62 +1,85 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-public final class sha implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final pja b;
+import java.util.Map;
+public final class sha implements c05 {
+    public static final sha a;
+    private static final uga descriptor;
 
-    public sha(pja pjaVar, byte b) {
-        this.a = b;
-        this.b = pjaVar;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        gp8 gp8Var = new gp8("com.google.firebase.sessions.SessionData", obj, 3);
+        gp8Var.j("sessionDetails", false);
+        gp8Var.j("backgroundTime", true);
+        gp8Var.j("processDataMap", true);
+        descriptor = gp8Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        pja pjaVar = this.b;
-        switch (b) {
-            case 0:
-                pjaVar.getClass();
-                pjaVar.D(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                kia kiaVar = pjaVar.e0;
-                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pjaVar.setTranslationY((1.0f - floatValue) * an.M(8.0f));
-                View view = pjaVar.q0;
-                if (view != null) {
-                    view.setAlpha(floatValue);
-                }
-                ga2 ga2Var = pjaVar.r0;
-                if (ga2Var != null) {
-                    ga2Var.setAlpha(floatValue * floatValue);
-                }
-                kiaVar.setAlpha(floatValue);
-                kiaVar.invalidate();
-                pjaVar.invalidate();
-                return;
-            case 2:
-                pjaVar.k();
-                return;
-            default:
-                View view2 = pjaVar.x0;
-                if (view2 != null) {
-                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                }
-                int s = ord.s(ord.u0(ord.A8, pjaVar.d1), gr2.p(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
-                View view3 = pjaVar.q0;
-                if (view3 != null) {
-                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
-                }
-                ga2 ga2Var2 = pjaVar.r0;
-                if (ga2Var2 != null) {
-                    ga2Var2.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
-                    return;
-                }
-                return;
+    public final d46[] a() {
+        return new d46[]{wha.a, gtg.a(nme.a), gtg.a((d46) uha.d[2].getValue())};
+    }
+
+    @Override
+    public final void b(d50 d50Var, Object obj) {
+        uha uhaVar = (uha) obj;
+        uhaVar.getClass();
+        uga ugaVar = descriptor;
+        d50 a2 = d50Var.a(ugaVar);
+        c96[] c96VarArr = uha.d;
+        wha whaVar = wha.a;
+        yha yhaVar = uhaVar.a;
+        Map map = uhaVar.c;
+        pme pmeVar = uhaVar.b;
+        a2.i(ugaVar, 0, whaVar, yhaVar);
+        if (a2.p(ugaVar) || pmeVar != null) {
+            a2.h(ugaVar, 1, nme.a, pmeVar);
         }
+        if (a2.p(ugaVar) || map != null) {
+            a2.h(ugaVar, 2, (d46) c96VarArr[2].getValue(), map);
+        }
+        a2.l(ugaVar);
+    }
+
+    @Override
+    public final Object c(iii iiiVar) {
+        uga ugaVar = descriptor;
+        iii a2 = iiiVar.a(ugaVar);
+        c96[] c96VarArr = uha.d;
+        yha yhaVar = null;
+        boolean z = true;
+        int i = 0;
+        pme pmeVar = null;
+        Map map = null;
+        while (z) {
+            int c = a2.c(ugaVar);
+            if (c != -1) {
+                if (c != 0) {
+                    if (c != 1) {
+                        if (c == 2) {
+                            map = (Map) a2.j(ugaVar, 2, (d46) c96VarArr[2].getValue(), map);
+                            i |= 4;
+                        } else {
+                            throw new u36(c);
+                        }
+                    } else {
+                        pmeVar = (pme) a2.j(ugaVar, 1, nme.a, pmeVar);
+                        i |= 2;
+                    }
+                } else {
+                    yhaVar = (yha) a2.k(ugaVar, 0, wha.a, yhaVar);
+                    i |= 1;
+                }
+            } else {
+                z = false;
+            }
+        }
+        a2.o(ugaVar);
+        return new uha(i, yhaVar, pmeVar, map);
+    }
+
+    @Override
+    public final uga d() {
+        return descriptor;
     }
 }

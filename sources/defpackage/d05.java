@@ -1,67 +1,118 @@
 package defpackage;
+public final class d05 {
+    public static final d05 h = new d05(4201, 4096, 1);
+    public static final d05 i = new d05(1033, 1024, 1);
+    public static final d05 j = new d05(67, 64, 1);
+    public static final d05 k = new d05(19, 16, 1);
+    public static final d05 l = new d05(285, 256, 0);
+    public static final d05 m = new d05(301, 256, 1);
+    public final int[] a;
+    public final int[] b;
+    public final e05 c;
+    public final e05 d;
+    public final short e;
+    public final short f;
+    public final boolean g;
 
-import android.graphics.Bitmap;
-public final class d05 implements g15 {
-    public final byte a;
-    public final Object b;
-
-    public d05(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public d05(int i2, int i3, int i4) {
+        if (i3 >= 2) {
+            int i5 = i3 - 1;
+            if ((i3 & i5) == 0) {
+                this.f = i2;
+                this.e = i3;
+                this.g = i4;
+                this.a = new int[i5 << 1];
+                this.b = new int[i3];
+                int i6 = 1;
+                for (int i7 = 0; i7 < i5; i7++) {
+                    if (i6 != 0 && (i7 <= 0 || (i6 != 1 && this.b[i6] == 0))) {
+                        int[] iArr = this.a;
+                        iArr[i7] = i6;
+                        iArr[i7 + i5] = i6;
+                        this.b[i6] = i7;
+                        i6 <<= 1;
+                        if (i6 >= i3) {
+                            i6 = (i6 ^ i2) & i5;
+                        }
+                    } else {
+                        throw new IllegalArgumentException("Polynomial 0x" + Integer.toHexString(i2) + " is not primitive for GF(" + i3 + ')');
+                    }
+                }
+                if (i6 == 1) {
+                    this.c = new e05(this, new int[]{0});
+                    this.d = new e05(this, new int[]{1});
+                    return;
+                }
+                throw new IllegalArgumentException("Polynomial 0x" + Integer.toHexString(i2) + " is not primitive for GF(" + i3 + ')');
+            }
+        }
+        ji6.l(emb.j(i3, "Field size must be a power of 2 >= 2: "));
+        throw null;
     }
 
-    @Override
-    public final Object apply(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                h05 h05Var = (h05) obj2;
-                r5e r5eVar = (r5e) obj;
-                if (r5eVar == null) {
-                    return null;
-                }
-                if ((h05Var.b & 2048) != 0 && ap2.f(r5eVar.g)) {
-                    return null;
-                }
-                return r5eVar;
-            case 1:
-                nv7 nv7Var = (nv7) obj2;
-                r5e r5eVar2 = (r5e) obj;
-                if (r5eVar2 == null) {
-                    return null;
-                }
-                if ((nv7Var.b & 1024) != 0 && ap2.f(r5eVar2.g)) {
-                    return null;
-                }
-                return r5eVar2;
-            case 2:
-                Bitmap bitmap = (Bitmap) obj;
-                int height = bitmap.getHeight();
-                int width = bitmap.getWidth();
-                q06 q06Var = (q06) ((x5b) obj2).c;
-                if (q06Var.a(Math.max(height, width))) {
-                    if (q06Var.a(height)) {
-                        height--;
-                    }
-                    if (q06Var.a(width)) {
-                        width--;
-                    }
-                    return k00.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
-                }
-                return bitmap;
-            default:
-                Bitmap bitmap2 = (Bitmap) obj;
-                int width2 = bitmap2.getWidth();
-                int i = ((re) obj2).b;
-                if (width2 > i || bitmap2.getHeight() > i) {
-                    float f = i;
-                    float width3 = bitmap2.getWidth();
-                    float height2 = bitmap2.getHeight();
-                    float min = Math.min(f / width3, f / height2);
-                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
-                }
-                return k00.r(bitmap2);
+    public final e05 a(int i2, int i3) {
+        if (i2 >= 0) {
+            if (i3 == 0) {
+                return this.c;
+            }
+            int[] iArr = new int[i2 + 1];
+            iArr[0] = i3;
+            return new e05(this, iArr);
         }
+        q78.d();
+        return null;
+    }
+
+    public final int b(int[] iArr, int i2) {
+        if (i2 == 0) {
+            int i3 = 0;
+            for (int i4 : iArr) {
+                i3 ^= i4;
+            }
+            return i3;
+        }
+        int i5 = iArr[0];
+        for (int i6 = 1; i6 < iArr.length; i6++) {
+            if (i5 != 0) {
+                i5 = this.a[this.b[i5] + i2];
+            }
+            i5 ^= iArr[i6];
+        }
+        return i5;
+    }
+
+    public final int c(int i2) {
+        if (i2 != 0) {
+            int i3 = this.b[i2];
+            return this.a[(this.e - i3) - 1];
+        }
+        throw new ArithmeticException();
+    }
+
+    public final int d(int i2) {
+        if (i2 != 0) {
+            return this.b[i2];
+        }
+        q78.d();
+        return 0;
+    }
+
+    public final int e(int i2, int i3) {
+        if (i2 != 0 && i3 != 0) {
+            int[] iArr = this.b;
+            return this.a[iArr[i2] + iArr[i3]];
+        }
+        return 0;
+    }
+
+    public final int f(int i2, int i3) {
+        if (i2 == 0) {
+            return 0;
+        }
+        return this.a[this.b[i2] + i3];
+    }
+
+    public final String toString() {
+        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
     }
 }

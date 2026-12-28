@@ -1,9 +1,9 @@
 package defpackage;
 
 import android.os.Looper;
-public final class d1 implements ax4 {
+public final class d1 implements bt4 {
     public final Thread c;
-    public final wd d;
+    public final sd d;
     public volatile boolean e;
     public volatile int f;
     public int g;
@@ -12,17 +12,17 @@ public final class d1 implements ax4 {
     public volatile int h = -1;
     public final c1 b = new c1(this, Looper.getMainLooper(), (byte) 0);
 
-    public d1(wd wdVar) {
+    public d1(sd sdVar) {
         boolean z;
-        this.d = wdVar;
-        tt ttVar = tt.f;
-        if (ttVar.a > 0) {
+        this.d = sdVar;
+        ft ftVar = ft.f;
+        if (ftVar.a > 0) {
             z = true;
         } else {
             z = false;
         }
         this.e = z;
-        ttVar.d.add(this);
+        ftVar.d.add(this);
         Thread thread = new Thread(new b1(this, (byte) 0), "ANRDetector");
         this.c = thread;
         thread.start();

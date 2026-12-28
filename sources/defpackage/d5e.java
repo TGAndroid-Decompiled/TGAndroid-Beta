@@ -1,33 +1,25 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class d5e extends Drawable {
-    public Paint a;
-    public RectF b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class d5e extends TLMethod {
+    public int offer_msg_id;
 
     @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(an.M(1.0f), (rectF.height() - an.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, an.M(14.0f), an.M(14.0f), this.a);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final String getName() {
+        return "payments.declineStarGiftOnchainOffer";
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1511098022);
+        outputSerializedData.writeInt32(this.offer_msg_id);
     }
 }

@@ -1,57 +1,17 @@
 package defpackage;
-public abstract class tih {
-    public static String a(pph pphVar) {
-        StringBuilder sb = new StringBuilder(pphVar.h());
-        for (int i = 0; i < pphVar.h(); i++) {
-            byte c = pphVar.c(i);
-            if (c != 34) {
-                if (c != 39) {
-                    if (c != 92) {
-                        switch (c) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (c >= 32 && c <= 126) {
-                                    sb.append((char) c);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((c >>> 6) & 3) + 48));
-                                    sb.append((char) (((c >>> 3) & 7) + 48));
-                                    sb.append((char) ((c & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
+public final class tih implements mz7 {
+    public static final tih a = new Object();
+
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return sb.toString();
+        throw new ClassCastException();
     }
 }

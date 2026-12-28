@@ -1,28 +1,21 @@
 package defpackage;
-public final class yk6 {
-    public final Object a;
-    public final String b;
+public enum yk6 implements c59 {
+    REASON_UNKNOWN(0),
+    MESSAGE_TOO_OLD(1),
+    CACHE_FULL(2),
+    PAYLOAD_TOO_BIG(3),
+    MAX_RETRIES_REACHED(4),
+    INVALID_PAYLOD(5),
+    SERVER_ERROR(6);
+    
+    public final byte a;
 
-    public yk6(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
+    yk6(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof yk6) {
-                yk6 yk6Var = (yk6) obj;
-                if (this.a == yk6Var.a && this.b.equals(yk6Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

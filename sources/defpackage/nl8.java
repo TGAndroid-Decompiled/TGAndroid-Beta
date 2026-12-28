@@ -1,17 +1,118 @@
 package defpackage;
 
-import android.view.View;
-public final class nl8 implements View.OnClickListener {
-    public final byte a;
-    public final fn8 b;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public interface nl8 {
+    void A(int i);
 
-    public nl8(fn8 fn8Var, byte b) {
-        this.a = b;
-        this.b = fn8Var;
-    }
+    CharSequence B(int i);
 
-    @Override
-    public final void onClick(android.view.View r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nl8.onClick(android.view.View):void");
-    }
+    void C();
+
+    int D(int i, daf dafVar);
+
+    void E(boolean z);
+
+    void F();
+
+    int G();
+
+    boolean H();
+
+    void I();
+
+    boolean J();
+
+    boolean K();
+
+    void L(int i, daf dafVar, boolean z, int i2, int i3, boolean z2);
+
+    ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
+
+    boolean N();
+
+    boolean O();
+
+    boolean P();
+
+    boolean Q();
+
+    int R(Object obj);
+
+    int S(int i);
+
+    boolean T();
+
+    boolean U();
+
+    xa7 V();
+
+    void W();
+
+    void X(int i);
+
+    void Y(yv1 yv1Var);
+
+    void Z(int i);
+
+    long a();
+
+    boolean a0();
+
+    boolean b();
+
+    void b0(int i);
+
+    void c(daf dafVar);
+
+    String c0();
+
+    ArrayList d();
+
+    CharSequence d0(int i);
+
+    void e();
+
+    void f(CharSequence charSequence);
+
+    void g(String str, String str2, boolean z);
+
+    boolean h();
+
+    boolean i();
+
+    void j();
+
+    au5 k(int i);
+
+    boolean l();
+
+    void m();
+
+    void n();
+
+    boolean o();
+
+    boolean p();
+
+    boolean q();
+
+    void r();
+
+    boolean s();
+
+    boolean t();
+
+    HashMap u();
+
+    boolean v();
+
+    boolean w(int i);
+
+    int x();
+
+    boolean y();
+
+    boolean z();
 }

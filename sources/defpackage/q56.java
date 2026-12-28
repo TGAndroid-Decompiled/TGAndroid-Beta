@@ -1,24 +1,47 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class q56 extends jfe {
-    public final TextView f0;
-    public final TextView g0;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class q56 extends FrameLayout {
+    Path a;
+    public final r56 b;
 
-    public q56(Context context) {
-        super(context, 6, 0, true);
-        LinearLayout j = de9.j(context, 1);
-        TextView textView = new TextView(context);
-        this.f0 = textView;
-        kl4.w(textView, ord.A6, null, 1, 16.0f);
-        j.addView(textView, tzg.r(-2, -2, 5));
-        TextView textView2 = new TextView(context);
-        this.g0 = textView2;
-        qsd.X(textView2, ord.t6, null);
-        textView2.setTextSize(1, 13.0f);
-        j.addView(textView2, tzg.t(-2, -2, 5, 0, 1, 0, 0));
-        addView(j, tzg.d(-2, -2.0f, (qo6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+    public q56(r56 r56Var, Context context) {
+        super(context);
+        this.b = r56Var;
+        this.a = new Path();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        r56 r56Var = this.b;
+        if (r56Var.h != null) {
+            if (r56Var.f) {
+                if (view == r56Var.d) {
+                    f = r56Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
+                }
+            } else if (view == r56Var.c) {
+                f = 1.0f - r56Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
+            }
+        }
+        return super.drawChild(canvas, view, j);
     }
 }

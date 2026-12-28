@@ -1,30 +1,24 @@
 package defpackage;
 
+import android.view.CollapsibleActionView;
 import android.view.View;
-public final class p87 implements View.OnClickListener {
-    public final byte a;
-    public final z87 b;
+import android.widget.FrameLayout;
+public final class p87 extends FrameLayout implements gn2 {
+    public final CollapsibleActionView a;
 
-    public p87(z87 z87Var, byte b) {
-        this.a = b;
-        this.b = z87Var;
+    public p87(View view) {
+        super(view.getContext());
+        this.a = (CollapsibleActionView) view;
+        addView(view);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        z87 z87Var = this.b;
-        switch (b) {
-            case 0:
-                z87Var.dismiss();
-                return;
-            default:
-                if (z87Var.r.g()) {
-                    z87Var.f.getClass();
-                    n97.j(2);
-                }
-                z87Var.dismiss();
-                return;
-        }
+    public final void onActionViewCollapsed() {
+        this.a.onActionViewCollapsed();
+    }
+
+    @Override
+    public final void onActionViewExpanded() {
+        this.a.onActionViewExpanded();
     }
 }

@@ -1,15 +1,29 @@
 package defpackage;
+public final class b4f implements fz2, gz2 {
+    public static final b4f a = new Object();
 
-import java.util.TimeZone;
-public abstract class b4f {
-    public static String a;
-    public static a4f b;
+    @Override
+    public final Object fold(Object obj, kx4 kx4Var) {
+        return kx4Var.invoke(obj, this);
+    }
 
-    public static boolean a() {
-        String id = TimeZone.getDefault().getID();
-        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final fz2 get(gz2 gz2Var) {
+        return wdh.a(this, gz2Var);
+    }
+
+    @Override
+    public final hz2 minusKey(gz2 gz2Var) {
+        return wdh.b(this, gz2Var);
+    }
+
+    @Override
+    public final hz2 plus(hz2 hz2Var) {
+        return wdh.c(this, hz2Var);
+    }
+
+    @Override
+    public final gz2 getKey() {
+        return this;
     }
 }

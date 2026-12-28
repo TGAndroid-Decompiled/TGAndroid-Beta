@@ -1,17 +1,22 @@
 package defpackage;
-public final class cng implements t68 {
-    public static final cng a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, new hif(1)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class cng extends bph {
+    public final TaskCompletionSource b;
+    public final log c;
+
+    public cng(TaskCompletionSource taskCompletionSource, log logVar) {
+        this.b = taskCompletionSource;
+        this.c = logVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(a8h a8hVar) {
+        wzh.a(a8hVar.a, null, this.b);
+    }
+
+    @Override
+    public final void zze() {
+        this.c.T();
     }
 }

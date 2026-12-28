@@ -1,12 +1,17 @@
 package defpackage;
-public final class nsg extends acg {
-    public final void c(gug gugVar) {
-        b();
-        zsg.q((zsg) this.b, (zug) gugVar.a());
+public final class nsg implements mz7 {
+    public static final nsg a = new Object();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
     }
 
-    public final void d(p2h p2hVar) {
-        b();
-        zsg.s((zsg) this.b, (x2h) p2hVar.a());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

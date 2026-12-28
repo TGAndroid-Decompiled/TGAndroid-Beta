@@ -2,27 +2,31 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
 public final class vm5 extends AnimatorListenerAdapter {
-    public final um5 a;
-    public final me b;
-    public final WindowManager c;
-    public final FrameLayout d;
-    public final xa1 e;
-    public final wm5 f;
+    public final byte a;
+    public final zm5 b;
 
-    public vm5(wm5 wm5Var, um5 um5Var, me meVar, WindowManager windowManager, FrameLayout frameLayout, xa1 xa1Var) {
-        this.f = wm5Var;
-        this.a = um5Var;
-        this.b = meVar;
-        this.c = windowManager;
-        this.d = frameLayout;
-        this.e = xa1Var;
+    public vm5(zm5 zm5Var, byte b) {
+        this.a = b;
+        this.b = zm5Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        e38.f(this.f.h).d(new j75(this.a, this.b, this.c, this.d, this.e, (byte) 8));
+        byte b = this.a;
+        zm5 zm5Var = this.b;
+        switch (b) {
+            case 0:
+                zm5Var.d = null;
+                r45 r45Var = new r45(this, (byte) 22);
+                zm5Var.e = r45Var;
+                nm.i3(r45Var, zm5Var.w);
+                return;
+            default:
+                zm5Var.setVisibility(4);
+                zm5Var.c = null;
+                zm5Var.d = null;
+                return;
+        }
     }
 }

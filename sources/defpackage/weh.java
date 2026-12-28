@@ -1,18 +1,17 @@
 package defpackage;
-public final class weh {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+public final class weh implements mz7 {
+    public static final weh a = new Object();
 
-    public weh(b1h b1hVar) {
-        this.a = b1hVar.a;
-        this.b = b1hVar.b;
-        this.c = b1hVar.c;
-        this.d = b1hVar.d;
-        this.e = b1hVar.e;
-        this.f = b1hVar.f;
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

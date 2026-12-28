@@ -4,24 +4,24 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 public final class o3c extends TLObject {
-    public String text;
-    public String url;
+    public int msg_id;
+    public p5c peer;
 
     @Override
     public final String getName() {
-        return "inlineBotWebView";
+        return "inputFeedPost";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.text = inputSerializedData.readString(z);
-        this.url = inputSerializedData.readString(z);
+        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1250781739);
-        outputSerializedData.writeString(this.text);
-        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(-2046282663);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

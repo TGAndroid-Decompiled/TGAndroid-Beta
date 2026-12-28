@@ -1,41 +1,45 @@
 package defpackage;
+public final class wn1 implements Runnable {
+    public final byte a;
+    public final yv1 b;
+    public final q2a c;
+    public final String d;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public interface wn1 {
-    void A0(rd2 rd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+    public wn1(yv1 yv1Var, q2a q2aVar, String str, byte b) {
+        this.a = b;
+        this.b = yv1Var;
+        this.c = q2aVar;
+        this.d = str;
+    }
 
-    void D(zn1 zn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
-
-    void G(zn1 zn1Var, int i);
-
-    void X0(zn1 zn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
-
-    boolean Y0(zn1 zn1Var, float f, float f2);
-
-    long a();
-
-    long c();
-
-    void c0(long j);
-
-    void h0(zn1 zn1Var);
-
-    boolean i();
-
-    void k(zn1 zn1Var);
-
-    void m(zn1 zn1Var, String str);
-
-    void o(zn1 zn1Var, int i, int i2);
-
-    void p(zn1 zn1Var);
-
-    void w0(zn1 zn1Var);
-
-    void x0(zn1 zn1Var);
-
-    e y();
-
-    void z(TLRPC.TL_chatInviteExported tL_chatInviteExported);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        q2a q2aVar = this.c;
+        yv1 yv1Var = this.b;
+        switch (b) {
+            case 0:
+                q2aVar.dismiss();
+                nm.g(str);
+                u41.b0(yv1Var).i(ki6.M0(2131745899, null)).j();
+                return;
+            case 1:
+                yv1Var.getClass();
+                q2aVar.dismiss();
+                nm.g(str);
+                u41.b0(yv1Var).i(ki6.M0(2131742645, null)).j();
+                return;
+            case 2:
+                q2aVar.dismiss();
+                nm.g(str);
+                u41.b0(yv1Var).i(ki6.M0(2131752496, null)).j();
+                return;
+            default:
+                q2aVar.dismiss();
+                nm.g("@".concat(str));
+                u41.b0(yv1Var).i(ki6.M0(2131743114, null)).j();
+                return;
+        }
+    }
 }

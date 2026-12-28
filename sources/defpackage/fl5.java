@@ -1,52 +1,48 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import java.util.HashSet;
-public final class fl5 extends lh3 {
-    public float F;
-    public ValueAnimator G;
-    public final HashSet H = new HashSet();
-    public final HashSet I = new HashSet();
-    public float J;
-    public float K;
-    public final pl5 L;
+import android.content.Context;
+import android.util.SparseArray;
+public final class fl5 extends uqa {
+    public final il5 n2;
 
-    public fl5(pl5 pl5Var) {
-        this.L = pl5Var;
+    public fl5(il5 il5Var, Context context, nqa nqaVar, il5 il5Var2, el5 el5Var, wie wieVar) {
+        super(context, 0L, nqaVar, 0, null, null, null, 8, 0, il5Var2, el5Var, 0, wieVar, null);
+        this.n2 = il5Var;
     }
 
     @Override
-    public final void g() {
-        super.g();
-        this.I.clear();
-        this.H.clear();
-        this.K = Float.MAX_VALUE;
-        this.L.I1.invalidate();
+    public final int getInitialTab() {
+        return 8;
     }
 
     @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.q.isEmpty();
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
-        }
-        if (!isEmpty || !isEmpty2 || !isEmpty3) {
-            this.F = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new gh4(this, (byte) 19));
-            this.G.addListener(new jo4(this, (byte) 9));
-            this.G.setDuration(350L);
-            this.G.setInterpolator(d93.f);
-            this.G.start();
-            pl5 pl5Var = this.L;
-            pl5Var.I1.invalidate();
-            pl5Var.S3.invalidate();
-        }
-        super.m();
+    public final String getStoriesHashtag() {
+        return this.n2.b;
+    }
+
+    @Override
+    public final String getStoriesHashtagUsername() {
+        return this.n2.c;
+    }
+
+    @Override
+    public final boolean x0() {
+        return true;
+    }
+
+    @Override
+    public final void Q0(SparseArray sparseArray) {
+    }
+
+    @Override
+    public final void Y0(boolean z) {
+    }
+
+    @Override
+    public final void a1(float f) {
+    }
+
+    @Override
+    public final void s1(boolean z) {
     }
 }

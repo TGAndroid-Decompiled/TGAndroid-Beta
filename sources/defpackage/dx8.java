@@ -1,20 +1,13 @@
 package defpackage;
+public final class dx8 extends vy2 {
+    public uh4 a;
+    public Object b;
+    public int c;
 
-import android.media.metrics.LogSessionId;
-public final class dx8 {
-    public LogSessionId a;
-
-    public dx8() {
-        LogSessionId logSessionId;
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        this.a = logSessionId;
-    }
-
-    public final void a(LogSessionId logSessionId) {
-        LogSessionId logSessionId2;
-        LogSessionId logSessionId3 = this.a;
-        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        i4h.q(logSessionId3.equals(logSessionId2));
-        this.a = logSessionId;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= Integer.MIN_VALUE;
+        return lvh.a(null, null, this);
     }
 }

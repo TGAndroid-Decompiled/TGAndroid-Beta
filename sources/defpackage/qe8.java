@@ -1,43 +1,35 @@
 package defpackage;
-public final class qe8 extends x1 {
-    public final pe8 a = new ew6();
-    public final jj6 b = new jj6();
 
-    @Override
-    public final void a(java.lang.CharSequence r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qe8.a(java.lang.CharSequence):void");
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class qe8 implements Runnable {
+    public final byte a;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final int c;
+
+    public qe8(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
+        this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = i;
     }
 
     @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final void d() {
-        if (this.b.b.length() == 0) {
-            this.a.g();
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        switch (b) {
+            case 0:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                    return;
+                }
+                return;
+            default:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final en0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final void g(z16 z16Var) {
-        StringBuilder sb = this.b.b;
-        if (sb.length() > 0) {
-            z16Var.a(sb.toString(), this.a);
-        }
-    }
-
-    @Override
-    public final zo2 h(cw3 cw3Var) {
-        if (!cw3Var.h) {
-            return zo2.a(cw3Var.b);
-        }
-        return null;
     }
 }

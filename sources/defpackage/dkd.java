@@ -1,36 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class dkd extends TLMethod {
-    public int limit;
-    public String offset;
+    public String reason;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (2035107951 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.items = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (vqc) TLObject.TLdeserialize("wallet.nftItems", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "wallet.getNfts";
+        return "account.deleteAccount";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1944915036);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(1099779595);
+        outputSerializedData.writeString(this.reason);
     }
 }

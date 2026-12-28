@@ -1,35 +1,74 @@
 package defpackage;
-public final class k8f {
-    public final l7f a;
-    public final l8f[] b;
-    public final double c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final r8f g;
-    public final boolean h;
-    public final boolean i;
 
-    public k8f(l7f l7fVar, l8f[] l8fVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, r8f r8fVar, boolean z, boolean z2) {
-        this.g = r8fVar;
-        this.h = z;
-        this.i = z2;
-        this.a = l7fVar;
-        this.b = l8fVarArr;
-        this.c = d;
-        this.d = i;
-        this.e = i2;
-        this.f = i5;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
+public final class k8f extends c4 {
+    public static final Parcelable.Creator<k8f> CREATOR = new sbg((byte) 22);
+    public final ArrayList a;
+
+    public k8f(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    public final boolean a() {
-        if (this.a.e()) {
-            for (l8f l8fVar : this.b) {
-                if (l8fVar.a.e()) {
+    public final JSONArray b() {
+        try {
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    l8f l8fVar = (l8f) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) l8fVar.c);
+                    jSONArray2.put((int) l8fVar.b);
+                    jSONArray2.put((int) l8fVar.c);
+                    jSONArray.put(i, jSONArray2);
                 }
             }
-            return true;
+            return jSONArray;
+        } catch (JSONException e) {
+            wte.i("Error encoding UvmEntries to JSON object", e);
+            return null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof k8f) {
+            ArrayList arrayList = ((k8f) obj).a;
+            ArrayList arrayList2 = this.a;
+            if (arrayList2 == null) {
+                if (arrayList == null) {
+                    return true;
+                }
+                return false;
+            } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                return true;
+            } else {
+                return false;
+            }
         }
         return false;
+    }
+
+    public final int hashCode() {
+        HashSet hashSet;
+        ArrayList arrayList = this.a;
+        if (arrayList == null) {
+            hashSet = null;
+        } else {
+            hashSet = new HashSet(arrayList);
+        }
+        return Arrays.hashCode(new Object[]{hashSet});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.p(parcel, 1, this.a);
+        wwh.s(parcel, r);
     }
 }

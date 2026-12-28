@@ -1,45 +1,67 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
-public final class nge implements jhe {
-    public final Activity a;
-    public final String b;
-    public final krd c;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class nge extends ReplacementSpan {
+    public ImageReceiver a;
+    public int b;
+    public int c;
     public final boolean d;
     public final int e;
 
-    public nge(Activity activity, String str, krd krdVar, boolean z, int i) {
-        this.a = activity;
-        this.b = str;
-        this.c = krdVar;
-        this.d = z;
-        this.e = i;
+    public nge(View view, Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.b = i;
+        this.c = i2;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.N0 = true;
+        imageReceiver.d0(bitmap);
+        imageReceiver.r1 = new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN);
+        this.e = i4;
+        this.d = true;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        String str;
-        TL_fragment.TL_collectibleInfo tL_collectibleInfo = (TL_fragment.TL_collectibleInfo) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        if (tL_collectibleInfo != null) {
-            Activity activity = this.a;
-            String str2 = this.b;
-            krd krdVar = this.c;
-            wz4 b = b05.b(activity, str2, tL_collectibleInfo, krdVar);
-            if (this.d) {
-                tge.g(activity, this.e, b, str2, tL_collectibleInfo, krdVar);
-                return;
-            }
-            return;
-        }
-        x51 Y = x51.Y();
-        if (tL_error == null) {
-            str = null;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6 = this.b;
+        int i7 = this.c;
+        ImageReceiver imageReceiver = this.a;
+        canvas.save();
+        if (this.d) {
+            imageReceiver.g0((int) f, i4 - (i7 - this.e), i6, i7);
         } else {
-            str = tL_error.text;
+            imageReceiver.g0((int) f, vs8.h(ss6.A(4.0f, i5, i3), i7, 2, i3), i6, i7);
         }
-        tge.j(Y, str);
+        imageReceiver.g(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        int i3 = this.c;
+        if (fontMetricsInt != null) {
+            if (this.d) {
+                int i4 = this.e;
+                int i5 = -(i3 - i4);
+                fontMetricsInt.ascent = i5;
+                fontMetricsInt.top = i5;
+                fontMetricsInt.descent = i4;
+                fontMetricsInt.bottom = i4;
+            } else {
+                int M = ((-i3) / 2) - nm.M(4.0f);
+                fontMetricsInt.ascent = M;
+                fontMetricsInt.top = M;
+                int M2 = (i3 - (i3 / 2)) - nm.M(4.0f);
+                fontMetricsInt.descent = M2;
+                fontMetricsInt.bottom = M2;
+            }
+        }
+        return this.b;
     }
 }

@@ -1,24 +1,60 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class r36 extends c4 {
-    public static final Parcelable.Creator<r36> CREATOR = new vbh((byte) 8);
-    public String a;
-    public String b;
-    public int c;
+import java.util.Date;
+import java.util.HashMap;
+public final class r36 implements s64 {
+    public static final o36 e = new o36((byte) 0);
+    public static final p36 f = new m8f() {
+        @Override
+        public final void a(Object obj, Object obj2) {
+            switch (r1) {
+                case 0:
+                    ((n8f) obj2).b((String) obj);
+                    return;
+                default:
+                    ((n8f) obj2).c(((Boolean) obj).booleanValue());
+                    return;
+            }
+        }
+    };
+    public static final p36 g = new m8f() {
+        @Override
+        public final void a(Object obj, Object obj2) {
+            switch (r1) {
+                case 0:
+                    ((n8f) obj2).b((String) obj);
+                    return;
+                default:
+                    ((n8f) obj2).c(((Boolean) obj).booleanValue());
+                    return;
+            }
+        }
+    };
+    public static final q36 h = new Object();
+    public final HashMap a;
+    public final HashMap b;
+    public final o36 c;
+    public boolean d;
+
+    public r36() {
+        HashMap hashMap = new HashMap();
+        this.a = hashMap;
+        HashMap hashMap2 = new HashMap();
+        this.b = hashMap2;
+        this.c = e;
+        this.d = false;
+        hashMap2.put(String.class, f);
+        hashMap.remove(String.class);
+        hashMap2.put(Boolean.class, g);
+        hashMap.remove(Boolean.class);
+        hashMap2.put(Date.class, h);
+        hashMap.remove(Date.class);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.l(parcel, 3, this.b);
-        int i2 = this.c;
-        if (i2 != 1 && i2 != 2 && i2 != 3) {
-            i2 = 0;
-        }
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        g6h.s(parcel, r);
+    public final s64 a(Class cls, mz7 mz7Var) {
+        this.a.put(cls, mz7Var);
+        this.b.remove(cls);
+        return this;
     }
 }

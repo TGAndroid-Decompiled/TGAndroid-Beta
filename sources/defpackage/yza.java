@@ -1,18 +1,36 @@
 package defpackage;
+public final class yza implements d8f {
+    public final byte a;
+    public final c3b b;
+    public final f35 c;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class yza extends bxa {
-    public final e T2;
-
-    public yza(Context context, String str, String str2, krd krdVar, e eVar) {
-        super(context, null, str, false, str2, false, krdVar);
-        this.T2 = eVar;
+    public yza(c3b c3bVar, f35 f35Var, byte b) {
+        this.a = b;
+        this.b = c3bVar;
+        this.c = f35Var;
     }
 
     @Override
-    public final void H0(fv6 fv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        an.i3(new p89(this.T2, fv6Var, i, (byte) 13), 100L);
+    public final void a(Object obj) {
+        byte b = this.a;
+        f35 f35Var = this.c;
+        c3b c3bVar = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
+            case 0:
+                c3bVar.e2.setLoading(bool.booleanValue());
+                if (f35Var != null) {
+                    f35Var.A0(bool.booleanValue());
+                    return;
+                }
+                return;
+            default:
+                c3bVar.e2.setLoading(bool.booleanValue());
+                if (f35Var != null) {
+                    f35Var.A0(bool.booleanValue());
+                    return;
+                }
+                return;
+        }
     }
 }

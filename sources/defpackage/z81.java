@@ -1,28 +1,29 @@
 package defpackage;
-public final class z81 extends na {
-    public final r81 c;
 
-    public z81(int i, r81 r81Var) {
-        super(i, false);
-        this.c = r81Var;
+import android.view.View;
+public final class z81 implements ye9 {
+    public final kf9 a;
+    public final a91 b;
+
+    public z81(a91 a91Var, kf9 kf9Var) {
+        this.b = a91Var;
+        this.a = kf9Var;
     }
 
-    public final boolean equals(Object obj) {
-        r81 r81Var;
-        if (this == obj) {
-            return true;
+    @Override
+    public final void f(int i, View view) {
+        p91 p91Var = this.b.f;
+        kf9 kf9Var = this.a;
+        b91 b91Var = (b91) kf9Var.getAdapter();
+        i91 i91Var = (i91) b91Var.e.get(i);
+        if (view instanceof xqa) {
+            int i2 = p91.K;
+            p91Var.c(i91Var, (k91) b91Var, kf9Var);
+            return;
         }
-        if (obj == null || z81.class != obj.getClass()) {
-            return false;
+        e91 e91Var = p91Var.J;
+        if (e91Var != null) {
+            e91Var.a(i91Var.c, i91Var.d, false);
         }
-        z81 z81Var = (z81) obj;
-        if (this.a != z81Var.a) {
-            return false;
-        }
-        r81 r81Var2 = this.c;
-        if (r81Var2 == null || (r81Var = z81Var.c) == null || r81Var2.a == r81Var.a) {
-            return true;
-        }
-        return false;
     }
 }

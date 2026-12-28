@@ -1,4 +1,56 @@
 package defpackage;
-public abstract class fmf {
-    public static final String[] a = {"Hello", "Привіт", "Привет", "Bonjour", "Hola", "Ciao", "Olá", "여보세요", "你好", "Salve", "Sveiki", "Halo", "გამარჯობა", "Hallå", "Salam", "Tere", "Dia dhuit", "こんにちは", "Сайн уу", "Bongu", "Ahoj", "γεια", "Zdravo", "नमस्ते", "Habari", "Hallo", "ជំរាបសួរ", "مرحبًا", "ನಮಸ್ಕಾರ", "Салам", "Silav li wir", "سڵاو", "Kif inti", "Talofa", "Thobela", "हॅलो", "ሰላም", "Здраво", "ഹലോ", "ہیلو", "ꯍꯦꯜꯂꯣ", "Alô", "வணக்கம்", "Mhoro", "Moni", "Alo", "สวัสดี", "Salom", "Բարեւ"};
+
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.widget.ImageView;
+public final class fmf extends bpf {
+    public final byte H = 0;
+    public final Object I;
+
+    public fmf(uqf uqfVar, Context context, ehf ehfVar) {
+        super(context, ehfVar, 0);
+        this.I = uqfVar;
+    }
+
+    @Override
+    public final void a() {
+        byte b = this.H;
+        Object obj = this.I;
+        switch (b) {
+            case 0:
+                gmf gmfVar = (gmf) obj;
+                gmfVar.o = true;
+                setPaused(true);
+                setVisibility(8);
+                gmfVar.a.invalidate();
+                return;
+            default:
+                setPaused(true);
+                setVisibility(8);
+                ((uqf) obj).a.setVisibility(0);
+                return;
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        switch (this.H) {
+            case 1:
+                ImageView imageView = ((uqf) this.I).a;
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                if (this.n && imageView.getVisibility() == 0) {
+                    imageView.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                return;
+        }
+    }
+
+    public fmf(gmf gmfVar, Context context, cmf cmfVar) {
+        super(context, cmfVar, 2);
+        this.I = gmfVar;
+    }
 }

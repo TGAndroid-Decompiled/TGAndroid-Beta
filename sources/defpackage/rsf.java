@@ -1,55 +1,106 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class rsf extends c4 {
-    public static final Parcelable.Creator<rsf> CREATOR = new gsf((byte) 18);
-    public final boolean a;
-    public final long b;
-    public final long c;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class rsf {
+    public static final Rect h = new Rect();
+    public wn7 c;
+    public p77 d;
+    public final z65 a = new z65();
+    public final y65 b = new y65();
+    public final w37 e = new w37(new wte((byte) 24));
+    public final w37 f = new w37(new wte((byte) 25));
+    public final w37 g = new w37(new wte((byte) 26));
 
-    public rsf(long j, long j2, boolean z) {
-        this.a = z;
-        this.b = j;
-        this.c = j2;
+    public final int a(u65 u65Var) {
+        if (u65Var instanceof z65) {
+            return ((z65) u65Var).b;
+        }
+        if (u65Var instanceof y65) {
+            return ((Integer) this.f.E(((y65) u65Var).f)).intValue();
+        } else if (u65Var instanceof e75) {
+            return a(((e75) u65Var).a);
+        } else {
+            return 0;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final int b(u65 u65Var) {
+        if (u65Var instanceof z65) {
+            return ((z65) u65Var).b;
         }
-        if (obj instanceof rsf) {
-            rsf rsfVar = (rsf) obj;
-            if (this.a == rsfVar.a && this.b == rsfVar.b && this.c == rsfVar.c) {
-                return true;
+        if (u65Var instanceof y65) {
+            return ((Integer) this.g.E(((y65) u65Var).f)).intValue();
+        } else if (u65Var instanceof e75) {
+            return b(((e75) u65Var).a);
+        } else {
+            return 0;
+        }
+    }
+
+    public final u65 c(Drawable drawable) {
+        boolean z = drawable instanceof ColorDrawable;
+        z65 z65Var = this.a;
+        if (z) {
+            z65Var.a(((ColorDrawable) drawable).getColor());
+            return z65Var;
+        }
+        boolean z2 = drawable instanceof wn7;
+        x65 x65Var = y65.s;
+        y65 y65Var = this.b;
+        if (z2) {
+            wn7 wn7Var = (wn7) drawable;
+            if (wn7Var.s < 0) {
+                z65Var.a(-16777216);
+                return z65Var;
             }
+            y65Var.b(wn7Var.h);
+            if (this.c != wn7Var) {
+                this.c = wn7Var;
+                int i = zua.W;
+                this.d = new p77(wn7Var, (byte) 28);
+            }
+            x65 x65Var2 = this.d;
+            if (x65Var2 != null) {
+                x65Var = x65Var2;
+            }
+            y65Var.d = x65Var;
+            return y65Var;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
-        sb.append(this.a);
-        sb.append(",collectForDebugStartTimeMillis: ");
-        sb.append(this.b);
-        sb.append(",collectForDebugExpiryTimeMillis: ");
-        return qz6.q(sb, this.c, "]");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        g6h.q(parcel, 2, 8);
-        parcel.writeLong(this.c);
-        g6h.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        g6h.s(parcel, r);
+        boolean z3 = drawable instanceof BitmapDrawable;
+        w37 w37Var = this.e;
+        if (z3) {
+            y65Var.b((Bitmap) w37Var.E(((BitmapDrawable) drawable).getBitmap()));
+            y65Var.d = x65Var;
+            return y65Var;
+        } else if (drawable instanceof v92) {
+            return c(((v92) drawable).c(false));
+        } else {
+            if (drawable != null) {
+                Bitmap bitmap = y65Var.r;
+                if (bitmap != null && !bitmap.isRecycled() && y65Var.r.getWidth() == 120 && y65Var.r.getHeight() == 120) {
+                    y65Var.r.eraseColor(0);
+                } else {
+                    y65Var.r = Bitmap.createBitmap(120, 120, Bitmap.Config.ARGB_8888);
+                }
+                Canvas canvas = new Canvas(y65Var.r);
+                canvas.scale(1.0f, 1.3333334f);
+                Rect bounds = drawable.getBounds();
+                Rect rect = h;
+                rect.set(bounds);
+                drawable.setBounds(0, 0, 120, 160);
+                drawable.draw(canvas);
+                drawable.setBounds(rect);
+                y65Var.b(y65Var.r);
+                y65Var.r = null;
+                y65Var.b((Bitmap) w37Var.E(y65Var.f));
+                y65Var.d = x65Var;
+            }
+            return y65Var;
+        }
     }
 }

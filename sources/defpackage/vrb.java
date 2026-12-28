@@ -1,100 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class vrb extends FrameLayout implements hrd {
-    public final Paint a;
-    public final Paint b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final ua3 f;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class vrb extends TLObject {
+    public boolean contacts;
+    public boolean exclude_selected;
+    public boolean existing_chats;
+    public int flags;
+    public boolean new_chats;
+    public boolean non_contacts;
+    public ArrayList<Long> users = new ArrayList<>();
+    public ArrayList<Long> exclude_users = new ArrayList<>();
 
-    public vrb(Context context, ua3 ua3Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.f = ua3Var;
-        paint.setColor(ord.u0(ord.k7, ua3Var));
-        paint2.setColor(-1);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        sw2.q(14.0f, 1, 2131744118, textView, null);
-        textView.setTextColor(-1);
-        addView(textView, tzg.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 8.0f);
-        textView2.setTextColor(ord.q1(0.5f, -1));
-        textView2.setVisibility(8);
-        textView2.setTranslationY(an.M(9.0f));
-        addView(textView2, tzg.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.e = textView3;
-        textView3.setPadding(an.M(13.0f), 0, an.M(13.0f), 0);
-        int M = an.M(16.0f);
-        textView3.setBackground(ord.h0(M, M, M, M, 536870911, 956301311, 956301311));
-        textView3.setTypeface(an.o());
-        kl4.u(14.0f, 2131743392, 1, textView3, null);
-        textView3.setTextColor(-1);
-        textView3.setGravity(17);
-        addView(textView3, tzg.d(-2, 32.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+    @Override
+    public final String getName() {
+        return "businessBotRecipients";
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float M = an.M(23.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawCircle(M, height, an.M(10.0f), this.a);
-        RectF rectF = an.P;
-        rectF.set(M - an.M(1.0f), height - an.O(4.6f), an.M(1.0f) + M, an.O(1.6f) + height);
-        Paint paint = this.b;
-        canvas.drawRoundRect(rectF, an.M(3.0f), an.M(3.0f), paint);
-        rectF.set(M - an.M(1.0f), an.O(2.6f) + height, M + an.M(1.0f), an.O(4.6f) + height);
-        canvas.drawRoundRect(rectF, an.M(3.0f), an.M(3.0f), paint);
-    }
-
-    public void set(TLRPC.TL_error tL_error) {
-        TextView textView = this.c;
-        TextView textView2 = this.d;
-        if (tL_error != null && !TextUtils.isEmpty(tL_error.text)) {
-            textView.setTranslationY(-an.O(5.33f));
-            textView2.setText(tL_error.text);
-            textView2.setVisibility(0);
-            return;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.existing_chats = TLObject.hasFlag(readInt32, 1);
+        this.new_chats = TLObject.hasFlag(this.flags, 2);
+        this.contacts = TLObject.hasFlag(this.flags, 4);
+        this.non_contacts = TLObject.hasFlag(this.flags, 8);
+        this.exclude_selected = TLObject.hasFlag(this.flags, 32);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.users = Vector.deserializeLong(inputSerializedData, z);
         }
-        textView.setTranslationY(0.0f);
-        textView2.setVisibility(8);
-    }
-
-    @Override
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        this.e.setOnClickListener(onClickListener);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(ord.u0(ord.k7, this.f));
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.exclude_users = Vector.deserializeLong(inputSerializedData, z);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1198722189);
+        int flag = TLObject.setFlag(this.flags, 1, this.existing_chats);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.new_chats);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.contacts);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.non_contacts);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.exclude_selected);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            Vector.serializeLong(outputSerializedData, this.users);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            Vector.serializeLong(outputSerializedData, this.exclude_users);
+        }
     }
 }

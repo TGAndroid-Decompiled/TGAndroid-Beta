@@ -1,37 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class qod extends pj6 {
-    public final byte P;
-    public final rod Q;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class qod extends TLMethod {
+    public String first_name;
+    private int flags;
+    public String last_name;
+    public boolean no_joined_notifications;
 
-    public qod(rod rodVar, Context context, krd krdVar, byte b) {
-        super(context, krdVar);
-        this.P = b;
-        this.Q = rodVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return i5d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final int c() {
-        byte b = this.P;
-        rod rodVar = this.Q;
-        switch (b) {
-            case 0:
-                return rodVar.a(super.c());
-            default:
-                return rodVar.a(super.c());
-        }
+    public final String getName() {
+        return "auth.firebasePnvSignUp";
     }
 
     @Override
-    public final int d(int i) {
-        byte b = this.P;
-        rod rodVar = this.Q;
-        switch (b) {
-            case 0:
-                return rodVar.a(i);
-            default:
-                return rodVar.a(i);
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2017422166);
+        int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.first_name);
+        outputSerializedData.writeString(this.last_name);
     }
 }

@@ -1,63 +1,72 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public abstract class ao2 extends Drawable {
-    public final Paint a;
-    public long b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public int f;
-    public int g;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.q;
+public final class ao2 extends EditTextBoldCursor {
+    public final byte Q1;
+    public final int R1;
+    public final q S1;
 
-    public ao2(float f) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = new RectF();
-        this.g = 255;
-        paint.setColor(-1);
-        paint.setStrokeWidth(an.M(f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        this.f = an.M(8.0f);
-    }
-
-    public int a() {
-        return ord.v0(null, ord.Zf, false);
+    public ao2(q qVar, Context context, int i, byte b) {
+        super(context);
+        this.Q1 = b;
+        this.S1 = qVar;
+        this.R1 = i;
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ao2.draw(android.graphics.Canvas):void");
+    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
+        switch (this.Q1) {
+            case 1:
+                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
+                rect.bottom = nm.M(40.0f) + rect.bottom;
+                return globalVisibleRect;
+            default:
+                return super.getGlobalVisibleRect(rect, point);
+        }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return an.M(24.0f);
+    public final void invalidate() {
+        switch (this.Q1) {
+            case 1:
+                super.invalidate();
+                this.S1.I[this.R1 - 1].invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return an.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public ao2() {
-        this(2.0f);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.Q1) {
+            case 0:
+                EditTextBoldCursor[] editTextBoldCursorArr = this.S1.I;
+                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
+                    int i = this.R1 + 1;
+                    if (editTextBoldCursorArr[i].isFocused()) {
+                        nm.J3(editTextBoldCursorArr[i]);
+                    } else {
+                        editTextBoldCursorArr[i].requestFocus();
+                    }
+                }
+                return false;
+            default:
+                if (getAlpha() != 1.0f) {
+                    return false;
+                }
+                if (!isFocused()) {
+                    requestFocus();
+                    return false;
+                }
+                nm.J3(this);
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

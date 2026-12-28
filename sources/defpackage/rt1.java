@@ -1,63 +1,63 @@
 package defpackage;
-public final class rt1 extends ye2 {
-    public Runnable W;
-    public final rx1 X;
 
-    public rt1(rx1 rx1Var, rx1 rx1Var2, pt1 pt1Var, krd krdVar) {
-        super(rx1Var2, pt1Var, krdVar);
-        this.X = rx1Var;
+import java.util.ArrayList;
+public final class rt1 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
+
+    public rt1(sy6 sy6Var, int i, boolean z, d8f d8fVar) {
+        this.a = (byte) 8;
+        this.d = sy6Var;
+        this.c = i;
+        this.b = z;
+        this.e = d8fVar;
     }
 
     @Override
-    public final void F() {
-        rx1 rx1Var = this.X;
-        if (rx1Var.qa == -1) {
-            rx1Var.qa = rx1Var.getNotificationCenter().p(rx1.ee, rx1Var.qa, false);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rt1.run():void");
     }
 
-    @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            an.r(runnable);
-            this.W = null;
-        }
-        qt1 qt1Var = new qt1(this, (byte) 0);
-        this.W = qt1Var;
-        an.h3(qt1Var);
+    public rt1(fj2 fj2Var, boolean z, ArrayList arrayList, int i) {
+        this.a = (byte) 0;
+        this.d = fj2Var;
+        this.b = z;
+        this.e = arrayList;
+        this.c = i;
     }
 
-    @Override
-    public final void W() {
-        rx1 rx1Var = this.X;
-        rx1Var.qa = rx1Var.getNotificationCenter().p(rx1.ee, rx1Var.qa, false);
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            an.r(runnable);
-            this.W = null;
-        }
-        if (a41.a) {
-            mk4.b("chatItemAnimator disable notifications");
-        }
-        o1 o1Var = rx1Var.e0.getAdjustPanLayoutHelper().h;
-        an.r(o1Var);
-        o1Var.run();
-        zz1 zz1Var = rx1Var.e0.P4;
-        an.r(zz1Var);
-        zz1Var.run();
+    public rt1(nva nvaVar, boolean z, int i, od2 od2Var) {
+        this.a = (byte) 10;
+        this.d = nvaVar;
+        this.b = z;
+        this.c = i;
+        this.e = od2Var;
     }
 
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            an.r(runnable);
-        }
-        qt1 qt1Var = new qt1(this, (byte) 1);
-        this.W = qt1Var;
-        an.h3(qt1Var);
+    public rt1(Object obj, int i, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.e = obj2;
+        this.b = z;
+    }
+
+    public rt1(Object obj, Object obj2, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = i;
+        this.b = z;
+    }
+
+    public rt1(Object obj, Object obj2, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = i;
     }
 }

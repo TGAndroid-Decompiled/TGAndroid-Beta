@@ -1,55 +1,40 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class bx2 extends pw2 {
-    public final String d;
-    public final int e;
-    public volatile String f;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+public final class bx2 implements Runnable {
+    public final byte a;
+    public final hx2 b;
+    public final HashMap c;
+    public final HashMap d;
 
-    public bx2(int i, String str, String str2) {
-        super(str);
-        this.d = str2;
-        this.e = i;
-        this.f = str2;
+    public bx2(hx2 hx2Var, HashMap hashMap, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = hx2Var;
+        this.c = hashMap;
+        this.d = hashMap2;
     }
 
     @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonString)) {
-            return false;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                hx2 hx2Var = this.b;
+                Utilities.e.b(new bx2(hx2Var, this.c, this.d, (byte) 1));
+                if (!hx2Var.e) {
+                    hx2Var.e = true;
+                    xl7 messagesStorage = hx2Var.getMessagesStorage();
+                    messagesStorage.a.b(new tk7(messagesStorage, false, (byte) 0));
+                    return;
+                }
+                return;
+            default:
+                hx2 hx2Var2 = this.b;
+                HashMap hashMap = this.c;
+                HashMap hashMap2 = this.d;
+                hx2Var2.o0 = hashMap;
+                hx2Var2.p0 = hashMap2;
+                return;
         }
-        String str = ((TLRPC.TL_jsonString) jSONValue).value;
-        if (TextUtils.equals(str, this.f)) {
-            return false;
-        }
-        this.f = str;
-        editor.putString(e(), str);
-        return true;
-    }
-
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2 && !TextUtils.equals(this.f, this.d)) {
-            this.f = this.d;
-            editor.remove(e());
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getString(e(), this.d);
-        } catch (ClassCastException e) {
-            mk4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
     }
 }

@@ -1,24 +1,17 @@
 package defpackage;
+public final class ryg implements mz7 {
+    public static final ryg a = new Object();
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ryg extends c4 {
-    public static final Parcelable.Creator<ryg> CREATOR = new ltg((byte) 17);
-    public Bundle a;
-    public ig4[] b;
-    public int c;
-    public px2 d;
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.b(parcel, 1, this.a);
-        g6h.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        g6h.k(parcel, 4, this.d, i);
-        g6h.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

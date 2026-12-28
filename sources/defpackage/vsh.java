@@ -1,29 +1,17 @@
 package defpackage;
-public final class vsh {
-    public static final vsh e = new vsh(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
+public final class vsh implements mz7 {
+    public static final vsh a = new Object();
 
-    public vsh(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        if (obj == null || !(obj instanceof vsh)) {
-            return false;
-        }
-        vsh vshVar = (vsh) obj;
-        return true;
-    }
-
-    public final int hashCode() {
-        return 506991;
+        throw new ClassCastException();
     }
 }

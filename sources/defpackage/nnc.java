@@ -1,26 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class nnc extends mnc {
-    public ArrayList<TLRPC.StickerSetCovered> sets;
+public final class nnc extends gnc {
+    public byte[] file_hash;
+    public String text;
+    public rnc type;
 
     @Override
     public final String getName() {
-        return "messages.stickerSetInstallResultArchive";
+        return "secureValueErrorSelfie";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.sets = Vector.deserialize(inputSerializedData, new fjc((byte) 7), z);
+        this.type = rnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.file_hash = inputSerializedData.readByteArray(z);
+        this.text = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(904138920);
-        Vector.serialize(outputSerializedData, this.sets);
+        outputSerializedData.writeInt32(-449327402);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.file_hash);
+        outputSerializedData.writeString(this.text);
     }
 }

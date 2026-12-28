@@ -1,14 +1,14 @@
 package defpackage;
-public final class yy3 {
-    public final int a;
-    public final boolean b;
-    public final byte[] c;
-    public final byte[] d;
+public interface yy3 {
+    void e(z68 z68Var);
 
-    public yy3(int i, boolean z, byte[] bArr, byte[] bArr2) {
-        this.a = i;
-        this.b = z;
-        this.c = bArr;
-        this.d = bArr2;
-    }
+    void g();
+
+    void h();
+
+    void i();
+
+    void j(int i, long j);
+
+    void k(yb4 yb4Var, o1f o1fVar);
 }

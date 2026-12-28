@@ -1,21 +1,8 @@
 package defpackage;
+public final class z10 {
+    public byte a;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class z10 extends FrameLayout {
-    public final float a;
-
-    public z10(Context context, float f) {
-        super(context);
-        this.a = f;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public z10() {
+        this.a = (byte) 3;
     }
 }

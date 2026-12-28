@@ -1,20 +1,25 @@
 package defpackage;
-public final class ui5 extends xq {
-    public final pl5 c;
 
-    public ui5(pl5 pl5Var) {
-        this.c = pl5Var;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+public final class ui5 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final FrameLayout a;
+    public final wi5 b;
+
+    public ui5(wi5 wi5Var, FrameLayout frameLayout) {
+        this.b = wi5Var;
+        this.a = frameLayout;
     }
 
     @Override
-    public final int i(int i) {
-        int size = this.c.f4.e.size();
-        if (size > 1 && size != 2) {
-            if (size != 3 || i == 0 || i == 1) {
-                return 3;
-            }
-            return 6;
+    public final void onGlobalLayout() {
+        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        wi5 wi5Var = this.b;
+        cj1 cj1Var = wi5Var.D0;
+        if (cj1Var == null) {
+            cj1Var = (cj1) wi5Var.K0(wi5Var.d0);
+            wi5Var.D0 = cj1Var;
         }
-        return 6;
+        cj1Var.f.setOnClickListener(new s35(this, (byte) 9));
     }
 }

@@ -1,44 +1,39 @@
 package defpackage;
-public final class rme {
-    public static final rme d = new rme(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
+public final class rme implements f1a {
+    public final f1a a;
+    public final long b;
 
-    static {
-        String str = ghe.a;
-        e = "0";
-        f = "1";
-        g = "3";
+    public rme(f1a f1aVar, long j) {
+        this.a = f1aVar;
+        this.b = j;
     }
 
-    public rme(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
+    @Override
+    public final int a() {
+        return this.a.a();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final boolean d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final void e() {
+        this.a.e();
+    }
+
+    @Override
+    public final int o(long j) {
+        return this.a.o(j - this.b);
+    }
+
+    @Override
+    public final int p(dy3 dy3Var, wb3 wb3Var, int i) {
+        int p = this.a.p(dy3Var, wb3Var, i);
+        if (p == -4) {
+            wb3Var.e += this.b;
         }
-        if (obj instanceof rme) {
-            rme rmeVar = (rme) obj;
-            if (this.a == rmeVar.a && this.b == rmeVar.b && this.c == rmeVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((217 + this.a) * 31) + this.b) * 31);
-    }
-
-    public rme(int i, int i2) {
-        this(1.0f, i, i2);
+        return p;
     }
 }

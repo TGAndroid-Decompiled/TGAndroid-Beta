@@ -1,116 +1,58 @@
 package defpackage;
+public final class i3h extends oph {
+    private static final i3h zzl;
+    private static volatile eyh zzm;
+    private int zzc;
+    private boolean zze;
+    private int zzf;
+    private long zzg;
+    private long zzh;
+    private long zzi;
+    private boolean zzk;
+    private String zzd = "";
+    private String zzj = "";
 
-import android.graphics.Bitmap;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
-public abstract class i3h {
-    public static String a(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        String b;
-        do {
-            b = b(bufferedInputStream, arrayList);
-            if (b == null) {
-                po6.o("Unexpected EOF in header");
-                return null;
-            }
-        } while (b.startsWith("#"));
-        return b;
+    static {
+        i3h i3hVar = new i3h();
+        zzl = i3hVar;
+        oph.g(i3h.class, i3hVar);
     }
 
-    public static java.lang.String b(java.io.BufferedInputStream r5, java.util.ArrayList r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i3h.b(java.io.BufferedInputStream, java.util.ArrayList):java.lang.String");
-    }
-
-    public static int c(String str, String str2) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            if (parseInt > 0) {
-                return parseInt;
-            }
-            throw new IOException("Invalid " + str2 + ": " + parseInt);
-        } catch (NumberFormatException e) {
-            throw new IOException(qz6.o("Invalid ", str2, ": ", str), e);
-        }
-    }
-
-    public static Bitmap d(GZIPInputStream gZIPInputStream, ArrayList arrayList) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(gZIPInputStream);
-        String b = b(bufferedInputStream, arrayList);
-        if ("P5".equals(b)) {
-            int c = c(a(bufferedInputStream, arrayList), "width");
-            int c2 = c(a(bufferedInputStream, arrayList), "height");
-            int c3 = c(a(bufferedInputStream, arrayList), "maxval");
-            if (c3 == 255) {
-                Bitmap createBitmap = Bitmap.createBitmap(c, c2, Bitmap.Config.ALPHA_8);
-                int rowBytes = createBitmap.getRowBytes();
-                byte[] bArr = new byte[rowBytes * c2];
-                ByteBuffer wrap = ByteBuffer.wrap(bArr);
-                byte[] bArr2 = new byte[c];
-                int i = 0;
-                for (int i2 = 0; i2 < c2; i2++) {
-                    int i3 = 0;
-                    while (i3 < c) {
-                        int read = bufferedInputStream.read(bArr2, i3, c - i3);
-                        if (read >= 0) {
-                            i3 += read;
-                        } else {
-                            po6.o("Unexpected EOF");
-                            return null;
+    @Override
+    public final Object d(int i) {
+        eyh eyhVar;
+        switch (p4h.a[i - 1]) {
+            case 1:
+                return new i3h();
+            case 2:
+                return new kph(zzl);
+            case 3:
+                return new tyh(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဌ\u0002\u0004ဂ\u0003\u0005ဂ\u0004\u0006ဂ\u0005\u0007ဈ\u0006\bဇ\u0007", new Object[]{"zzc", "zzd", "zze", "zzf", f5h.b, "zzg", "zzh", "zzi", "zzj", "zzk"});
+            case 4:
+                return zzl;
+            case 5:
+                eyh eyhVar2 = zzm;
+                if (eyhVar2 == null) {
+                    synchronized (i3h.class) {
+                        eyh eyhVar3 = zzm;
+                        eyhVar = eyhVar3;
+                        if (eyhVar3 == null) {
+                            ?? obj = new Object();
+                            zzm = obj;
+                            eyhVar = obj;
                         }
                     }
-                    System.arraycopy(bArr2, 0, bArr, i, c);
-                    i += rowBytes;
+                    return eyhVar;
                 }
-                createBitmap.copyPixelsFromBuffer(wrap);
-                return createBitmap;
-            }
-            po6.o(ayb.i(c3, "Only 8-bit PGM supported (maxval=255), got: "));
-            return null;
+                return eyhVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                i1g.a();
+                break;
         }
-        po6.o(w50.i("Not a binary PGM (P5), got: ", b));
         return null;
-    }
-
-    public static void e(Bitmap bitmap, GZIPOutputStream gZIPOutputStream, List list) {
-        String replace;
-        if (bitmap.getConfig() == Bitmap.Config.ALPHA_8) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            gZIPOutputStream.write("P5\n".getBytes(StandardCharsets.US_ASCII));
-            if (list != null && !list.isEmpty()) {
-                Iterator it = list.iterator();
-                while (it.hasNext()) {
-                    String str = (String) it.next();
-                    if (str == null) {
-                        replace = "";
-                    } else {
-                        replace = str.replace('\r', ' ').replace('\n', ' ');
-                    }
-                    gZIPOutputStream.write(qz6.n("#", replace, "\n").getBytes(StandardCharsets.US_ASCII));
-                }
-            }
-            Charset charset = StandardCharsets.US_ASCII;
-            gZIPOutputStream.write((width + " " + height + "\n").getBytes(charset));
-            gZIPOutputStream.write("255\n".getBytes(charset));
-            int rowBytes = bitmap.getRowBytes();
-            byte[] bArr = new byte[rowBytes * height];
-            bitmap.copyPixelsToBuffer(ByteBuffer.wrap(bArr));
-            int i = 0;
-            int i2 = 0;
-            while (i < height) {
-                gZIPOutputStream.write(bArr, i2, width);
-                i++;
-                i2 += rowBytes;
-            }
-            return;
-        }
-        po6.j("Only Bitmap.Config.ALPHA_8 is supported");
     }
 }

@@ -1,28 +1,37 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-public interface kn2 {
-    boolean G(float f, float f2);
+public final class kn2 extends c3f {
+    public static final int b = 0;
 
-    boolean I(View view, float f, float f2);
+    static {
+        c3f.h(new c3f());
+    }
 
-    void K(View view, float f, float f2);
+    @Override
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        view.requestLayout();
+    }
 
-    boolean Q();
+    @Override
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        ln2 ln2Var = new ln2(context, wieVar, (byte) 0);
+        ln2Var.setIsSingleCell(true);
+        ln2Var.setViewType(35);
+        return ln2Var;
+    }
 
-    void c(View view, float f, float f2);
+    @Override
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        if (d3fVar.d == d3fVar2.d) {
+            return true;
+        }
+        return false;
+    }
 
-    void g(float f, float f2);
-
-    long getLongPressDuration();
-
-    void h(View view, float f, float f2);
-
-    void p(float f, float f2);
-
-    boolean q();
-
-    void u();
-
-    void w();
+    @Override
+    public final boolean f() {
+        return false;
+    }
 }

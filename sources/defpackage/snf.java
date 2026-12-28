@@ -1,5 +1,13 @@
 package defpackage;
-public abstract class snf {
-    public static final String[] a = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
-    public static long b = 1;
+
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class snf extends CharacterStyle implements UpdateAppearance {
+    public int a;
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(this.a);
+    }
 }

@@ -1,48 +1,29 @@
 package defpackage;
-public final class n73 implements Runnable {
-    public final byte a;
-    public final o73 b;
-    public final n53 c;
 
-    public n73(o73 o73Var, n53 n53Var, byte b) {
-        this.a = b;
-        this.b = o73Var;
-        this.c = n53Var;
+import android.os.StrictMode;
+import java.util.Locale;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicLong;
+public final class n73 implements ThreadFactory {
+    public static final ThreadFactory e = Executors.defaultThreadFactory();
+    public final AtomicLong a = new AtomicLong();
+    public final String b;
+    public final byte c;
+    public final StrictMode.ThreadPolicy d;
+
+    public n73(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
+        this.b = str;
+        this.c = i;
+        this.d = threadPolicy;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        n53 n53Var = this.c;
-        o73 o73Var = this.b;
-        switch (b) {
-            case 0:
-                a73 a73Var = o73Var.f;
-                if (a73Var != null) {
-                    a73Var.v(n53Var);
-                    return;
-                } else {
-                    i46.f("callback");
-                    throw null;
-                }
-            case 1:
-                a73 a73Var2 = o73Var.f;
-                if (a73Var2 != null) {
-                    a73Var2.v(n53Var);
-                    return;
-                } else {
-                    i46.f("callback");
-                    throw null;
-                }
-            default:
-                a73 a73Var3 = o73Var.f;
-                if (a73Var3 != null) {
-                    a73Var3.v(n53Var);
-                    return;
-                } else {
-                    i46.f("callback");
-                    throw null;
-                }
-        }
+    public final Thread newThread(Runnable runnable) {
+        Thread newThread = e.newThread(new yw2(this, runnable, (byte) 24));
+        Locale locale = Locale.ROOT;
+        long andIncrement = this.a.getAndIncrement();
+        newThread.setName(this.b + " Thread #" + andIncrement);
+        return newThread;
     }
 }

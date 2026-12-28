@@ -1,73 +1,68 @@
 package defpackage;
 
-import android.content.Intent;
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class am implements Runnable {
+public final class am extends ClickableSpan {
     public final byte a;
-    public final Intent b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public am(Intent intent, byte b) {
-        this.a = b;
-        this.b = intent;
+    public am(ze[] zeVarArr, Context context, String str) {
+        this.a = (byte) 2;
+        this.b = zeVarArr;
+        this.d = context;
+        this.c = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Intent intent = this.b;
-        switch (b) {
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                try {
-                    int i = mfe.w0;
-                    a.v();
-                    if (!an.r2(false) && !pxa.A) {
-                        String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
-                        if (!TextUtils.isEmpty(stringExtra)) {
-                            String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
-                            long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            TLRPC.User b2 = kq7.w1(i).b2(Long.valueOf(parseLong));
-                            if (b2 == null && (b2 = at7.b0(i).k0(parseLong)) != null) {
-                                kq7.w1(i).p4(b2, true, false);
-                            }
-                            if (b2 != null) {
-                                b03.r(i);
-                                if (stringExtra2 != null) {
-                                    Utilities.h.b(new hz2(stringExtra2, (byte) 0));
-                                }
-                                wpa.B(i).q0(upa.b(stringExtra, b2.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
+                wj0 wj0Var = (wj0) this.b;
+                if (wj0Var != null) {
+                    wj0Var.run();
                 }
+                e21.u(a.b, (String) this.c);
+                return;
             case 1:
-                a.b.sendBroadcast(intent);
+                ((kp5) this.b).a((my) this.c, (qge) this.d);
                 return;
-            case 2:
-                a.b.sendBroadcast(intent);
-                return;
-            case 3:
-                a.b.sendBroadcast(intent);
-                return;
-            case 4:
-                try {
-                    a.b.sendBroadcast(intent);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
             default:
-                a.b.sendBroadcast(intent);
+                ze zeVar = ((ze[]) this.b)[0];
+                if (zeVar != null) {
+                    zeVar.dismiss();
+                }
+                e21.u((Context) this.d, "https://t.me/" + ((String) this.c));
                 return;
         }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setColor(aje.u0(aje.Rc, (wie) this.d));
+                textPaint.setUnderlineText(false);
+                return;
+            case 1:
+            default:
+                super.updateDrawState(textPaint);
+                return;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+        }
+    }
+
+    public am(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

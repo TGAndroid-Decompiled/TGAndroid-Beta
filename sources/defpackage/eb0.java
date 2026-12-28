@@ -1,48 +1,62 @@
 package defpackage;
+public final class eb0 extends j13 {
+    public final long a;
+    public final String b;
+    public final String c;
+    public final long d;
+    public final int e;
 
-import java.util.List;
-public final class eb0 {
-    public String a;
-    public String b;
-    public String c;
-    public long d;
-    public Long e;
-    public boolean f;
-    public gb0 g;
-    public fc0 h;
-    public ec0 i;
-    public jb0 j;
-    public List k;
-    public int l;
-    public byte m;
+    public eb0(String str, int i, String str2, long j, long j2) {
+        this.a = j;
+        this.b = str;
+        this.c = str2;
+        this.d = j2;
+        this.e = i;
+    }
 
-    public final fb0 a() {
-        String str;
-        String str2;
-        gb0 gb0Var;
-        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (gb0Var = this.g) != null) {
-            return new fb0(str, str2, this.c, this.d, this.e, this.f, gb0Var, this.h, this.i, this.j, this.k, this.l);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" generator");
+        if (obj instanceof j13) {
+            eb0 eb0Var = (eb0) ((j13) obj);
+            if (this.a == eb0Var.a && this.b.equals(eb0Var.b)) {
+                String str = eb0Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.d == eb0Var.d && this.e == eb0Var.e) {
+                        return true;
+                    }
+                }
+            }
         }
-        if (this.b == null) {
-            sb.append(" identifier");
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        long j = this.a;
+        int hashCode2 = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
         }
-        if ((this.m & 1) == 0) {
-            sb.append(" startedAt");
-        }
-        if ((this.m & 2) == 0) {
-            sb.append(" crashed");
-        }
-        if (this.g == null) {
-            sb.append(" app");
-        }
-        if ((this.m & 4) == 0) {
-            sb.append(" generatorType");
-        }
-        dld.b(sw2.o("Missing required properties:", sb));
-        return null;
+        long j2 = this.d;
+        return ((((hashCode2 ^ hashCode) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Frame{pc=");
+        sb.append(this.a);
+        sb.append(", symbol=");
+        sb.append(this.b);
+        sb.append(", file=");
+        sb.append(this.c);
+        sb.append(", offset=");
+        sb.append(this.d);
+        sb.append(", importance=");
+        return emb.k(sb, this.e, "}");
     }
 }

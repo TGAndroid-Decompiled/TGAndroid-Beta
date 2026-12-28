@@ -1,54 +1,247 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public final class iq extends zx5 {
-    public final String b;
-    public final String c;
-    public final short d;
-    public final byte[] e;
+import android.view.ActionMode;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.MotionEvent;
+import android.view.SearchEvent;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
+import java.util.ArrayList;
+import java.util.List;
+public final class iq implements Window.Callback {
+    public final Window.Callback a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public final nq e;
 
-    public iq(int i, String str, String str2, byte[] bArr) {
-        super("APIC");
-        this.b = str;
-        this.c = str2;
-        this.d = i;
-        this.e = bArr;
+    public iq(nq nqVar, Window.Callback callback) {
+        this.e = nqVar;
+        if (callback != null) {
+            this.a = callback;
+        } else {
+            ji6.l("Window callback may not be null");
+            throw null;
+        }
+    }
+
+    public final void a(Window.Callback callback) {
+        try {
+            this.b = true;
+            callback.onContentChanged();
+        } finally {
+            this.b = false;
+        }
+    }
+
+    public final boolean b(int i, Menu menu) {
+        return this.a.onMenuOpened(i, menu);
+    }
+
+    public final void c(int i, Menu menu) {
+        this.a.onPanelClosed(i, menu);
+    }
+
+    public final void d(List list, Menu menu, int i) {
+        gzf.a(this.a, list, menu, i);
     }
 
     @Override
-    public final void b(r67 r67Var) {
-        r67Var.a(this.d, this.e);
+    public final boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
+        return this.a.dispatchGenericMotionEvent(motionEvent);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && iq.class == obj.getClass()) {
-                iq iqVar = (iq) obj;
-                if (this.d == iqVar.d && this.b.equals(iqVar.b) && Objects.equals(this.c, iqVar.c) && Arrays.equals(this.e, iqVar.e)) {
-                    return true;
-                }
-                return false;
-            }
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        boolean z = this.c;
+        Window.Callback callback = this.a;
+        if (z) {
+            return callback.dispatchKeyEvent(keyEvent);
+        }
+        if (!this.e.i(keyEvent) && !callback.dispatchKeyEvent(keyEvent)) {
             return false;
         }
         return true;
     }
 
-    public final int hashCode() {
-        int i;
-        int k = sw2.k((527 + this.d) * 31, 31, this.b);
-        String str = this.c;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return Arrays.hashCode(this.e) + ((k + i) * 31);
+    @Override
+    public final boolean dispatchKeyShortcutEvent(android.view.KeyEvent r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iq.dispatchKeyShortcutEvent(android.view.KeyEvent):boolean");
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", description=" + this.c;
+    public final boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        return this.a.dispatchPopulateAccessibilityEvent(accessibilityEvent);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return this.a.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean dispatchTrackballEvent(MotionEvent motionEvent) {
+        return this.a.dispatchTrackballEvent(motionEvent);
+    }
+
+    @Override
+    public final void onActionModeFinished(ActionMode actionMode) {
+        this.a.onActionModeFinished(actionMode);
+    }
+
+    @Override
+    public final void onActionModeStarted(ActionMode actionMode) {
+        this.a.onActionModeStarted(actionMode);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        this.a.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onContentChanged() {
+        if (this.b) {
+            this.a.onContentChanged();
+        }
+    }
+
+    @Override
+    public final boolean onCreatePanelMenu(int i, Menu menu) {
+        if (i == 0 && !(menu instanceof j87)) {
+            return false;
+        }
+        return this.a.onCreatePanelMenu(i, menu);
+    }
+
+    @Override
+    public final View onCreatePanelView(int i) {
+        return this.a.onCreatePanelView(i);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.a.onDetachedFromWindow();
+    }
+
+    @Override
+    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
+        return this.a.onMenuItemSelected(i, menuItem);
+    }
+
+    @Override
+    public final boolean onMenuOpened(int i, Menu menu) {
+        kzf r;
+        b(i, menu);
+        if (i == 108 && (r = this.e.r()) != null) {
+            ArrayList arrayList = r.m;
+            if (true != r.l) {
+                r.l = true;
+                if (arrayList.size() > 0) {
+                    arrayList.get(0).getClass();
+                    wte.g();
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final void onPanelClosed(int i, Menu menu) {
+        if (this.d) {
+            this.a.onPanelClosed(i, menu);
+            return;
+        }
+        c(i, menu);
+        nq nqVar = this.e;
+        if (i == 108) {
+            kzf r = nqVar.r();
+            if (r != null) {
+                ArrayList arrayList = r.m;
+                if (r.l) {
+                    r.l = false;
+                    if (arrayList.size() > 0) {
+                        arrayList.get(0).getClass();
+                        wte.g();
+                    }
+                }
+            }
+        } else if (i == 0) {
+            mq q = nqVar.q(i);
+            if (q.m) {
+                nqVar.h(q, false);
+            }
+        }
+    }
+
+    @Override
+    public final void onPointerCaptureChanged(boolean z) {
+        hzf.a(this.a, z);
+    }
+
+    @Override
+    public final boolean onPreparePanel(int i, View view, Menu menu) {
+        j87 j87Var;
+        if (menu instanceof j87) {
+            j87Var = (j87) menu;
+        } else {
+            j87Var = null;
+        }
+        if (i == 0 && j87Var == null) {
+            return false;
+        }
+        if (j87Var != null) {
+            j87Var.x = true;
+        }
+        boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
+        if (j87Var != null) {
+            j87Var.x = false;
+        }
+        return onPreparePanel;
+    }
+
+    @Override
+    public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
+        j87 j87Var = this.e.q(0).h;
+        if (j87Var != null) {
+            d(list, j87Var, i);
+        } else {
+            d(list, menu, i);
+        }
+    }
+
+    @Override
+    public final boolean onSearchRequested(SearchEvent searchEvent) {
+        return fzf.a(this.a, searchEvent);
+    }
+
+    @Override
+    public final void onWindowAttributesChanged(WindowManager.LayoutParams layoutParams) {
+        this.a.onWindowAttributesChanged(layoutParams);
+    }
+
+    @Override
+    public final void onWindowFocusChanged(boolean z) {
+        this.a.onWindowFocusChanged(z);
+    }
+
+    @Override
+    public final android.view.ActionMode onWindowStartingActionMode(android.view.ActionMode.Callback r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iq.onWindowStartingActionMode(android.view.ActionMode$Callback, int):android.view.ActionMode");
+    }
+
+    @Override
+    public final boolean onSearchRequested() {
+        return this.a.onSearchRequested();
+    }
+
+    @Override
+    public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
+        return null;
     }
 }

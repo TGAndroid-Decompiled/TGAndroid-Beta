@@ -1,84 +1,66 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class vc0 extends hr6 {
-    public final long a;
-    public final long b;
-    public final ra0 c;
-    public final Integer d;
-    public final String e;
-    public final ArrayList f;
+import android.util.Base64;
+import java.util.Arrays;
+public final class vc0 {
+    public final String a;
+    public final byte[] b;
+    public final dv8 c;
 
-    public vc0(long j, long j2, ra0 ra0Var, Integer num, String str, ArrayList arrayList) {
-        dg9 dg9Var = dg9.a;
-        this.a = j;
-        this.b = j2;
-        this.c = ra0Var;
-        this.d = num;
-        this.e = str;
-        this.f = arrayList;
+    public vc0(String str, byte[] bArr, dv8 dv8Var) {
+        this.a = str;
+        this.b = bArr;
+        this.c = dv8Var;
+    }
+
+    public static w37 a() {
+        w37 w37Var = new w37((byte) 8);
+        w37Var.d = dv8.a;
+        return w37Var;
+    }
+
+    public final vc0 b(dv8 dv8Var) {
+        w37 a = a();
+        a.g0(this.a);
+        if (dv8Var != null) {
+            a.d = dv8Var;
+            a.c = this.b;
+            return a.u();
+        }
+        i1g.h("Null priority");
+        return null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof hr6) {
-                vc0 vc0Var = (vc0) ((hr6) obj);
-                if (this.a == vc0Var.a && this.b == vc0Var.b && this.c.equals(vc0Var.c)) {
-                    Integer num = vc0Var.d;
-                    Integer num2 = this.d;
-                    if (num2 == null) {
-                        if (num != null) {
-                            return false;
-                        }
-                    } else if (!num2.equals(num)) {
-                        return false;
-                    }
-                    String str = vc0Var.e;
-                    String str2 = this.e;
-                    if (str2 == null) {
-                        if (str != null) {
-                            return false;
-                        }
-                    } else if (!str2.equals(str)) {
-                        return false;
-                    }
-                    if (this.f.equals(vc0Var.f)) {
-                        Object obj2 = dg9.a;
-                        if (obj2.equals(obj2)) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof vc0) {
+            vc0 vc0Var = (vc0) obj;
+            if (this.a.equals(vc0Var.a) && Arrays.equals(this.b, vc0Var.b) && this.c.equals(vc0Var.c)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode2 = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        int i = 0;
-        Integer num = this.d;
-        if (num == null) {
-            hashCode = 0;
-        } else {
-            hashCode = num.hashCode();
-        }
-        int i2 = (hashCode2 ^ hashCode) * 1000003;
-        String str = this.e;
-        if (str != null) {
-            i = str.hashCode();
-        }
-        return ((((i2 ^ i) * 1000003) ^ this.f.hashCode()) * 1000003) ^ dg9.a.hashCode();
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b)) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + dg9.a + "}";
+        String encodeToString;
+        byte[] bArr = this.b;
+        if (bArr == null) {
+            encodeToString = "";
+        } else {
+            encodeToString = Base64.encodeToString(bArr, 2);
+        }
+        StringBuilder sb = new StringBuilder("TransportContext(");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.c);
+        sb.append(", ");
+        return h50.k(sb, encodeToString, ")");
     }
 }

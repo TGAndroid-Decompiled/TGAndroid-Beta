@@ -1,66 +1,15 @@
 package defpackage;
+public final class uf8 implements tr7, ok {
+    public final zf8 a;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class uf8 extends Drawable implements Drawable.Callback {
-    public final eo0 a;
-    public final RectF b = new RectF();
-    public int c = 255;
-
-    public uf8(eo0 eo0Var) {
-        this.a = eo0Var;
-        eo0Var.setCallback(this);
+    public uf8(zf8 zf8Var) {
+        this.a = zf8Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        this.a.draw(canvas);
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
-        float f = this.c / 255.0f;
-        ug9.c(canvas, rectF, min, f);
-        ug9.a(min, f, 0, canvas, rectF);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.c = i;
-        this.a.setAlpha(i);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.getClass();
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    public final void C(int i, int i2, boolean z) {
+        zf8 zf8Var = this.a;
+        zf8Var.D1.R0(zf8Var.G1, z, i, 0L);
+        zf8Var.dismiss();
     }
 }

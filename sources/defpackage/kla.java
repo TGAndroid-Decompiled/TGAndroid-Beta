@@ -1,81 +1,32 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-public final class kla implements GestureDetector.OnGestureListener {
-    public final fma a;
+import android.view.View;
+public final class kla implements fw3 {
+    public final byte a;
+    public final int[] b;
+    public final uv7 c;
+    public final View d;
 
-    public kla(fma fmaVar) {
-        this.a = fmaVar;
+    public kla(uv7 uv7Var, View view, int[] iArr, byte b) {
+        this.a = b;
+        this.c = uv7Var;
+        this.d = view;
+        this.b = iArr;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        fma fmaVar = this.a;
-        fmaVar.d.abortAnimation();
-        ValueAnimator valueAnimator = fmaVar.Q;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            fmaVar.Q.cancel();
-            fmaVar.Q = null;
+    public final void a(xxa xxaVar, float f, float f2) {
+        byte b = this.a;
+        int[] iArr = this.b;
+        View view = this.d;
+        uv7 uv7Var = this.c;
+        switch (b) {
+            case 0:
+                ((rma) uv7Var).G0((uma) view, iArr, f / 1000.0f);
+                return;
+            default:
+                ((zla) uv7Var).d.G0(view, iArr, f / 1000.0f);
+                return;
         }
-        fmaVar.P = false;
-        fmaVar.S.x = false;
-        return true;
-    }
-
-    @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        fma fmaVar = this.a;
-        fmaVar.d.fling((int) fmaVar.e, 0, (int) (-f), 0, (int) fmaVar.f, (int) fmaVar.h, 0, 0);
-        fmaVar.invalidate();
-        return false;
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        fma fmaVar = this.a;
-        float f3 = fmaVar.e + f;
-        fmaVar.e = f3;
-        float f4 = fmaVar.f;
-        if (f3 < f4) {
-            fmaVar.e = f4;
-            f3 = f4;
-        }
-        float f5 = fmaVar.h;
-        if (f3 > f5) {
-            fmaVar.e = f5;
-        }
-        fmaVar.invalidate();
-        return false;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        fma fmaVar = this.a;
-        ArrayList arrayList = fmaVar.K;
-        for (int i = 0; i < arrayList.size(); i++) {
-            lla llaVar = (lla) arrayList.get(i);
-            if (((lla) arrayList.get(i)).a.T0.contains(motionEvent.getX(), motionEvent.getY())) {
-                int i2 = fmaVar.O;
-                int i3 = llaVar.b;
-                if (i2 != i3) {
-                    fmaVar.c(i3, true, false);
-                } else {
-                    fmaVar.R.k(false);
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override
-    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

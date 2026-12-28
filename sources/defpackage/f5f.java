@@ -1,12 +1,19 @@
 package defpackage;
+public final class f5f extends c78 {
+    public final dv5 c;
 
-import java.util.HashMap;
-public final class f5f {
-    public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
+    public f5f(String str, oh9 oh9Var) {
+        super(str, null, false, 1);
+        this.c = dv5.q(oh9Var);
+    }
 
-    public f5f(int i) {
-        this.a = i;
+    @Override
+    public final String getMessage() {
+        String message = super.getMessage();
+        dv5 dv5Var = this.c;
+        if (dv5Var.isEmpty()) {
+            return message;
+        }
+        return message + "\nsniff failures: " + dv5Var;
     }
 }

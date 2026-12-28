@@ -1,20 +1,27 @@
 package defpackage;
-public final class rwd extends fca implements Runnable {
-    public final long f;
 
-    public rwd(long j, p13 p13Var) {
-        super(p13Var, p13Var.getContext());
-        this.f = j;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class rwd extends TLMethod {
+    public p5c peer;
+    public int top_msg_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return w9d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
+    public final String getName() {
+        return "messages.deleteTopicHistory";
     }
 
     @Override
-    public final void run() {
-        eqg.b(this.d);
-        i(new qwd("Timed out waiting for " + this.f + " ms", this));
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-763269360);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.top_msg_id);
     }
 }

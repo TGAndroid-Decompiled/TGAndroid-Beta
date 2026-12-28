@@ -1,53 +1,83 @@
 package defpackage;
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class gz1 implements nhe {
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class gz1 implements Runnable {
     public final byte a;
-    public final ChatActivityEnterView b;
-    public final long c;
+    public final long b;
+    public final int c;
+    public final Object d;
 
-    public gz1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = j;
+    public gz1(int i, long j, xa7 xa7Var) {
+        this.a = (byte) 4;
+        this.b = j;
+        this.c = i;
+        this.d = xa7Var;
+    }
+
+    private final void a() {
+        xa7 xa7Var = (xa7) this.d;
+        HashMap hashMap = gn8.d;
+        long j = this.b;
+        ArrayList arrayList = (ArrayList) hashMap.remove(Long.valueOf(j));
+        if (gn8.e.remove(Long.valueOf(j))) {
+            int i = this.c;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    gn8.b(i, xa7Var, (Runnable) obj);
+                }
+                return;
+            }
+            gn8.b(i, xa7Var, null);
+        }
+    }
+
+    private final void b() {
+        int i;
+        j5 j5Var = (j5) this.d;
+        vfa B = vfa.B(j5Var.a);
+        ArrayList arrayList = (ArrayList) B.a.get("group_" + this.b);
+        if (arrayList != null && !arrayList.isEmpty()) {
+            hfa hfaVar = (hfa) arrayList.get(0);
+            xa7 xa7Var = (xa7) h50.g(1, hfaVar.x);
+            hfaVar.G = xa7Var.j1();
+            xa7Var.k.params.put("final", "1");
+            rcd rcdVar = new rcd();
+            rcdVar.messages.add(xa7Var.k);
+            if (!hfaVar.I && !hfaVar.J) {
+                xl7 b0 = xl7.b0(j5Var.a);
+                long j = hfaVar.a;
+                if (this.c != 0) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                b0.m1(-2, 0, i, j, 0L, rcdVar, false);
+            }
+            B.s0(hfaVar, true);
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        long j = this.c;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                Boolean bool = (Boolean) obj4;
-                float f = ChatActivityEnterView.s9;
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                chatActivityEnterView.I1((r7c) obj);
-                if (chatActivityEnterView.d() && num.intValue() == 0) {
-                    dl.I(chatActivityEnterView.G3, j, new e02(chatActivityEnterView), chatActivityEnterView.N4);
-                    return;
-                } else {
-                    chatActivityEnterView.L1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
-                    return;
-                }
-            default:
-                Integer num3 = (Integer) obj2;
-                Integer num4 = (Integer) obj3;
-                Boolean bool2 = (Boolean) obj4;
-                float f2 = ChatActivityEnterView.s9;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                chatActivityEnterView2.I0.setText((CharSequence) obj);
-                if (chatActivityEnterView2.R2 != null) {
-                    chatActivityEnterView2.x0();
-                    return;
-                } else if (chatActivityEnterView2.d() && num3.intValue() == 0) {
-                    dl.I(chatActivityEnterView2.G3, j, new b02(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.N4);
-                    return;
-                } else {
-                    chatActivityEnterView2.L1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
-                    return;
-                }
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gz1.run():void");
+    }
+
+    public gz1(Object obj, int i, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.b = j;
+    }
+
+    public gz1(Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = i;
     }
 }

@@ -1,23 +1,26 @@
 package defpackage;
-
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
 public abstract class wdh {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = bxf.b;
-            }
-        } else if (collection instanceof uvf) {
-            obj = ((uvf) collection).s;
-        } else {
-            return false;
+    public static fz2 a(fz2 fz2Var, gz2 gz2Var) {
+        gz2Var.getClass();
+        if (uy5.a(fz2Var.getKey(), gz2Var)) {
+            return fz2Var;
         }
-        return comparator.equals(obj);
+        return null;
+    }
+
+    public static hz2 b(fz2 fz2Var, gz2 gz2Var) {
+        gz2Var.getClass();
+        if (uy5.a(fz2Var.getKey(), gz2Var)) {
+            return z54.a;
+        }
+        return fz2Var;
+    }
+
+    public static hz2 c(fz2 fz2Var, hz2 hz2Var) {
+        hz2Var.getClass();
+        if (hz2Var == z54.a) {
+            return fz2Var;
+        }
+        return (hz2) hz2Var.fold(fz2Var, new to2((byte) 1));
     }
 }

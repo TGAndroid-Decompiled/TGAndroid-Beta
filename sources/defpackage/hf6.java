@@ -1,30 +1,39 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Collections;
-import java.util.Set;
-public final class hf6 implements ke9 {
-    public volatile Set a;
-    public volatile Set b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.TextView;
+public final class hf6 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final float b;
+    public final if6 c;
 
-    public final synchronized void a() {
-        for (ke9 ke9Var : this.a) {
-            this.b.add(ke9Var.get());
-        }
-        this.a = null;
+    public hf6(if6 if6Var, float f, byte b) {
+        this.a = b;
+        this.c = if6Var;
+        this.b = f;
     }
 
     @Override
-    public final Object get() {
-        if (this.b == null) {
-            synchronized (this) {
-                if (this.b == null) {
-                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
-                    a();
-                }
-            }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        float f = this.b;
+        if6 if6Var = this.c;
+        switch (b) {
+            case 0:
+                TextView textView = if6Var.f;
+                int v0 = aje.v0(null, aje.s6, false);
+                int v02 = aje.v0(null, aje.h6, false);
+                if6Var.s = f;
+                textView.setTextColor(ro2.f(f, v0, v02));
+                return;
+            default:
+                TextView textView2 = if6Var.d;
+                int v03 = aje.v0(null, aje.s6, false);
+                int v04 = aje.v0(null, aje.h6, false);
+                if6Var.x = f;
+                textView2.setTextColor(ro2.f(f, v03, v04));
+                return;
         }
-        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

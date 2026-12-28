@@ -1,34 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class k74 extends FrameLayout {
-    public final j94 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class k74 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final n74 b;
 
-    public k74(j94 j94Var, Context context) {
-        super(context);
-        this.a = j94Var;
+    public k74(n74 n74Var, byte b) {
+        this.a = b;
+        this.b = n74Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        j94 j94Var = this.a;
-        p74 p74Var = j94Var.M;
-        l64 l64Var = j94Var.c0;
-        w74 w74Var = j94Var.T;
-        if (view != w74Var && view != l64Var) {
-            return super.drawChild(canvas, view, j);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        n74 n74Var = this.b;
+        switch (b) {
+            case 0:
+                if (animator == n74Var.f0) {
+                    n74Var.f0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                if (animator == n74Var.g0) {
+                    n74Var.g0 = null;
+                    return;
+                }
+                return;
+            case 2:
+                if (animator == n74Var.U) {
+                    n74Var.U = null;
+                    n74Var.T = 0.0f;
+                    return;
+                }
+                return;
+            case 3:
+                if (animator == n74Var.V) {
+                    n74Var.V = null;
+                    return;
+                }
+                return;
+            default:
+                if (!n74Var.q0) {
+                    nm.F2(n74Var.M);
+                    n74Var.M = null;
+                    return;
+                }
+                return;
         }
-        canvas.save();
-        float y = p74Var.getY() + p74Var.getMeasuredHeight() + 1.0f;
-        if (view == w74Var && l64Var != null) {
-            y = Math.max(y, l64Var.getY() + l64Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (an.M(16.0f) * j94Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
     }
 }

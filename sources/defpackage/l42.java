@@ -1,56 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.view.MotionEvent;
-public final class l42 extends iz4 {
-    public final t42 O;
+import java.io.File;
+import java.util.Comparator;
+public final class l42 implements Comparator {
+    public final byte a;
+    public final b52 b;
 
-    public l42(t42 t42Var, krd krdVar, Context context) {
-        super(context, krdVar);
-        this.O = t42Var;
-    }
-
-    public final boolean h() {
-        boolean z;
-        n7 n7Var = this.r;
-        boolean isFocused = n7Var.isFocused();
-        t42 t42Var = this.O;
-        if (isFocused && t42Var.J) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (n7Var.length() == 0 && !z) {
-            t42Var.getClass();
-            if (!n7Var.hasFocus()) {
-                return false;
-            }
-            if (Build.VERSION.SDK_INT < 28) {
-                t42Var.c.requestFocus();
-                return false;
-            }
-            n7Var.clearFocus();
-            return false;
-        }
-        if (n7Var.length() > 0) {
-            n7Var.setText("");
-        }
-        t42Var.j(n7Var);
-        if (!n7Var.hasFocus()) {
-            return true;
-        }
-        if (Build.VERSION.SDK_INT < 28) {
-            t42Var.c.requestFocus();
-            return true;
-        }
-        n7Var.clearFocus();
-        return true;
+    public l42(b52 b52Var, byte b) {
+        this.a = b;
+        this.b = b52Var;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.O.A0(this.r, true);
-        return super.onInterceptTouchEvent(motionEvent);
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        b52 b52Var = this.b;
+        u42 u42Var = (u42) obj;
+        u42 u42Var2 = (u42) obj2;
+        switch (b) {
+            case 0:
+                File file = u42Var.f;
+                if (file != null) {
+                    if (u42Var2.f == null) {
+                        return 1;
+                    }
+                    boolean isDirectory = file.isDirectory();
+                    if (isDirectory != u42Var2.f.isDirectory()) {
+                        if (!isDirectory) {
+                            return 1;
+                        }
+                    } else if (!isDirectory && !b52Var.t0) {
+                        int i = (u42Var.f.lastModified() > u42Var2.f.lastModified() ? 1 : (u42Var.f.lastModified() == u42Var2.f.lastModified() ? 0 : -1));
+                        if (i == 0) {
+                            return 0;
+                        }
+                        if (i <= 0) {
+                            return 1;
+                        }
+                    } else {
+                        return u42Var.f.getName().compareToIgnoreCase(u42Var2.f.getName());
+                    }
+                }
+                return -1;
+            default:
+                if (b52Var.t0) {
+                    return u42Var.f.getName().compareToIgnoreCase(u42Var2.f.getName());
+                }
+                int i2 = (u42Var.f.lastModified() > u42Var2.f.lastModified() ? 1 : (u42Var.f.lastModified() == u42Var2.f.lastModified() ? 0 : -1));
+                if (i2 == 0) {
+                    return 0;
+                }
+                if (i2 <= 0) {
+                    return 1;
+                }
+                return -1;
+        }
     }
 }

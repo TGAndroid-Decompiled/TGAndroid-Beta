@@ -1,9 +1,13 @@
 package defpackage;
+
+import java.io.IOException;
 public abstract class ggh {
-    public static boolean a(byte b) {
-        if (b > -65) {
-            return true;
+    public static void a(h93 h93Var) {
+        if (h93Var != null) {
+            try {
+                h93Var.close();
+            } catch (IOException unused) {
+            }
         }
-        return false;
     }
 }

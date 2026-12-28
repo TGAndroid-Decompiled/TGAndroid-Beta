@@ -1,37 +1,39 @@
 package defpackage;
-public final class n6b implements Runnable {
-    public final byte a;
-    public final p6b b;
 
-    public n6b(p6b p6bVar, byte b) {
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class n6b implements View.OnClickListener {
+    public final byte a;
+    public final g7b b;
+
+    public n6b(g7b g7bVar, byte b) {
         this.a = b;
-        this.b = p6bVar;
+        this.b = g7bVar;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
+        e R;
+        e R2;
         byte b = this.a;
-        p6b p6bVar = this.b;
+        g7b g7bVar = this.b;
         switch (b) {
             case 0:
-                p6bVar.X0 = false;
-                if (!p6bVar.a1 && p6bVar.Y0) {
-                    p6bVar.y(true);
-                    return;
-                }
-                return;
-            case 1:
-                p6bVar.X0 = false;
-                return;
-            case 2:
-                p6bVar.a1 = false;
-                if (!p6bVar.X0 && p6bVar.Y0) {
-                    p6bVar.y(true);
+                if (g7bVar.e > 0 && (R = LaunchActivity.R()) != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    R.showAsSheet(new s7b(), obj);
                     return;
                 }
                 return;
             default:
-                p6bVar.a1 = false;
+                if (g7bVar.e > 0 && (R2 = LaunchActivity.R()) != 0) {
+                    ?? obj2 = new Object();
+                    obj2.a = true;
+                    R2.showAsSheet(new s7b(), obj2);
+                    return;
+                }
                 return;
         }
     }

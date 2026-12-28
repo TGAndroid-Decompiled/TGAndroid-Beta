@@ -1,35 +1,39 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.HashMap;
-public final class qlb {
-    public final String a;
-    public final x06 b;
-    public final x06 c;
-    public final x06 d;
-
-    public qlb(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
-        this.a = str;
-        this.b = x06.b(hashMap);
-        this.c = x06.b(hashMap2);
-        this.d = x06.b(hashMap3);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof qlb) {
-                qlb qlbVar = (qlb) obj;
-                if (Objects.equals(this.a, qlbVar.a) && this.b.equals(qlbVar.b) && this.c.equals(qlbVar.c) && this.d.equals(qlbVar.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+public abstract class qlb extends plb {
+    public static String c(String str, String str2, String str3) {
+        str.getClass();
+        str3.getClass();
+        int e = ilb.e(0, str, str2, false);
+        if (e < 0) {
+            return str;
         }
-        return true;
+        int length = str2.length();
+        int i = 1;
+        if (length >= 1) {
+            i = length;
+        }
+        int length2 = str3.length() + (str.length() - length);
+        if (length2 >= 0) {
+            StringBuilder sb = new StringBuilder(length2);
+            int i2 = 0;
+            do {
+                sb.append((CharSequence) str, i2, e);
+                sb.append(str3);
+                i2 = e + length;
+                if (e >= str.length()) {
+                    break;
+                }
+                e = ilb.e(e + i, str, str2, false);
+            } while (e > 0);
+            sb.append((CharSequence) str, i2, str.length());
+            return sb.toString();
+        }
+        throw new OutOfMemoryError();
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c, this.d);
+    public static boolean d(String str, String str2) {
+        str.getClass();
+        str2.getClass();
+        return str.startsWith(str2);
     }
 }

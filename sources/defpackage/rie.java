@@ -1,43 +1,49 @@
 package defpackage;
 
-import android.content.res.Resources;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
-public final class rie extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+public final class rie extends Drawable {
+    public final RectF a = new RectF();
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final float f;
 
-    public rie(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    public rie(int i, int i2, int i3, int i4, float f) {
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = f;
     }
 
     @Override
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        rectF.left += this.b;
+        rectF.top += this.c;
+        rectF.right -= this.d;
+        rectF.bottom -= this.e;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, aje.z);
     }
 
     @Override
-    public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+    public final int getOpacity() {
+        return 0;
     }
 
     @Override
-    public final Drawable newDrawable() {
-        sie sieVar = new sie();
-        sieVar.b = (VectorDrawable) this.a.newDrawable();
-        return sieVar;
+    public final void setAlpha(int i) {
     }
 
     @Override
-    public final Drawable newDrawable(Resources resources) {
-        sie sieVar = new sie();
-        sieVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return sieVar;
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        sie sieVar = new sie();
-        sieVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return sieVar;
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

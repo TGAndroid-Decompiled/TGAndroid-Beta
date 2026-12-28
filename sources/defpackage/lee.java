@@ -1,112 +1,108 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
-public final class lee implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class lee extends FrameLayout {
+    public final nee a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
 
-    public lee(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
-    }
-
-    public final void a() {
-        ?? r1;
-        Spannable spannable = this.b;
-        if (!this.a) {
-            if (Build.VERSION.SDK_INT < 28) {
-                r1 = new Object();
-            } else {
-                r1 = new Object();
-            }
-            if (r1.i(spannable)) {
-                this.b = new SpannableString(spannable);
-            }
+    public lee(nee neeVar, View view, boolean z) {
+        super(neeVar.getContext());
+        this.a = neeVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(nm.M(12.66f), nm.M(9.33f), nm.M(12.66f), nm.M(9.33f));
         }
-        this.a = true;
+        addView(view, nqh.c(-1.0f, -1));
     }
 
     @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        Path path;
+        float f4;
+        Path path2;
+        Path path3;
+        Path path4;
+        boolean z = this.c;
+        nee neeVar = this.a;
+        if (!z && !this.d) {
+            if (this.b) {
+                float f5 = neeVar.h;
+                float f6 = neeVar.h;
+                canvas2 = canvas;
+                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, neeVar.d);
+            } else {
+                canvas2 = canvas;
+            }
+            float f7 = neeVar.h;
+            float f8 = neeVar.h;
+            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, neeVar.e);
+        } else {
+            canvas2 = canvas;
+            float M = nm.M(10.0f);
+            float[] fArr = neeVar.c;
+            float f9 = neeVar.h;
+            boolean z2 = this.c;
+            if (z2) {
+                f = M;
+            } else {
+                f = 0.0f;
+            }
+            fArr[1] = f;
+            fArr[0] = f;
+            if (z2) {
+                f2 = M;
+            } else {
+                f2 = 0.0f;
+            }
+            fArr[3] = f2;
+            fArr[2] = f2;
+            boolean z3 = this.d;
+            if (z3) {
+                f3 = M;
+            } else {
+                f3 = 0.0f;
+            }
+            fArr[5] = f3;
+            fArr[4] = f3;
+            if (!z3) {
+                M = 0.0f;
+            }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = neeVar.b;
+            path.rewind();
+            RectF rectF = nm.P;
+            float width = getWidth() - f9;
+            float height = getHeight();
+            if (this.d) {
+                f4 = -1.0f;
+            } else {
+                f4 = 1.0f;
+            }
+            rectF.set(f9, f9, width, (f4 * f9) + height);
+            path2 = neeVar.b;
+            path2.addRoundRect(rectF, neeVar.c, Path.Direction.CW);
+            if (this.b) {
+                path4 = neeVar.b;
+                canvas2.drawPath(path4, neeVar.d);
+            }
+            path3 = neeVar.b;
+            canvas2.drawPath(path3, neeVar.e);
+        }
+        super.onDraw(canvas2);
     }
 
-    @Override
-    public final IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override
-    public final java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final j$.util.stream.IntStream chars() {
-        return dk0.b(this.b);
-    }
-
-    @Override
-    public final j$.util.stream.IntStream codePoints() {
-        return dk0.c(this.b);
-    }
-
-    public lee(Spannable spannable) {
-        this.b = spannable;
+    public void setFilled(boolean z) {
+        this.b = z;
     }
 }

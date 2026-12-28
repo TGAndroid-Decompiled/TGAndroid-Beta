@@ -1,156 +1,63 @@
 package defpackage;
-public final class u2g {
-    public static final u2g b = new u2g((byte) 0);
-    public static final u2g c = new u2g((byte) 1);
-    public static final u2g d = new u2g((byte) 2);
-    public static final u2g e = new u2g((byte) 3);
-    public static final u2g f = new u2g((byte) 4);
-    public static final u2g g = new u2g((byte) 5);
-    public static final u2g h = new u2g((byte) 6);
-    public static final u2g i = new u2g((byte) 7);
-    public final byte a;
 
-    public u2g(byte b2) {
-        this.a = b2;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
+public final class u2g extends p75 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = d3g.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        if (queryLocalInterface instanceof f3g) {
+            return (f3g) queryLocalInterface;
+        }
+        return new b3g(iBinder);
     }
 
-    public final boolean a(int i2) {
-        xvg xvgVar;
-        switch (this.a) {
-            case 0:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                        return true;
-                    default:
-                        return false;
-                }
-            case 1:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 14:
-                    case 15:
-                        break;
-                    default:
-                        switch (i2) {
-                            case 22:
-                            case 23:
-                            case 24:
-                            case 25:
-                            case 26:
-                            case 27:
-                            case 28:
-                            case 29:
-                            case 30:
-                            case 31:
-                            case 32:
-                            case 33:
-                            case 34:
-                            case 35:
-                            case 36:
-                                break;
-                            default:
-                                return false;
-                        }
-                }
-                return true;
-            case 2:
-                if (kuf.b(i2) == 0) {
-                    return false;
-                }
-                return true;
-            case 3:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 != 3) {
-                                xvgVar = null;
-                            } else {
-                                xvgVar = xvg.ALTERNATIVE_BILLING_ACTION;
-                            }
-                        } else {
-                            xvgVar = xvg.LOCAL_PURCHASES_UPDATED_ACTION;
-                        }
-                    } else {
-                        xvgVar = xvg.PURCHASES_UPDATED_ACTION;
-                    }
-                } else {
-                    xvgVar = xvg.BROADCAST_ACTION_UNSPECIFIED;
-                }
-                if (xvgVar == null) {
-                    return false;
-                }
-                return true;
-            case 4:
-                if (i2 != 0 && i2 != 1 && i2 != 2 && i2 != 3) {
-                    return false;
-                }
-                return true;
-            case 5:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 17:
-                    case 18:
-                    case 19:
-                    case 20:
-                        return true;
-                    case 14:
-                    case 15:
-                    case 16:
-                    default:
-                        return false;
-                }
-            case 6:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                        return true;
-                    default:
-                        return false;
-                }
-            default:
-                if (i2 != 0 && i2 != 1) {
-                    return false;
-                }
-                return true;
+    @Override
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor != null && strArr != null) {
+            super.e(str, fileDescriptor, printWriter, strArr);
         }
+    }
+
+    @Override
+    public final sc4[] f() {
+        return jgg.b;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final void j(jp5 jp5Var, Set set) {
+        if (set != null) {
+            super.j(jp5Var, set);
+        }
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

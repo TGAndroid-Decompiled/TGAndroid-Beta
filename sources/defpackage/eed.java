@@ -1,26 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class eed extends TLMethod {
-    public long gift_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_stars.starGiftUpgradePreview.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class eed extends ded {
+    public long hash;
+    public ArrayList<TLRPC.Document> stickers;
 
     @Override
     public final String getName() {
-        return "payments.getStarGiftUpgradePreview";
+        return "messages.stickers";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.stickers = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1667580751);
-        outputSerializedData.writeInt64(this.gift_id);
+        outputSerializedData.writeInt32(816245886);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.stickers);
     }
 }

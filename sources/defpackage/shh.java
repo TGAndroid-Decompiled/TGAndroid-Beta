@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class shh extends dbf implements uhh {
-    public static final int b = 0;
+public final class shh implements mz7 {
+    public static final shh a = new Object();
+
+    static {
+        fhg.l(fhg.h(mkg.class, new hig(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,22 +1,33 @@
 package defpackage;
-
-import android.graphics.SurfaceTexture;
-public final class aqe implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final bqe c;
-
-    public aqe(bqe bqeVar, boolean z) {
-        this.c = bqeVar;
-        this.b = z;
-    }
-
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
+public enum aqe extends vre {
+    public aqe() {
+        super("ScriptDataDoubleEscaped", 28);
     }
 
     @Override
-    public final synchronized void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aqe.run():void");
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        char i = xl1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        fpeVar.h(xl1Var.g('-', '<', 0));
+                        return;
+                    }
+                    fpeVar.l(this);
+                    fpeVar.c = vre.a;
+                    return;
+                }
+                fpeVar.f(i);
+                fpeVar.a(vre.Y);
+                return;
+            }
+            fpeVar.f(i);
+            fpeVar.a(vre.W);
+            return;
+        }
+        fpeVar.m(this);
+        xl1Var.a();
+        fpeVar.f((char) 65533);
     }
 }

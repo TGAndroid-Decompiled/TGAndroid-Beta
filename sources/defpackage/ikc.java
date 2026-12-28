@@ -1,26 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class ikc extends TLObject {
-    public static ikc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != 639736408) {
-            if (i != 1987928555) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.palette_colors = new ArrayList<>();
-                tLObject2.bg_colors = new ArrayList<>();
-                tLObject2.story_colors = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            ?? tLObject3 = new TLObject();
-            tLObject3.colors = new ArrayList<>();
-            tLObject = tLObject3;
-        }
-        return (ikc) TLObject.TLdeserialize("help.PeerColorSet", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public final class ikc extends gkc {
+    public int boosts;
+    public int date;
+    public long stars;
+
+    @Override
+    public final String getName() {
+        return "prepaidStarsGiveaway";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.stars = inputSerializedData.readInt64(z);
+        this.quantity = inputSerializedData.readInt32(z);
+        this.boosts = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1700956192);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.stars);
+        outputSerializedData.writeInt32(this.quantity);
+        outputSerializedData.writeInt32(this.boosts);
+        outputSerializedData.writeInt32(this.date);
     }
 }

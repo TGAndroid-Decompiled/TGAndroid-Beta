@@ -1,98 +1,114 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.RemoteViews;
-import android.widget.RemoteViewsService;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class vk2 implements RemoteViewsService.RemoteViewsFactory {
-    public ArrayList a;
-    public Context b;
-    public int c;
-    public k5 d;
-    public Paint e;
-    public RectF f;
-    public fv6 g;
-    public fv6 h;
-    public boolean i;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+public final class vk2 {
+    public int a;
+    public float b;
+    public float c;
+    public Object d;
+    public Object e;
 
-    @Override
-    public final int getCount() {
-        if (this.i) {
-            return 1;
-        }
-        return this.a.size() + 1;
+    public vk2(uk2 uk2Var) {
+        this.d = uk2Var;
     }
 
-    @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final RemoteViews getLoadingView() {
-        return null;
-    }
-
-    @Override
-    public final android.widget.RemoteViews getViewAt(int r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk2.getViewAt(int):android.widget.RemoteViews");
-    }
-
-    @Override
-    public final int getViewTypeCount() {
-        return 2;
-    }
-
-    @Override
-    public final boolean hasStableIds() {
-        return true;
-    }
-
-    @Override
-    public final void onCreate() {
-        a.v();
-    }
-
-    @Override
-    public final void onDataSetChanged() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        fv6 fv6Var = this.h;
-        fv6Var.b();
-        k5 k5Var = this.d;
-        if (k5Var != null) {
-            int i = k5Var.a;
-            if (mfe.h(i).o()) {
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                fv6 fv6Var2 = new fv6();
-                at7 b0 = at7.b0(i);
-                int i2 = this.c;
-                fv6 fv6Var3 = this.g;
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                b0.a.b(new js7(b0, i2, arrayList, 0, fv6Var3, fv6Var2, arrayList3, arrayList2, countDownLatch));
-                try {
-                    countDownLatch.await();
-                } catch (Exception e) {
-                    b0.p(e, true);
+    public final boolean a(View view, MotionEvent motionEvent) {
+        uk2 uk2Var = (uk2) this.d;
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            if (action != 1) {
+                if (action != 2) {
+                    if (action == 3 && (this.a & 1) != 0) {
+                        b(view, x, y);
+                        return true;
+                    }
+                } else if ((this.a & 1) != 0) {
+                    uk2Var.m(x, y);
+                    if ((this.a & 4) != 0) {
+                        uk2Var.r1(view, x, y);
+                        return true;
+                    }
+                    if (uk2Var.V() && Math.max(Math.abs(this.b - x), Math.abs(this.c - y)) > ViewConfiguration.get(view.getContext()).getScaledTouchSlop() * 1.89f) {
+                        b(view, x, y);
+                        return true;
+                    }
+                    return true;
                 }
-                kq7.w1(i).q4(arrayList2, true);
-                kq7.w1(i).j4(arrayList3, true);
-                fv6Var.b();
-                int m = fv6Var2.m();
-                for (int i3 = 0; i3 < m; i3++) {
-                    fv6Var.k(fv6Var2.j(i3), new vh7(k5Var.a, (TLRPC.Message) fv6Var2.n(i3), (fv6) null, (fv6) null, false, true));
+            } else {
+                int i = this.a;
+                if ((i & 1) != 0) {
+                    if ((i & 4) != 0) {
+                        uk2Var.k(view, x, y);
+                        this.a &= -5;
+                    } else {
+                        uk2Var.I(x, y);
+                        if ((this.a & 256) == 0 && view != null) {
+                            view.playSoundEffect(0);
+                        }
+                    }
+                    b(view, x, y);
+                    return true;
                 }
             }
+            if ((this.a & 1) == 0) {
+                return false;
+            }
+            return true;
         }
+        b(view, x, y);
+        if (uk2Var.E0(x, y)) {
+            this.a |= 1;
+            this.b = x;
+            this.c = y;
+            uk2Var.j0();
+            if (uk2Var.H1() && view != null) {
+                if (((zb2) this.e) == null) {
+                    this.a |= 2;
+                    zb2 zb2Var = new zb2(this, view, (byte) 19);
+                    this.e = zb2Var;
+                    view.postDelayed(zb2Var, uk2Var.getLongPressDuration());
+                    return true;
+                }
+                ua5.i();
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void onDestroy() {
+    public final void b(View view, float f, float f2) {
+        uk2 uk2Var = (uk2) this.d;
+        int i = this.a;
+        if ((i & 2) != 0) {
+            this.a = i & (-3);
+            zb2 zb2Var = (zb2) this.e;
+            if (zb2Var != null) {
+                view.removeCallbacks(zb2Var);
+                this.e = null;
+            } else {
+                ua5.i();
+                return;
+            }
+        }
+        int i2 = this.a;
+        if ((i2 & 8) != 0) {
+            this.a = i2 & (-9);
+            uk2Var.v(view, f, f2);
+        }
+        int i3 = this.a;
+        if ((i3 & 4) != 0) {
+            uk2Var.k(view, f, f2);
+            i3 = this.a & (-5);
+            this.a = i3;
+        }
+        if ((i3 & 1) != 0) {
+            uk2Var.o0();
+            this.a &= -2;
+        }
     }
 }

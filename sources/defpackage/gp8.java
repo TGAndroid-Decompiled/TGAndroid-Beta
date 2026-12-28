@@ -1,99 +1,282 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.PointF;
-public final class gp8 {
-    public final float a;
-    public final float b;
-    public final PointF c;
-    public final PointF d;
-    public final float e;
-    public final PointF f;
-    public final PointF g;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class gp8 implements uga, q91 {
+    public final String a;
+    public final c05 b;
+    public final byte c;
+    public int d = -1;
+    public final String[] e;
+    public final List[] f;
+    public final boolean[] g;
+    public Map h;
+    public final c96 i;
+    public final c96 j;
+    public final c96 k;
 
-    public gp8(qf4 qf4Var, Bitmap bitmap, v5b v5bVar, boolean z) {
-        float degrees;
-        PointF pointF = null;
-        PointF pointF2 = null;
-        PointF pointF3 = null;
-        PointF pointF4 = null;
-        for (wb6 wb6Var : qf4Var.b) {
-            PointF pointF5 = wb6Var.a;
-            int i = wb6Var.b;
-            if (i != 4) {
-                if (i != 5) {
-                    if (i != 10) {
-                        if (i == 11) {
-                            pointF4 = b(pointF5, bitmap, v5bVar, z);
+    public gp8(String str, c05 c05Var, int i) {
+        this.a = str;
+        this.b = c05Var;
+        this.c = i;
+        String[] strArr = new String[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            strArr[i2] = "[UNINITIALIZED]";
+        }
+        this.e = strArr;
+        int i3 = this.c;
+        this.f = new List[i3];
+        this.g = new boolean[i3];
+        this.h = d64.a;
+        this.i = oqh.a(new uw4(this) {
+            public final gp8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final Object invoke() {
+                boolean z;
+                boolean z2;
+                int i4;
+                byte b = r2;
+                gp8 gp8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return gp8Var.b.a();
+                    default:
+                        uga[] ugaVarArr = (uga[]) gp8Var.j.getValue();
+                        ugaVarArr.getClass();
+                        int hashCode = (gp8Var.a().hashCode() * 31) + Arrays.hashCode(ugaVarArr);
+                        int f = gp8Var.f();
+                        int i5 = 1;
+                        while (true) {
+                            int i6 = 0;
+                            if (f > 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                int i7 = f - 1;
+                                int i8 = i5 * 31;
+                                String a = gp8Var.i(gp8Var.f() - f).a();
+                                if (a != null) {
+                                    i6 = a.hashCode();
+                                }
+                                i5 = i8 + i6;
+                                f = i7;
+                            } else {
+                                int f2 = gp8Var.f();
+                                int i9 = 1;
+                                while (true) {
+                                    if (f2 > 0) {
+                                        z2 = true;
+                                    } else {
+                                        z2 = false;
+                                    }
+                                    if (z2) {
+                                        int i10 = f2 - 1;
+                                        int i11 = i9 * 31;
+                                        gxh e = gp8Var.i(gp8Var.f() - f2).e();
+                                        if (e != null) {
+                                            i4 = e.hashCode();
+                                        } else {
+                                            i4 = 0;
+                                        }
+                                        i9 = i11 + i4;
+                                        f2 = i10;
+                                    } else {
+                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
+                                    }
+                                }
+                            }
                         }
-                    } else {
-                        pointF2 = b(pointF5, bitmap, v5bVar, z);
-                    }
-                } else {
-                    pointF3 = b(pointF5, bitmap, v5bVar, z);
                 }
-            } else {
-                pointF = b(pointF5, bitmap, v5bVar, z);
             }
-        }
-        if (pointF != null && pointF2 != null) {
-            if (pointF.x < pointF2.x) {
-                PointF pointF6 = pointF2;
-                pointF2 = pointF;
-                pointF = pointF6;
+        });
+        this.j = oqh.a(new fp8(this));
+        this.k = oqh.a(new uw4(this) {
+            public final gp8 b;
+
+            {
+                this.b = this;
             }
-            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
-            this.d = pointF7;
-            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
-            this.e = hypot;
-            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
-            this.a = 2.35f * hypot;
-            float f = hypot * 0.8f;
-            float f2 = pointF7.x;
-            double radians = (float) Math.toRadians(degrees - 90.0f);
-            this.c = new PointF((((float) Math.cos(radians)) * f) + f2, (f * ((float) Math.sin(radians))) + pointF7.y);
-        }
-        if (pointF3 != null && pointF4 != null) {
-            if (pointF3.x < pointF4.x) {
-                PointF pointF8 = pointF4;
-                pointF4 = pointF3;
-                pointF3 = pointF8;
+
+            @Override
+            public final Object invoke() {
+                boolean z;
+                boolean z2;
+                int i4;
+                byte b = r2;
+                gp8 gp8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return gp8Var.b.a();
+                    default:
+                        uga[] ugaVarArr = (uga[]) gp8Var.j.getValue();
+                        ugaVarArr.getClass();
+                        int hashCode = (gp8Var.a().hashCode() * 31) + Arrays.hashCode(ugaVarArr);
+                        int f = gp8Var.f();
+                        int i5 = 1;
+                        while (true) {
+                            int i6 = 0;
+                            if (f > 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                int i7 = f - 1;
+                                int i8 = i5 * 31;
+                                String a = gp8Var.i(gp8Var.f() - f).a();
+                                if (a != null) {
+                                    i6 = a.hashCode();
+                                }
+                                i5 = i8 + i6;
+                                f = i7;
+                            } else {
+                                int f2 = gp8Var.f();
+                                int i9 = 1;
+                                while (true) {
+                                    if (f2 > 0) {
+                                        z2 = true;
+                                    } else {
+                                        z2 = false;
+                                    }
+                                    if (z2) {
+                                        int i10 = f2 - 1;
+                                        int i11 = i9 * 31;
+                                        gxh e = gp8Var.i(gp8Var.f() - f2).e();
+                                        if (e != null) {
+                                            i4 = e.hashCode();
+                                        } else {
+                                            i4 = 0;
+                                        }
+                                        i9 = i11 + i4;
+                                        f2 = i10;
+                                    } else {
+                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
+                                    }
+                                }
+                            }
+                        }
+                }
             }
-            PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
-            this.f = pointF9;
-            float f3 = this.e * 0.7f;
-            float f4 = pointF9.x;
-            double radians2 = (float) Math.toRadians(this.b + 90.0f);
-            this.g = new PointF((((float) Math.cos(radians2)) * f3) + f4, (f3 * ((float) Math.sin(radians2))) + pointF9.y);
-        }
+        });
     }
 
-    public static PointF b(PointF pointF, Bitmap bitmap, v5b v5bVar, boolean z) {
-        float width;
-        int height;
-        if (z) {
-            width = bitmap.getHeight();
-            height = bitmap.getWidth();
-        } else {
-            width = bitmap.getWidth();
-            height = bitmap.getHeight();
-        }
-        return new PointF((v5bVar.a * pointF.x) / width, (v5bVar.b * pointF.y) / height);
+    @Override
+    public final String a() {
+        return this.a;
     }
 
-    public final PointF a(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        return null;
-                    }
-                    return this.g;
-                }
-                return this.f;
-            }
-            return this.d;
+    @Override
+    public final Set b() {
+        return this.h.keySet();
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int d(String str) {
+        str.getClass();
+        Integer num = (Integer) this.h.get(str);
+        if (num != null) {
+            return num.intValue();
         }
+        return -3;
+    }
+
+    @Override
+    public final gxh e() {
+        return ylb.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof gp8) {
+                uga ugaVar = (uga) obj;
+                if (this.a.equals(ugaVar.a()) && Arrays.equals((uga[]) this.j.getValue(), (uga[]) ((gp8) obj).j.getValue())) {
+                    int f = ugaVar.f();
+                    byte b = this.c;
+                    if (b == f) {
+                        for (int i = 0; i < b; i++) {
+                            if (uy5.a(i(i).a(), ugaVar.i(i).a()) && uy5.a(i(i).e(), ugaVar.i(i).e())) {
+                            }
+                        }
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int f() {
         return this.c;
+    }
+
+    @Override
+    public final String g(int i) {
+        return this.e[i];
+    }
+
+    @Override
+    public final List getAnnotations() {
+        return c64.a;
+    }
+
+    @Override
+    public final List h(int i) {
+        List list = this.f[i];
+        if (list == null) {
+            return c64.a;
+        }
+        return list;
+    }
+
+    public final int hashCode() {
+        return ((Number) this.k.getValue()).intValue();
+    }
+
+    @Override
+    public final uga i(int i) {
+        return ((d46[]) this.i.getValue())[i].d();
+    }
+
+    @Override
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final void j(String str, boolean z) {
+        int i = this.d + 1;
+        this.d = i;
+        String[] strArr = this.e;
+        strArr[i] = str;
+        this.g[i] = z;
+        this.f[i] = null;
+        if (i == this.c - 1) {
+            HashMap hashMap = new HashMap();
+            int length = strArr.length;
+            for (int i2 = 0; i2 < length; i2++) {
+                hashMap.put(strArr[i2], Integer.valueOf(i2));
+            }
+            this.h = hashMap;
+        }
+    }
+
+    public final String toString() {
+        return mn2.f(yvh.a(0, this.c), ", ", this.a.concat("("), ")", new z1(this, (byte) 7), 24);
     }
 }

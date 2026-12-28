@@ -1,164 +1,186 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-public abstract class bh1 implements kyb {
-    public final ArrayDeque a = new ArrayDeque();
-    public final ArrayDeque b;
-    public final ArrayDeque c;
-    public zg1 d;
-    public long e;
-    public long f;
-    public long g;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class bh1 extends zua {
+    public final jh1 a0;
+    public final rsf b0;
+    public final jh1 c0;
 
-    public bh1() {
-        for (int i = 0; i < 10; i++) {
-            this.a.add(new pyb());
+    public bh1(jh1 jh1Var, Context context) {
+        super(context, null);
+        this.c0 = jh1Var;
+        this.a0 = jh1Var;
+        this.b0 = new rsf();
+    }
+
+    @Override
+    public final void M(Drawable drawable) {
+        rsf rsfVar = this.b0;
+        u65 c = rsfVar.c(drawable);
+        rsfVar.a(c);
+        Typeface typeface = nm.a;
+        jh1 jh1Var = this.c0;
+        jh1Var.a.a = c;
+        n02 n02Var = jh1Var.a0;
+        if (n02Var != null) {
+            n02Var.invalidate();
         }
-        this.b = new ArrayDeque();
-        for (int i2 = 0; i2 < 2; i2++) {
-            ArrayDeque arrayDeque = this.b;
-            ue1 ue1Var = new ue1(this, (byte) 3);
-            ?? obj = new Object();
-            obj.c = ue1Var;
-            arrayDeque.add(obj);
-        }
-        this.c = new ArrayDeque();
-        this.g = -9223372036854775807L;
     }
 
-    @Override
-    public final void a(long j) {
-        this.g = j;
-    }
-
-    @Override
-    public final void b(long j) {
-        this.e = j;
-    }
-
-    @Override
-    public final Object d() {
+    public final void Q(Canvas canvas, RectF rectF) {
         boolean z;
-        if (this.d == null) {
-            z = true;
-        } else {
-            z = false;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        jh1 jh1Var = this.a0;
+        if (jh1Var.w.f1()) {
+            canvas.save();
+            canvas.clipRect(rectF);
+            drawChild(canvas, jh1Var.w, uptimeMillis);
+            canvas.restore();
+            return;
         }
-        i4h.q(z);
-        ArrayDeque arrayDeque = this.a;
-        if (arrayDeque.isEmpty()) {
-            return null;
-        }
-        zg1 zg1Var = (zg1) arrayDeque.pollFirst();
-        this.d = zg1Var;
-        return zg1Var;
-    }
-
-    @Override
-    public final void e(Object obj) {
-        boolean z;
-        pyb pybVar = (pyb) obj;
-        if (pybVar == this.d) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        zg1 zg1Var = (zg1) pybVar;
-        if (!zg1Var.isEndOfStream()) {
-            long j = zg1Var.e;
-            if (j != Long.MIN_VALUE) {
-                long j2 = this.g;
-                if (j2 != -9223372036854775807L && j < j2) {
-                    zg1Var.clear();
-                    this.a.add(zg1Var);
-                    this.d = null;
-                }
-            }
-        }
-        long j3 = this.f;
-        this.f = 1 + j3;
-        zg1Var.s = j3;
-        this.c.add(zg1Var);
-        this.d = null;
-    }
-
-    public abstract kb5 f();
-
-    @Override
-    public void flush() {
-        ArrayDeque arrayDeque;
-        this.f = 0L;
-        this.e = 0L;
+        canvas.save();
+        canvas.clipRect(rectF);
+        canvas.translate(0.0f, jh1Var.w.getY());
+        jh1Var.w.getClass();
+        int i = 0;
         while (true) {
-            ArrayDeque arrayDeque2 = this.c;
-            boolean isEmpty = arrayDeque2.isEmpty();
-            arrayDeque = this.a;
-            if (isEmpty) {
-                break;
-            }
-            zg1 zg1Var = (zg1) arrayDeque2.poll();
-            String str = ghe.a;
-            zg1Var.clear();
-            arrayDeque.add(zg1Var);
-        }
-        zg1 zg1Var2 = this.d;
-        if (zg1Var2 != null) {
-            zg1Var2.clear();
-            arrayDeque.add(zg1Var2);
-            this.d = null;
-        }
-    }
-
-    public abstract void g(zg1 zg1Var);
-
-    @Override
-    public qyb c() {
-        ArrayDeque arrayDeque = this.b;
-        if (arrayDeque.isEmpty()) {
-            return null;
-        }
-        while (true) {
-            ArrayDeque arrayDeque2 = this.c;
-            if (!arrayDeque2.isEmpty()) {
-                String str = ghe.a;
-                if (((zg1) arrayDeque2.peek()).e <= this.e) {
-                    zg1 zg1Var = (zg1) arrayDeque2.poll();
-                    boolean isEndOfStream = zg1Var.isEndOfStream();
-                    ArrayDeque arrayDeque3 = this.a;
-                    if (isEndOfStream) {
-                        qyb qybVar = (qyb) arrayDeque.pollFirst();
-                        qybVar.addFlag(4);
-                        zg1Var.clear();
-                        arrayDeque3.add(zg1Var);
-                        return qybVar;
-                    }
-                    g(zg1Var);
-                    if (i()) {
-                        kb5 f = f();
-                        qyb qybVar2 = (qyb) arrayDeque.pollFirst();
-                        long j = zg1Var.e;
-                        qybVar2.timeUs = j;
-                        qybVar2.a = f;
-                        qybVar2.b = j;
-                        zg1Var.clear();
-                        arrayDeque3.add(zg1Var);
-                        return qybVar2;
-                    }
-                    zg1Var.clear();
-                    arrayDeque3.add(zg1Var);
+            int childCount = jh1Var.w.getChildCount();
+            ov ovVar = jh1Var.w;
+            if (i < childCount) {
+                View childAt = ovVar.getChildAt(i);
+                RectF rectF2 = jh1Var.T0;
+                if (rectF != null && jh1Var.w != null && childAt != null) {
+                    rectF2.set(childAt.getX(), jh1Var.w.getY() + childAt.getY(), childAt.getX() + childAt.getWidth(), jh1Var.w.getY() + childAt.getY() + childAt.getHeight());
+                    z = !rectF2.intersect(rectF);
                 } else {
-                    return null;
+                    z = false;
                 }
+                if (!z) {
+                    if (childAt instanceof od2) {
+                        canvas.save();
+                        canvas.translate(childAt.getX(), childAt.getY());
+                        od2 od2Var = (od2) childAt;
+                        if (od2Var.M0()) {
+                            canvas.save();
+                            canvas.translate(0.0f, od2Var.c0);
+                            od2Var.N0(canvas, true, false);
+                            canvas.restore();
+                        }
+                        canvas.restore();
+                        jh1Var.w.drawChild(canvas, childAt, uptimeMillis);
+                        if (od2Var.t2()) {
+                            canvas.save();
+                            canvas.translate(od2Var.getX(), od2Var.getY());
+                            od2Var.k1(canvas);
+                            canvas.restore();
+                        }
+                    } else {
+                        boolean z2 = childAt instanceof om1;
+                        ov ovVar2 = jh1Var.w;
+                        if (z2) {
+                            ovVar2.drawChild(canvas, childAt, uptimeMillis);
+                            canvas.save();
+                            canvas.translate(childAt.getX(), childAt.getY());
+                            ((om1) childAt).K(canvas);
+                            canvas.restore();
+                        } else {
+                            ovVar2.drawChild(canvas, childAt, uptimeMillis);
+                        }
+                    }
+                }
+                i++;
             } else {
-                return null;
+                ovVar.getClass();
+                canvas.restore();
+                return;
             }
         }
     }
 
-    public abstract boolean i();
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        sm4 sm4Var = sm4.h;
+        if (sm4Var != null && sm4Var.b) {
+            ud0 ud0Var = (ud0) sm4.t().e;
+            if (ud0Var != null) {
+                ud0Var.onTouchEvent(motionEvent);
+                return true;
+            }
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
 
     @Override
-    public void release() {
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        xa7 xa7Var = MediaController.x().y0;
+        if (xa7Var != null && xa7Var.t4() && xa7Var.T != 0) {
+            long E0 = xa7.E0(xa7Var.k);
+            jh1 jh1Var = this.c0;
+            if (E0 == (-jh1Var.f.id)) {
+                MediaController.x().o0(jh1Var.V0(false), jh1Var.i0, jh1Var.h0, true);
+            }
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bh1.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        a aVar4;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        jh1 jh1Var = this.c0;
+        u65 u65Var = jh1Var.a.a;
+        if (u65Var instanceof y65) {
+            y65 y65Var = (y65) u65Var;
+            y65Var.h = size;
+            y65Var.n = size2;
+        }
+        setMeasuredDimension(size, size2);
+        int paddingTop = size2 - getPaddingTop();
+        aVar = ((e) jh1Var).actionBar;
+        measureChildWithMargins(aVar, i, 0, i2, 0);
+        aVar2 = ((e) jh1Var).actionBar;
+        int measuredHeight = aVar2.getMeasuredHeight();
+        aVar3 = ((e) jh1Var).actionBar;
+        if (aVar3.getVisibility() == 0) {
+            paddingTop -= measuredHeight;
+        }
+        int childCount = getChildCount();
+        for (int i3 = 0; i3 < childCount; i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                aVar4 = ((e) jh1Var).actionBar;
+                if (childAt != aVar4) {
+                    if (childAt != jh1Var.w && childAt != jh1Var.n) {
+                        if (childAt == jh1Var.L) {
+                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingTop, 1073741824));
+                        } else {
+                            measureChildWithMargins(childAt, i, 0, i2, 0);
+                        }
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(nm.M(10.0f), View.MeasureSpec.getSize(i2)) + (jh1Var.e << 1), 1073741824));
+                    }
+                }
+            }
+        }
     }
 }

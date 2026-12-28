@@ -1,27 +1,44 @@
 package defpackage;
-public final class rn7 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
 
-    public rn7(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-    }
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class rn7 extends on7 implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
 
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rn7.a():void");
-    }
-
-    private final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rn7.b():void");
+    public rn7(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rn7.run():void");
+    public final void close() {
+        a3.g(this);
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        l1f l1fVar = new l1f(Executors.callable(runnable, null));
+        return new pn7(l1fVar, this.b.schedule(l1fVar, j, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        qn7 qn7Var = new qn7(runnable);
+        return new pn7(qn7Var, this.b.scheduleAtFixedRate(qn7Var, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        qn7 qn7Var = new qn7(runnable);
+        return new pn7(qn7Var, this.b.scheduleWithFixedDelay(qn7Var, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        l1f l1fVar = new l1f(callable);
+        return new pn7(l1fVar, this.b.schedule(l1fVar, j, timeUnit));
     }
 }

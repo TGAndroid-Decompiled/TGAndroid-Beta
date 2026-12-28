@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class ndh {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                yaf.i(ayb.i(i2, "at index "));
-                return;
-            }
+public final class ndh implements mz7 {
+    public static final ndh a = new Object();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

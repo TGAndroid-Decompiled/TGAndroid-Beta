@@ -1,12 +1,9 @@
 package defpackage;
-public final class bu9 extends pn {
-    @Override
-    public final int getIntrinsicHeight() {
-        return an.M(24.0f);
-    }
 
+import android.view.View;
+public final class bu9 implements View.OnLongClickListener {
     @Override
-    public final int getIntrinsicWidth() {
-        return an.M(24.0f);
+    public final boolean onLongClick(View view) {
+        return true;
     }
 }

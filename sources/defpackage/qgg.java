@@ -1,17 +1,13 @@
 package defpackage;
-public final class qgg implements t68 {
-    public static final qgg a = new Object();
+public abstract class qgg {
+    public static final sc4 a;
+    public static final sc4[] b;
 
     static {
-        ayb.w(kuf.h(euf.class, new zrf(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        sc4 sc4Var = new sc4("sms_code_autofill", 2L);
+        sc4 sc4Var2 = new sc4("sms_code_browser", 2L);
+        sc4 sc4Var3 = new sc4("sms_retrieve", 1L);
+        a = sc4Var3;
+        b = new sc4[]{sc4Var, sc4Var2, sc4Var3, new sc4("user_consent", 3L)};
     }
 }

@@ -1,93 +1,198 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-public abstract class g4h {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        po6.j(str);
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
+public abstract class g4h extends vtg {
+    private static final Map zzb = new ConcurrentHashMap();
+    protected jgh zzc;
+    private int zzd;
+
+    public g4h() {
+        this.zza = 0;
+        this.zzd = -1;
+        this.zzc = jgh.f;
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
+    public static final boolean c(g4h g4hVar, boolean z) {
+        byte byteValue = ((Byte) g4hVar.d(1)).byteValue();
+        if (byteValue == 1) {
+            return true;
         }
-        lf8.d();
+        if (byteValue == 0) {
+            return false;
+        }
+        boolean e = kch.c.a(g4hVar.getClass()).e(g4hVar);
+        if (z) {
+            g4hVar.d(2);
+        }
+        return e;
     }
 
-    public static void c(boolean z, String str, Object... objArr) {
-        if (z) {
-            return;
-        }
-        throw new IllegalArgumentException(String.format(str, objArr));
-    }
-
-    public static void d(Handler handler) {
-        String str;
-        Looper myLooper = Looper.myLooper();
-        if (myLooper != handler.getLooper()) {
-            if (myLooper != null) {
-                str = myLooper.getThread().getName();
-            } else {
-                str = "null current looper";
+    public static g4h h(Class cls) {
+        Map map = zzb;
+        g4h g4hVar = (g4h) map.get(cls);
+        if (g4hVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                g4hVar = (g4h) map.get(cls);
+            } catch (ClassNotFoundException e) {
+                as3.e("Class initialization cannot fail.", e);
+                return null;
             }
-            String name = handler.getLooper().getThread().getName();
-            int length = String.valueOf(name).length();
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + length + 35 + 1);
-            qz6.w(sb, "Must be called on ", name, " thread, but got ", str);
-            zwd.i(sb, ".");
+        }
+        if (g4hVar == null) {
+            try {
+                g4h g4hVar2 = (g4h) ((g4h) ohh.a.allocateInstance(cls)).d(6);
+                if (g4hVar2 != null) {
+                    map.put(cls, g4hVar2);
+                    return g4hVar2;
+                }
+                vce.a();
+                return null;
+            } catch (InstantiationException e2) {
+                t6a.q(e2);
+                return null;
+            }
+        }
+        return g4hVar;
+    }
+
+    public static Object i(Method method, g4h g4hVar, Object... objArr) {
+        try {
+            return method.invoke(g4hVar, objArr);
+        } catch (IllegalAccessException e) {
+            wte.i("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (!(cause instanceof RuntimeException)) {
+                if (!(cause instanceof Error)) {
+                    wte.i("Unexpected exception thrown by generated accessor method.", cause);
+                    return null;
+                }
+                throw ((Error) cause);
+            }
+            throw ((RuntimeException) cause);
         }
     }
 
-    public static void e(String str) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            return;
-        }
-        dld.b(str);
+    public static void k(Class cls, g4h g4hVar) {
+        g4hVar.j();
+        zzb.put(cls, g4hVar);
     }
 
-    public static void f(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            return;
+    @Override
+    public final int b(cdh cdhVar) {
+        if (m()) {
+            int f = cdhVar.f(this);
+            if (f >= 0) {
+                return f;
+            }
+            vce.b(emb.j(f, "serialized size must be non-negative, was "));
+            return 0;
         }
-        po6.j("Given String is empty or null");
+        int i = this.zzd & Integer.MAX_VALUE;
+        if (i == Integer.MAX_VALUE) {
+            int f2 = cdhVar.f(this);
+            if (f2 >= 0) {
+                this.zzd = (this.zzd & Integer.MIN_VALUE) | f2;
+                return f2;
+            }
+            vce.b(emb.j(f2, "serialized size must be non-negative, was "));
+            return 0;
+        }
+        return i;
     }
 
-    public static void g(String str, String str2) {
-        if (!TextUtils.isEmpty(str)) {
-            return;
+    public abstract Object d(int i);
+
+    public final int e() {
+        if (m()) {
+            int f = kch.c.a(getClass()).f(this);
+            if (f >= 0) {
+                return f;
+            }
+            vce.b(emb.j(f, "serialized size must be non-negative, was "));
+            return 0;
         }
-        po6.j(str2);
+        int i = this.zzd & Integer.MAX_VALUE;
+        if (i != Integer.MAX_VALUE) {
+            return i;
+        }
+        int f2 = kch.c.a(getClass()).f(this);
+        if (f2 >= 0) {
+            this.zzd = (this.zzd & Integer.MIN_VALUE) | f2;
+            return f2;
+        }
+        vce.b(emb.j(f2, "serialized size must be non-negative, was "));
+        return 0;
     }
 
-    public static void h(Object obj) {
-        if (obj != null) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        yaf.i("null reference");
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        return kch.c.a(getClass()).c(this, (g4h) obj);
     }
 
-    public static void i(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        yaf.i(str);
+    public final i2h f() {
+        return (i2h) d(5);
     }
 
-    public static void j(String str, boolean z) {
-        if (z) {
-            return;
+    public final i2h g() {
+        i2h i2hVar = (i2h) d(5);
+        if (!i2hVar.a.equals(this)) {
+            if (!i2hVar.b.m()) {
+                g4h g4hVar = (g4h) i2hVar.a.d(4);
+                kch.c.a(g4hVar.getClass()).zzg(g4hVar, i2hVar.b);
+                i2hVar.b = g4hVar;
+            }
+            g4h g4hVar2 = i2hVar.b;
+            kch.c.a(g4hVar2.getClass()).zzg(g4hVar2, this);
         }
-        dld.b(str);
+        return i2hVar;
     }
 
-    public static void k(boolean z) {
-        if (z) {
-            return;
+    public final int hashCode() {
+        if (!m()) {
+            int i = this.zza;
+            if (i == 0) {
+                int d = kch.c.a(getClass()).d(this);
+                this.zza = d;
+                return d;
+            }
+            return i;
         }
-        dld.a();
+        return kch.c.a(getClass()).d(this);
+    }
+
+    public final void j() {
+        this.zzd &= Integer.MAX_VALUE;
+    }
+
+    public final void l() {
+        this.zzd = (this.zzd & Integer.MIN_VALUE) | Integer.MAX_VALUE;
+    }
+
+    public final boolean m() {
+        if ((this.zzd & Integer.MIN_VALUE) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        char[] cArr = ibh.a;
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        ibh.c(this, sb, 0);
+        return sb.toString();
     }
 }

@@ -1,34 +1,49 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class cnd extends ReplacementSpan {
-    public float a;
-    public final String b;
-    public final int c;
-    public final Paint d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class cnd extends TLMethod {
+    public String address;
+    private int flags;
+    public f4c geo_point;
 
-    public cnd(int i, Paint paint, String str) {
-        this.b = str;
-        this.c = i;
-        this.d = paint;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2 = (i3 + i5) / 2.0f;
-        paint.setColor(this.c);
-        float M = an.M(19.0f) / 2.0f;
-        canvas.drawRoundRect(f, f2 - M, f + this.a + an.M(11.33f), f2 + M, M, M, this.d);
-        canvas.drawText(this.b, an.O(5.66f) + f, i5 - an.M(6.0f), paint);
+    public final String getName() {
+        return "account.updateBusinessLocation";
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        float O = an.O(11.33f);
-        float measureText = paint.measureText(this.b);
-        this.a = measureText;
-        return (int) (O + measureText);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1637149926);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.geo_point != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        if (this.address != null) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 1, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.geo_point.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.address);
+        }
     }
 }

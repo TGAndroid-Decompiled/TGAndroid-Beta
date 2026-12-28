@@ -1,15 +1,62 @@
 package defpackage;
-public final class ik2 implements Runnable {
-    public final byte a;
-    public final jk2 b;
 
-    public ik2(jk2 jk2Var, byte b) {
-        this.a = b;
-        this.b = jk2Var;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+public final class ik2 extends FilterInputStream {
+    public int a;
+    public int b;
+
+    public ik2(InputStream inputStream) {
+        super(inputStream);
+        this.a = -1;
+        this.b = -1;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ik2.run():void");
+    public final boolean markSupported() {
+        return false;
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        if (i >= 0 && i2 >= 0 && i2 <= bArr.length - i) {
+            if (i2 == 0) {
+                return 0;
+            }
+            int read = read();
+            if (read == -1) {
+                return -1;
+            }
+            bArr[i] = (byte) read;
+            int i3 = 1;
+            while (i3 < i2) {
+                try {
+                    int read2 = read();
+                    if (read2 == -1) {
+                        break;
+                    }
+                    bArr[i + i3] = (byte) read2;
+                    i3++;
+                } catch (IOException unused) {
+                }
+            }
+            return i3;
+        }
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override
+    public final int read() {
+        int read = super.read();
+        if (read == 3 && this.a == 0 && this.b == 0) {
+            this.a = -1;
+            this.b = -1;
+            read = super.read();
+        }
+        this.a = this.b;
+        this.b = read;
+        return read;
     }
 }

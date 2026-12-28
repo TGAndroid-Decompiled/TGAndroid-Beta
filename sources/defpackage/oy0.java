@@ -1,56 +1,60 @@
 package defpackage;
 
-import org.telegram.ui.PasscodeActivity;
-public final class oy0 implements a6b {
-    public final byte a;
-    public final Object b;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import org.telegram.messenger.a;
+public enum oy0 {
+    IMPACT_LIGHT(new long[]{7}, new int[]{65}, new long[]{60}),
+    IMPACT_MEDIUM(new long[]{7}, new int[]{145}, new long[]{70}),
+    IMPACT_HEAVY(new long[]{7}, new int[]{255}, new long[]{80}),
+    IMPACT_RIGID(new long[]{3}, new int[]{225}, new long[]{50}),
+    IMPACT_SOFT(new long[]{10}, new int[]{175}, new long[]{55}),
+    NOTIFICATION_ERROR(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{200, 0, 200, 0, 255, 0, 145}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    NOTIFICATION_SUCCESS(new long[]{14, 65, 14}, new int[]{175, 0, 255}, new long[]{50, 60, 65}),
+    NOTIFICATION_WARNING(new long[]{14, 64, 14}, new int[]{225, 0, 175}, new long[]{65, 60, 40}),
+    SELECTION_CHANGE(new long[]{1}, new int[]{65}, new long[]{30}),
+    APP_ERROR(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
+    
+    public final long[] a;
+    public final int[] b;
+    public final long[] c;
+    public Object d;
 
-    public oy0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    oy0(long[] jArr, int[] iArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = iArr;
+        this.c = jArr2;
     }
 
-    @Override
-    public final void Q(int i, boolean z) {
-        nu6 nu6Var;
-        bf8 bf8Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ez0 ez0Var = ((nz0) obj).x;
-                if (i > an.M(20.0f)) {
-                    ez0Var.d(ez0Var.getTopActionBarOffsetY() + (-ez0Var.getOffsetY()));
-                    return;
+    public final void a() {
+        long[] jArr = this.c;
+        if (Build.VERSION.SDK_INT >= 26) {
+            Vibrator vibrator = nm.J;
+            if (vibrator == null) {
+                vibrator = (Vibrator) a.b.getSystemService("vibrator");
+                nm.J = vibrator;
+            }
+            Vibrator vibrator2 = vibrator;
+            if (this.d == null) {
+                if (vibrator2 == null) {
+                    vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
+                    nm.J = vibrator2;
                 }
-                return;
-            case 1:
-                xu6 xu6Var = (xu6) obj;
-                if (i > an.M(20.0f) && xu6Var.H1()) {
-                    an.x1(xu6Var.fragmentView);
+                if (!vibrator2.hasAmplitudeControl()) {
+                    this.d = VibrationEffect.createWaveform(jArr, -1);
+                } else {
+                    this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
                 }
-                if (i <= an.M(20.0f) && (nu6Var = xu6Var.X) != null) {
-                    nu6Var.run();
-                    xu6Var.X = null;
-                    return;
-                }
-                return;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= an.M(20.0f) && (bf8Var = passcodeActivity.X) != null) {
-                    bf8Var.run();
-                    passcodeActivity.X = null;
-                    return;
-                }
-                return;
-            default:
-                x1f x1fVar = (x1f) obj;
-                if (i <= an.M(20.0f)) {
-                    i = 0;
-                }
-                x1fVar.n = i;
-                x1fVar.onInsets(x1fVar.r, x1fVar.s, x1fVar.w, x1fVar.x);
-                return;
+            }
+            vibrator.vibrate((VibrationEffect) this.d);
+            return;
         }
+        Vibrator vibrator3 = nm.J;
+        if (vibrator3 == null) {
+            vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
+            nm.J = vibrator3;
+        }
+        vibrator3.vibrate(jArr, -1);
     }
 }

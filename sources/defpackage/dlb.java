@@ -1,23 +1,42 @@
 package defpackage;
+public final class dlb {
+    public static final dlb e;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
 
-import android.content.Context;
-public final class dlb extends pkb {
-    public sr1 H;
-    public final int w;
-    public final int x;
-    public int y;
-
-    public dlb(Context context, int i, int i2, fi0 fi0Var, int i3) {
-        super(context, i2, fi0Var, null);
-        this.w = i;
-        this.x = i3;
+    static {
+        ?? obj = new Object();
+        obj.a = true;
+        obj.b = true;
+        obj.c = false;
+        obj.d = false;
+        e = obj;
+        obj.a = true;
+        obj.b = true;
+        obj.c = false;
+        obj.d = false;
     }
 
-    @Override
-    public final void b(rkb rkbVar) {
-        int i;
-        if (rkbVar != null && (i = this.y) >= 0) {
-            rkbVar.a(this.w, this.x, i, this.H);
+    public static String a(String str, Class cls, boolean z) {
+        if (cls == null) {
+            return "ANONYMOUS";
+        }
+        if (cls.isArray()) {
+            Class<?> componentType = cls.getComponentType();
+            StringBuffer stringBuffer = new StringBuffer();
+            stringBuffer.append(a(componentType.getName(), componentType, z));
+            stringBuffer.append("[]");
+            return stringBuffer.toString();
+        } else if (z) {
+            int lastIndexOf = str.lastIndexOf(46);
+            if (lastIndexOf != -1) {
+                str = str.substring(lastIndexOf + 1);
+            }
+            return str.replace('$', '.');
+        } else {
+            return str.replace('$', '.');
         }
     }
 }

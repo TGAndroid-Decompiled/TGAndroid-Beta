@@ -1,79 +1,18 @@
 package defpackage;
-public abstract class j3h {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            switch (charAt) {
-                case '!':
-                case '\"':
-                case '#':
-                case '$':
-                case '%':
-                case '&':
-                case '\'':
-                case '(':
-                case ')':
-                case '*':
-                case '+':
-                case ',':
-                case '-':
-                case '.':
-                case '/':
-                    return true;
-                default:
-                    switch (charAt) {
-                        case ':':
-                        case ';':
-                        case '<':
-                        case '=':
-                        case '>':
-                        case '?':
-                        case '@':
-                            return true;
-                        default:
-                            switch (charAt) {
-                                case '[':
-                                case '\\':
-                                case ']':
-                                case '^':
-                                case '_':
-                                case '`':
-                                    return true;
-                                default:
-                                    switch (charAt) {
-                                        case '{':
-                                        case '|':
-                                        case '}':
-                                        case '~':
-                                            return true;
-                                        default:
-                                            return false;
-                                    }
-                            }
-                    }
-            }
-        }
-        return false;
+public enum j3h implements cqh {
+    RESULT_UNKNOWN(0),
+    RESULT_SUCCESS(1),
+    RESULT_FAIL(2),
+    RESULT_SKIPPED(3);
+    
+    public final byte a;
+
+    j3h(int i) {
+        this.a = i;
     }
 
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
-            }
-            i++;
-        }
-        return i2;
-    }
-
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
-            }
-            i++;
-        }
-        return i2;
+    @Override
+    public final String toString() {
+        return "<" + j3h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

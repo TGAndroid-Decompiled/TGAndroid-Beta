@@ -1,67 +1,141 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.RectF;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class bz8 implements View.OnClickListener {
-    public final fj7 a;
-    public final rx1 b;
-    public final oo9 c;
-    public final LinearLayout d;
-    public final y66 e;
-    public final y66 f;
-    public final fz8 h;
+public final class bz8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public bz8(fz8 fz8Var, fj7 fj7Var, rx1 rx1Var, oo9 oo9Var, LinearLayout linearLayout, y66 y66Var, y66 y66Var2) {
-        this.h = fz8Var;
-        this.a = fj7Var;
-        this.b = rx1Var;
-        this.c = oo9Var;
-        this.d = linearLayout;
-        this.e = y66Var;
-        this.f = y66Var2;
+    public bz8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final void onClick(View view) {
-        fj7 fj7Var = this.a;
-        ArrayList arrayList = fj7Var.b;
-        ArrayList arrayList2 = fj7Var.c;
-        if (!arrayList2.isEmpty()) {
-            int size = arrayList2.size();
-            fz8 fz8Var = this.h;
-            rx1 rx1Var = this.b;
-            if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-                TLObject tLObject = (TLObject) arrayList2.get(0);
-                if (tLObject == null) {
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 1:
+                profileActivity.g6 = null;
+                return;
+            case 4:
+                profileActivity.R1 = false;
+                profileActivity.a.S0 = true;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        c65 c65Var;
+        a aVar;
+        int u0;
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                c65Var = ((e) profileActivity).glassEngine;
+                c65Var.g();
+                aVar = ((e) profileActivity).actionBar;
+                if (profileActivity.t2) {
+                    u0 = 1090519039;
+                } else if (profileActivity.B6 != null) {
+                    u0 = 553648127;
+                } else {
+                    u0 = aje.u0(aje.Z7, profileActivity.D0);
+                }
+                aVar.L(u0, false);
+                yy8 yy8Var = profileActivity.i0;
+                ImageReceiver imageReceiver = yy8Var.b0;
+                rn l = imageReceiver.l();
+                if (l != null) {
+                    l.w(yy8Var);
+                }
+                imageReceiver.f();
+                au5 au5Var = yy8Var.d0;
+                if (au5Var != null) {
+                    au5Var.a();
+                    yy8Var.d0 = null;
+                }
+                yy8Var.c0 = 0.0f;
+                yy8Var.invalidate();
+                profileActivity.L0 = false;
+                profileActivity.F4(false);
+                return;
+            case 1:
+                if (profileActivity.g6 != null && !profileActivity.j6) {
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    profileActivity.h6 = animatorSet;
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(profileActivity, profileActivity.y5, 1.0f));
+                    profileActivity.h6.setDuration(100L);
+                    profileActivity.h6.addListener(new kw8(this, (byte) 2));
+                    profileActivity.h6.start();
+                }
+                profileActivity.F4(false);
+                profileActivity.g6 = null;
+                return;
+            case 2:
+                super.onAnimationEnd(animator);
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.k3(true);
+                return;
+            case 3:
+                AnimatorSet animatorSet2 = profileActivity.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    profileActivity.w = null;
                     return;
                 }
-                Bundle bundle = new Bundle();
-                if (tLObject instanceof TLRPC.User) {
-                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-                } else if (tLObject instanceof TLRPC.Chat) {
-                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-                }
-                rx1Var.presentFragment(new ProfileActivity(bundle, null));
-                fz8Var.b(false);
                 return;
-            }
-            if (pxa.Y0 > 0 && rx1Var.q1.getKeyboardHeight() < an.M(20.0f)) {
-                q51 t = new x51(j41.a(fz8Var.getContext()), fz8Var.b).t(an.X2(qo6.M0(2131748127, null)), null);
-                rx1Var.G1 = t;
-                t.j = 4000;
-                t.j();
-                pxa.Q(pxa.Y0 - 1);
-            }
-            oo9 oo9Var = this.c;
-            oo9Var.requestLayout();
-            this.d.requestLayout();
-            oo9Var.getAdapter().f();
-            this.e.N(this.f);
+            case 4:
+                profileActivity.R1 = false;
+                profileActivity.a.S0 = true;
+                profileActivity.n2.removeListener(this);
+                profileActivity.g1.setBackgroundColor(-16777216);
+                profileActivity.b0.setVisibility(8);
+                profileActivity.r0.setVisibility(0);
+                profileActivity.r0.setAlpha(1.0f);
+                return;
+            case 5:
+                profileActivity.n2.removeListener(this);
+                profileActivity.r0.setVisibility(8);
+                profileActivity.r0.setAlpha(1.0f);
+                return;
+            default:
+                profileActivity.A0 = null;
+                profileActivity.fragmentView.invalidate();
+                return;
         }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                return;
+            case 4:
+                RectF rectF = ProfileActivity.o7;
+                ProfileActivity profileActivity = this.b;
+                profileActivity.Q3(false);
+                profileActivity.r0.setAnimatedFileMaybe(profileActivity.i0.getImageReceiver().l());
+                profileActivity.r0.L();
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
+    }
+
+    private final void a(Animator animator) {
     }
 }

@@ -1,17 +1,82 @@
 package defpackage;
-public final class owf implements t68 {
-    public static final owf a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+import java.io.BufferedOutputStream;
+public final class owf extends BufferedOutputStream {
+    public final void a(nwf nwfVar) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int length;
+        int i5;
+        int length2;
+        byte[] bArr;
+        if (nwfVar.a) {
+            i = 128;
+        } else {
+            i = 0;
         }
-        throw new ClassCastException();
+        if (nwfVar.b) {
+            i2 = 64;
+        } else {
+            i2 = 0;
+        }
+        int i6 = i | i2;
+        if (nwfVar.c) {
+            i3 = 32;
+        } else {
+            i3 = 0;
+        }
+        int i7 = i6 | i3;
+        if (nwfVar.d) {
+            i4 = 16;
+        } else {
+            i4 = 0;
+        }
+        write(i7 | i4 | (nwfVar.e & 15));
+        byte[] bArr2 = nwfVar.g;
+        if (bArr2 == null) {
+            length = 0;
+        } else {
+            length = bArr2.length;
+        }
+        if (length <= 125) {
+            i5 = length | 128;
+        } else if (length <= 65535) {
+            i5 = 254;
+        } else {
+            i5 = 255;
+        }
+        write(i5);
+        byte[] bArr3 = nwfVar.g;
+        if (bArr3 == null) {
+            length2 = 0;
+        } else {
+            length2 = bArr3.length;
+        }
+        if (length2 > 125) {
+            if (length2 <= 65535) {
+                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
+            } else {
+                bArr = new byte[8];
+                for (int i8 = 7; i8 >= 0; i8--) {
+                    bArr[i8] = (byte) (length2 & 255);
+                    length2 >>>= 8;
+                }
+            }
+            write(bArr);
+        }
+        byte[] bArr4 = new byte[4];
+        wm7.a.nextBytes(bArr4);
+        write(bArr4);
+        byte[] bArr5 = nwfVar.g;
+        if (bArr5 == null) {
+            return;
+        }
+        byte[] bArr6 = new byte[bArr5.length];
+        for (int i9 = 0; i9 < bArr5.length; i9++) {
+            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
+        }
+        write(bArr6);
     }
 }

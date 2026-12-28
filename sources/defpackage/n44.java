@@ -1,56 +1,31 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.method.KeyListener;
-import android.text.method.MetaKeyKeyListener;
-import android.view.KeyEvent;
-import android.view.View;
-public final class n44 implements KeyListener {
-    public final KeyListener a;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class n44 {
+    public final rrc a;
+    public final TLRPC.TL_messages_stickerSet b;
+    public final TLRPC.StickerSet c;
+    public final ArrayList d;
+    public final TLRPC.Document e;
 
-    public n44(KeyListener keyListener) {
-        this.a = keyListener;
-    }
-
-    @Override
-    public final void clearMetaKeyState(View view, Editable editable, int i) {
-        this.a.clearMetaKeyState(view, editable, i);
-    }
-
-    @Override
-    public final int getInputType() {
-        return this.a.getInputType();
-    }
-
-    @Override
-    public final boolean onKeyDown(View view, Editable editable, int i, KeyEvent keyEvent) {
-        boolean e;
-        if (i != 67) {
-            if (i != 112) {
-                e = false;
-            } else {
-                e = sa7.e(editable, keyEvent, true);
-            }
-        } else {
-            e = sa7.e(editable, keyEvent, false);
+    public n44(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
+        TLRPC.Document document = null;
+        this.a = null;
+        this.b = tL_messages_stickerSet;
+        this.c = tL_messages_stickerSet.set;
+        this.d = arrayList;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            document = (TLRPC.Document) arrayList.get(0);
         }
-        if (e) {
-            MetaKeyKeyListener.adjustMetaAfterKeypress(editable);
-            return true;
-        } else if (this.a.onKeyDown(view, editable, i, keyEvent)) {
-            return true;
-        } else {
-            return false;
-        }
+        this.e = document;
     }
 
-    @Override
-    public final boolean onKeyOther(View view, Editable editable, KeyEvent keyEvent) {
-        return this.a.onKeyOther(view, editable, keyEvent);
-    }
-
-    @Override
-    public final boolean onKeyUp(View view, Editable editable, int i, KeyEvent keyEvent) {
-        return this.a.onKeyUp(view, editable, i, keyEvent);
+    public n44(rrc rrcVar, ArrayList arrayList) {
+        this.a = rrcVar;
+        this.b = null;
+        this.c = rrcVar.set;
+        this.d = arrayList;
+        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
     }
 }

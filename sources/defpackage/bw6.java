@@ -1,14 +1,49 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public final class bw6 extends w20 {
-    public static final Logger r = Logger.getLogger(bw6.class.getName());
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class bw6 implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public bw6(java.io.BufferedInputStream r28, long r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bw6.<init>(java.io.BufferedInputStream, long):void");
+    public bw6(em2 em2Var, long j, bm2 bm2Var, int i, int i2, boolean z, dy3 dy3Var) {
+        this.f = em2Var;
+        this.b = j;
+        this.h = bm2Var;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.n = dy3Var;
     }
 
-    public static long b(defpackage.cw6 r29, long r30, defpackage.q41 r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bw6.b(cw6, long, q41):long");
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bw6.run():void");
+    }
+
+    public bw6(sy6 sy6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
+        this.f = sy6Var;
+        this.e = z;
+        this.h = arrayList;
+        this.c = i;
+        this.b = j;
+        this.d = i2;
+        this.n = runnable;
+    }
+
+    public bw6(xx7 xx7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
+        this.f = xx7Var;
+        this.n = longSparseIntArray;
+        this.h = arrayList;
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
     }
 }

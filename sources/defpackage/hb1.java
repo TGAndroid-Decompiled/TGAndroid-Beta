@@ -1,6 +1,6 @@
 package defpackage;
-public final class hb1 {
-    public float a;
-    public float b;
-    public float c;
+
+import java.io.Serializable;
+public final class hb1 implements Serializable {
+    public static final hb1 a = new Object();
 }

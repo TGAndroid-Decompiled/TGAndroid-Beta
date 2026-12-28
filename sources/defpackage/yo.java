@@ -1,171 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class yo extends View {
-    public final byte a;
-    public final byte b;
-    public final byte c;
-    public int d;
-    public final ArrayList e;
-    public float f;
-    public float h;
-    public Integer n;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+public final class yo extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    public yo(Context context) {
-        super(context);
-        this.e = new ArrayList();
-        this.a = (byte) 20;
-        this.b = (byte) 60;
-        this.c = (byte) 60;
-    }
-
-    public final void a(jm9 jm9Var) {
-        TLRPC.TL_availableReaction tL_availableReaction;
-        TLRPC.TL_availableReaction tL_availableReaction2;
-        TLRPC.Document document;
-        pn l;
-        String W;
-        if (jm9Var.f != null) {
-            tL_availableReaction = (TLRPC.TL_availableReaction) q57.e0(mfe.w0).r.get(jm9Var.f);
-        } else {
-            tL_availableReaction = null;
-        }
-        if (tL_availableReaction == null) {
-            document = pn.e(mfe.w0, jm9Var.g);
-            if (document != null && (W = vh7.W(document, null, null)) != null) {
-                tL_availableReaction = (TLRPC.TL_availableReaction) q57.e0(mfe.w0).r.get(W);
-            }
-            tL_availableReaction2 = tL_availableReaction;
-        } else {
-            tL_availableReaction2 = tL_availableReaction;
-            document = null;
-        }
-        ArrayList arrayList = this.e;
-        if (document == null) {
-            if (tL_availableReaction2 != null) {
-                ImageReceiver imageReceiver = new ImageReceiver(null);
-                imageReceiver.o0(this);
-                int i = this.d;
-                this.d = i + 1;
-                imageReceiver.y1 = Integer.toString(i);
-                oz5 b = oz5.b(tL_availableReaction2.around_animation);
-                StringBuilder sb = new StringBuilder();
-                byte b2 = this.b;
-                sb.append((int) b2);
-                sb.append("_");
-                sb.append((int) b2);
-                sb.append("_nolimit");
-                imageReceiver.c0(b, sb.toString(), null, "tgs", tL_availableReaction2, 1);
-                imageReceiver.L(0);
-                imageReceiver.H();
-                arrayList.add(imageReceiver);
-                invalidate();
-                return;
-            }
-            l = pn.m(2, jm9Var.g, null, mfe.w0);
-        } else {
-            l = pn.l(2, mfe.w0, document);
-        }
-        if (this.n != null) {
-            l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));
-        }
-        rn a = rn.a(l, false, !l.c());
-        a.f(this);
-        arrayList.add(a);
-        invalidate();
-    }
-
-    public final void b(float f, float f2) {
-        setTranslationX(f - (getMeasuredWidth() / 2.0f));
-        float measuredHeight = f2 - (getMeasuredHeight() / 2.0f);
-        this.f = measuredHeight;
-        setTranslationY(measuredHeight + this.h);
+    public yo(Drawable.ConstantState constantState) {
+        this.a = constantState;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = an.M(this.c);
-        int M2 = an.M(this.b);
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                Object obj = arrayList.get(i);
-                if (obj instanceof ImageReceiver) {
-                    ImageReceiver imageReceiver = (ImageReceiver) obj;
-                    float f = M2;
-                    imageReceiver.h0((getMeasuredWidth() - M2) / 2.0f, (getMeasuredHeight() - M2) / 2.0f, f, f);
-                    imageReceiver.g(canvas);
-                } else if (obj instanceof rn) {
-                    rn rnVar = (rn) obj;
-                    rnVar.e((int) ((getMeasuredWidth() - M) / 2.0f), (int) ((getMeasuredHeight() - M) / 2.0f), (int) ((getMeasuredWidth() + M) / 2.0f), (int) ((getMeasuredHeight() + M) / 2.0f));
-                    rnVar.b(canvas);
-                    if (rnVar.c()) {
-                        rnVar.d(this);
-                        arrayList.remove(rnVar);
-                    }
-                }
-                i++;
-            } else {
-                return;
-            }
-        }
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (obj instanceof ImageReceiver) {
-                    ((ImageReceiver) obj).J();
-                } else if (obj instanceof rn) {
-                    ((rn) obj).d(this);
-                }
-            }
-        }
-        arrayList.clear();
+    public final int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        byte b2 = this.b;
-        int max = Math.max((int) b, (int) b2);
-        byte b3 = this.c;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(an.M(Math.max((int) b3, max)), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(Math.max((int) b3, Math.max((int) b, (int) b2))), 1073741824));
+    public final Drawable newDrawable() {
+        zo zoVar = new zo(null);
+        Drawable newDrawable = this.a.newDrawable();
+        zoVar.b = newDrawable;
+        newDrawable.setCallback(zoVar.e);
+        return zoVar;
     }
 
-    public void setColor(int i) {
-        this.n = Integer.valueOf(i);
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
-        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 < arrayList.size()) {
-                Object obj = arrayList.get(i2);
-                if (obj instanceof ImageReceiver) {
-                    ((ImageReceiver) obj).r1 = porterDuffColorFilter;
-                } else if (obj instanceof rn) {
-                    ((rn) obj).a.setColorFilter(porterDuffColorFilter2);
-                }
-                i2++;
-            } else {
-                return;
-            }
-        }
+    @Override
+    public final Drawable newDrawable(Resources resources) {
+        zo zoVar = new zo(null);
+        Drawable newDrawable = this.a.newDrawable(resources);
+        zoVar.b = newDrawable;
+        newDrawable.setCallback(zoVar.e);
+        return zoVar;
+    }
+
+    @Override
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        zo zoVar = new zo(null);
+        Drawable newDrawable = this.a.newDrawable(resources, theme);
+        zoVar.b = newDrawable;
+        newDrawable.setCallback(zoVar.e);
+        return zoVar;
     }
 }

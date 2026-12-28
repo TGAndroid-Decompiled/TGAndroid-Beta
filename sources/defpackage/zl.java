@@ -1,33 +1,18 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PictureInPictureParams;
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.FilesMigrationService;
-public abstract class zl {
-    public static Notification.Builder a(Context context, String str) {
-        return new Notification.Builder(context, str);
+import android.view.View;
+public final class zl implements View.OnLayoutChangeListener {
+    public final kf9 a;
+    public final Runnable b;
+
+    public zl(kf9 kf9Var, Runnable runnable) {
+        this.a = kf9Var;
+        this.b = runnable;
     }
 
-    public static Notification.Builder b(FilesMigrationService filesMigrationService, String str) {
-        return new Notification.Builder(filesMigrationService, str);
-    }
-
-    public static PictureInPictureParams.Builder c() {
-        return new PictureInPictureParams.Builder();
-    }
-
-    public static SurfaceTexture d() {
-        return new SurfaceTexture(false);
-    }
-
-    public static void e() {
-    }
-
-    public static void f() {
-    }
-
-    public static void g() {
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.a.removeOnLayoutChangeListener(this);
+        this.b.run();
     }
 }

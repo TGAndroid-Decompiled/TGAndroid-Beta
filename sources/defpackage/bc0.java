@@ -1,20 +1,22 @@
 package defpackage;
-public final class bc0 extends l43 {
+public final class bc0 {
     public final String a;
-    public final String b;
+    public final long b;
+    public final long c;
 
-    public bc0(String str, String str2) {
+    public bc0(long j, long j2, String str) {
         this.a = str;
-        this.b = str2;
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof l43) {
-            bc0 bc0Var = (bc0) ((l43) obj);
-            if (this.a.equals(bc0Var.a) && this.b.equals(bc0Var.b)) {
+        if (obj instanceof bc0) {
+            bc0 bc0Var = (bc0) obj;
+            if (this.a.equals(bc0Var.a) && this.b == bc0Var.b && this.c == bc0Var.c) {
                 return true;
             }
         }
@@ -22,13 +24,17 @@ public final class bc0 extends l43 {
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        long j = this.b;
+        long j2 = this.c;
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
         sb.append(this.a);
-        sb.append(", variantId=");
-        return w50.k(sb, this.b, "}");
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", tokenCreationTimestamp=");
+        return ss6.r(sb, this.c, "}");
     }
 }

@@ -1,40 +1,38 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ViewGroup;
-public final class cb extends wk2 {
-    public final byte d;
-    public final ViewGroup e;
+import android.text.TextUtils;
+import android.view.View;
+public final class cb extends c3f {
+    public static final int b = 0;
 
-    public cb(y25 y25Var, Context context, ua3 ua3Var) {
-        super(24, ua3Var, context);
-        this.d = (byte) 2;
-        this.e = y25Var;
+    static {
+        c3f.h(new c3f());
     }
 
     @Override
-    public final void invalidate() {
-        byte b = this.d;
-        ViewGroup viewGroup = this.e;
-        switch (b) {
-            case 0:
-                super.invalidate();
-                ((fb) viewGroup).invalidate();
-                return;
-            case 1:
-                super.invalidate();
-                ((vl3) viewGroup).invalidate();
-                return;
-            default:
-                super.invalidate();
-                ((y25) viewGroup).invalidate();
-                return;
-        }
+    public final void b(android.view.View r27, defpackage.d3f r28, boolean r29, defpackage.o4f r30, defpackage.t4f r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cb.b(android.view.View, d3f, boolean, o4f, t4f):void");
     }
 
-    public cb(ViewGroup viewGroup, Context context, krd krdVar, byte b) {
-        super(21, krdVar, context);
-        this.d = b;
-        this.e = viewGroup;
+    @Override
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        if (d3fVar.I == d3fVar2.I && TextUtils.equals(d3fVar.n, d3fVar2.n)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new db(context, wieVar);
+    }
+
+    @Override
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        if (d3fVar.I == d3fVar2.I && TextUtils.isEmpty(d3fVar.n) == TextUtils.isEmpty(d3fVar2.n)) {
+            return true;
+        }
+        return false;
     }
 }

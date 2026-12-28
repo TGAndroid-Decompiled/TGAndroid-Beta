@@ -1,37 +1,27 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Map;
-public final class z06 extends o06 {
-    public final u06 b;
+import android.view.View;
+import android.view.ViewGroup;
+public final class z06 extends m8 {
+    public final ViewGroup p;
+    public final g16 q;
 
-    public z06(u06 u06Var) {
-        this.b = u06Var;
+    public z06(g16 g16Var, View view, ViewGroup viewGroup) {
+        super(view, -2, -2);
+        this.q = g16Var;
+        this.p = viewGroup;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            Collection collection = (Collection) this.b.a().get(key);
-            if (collection != null && collection.contains(value)) {
-                return true;
-            }
+    public final void dismiss() {
+        d(true);
+        ViewGroup viewGroup = this.p;
+        g16 g16Var = this.q;
+        g16Var.w(viewGroup);
+        Runnable runnable = g16Var.p;
+        if (runnable != null) {
+            runnable.run();
+            g16Var.p = null;
         }
-        return false;
-    }
-
-    @Override
-    public final jee iterator() {
-        u06 u06Var = this.b;
-        u06Var.getClass();
-        return new y06(u06Var);
-    }
-
-    @Override
-    public final int size() {
-        return this.b.f;
     }
 }

@@ -1,27 +1,46 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import java.lang.reflect.Array;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public final class fce extends ece {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class fce extends TLMethod {
+    public byte[] data_gasless;
+    public byte[] data_normal;
+    private int flags;
+    public String gaslessMessageBodyHash;
+    public String normalMessageBodyHash;
+    public long random_id;
+    public b9c user_id;
+
     @Override
-    public final Typeface i(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(this.f, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            zwd.j(e);
-            return null;
-        }
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final Method l(Class cls) {
-        Class cls2 = Integer.TYPE;
-        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), String.class, cls2, cls2);
-        declaredMethod.setAccessible(true);
-        return declaredMethod;
+    public final String getName() {
+        return "wallet.sendTransfer";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-639247902);
+        int i = this.flags;
+        if (this.data_gasless != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeByteArray(this.data_normal);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.data_gasless);
+        }
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

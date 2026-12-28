@@ -1,55 +1,14 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-public final class aqh implements wyf {
-    public final WeakReference a;
-    public final moh b = new moh(this);
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public abstract class aqh {
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
 
-    public aqh(ajh ajhVar) {
-        this.a = new WeakReference(ajhVar);
-    }
-
-    @Override
-    public final void c(Runnable runnable, Executor executor) {
-        this.b.c(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        ajh ajhVar = (ajh) this.a.get();
-        boolean cancel = this.b.cancel(z);
-        if (cancel && ajhVar != null) {
-            ajhVar.a = null;
-            ajhVar.b = null;
-            ajhVar.c.i(null);
-            return true;
-        }
-        return cancel;
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof e5g;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public static boolean a(defpackage.l46 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aqh.a(l46, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
     }
 }

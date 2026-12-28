@@ -1,30 +1,58 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class uac extends x9c {
-    public TLRPC.TL_chatBannedRights default_banned_rights;
-    public TLRPC.Peer peer;
-    public int version;
+import org.telegram.tgnet.tl.TL_stories;
+public abstract class uac extends TLObject {
+    public vac coordinates;
+    public boolean dark;
+    public boolean flipped;
+    public TLRPC.Reaction reaction;
 
-    @Override
-    public final String getName() {
-        return "updateChatDefaultBannedRights";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.default_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.version = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1421875280);
-        this.peer.serializeToStream(outputSerializedData);
-        this.default_banned_rights.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.version);
+    public static uac TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_mediaAreaWeather2;
+        switch (i) {
+            case -2057362882:
+                tL_mediaAreaWeather2 = new TL_stories.TL_mediaAreaWeather2();
+                break;
+            case -1300094593:
+                tL_mediaAreaWeather2 = new TLObject();
+                break;
+            case -1098720356:
+                tL_mediaAreaWeather2 = new TLObject();
+                break;
+            case -891992787:
+                tL_mediaAreaWeather2 = new TLObject();
+                break;
+            case -544523486:
+                tL_mediaAreaWeather2 = new TLObject();
+                break;
+            case 340088945:
+                tL_mediaAreaWeather2 = new TLObject();
+                break;
+            case 577893055:
+                tL_mediaAreaWeather2 = new TLObject();
+                break;
+            case 926421125:
+                tL_mediaAreaWeather2 = new TLObject();
+                break;
+            case 1132918857:
+                tL_mediaAreaWeather2 = new TL_stories.TL_mediaAreaWeatherOld();
+                break;
+            case 1235637404:
+                tL_mediaAreaWeather2 = new TLObject();
+                break;
+            case 1468491885:
+                tL_mediaAreaWeather2 = new TLObject();
+                break;
+            case 1996756655:
+                tL_mediaAreaWeather2 = new TLObject();
+                break;
+            default:
+                tL_mediaAreaWeather2 = null;
+                break;
+        }
+        return (uac) TLObject.TLdeserialize("MediaArea", tL_mediaAreaWeather2, inputSerializedData, i, z);
     }
 }

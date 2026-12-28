@@ -1,65 +1,51 @@
 package defpackage;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class td8 extends GestureDetector.SimpleOnGestureListener {
-    public float a;
-    public boolean b;
-    public float c;
-    public final vd8 d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class td8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final bf8 b;
 
-    public td8(vd8 vd8Var) {
-        this.d = vd8Var;
+    public td8(bf8 bf8Var, byte b) {
+        this.a = b;
+        this.b = bf8Var;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        float f;
-        vd8 vd8Var = this.d;
-        boolean contains = vd8Var.e.contains(motionEvent.getX(), motionEvent.getY());
-        if (vd8Var.f != contains) {
-            vd8Var.f = contains;
-            vd8Var.invalidate();
-            if (contains) {
-                ud8 ud8Var = vd8Var.O;
-                if (ud8Var != null) {
-                    f = ud8Var.get();
-                } else {
-                    f = vd8Var.L.c;
+    public final void onAnimationEnd(Animator animator) {
+        xd8 xd8Var;
+        Runnable runnable;
+        byte b = this.a;
+        bf8 bf8Var = this.b;
+        switch (b) {
+            case 0:
+                bf8Var.X2 = 0.0f;
+                bf8Var.V2.setAlpha(1.0f);
+                bf8Var.V2.setVisibility(8);
+                bf8Var.V2.k();
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                bf8Var.r2.e();
+                bf8Var.l2 = bf8Var.S1;
+                vd8 vd8Var = bf8Var.F1;
+                if (vd8Var != null && (runnable = vd8Var.x) != null) {
+                    runnable.run();
+                    vd8Var.x = null;
                 }
-                this.a = f;
-                this.b = false;
-            }
+                if (bf8Var.o1 && !bf8Var.Z1) {
+                    qkb qkbVar = ((hkb) bf8Var.u1).d;
+                    if (qkbVar.y) {
+                        qkbVar.y = false;
+                        qkbVar.U();
+                    }
+                }
+                if (!bf8Var.Z1 && (xd8Var = bf8Var.H2) != null) {
+                    xd8Var.setVisibility(8);
+                }
+                bf8Var.z2 = true;
+                bf8Var.invalidate();
+                return;
         }
-        return vd8Var.f;
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        vd8 vd8Var = this.d;
-        if (vd8Var.f) {
-            if (!this.b) {
-                this.c = motionEvent.getY() - motionEvent2.getY();
-                this.b = true;
-            }
-            float f3 = this.a;
-            float y = ((motionEvent.getY() - motionEvent2.getY()) - this.c) / vd8Var.e.height();
-            float f4 = vd8Var.K;
-            float f5 = vd8Var.J;
-            float a = x0h.a(kl4.z(f4, f5, y, f3), f5, f4);
-            ud8 ud8Var = vd8Var.O;
-            if (ud8Var != null) {
-                ud8Var.N1(a);
-            } else {
-                vd8Var.L.c = a;
-            }
-            vd8Var.x.f(true, a);
-            Runnable runnable = vd8Var.M;
-            if (runnable != null) {
-                runnable.run();
-            }
-            vd8Var.invalidate();
-        }
-        return vd8Var.f;
     }
 }

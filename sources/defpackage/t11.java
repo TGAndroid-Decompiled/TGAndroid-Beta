@@ -1,32 +1,40 @@
 package defpackage;
 
-import android.support.v4.media.session.MediaSessionCompat$Token;
-public final class t11 {
-    public final boolean a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import java.util.Iterator;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoSource;
+public final class t11 implements VideoSink {
+    public final byte a;
+    public final Object b;
 
-    public t11(fod fodVar, int i, t11 t11Var, vk3 vk3Var, boolean z) {
-        this.c = true;
-        this.d = false;
-        this.e = fodVar;
-        this.b = i;
-        this.a = z;
-        this.f = t11Var;
-        this.g = vk3Var;
+    public t11(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public t11(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = i;
-        this.f = str;
-        this.g = str2;
-        this.e = mediaSessionCompat$Token;
-        this.c = z2;
-        this.d = z3;
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                u11 u11Var = (u11) obj;
+                VideoSink incomingVideoSink = u11Var.v.a.getIncomingVideoSink(u11Var.a);
+                if (incomingVideoSink != null) {
+                    incomingVideoSink.onFrame(videoFrame);
+                    return;
+                }
+                return;
+            case 1:
+                Iterator it = ((xz9) obj).a.iterator();
+                while (it.hasNext()) {
+                    ((VideoSink) it.next()).onFrame(videoFrame);
+                }
+                return;
+            default:
+                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
+                return;
+        }
     }
 }

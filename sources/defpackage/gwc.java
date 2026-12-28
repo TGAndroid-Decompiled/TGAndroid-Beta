@@ -2,27 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class gwc extends TLMethod {
-    public String phone_code_hash;
-    public String phone_number;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class gwc extends zsc {
+    public TLRPC.Message message;
+    public int pts;
+    public int pts_count;
 
     @Override
     public final String getName() {
-        return "auth.cancelCode";
+        return "updateNewMessage";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(520357240);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeInt32(522914557);
+        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

@@ -1,27 +1,17 @@
 package defpackage;
+public final class w5h implements mz7 {
+    public static final w5h a = new Object();
 
-import org.telegram.tgnet.TLObject;
-public abstract class w5h {
-    public static void a(int i, int i2, int i3, int[] iArr) {
-        iArr[0] = 0;
-        if (i == 0) {
-            iArr[1] = i3 - i2;
-            iArr[2] = i2;
-            return;
-        }
-        iArr[1] = 0;
-        iArr[2] = Math.round((i2 * 224) / 480.0f);
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static egc b(int i, int i2, int i3) {
-        ?? tLObject = new TLObject();
-        ?? tLObject2 = new TLObject();
-        tLObject.rect = tLObject2;
-        tLObject2.x = i * 10;
-        tLObject2.y = i2 * 10;
-        int i4 = i3 * 10;
-        tLObject2.w = i4;
-        tLObject2.h = i4;
-        return tLObject;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

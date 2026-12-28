@@ -1,53 +1,30 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 public final class dn6 implements Runnable {
     public final byte a;
-    public final Surface b;
-    public final SurfaceTexture c;
+    public final en6 b;
 
-    public dn6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+    public dn6(en6 en6Var, byte b) {
         this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
+        this.b = en6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
+        en6 en6Var = this.b;
         switch (b) {
             case 0:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    return;
-                }
-                return;
-            case 2:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
-            case 3:
-                an.h3(new dn6(surface, surfaceTexture, (byte) 4));
+                sa9 sa9Var = en6Var.h;
+                sa9Var.getAnimatedDrawable().J(0, false, false);
+                sa9Var.d();
+                EditTextBoldCursor editTextBoldCursor = en6Var.b;
+                editTextBoldCursor.requestFocus();
+                nm.J3(editTextBoldCursor);
                 return;
             default:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
+                en6Var.b.requestFocus();
                 return;
         }
     }

@@ -1,55 +1,55 @@
 package defpackage;
-public final class ay2 extends zx2 implements fha {
-    public final long i;
-    public final long j;
 
-    public ay2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
-        super(j, j2, i, i2, z, z2);
-        this.i = j3;
-        this.j = j == -1 ? -1L : j;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class ay2 implements View.OnClickListener {
+    public final byte a;
+    public final my2 b;
+
+    public ay2(my2 my2Var, byte b) {
+        this.a = b;
+        this.b = my2Var;
     }
 
     @Override
-    public final long a() {
-        return this.j;
-    }
-
-    @Override
-    public final long b() {
-        return this.b;
-    }
-
-    @Override
-    public final zga e(long j) {
-        long j2 = this.i;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            long j3 = this.j;
-            if (j3 != -1) {
-                long j4 = this.c;
-                long j5 = this.b;
-                cha chaVar = new cha(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new zga(chaVar, chaVar);
-            }
+    public final void onClick(View view) {
+        byte b = this.a;
+        my2 my2Var = this.b;
+        switch (b) {
+            case 0:
+                my2Var.K = false;
+                my2Var.z.invalidate();
+                my2Var.b();
+                return;
+            case 1:
+                Activity activity = my2Var.w;
+                if (activity instanceof LaunchActivity) {
+                    LaunchActivity launchActivity = (LaunchActivity) activity;
+                    if (launchActivity.O() != null && launchActivity.O().getLastFragment() != null) {
+                        launchActivity.O().getLastFragment().dismissCurrentDialog();
+                    }
+                    launchActivity.u0(new PremiumPreviewFragment(0, PremiumPreviewFragment.x0(5)));
+                }
+                my2Var.K = false;
+                my2Var.z.invalidate();
+                my2Var.b();
+                return;
+            case 2:
+                ky2 ky2Var = my2Var.l;
+                if (ky2Var != null) {
+                    ky2Var.H1();
+                }
+                my2Var.d();
+                return;
+            default:
+                ky2 ky2Var2 = my2Var.l;
+                if (ky2Var2 != null) {
+                    ky2Var2.S();
+                }
+                my2Var.d();
+                return;
         }
-        return super.e(j);
-    }
-
-    @Override
-    public final long f(long j) {
-        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
-    }
-
-    @Override
-    public final int g() {
-        return this.e;
-    }
-
-    @Override
-    public final long h() {
-        long j = this.i;
-        if (j != -9223372036854775807L) {
-            return j;
-        }
-        return this.f;
     }
 }

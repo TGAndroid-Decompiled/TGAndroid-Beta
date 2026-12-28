@@ -1,105 +1,89 @@
 package defpackage;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-public final class rpg extends mrg {
-    public final nxf a;
-    public final int b;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Map;
+import java.util.WeakHashMap;
+public final class rpg extends zt4 implements ba6 {
+    public static final WeakHashMap p0 = new WeakHashMap();
+    public final an8 o0 = new an8();
 
-    public rpg(nxf nxfVar) {
-        nxfVar.getClass();
-        this.a = nxfVar;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            nxf nxfVar2 = this.a;
-            if (i >= nxfVar2.s) {
-                break;
-            }
-            int a = ((mrg) nxfVar2.get(i)).a();
-            if (i2 < a) {
-                i2 = a;
-            }
-            i++;
+    @Override
+    public final void A() {
+        this.Y = true;
+        an8 an8Var = this.o0;
+        an8Var.a = (byte) 5;
+        for (x96 x96Var : ((Map) an8Var.b).values()) {
+            x96Var.onDestroy();
         }
-        int i3 = i2 + 1;
-        this.b = i3;
-        if (i3 <= 8) {
-            return;
-        }
-        throw new IOException("Exceeded cutoff limit for max depth of cbor value");
     }
 
     @Override
-    public final int a() {
-        return this.b;
+    public final void F() {
+        this.Y = true;
+        an8 an8Var = this.o0;
+        an8Var.a = (byte) 3;
+        for (x96 x96Var : ((Map) an8Var.b).values()) {
+            x96Var.onResume();
+        }
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        nxf nxfVar = this.a;
-        int i = nxfVar.s;
-        mrg mrgVar = (mrg) obj;
-        int zza = mrgVar.zza();
-        int c = mrg.c(Byte.MIN_VALUE);
-        if (c != zza) {
-            return c - mrgVar.zza();
-        }
-        nxf nxfVar2 = ((rpg) mrgVar).a;
-        int i2 = nxfVar2.s;
-        if (i != i2) {
-            return i - i2;
-        }
-        for (int i3 = 0; i3 < i; i3++) {
-            int compareTo = ((mrg) nxfVar.get(i3)).compareTo((mrg) nxfVar2.get(i3));
-            if (compareTo != 0) {
-                return compareTo;
-            }
-        }
-        return 0;
+    public final void G(Bundle bundle) {
+        this.o0.c(bundle);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void H() {
+        this.Y = true;
+        an8 an8Var = this.o0;
+        an8Var.a = (byte) 2;
+        for (x96 x96Var : ((Map) an8Var.b).values()) {
+            x96Var.onStart();
         }
-        if (obj == null || rpg.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((rpg) obj).a);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(mrg.c(Byte.MIN_VALUE)), this.a});
+    @Override
+    public final void I() {
+        this.Y = true;
+        an8 an8Var = this.o0;
+        an8Var.a = (byte) 4;
+        for (x96 x96Var : ((Map) an8Var.b).values()) {
+            x96Var.onStop();
+        }
     }
 
-    public final String toString() {
-        nxf nxfVar = this.a;
-        if (nxfVar.isEmpty()) {
-            return "[]";
+    @Override
+    public final void a(String str, x96 x96Var) {
+        this.o0.a(str, x96Var);
+    }
+
+    @Override
+    public final x96 b(Class cls, String str) {
+        return (x96) cls.cast(((Map) this.o0.b).get(str));
+    }
+
+    @Override
+    public final void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.i(str, fileDescriptor, printWriter, strArr);
+        for (x96 x96Var : ((Map) this.o0.b).values()) {
+            x96Var.dump(str, fileDescriptor, printWriter, strArr);
         }
-        ArrayList arrayList = new ArrayList();
-        int i = nxfVar.s;
-        for (int i2 = 0; i2 < i; i2++) {
-            arrayList.add(((mrg) nxfVar.get(i2)).toString().replace("\n", "\n  "));
+    }
+
+    @Override
+    public final void x(int i, int i2, Intent intent) {
+        super.x(i, i2, intent);
+        for (x96 x96Var : ((Map) this.o0.b).values()) {
+            x96Var.onActivityResult(i, i2, intent);
         }
-        StringBuilder sb = new StringBuilder("[\n  ");
-        Iterator it = arrayList.iterator();
-        try {
-            if (it.hasNext()) {
-                sb.append(qff.a(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) ",\n  ");
-                    sb.append(qff.a(it.next()));
-                }
-            }
-            sb.append("\n]");
-            return sb.toString();
-        } catch (IOException e) {
-            bt7.j(e);
-            return null;
-        }
+    }
+
+    @Override
+    public final void z(Bundle bundle) {
+        super.z(bundle);
+        this.o0.b(bundle);
     }
 }

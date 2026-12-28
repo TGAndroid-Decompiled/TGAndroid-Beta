@@ -1,24 +1,37 @@
 package defpackage;
-public final class yxd extends zxd {
-    @Override
-    public final zxd B() {
-        super.s();
-        this.m = new u00();
-        return this;
-    }
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class yxd extends TLMethod {
+    public int random_length;
+    public int version;
 
     @Override
-    public final b76 s() {
-        B();
-        return this;
-    }
-
-    @Override
-    public final String toString() {
-        u00 u00Var = this.m;
-        if (u00Var != null && u00Var.a > 0) {
-            return "<" + z() + " " + this.m.toString() + ">";
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1058912715) {
+            if (i != 740433629) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
         }
-        return "<" + z() + ">";
+        return (abd) TLObject.TLdeserialize("messages.DhConfig", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.getDhConfig";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(651135312);
+        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(this.random_length);
     }
 }

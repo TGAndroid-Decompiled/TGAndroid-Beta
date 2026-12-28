@@ -1,176 +1,410 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class xa8 extends Dialog implements uw5 {
-    public final ActionBarLayout a;
-    public final FrameLayout b;
-    public final vf8 c;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.m;
+public final class xa8 implements TextWatcher {
+    public boolean a;
+    public String b;
+    public boolean c;
+    public int d;
+    public int e;
+    public boolean f;
+    public final char[] h = {',', '.', 1643, 12289, 11841, 65040, 65041, 65104, 65105, 65292, 65380, 699};
+    public final m n;
 
-    public xa8(Context context) {
-        super(context, 2131755352);
-        ActionBarLayout actionBarLayout = new ActionBarLayout(context, false);
-        this.a = actionBarLayout;
-        actionBarLayout.setFragmentStack(new ArrayList());
-        vw5 vw5Var = new vw5(new hx0(this, (byte) 7));
-        vw5Var.c = true;
-        actionBarLayout.R(vw5Var);
-        actionBarLayout.setDelegate(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
-        frameLayout.addView(actionBarLayout.getView(), new FrameLayout.LayoutParams(-1, -1, 17));
-        if (an.S1() && !an.E && !an.R1()) {
-            frameLayout.setBackgroundColor(-1728053248);
-            frameLayout.setOnClickListener(new pw6(this, (byte) 8));
-            actionBarLayout.setRemoveActionBarExtraHeight(true);
-            sh8.o(actionBarLayout.getView());
-        }
-        vf8 vf8Var = new vf8(context);
-        this.c = vf8Var;
-        frameLayout.addView(vf8Var, tzg.c(-1.0f, -1));
-        setContentView(frameLayout);
+    public xa8(m mVar) {
+        this.n = mVar;
     }
 
-    public final void c(e eVar) {
+    public final int a(String str) {
+        int i = 0;
+        while (true) {
+            char[] cArr = this.h;
+            if (i < cArr.length) {
+                int indexOf = str.indexOf(cArr[i]);
+                if (indexOf >= 0) {
+                    return indexOf;
+                }
+                i++;
+            } else {
+                return -1;
+            }
+        }
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        long j;
         boolean z;
-        if (an.S1() && !an.E && !an.R1()) {
+        String str;
+        String str2;
+        String substring;
+        m mVar = this.n;
+        if (mVar.q0) {
+            return;
+        }
+        Long l = mVar.L0;
+        if (l != null) {
+            j = l.longValue();
+        } else {
+            j = 0;
+        }
+        String str3 = this.b;
+        if (str3 == null) {
+            str3 = ki6.n(editable.toString());
+        }
+        int a = a(str3);
+        if (a >= 0) {
             z = true;
         } else {
             z = false;
         }
-        this.a.T(eVar, z);
-    }
-
-    @Override
-    public final void e(int[] iArr) {
-        if (an.S1() && !an.E && !an.R1()) {
-            iArr[0] = View.MeasureSpec.makeMeasureSpec(Math.min(an.M(530.0f), View.MeasureSpec.getSize(iArr[0])), 1073741824);
-            iArr[1] = View.MeasureSpec.makeMeasureSpec(Math.min(an.M(528.0f), View.MeasureSpec.getSize(iArr[1])), 1073741824);
+        String str4 = mVar.G0.invoice.currency;
+        str4.getClass();
+        int i = 10;
+        char c = 65535;
+        switch (str4.hashCode()) {
+            case 65726:
+                if (str4.equals("BHD")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 65759:
+                if (str4.equals("BIF")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 66267:
+                if (str4.equals("BYR")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 66813:
+                if (str4.equals("CLF")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 66823:
+                if (str4.equals("CLP")) {
+                    c = 4;
+                    break;
+                }
+                break;
+            case 67122:
+                if (str4.equals("CVE")) {
+                    c = 5;
+                    break;
+                }
+                break;
+            case 67712:
+                if (str4.equals("DJF")) {
+                    c = 6;
+                    break;
+                }
+                break;
+            case 70719:
+                if (str4.equals("GNF")) {
+                    c = 7;
+                    break;
+                }
+                break;
+            case 72732:
+                if (str4.equals("IQD")) {
+                    c = '\b';
+                    break;
+                }
+                break;
+            case 72801:
+                if (str4.equals("ISK")) {
+                    c = '\t';
+                    break;
+                }
+                break;
+            case 73631:
+                if (str4.equals("JOD")) {
+                    c = '\n';
+                    break;
+                }
+                break;
+            case 73683:
+                if (str4.equals("JPY")) {
+                    c = 11;
+                    break;
+                }
+                break;
+            case 74532:
+                if (str4.equals("KMF")) {
+                    c = '\f';
+                    break;
+                }
+                break;
+            case 74704:
+                if (str4.equals("KRW")) {
+                    c = '\r';
+                    break;
+                }
+                break;
+            case 74840:
+                if (str4.equals("KWD")) {
+                    c = 14;
+                    break;
+                }
+                break;
+            case 75863:
+                if (str4.equals("LYD")) {
+                    c = 15;
+                    break;
+                }
+                break;
+            case 76263:
+                if (str4.equals("MGA")) {
+                    c = 16;
+                    break;
+                }
+                break;
+            case 76618:
+                if (str4.equals("MRO")) {
+                    c = 17;
+                    break;
+                }
+                break;
+            case 78388:
+                if (str4.equals("OMR")) {
+                    c = 18;
+                    break;
+                }
+                break;
+            case 79710:
+                if (str4.equals("PYG")) {
+                    c = 19;
+                    break;
+                }
+                break;
+            case 81569:
+                if (str4.equals("RWF")) {
+                    c = 20;
+                    break;
+                }
+                break;
+            case 83210:
+                if (str4.equals("TND")) {
+                    c = 21;
+                    break;
+                }
+                break;
+            case 83974:
+                if (str4.equals("UGX")) {
+                    c = 22;
+                    break;
+                }
+                break;
+            case 84517:
+                if (str4.equals("UYI")) {
+                    c = 23;
+                    break;
+                }
+                break;
+            case 85132:
+                if (str4.equals("VND")) {
+                    c = 24;
+                    break;
+                }
+                break;
+            case 85367:
+                if (str4.equals("VUV")) {
+                    c = 25;
+                    break;
+                }
+                break;
+            case 86653:
+                if (str4.equals("XAF")) {
+                    c = 26;
+                    break;
+                }
+                break;
+            case 87087:
+                if (str4.equals("XOF")) {
+                    c = 27;
+                    break;
+                }
+                break;
+            case 87118:
+                if (str4.equals("XPF")) {
+                    c = 28;
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override
-    public final boolean h(e eVar, ActionBarLayout actionBarLayout) {
-        return true;
-    }
-
-    @Override
-    public final boolean j() {
-        return false;
-    }
-
-    @Override
-    public final boolean k(ActionBarLayout actionBarLayout) {
-        if (actionBarLayout.getFragmentStack().size() <= 1) {
-            dismiss();
+        switch (c) {
+            case 0:
+            case '\b':
+            case '\n':
+            case 14:
+            case 15:
+            case 18:
+            case 21:
+                i = 1000;
+                break;
+            case 1:
+            case 2:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case '\t':
+            case 11:
+            case '\f':
+            case '\r':
+            case 16:
+            case 19:
+            case 20:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+                i = 1;
+                break;
+            case 3:
+                i = 10000;
+                break;
+            case 17:
+                break;
+            default:
+                i = 100;
+                break;
         }
-        return true;
-    }
-
-    @Override
-    public final boolean l(ActionBarLayout actionBarLayout, vw5 vw5Var) {
-        e eVar = vw5Var.a;
-        return true;
-    }
-
-    @Override
-    public final void onBackPressed() {
-        if (this.c.getVisibility() == 0) {
-            if (getOwnerActivity() != null) {
-                getOwnerActivity().finish();
-                return;
+        String str5 = "";
+        if (a >= 0) {
+            str = str3.substring(0, a);
+            str2 = str3.substring(a + 1);
+        } else {
+            str = str3;
+            str2 = "";
+        }
+        long longValue = Utilities.B(sf8.i(str, false)).longValue() * i;
+        long longValue2 = Utilities.B(sf8.i(str2, false)).longValue();
+        String valueOf = String.valueOf(longValue2);
+        String valueOf2 = String.valueOf(i - 1);
+        if (a > 0 && valueOf.length() > valueOf2.length()) {
+            if (this.e - a < valueOf.length()) {
+                substring = valueOf.substring(0, valueOf2.length());
+            } else {
+                substring = valueOf.substring(valueOf.length() - valueOf2.length());
             }
-            return;
+            longValue2 = Utilities.B(substring).longValue();
         }
-        ActionBarLayout actionBarLayout = this.a;
-        actionBarLayout.F();
-        if (actionBarLayout.getFragmentStack().size() <= 1) {
-            dismiss();
+        Long valueOf3 = Long.valueOf(longValue + longValue2);
+        mVar.L0 = valueOf3;
+        if (mVar.G0.invoice.max_tip_amount != 0) {
+            long longValue3 = valueOf3.longValue();
+            long j2 = mVar.G0.invoice.max_tip_amount;
+            if (longValue3 > j2) {
+                mVar.L0 = Long.valueOf(j2);
+            }
         }
+        int selectionStart = mVar.f[0].getSelectionStart();
+        mVar.q0 = true;
+        int i2 = (mVar.L0.longValue() > 0L ? 1 : (mVar.L0.longValue() == 0L ? 0 : -1));
+        EditTextBoldCursor[] editTextBoldCursorArr = mVar.f;
+        if (i2 == 0) {
+            editTextBoldCursorArr[0].setText("");
+        } else {
+            EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
+            str5 = ki6.D0().q(mVar.L0.longValue(), false, z, true, mVar.G0.invoice.currency);
+            editTextBoldCursor.setText(str5);
+        }
+        if (j < mVar.L0.longValue() && j != 0 && this.a && selectionStart >= 0) {
+            EditTextBoldCursor editTextBoldCursor2 = mVar.f[0];
+            editTextBoldCursor2.setSelection(Math.min(selectionStart, editTextBoldCursor2.length()));
+        } else if (this.c && this.d != mVar.f[0].length()) {
+            EditTextBoldCursor editTextBoldCursor3 = mVar.f[0];
+            editTextBoldCursor3.setSelection(Math.max(0, Math.min(selectionStart, editTextBoldCursor3.length())));
+        } else if (!this.f && z && a >= 0) {
+            int a2 = a(str5);
+            EditTextBoldCursor[] editTextBoldCursorArr2 = mVar.f;
+            if (a2 > 0) {
+                editTextBoldCursorArr2[0].setSelection(a2 + 1);
+            } else {
+                EditTextBoldCursor editTextBoldCursor4 = editTextBoldCursorArr2[0];
+                editTextBoldCursor4.setSelection(editTextBoldCursor4.length());
+            }
+        } else {
+            EditTextBoldCursor editTextBoldCursor5 = mVar.f[0];
+            editTextBoldCursor5.setSelection(editTextBoldCursor5.length());
+        }
+        this.f = z;
+        mVar.Z0();
+        this.b = null;
+        mVar.q0 = false;
     }
 
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            window.addFlags(-2147483392);
-        } else {
-            window.addFlags(-2147417856);
-        }
-        window.setWindowAnimations(2131755178);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.gravity = 51;
-        attributes.dimAmount = 0.0f;
-        attributes.flags &= -3;
-        attributes.softInputMode = 16;
-        attributes.height = -1;
-        boolean z = true;
-        if (i >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        window.setAttributes(attributes);
-        window.setStatusBarColor(0);
-        boolean S1 = an.S1();
-        FrameLayout frameLayout = this.b;
-        if (S1 && !an.E && !an.R1()) {
-            frameLayout.setSystemUiVisibility(1280);
-            frameLayout.setOnApplyWindowInsetsListener(new tu((byte) 2));
-        } else {
-            frameLayout.setSystemUiVisibility(1792);
-        }
-        if (i >= 26) {
-            if (gr2.h(ord.v0(null, ord.X5, true)) < 0.9d) {
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        int length;
+        boolean z;
+        String str;
+        if (!this.n.q0) {
+            this.a = !TextUtils.isEmpty(charSequence);
+            this.b = null;
+            if (charSequence == null) {
+                length = 0;
+            } else {
+                length = charSequence.length();
+            }
+            this.d = length;
+            this.e = i;
+            if (i2 == 1 && i3 == 0) {
+                z = true;
+            } else {
                 z = false;
             }
-            an.n3(this, z);
+            this.c = z;
+            if (z) {
+                String n = ki6.n(charSequence);
+                char charAt = n.charAt(i);
+                int a = a(n);
+                if (a >= 0) {
+                    str = n.substring(a + 1);
+                } else {
+                    str = "";
+                }
+                long longValue = Utilities.B(sf8.i(str, false)).longValue();
+                if ((charAt >= '0' && charAt <= '9') || (str.length() != 0 && longValue == 0)) {
+                    if (a > 0 && i > a && longValue == 0) {
+                        this.b = n.substring(0, a - 1);
+                        return;
+                    }
+                    return;
+                }
+                while (true) {
+                    int i4 = i - 1;
+                    if (i4 >= 0) {
+                        char charAt2 = n.charAt(i4);
+                        if (charAt2 >= '0' && charAt2 <= '9') {
+                            this.b = n.substring(0, i4).concat(n.substring(i));
+                            return;
+                        }
+                        i = i4;
+                    } else {
+                        return;
+                    }
+                }
+            }
         }
     }
 
     @Override
-    public final void onStart() {
-        super.onStart();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).D0.add(this.c);
-        }
-    }
-
-    @Override
-    public final void onStop() {
-        super.onStop();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).D0.remove(this.c);
-        }
-    }
-
-    @Override
-    public final void a(float f) {
-    }
-
-    @Override
-    public final void b(ActionBarLayout actionBarLayout, boolean z) {
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

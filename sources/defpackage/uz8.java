@@ -1,275 +1,198 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.MediaController;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class uz8 extends ai0 implements rga, ax3, hrd {
-    public int H;
-    public int I;
-    public boolean J;
-    public StaticLayout K;
-    public int L;
-    public int M;
-    public int N;
-    public boolean e;
-    public vh7 f;
-    public int h;
-    public TextPaint n;
-    public sga r;
-    public jd9 s;
-    public int w;
-    public int x;
-    public byte y;
+import org.telegram.ui.ProfileActivity;
+public final class uz8 extends uhh {
+    public int a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final SparseIntArray c = new SparseIntArray();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public int f;
+    public int g;
+    public final ProfileActivity h;
 
-    @Override
-    public final void F(boolean z) {
-        r();
+    public uz8(ProfileActivity profileActivity) {
+        this.h = profileActivity;
     }
 
-    @Override
-    public final void S(String str) {
-        r();
-    }
-
-    @Override
-    public final void Y(float f) {
-        vh7 vh7Var = this.f;
-        if (vh7Var == null) {
-            return;
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
-        vh7Var.b0 = f;
-        MediaController.x().f0(this.f, f);
-    }
-
-    public final vh7 getMessageObject() {
-        return this.f;
     }
 
     @Override
-    public int getObserverTag() {
-        return this.N;
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
     }
 
     @Override
-    public final void i(long j, long j2) {
-        this.s.a(Math.min(1.0f, ((float) j) / ((float) j2)));
-        if (this.y != 3) {
-            r();
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        cx3.q(this.h).v(this);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.f != null) {
-            if (!this.e) {
-                requestLayout();
-                return;
-            }
-            Point point = an.q;
-            int i = point.y;
-            int i2 = point.x;
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                int measuredWidth = view.getMeasuredWidth();
-                i = view.getMeasuredHeight();
-                i2 = measuredWidth;
-            }
-            ord.k3.o((int) getY(), i2, i);
-            vg7 vg7Var = ord.k3;
-            int measuredWidth2 = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            if (vg7Var != null) {
-                vg7Var.setBounds(0, 0, measuredWidth2, measuredHeight);
-            }
-            ord.k3.draw(canvas);
-            if (this.f == null) {
-                return;
-            }
-            canvas.save();
-            byte b = this.y;
-            if (b != 0 && b != 1) {
-                canvas.translate(an.M(12.0f) + this.w, this.x);
-                jd9 jd9Var = this.s;
-                float f = jd9Var.e / 2;
-                float f2 = jd9Var.f / 2.0f;
-                canvas.drawRect(0.0f, f - f2, jd9Var.d, f2 + f, jd9Var.a);
-                float f3 = jd9Var.e / 2;
-                canvas.drawRect(0.0f, f3 - f2, jd9Var.c * jd9Var.d, f2 + f3, jd9Var.b);
+    public final boolean b(int i, int i2) {
+        TLRPC.ChatParticipant chatParticipant;
+        TLRPC.ChatParticipant chatParticipant2;
+        ProfileActivity profileActivity = this.h;
+        if (i2 >= profileActivity.F4 && i2 < profileActivity.G4 && i >= this.f && i < this.g) {
+            ArrayList arrayList = this.e;
+            boolean isEmpty = arrayList.isEmpty();
+            int i3 = this.f;
+            ArrayList arrayList2 = this.d;
+            int i4 = i - i3;
+            if (!isEmpty) {
+                chatParticipant = (TLRPC.ChatParticipant) arrayList2.get(((Integer) arrayList.get(i4)).intValue());
             } else {
-                canvas.translate(this.w, this.x);
-                this.r.b(canvas);
+                chatParticipant = (TLRPC.ChatParticipant) arrayList2.get(i4);
             }
-            canvas.restore();
-            byte b2 = this.y;
-            this.n.setColor(-6182221);
-            Drawable drawable = ord.O4[b2][this.J ? 1 : 0];
-            int M = an.M(36.0f);
-            ai0.o(((M - drawable.getIntrinsicWidth()) / 2) + this.H, ((M - drawable.getIntrinsicHeight()) / 2) + this.I, drawable);
-            drawable.draw(canvas);
-            canvas.save();
-            canvas.translate(this.L, an.M(18.0f));
-            this.K.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        jd9 jd9Var = this.s;
-        if (this.f != null) {
-            this.w = an.M(54.0f);
-            this.H = an.M(10.0f);
-            this.L = (getMeasuredWidth() - this.M) - an.M(16.0f);
-            this.r.h((getMeasuredWidth() - an.M(70.0f)) - this.M, an.M(30.0f));
-            jd9Var.d = (getMeasuredWidth() - an.M(94.0f)) - this.M;
-            jd9Var.e = an.M(30.0f);
-            this.x = an.M(13.0f);
-            this.I = an.M(10.0f);
-            s();
-            if (!z && this.e) {
-                return;
-            }
-            this.e = true;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(56.0f));
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uz8.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public final void r() {
-        jd9 jd9Var = this.s;
-        String W0 = this.f.W0();
-        hk4.I(this.h);
-        boolean exists = hk4.P(this.f.k, false, true).exists();
-        int i = this.h;
-        if (exists) {
-            cx3.q(i).v(this);
-            boolean H = MediaController.x().H(this.f);
-            if (H && (!H || !MediaController.x().G())) {
-                this.y = (byte) 1;
+            boolean isEmpty2 = profileActivity.G2.isEmpty();
+            ArrayList arrayList3 = profileActivity.c5;
+            if (!isEmpty2) {
+                chatParticipant2 = (TLRPC.ChatParticipant) arrayList3.get(((Integer) profileActivity.d5.get(i2 - profileActivity.F4)).intValue());
             } else {
-                this.y = (byte) 0;
+                chatParticipant2 = (TLRPC.ChatParticipant) arrayList3.get(i2 - profileActivity.F4);
             }
-            jd9Var.a(0.0f);
-        } else {
-            cx3.q(i).a(W0, null, this);
-            if (!hk4.I(this.h).V(W0)) {
-                this.y = (byte) 2;
-                jd9Var.a(0.0f);
-            } else {
-                this.y = (byte) 3;
-                Float s = nz5.z().s(W0);
-                if (s != null) {
-                    jd9Var.a(s.floatValue());
-                } else {
-                    jd9Var.a(0.0f);
-                }
+            if (chatParticipant.user_id == chatParticipant2.user_id) {
+                return true;
             }
+            return false;
         }
-        s();
+        int i5 = this.b.get(i, -1);
+        if (i5 == this.c.get(i2, -1) && i5 >= 0) {
+            return true;
+        }
+        return false;
     }
 
-    public final void s() {
+    @Override
+    public final int c() {
+        return this.h.R2;
+    }
+
+    @Override
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
         int i;
-        TextPaint textPaint = this.n;
-        vh7 vh7Var = this.f;
-        if (vh7Var == null) {
-            return;
+        int i2;
+        int i3;
+        sparseIntArray.clear();
+        ProfileActivity profileActivity = this.h;
+        f(1, profileActivity.S2, sparseIntArray);
+        f(2, profileActivity.T2, sparseIntArray);
+        f(3, profileActivity.W2, sparseIntArray);
+        f(4, profileActivity.X2, sparseIntArray);
+        f(5, profileActivity.Z2, sparseIntArray);
+        f(6, profileActivity.a3, sparseIntArray);
+        f(7, profileActivity.e3, sparseIntArray);
+        f(8, profileActivity.b3, sparseIntArray);
+        f(9, profileActivity.g3, sparseIntArray);
+        f(10, profileActivity.f3, sparseIntArray);
+        f(11, profileActivity.c3, sparseIntArray);
+        f(12, profileActivity.d3, sparseIntArray);
+        f(13, profileActivity.h3, sparseIntArray);
+        f(14, profileActivity.i3, sparseIntArray);
+        f(15, profileActivity.j3, sparseIntArray);
+        f(16, profileActivity.k3, sparseIntArray);
+        f(17, profileActivity.i4, sparseIntArray);
+        f(18, profileActivity.j4, sparseIntArray);
+        f(19, profileActivity.l4, sparseIntArray);
+        f(20, profileActivity.n4, sparseIntArray);
+        f(21, profileActivity.m4, sparseIntArray);
+        f(22, profileActivity.l3, sparseIntArray);
+        f(23, profileActivity.m3, sparseIntArray);
+        f(24, profileActivity.p3, sparseIntArray);
+        f(25, profileActivity.n3, sparseIntArray);
+        f(26, profileActivity.o3, sparseIntArray);
+        f(27, profileActivity.q3, sparseIntArray);
+        f(28, profileActivity.r3, sparseIntArray);
+        f(29, profileActivity.s3, sparseIntArray);
+        f(30, profileActivity.t3, sparseIntArray);
+        f(31, profileActivity.u3, sparseIntArray);
+        f(32, profileActivity.v3, sparseIntArray);
+        f(33, profileActivity.w3, sparseIntArray);
+        f(34, profileActivity.x3, sparseIntArray);
+        f(35, profileActivity.y3, sparseIntArray);
+        f(36, profileActivity.z3, sparseIntArray);
+        f(37, profileActivity.A3, sparseIntArray);
+        f(38, profileActivity.B3, sparseIntArray);
+        f(39, profileActivity.C3, sparseIntArray);
+        f(40, profileActivity.D3, sparseIntArray);
+        f(41, profileActivity.E3, sparseIntArray);
+        f(42, profileActivity.F3, sparseIntArray);
+        f(43, profileActivity.G3, sparseIntArray);
+        f(44, profileActivity.H3, sparseIntArray);
+        f(45, profileActivity.I3, sparseIntArray);
+        f(46, profileActivity.J3, sparseIntArray);
+        f(47, profileActivity.K3, sparseIntArray);
+        f(48, profileActivity.L3, sparseIntArray);
+        f(49, profileActivity.M3, sparseIntArray);
+        f(50, profileActivity.N3, sparseIntArray);
+        f(51, profileActivity.O3, sparseIntArray);
+        f(52, profileActivity.P3, sparseIntArray);
+        f(53, profileActivity.Q3, sparseIntArray);
+        f(54, profileActivity.c4, sparseIntArray);
+        f(55, profileActivity.R3, sparseIntArray);
+        f(56, profileActivity.V3, sparseIntArray);
+        f(57, profileActivity.W3, sparseIntArray);
+        f(58, profileActivity.X3, sparseIntArray);
+        f(59, profileActivity.u4, sparseIntArray);
+        f(60, profileActivity.Y3, sparseIntArray);
+        f(61, profileActivity.Z3, sparseIntArray);
+        f(62, profileActivity.a4, sparseIntArray);
+        f(63, profileActivity.b4, sparseIntArray);
+        f(64, profileActivity.d4, sparseIntArray);
+        f(65, profileActivity.B4, sparseIntArray);
+        f(66, profileActivity.C4, sparseIntArray);
+        f(67, profileActivity.D4, sparseIntArray);
+        f(68, profileActivity.E4, sparseIntArray);
+        f(69, profileActivity.H4, sparseIntArray);
+        f(70, profileActivity.I4, sparseIntArray);
+        f(71, profileActivity.J4, sparseIntArray);
+        f(72, profileActivity.K4, sparseIntArray);
+        f(73, profileActivity.L4, sparseIntArray);
+        f(74, profileActivity.R4, sparseIntArray);
+        f(75, profileActivity.S4, sparseIntArray);
+        f(76, profileActivity.P4, sparseIntArray);
+        f(77, profileActivity.V4, sparseIntArray);
+        f(78, profileActivity.W4, sparseIntArray);
+        f(79, profileActivity.e4, sparseIntArray);
+        f(80, profileActivity.f4, sparseIntArray);
+        f(81, profileActivity.g4, sparseIntArray);
+        f(82, profileActivity.h4, sparseIntArray);
+        f(83, profileActivity.X4, sparseIntArray);
+        f(84, profileActivity.Y4, sparseIntArray);
+        f(85, profileActivity.U3, sparseIntArray);
+        f(86, profileActivity.S3, sparseIntArray);
+        f(87, profileActivity.T3, sparseIntArray);
+        f(88, profileActivity.Y2, sparseIntArray);
+        f(89, profileActivity.U2, sparseIntArray);
+        f(90, profileActivity.M4, sparseIntArray);
+        f(91, profileActivity.N4, sparseIntArray);
+        f(92, profileActivity.O4, sparseIntArray);
+        f(93, profileActivity.Q4, sparseIntArray);
+        f(94, profileActivity.o4, sparseIntArray);
+        f(95, profileActivity.y4, sparseIntArray);
+        i = profileActivity.botPermissionLocation;
+        f(96, i, sparseIntArray);
+        i2 = profileActivity.botPermissionEmojiStatus;
+        f(97, i2, sparseIntArray);
+        i3 = profileActivity.botPermissionBiometry;
+        f(98, i3, sparseIntArray);
+        f(99, profileActivity.A4, sparseIntArray);
+        f(100, profileActivity.V2, sparseIntArray);
+        f(101, profileActivity.v4, sparseIntArray);
+        f(102, profileActivity.w4, sparseIntArray);
+        f(103, profileActivity.x4, sparseIntArray);
+        f(104, profileActivity.p4, sparseIntArray);
+        f(105, profileActivity.s4, sparseIntArray);
+        int i4 = 106;
+        f(106, profileActivity.t4, sparseIntArray);
+        for (int i5 = profileActivity.q4; i5 >= 0 && i5 < profileActivity.r4; i5++) {
+            i4++;
+            f(i4, i5, sparseIntArray);
         }
-        sga sgaVar = this.r;
-        if (!sgaVar.e) {
-            sgaVar.g(vh7Var.b0);
-        }
-        if (!MediaController.x().H(this.f)) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < this.f.I0().attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute = this.f.I0().attributes.get(i2);
-                    if (documentAttribute instanceof TLRPC.TL_documentAttributeAudio) {
-                        i = (int) documentAttribute.duration;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    i = 0;
-                    break;
-                }
-            }
-        } else {
-            i = this.f.i0;
-        }
-        String h0 = an.h0(i, true, false);
-        this.M = (int) Math.ceil(textPaint.measureText(h0));
-        this.K = new StaticLayout(h0, textPaint, this.M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        invalidate();
-    }
-
-    public void setMessageObject(vh7 vh7Var) {
-        if (this.f != vh7Var) {
-            this.h = vh7Var.K1;
-            sga sgaVar = this.r;
-            int i = ord.fe;
-            int v0 = ord.v0(null, i, false);
-            int v02 = ord.v0(null, i, false);
-            int i2 = ord.ie;
-            sgaVar.f(v0, v02, ord.v0(null, i2, false), ord.v0(null, i2, false), ord.v0(null, ord.he, false));
-            jd9 jd9Var = this.s;
-            jd9Var.a.setColor(-2497813);
-            jd9Var.b.setColor(-7944712);
-            this.f = vh7Var;
-            this.e = false;
-            requestLayout();
-        }
-        r();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            sga sgaVar = this.r;
-            if (sgaVar != null && this.f != null) {
-                int i = ord.fe;
-                int v0 = ord.v0(null, i, false);
-                int v02 = ord.v0(null, i, false);
-                int i2 = ord.ie;
-                sgaVar.f(v0, v02, ord.v0(null, i2, false), ord.v0(null, i2, false), ord.v0(null, ord.he, false));
-                invalidate();
-            }
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void H0(float f) {
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override
-    public final void n(long j, long j2) {
     }
 }

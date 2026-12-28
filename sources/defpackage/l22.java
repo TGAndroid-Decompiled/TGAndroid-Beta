@@ -1,65 +1,58 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class l22 extends bf0 {
-    public final byte e;
+import android.widget.TextView;
+public final class l22 extends m22 {
+    public byte b;
+    public final v22 c;
 
-    public l22(byte b, Context context, boolean z) {
-        super(context, z);
-        this.e = b;
+    public l22(v22 v22Var, Context context) {
+        super(context);
+        this.c = v22Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        wie wieVar = v22Var.a;
+        g75 g75Var = new g75(context);
+        g75Var.d = wieVar;
+        g75Var.U = true;
+        g75Var.a0 = true;
+        TextView textView = g75Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
+        g75Var.b(false);
+        g75Var.b.setLayoutParams(nqh.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        g75Var.x = aje.u0(aje.Ll, wieVar);
+        g75Var.s = aje.u0(aje.Jl, wieVar);
+        g75Var.w = aje.u0(aje.Kl, wieVar);
+        g75Var.a();
+        this.a = g75Var;
+        addView(g75Var, nqh.c(-1.0f, -1));
+    }
+
+    public final void a(int i, String str, f75 f75Var) {
+        this.a.setText(str);
+        this.a.setTabAnimation(f75Var);
+        this.b = i;
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        if (this.b == this.c.i2) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.a.f(z2, z);
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.e) {
-            case 1:
-                if (uu5.c) {
-                    uu5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate();
-                    return;
-                }
-            default:
-                super.invalidate();
-                return;
-        }
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        switch (this.e) {
-            case 0:
-                int i4 = this.a.n;
-                if (i4 == 0) {
-                    i3 = 0;
-                } else {
-                    i3 = xr1.i(i4, 1, 20, 24);
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(an.M(i3), 1073741824), i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.e) {
-            case 1:
-                if (uu5.c) {
-                    uu5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate(i, i2, i3, i4);
-                    return;
-                }
-            default:
-                super.invalidate(i, i2, i3, i4);
-                return;
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b(false);
     }
 }

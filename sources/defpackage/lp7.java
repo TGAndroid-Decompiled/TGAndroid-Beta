@@ -1,8 +1,21 @@
 package defpackage;
+public final class lp7 extends vy2 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public final np7 e;
+    public int f;
 
-import java.util.ArrayList;
-public final class lp7 {
-    public boolean a;
-    public final ArrayList b = new ArrayList();
-    public int c;
+    public lp7(np7 np7Var, uy2 uy2Var) {
+        super(uy2Var);
+        this.e = np7Var;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.c(null, this);
+    }
 }

@@ -1,100 +1,100 @@
 package defpackage;
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.ResultReceiver;
-import android.text.TextUtils;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-public final class l26 extends InputConnectionWrapper {
-    public final m26 a;
+import sun.misc.Unsafe;
+public abstract class l26 extends rk6 implements ts3, xv5 {
+    public v26 d;
 
-    public l26(InputConnection inputConnection, m26 m26Var) {
-        super(inputConnection, false);
-        this.a = m26Var;
+    @Override
+    public final ev7 b() {
+        return null;
     }
 
     @Override
-    public final boolean performPrivateCommand(String str, Bundle bundle) {
-        Object[] objArr;
-        String str2;
-        ResultReceiver resultReceiver;
-        String str3;
-        String str4;
-        String str5;
-        String str6;
-        String str7;
-        m26 m26Var = this.a;
-        boolean z = false;
-        z = false;
-        z = false;
-        z = false;
-        if (bundle != null) {
-            if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = null;
-            } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = 1;
-            }
-            if (objArr != null) {
-                str2 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER";
-            } else {
-                str2 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER";
-            }
-            try {
-                resultReceiver = (ResultReceiver) bundle.getParcelable(str2);
-                if (objArr != null) {
-                    str3 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI";
+    public final void dispose() {
+        l26 l26Var;
+        Unsafe unsafe;
+        long j;
+        v26 j2 = j();
+        while (true) {
+            Object v = j2.v();
+            if (v instanceof l26) {
+                if (v == this) {
+                    do {
+                        unsafe = ny.a;
+                        j = v26.b;
+                        if (unsafe.compareAndSwapObject(j2, j, v, ycg.g)) {
+                            return;
+                        }
+                    } while (unsafe.getObjectVolatile(j2, j) == v);
                 } else {
-                    str3 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI";
+                    return;
                 }
-                try {
-                    Uri uri = (Uri) bundle.getParcelable(str3);
-                    if (objArr != null) {
-                        str4 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION";
+            } else if (!(v instanceof xv5) || ((xv5) v).b() == null) {
+                return;
+            } else {
+                while (true) {
+                    Object f = this.f();
+                    if (!(f instanceof ki9)) {
+                        if (f == this) {
+                            rk6 rk6Var = (rk6) f;
+                            return;
+                        }
+                        f.getClass();
+                        rk6 rk6Var2 = (rk6) f;
+                        Unsafe unsafe2 = ny.a;
+                        long j3 = rk6.c;
+                        ki9 ki9Var = (ki9) unsafe2.getObjectVolatile(rk6Var2, j3);
+                        if (ki9Var == null) {
+                            ki9Var = new ki9(rk6Var2);
+                            unsafe2.putObjectVolatile(rk6Var2, j3, ki9Var);
+                        }
+                        ki9 ki9Var2 = ki9Var;
+                        while (true) {
+                            Unsafe unsafe3 = ny.a;
+                            long j4 = rk6.a;
+                            l26Var = this;
+                            if (unsafe3.compareAndSwapObject(l26Var, j4, f, ki9Var2)) {
+                                rk6Var2.d();
+                                return;
+                            } else if (unsafe3.getObjectVolatile(l26Var, j4) != f) {
+                                break;
+                            } else {
+                                this = l26Var;
+                            }
+                        }
                     } else {
-                        str4 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION";
+                        return;
                     }
-                    ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(str4);
-                    if (objArr != null) {
-                        str5 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI";
-                    } else {
-                        str5 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI";
-                    }
-                    Uri uri2 = (Uri) bundle.getParcelable(str5);
-                    if (objArr != null) {
-                        str6 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS";
-                    } else {
-                        str6 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS";
-                    }
-                    int i = bundle.getInt(str6);
-                    if (objArr != null) {
-                        str7 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS";
-                    } else {
-                        str7 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS";
-                    }
-                    Bundle bundle2 = (Bundle) bundle.getParcelable(str7);
-                    if (uri != null && clipDescription != null) {
-                        z = m26Var.b(new hk3(uri, clipDescription, uri2), i, bundle2);
-                    }
-                    if (resultReceiver != null) {
-                        resultReceiver.send(z ? 1 : 0, null);
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    if (resultReceiver != null) {
-                        resultReceiver.send(0, null);
-                    }
-                    throw th;
+                    this = l26Var;
                 }
-            } catch (Throwable th2) {
-                th = th2;
-                resultReceiver = null;
             }
         }
-        if (z) {
-            return true;
+    }
+
+    @Override
+    public final boolean isActive() {
+        return true;
+    }
+
+    public final v26 j() {
+        v26 v26Var = this.d;
+        if (v26Var != null) {
+            return v26Var;
         }
-        return super.performPrivateCommand(str, bundle);
+        uy5.f("job");
+        throw null;
+    }
+
+    public boolean k() {
+        return false;
+    }
+
+    public void l(Throwable th) {
+        throw null;
+    }
+
+    @Override
+    public final String toString() {
+        return getClass().getSimpleName() + '@' + lb3.a(this) + "[job@" + lb3.a(j()) + ']';
     }
 }

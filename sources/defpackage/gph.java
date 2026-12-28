@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class gph {
+public final class gph extends i2h {
 }

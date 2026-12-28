@@ -1,40 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class z7e extends to9 {
-    public Context c;
-    public View d;
-    public int e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class z7e extends TLMethod {
+    public h4c call;
+    public int limit;
+    public int offset;
+    public int sub_chain_id;
 
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
-        }
-        this.e++;
-        this.d = view;
-        g(1);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final int b() {
-        return 2;
+    public final String getName() {
+        return "phone.getGroupCallChainBlocks";
     }
 
     @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
-    }
-
-    @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            return new pp9(new y7e(this.c, (byte) 0));
-        }
-        return new pp9(this.d);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-291534682);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.sub_chain_id);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

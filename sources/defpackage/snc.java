@@ -1,26 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 public final class snc extends TLObject {
-    public ArrayList<r7c> result;
+    public static final int a = 0;
+    private int flags;
+    public cic peer;
+    public boolean premium_required;
 
     @Override
     public final String getName() {
-        return "messages.translatedRichMessage";
+        return "sendAsPeer";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.result = Vector.deserialize(inputSerializedData, new fjc((byte) 18), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.premium_required = TLObject.hasFlag(readInt32, 1);
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1107532175);
-        Vector.serialize(outputSerializedData, this.result);
+        outputSerializedData.writeInt32(-1206095820);
+        int flag = TLObject.setFlag(this.flags, 1, this.premium_required);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

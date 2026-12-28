@@ -1,17 +1,9 @@
 package defpackage;
-public final class ktf implements t68 {
-    public static final ktf a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
-    }
+import android.graphics.Bitmap;
+import java.io.File;
+public interface ktf {
+    void a();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void b(File file, Bitmap bitmap, boolean z);
 }

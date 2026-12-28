@@ -1,23 +1,12 @@
 package defpackage;
+public final class ar7 {
+    public final int a;
+    public final byte b;
+    public final int c;
 
-import java.util.concurrent.CountDownLatch;
-public final class ar7 implements Runnable {
-    public final byte a;
-    public final at7 b;
-    public final long c;
-    public final boolean[] d;
-    public final CountDownLatch e;
-
-    public ar7(at7 at7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
-        this.a = b;
-        this.b = at7Var;
-        this.c = j;
-        this.d = zArr;
-        this.e = countDownLatch;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ar7.run():void");
+    public ar7(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

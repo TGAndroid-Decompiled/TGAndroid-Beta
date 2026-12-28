@@ -1,48 +1,22 @@
 package defpackage;
+public final class m06 extends l26 {
+    public static final long f = ny.a.objectFieldOffset(m06.class.getDeclaredField("_invoked$volatile"));
+    private volatile int _invoked$volatile = 0;
+    public final ww4 e;
 
-import java.util.Arrays;
-import java.util.Collection;
-public abstract class m06 extends n06 {
-    public Object[] a;
-    public int b;
-    public boolean c;
-
-    public m06(int i) {
-        u5g.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+    public m06(ww4 ww4Var) {
+        this.e = ww4Var;
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
+    @Override
+    public final boolean k() {
+        return true;
     }
 
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof o06) {
-                this.b = ((o06) collection).g(this.b, this.a);
-                return;
-            }
+    @Override
+    public final void l(Throwable th) {
+        if (ny.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
         }
-        for (Object obj : iterable) {
-            a(obj);
-        }
-    }
-
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = n06.b(objArr.length, this.b + i);
-        if (b <= objArr.length && !this.c) {
-            return;
-        }
-        this.a = Arrays.copyOf(this.a, b);
-        this.c = false;
     }
 }

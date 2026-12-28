@@ -1,49 +1,28 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class abg extends AbstractList implements myf, RandomAccess {
-    public final byf a;
+import j$.util.Objects;
+public final class abg extends a9g {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-    public abg(byf byfVar) {
-        this.a = byfVar;
-    }
-
-    @Override
-    public final List d() {
-        return DesugarCollections.unmodifiableList(this.a.b);
+    public abg(int i, int i2, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
     @Override
     public final Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        dof dofVar = new dof((byte) 2);
-        dofVar.b = this.a.iterator();
-        return dofVar;
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        bbg bbgVar = new bbg((byte) 0);
-        bbgVar.b = this.a.listIterator(i);
-        return bbgVar;
+        v9i.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
     public final int size() {
-        return this.a.size();
-    }
-
-    @Override
-    public final myf j() {
-        return this;
+        return this.w;
     }
 }

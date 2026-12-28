@@ -1,181 +1,316 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.RuntimeShader;
-import java.util.Arrays;
-public final class ja5 extends uvg {
-    public final RenderNode a = tx1.s();
-    public final RuntimeShader b = id.d();
-    public int c = -1;
-    public int d = -1;
-    public int e;
-    public RenderEffect[] f;
-    public float[] g;
-    public float[] h;
-    public final ka5 i;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class ja5 {
+    public String e;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public String m;
+    public final c o;
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public String f = "";
+    public int n = -1;
 
-    public ja5(ka5 ka5Var) {
-        this.i = ka5Var;
+    public ja5(c cVar) {
+        this.o = cVar;
+        this.e = cVar.A();
     }
 
-    @Override
-    public final void a(Rect rect, RectF rectF) {
-        int i;
-        float f;
-        float f2;
-        int i2;
-        int height;
-        fa5 fa5Var;
-        int i3;
-        float f3;
-        float f4;
-        int i4;
-        int i5;
-        int i6;
-        int a;
-        int a2;
-        int g;
-        int g2;
-        ka5 ka5Var = this.i;
-        fa5 fa5Var2 = ka5Var.h;
-        if (fa5Var2 != null && fa5Var2.i() && fa5Var2.f() > 0) {
-            i = 1;
-        } else {
-            i = 0;
+    public final void a() {
+        if (this.n >= 0) {
+            ConnectionsManager.getInstance(this.o.a).cancelRequest(this.n, true);
+            this.n = -1;
         }
-        if (i != 0) {
-            int f5 = fa5Var2.f();
-            float f6 = i * f5;
-            f = ka5.k(rectF.left, fa5Var2.g(), f5) - f6;
-            f2 = ka5.k(rectF.top, fa5Var2.a(), f5) - f6;
-            i2 = f5;
-        } else {
-            f = rectF.left;
-            f2 = rectF.top;
-            i2 = 1;
+        if (this.j) {
+            this.g = false;
+            this.h = false;
         }
-        int i7 = i;
-        float f7 = f2;
-        float f8 = f - rectF.left;
-        float f9 = f7 - rectF.top;
-        float f10 = i2;
-        int ceil = ((int) Math.ceil((rectF.right - f) / f10)) + i7;
-        int ceil2 = ((int) Math.ceil((rectF.bottom - f7) / f10)) + i7;
-        if (!ka5Var.w && this.c == rect.width() && this.d == rect.height() && this.e == i2) {
-            fa5Var = fa5Var2;
-            f4 = f7;
-            i3 = ceil;
-            f3 = f10;
-            i4 = ceil2;
-        } else {
-            int i8 = ka5Var.y;
-            if (i8 != 1 && i8 != 4) {
-                height = rect.width();
-            } else {
-                height = rect.height();
-            }
-            float f11 = height;
-            RuntimeShader runtimeShader = this.b;
-            la5 la5Var = ka5Var.H;
-            la5Var.getClass();
-            fa5Var = fa5Var2;
-            i3 = ceil;
-            f3 = f10;
-            f4 = f7;
-            i4 = ceil2;
-            runtimeShader.setInputShader("alphaMask", ka5Var.l(la5Var, f11, 0.0f, -1, i2));
-            RuntimeShader runtimeShader2 = this.b;
-            la5 la5Var2 = ka5Var.I;
-            la5Var2.getClass();
-            runtimeShader2.setInputShader("overlay", ka5Var.l(la5Var2, f11, 0.0f, ka5Var.L, i2));
-            this.b.setFloatUniform("background_color_premultiplied", Color.red(ka5Var.L) / 255.0f, Color.green(ka5Var.L) / 255.0f, Color.blue(ka5Var.L) / 255.0f, 1.0f);
-            this.c = rect.width();
-            this.d = rect.height();
-            this.e = i2;
-            int i9 = i2 * i2;
-            RenderEffect[] renderEffectArr = this.f;
-            if (renderEffectArr != null && renderEffectArr.length == i9) {
-                Arrays.fill(renderEffectArr, (Object) null);
-            } else {
-                this.f = new RenderEffect[i9];
-                this.g = new float[i9];
-                this.h = new float[i9];
-            }
-        }
-        if (i7 != 0 && (g2 = (g = fa5Var.g()) % i2) != 0) {
-            if ((((g ^ i2) >> 31) | 1) > 0) {
-                i5 = g2;
-            } else {
-                i5 = g2 + i2;
-            }
-        } else {
-            i5 = 0;
-        }
-        if (i7 != 0 && (a2 = (a = fa5Var.a()) % i2) != 0) {
-            if ((((a ^ i2) >> 31) | 1) > 0) {
-                i6 = a2;
-            } else {
-                i6 = a2 + i2;
-            }
-        } else {
-            i6 = 0;
-        }
-        int i10 = (i6 * i2) + i5;
-        float f12 = f8 / f3;
-        float f13 = f9 / f3;
-        RenderEffect renderEffect = this.f[i10];
-        if (renderEffect == null || this.g[i10] != f12 || this.h[i10] != f13) {
-            this.b.setFloatUniform("shader_offset", f12, f13);
-            renderEffect = RenderEffect.createRuntimeShaderEffect(this.b, "content");
-            this.f[i10] = renderEffect;
-            this.g[i10] = f12;
-            this.h[i10] = f13;
-        }
-        this.a.setPosition(0, 0, i3, i4);
-        this.a.setPivotX(0.0f);
-        this.a.setPivotY(0.0f);
-        this.a.setScaleX(f3);
-        this.a.setScaleY(f3);
-        this.a.setTranslationX(f8);
-        this.a.setTranslationY(f9);
-        RecordingCanvas beginRecording = this.a.beginRecording();
-        if (i7 != 0) {
-            ka5Var.h.d(f, f4, i2, beginRecording, rectF);
-        } else {
-            beginRecording.save();
-            beginRecording.translate(-rectF.left, -rectF.top);
-            ka5Var.f.h(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
-            beginRecording.restore();
-        }
-        this.a.endRecording();
-        this.a.setRenderEffect(renderEffect);
-        ka5Var.w = false;
+        this.j = false;
+        this.i = false;
+        this.k = false;
     }
 
-    @Override
     public final void b() {
-        this.a.discardDisplayList();
-        this.c = -1;
+        a();
+        this.a.clear();
+        this.b.clear();
+        this.c.clear();
+        this.f = "";
+        this.g = false;
+        this.h = false;
+        this.m = null;
+        h();
     }
 
-    @Override
-    public final void c(Canvas canvas) {
-        canvas.drawRenderNode(this.a);
+    public final boolean c(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            ArrayList arrayList = this.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                if (c.b(((TL_wallet.nftItem) obj).address, str)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final boolean d() {
-        return this.a.hasDisplayList();
+    public final void d() {
+        if (this.j) {
+            this.k = true;
+            return;
+        }
+        a();
+        g(true);
     }
 
-    @Override
-    public final void e(float f) {
-        this.a.setAlpha(f);
+    public final boolean e(String str) {
+        TL_wallet.nftItem nftitem;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+            if (!wallettransaction.failed && (nftitem = wallettransaction.nft) != null && c.b(nftitem.address, str)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void f() {
+        if (!this.i && !this.g) {
+            g(!this.h);
+        }
+    }
+
+    public final void g(final boolean z) {
+        String str;
+        int i;
+        if (TextUtils.isEmpty(this.e)) {
+            return;
+        }
+        ?? tLMethod = new TLMethod();
+        if (z) {
+            str = "";
+        } else {
+            str = this.f;
+        }
+        tLMethod.offset = str;
+        if (TextUtils.isEmpty(str)) {
+            i = 5;
+        } else {
+            i = 20;
+        }
+        tLMethod.limit = i;
+        this.i = true;
+        this.j = z;
+        this.m = null;
+        h();
+        final long elapsedRealtime = SystemClock.elapsedRealtime();
+        this.n = ConnectionsManager.getInstance(this.o.a).sendRequestTyped(tLMethod, new lc((byte) 0), new w7f() {
+            @Override
+            public final void a(Object obj, Object obj2) {
+                String str2;
+                ejd ejdVar = (ejd) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                ja5 ja5Var = ja5.this;
+                ArrayList arrayList = ja5Var.b;
+                ArrayList arrayList2 = ja5Var.c;
+                ja5Var.n = -1;
+                ja5Var.j = false;
+                ja5Var.i = false;
+                boolean z2 = z;
+                if (ejdVar != null) {
+                    if (z2) {
+                        arrayList.clear();
+                        ja5Var.l = elapsedRealtime;
+                    }
+                    ArrayList<TL_wallet.nftItem> arrayList3 = ejdVar.items;
+                    int size = arrayList3.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        TL_wallet.nftItem nftitem = arrayList3.get(i2);
+                        i2++;
+                        TL_wallet.nftItem nftitem2 = nftitem;
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 < arrayList.size()) {
+                                if (c.b(((TL_wallet.nftItem) arrayList.get(i3)).address, nftitem2.address)) {
+                                    arrayList.set(i3, nftitem2);
+                                    break;
+                                }
+                                i3++;
+                            } else {
+                                arrayList.add(nftitem2);
+                                break;
+                            }
+                        }
+                    }
+                    String str3 = ejdVar.next_offset;
+                    ja5Var.f = str3;
+                    boolean isEmpty = TextUtils.isEmpty(str3);
+                    ja5Var.g = isEmpty;
+                    ja5Var.h = true;
+                    if (isEmpty) {
+                        for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
+                            TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) arrayList2.get(size2);
+                            if (!wallettransaction.pending && !wallettransaction.failed) {
+                                String str4 = wallettransaction.nft.address;
+                                int size3 = arrayList.size();
+                                int i4 = 0;
+                                while (true) {
+                                    if (i4 < size3) {
+                                        Object obj3 = arrayList.get(i4);
+                                        i4++;
+                                        if (c.b(((TL_wallet.nftItem) obj3).address, str4)) {
+                                            break;
+                                        }
+                                    } else {
+                                        arrayList2.remove(size2);
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    ja5Var.k();
+                } else {
+                    if (z2) {
+                        ja5Var.g = false;
+                        ja5Var.h = false;
+                    }
+                    if (tL_error == null) {
+                        str2 = "Could not load collectibles";
+                    } else {
+                        str2 = tL_error.text;
+                    }
+                    ja5Var.m = str2;
+                }
+                if (ja5Var.k) {
+                    ja5Var.k = false;
+                    ja5Var.d();
+                    if (ja5Var.i) {
+                        return;
+                    }
+                }
+                ja5Var.h();
+            }
+        });
+    }
+
+    public final void h() {
+        ArrayList arrayList = new ArrayList(this.d);
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+    }
+
+    public final void i(TL_wallet.walletTransaction wallettransaction) {
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((TL_wallet.walletTransaction) obj) == wallettransaction) {
+                if (wallettransaction.failed) {
+                    String str = wallettransaction.nft.address;
+                    ArrayList arrayList2 = this.b;
+                    int size2 = arrayList2.size();
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < size2) {
+                            Object obj2 = arrayList2.get(i2);
+                            i2++;
+                            if (c.b(((TL_wallet.nftItem) obj2).address, str)) {
+                                break;
+                            }
+                        } else {
+                            arrayList2.add(0, wallettransaction.nft);
+                            break;
+                        }
+                    }
+                }
+                k();
+                h();
+                return;
+            }
+        }
+    }
+
+    public final void j(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            boolean z = false;
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj;
+                TL_stars.StarGift starGift = nftitem.gift;
+                if ((starGift instanceof TL_stars.TL_starGiftUnique) && starGift != tL_starGiftUnique && TextUtils.equals(((TL_stars.TL_starGiftUnique) starGift).slug, tL_starGiftUnique.slug)) {
+                    c.T(nftitem.gift, tL_starGiftUnique);
+                    nftitem.gift = tL_starGiftUnique;
+                    z = true;
+                }
+            }
+            if (z) {
+                h();
+            }
+        }
+    }
+
+    public final void k() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        ArrayList arrayList2 = this.b;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj;
+            ArrayList arrayList3 = this.c;
+            int size2 = arrayList3.size();
+            int i2 = 0;
+            while (true) {
+                if (i2 < size2) {
+                    Object obj2 = arrayList3.get(i2);
+                    i2++;
+                    TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
+                    if (wallettransaction.failed || !c.b(wallettransaction.nft.address, nftitem.address)) {
+                    }
+                } else {
+                    arrayList.add(nftitem);
+                    break;
+                }
+            }
+        }
     }
 }

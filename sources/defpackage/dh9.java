@@ -1,39 +1,35 @@
 package defpackage;
+
+import android.util.SparseArray;
 public final class dh9 implements Runnable {
     public final byte a;
-    public final hh9 b;
+    public final eh9 b;
 
-    public dh9(hh9 hh9Var, byte b) {
+    public dh9(eh9 eh9Var, byte b) {
         this.a = b;
-        this.b = hh9Var;
+        this.b = eh9Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        hh9 hh9Var = this.b;
+        eh9 eh9Var = this.b;
         switch (b) {
             case 0:
-                if (hh9Var.h == null && hh9Var.d != null && !hh9Var.isFinished && hh9Var.getParentActivity() != null) {
-                    hh9Var.o0(hh9Var.d.H0(), 0.0f, true);
-                    hh9Var.h.setVisibility(4);
-                    k54 k54Var = hh9Var.y;
-                    if (k54Var != null) {
-                        k54Var.setVisibility(4);
-                        return;
-                    }
-                    return;
+                SparseArray sparseArray = eh9Var.n;
+                int size = sparseArray.size();
+                for (int i = 0; i < size; i++) {
+                    ((hh9) sparseArray.valueAt(i)).getClass();
+                    hh9.a(null, null);
                 }
-                return;
-            case 1:
-                k54 k54Var2 = hh9Var.y;
-                if (k54Var2 != null) {
-                    k54Var2.invalidate();
-                }
-                hh9Var.v0();
+                sparseArray.clear();
                 return;
             default:
-                hh9Var.t0();
+                kh9 kh9Var = eh9Var.r;
+                if (kh9Var.H == eh9Var) {
+                    kh9Var.p();
+                    return;
+                }
                 return;
         }
     }

@@ -1,32 +1,26 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class kp0 implements Runnable {
+import java.util.Comparator;
+public final class kp0 implements Comparator {
     public final byte a;
-    public final SpannableStringBuilder b;
+    public final Comparator b;
 
-    public kp0(SpannableStringBuilder spannableStringBuilder, byte b) {
+    public kp0(Comparator comparator, byte b) {
         this.a = b;
-        this.b = spannableStringBuilder;
+        this.b = comparator;
     }
 
     @Override
-    public final void run() {
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        SpannableStringBuilder spannableStringBuilder = this.b;
+        Comparator comparator = this.b;
         switch (b) {
             case 0:
-                x51 Y = x51.Y();
-                if (Y != null) {
-                    Y.Q(2131624029, 30, spannableStringBuilder).j();
-                    return;
-                }
-                return;
+                return comparator.compare(((t8d) obj).default_name, ((t8d) obj2).default_name);
+            case 1:
+                return comparator.compare(((t8d) obj).default_name, ((t8d) obj2).default_name);
             default:
-                q51 I = b98.h().I(2131623990, qo6.M0(2131749427, null), spannableStringBuilder);
-                I.u = true;
-                I.j();
-                return;
+                return comparator.compare(((b03) obj).a, ((b03) obj2).a);
         }
     }
 }

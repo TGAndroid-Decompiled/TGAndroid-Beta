@@ -1,26 +1,17 @@
 package defpackage;
+public final class k58 extends n46 {
+    public final bjb m;
 
-import android.widget.ImageView;
-public final class k58 extends hod {
-    public ImageView e0;
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        super.onLayout(z, i, i2, i3, i4);
-        int i5 = i3 - i;
-        if (qo6.a0) {
-            M = an.M(17.0f);
-        } else {
-            M = i5 - an.M(41.0f);
-        }
-        int E = g19.E(24.0f, i4 - i2, 2);
-        this.e0.layout(M, E, an.M(24.0f) + M, an.M(24.0f) + E);
+    public k58(bjb bjbVar, wjb wjbVar, aa5 aa5Var) {
+        super(wjbVar, false, aa5Var);
+        this.m = bjbVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.e0.measure(i, i2);
+    public final void b(boolean z) {
+        super.b(z);
+        if (z) {
+            this.m.J0(false);
+        }
     }
 }

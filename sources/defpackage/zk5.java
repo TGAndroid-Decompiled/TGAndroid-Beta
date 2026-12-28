@@ -1,53 +1,124 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
-public final class zk5 extends fp9 {
-    public final pl5 a;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.CancellationException;
+public final class zk5 extends kz2 implements gh3 {
+    public final Handler c;
+    public final boolean d;
+    public final zk5 e;
 
-    public zk5(pl5 pl5Var) {
-        this.a = pl5Var;
+    public zk5(Handler handler, boolean z) {
+        zk5 zk5Var;
+        this.c = handler;
+        this.d = z;
+        if (z) {
+            zk5Var = this;
+        } else {
+            zk5Var = new zk5(handler, true);
+        }
+        this.e = zk5Var;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        yn9 yn9Var;
-        pl5 pl5Var = this.a;
-        yk5 yk5Var = pl5Var.I1;
-        if (i == 0) {
-            int M = an.M(74.0f);
-            yk5Var.getChildAt(0);
-            if ((pl5Var.r2 - M) + pl5Var.u0 < a.getCurrentActionBarHeight() && yk5Var.canScrollVertically(1) && (yn9Var = (yn9) yk5Var.N(0)) != null) {
-                View view = yn9Var.a;
-                if (view.getTop() > 0) {
-                    yk5Var.C0(0, view.getTop(), null);
-                    return;
-                }
-                return;
-            }
-            return;
+    public final ts3 a(long j, tne tneVar, hz2 hz2Var) {
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
         }
-        os5 os5Var = pl5Var.e2;
-        if (os5Var != null) {
-            os5Var.a();
+        if (this.c.postDelayed(tneVar, j)) {
+            return new yk5(this, tneVar, (byte) 0);
         }
-        os5 os5Var2 = pl5Var.f2;
-        if (os5Var2 != null) {
-            os5Var2.a();
+        i(hz2Var, tneVar);
+        return fv7.a;
+    }
+
+    @Override
+    public final void b(long j, lc1 lc1Var) {
+        zng zngVar = new zng(lc1Var, this, (byte) 5);
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
+        }
+        if (this.c.postDelayed(zngVar, j)) {
+            lc1Var.u(new i43(this, zngVar, (byte) 3));
+        } else {
+            i(lc1Var.e, zngVar);
         }
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        wg2 wg2Var;
-        pl5 pl5Var = this.a;
-        if (pl5Var.I1.getChildCount() > 0 && (wg2Var = pl5Var.S2) != null) {
-            if (!wg2Var.u && !wg2Var.t && pl5Var.Q1.M0() > pl5Var.H1.J - 5) {
-                pl5Var.S2.l(false);
-            }
-            pl5Var.B1();
-            pl5Var.b.invalidate();
+    public final void d(hz2 hz2Var, Runnable runnable) {
+        if (!this.c.post(runnable)) {
+            i(hz2Var, runnable);
         }
+    }
+
+    @Override
+    public final boolean e(hz2 hz2Var) {
+        if (this.d && uy5.a(Looper.myLooper(), this.c.getLooper())) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof zk5) {
+            zk5 zk5Var = (zk5) obj;
+            if (zk5Var.c == this.c && zk5Var.d == this.d) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int identityHashCode = System.identityHashCode(this.c);
+        if (this.d) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return identityHashCode ^ i;
+    }
+
+    public final void i(hz2 hz2Var, Runnable runnable) {
+        CancellationException cancellationException = new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed");
+        h26 h26Var = (h26) hz2Var.get(gn7.b);
+        if (h26Var != null) {
+            h26Var.cancel(cancellationException);
+        }
+        jf3 jf3Var = qs3.a;
+        he3.c.d(hz2Var, runnable);
+    }
+
+    @Override
+    public final String toString() {
+        zk5 zk5Var;
+        String str;
+        jf3 jf3Var = qs3.a;
+        zk5 zk5Var2 = xp6.a;
+        if (this == zk5Var2) {
+            str = "Dispatchers.Main";
+        } else {
+            try {
+                zk5Var = zk5Var2.e;
+            } catch (UnsupportedOperationException unused) {
+                zk5Var = null;
+            }
+            if (this == zk5Var) {
+                str = "Dispatchers.Main.immediate";
+            } else {
+                str = null;
+            }
+        }
+        if (str == null) {
+            String handler = this.c.toString();
+            if (this.d) {
+                return rh4.q(handler, ".immediate");
+            }
+            return handler;
+        }
+        return str;
     }
 }

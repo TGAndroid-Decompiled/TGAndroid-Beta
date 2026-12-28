@@ -1,24 +1,13 @@
 package defpackage;
-public final class za3 {
-    public final int[] a;
-    public final int b;
-    public final byte c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final cx4 i;
 
-    public za3(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, cx4 cx4Var) {
-        this.b = i;
-        this.a = iArr;
-        this.c = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = i6;
-        this.d = i7;
-        this.i = cx4Var;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class za3 extends FrameLayout {
+    public TextView a;
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

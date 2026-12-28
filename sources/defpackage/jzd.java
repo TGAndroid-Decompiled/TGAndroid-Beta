@@ -1,45 +1,35 @@
 package defpackage;
-public enum jzd extends u0e {
-    public jzd() {
-        super("AttributeValue_doubleQuoted", 37);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class jzd extends TLMethod {
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1753266509 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (wcd) TLObject.TLdeserialize("messages.peerSettings", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        String g = in1Var.g(u0e.J0);
-        int length = g.length();
-        zxd zxdVar = eydVar.i;
-        if (length > 0) {
-            zxdVar.w(g);
-        } else {
-            zxdVar.j = true;
-        }
-        char d = in1Var.d();
-        if (d != 0) {
-            if (d != '\"') {
-                if (d != '&') {
-                    if (d != 65535) {
-                        eydVar.i.v(d);
-                        return;
-                    }
-                    eydVar.l(this);
-                    eydVar.c = u0e.a;
-                    return;
-                }
-                int[] c = eydVar.c('\"', true);
-                zxd zxdVar2 = eydVar.i;
-                if (c != null) {
-                    zxdVar2.x(c);
-                    return;
-                } else {
-                    zxdVar2.v('&');
-                    return;
-                }
-            }
-            eydVar.c = u0e.h0;
-            return;
-        }
-        eydVar.m(this);
-        eydVar.i.v((char) 65533);
+    public final String getName() {
+        return "messages.getPeerSettings";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-270948702);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

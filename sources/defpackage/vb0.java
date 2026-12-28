@@ -1,42 +1,36 @@
 package defpackage;
-public final class vb0 extends h43 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
 
-    public vb0(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+import java.util.Arrays;
+public final class vb0 extends sa4 {
+    public final byte[] a;
+    public final byte[] b;
+
+    public vb0(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof h43) {
-            vb0 vb0Var = (vb0) ((h43) obj);
-            if (this.a.equals(vb0Var.a) && this.b == vb0Var.b && this.c == vb0Var.c && this.d == vb0Var.d) {
-                return true;
+        if (obj instanceof sa4) {
+            sa4 sa4Var = (sa4) obj;
+            boolean z = sa4Var instanceof vb0;
+            if (Arrays.equals(this.a, ((vb0) sa4Var).a)) {
+                if (Arrays.equals(this.b, ((vb0) sa4Var).b)) {
+                    return true;
+                }
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int i;
-        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return hashCode ^ i;
+        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        return "ProcessDetails{processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", defaultProcess=" + this.d + "}";
+        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
     }
 }

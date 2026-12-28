@@ -1,23 +1,36 @@
 package defpackage;
-public final class df3 implements bl6 {
-    public final byte a = 0;
-    public final rme b;
 
-    @Override
-    public final void invoke(Object obj) {
-        switch (this.a) {
-            case 0:
-                rme rmeVar = this.b;
-                ((ol) obj).m(rmeVar);
-                int i = rmeVar.a;
-                return;
-            default:
-                ((xw8) obj).b(this.b);
-                return;
-        }
+import java.math.BigInteger;
+public final class df3 implements f7a {
+    public final ef3 a;
+
+    public df3(ef3 ef3Var) {
+        this.a = ef3Var;
     }
 
-    public df3(rme rmeVar) {
-        this.b = rmeVar;
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final e7a f(long j) {
+        ef3 ef3Var = this.a;
+        long j2 = ef3Var.b;
+        BigInteger valueOf = BigInteger.valueOf((ef3Var.d.i * j) / 1000000);
+        long j3 = ef3Var.c;
+        h7a h7aVar = new h7a(j, t7f.k((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(ef3Var.f)).longValue() + j2) - 30000, ef3Var.b, j3 - 1));
+        return new e7a(h7aVar, h7aVar);
+    }
+
+    @Override
+    public final long h() {
+        ef3 ef3Var = this.a;
+        return (ef3Var.f * 1000000) / ef3Var.d.i;
     }
 }

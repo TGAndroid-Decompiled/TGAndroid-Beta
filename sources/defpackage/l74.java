@@ -1,22 +1,30 @@
 package defpackage;
+public interface l74 {
+    void A(n74 n74Var);
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class l74 extends rh5 {
-    public final j94 Q;
+    void B(boolean z);
 
-    public l74(j94 j94Var) {
-        super(8);
-        this.Q = j94Var;
-    }
+    void C();
 
-    @Override
-    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
-        try {
-            a34 a34Var = new a34((byte) 2, recyclerView.getContext(), this);
-            a34Var.a = i;
-            v0(a34Var);
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
+    void d(boolean z);
+
+    void e(boolean z);
+
+    void f();
+
+    void g();
+
+    boolean i(n74 n74Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(n74 n74Var);
+
+    void x();
 }

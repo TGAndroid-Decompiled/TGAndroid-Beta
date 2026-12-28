@@ -1,265 +1,168 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.util.Log;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-public final class n97 {
-    public static pb5 c;
-    public final Context a;
-    public final ArrayList b = new ArrayList();
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
+import java.util.List;
+public final class n97 implements f1a {
+    public final r49 a;
+    public final r49 b;
+    public final dy3 c = new dy3((byte) 9, false);
+    public final wb3 d = new wb3(1, 0);
+    public final LongSparseArray e = new LongSparseArray();
+    public final int f;
+    public byte[] h;
+    public long n;
+    public boolean r;
+    public boolean s;
 
-    static {
-        Log.isLoggable("AxMediaRouter", 3);
-    }
-
-    public n97(Context context) {
-        this.a = context;
-    }
-
-    public static void b() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            return;
-        }
-        dld.b("The media router service must only be accessed on the application's main thread.");
-    }
-
-    public static pb5 c() {
-        pb5 pb5Var = c;
-        if (pb5Var != null) {
-            return pb5Var;
-        }
-        dld.b("getGlobalRouter cannot be called when sGlobal is null");
-        return null;
-    }
-
-    public static n97 d(Context context) {
-        if (context != null) {
-            b();
-            pb5 pb5Var = c;
-            if (pb5Var == null) {
-                pb5Var = new pb5(context.getApplicationContext());
-                c = pb5Var;
-            }
-            ArrayList arrayList = pb5Var.i;
-            int size = arrayList.size();
-            while (true) {
-                size--;
-                if (size >= 0) {
-                    n97 n97Var = (n97) ((WeakReference) arrayList.get(size)).get();
-                    if (n97Var == null) {
-                        arrayList.remove(size);
-                    } else if (n97Var.a == context) {
-                        return n97Var;
-                    }
-                } else {
-                    n97 n97Var2 = new n97(context);
-                    arrayList.add(new WeakReference(n97Var2));
-                    return n97Var2;
-                }
-            }
+    public n97(r49 r49Var, r49 r49Var2, dt4 dt4Var) {
+        int i;
+        this.a = r49Var;
+        this.b = r49Var2;
+        int i2 = dt4Var.v;
+        if (i2 != -1) {
+            i = i2 + 2;
         } else {
-            po6.j("context must not be null");
-            return null;
+            i = 18;
+        }
+        this.f = i;
+        this.n = -9223372036854775807L;
+    }
+
+    @Override
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override
+    public final boolean d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final void e() {
+        this.a.e();
+        if (!this.r) {
+            this.b.e();
         }
     }
 
-    public static MediaSessionCompat$Token e() {
-        pb5 pb5Var = c;
-        if (pb5Var != null) {
-            t63 t63Var = pb5Var.C;
-            if (t63Var != null) {
-                ta7 ta7Var = (ta7) t63Var.b;
-                if (ta7Var != null) {
-                    return ((ga7) ta7Var.b).c;
-                }
-                return null;
-            }
-            ta7 ta7Var2 = pb5Var.D;
-            if (ta7Var2 != null) {
-                return ((ga7) ta7Var2.b).c;
-            }
-            return null;
-        }
-        return null;
+    @Override
+    public final int o(long j) {
+        return this.a.o(j);
     }
 
-    public static l97 f() {
-        b();
-        return c().e();
-    }
-
-    public static boolean g() {
-        Bundle bundle;
-        if (c == null) {
-            return false;
-        }
-        p97 p97Var = c().u;
-        if (p97Var != null && (bundle = p97Var.e) != null && !bundle.getBoolean("androidx.mediarouter.media.MediaRouterParams.ENABLE_GROUP_VOLUME_UX", true)) {
-            return false;
-        }
-        return true;
-    }
-
-    public static void i(p97 p97Var) {
+    @Override
+    public final int p(dy3 dy3Var, wb3 wb3Var, int i) {
+        byte[] bArr;
         boolean z;
-        b();
-        pb5 c2 = c();
-        p97 p97Var2 = c2.u;
-        mb5 mb5Var = c2.a;
-        c2.u = p97Var;
-        boolean f = c2.f();
-        o77 o77Var = c2.r;
-        if (f) {
-            if (o77Var == null) {
-                o77 o77Var2 = new o77(c2.h, new zo4(c2, (byte) 5));
-                c2.r = o77Var2;
-                c2.a(o77Var2, true);
-                c2.k();
-                fl3 fl3Var = c2.c;
-                ((Handler) fl3Var.d).post((ak7) fl3Var.h);
-            }
-            if (p97Var2 != null && p97Var2.d) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z != p97Var.d) {
-                o77 o77Var3 = c2.r;
-                o77Var3.h = c2.A;
-                if (!o77Var3.b) {
-                    o77Var3.b = true;
-                    ((c1) o77Var3.e).sendEmptyMessage(2);
+        int i2;
+        int i3;
+        int p = this.a.p(dy3Var, wb3Var, i);
+        if (p == -4 && !wb3Var.isEndOfStream() && (i & 4) == 0) {
+            boolean z2 = true;
+            if ((i & 1) == 0 && !this.r) {
+                long j = wb3Var.e;
+                boolean z3 = this.s;
+                byte[] bArr2 = null;
+                LongSparseArray longSparseArray = this.e;
+                if (!z3) {
+                    while (true) {
+                        wb3 wb3Var2 = this.d;
+                        wb3Var2.clear();
+                        r49 r49Var = this.b;
+                        dy3 dy3Var2 = this.c;
+                        int p2 = r49Var.p(dy3Var2, wb3Var2, 0);
+                        if (p2 == -3) {
+                            break;
+                        } else if (p2 != -5) {
+                            if (wb3Var2.isEndOfStream()) {
+                                this.s = z2;
+                                break;
+                            }
+                            long j2 = wb3Var2.e;
+                            long j3 = this.n;
+                            if (j3 != -9223372036854775807L && j2 < j3) {
+                                this.r = z2;
+                                longSparseArray.clear();
+                                this.h = bArr2;
+                            }
+                            this.n = j2;
+                            ByteBuffer byteBuffer = wb3Var2.c;
+                            if (!this.r && byteBuffer != null) {
+                                wb3Var2.c();
+                                dt4 dt4Var = (dt4) dy3Var2.c;
+                                if (dt4Var != null) {
+                                    List list = dt4Var.w;
+                                    z = z2;
+                                    i2 = 0;
+                                    for (int i4 = 0; i4 < list.size(); i4++) {
+                                        i2 += ((byte[]) list.get(i4)).length;
+                                    }
+                                } else {
+                                    z = z2;
+                                    i2 = 0;
+                                }
+                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
+                                if (dt4Var != null) {
+                                    List list2 = dt4Var.w;
+                                    i3 = 0;
+                                    for (int i5 = 0; i5 < list2.size(); i5++) {
+                                        byte[] bArr4 = (byte[]) list2.get(i5);
+                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
+                                        i3 += bArr4.length;
+                                    }
+                                } else {
+                                    i3 = 0;
+                                }
+                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
+                                longSparseArray.put(j2, bArr3);
+                                while (longSparseArray.size() > this.f) {
+                                    longSparseArray.removeAt(0);
+                                }
+                            } else {
+                                z = z2;
+                            }
+                            if (j2 > j) {
+                                break;
+                            }
+                            z2 = z;
+                            bArr2 = null;
+                        }
+                    }
                 }
-            }
-        } else if (o77Var != null) {
-            k97 d = c2.d(o77Var);
-            if (d != null) {
-                b();
-                o77Var.f = null;
-                o77Var.h(null);
-                c2.m(d, null);
-                mb5Var.b(514, d);
-                c2.l.remove(d);
-            }
-            c2.r = null;
-            fl3 fl3Var2 = c2.c;
-            ((Handler) fl3Var2.d).post((ak7) fl3Var2.h);
-        }
-        mb5Var.b(769, p97Var);
-    }
-
-    public static void j(int i) {
-        if (i >= 0 && i <= 3) {
-            b();
-            pb5 c2 = c();
-            l97 c3 = c2.c();
-            if (c2.e() != c3) {
-                c2.i(c3, i);
-                return;
-            }
-            return;
-        }
-        po6.j("Unsupported reason to unselect route");
-    }
-
-    public final void a(f97 f97Var, g97 g97Var, int i) {
-        h97 h97Var;
-        if (f97Var != null) {
-            if (g97Var != null) {
-                b();
-                ArrayList arrayList = this.b;
-                int size = arrayList.size();
-                boolean z = false;
-                int i2 = 0;
+                long j4 = wb3Var.e;
+                int size = longSparseArray.size() - 1;
                 while (true) {
-                    if (i2 < size) {
-                        if (((h97) arrayList.get(i2)).b == g97Var) {
+                    if (size >= 0) {
+                        if (longSparseArray.keyAt(size) <= j4) {
+                            bArr = (byte[]) longSparseArray.valueAt(size);
                             break;
                         }
-                        i2++;
+                        size--;
                     } else {
-                        i2 = -1;
+                        bArr = null;
                         break;
                     }
                 }
-                if (i2 < 0) {
-                    h97Var = new h97(this, g97Var);
-                    arrayList.add(h97Var);
-                } else {
-                    h97Var = (h97) arrayList.get(i2);
+                if (bArr != null) {
+                    this.h = bArr;
                 }
-                boolean z2 = true;
-                if (i != h97Var.d) {
-                    h97Var.d = i;
-                    z = true;
-                }
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if ((i & 1) != 0) {
-                    z = true;
-                }
-                h97Var.e = elapsedRealtime;
-                f97 f97Var2 = h97Var.c;
-                f97Var2.a();
-                f97Var.a();
-                if (!f97Var2.b.containsAll(f97Var.b)) {
-                    f97 f97Var3 = h97Var.c;
-                    ?? obj = new Object();
-                    if (f97Var3 != null) {
-                        f97Var3.a();
-                        if (!f97Var3.b.isEmpty()) {
-                            obj.a = new ArrayList(f97Var3.b);
-                        }
-                        obj.f(f97Var.c());
-                        h97Var.c = obj.g();
+                byte[] bArr5 = this.h;
+                if (bArr5 != null) {
+                    int length = bArr5.length;
+                    ByteBuffer byteBuffer2 = wb3Var.f;
+                    if (byteBuffer2 != null && byteBuffer2.capacity() >= length) {
+                        wb3Var.f.clear();
                     } else {
-                        po6.j("selector must not be null");
-                        return;
+                        wb3Var.f = ByteBuffer.allocate(length);
                     }
-                } else {
-                    z2 = z;
+                    wb3Var.f.put(bArr5);
+                    wb3Var.addFlag(268435456);
+                    return p;
                 }
-                if (z2) {
-                    c().k();
-                    return;
-                }
-                return;
             }
-            po6.j("callback must not be null");
-            return;
         }
-        po6.j("selector must not be null");
-    }
-
-    public final void h(g97 g97Var) {
-        if (g97Var != null) {
-            b();
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i = 0;
-            while (true) {
-                if (i < size) {
-                    if (((h97) arrayList.get(i)).b == g97Var) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
-                }
-            }
-            if (i >= 0) {
-                arrayList.remove(i);
-                c().k();
-                return;
-            }
-            return;
-        }
-        po6.j("callback must not be null");
+        return p;
     }
 }

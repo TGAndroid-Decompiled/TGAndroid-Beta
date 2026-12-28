@@ -1,24 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ptd extends AnimatorListenerAdapter {
-    public final jud a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ptd extends TLMethod {
+    public String phone;
 
-    public ptd(jud judVar) {
-        this.a = judVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        l7d l7dVar;
+        if (2131196633 != i) {
+            l7dVar = null;
+        } else {
+            l7dVar = new l7d();
+        }
+        return (l7d) TLObject.TLdeserialize("contacts.resolvedPeer", l7dVar, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        char c;
-        jud judVar = this.a;
-        k2f[] k2fVarArr = judVar.O0;
-        if (judVar.b1 != null) {
-            c = 0;
-        } else {
-            c = 2;
-        }
-        k2fVarArr[c].setVisibility(4);
+    public final String getName() {
+        return "contacts.resolvePhone";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1963375804);
+        outputSerializedData.writeString(this.phone);
     }
 }

@@ -1,55 +1,36 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class zc2 extends hod {
-    public final byte e0 = 0;
+import org.telegram.tgnet.TLRPC;
+public final class zc2 implements bp4, bu5 {
+    public final od2 a;
 
-    public zc2(b99 b99Var, Context context, krd krdVar) {
-        super(18, krdVar, context, false, false);
+    public zc2(od2 od2Var) {
+        this.a = od2Var;
     }
 
     @Override
-    public final int e(int i) {
-        switch (this.e0) {
-            case 1:
-                RectF rectF = ProfileActivity.o7;
-                return i;
-            default:
-                return i;
-        }
+    public final void g(Canvas canvas, Bitmap bitmap, BitmapShader bitmapShader, int i, float f, int i2, int i3) {
+        this.a.e3(canvas, bitmap, bitmapShader, i, f, i2, i3);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        switch (this.e0) {
-            case 0:
-                if (qo6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = an.M(20.0f);
+    public final boolean run() {
+        TLRPC.Message message;
+        vj5 vj5Var;
+        od2 od2Var = this.a;
+        xa7 xa7Var = od2Var.W5;
+        if (xa7Var != null && (message = xa7Var.k) != null) {
+            if (xa7Var.D != 29 || ((vj5Var = od2Var.d6) != null && vj5Var.i)) {
+                if ((message.noforwards && !xa7.p3(message)) || od2Var.W5.f5() || od2Var.W5.I2()) {
+                    return true;
                 }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (qo6.a0) {
-                    i = an.M(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+                return false;
+            }
+            return true;
         }
-    }
-
-    public zc2(Context context) {
-        super(context);
+        return false;
     }
 }

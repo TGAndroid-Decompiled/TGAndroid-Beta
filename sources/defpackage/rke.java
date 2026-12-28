@@ -1,7 +1,13 @@
 package defpackage;
+public final class rke extends qe3 {
+    public final ple F;
 
-import android.content.Context;
-import java.util.concurrent.Executor;
-public interface rke {
-    tke a(Context context, lq2 lq2Var, ske skeVar, Executor executor, long j, boolean z);
+    public rke(ple pleVar) {
+        this.F = pleVar;
+    }
+
+    @Override
+    public final void P(kg9 kg9Var) {
+        this.F.z0.n1();
+    }
 }

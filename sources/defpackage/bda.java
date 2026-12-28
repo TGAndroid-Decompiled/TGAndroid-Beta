@@ -1,29 +1,21 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class bda {
-    public static final bda b;
-    public final f16 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class bda extends FrameLayout {
+    public final float a;
 
-    static {
-        zl8 zl8Var = new zl8((byte) 17);
-        zl8Var.b = f16.p(2, 1, 5);
-        b = new bda(zl8Var);
+    public bda(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    public bda(zl8 zl8Var) {
-        this.a = (f16) zl8Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof bda) && this.a.equals(((bda) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Boolean bool = Boolean.TRUE;
-        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

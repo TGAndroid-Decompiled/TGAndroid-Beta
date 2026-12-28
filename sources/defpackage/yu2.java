@@ -1,66 +1,46 @@
 package defpackage;
 
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.concurrent.Executor;
-public final class yu2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
-    public Runnable b;
-    public final av2 d;
-    public final long a = SystemClock.uptimeMillis() + 10000;
-    public boolean c = false;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class yu2 implements Runnable {
+    public final byte a;
+    public final w7f b;
+    public final TLObject c;
+    public final TLRPC.TL_error d;
 
-    public yu2(av2 av2Var) {
-        this.d = av2Var;
-    }
-
-    public final void a(View view) {
-        if (!this.c) {
-            this.c = true;
-            view.getViewTreeObserver().addOnDrawListener(this);
-        }
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        this.b = runnable;
-        View decorView = this.d.getWindow().getDecorView();
-        if (this.c) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                decorView.invalidate();
-                return;
-            } else {
-                decorView.postInvalidate();
-                return;
-            }
-        }
-        decorView.postOnAnimation(new xc2(this, (byte) 14));
-    }
-
-    @Override
-    public final void onDraw() {
-        boolean z;
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-            this.b = null;
-            rz rzVar = this.d.s;
-            synchronized (rzVar.c) {
-                z = rzVar.b;
-            }
-            if (z) {
-                this.c = false;
-                this.d.getWindow().getDecorView().post(this);
-            }
-        } else if (SystemClock.uptimeMillis() > this.a) {
-            this.c = false;
-            this.d.getWindow().getDecorView().post(this);
-        }
+    public yu2(w7f w7fVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = w7fVar;
+        this.c = tLObject;
+        this.d = tL_error;
     }
 
     @Override
     public final void run() {
-        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
+        byte b = this.a;
+        Object obj = null;
+        TLRPC.TL_error tL_error = this.d;
+        TLObject tLObject = this.c;
+        w7f w7fVar = this.b;
+        switch (b) {
+            case 0:
+                w7fVar.a(tLObject, tL_error);
+                return;
+            case 1:
+                if (tLObject instanceof egd) {
+                    obj = ((egd) tLObject).status;
+                }
+                w7fVar.a(obj, tL_error);
+                return;
+            case 2:
+                if (tLObject instanceof j8d) {
+                    obj = (j8d) tLObject;
+                }
+                w7fVar.a(obj, tL_error);
+                return;
+            default:
+                w7fVar.a(tLObject, tL_error);
+                return;
+        }
     }
 }

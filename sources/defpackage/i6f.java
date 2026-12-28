@@ -1,43 +1,15 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.lang.reflect.InvocationTargetException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class i6f extends dq {
-    public final Pattern d;
+import android.graphics.RectF;
+public final class i6f {
+    public final qfe a;
+    public qfe b;
+    public final boolean c;
+    public final RectF d = new RectF();
 
-    public i6f() {
-        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
-        this.d = Pattern.compile("\\A\\d+");
-    }
-
-    @Override
-    public final boolean b() {
-        int i;
-        PackageInfo packageInfo;
-        boolean b = super.b();
-        if (b && (i = Build.VERSION.SDK_INT) < 29) {
-            boolean z = h6f.a;
-            if (i >= 26) {
-                packageInfo = w26.c();
-            } else {
-                try {
-                    packageInfo = h6f.b();
-                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-                    packageInfo = null;
-                }
-            }
-            if (packageInfo == null) {
-                return false;
-            }
-            Matcher matcher = this.d.matcher(packageInfo.versionName);
-            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
-                return false;
-            }
-            return true;
-        }
-        return b;
+    public i6f(CharSequence charSequence, String str, boolean z) {
+        this.a = new qfe(str, 12.0f, null);
+        this.b = new qfe(charSequence, 12.0f, nm.o());
+        this.c = z;
     }
 }

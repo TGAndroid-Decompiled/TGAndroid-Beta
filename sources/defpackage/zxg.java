@@ -1,12 +1,17 @@
 package defpackage;
-public final class zxg {
-    public final j8h a;
-    public final oxg b;
-    public final rwg c;
+public final class zxg implements mz7 {
+    public static final zxg a = new Object();
 
-    public zxg(nof nofVar) {
-        this.a = (j8h) nofVar.b;
-        this.b = (oxg) nofVar.c;
-        this.c = (rwg) nofVar.d;
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

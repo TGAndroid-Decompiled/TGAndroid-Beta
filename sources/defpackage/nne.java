@@ -1,28 +1,12 @@
 package defpackage;
 
-import android.view.View;
-public abstract class nne {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
-    }
+import android.graphics.Bitmap;
+public final class nne {
+    public final Bitmap a;
+    public final sn b;
 
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
-    }
-
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
-    }
-
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
-    }
-
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    public nne(one oneVar, Bitmap bitmap) {
+        this.b = new sn(0.0f, oneVar.q, 0L, 240L, h63.h);
+        this.a = bitmap;
     }
 }

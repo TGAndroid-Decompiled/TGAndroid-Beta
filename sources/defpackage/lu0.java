@@ -1,15 +1,11 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.os.StatFs;
 import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.LaunchActivity;
-public final class lu0 implements Runnable {
+import android.view.View;
+import android.widget.EditText;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
+public final class lu0 implements View.OnFocusChangeListener {
     public final byte a;
     public final Object b;
 
@@ -19,202 +15,183 @@ public final class lu0 implements Runnable {
     }
 
     @Override
-    public final void run() {
+    public final void onFocusChange(View view, boolean z) {
+        gd7 gd7Var;
+        kca kcaVar;
         byte b = this.a;
-        boolean z = true;
+        float f = 0.0f;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ku0) obj).c();
+                ou0 ou0Var = ((ru0) obj).Z;
+                if (z) {
+                    f = 1.0f;
+                }
+                ou0Var.b(f, f, true);
                 return;
             case 1:
-                ((mu0) obj).a();
+                ou0 ou0Var2 = ((yk1) obj).N0;
+                if (z) {
+                    f = 1.0f;
+                }
+                ou0Var2.b(f, f, true);
                 return;
             case 2:
-                ((nu0) obj).a();
+                EditTextBoldCursor editTextBoldCursor = ((mo2) obj).c;
+                if (!z && TextUtils.isEmpty(editTextBoldCursor.getText())) {
+                    editTextBoldCursor.setText("0");
+                    return;
+                }
                 return;
             case 3:
-                qv0 qv0Var = (qv0) obj;
-                if (qv0Var.isAttachedToWindow() && !qv0Var.c.canScrollVertically(1)) {
-                    qv0Var.a();
+                EditTextBoldCursor editTextBoldCursor2 = ((oo2) obj).d;
+                if (!z && TextUtils.isEmpty(editTextBoldCursor2.getText())) {
+                    editTextBoldCursor2.setText("0");
                     return;
                 }
                 return;
             case 4:
-                ((o04) obj).requestFocus();
+                ia2 ia2Var = (ia2) obj;
+                if (z) {
+                    ia2Var.L(true);
+                    Runnable runnable = ia2Var.k2;
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                ia2Var.K();
                 return;
             case 5:
-                g31.u(((yx0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                zm3 zm3Var = (zm3) obj;
+                if (z) {
+                    zm3Var.c0.b(true);
+                    return;
+                }
                 return;
             case 6:
-                ((mz0) obj).invalidate();
+                po6 po6Var = ((bm6) obj).d0;
+                if (z) {
+                    po6Var.c.setEditText((EditText) view);
+                    po6Var.c.setDispatchBackWhenEmpty(true);
+                    return;
+                }
                 return;
             case 7:
-                ((pp) obj).e();
+                f38 f38Var = (f38) obj;
+                if (z) {
+                    f = 1.0f;
+                }
+                f38Var.b(f, f, true);
                 return;
             case 8:
-                d01 d01Var = (d01) ((dp) obj).c;
-                DialogInterface.OnDismissListener onDismissListener = d01Var.J0;
-                if (onDismissListener != null) {
-                    onDismissListener.onDismiss(d01Var);
+                f38 f38Var2 = ((jm6) obj).y;
+                if (z) {
+                    f = 1.0f;
                 }
-                try {
-                    d01Var.C();
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
+                f38Var2.b(f, f, true);
+                return;
             case 9:
-                try {
-                    ((wz0) obj).b.C();
-                    return;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                    return;
+                f38 f38Var3 = ((qm6) obj).b;
+                if (z) {
+                    f = 1.0f;
                 }
+                f38Var3.b(f, f, true);
+                return;
             case 10:
-                u01 u01Var = (u01) obj;
-                if (u01Var.mo22d() != null) {
-                    u01Var.mo22d().setDrawingFromOverlay(true);
+                po6 po6Var2 = ((tm6) obj).H;
+                if (z) {
+                    po6Var2.c.setEditText((EditText) view);
+                    po6Var2.c.setDispatchBackWhenEmpty(true);
                     return;
                 }
                 return;
             case 11:
-                ((x01) obj).f();
+                f38 f38Var4 = ((en6) obj).a;
+                if (z) {
+                    f = 1.0f;
+                }
+                f38Var4.b(f, f, true);
                 return;
             case 12:
-                z21 z21Var = (z21) obj;
-                z21Var.d.C();
-                z21Var.a.quitSafely();
+                po6 po6Var3 = ((un6) obj).y0;
+                if (z) {
+                    po6Var3.c.setEditText((EditText) view);
+                    po6Var3.c.setDispatchBackWhenEmpty(true);
+                    return;
+                }
                 return;
             case 13:
-                q51 q51Var = ((h41) obj).b;
-                u41 u41Var = q51Var.e;
-                u41Var.transitionRunningEnter = false;
-                u41Var.onEnterTransitionEnd();
-                if (q51Var.v) {
-                    q51Var.i(true);
-                    return;
+                f38 f38Var5 = ((oo6) obj).e;
+                if (z) {
+                    f = 1.0f;
                 }
+                f38Var5.b(f, f, true);
                 return;
             case 14:
-                an.g(((TL_account.TL_businessChatLink) obj).link);
-                x51.b0(LaunchActivity.R()).k(false).j();
+                ((gd7) obj).n1.c(z, !TextUtils.isEmpty(gd7Var.o1.getText()));
                 return;
             case 15:
-                a91 a91Var = (a91) obj;
-                a91Var.d.clear();
-                a91Var.getMessagesController().n4.h(a91Var.e, a91Var.d);
-                a91Var.h0();
-                a91Var.finishFragment();
+                st7 st7Var = (st7) obj;
+                if (z && st7Var.H != null) {
+                    st7Var.Y1(true);
+                    st7Var.H.setCloseButtonVisible(true);
+                    if (!st7Var.H.r.isFocused()) {
+                        st7Var.H.r.requestFocus();
+                    }
+                    nm.J3(st7Var.H.r);
+                    return;
+                }
                 return;
             case 16:
-                hc2 hc2Var = (hc2) obj;
-                ArrayList g1 = an.g1();
-                File file = (File) g1.get(0);
-                file.getAbsolutePath();
-                if (!TextUtils.isEmpty(pxa.c0)) {
-                    int size = g1.size();
-                    for (int i = 0; i < size; i++) {
-                        File file2 = (File) g1.get(i);
-                        if (file2.getAbsolutePath().startsWith(pxa.c0) && file2.canWrite()) {
-                            file = file2;
-                        }
-                    }
+                f38 f38Var6 = ((PasscodeActivity) obj).f;
+                if (z) {
+                    f = 1.0f;
                 }
-                try {
-                    StatFs statFs = new StatFs(file.getPath());
-                    an.h3(new ts0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), hc2Var));
-                    return;
-                } catch (Exception e3) {
-                    mk4.g(e3, true);
-                    return;
-                }
+                f38Var6.b(f, f, true);
+                return;
             case 17:
-                ((n91) obj).dismiss();
+                ((hu9) obj).o(z);
                 return;
             case 18:
-                ((gc1) ((u8) obj).b).t0(true);
+                ((kca) obj).k1.c(z, !TextUtils.isEmpty(kcaVar.l1.getText()));
                 return;
             case 19:
-                ((CameraController) obj).lambda$initCamera$1();
-                return;
+                jge jgeVar = ((zle) obj).d;
+                if (z) {
+                    jgeVar.setText(nm.X2(ki6.M0(2131743633, null)));
+                    return;
+                } else {
+                    jgeVar.setText(nm.X2(ki6.M0(2131743634, null)));
+                    return;
+                }
             case 20:
-                jd1 jd1Var = (jd1) ((o1) obj).b;
-                try {
-                    CameraView cameraView = jd1Var.d;
-                    cameraView.focusToPoint(cameraView.getWidth() / 2, jd1Var.d.getHeight() / 2, false);
-                } catch (Exception unused) {
-                }
-                CameraView cameraView2 = jd1Var.d;
-                if (cameraView2 != null) {
-                    jd1Var.p0(cameraView2.getTextureView().getBitmap());
+                q2f q2fVar = (q2f) obj;
+                if (z) {
+                    q2fVar.e0.setEditText((EditText) view);
+                    q2fVar.e0.setDispatchBackWhenEmpty(true);
                     return;
                 }
-                return;
-            case 21:
-                ae1 ae1Var = (ae1) obj;
-                if (il6.e(512)) {
-                    ae1Var.invalidateSelf();
-                    return;
-                }
-                return;
-            case 22:
-                ((ie1) obj).c.d0 = false;
-                return;
-            case 23:
-                ((me1) obj).invalidateSelf();
-                return;
-            case 24:
-                Runnable runnable = ((ef1) obj).d;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 25:
-                ff1 ff1Var = (ff1) obj;
-                ff1Var.h = null;
-                ff1Var.g = null;
-                ((Runnable) ff1Var.f).run();
-                return;
-            case 26:
-                uh1 uh1Var = (uh1) obj;
-                String str = uh1Var.r;
-                if (str == null || str.length() > 0) {
-                    uh1Var.n = true;
-                    if (uh1Var.w.size() > 0) {
-                        z = false;
-                    }
-                    uh1Var.l0(z);
-                    uh1Var.n = false;
-                    return;
-                }
-                return;
-            case 27:
-                mi1 mi1Var = (mi1) obj;
-                if (mi1Var.W != -1) {
-                    mi1Var.Y.getNotificationCenter().j(mi1Var.W);
-                    mi1Var.W = -1;
-                }
-                if (a41.a) {
-                    mk4.b("admin logs chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
-            case 28:
-                ui1 ui1Var = ((ti1) obj).f;
-                ui1Var.getNotificationCenter().j(ui1Var.O0);
                 return;
             default:
-                i20 i20Var = (i20) obj;
-                Runnable runnable2 = (Runnable) i20Var.w;
-                i20Var.w = null;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
+                psf psfVar = (psf) obj;
+                if (z) {
+                    psfVar.setError(false);
+                    psfVar.e();
+                    String lowerCase = psfVar.a.getText().toString().trim().toLowerCase();
+                    if (lowerCase.isEmpty()) {
+                        psfVar.a();
+                    } else {
+                        psfVar.f(lowerCase);
+                    }
+                } else {
+                    psfVar.a();
+                    if (!psfVar.w && !psfVar.b()) {
+                        psfVar.setError(true);
+                    }
                 }
+                psfVar.d();
                 return;
         }
     }

@@ -1,75 +1,76 @@
 package defpackage;
-public final class e77 {
-    public final xc7 a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
 
-    public e77(xc7 xc7Var, long j, long j2, long j3, long j4, boolean z, boolean z2, boolean z3, boolean z4) {
-        boolean z5;
-        boolean z6;
-        boolean z7 = true;
-        if (z4 && !z2) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        i4h.f(z5);
-        if (z3 && !z2) {
-            z6 = false;
-        } else {
-            z6 = true;
-        }
-        i4h.f(z6);
-        if (z && (z2 || z3 || z4)) {
-            z7 = false;
-        }
-        i4h.f(z7);
-        this.a = xc7Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = j4;
-        this.f = z;
-        this.g = z2;
-        this.h = z3;
-        this.i = z4;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class e77 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final KeyEvent.Callback g;
+
+    public e77(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
+        this.a = b;
+        this.g = callback;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
+        this.f = i;
     }
 
-    public final e77 a(long j) {
-        if (j == this.d) {
-            return this;
-        }
-        return new e77(this.a, this.b, this.c, j, this.e, this.f, this.g, this.h, this.i);
-    }
-
-    public final e77 b(long j, long j2) {
-        if (j == this.b && j2 == this.c) {
-            return this;
-        }
-        return new e77(this.a, j, j2, this.d, this.e, this.f, this.g, this.h, this.i);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && e77.class == obj.getClass()) {
-                e77 e77Var = (e77) obj;
-                if (this.b == e77Var.b && this.d == e77Var.d && this.e == e77Var.e && this.f == e77Var.f && this.g == e77Var.g && this.h == e77Var.h && this.i == e77Var.i && this.a.equals(e77Var.a)) {
-                    return true;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.f;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = this.c;
+        float f4 = this.b;
+        KeyEvent.Callback callback = this.g;
+        switch (b) {
+            case 0:
+                j77 j77Var = (j77) callback;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                j77Var.y = floatValue;
+                float z = rh4.z(1.0f, f4, floatValue, f4);
+                i77 i77Var = j77Var.H;
+                i77Var.setScaleX(z);
+                i77Var.setScaleY(z);
+                i77Var.setTranslationX((1.0f - j77Var.y) * f3);
+                i77Var.setTranslationY((1.0f - j77Var.y) * f2);
+                int i2 = (int) ((1.0f - j77Var.y) * f);
+                j77Var.h.N(i2, i2);
+                float a = trh.a((j77Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
+                j77Var.c.setAlpha((int) (a * 255.0f));
+                j77Var.d.setAlpha(a);
+                j77Var.e.setAlpha(a);
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = j77Var.f;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - j77Var.y) * i);
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
+                BitmapDrawable bitmapDrawable = j77Var.x;
+                if (bitmapDrawable != null) {
+                    bitmapDrawable.setAlpha((int) (j77Var.y * 255.0f));
                 }
-                return false;
-            }
-            return false;
+                j77Var.n.setAlpha(a);
+                return;
+            default:
+                mrf mrfVar = (mrf) callback;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h63 h63Var = h63.h;
+                float interpolation = h63Var.getInterpolation(floatValue2);
+                float interpolation2 = h63Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
+                mrfVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
+                mrfVar.f.setAlpha(((f - f2) * interpolation2) + f2);
+                FrameLayout frameLayout = mrfVar.e;
+                frameLayout.getLayoutParams().width = Math.round(((mrfVar.H - i) * interpolation) + i);
+                frameLayout.requestLayout();
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((((((((((((((this.a.hashCode() + 527) * 31) + ((int) this.b)) * 31) + ((int) this.d)) * 31) + ((int) this.e)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.i ? 1 : 0);
     }
 }

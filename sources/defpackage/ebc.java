@@ -1,34 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class ebc extends x9c {
-    public long channel_id;
-    public ArrayList<Integer> messages;
-    public int pts;
-    public int pts_count;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ebc extends uac {
+    private int flags;
 
     @Override
     public final String getName() {
-        return "updateDeleteChannelMessages";
+        return "mediaAreaSuggestedReaction";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.dark = TLObject.hasFlag(readInt32, 1);
+        this.flipped = TLObject.hasFlag(this.flags, 2);
+        this.coordinates = vac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.reaction = TLRPC.Reaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1020437742);
-        outputSerializedData.writeInt64(this.channel_id);
-        Vector.serializeInt(outputSerializedData, this.messages);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(340088945);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.flipped);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.coordinates.serializeToStream(outputSerializedData);
+        this.reaction.serializeToStream(outputSerializedData);
     }
 }

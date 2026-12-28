@@ -1,83 +1,17 @@
 package defpackage;
+public final class bsf implements d8f {
+    public final dsf a;
+    public final boolean b;
+    public final long c;
 
-import java.util.ListIterator;
-public final class bsf extends jee implements ListIterator {
-    public final int b;
-    public int c;
-    public final vtf d;
-
-    public bsf(vtf vtfVar, int i) {
-        super((byte) 10);
-        int size = vtfVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = vtfVar;
-            return;
-        }
-        bv3.d(gdh.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public bsf(dsf dsfVar, boolean z, long j) {
+        this.a = dsfVar;
+        this.b = z;
+        this.c = j;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ye5.p();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ye5.p();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void a(Object obj) {
+        this.a.s0(this.c, (String) obj, this.b);
     }
 }

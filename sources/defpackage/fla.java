@@ -1,183 +1,168 @@
 package defpackage;
+public final class fla extends ila {
+    public final byte f;
+    public final jla g;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-public final class fla extends ViewGroup {
-    public final byte a = 0;
-    public AnimatorSet b;
-    public boolean c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public final ScrollView n;
-
-    public fla(gla glaVar, Context context) {
-        super(context);
-        this.n = glaVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
+    public fla(jla jlaVar, byte b, boolean z) {
+        super(0);
+        this.f = b;
+        this.g = jlaVar;
     }
 
+    @Override
     public final void a() {
-        mtb mtbVar = (mtb) this.n;
-        mtbVar.L = true;
-        ArrayList arrayList = mtbVar.e;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        ArrayList arrayList3 = this.h;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
-        arrayList.clear();
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((cp5) arrayList2.get(i)).setOnClickListener(null);
-        }
-        c();
-        this.c = false;
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.b = animatorSet;
-        animatorSet.addListener(new ltb(this, arrayList2, (byte) 1));
-        ArrayList arrayList4 = this.f;
-        arrayList4.clear();
-        ArrayList arrayList5 = this.d;
-        arrayList5.clear();
-        this.e.clear();
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            cp5 cp5Var = (cp5) arrayList2.get(i2);
-            arrayList5.add(cp5Var);
-            arrayList4.add(ObjectAnimator.ofFloat(cp5Var, View.SCALE_X, 1.0f, 0.01f));
-            arrayList4.add(ObjectAnimator.ofFloat(cp5Var, View.SCALE_Y, 1.0f, 0.01f));
-            arrayList4.add(ObjectAnimator.ofFloat(cp5Var, View.ALPHA, 1.0f, 0.0f));
-        }
-        requestLayout();
-    }
-
-    public final void b(boolean z) {
-        gla glaVar = (gla) this.n;
-        glaVar.L = true;
-        ArrayList arrayList = glaVar.e;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        ArrayList arrayList3 = this.h;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
-        arrayList.clear();
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((cp5) arrayList2.get(i)).setOnClickListener(null);
-        }
-        c();
-        if (z) {
-            this.c = false;
-            AnimatorSet animatorSet = new AnimatorSet();
-            this.b = animatorSet;
-            animatorSet.addListener(new ela(this, arrayList2, (byte) 1));
-            ArrayList arrayList4 = this.f;
-            arrayList4.clear();
-            ArrayList arrayList5 = this.d;
-            arrayList5.clear();
-            this.e.clear();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                cp5 cp5Var = (cp5) arrayList2.get(i2);
-                arrayList5.add(cp5Var);
-                arrayList4.add(ObjectAnimator.ofFloat(cp5Var, View.SCALE_X, 1.0f, 0.01f));
-                arrayList4.add(ObjectAnimator.ofFloat(cp5Var, View.SCALE_Y, 1.0f, 0.01f));
-                arrayList4.add(ObjectAnimator.ofFloat(cp5Var, View.ALPHA, 1.0f, 0.0f));
-            }
-        } else {
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                removeView((View) arrayList2.get(i3));
-            }
-            arrayList3.clear();
-            this.b = null;
-            this.c = false;
-            glaVar.b.setAllowDrawCursor(true);
-        }
-        requestLayout();
-    }
-
-    public final void c() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.e;
-        int i = 0;
+        byte b = this.f;
+        jla jlaVar = this.g;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = this.b;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                }
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((View) arrayList.get(i2)).setScaleX(1.0f);
-                    ((View) arrayList.get(i2)).setScaleY(1.0f);
-                    ((View) arrayList.get(i2)).setAlpha(1.0f);
-                }
-                while (i < arrayList2.size()) {
-                    ((View) arrayList2.get(i)).setScaleX(0.0f);
-                    ((View) arrayList2.get(i)).setScaleY(0.0f);
-                    ((View) arrayList2.get(i)).setAlpha(0.0f);
-                    i++;
-                }
-                arrayList.clear();
-                arrayList2.clear();
+                ala alaVar = jlaVar.h;
+                double atan2 = Math.atan2(alaVar.c - alaVar.j, alaVar.b - alaVar.i) + 3.141592653589793d;
+                ala alaVar2 = jlaVar.h;
+                double d = alaVar2.k / 5.5f;
+                this.d = alaVar2.b + ((float) (Math.cos(atan2) * d));
+                this.e = jlaVar.h.c + ((float) (Math.sin(atan2) * d));
+                return;
+            case 1:
+                ala alaVar3 = jlaVar.h;
+                float f = alaVar3.c;
+                this.d = alaVar3.b + alaVar3.d;
+                this.e = f;
+                return;
+            case 2:
+                ala alaVar4 = jlaVar.h;
+                float min = Math.min(alaVar4.d, alaVar4.e);
+                ala alaVar5 = jlaVar.h;
+                this.d = (0.95105654f * min) + alaVar5.b;
+                this.e = ((-0.309017f) * min) + alaVar5.c;
+                return;
+            case 3:
+                ala alaVar6 = jlaVar.h;
+                this.d = alaVar6.b;
+                this.e = alaVar6.c - Math.abs(alaVar6.e);
+                return;
+            case 4:
+                ala alaVar7 = jlaVar.h;
+                float f2 = alaVar7.i;
+                float f3 = alaVar7.j;
+                alaVar7.i = f2;
+                alaVar7.j = f3;
+                this.d = f2;
+                this.e = f3;
                 return;
             default:
-                AnimatorSet animatorSet2 = this.b;
-                if (animatorSet2 != null) {
-                    animatorSet2.cancel();
-                }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    ((View) arrayList.get(i3)).setScaleX(1.0f);
-                    ((View) arrayList.get(i3)).setScaleY(1.0f);
-                    ((View) arrayList.get(i3)).setAlpha(1.0f);
-                }
-                while (i < arrayList2.size()) {
-                    ((View) arrayList2.get(i)).setScaleX(0.0f);
-                    ((View) arrayList2.get(i)).setScaleY(0.0f);
-                    ((View) arrayList2.get(i)).setAlpha(0.0f);
-                    i++;
-                }
-                arrayList.clear();
-                arrayList2.clear();
+                ala alaVar8 = jlaVar.h;
+                this.d = alaVar8.b;
+                this.e = alaVar8.c;
                 return;
         }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
+    public final void b(float f, float f2) {
+        byte b = this.f;
+        int i = 0;
+        jla jlaVar = this.g;
+        switch (b) {
             case 0:
-                int childCount = getChildCount();
-                for (int i5 = 0; i5 < childCount; i5++) {
-                    View childAt = getChildAt(i5);
-                    childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+                ala alaVar = jlaVar.h;
+                double atan2 = Math.atan2(alaVar.c - alaVar.j, alaVar.b - alaVar.i) + 1.5707963267948966d;
+                ala alaVar2 = jlaVar.h;
+                ala alaVar3 = jlaVar.h;
+                float f3 = alaVar3.b;
+                float f4 = alaVar3.c;
+                jlaVar.getClass();
+                alaVar3.k = Math.min((srh.a(alaVar2.b, alaVar2.c, alaVar2.i, alaVar2.j) * 5.5f) / 2.0f, Math.max(100.0f, (-((float) ((Math.cos(atan2) * (f4 - f2)) - (Math.sin(atan2) * (f3 - f))))) * 5.5f));
+                a();
+                return;
+            case 1:
+                this.d = f;
+                this.e = f2;
+                ala alaVar4 = jlaVar.h;
+                float a = srh.a(alaVar4.b, alaVar4.c, f, f2);
+                alaVar4.e = a;
+                alaVar4.d = a;
+                return;
+            case 2:
+                ala alaVar5 = jlaVar.h;
+                float a2 = srh.a(alaVar5.b, alaVar5.c, f, f2);
+                alaVar5.e = a2;
+                alaVar5.d = a2;
+                ala alaVar6 = jlaVar.h;
+                alaVar6.h = (float) ((((float) Math.atan2(alaVar6.c - f2, f - alaVar6.b)) - 0.3141592653589793d) + alaVar6.h);
+                a();
+                return;
+            case 3:
+                ala alaVar7 = jlaVar.h;
+                alaVar7.h = (float) ((((float) Math.atan2(alaVar7.c - f2, f - alaVar7.b)) - 1.5707963267948966d) + alaVar7.h);
+                while (i < jlaVar.m.size()) {
+                    ila ilaVar = (ila) jlaVar.m.get(i);
+                    if (ilaVar instanceof hla) {
+                        ilaVar.a();
+                    }
+                    i++;
                 }
                 return;
-            default:
-                int childCount2 = getChildCount();
-                for (int i6 = 0; i6 < childCount2; i6++) {
-                    View childAt2 = getChildAt(i6);
-                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
+            case 4:
+                ala alaVar8 = jlaVar.h;
+                alaVar8.i = f;
+                alaVar8.j = f2;
+                this.d = f;
+                this.e = f2;
+                float f5 = alaVar8.c;
+                float f6 = alaVar8.e;
+                float f7 = f5 - f6;
+                int i2 = (f2 > f7 ? 1 : (f2 == f7 ? 0 : -1));
+                if (i2 > 0 && f2 < f5 + f6) {
+                    float f8 = alaVar8.b;
+                    if (f <= f8) {
+                        float f9 = f8 - alaVar8.d;
+                        if (f > f9) {
+                            this.d = f9;
+                            f = f9;
+                        }
+                    }
+                    if (f > f5) {
+                        float f10 = f8 + alaVar8.d;
+                        if (f < f10) {
+                            this.d = f10;
+                            f = f10;
+                        }
+                    }
                 }
+                float f11 = alaVar8.b;
+                float f12 = alaVar8.d;
+                if (f > f11 - f12 && f < f11 + f12) {
+                    if (f2 <= f5 && i2 > 0) {
+                        this.e = f7;
+                        f2 = f7;
+                    } else if (f2 > f5) {
+                        float f13 = f5 + f6;
+                        if (f2 < f13) {
+                            this.e = f13;
+                            f2 = f13;
+                        }
+                    }
+                }
+                alaVar8.i = f;
+                alaVar8.j = f2;
                 return;
         }
+        while (i < jlaVar.m.size()) {
+            ila ilaVar2 = (ila) jlaVar.m.get(i);
+            if (ilaVar2 != this) {
+                ilaVar2.a();
+            }
+            i++;
+        }
+        ala alaVar9 = jlaVar.h;
+        alaVar9.b = f;
+        alaVar9.c = f2;
+        this.d = f;
+        this.e = f2;
     }
 
-    @Override
-    public final void onMeasure(int r30, int r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fla.onMeasure(int, int):void");
-    }
-
-    public fla(mtb mtbVar, Context context) {
-        super(context);
-        this.n = mtbVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
+    public fla(jla jlaVar, byte b) {
+        this.f = b;
+        this.g = jlaVar;
     }
 }

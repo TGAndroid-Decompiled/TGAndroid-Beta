@@ -1,10 +1,71 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-public final class zd3 implements View.OnTouchListener {
+import androidx.appcompat.widget.ActionBarContextView;
+import java.util.ArrayList;
+public final class zd3 implements agf {
+    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
+    public boolean a;
+    public byte b;
+    public Object c;
+
+    public static void d(int i, ArrayList arrayList) {
+        int i2 = 0;
+        while (true) {
+            if (i2 < 7) {
+                if (d[i2] == i) {
+                    break;
+                }
+                i2++;
+            } else {
+                i2 = -1;
+                break;
+            }
+        }
+        if (i2 != -1 && !arrayList.contains(Integer.valueOf(i))) {
+            arrayList.add(Integer.valueOf(i));
+        }
+    }
+
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        return true;
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override
+    public final void b() {
+        super/*android.view.ViewGroup*/.setVisibility(0);
+        this.a = false;
+    }
+
+    @Override
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
+        actionBarContextView.f = null;
+        super/*android.view.ViewGroup*/.setVisibility(this.b);
+    }
+
+    public final dt4 e(dt4 dt4Var) {
+        String str;
+        if (this.a && ((egi) this.c).h(dt4Var)) {
+            ct4 a = dt4Var.a();
+            String str2 = dt4Var.l;
+            a.s = sm7.n("application/x-media3-cues");
+            a.T = ((egi) this.c).x(dt4Var);
+            StringBuilder sb = new StringBuilder();
+            sb.append(dt4Var.t);
+            if (str2 != null) {
+                str = " ".concat(str2);
+            } else {
+                str = "";
+            }
+            sb.append(str);
+            a.k = sb.toString();
+            a.x = Long.MAX_VALUE;
+            return new dt4(a);
+        }
+        return dt4Var;
     }
 }

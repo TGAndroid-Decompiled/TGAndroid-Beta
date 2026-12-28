@@ -10,56 +10,56 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
-public final class a implements qhe {
-    public final twd a;
+public final class a implements d8f {
+    public final vne a;
     public final boolean[] b;
-    public final uwd c;
-    public final z4f d;
-    public final qhe e;
+    public final wne c;
+    public final jvf d;
+    public final d8f e;
 
-    public a(twd twdVar, boolean[] zArr, uwd uwdVar, z4f z4fVar, qhe qheVar) {
-        this.a = twdVar;
+    public a(vne vneVar, boolean[] zArr, wne wneVar, jvf jvfVar, d8f d8fVar) {
+        this.a = vneVar;
         this.b = zArr;
-        this.c = uwdVar;
-        this.d = z4fVar;
-        this.e = qheVar;
+        this.c = wneVar;
+        this.d = jvfVar;
+        this.e = d8fVar;
     }
 
     @Override
     public final void a(Object obj) {
-        twd twdVar = this.a;
+        vne vneVar = this.a;
         boolean[] zArr = this.b;
-        uwd uwdVar = this.c;
-        z4f z4fVar = this.d;
-        qhe qheVar = this.e;
+        wne wneVar = this.c;
+        jvf jvfVar = this.d;
+        d8f d8fVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        uwd.a(twdVar);
+        wne.a(vneVar);
         if (zArr[0]) {
             return;
         }
-        twd d = uwd.d(uwdVar, "readHTML");
-        String str = z4fVar.a;
-        final yw0 yw0Var = new yw0(d, zArr, uwdVar, z4fVar, qheVar, (byte) 9);
+        vne d = wne.d(wneVar, "readHTML");
+        String str = jvfVar.a;
+        final yv0 yv0Var = new yv0(d, zArr, wneVar, jvfVar, d8fVar, (byte) 9);
         if (inputStream == null) {
-            yw0Var.a(null);
+            yv0Var.a(null);
             return;
         }
         Context context = LaunchActivity.N1;
         if (context == null) {
             context = org.telegram.messenger.a.b;
         }
-        Activity X = an.X(context);
+        Activity X = nm.X(context);
         if (X == null) {
-            yw0Var.a(null);
+            yv0Var.a(null);
             return;
         }
         View rootView = X.findViewById(16908290).getRootView();
         if (!(rootView instanceof ViewGroup)) {
-            yw0Var.a(null);
+            yv0Var.a(null);
             return;
         }
-        final k79 k79Var = new k79(context, (byte) 24);
-        ((ViewGroup) rootView).addView(k79Var);
+        final cvf cvfVar = new cvf(context, (byte) 0);
+        ((ViewGroup) rootView).addView(cvfVar);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -71,14 +71,14 @@ public final class a implements qhe {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new u4f(z4fVar, inputStream));
+        webView.setWebViewClient(new dvf(jvfVar, inputStream));
         webView.setWebChromeClient(new WebChromeClient());
-        k79Var.addView(webView, tzg.c(-1.0f, -1));
+        cvfVar.addView(webView, nqh.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void done(String str2) {
-                an.h3(new pfb(zArr2, webView, k79Var, str2, yw0Var));
+                nm.h3(new n4b(zArr2, webView, cvfVar, str2, yv0Var));
             }
         }, "Instant");
         webView.loadUrl(str);

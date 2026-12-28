@@ -1,22 +1,17 @@
 package defpackage;
-public final class fnh {
-    public static final fnh c;
-    public static final fnh d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class fnh implements mz7 {
+    public static final fnh a = new Object();
 
     static {
-        if (nnh.d) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new fnh(false, null);
-        c = new fnh(true, null);
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
     }
 
-    public fnh(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

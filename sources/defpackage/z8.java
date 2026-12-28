@@ -1,73 +1,55 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import androidx.appcompat.view.menu.ActionMenuItemView;
-public final class z8 extends mx4 {
-    public final byte s = 0;
-    public final View w;
+public final class z8 extends w87 {
+    public final byte l = 0;
+    public final c9 m;
 
-    public z8(ActionMenuItemView actionMenuItemView) {
-        super(actionMenuItemView);
-        this.w = actionMenuItemView;
+    public z8(c9 c9Var, Context context, fmb fmbVar, View view) {
+        super(context, fmbVar, view, false, 2130968608, 0);
+        this.m = c9Var;
+        if ((fmbVar.A.x & 32) != 32) {
+            View view2 = c9Var.r;
+            this.e = view2 == null ? (View) c9Var.n : view2;
+        }
+        yu9 yu9Var = c9Var.Q;
+        this.h = yu9Var;
+        t87 t87Var = this.i;
+        if (t87Var != null) {
+            t87Var.h(yu9Var);
+        }
     }
 
     @Override
-    public final a3b b() {
-        b9 b9Var;
-        byte b = this.s;
-        View view = this.w;
+    public final void c() {
+        byte b = this.l;
+        c9 c9Var = this.m;
         switch (b) {
             case 0:
-                a9 a9Var = ((ActionMenuItemView) view).y;
-                if (a9Var == null || (b9Var = ((c9) a9Var).a.N) == null) {
-                    return null;
-                }
-                return b9Var.a();
+                c9Var.N = null;
+                super.c();
+                return;
             default:
-                b9 b9Var2 = ((d9) view).d.M;
-                if (b9Var2 == null) {
-                    return null;
+                j87 j87Var = c9Var.c;
+                if (j87Var != null) {
+                    j87Var.c(true);
                 }
-                return b9Var2.a();
+                c9Var.M = null;
+                super.c();
+                return;
         }
     }
 
-    @Override
-    public final boolean c() {
-        a3b b;
-        byte b2 = this.s;
-        View view = this.w;
-        switch (b2) {
-            case 0:
-                ActionMenuItemView actionMenuItemView = (ActionMenuItemView) view;
-                gf7 gf7Var = actionMenuItemView.w;
-                if (gf7Var != null && gf7Var.a(actionMenuItemView.n) && (b = b()) != null && b.a()) {
-                    return true;
-                }
-                return false;
-            default:
-                ((d9) view).d.l();
-                return true;
+    public z8(c9 c9Var, Context context, j87 j87Var, View view) {
+        super(context, j87Var, view, true, 2130968608, 0);
+        this.m = c9Var;
+        this.f = 8388613;
+        yu9 yu9Var = c9Var.Q;
+        this.h = yu9Var;
+        t87 t87Var = this.i;
+        if (t87Var != null) {
+            t87Var.h(yu9Var);
         }
-    }
-
-    @Override
-    public final boolean d() {
-        switch (this.s) {
-            case 1:
-                e9 e9Var = ((d9) this.w).d;
-                if (e9Var.O != null) {
-                    return false;
-                }
-                e9Var.d();
-                return true;
-            default:
-                return super.d();
-        }
-    }
-
-    public z8(d9 d9Var, d9 d9Var2) {
-        super(d9Var2);
-        this.w = d9Var;
     }
 }

@@ -1,94 +1,138 @@
 package defpackage;
 
-import j$.util.Objects;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 public final class te4 {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final String f;
-    public final String g;
-    public final int h;
-    public final lq2 i;
-    public final int j;
-    public final int k;
-    public final int l;
-    public final String m;
-    public final String n;
-    public final byte o;
-    public final qe4 p;
-    public final tq9 q;
+    public final cf4 a;
+    public final int b;
+    public final String c;
+    public final ArrayList d = new ArrayList();
+    public final wy3 e = new wy3(this, (byte) 22);
 
-    public te4(tq9 tq9Var, long j, long j2, int i, int i2, int i3, String str, String str2, int i4, lq2 lq2Var, int i5, int i6, int i7, String str3, String str4, int i8, qe4 qe4Var) {
-        this.q = tq9Var;
-        this.a = j;
-        this.b = j2;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = str;
-        this.g = str2;
-        this.h = i4;
-        this.i = lq2Var;
-        this.j = i5;
-        this.k = i6;
-        this.l = i7;
-        this.m = str3;
-        this.n = str4;
-        this.o = i8;
-        this.p = qe4Var;
-        a(str2, i8, tq9Var, 1);
-        a(str4, i8, tq9Var, 2);
+    public te4(int i, String str) {
+        this.b = i;
+        this.c = ue4.i(i);
+        this.a = new cf4(new as3((byte) 28), str, this);
     }
 
-    public static void a(String str, int i, tq9 tq9Var, int i2) {
-        String str2;
-        if (str != null && i != 1) {
-            boolean z = false;
-            vv4 listIterator = tq9Var.listIterator(0);
-            while (listIterator.hasNext()) {
-                se4 se4Var = (se4) listIterator.next();
-                if (i2 == 1) {
-                    str2 = se4Var.d;
+    public final void a() {
+        LinkedHashMap linkedHashMap;
+        HashMap hashMap;
+        int i;
+        int i2;
+        long j;
+        String str;
+        nm.r(this.e);
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        int i3 = 0;
+        ue4.a(ue4.k.d(0, 0, elapsedRealtime, true));
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap();
+        HashMap hashMap2 = new HashMap();
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList.get(i4);
+            i4++;
+            ze4 ze4Var = (ze4) obj;
+            p5c j2 = ue4.j(this.b, ze4Var.c, 0L, ze4Var.a, ze4Var.b);
+            if (j2 != null) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(ze4Var.c);
+                if (j2 instanceof s5c) {
+                    str = "/" + ze4Var.a + ":" + ze4Var.b;
                 } else {
-                    str2 = se4Var.e;
+                    str = "";
                 }
-                if (str2 == null) {
-                    if (!z) {
-                        z = true;
+                sb.append(str);
+                String sb2 = sb.toString();
+                if (!linkedHashMap2.containsKey(sb2)) {
+                    linkedHashMap2.put(sb2, new ArrayList());
+                }
+                ((ArrayList) linkedHashMap2.get(sb2)).add(ze4Var);
+                hashMap2.put(sb2, j2);
+            }
+        }
+        arrayList.clear();
+        Iterator it = linkedHashMap2.keySet().iterator();
+        while (it.hasNext()) {
+            String str2 = (String) it.next();
+            List list = (List) linkedHashMap2.get(str2);
+            ArrayList arrayList2 = new ArrayList();
+            int i5 = i3;
+            while (i5 < list.size()) {
+                int i6 = i5 + 100;
+                arrayList2.add(list.subList(i5, Math.min(list.size(), i6)));
+                i5 = i6;
+            }
+            int size2 = arrayList2.size();
+            int i7 = i3;
+            while (i7 < size2) {
+                Object obj2 = arrayList2.get(i7);
+                i7++;
+                ?? tLMethod = new TLMethod();
+                tLMethod.metrics = new ArrayList<>();
+                tLMethod.peer = (p5c) hashMap2.get(str2);
+                tLMethod.metrics = new ArrayList<>();
+                for (ze4 ze4Var2 : (List) obj2) {
+                    ?? tLObject = new TLObject();
+                    int i8 = ze4Var2.e;
+                    ve4 ve4Var = ze4Var2.j;
+                    tLObject.msg_id = i8;
+                    Iterator it2 = it;
+                    tLObject.view_id = ze4Var2.d;
+                    tLObject.time_in_view_ms = ze4Var2.f;
+                    tLObject.active_time_in_view_ms = ze4Var2.g;
+                    tLObject.height_to_viewport_ratio_permille = ze4Var2.h;
+                    tLObject.seen_range_ratio_permille = ze4Var2.i;
+                    tLObject.flags = 24;
+                    tLObject.surface = ze4Var2.k;
+                    tLObject.event_time = ze4Var2.l;
+                    if (ve4Var != null) {
+                        String str3 = ve4Var.c;
+                        if (str3 != null) {
+                            i = 4;
+                        } else {
+                            i = 0;
+                        }
+                        Long l = ve4Var.a;
+                        if (l != null) {
+                            i2 = 3;
+                        } else {
+                            i2 = 0;
+                        }
+                        tLObject.flags = 24 | i | i2;
+                        if (l != null) {
+                            j = l.longValue();
+                        } else {
+                            j = 0;
+                        }
+                        linkedHashMap = linkedHashMap2;
+                        hashMap = hashMap2;
+                        tLObject.recommendation_id = j;
+                        tLObject.recommendation_rank = ve4Var.b;
+                        tLObject.recommendation_role = str3;
                     } else {
-                        return;
+                        linkedHashMap = linkedHashMap2;
+                        hashMap = hashMap2;
                     }
-                } else if (!z) {
-                    z = true;
-                } else {
-                    return;
+                    tLMethod.metrics.add(tLObject);
+                    linkedHashMap2 = linkedHashMap;
+                    hashMap2 = hashMap;
+                    it = it2;
                 }
+                ue4.k(this.c, this.b, tLMethod, new ag1((byte) 2), elapsedRealtime + 3600);
+                linkedHashMap2 = linkedHashMap2;
+                hashMap2 = hashMap2;
+                it = it;
             }
+            i3 = 0;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof te4) {
-                te4 te4Var = (te4) obj;
-                if (Objects.equals(this.q, te4Var.q) && this.a == te4Var.a && this.b == te4Var.b && this.c == te4Var.c && this.d == te4Var.d && this.e == te4Var.e && Objects.equals(this.f, te4Var.f) && Objects.equals(this.g, te4Var.g) && this.h == te4Var.h && Objects.equals(this.i, te4Var.i) && this.j == te4Var.j && this.k == te4Var.k && this.l == te4Var.l && Objects.equals(this.m, te4Var.m) && Objects.equals(this.n, te4Var.n) && this.o == te4Var.o && this.p == te4Var.p) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode = Objects.hashCode(this.f);
-        int hashCode2 = Objects.hashCode(this.g);
-        int hashCode3 = Objects.hashCode(this.i);
-        int hashCode4 = Objects.hashCode(this.m);
-        int hashCode5 = Objects.hashCode(this.n);
-        return Objects.hashCode(this.p) + ((((hashCode5 + ((hashCode4 + ((((((((hashCode3 + ((((hashCode2 + ((hashCode + (((((((((((Objects.hashCode(this.q) * 31) + ((int) this.a)) * 31) + ((int) this.b)) * 31) + this.c) * 31) + this.d) * 31) + this.e) * 31)) * 31)) * 31) + this.h) * 31)) * 31) + this.j) * 31) + this.k) * 31) + this.l) * 31)) * 31)) * 31) + this.o) * 31);
     }
 }

@@ -1,26 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class v9d extends TLMethod {
-    public l4c peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class v9d extends TLObject {
+    public ArrayList<Integer> messages;
+    public int offset;
+    public int pts;
+    public int pts_count;
 
     @Override
     public final String getName() {
-        return "messages.reportEncryptedSpam";
+        return "messages.affectedFoundMessages";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
+        this.offset = inputSerializedData.readInt32(z);
+        this.messages = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1259113487);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-275956116);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(this.offset);
+        Vector.serializeInt(outputSerializedData, this.messages);
     }
 }

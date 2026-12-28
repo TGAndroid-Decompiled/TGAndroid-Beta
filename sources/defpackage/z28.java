@@ -1,10 +1,8 @@
 package defpackage;
-public final class z28 {
-    public final int a;
-    public final Object[] b;
 
-    public z28(int i, Object[] objArr) {
-        this.a = i;
-        this.b = objArr;
+import java.util.Comparator;
+public abstract class z28 implements Comparator {
+    public z28 a() {
+        return new um9(this);
     }
 }

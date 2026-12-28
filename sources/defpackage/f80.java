@@ -1,29 +1,26 @@
 package defpackage;
-public final class f80 implements t68 {
+public final class f80 implements mz7 {
     public static final f80 a = new Object();
-    public static final cj4 b = cj4.c("eventTimeMs");
-    public static final cj4 c = cj4.c("eventCode");
-    public static final cj4 d = cj4.c("complianceData");
-    public static final cj4 e = cj4.c("eventUptimeMs");
-    public static final cj4 f = cj4.c("sourceExtension");
-    public static final cj4 g = cj4.c("sourceExtensionJsonProto3");
-    public static final cj4 h = cj4.c("timezoneOffsetSeconds");
-    public static final cj4 i = cj4.c("networkConnectionInfo");
-    public static final cj4 j = cj4.c("experimentIds");
+    public static final kf4 b = kf4.c("baseAddress");
+    public static final kf4 c = kf4.c("size");
+    public static final kf4 d = kf4.c("name");
+    public static final kf4 e = kf4.c("uuid");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        er6 er6Var = (er6) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.g(b, ((uc0) er6Var).a);
-        uc0 uc0Var = (uc0) er6Var;
-        u68Var.a(c, uc0Var.b);
-        u68Var.a(d, uc0Var.c);
-        u68Var.g(e, uc0Var.d);
-        u68Var.a(f, uc0Var.e);
-        u68Var.a(g, uc0Var.f);
-        u68Var.g(h, uc0Var.g);
-        u68Var.a(i, uc0Var.h);
-        u68Var.a(j, uc0Var.i);
+        byte[] bArr;
+        g13 g13Var = (g13) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.g(b, ((za0) g13Var).a);
+        za0 za0Var = (za0) g13Var;
+        nz7Var.g(c, za0Var.b);
+        nz7Var.a(d, za0Var.c);
+        String str = za0Var.d;
+        if (str != null) {
+            bArr = str.getBytes(x13.a);
+        } else {
+            bArr = null;
+        }
+        nz7Var.a(e, bArr);
     }
 }

@@ -1,34 +1,41 @@
 package defpackage;
-public final class wb0 {
-    public Double a;
-    public int b;
-    public boolean c;
-    public int d;
-    public long e;
-    public long f;
-    public byte g;
+public final class wb0 extends rb4 {
+    public final Integer a;
 
-    public final xb0 a() {
-        if (this.g != 31) {
-            StringBuilder sb = new StringBuilder();
-            if ((this.g & 1) == 0) {
-                sb.append(" batteryVelocity");
-            }
-            if ((this.g & 2) == 0) {
-                sb.append(" proximityOn");
-            }
-            if ((this.g & 4) == 0) {
-                sb.append(" orientation");
-            }
-            if ((this.g & 8) == 0) {
-                sb.append(" ramUsed");
-            }
-            if ((this.g & 16) == 0) {
-                sb.append(" diskUsed");
-            }
-            dld.b(sw2.o("Missing required properties:", sb));
-            return null;
+    public wb0(Integer num) {
+        this.a = num;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return new xb0(this.a, this.b, this.c, this.d, this.e, this.f);
+        if (!(obj instanceof rb4)) {
+            return false;
+        }
+        Integer num = this.a;
+        wb0 wb0Var = (wb0) ((rb4) obj);
+        if (num == null) {
+            if (wb0Var.a == null) {
+                return true;
+            }
+            return false;
+        }
+        return num.equals(wb0Var.a);
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        Integer num = this.a;
+        if (num == null) {
+            hashCode = 0;
+        } else {
+            hashCode = num.hashCode();
+        }
+        return 1000003 ^ hashCode;
+    }
+
+    public final String toString() {
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

@@ -1,18 +1,34 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class r7e extends a8e {
-    public final bq1 S1;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class r7e extends TLMethod {
+    public h4c call;
+    private int flags;
+    public ArrayList<Integer> messages = new ArrayList<>();
+    public boolean report_spam;
 
-    public r7e(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, r7c r7cVar, bq1 bq1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, r7cVar);
-        this.S1 = bq1Var;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.S1.run();
+    public final String getName() {
+        return "phone.deleteGroupCallMessages";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-162573065);
+        int flag = TLObject.setFlag(this.flags, 1, this.report_spam);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.messages);
     }
 }

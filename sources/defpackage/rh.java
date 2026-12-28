@@ -1,194 +1,281 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class rh implements View.OnClickListener {
+import org.telegram.ui.ProfileActivity;
+public final class rh implements re, rl7, dg3, fp3, ti7, q0f {
     public final byte a;
-    public final KeyEvent.Callback b;
+    public final boolean b;
     public final Object c;
     public final Object d;
     public final Object e;
-    public final Object f;
-    public final Object h;
 
-    public rh(Calendar calendar, c68 c68Var, rp0 rp0Var, sp0 sp0Var, nq0 nq0Var, mgf mgfVar) {
-        this.a = (byte) 3;
-        this.c = calendar;
-        this.b = c68Var;
-        this.e = rp0Var;
-        this.f = sp0Var;
-        this.h = nq0Var;
-        this.d = mgfVar;
+    public rh(vcb vcbVar, w7f w7fVar, Context context, boolean z) {
+        this.a = (byte) 8;
+        this.d = vcbVar;
+        this.e = w7fVar;
+        this.c = context;
+        this.b = z;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final boolean b(TLRPC.TL_error tL_error) {
+        RectF rectF = ProfileActivity.o7;
+        return ((ProfileActivity) this.c).a3((boolean[]) this.d, this.b, (e) this.e, tL_error);
+    }
+
+    @Override
+    public final void c(Exception exc) {
+        yj9 yj9Var = (yj9) this.c;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.d;
+        fa0 fa0Var = (fa0) this.e;
+        if (exc != null) {
+            taskCompletionSource.trySetException(exc);
+            return;
+        }
+        if (this.b) {
+            boolean z = true;
+            CountDownLatch countDownLatch = new CountDownLatch(1);
+            new Thread(new e89(yj9Var, countDownLatch, (byte) 18)).start();
+            ExecutorService executorService = i8f.a;
+            boolean z2 = false;
+            try {
+                long j = 2000000000;
+                long nanoTime = System.nanoTime() + 2000000000;
+                while (true) {
+                    try {
+                        try {
+                            countDownLatch.await(j, TimeUnit.NANOSECONDS);
+                            break;
+                        } catch (InterruptedException unused) {
+                            j = nanoTime - System.nanoTime();
+                            z2 = true;
+                        }
+                    } catch (Throwable th) {
+                        th = th;
+                        if (z) {
+                            Thread.currentThread().interrupt();
+                        }
+                        throw th;
+                    }
+                }
+                if (z2) {
+                    Thread.currentThread().interrupt();
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                z = z2;
+            }
+        }
+        taskCompletionSource.trySetResult(fa0Var);
+    }
+
+    @Override
+    public final void d(TLRPC.TL_error tL_error, String str) {
         boolean z;
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.h;
-        Object obj3 = this.c;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
+        mq3 mq3Var = (mq3) this.c;
+        gp3 gp3Var = (gp3) this.d;
+        gp3 gp3Var2 = (gp3) this.e;
+        if (mq3Var.r != 4) {
+            return;
+        }
+        if (str == null) {
+            mq3Var.H(3);
+            mq3Var.N = gp3Var;
+            mq3Var.I.f(false);
+            mq3Var.f(0L, 240L);
+            if (!this.b) {
+                mq3Var.M = null;
+            }
+            mq3Var.w.e(gp3Var.a(), false);
+            dr3 dr3Var = mq3Var.w;
+            if (mq3Var.M != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            dr3Var.setRevert(z);
+            mq3Var.E(false);
+            mq3.J(tL_error);
+            return;
+        }
+        nm.i3(new u03(mq3Var, str, gp3Var2, (byte) 10), Math.max(0L, (mq3Var.Z + 1200) - SystemClock.uptimeMillis()));
+    }
+
+    @Override
+    public final oh9 g(int i, wwe wweVar, int[] iArr) {
+        gg3 gg3Var = (gg3) this.c;
+        bg3 bg3Var = (bg3) this.d;
+        gg3Var.getClass();
+        vf3 vf3Var = new vf3(gg3Var, bg3Var);
+        int i2 = ((int[]) this.e)[i];
+        bv5 p = dv5.p();
+        for (int i3 = 0; i3 < wweVar.a; i3++) {
+            p.c(new xf3(i, wweVar, i3, bg3Var, iArr[i3], this.b, vf3Var, i2));
+        }
+        return p.g();
+    }
+
+    @Override
+    public final void run(long j) {
+        mp2 mp2Var = (mp2) this.c;
+        String str = (String) this.e;
+        ((ze) this.d).dismiss();
+        if (j == 0) {
+            return;
+        }
+        mp2Var.b = -j;
+        mp2Var.c = mp2Var.getMessagesController().O0(Long.valueOf(j));
+        mp2Var.h0(str, this.b);
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        TL_keyboard.PageButton pageButton;
+        TL_keyboard.InlineButtonType inlineButtonType;
+        long j;
+        TL_keyboard.PageButton pageButton2;
+        TL_keyboard.InlineButtonType inlineButtonType2 = null;
+        x73 x73Var = null;
+        switch (this.a) {
             case 0:
-                c68 c68Var = (c68) callback;
-                zj zjVar = (zj) obj5;
-                bk bkVar = (bk) obj4;
-                Calendar calendar = (Calendar) obj3;
-                bl blVar = (bl) obj2;
-                mgf mgfVar = (mgf) obj;
-                boolean g = dl.g(null, null, 0L, 0L, 0, c68Var, zjVar, bkVar);
-                calendar.setTimeInMillis(System.currentTimeMillis());
-                calendar.add(6, c68Var.getValue());
-                calendar.set(11, zjVar.getValue());
-                calendar.set(12, bkVar.getValue());
-                if (g) {
-                    calendar.set(13, 0);
-                    calendar.set(14, 0);
-                }
-                blVar.D((int) (calendar.getTimeInMillis() / 1000), 0, true);
-                ((d01) mgfVar.b).z0.run();
-                return;
-            case 1:
-                c68 c68Var2 = (c68) callback;
-                ik ikVar = (ik) obj5;
-                jk jkVar = (jk) obj4;
-                Calendar calendar2 = (Calendar) obj3;
-                m6a m6aVar = (m6a) obj2;
-                mgf mgfVar2 = (mgf) obj;
-                boolean g2 = dl.g(null, null, 0L, 0L, 0, c68Var2, ikVar, jkVar);
-                calendar2.setTimeInMillis(System.currentTimeMillis());
-                calendar2.add(6, c68Var2.getValue());
-                calendar2.set(11, ikVar.getValue());
-                calendar2.set(12, jkVar.getValue());
-                if (g2) {
-                    calendar2.set(13, 0);
-                    calendar2.set(14, 0);
-                }
-                ((boolean[]) m6aVar.c)[0] = true;
-                ((fia) m6aVar.b).c(Integer.valueOf((int) (calendar2.getTimeInMillis() / 1000)));
-                ((d01) mgfVar2.b).z0.run();
-                return;
-            case 2:
-                c68 c68Var3 = (c68) callback;
-                c68 c68Var4 = (c68) obj5;
-                c68 c68Var5 = (c68) obj4;
-                Calendar calendar3 = (Calendar) obj3;
-                dl.b(c68Var3, c68Var4, c68Var5);
-                calendar3.set(1, c68Var5.getValue());
-                calendar3.set(2, c68Var4.getValue());
-                calendar3.set(5, c68Var3.getValue());
-                calendar3.set(12, 0);
-                calendar3.set(11, 0);
-                calendar3.set(13, 0);
-                ((ts7) obj2).a((int) (calendar3.getTimeInMillis() / 1000));
-                ((d01) ((mgf) obj).b).z0.run();
-                return;
-            case 3:
-                Calendar calendar4 = (Calendar) obj3;
-                calendar4.setTimeInMillis((((c68) callback).getValue() * 86400000) + System.currentTimeMillis());
-                calendar4.set(11, ((rp0) obj5).getValue());
-                calendar4.set(12, ((sp0) obj4).getValue() * 5);
-                ((nq0) obj2).D((int) (calendar4.getTimeInMillis() / 1000), 0, true);
-                ((d01) ((mgf) obj).b).z0.run();
-                return;
-            case 4:
-                bob bobVar = (bob) callback;
-                int[] iArr = (int[]) obj5;
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj4;
-                TextView textView = (TextView) obj3;
-                TextView textView2 = (TextView) obj2;
-                AlertDialog$Builder alertDialog$Builder = (AlertDialog$Builder) obj;
-                int i = iArr[0];
-                if (i != 1) {
-                    if (i == 0) {
-                        iArr[0] = 1;
-                        ?? tLMethod = new TLMethod();
-                        String obj6 = editTextBoldCursor.getText().toString();
-                        bobVar.k2 = obj6;
-                        tLMethod.title = obj6;
-                        ConnectionsManager.getInstance(bobVar.a).sendRequest(tLMethod, new dq0(bobVar, editTextBoldCursor, textView, textView2, iArr, (byte) 18));
+                boolean z = this.b;
+                Context context = (Context) this.c;
+                AtomicBoolean atomicBoolean = (AtomicBoolean) this.d;
+                ov2 ov2Var = (ov2) this.e;
+                if (z) {
+                    try {
+                        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        context.startActivity(intent);
                         return;
-                    } else if (i == 2) {
-                        iArr[0] = 3;
-                        if (!bobVar.j2) {
-                            an.E3(editTextBoldCursor);
-                            try {
-                                editTextBoldCursor.performHapticFeedback(3, 2);
-                            } catch (Exception unused) {
-                            }
-                        }
-                        an.x1(editTextBoldCursor);
-                        wpa B = wpa.B(bobVar.a);
-                        String str = bobVar.k2;
-                        String str2 = bobVar.h2;
-                        String str3 = bobVar.T1;
-                        ArrayList arrayList = bobVar.R1;
-                        nnb nnbVar = new nnb(bobVar);
-                        if (B.J.get(str2) != null) {
-                            nnbVar.a(null);
-                        } else {
-                            new Thread(new fba(B, str, str2, str3, arrayList, nnbVar)).start();
-                        }
-                        alertDialog$Builder.a.M0.run();
-                        bobVar.dismiss();
-                        return;
-                    } else {
+                    } catch (Exception e) {
+                        tg4.g(e, true);
                         return;
                     }
+                }
+                atomicBoolean.set(true);
+                ov2Var.accept(Boolean.TRUE);
+                return;
+            case 1:
+                yv1 yv1Var = (yv1) this.c;
+                boolean z2 = this.b;
+                yv1Var.getClass();
+                ((gj7) this.d).E2 = 1;
+                gj7.g1().edit().putInt("secretWebpage2", yv1Var.getMessagesController().E2).commit();
+                yv1Var.e6 = null;
+                yv1Var.Fb((CharSequence) this.e, z2);
+                return;
+            case 7:
+                boolean z3 = this.b;
+                ki7 ki7Var = (ki7) this.c;
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.d;
+                jq9 jq9Var = (jq9) this.e;
+                int i2 = jq9Var.b;
+                if (!z3) {
+                    ki7Var.run();
+                    return;
+                }
+                String trim = editTextBoldCursor.getText().toString().trim();
+                if (!TextUtils.isEmpty(trim)) {
+                    TL_iv.pageBlockButtonRow d = jq9Var.d();
+                    if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
+                        pageButton = d.buttons.get(i2);
+                    } else {
+                        pageButton = null;
+                    }
+                    if (pageButton == null) {
+                        inlineButtonType = null;
+                    } else {
+                        inlineButtonType = pageButton.type;
+                    }
+                    long j2 = 0;
+                    if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
+                        j = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id;
+                    } else {
+                        j = 0;
+                    }
+                    if (j > 0) {
+                        TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
+                        TL_iv.pageBlockButtonRow d2 = jq9Var.d();
+                        if (d2 != null && i2 >= 0 && i2 < d2.buttons.size()) {
+                            pageButton2 = d2.buttons.get(i2);
+                        } else {
+                            pageButton2 = null;
+                        }
+                        if (pageButton2 != null) {
+                            inlineButtonType2 = pageButton2.type;
+                        }
+                        if (inlineButtonType2 instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
+                            j2 = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType2).user_id;
+                        }
+                        tL_inlineButtonTypeUserProfile.user_id = j2;
+                        jq9Var.a(trim, tL_inlineButtonTypeUserProfile);
+                        return;
+                    }
+                    return;
                 }
                 return;
             default:
-                d01 d01Var = (d01) callback;
-                ArrayList arrayList2 = (ArrayList) obj4;
-                int[] iArr2 = (int[]) obj3;
-                je0 je0Var = (je0) obj2;
-                vg0 vg0Var = (vg0) obj;
-                y66 I = y66.I(d01Var.c, d01Var.K0, (FrameLayout) obj5);
-                int size = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj7 = arrayList2.get(i2);
-                    i2++;
-                    int intValue = ((Integer) obj7).intValue();
-                    TLRPC.User f = mfe.h(intValue).f();
-                    if (f != null) {
-                        if (iArr2[0] == intValue) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        I.d(intValue, z, new lmb(iArr2, intValue, je0Var, f, vg0Var, (byte) 5));
+                vcb vcbVar = (vcb) this.d;
+                w7f w7fVar = (w7f) this.e;
+                Context context2 = (Context) this.c;
+                boolean z4 = this.b;
+                String trim2 = vcbVar.getText().toString().trim();
+                if (!TextUtils.isEmpty(trim2) && !TextUtils.isEmpty(nm.N3(trim2.toString()))) {
+                    nm.x1(vcbVar);
+                    if (!z4) {
+                        x73Var = new x73();
                     }
+                    ze zeVar2 = new ze(3, x73Var, context2);
+                    zeVar2.r(250L);
+                    w7fVar.a(trim2, new bg7(zeVar2, zeVar, vcbVar, (byte) 16));
+                    return;
                 }
-                I.t = false;
-                I.q0 = true;
-                I.s = (short) 0;
-                I.i = (byte) 3;
-                I.d0(-an.M(8.0f), -an.M(8.0f));
-                I.c0();
+                vcbVar.setErrorText(".");
+                nm.F3(-6.0f, vcbVar, null);
+                oy0.APP_ERROR.a();
+                nm.J3(vcbVar);
                 return;
         }
     }
 
-    public rh(KeyEvent.Callback callback, Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+    public rh(Object obj, Object obj2, boolean z, Object obj3, byte b) {
         this.a = b;
-        this.b = callback;
-        this.e = obj;
-        this.f = obj2;
-        this.c = obj3;
-        this.h = obj4;
-        this.d = obj5;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
+        this.e = obj3;
+    }
+
+    public rh(e eVar, uv7 uv7Var, CharSequence charSequence, boolean z, byte b) {
+        this.a = b;
+        this.c = eVar;
+        this.d = uv7Var;
+        this.e = charSequence;
+        this.b = z;
+    }
+
+    public rh(boolean z, Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
     }
 }

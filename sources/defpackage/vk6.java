@@ -1,10 +1,61 @@
 package defpackage;
-public interface vk6 {
-    void G0(int i, int i2);
 
-    void h0(int i, int i2);
+import android.content.LocusId;
+import android.os.Build;
+import android.text.TextUtils;
+public final class vk6 {
+    public final String a;
+    public final LocusId b;
 
-    void o1(int i, int i2);
+    public vk6(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            this.a = str;
+            if (Build.VERSION.SDK_INT >= 29) {
+                this.b = pe.c(str);
+                return;
+            } else {
+                this.b = null;
+                return;
+            }
+        }
+        ji6.l("id cannot be empty");
+        throw null;
+    }
 
-    void y(int i, int i2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || vk6.class != obj.getClass()) {
+            return false;
+        }
+        String str = ((vk6) obj).a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str == null) {
+                return true;
+            }
+            return false;
+        }
+        return str2.equals(str);
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        return 31 + hashCode;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LocusIdCompat[");
+        int length = this.a.length();
+        sb.append(length + "_chars");
+        sb.append("]");
+        return sb.toString();
+    }
 }

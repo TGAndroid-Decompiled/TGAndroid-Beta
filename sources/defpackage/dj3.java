@@ -1,88 +1,89 @@
 package defpackage;
 
-import android.opengl.GLES30;
-import java.util.ArrayDeque;
-import java.util.concurrent.ConcurrentLinkedQueue;
-public final class dj3 implements eke {
-    public final byte a;
-    public final long b;
-    public final Object c;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class dj3 extends hh0 {
+    public boolean H;
+    public int I;
+    public boolean J;
+    public int K;
+    public flc e;
+    public ImageReceiver f;
+    public sd0 h;
+    public int n;
+    public StaticLayout r;
+    public int s;
+    public int w;
+    public int x;
+    public StaticLayout y;
 
-    public dj3(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.H();
     }
 
     @Override
-    public final void run() {
-        boolean z = false;
-        switch (this.a) {
-            case 0:
-                ij3 ij3Var = (ij3) this.c;
-                long j = this.b;
-                synchronized (ij3Var) {
-                    while (ij3Var.h.d() < ij3Var.h.c && ij3Var.i.f() <= j) {
-                        oqd oqdVar = ij3Var.h;
-                        ArrayDeque arrayDeque = oqdVar.b;
-                        i4h.q(!arrayDeque.isEmpty());
-                        oqdVar.a.add((o95) arrayDeque.remove());
-                        ij3Var.i.k();
-                        long k = ij3Var.j.k();
-                        if (k != -1) {
-                            GLES30.glDeleteSync(k);
-                        }
-                        ylf.d();
-                    }
-                    ij3Var.c();
-                }
-                return;
-            case 1:
-                rj3 rj3Var = (rj3) this.c;
-                long j2 = this.b;
-                jq4 jq4Var = rj3Var.k;
-                h95 h95Var = rj3Var.c;
-                ConcurrentLinkedQueue concurrentLinkedQueue = jq4Var.k;
-                jq4Var.h.h();
-                if (jq4Var.o == null) {
-                    i4h.q(!jq4Var.p);
-                    if (!concurrentLinkedQueue.isEmpty()) {
-                        vvd vvdVar = (vvd) concurrentLinkedQueue.remove();
-                        jq4Var.i(h95Var, vvdVar.a, vvdVar.b, j2);
-                        if (concurrentLinkedQueue.isEmpty() && jq4Var.t) {
-                            jq2 jq2Var = jq4Var.w;
-                            jq2Var.getClass();
-                            jq2Var.w();
-                            jq4Var.t = false;
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                jq4 jq4Var2 = (jq4) this.c;
-                long j3 = this.b;
-                m25 m25Var = jq4Var2.m;
-                oqd oqdVar2 = jq4Var2.l;
-                if (jq4Var2.o != null) {
-                    z = true;
-                }
-                i4h.q(z);
-                while (oqdVar2.d() < oqdVar2.c && m25Var.f() <= j3) {
-                    ArrayDeque arrayDeque2 = oqdVar2.b;
-                    i4h.q(!arrayDeque2.isEmpty());
-                    oqdVar2.a.add((o95) arrayDeque2.remove());
-                    m25Var.k();
-                    long k2 = jq4Var2.n.k();
-                    if (k2 != -1) {
-                        GLES30.glDeleteSync(k2);
-                    }
-                    ylf.d();
-                    jq4Var2.u.C();
-                }
-                return;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.J) {
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), aje.r0);
+        } else {
+            canvas2 = canvas;
         }
+        if (this.r != null) {
+            canvas2.save();
+            canvas2.translate(this.n, nm.M(13.0f));
+            this.r.draw(canvas2);
+            canvas2.restore();
+        }
+        if (this.y != null) {
+            canvas2.save();
+            canvas2.translate(this.x, this.w);
+            try {
+                this.y.draw(canvas2);
+            } catch (Exception e) {
+                tg4.g(e, true);
+            }
+            canvas2.restore();
+        }
+        if (this.H) {
+            hh0.r(this.s, nm.M(16.5f), aje.c1);
+            hh0.r(this.s, nm.M(16.5f), aje.g1);
+            aje.c1.draw(canvas2);
+            aje.g1.draw(canvas2);
+        }
+        this.f.g(canvas2);
+    }
+
+    @Override
+    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dj3.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(72.0f));
+    }
+
+    public void setDialogSelected(boolean z) {
+        if (this.J != z) {
+            invalidate();
+        }
+        this.J = z;
+    }
+
+    public void setRecentMeUrl(flc flcVar) {
+        this.e = flcVar;
+        requestLayout();
     }
 }

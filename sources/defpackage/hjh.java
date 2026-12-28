@@ -1,118 +1,63 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.util.HashMap;
-public final class hjh {
-    public static final Charset b = Charset.forName("UTF-8");
-    public static final sh8 c;
-    public static final sh8 d;
-    public static final ConcurrentHashMap e;
-    public static final HashMap f;
-    public static Boolean g;
-    public static Long h;
-    public static final rjf i;
-    public final Context a;
-
-    static {
-        sh8 sh8Var = new sh8(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", "LogSamplingRules__", false, (byte) 27);
-        c = sh8Var;
-        d = new sh8(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", "LogSampling__", false, (byte) 27);
-        e = new ConcurrentHashMap();
-        f = new HashMap();
-        g = null;
-        h = null;
-        i = new rjf(sh8Var, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
-    }
-
-    public hjh(Context context) {
-        this.a = context;
-        if (context != null) {
-            iif.b(context);
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
+public abstract class hjh {
+    public static byte[] a(byte[] bArr) {
+        Deflater deflater = new Deflater(1);
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        try {
+            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+            deflaterOutputStream.write(bArr);
+            deflaterOutputStream.close();
+            deflater.end();
+            return byteArrayOutputStream.toByteArray();
+        } catch (Throwable th) {
+            deflater.end();
+            throw th;
         }
     }
 
-    public static long a(long j, String str) {
-        if (str != null && !str.isEmpty()) {
-            byte[] bytes = str.getBytes(b);
-            ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 8);
-            allocate.put(bytes);
-            allocate.putLong(j);
-            return thh.c(allocate.array());
-        }
-        return thh.c(ByteBuffer.allocate(8).putLong(j).array());
-    }
-
-    public static boolean b(long j, long j2, long j3) {
-        if (j2 >= 0 && j3 > 0) {
-            if (j < 0) {
-                j = ((j & Long.MAX_VALUE) % j3) + (Long.MAX_VALUE % j3) + 1;
-            }
-            if (j % j3 >= j2) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public static boolean c(Context context) {
-        boolean z;
-        Boolean bool = g;
-        if (bool == null) {
-            if (qaf.a(context).a.checkCallingOrSelfPermission("com.google.android.providers.gsf.permission.READ_GSERVICES") == 0) {
-                z = true;
+    public static byte[] b(int i, InputStream inputStream) {
+        byte[] bArr = new byte[i];
+        int i2 = 0;
+        while (i2 < i) {
+            int read = inputStream.read(bArr, i2, i - i2);
+            if (read >= 0) {
+                i2 += read;
             } else {
-                z = false;
+                vce.b(emb.j(i, "Not enough bytes to read: "));
+                return null;
             }
-            bool = Boolean.valueOf(z);
-            g = bool;
         }
-        return bool.booleanValue();
+        return bArr;
     }
 
-    public static long d(Context context) {
-        Object obj;
+    public static byte[] c(java.io.FileInputStream r8, int r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hjh.c(java.io.FileInputStream, int, int):byte[]");
+    }
+
+    public static long d(int i, InputStream inputStream) {
+        byte[] b = b(i, inputStream);
         long j = 0;
-        Long l = 0L;
-        Long l2 = h;
-        if (l2 == null) {
-            if (context == null) {
-                return 0L;
-            }
-            if (c(context)) {
-                ContentResolver contentResolver = context.getContentResolver();
-                Uri uri = jth.a;
-                synchronized (jth.class) {
-                    jth.c(contentResolver);
-                    obj = jth.k;
-                }
-                HashMap hashMap = jth.i;
-                Long l3 = (Long) jth.a(hashMap, "android_id", l);
-                if (l3 != null) {
-                    j = l3.longValue();
-                } else {
-                    String b2 = jth.b(contentResolver, "android_id");
-                    if (b2 != null) {
-                        try {
-                            long parseLong = Long.parseLong(b2);
-                            l3 = Long.valueOf(parseLong);
-                            j = parseLong;
-                        } catch (NumberFormatException unused) {
-                        }
-                    }
-                    jth.e(obj, hashMap, "android_id", l3);
-                }
-                l = Long.valueOf(j);
-            }
-            h = l;
-        } else {
-            l = l2;
+        for (int i2 = 0; i2 < i; i2++) {
+            j += (b[i2] & 255) << (i2 << 3);
         }
-        return l.longValue();
+        return j;
+    }
+
+    public static void e(OutputStream outputStream, long j, int i) {
+        byte[] bArr = new byte[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
+        }
+        outputStream.write(bArr);
+    }
+
+    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
+        e(byteArrayOutputStream, i, 2);
     }
 }

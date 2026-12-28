@@ -1,14 +1,23 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class v1c extends s1c {
+public final class v1c extends r1c {
+    public String slug;
+
     @Override
     public final String getName() {
-        return "businessAwayMessageScheduleOutsideWorkHours";
+        return "inputAiComposeToneSlug";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.slug = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1007487743);
+        outputSerializedData.writeInt32(530584407);
+        outputSerializedData.writeString(this.slug);
     }
 }

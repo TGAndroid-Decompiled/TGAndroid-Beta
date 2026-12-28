@@ -1,85 +1,61 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-public abstract class ih7 {
-    public static final char[] a;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ih7 implements RequestDelegate {
+    public final byte a = 0;
+    public final int b;
+    public final boolean c;
+    public final qzc d;
+    public final uv7 e;
+    public final Object f;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public ih7(gj7 gj7Var, int i, tub tubVar, qzc qzcVar, boolean z) {
+        this.e = gj7Var;
+        this.b = i;
+        this.f = tubVar;
+        this.d = qzcVar;
+        this.c = z;
     }
 
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        long j;
+        byte b = this.a;
+        Object obj = this.f;
+        uv7 uv7Var = this.e;
+        switch (b) {
+            case 0:
+                gj7 gj7Var = (gj7) uv7Var;
+                tub tubVar = (tub) obj;
+                gj7Var.getClass();
+                if (tL_error == null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(Integer.valueOf(this.b));
+                    xl7 messagesStorage = gj7Var.getMessagesStorage();
+                    if (tubVar != null) {
+                        j = -tubVar.id;
+                    } else {
+                        j = this.d.id;
                     }
-                    sb2.append(Character.toLowerCase(charAt));
+                    messagesStorage.j2(j, arrayList, !this.c, -1, 0, false, null);
+                    gj7Var.f4((ezc) tLObject, false);
+                    return;
                 }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                k81 k81Var = k81.c;
-                sb.append(z8h.a(new k81(((String) obj).getBytes(d46.a))));
-                sb.append('\"');
-            } else if (obj instanceof k81) {
-                sb.append(": \"");
-                sb.append(z8h.a((k81) obj));
-                sb.append('\"');
-            } else if (obj instanceof c45) {
-                sb.append(" {");
-                c((c45) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
+                return;
+            default:
+                nm.h3(new ca5((sh8) uv7Var, (String) obj, this.b, tLObject, this.c, this.d));
+                return;
         }
     }
 
-    public static void c(defpackage.c45 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ih7.c(c45, java.lang.StringBuilder, int):void");
+    public ih7(sh8 sh8Var, String str, int i, boolean z, qzc qzcVar) {
+        this.e = sh8Var;
+        this.f = str;
+        this.b = i;
+        this.c = z;
+        this.d = qzcVar;
     }
 }

@@ -1,17 +1,50 @@
 package defpackage;
-public final class zkg implements t68 {
-    public static final zkg a = new Object();
+public abstract class zkg implements Cloneable {
+    public final blg a;
+    public blg b;
+    public boolean c = false;
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)), 5)));
+    public zkg(blg blgVar) {
+        this.a = blgVar;
+        this.b = (blg) blgVar.a(4);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void a(blg blgVar) {
+        b();
+        blg blgVar2 = this.b;
+        xvg xvgVar = xvg.c;
+        xvgVar.getClass();
+        xvgVar.a(blgVar2.getClass()).d(blgVar2, blgVar);
+    }
+
+    public final void b() {
+        if (this.c) {
+            blg blgVar = (blg) this.b.a(4);
+            blg blgVar2 = this.b;
+            xvg xvgVar = xvg.c;
+            xvgVar.getClass();
+            xvgVar.a(blgVar.getClass()).d(blgVar, blgVar2);
+            this.b = blgVar;
+            this.c = false;
         }
-        throw new ClassCastException();
+    }
+
+    public final blg c() {
+        boolean z = this.c;
+        blg blgVar = this.b;
+        if (z) {
+            return blgVar;
+        }
+        xvg xvgVar = xvg.c;
+        xvgVar.getClass();
+        xvgVar.a(blgVar.getClass()).b(blgVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final Object clone() {
+        zkg zkgVar = (zkg) this.a.a(5);
+        zkgVar.a(c());
+        return zkgVar;
     }
 }

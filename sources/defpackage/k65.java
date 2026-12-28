@@ -1,97 +1,79 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class k65 extends Drawable {
-    public final Paint a;
-    private final Path b;
-    public float c;
-    public ValueAnimator d;
-    public boolean e;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.lang.reflect.Array;
+public abstract class k65 {
+    public static final Paint a;
+    public static final LinearGradient b;
+    public static final Matrix c;
+    public static final RectF d;
+    public static int e;
+    public static int f;
+    public static final ColorFilter[][] g;
 
-    public k65() {
+    static {
         Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(an.M(1.33f));
+        a = paint;
+        Paint paint2 = new Paint(1);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
+        b = linearGradient;
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
+        c = new Matrix();
+        d = new RectF();
+        paint.setShader(linearGradient);
+        paint2.setShader(linearGradient2);
+        paint2.setStyle(Paint.Style.STROKE);
+        e = -16733772;
+        f = -14774554;
+        g = (ColorFilter[][]) Array.newInstance(ColorFilter.class, 2, 49);
     }
 
-    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
-        this.b.rewind();
-        float f5 = f3 * 4.0f;
-        float f6 = (f2 - f5) * f;
-        this.b.moveTo((27.0f - f4) * f, f6);
-        this.b.lineTo(27.0f * f, (f2 + f5) * f);
-        this.b.lineTo((27.0f + f4) * f, f6);
-        canvas.drawPath(this.b, this.a);
-    }
-
-    public final void b(boolean z) {
-        float f;
-        if (this.e == z) {
+    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
+        float f9;
+        int f10;
+        if (f7 <= 0.01f) {
             return;
         }
-        this.e = z;
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
+        ColorFilter[][] colorFilterArr = g;
+        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
+        if (colorFilter == null) {
+            float f11 = round / 48.0f;
+            if (z) {
+                f10 = qq3.e(ro2.f(f11, -14717953, -7447553));
+            } else {
+                f10 = ro2.f(f11, e, f);
+            }
+            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
+            colorFilter = new PorterDuffColorFilter(f10, PorterDuff.Mode.SRC_IN);
+            colorFilterArr2[round] = colorFilter;
         }
-        float f2 = this.c;
+        Paint paint = a;
+        paint.setColorFilter(colorFilter);
+        float f12 = f5 - f3;
+        Matrix matrix = c;
+        matrix.setScale(1.0f, 0.65f * f12);
+        matrix.postTranslate(0.0f, (f12 * 0.35f) + f3);
+        b.setLocalMatrix(matrix);
+        float f13 = f7 * 255.0f;
         if (z) {
-            f = 1.0f;
+            f9 = 0.26f;
         } else {
-            f = 0.0f;
+            f9 = 0.2f;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.d = ofFloat;
-        ofFloat.addUpdateListener(new gh4(this, (byte) 15));
-        this.d.setDuration(200L);
-        this.d.setInterpolator(d93.g);
-        this.d.start();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        canvas.save();
-        canvas.translate(bounds.left, bounds.top);
-        float width = bounds.width() / 54.0f;
-        float f = this.c;
-        float V1 = an.V1(8.75f, 7.75f, f);
-        a(width, an.V1(15.5f, 18.5f, f), an.V1(-1.0f, 1.0f, f), V1, canvas);
-        a(width, an.V1(38.5f, 35.5f, f), an.V1(1.0f, -1.0f, f), V1, canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return an.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return an.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + f9) * f13));
+        RectF rectF = d;
+        rectF.set(f2, f3, f4, f5);
+        canvas.drawRoundRect(rectF, f6, f6, paint);
     }
 }

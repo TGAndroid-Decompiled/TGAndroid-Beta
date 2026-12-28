@@ -1,29 +1,31 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class uw3 implements Runnable {
-    public final byte a;
-    public final vw3 b;
-
-    public uw3(vw3 vw3Var, byte b) {
-        this.a = b;
-        this.b = vw3Var;
+import android.content.Context;
+import android.util.AttributeSet;
+import android.widget.EdgeEffect;
+public abstract class uw3 {
+    public static EdgeEffect a(Context context, AttributeSet attributeSet) {
+        try {
+            return new EdgeEffect(context, attributeSet);
+        } catch (Throwable unused) {
+            return new EdgeEffect(context);
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        vw3 vw3Var = this.b;
-        switch (b) {
-            case 0:
-                if (vw3Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) vw3Var.getParent()).removeView(vw3Var);
-                    return;
-                }
-                return;
-            default:
-                vw3Var.a();
-                return;
+    public static float b(EdgeEffect edgeEffect) {
+        try {
+            return edgeEffect.getDistance();
+        } catch (Throwable unused) {
+            return 0.0f;
+        }
+    }
+
+    public static float c(EdgeEffect edgeEffect, float f, float f2) {
+        try {
+            return edgeEffect.onPullDistance(f, f2);
+        } catch (Throwable unused) {
+            edgeEffect.onPull(f, f2);
+            return 0.0f;
         }
     }
 }

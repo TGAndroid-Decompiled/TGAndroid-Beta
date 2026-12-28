@@ -1,29 +1,28 @@
 package defpackage;
-public final class kj4 implements Runnable {
-    public final byte a;
-    public final rj4 b;
-    public final qj4 c;
 
-    public kj4(rj4 rj4Var, qj4 qj4Var, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kj4 implements RequestDelegate {
+    public final byte a;
+    public final hk4 b;
+
+    public kj4(hk4 hk4Var, byte b) {
         this.a = b;
-        this.b = rj4Var;
-        this.c = qj4Var;
+        this.b = hk4Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        qj4 qj4Var = this.c;
-        rj4 rj4Var = this.b;
+        hk4 hk4Var = this.b;
         switch (b) {
             case 0:
-                rj4Var.k(qj4Var, null);
-                qj4Var.f.freeResources();
+                nm.h3(new mj4(hk4Var, tLObject, (byte) 2));
                 return;
             default:
-                qj4Var.l = null;
-                rj4Var.I0.remove(qj4Var);
-                qj4Var.k = true;
+                hk4Var.getClass();
+                nm.h3(new u03(hk4Var, tL_error, tLObject, (byte) 29));
                 return;
         }
     }

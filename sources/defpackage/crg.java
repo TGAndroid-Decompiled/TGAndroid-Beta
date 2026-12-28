@@ -1,3 +1,8 @@
 package defpackage;
-public final class crg extends Exception {
+public abstract class crg {
+    public void a() {
+    }
+
+    public void b(int i, int i2) {
+    }
 }

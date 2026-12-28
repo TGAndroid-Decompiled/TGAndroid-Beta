@@ -1,23 +1,17 @@
 package defpackage;
+public final class j0h implements mz7 {
+    public static final j0h a = new Object();
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class j0h {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        u5g.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(wxg.e(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static AbstractList b(List list, g15 g15Var) {
-        if (list instanceof RandomAccess) {
-            return new gl6(list, g15Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return new hl6(list, g15Var);
+        throw new ClassCastException();
     }
 }

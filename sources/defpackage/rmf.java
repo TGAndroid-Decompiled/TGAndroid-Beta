@@ -1,77 +1,45 @@
 package defpackage;
 
 import android.text.TextUtils;
-import android.util.Log;
-import java.net.UnknownHostException;
-public abstract class rmf {
-    public static final Object a = new Object();
+public final class rmf implements d8f {
+    public final byte a;
+    public final v61 b;
+    public final dz0 c;
+    public final wie d;
 
-    public static String a(String str, Throwable th) {
-        String replace;
-        if (th == null) {
-            replace = null;
-        } else {
-            synchronized (a) {
-                Throwable th2 = th;
-                while (true) {
-                    if (th2 != null) {
-                        if (th2 instanceof UnknownHostException) {
-                            replace = "UnknownHostException (no network)";
-                            break;
-                        }
-                        th2 = th2.getCause();
-                    } else {
-                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
-                        break;
-                    }
+    public rmf(v61 v61Var, dz0 dz0Var, wie wieVar, byte b) {
+        this.a = b;
+        this.b = v61Var;
+        this.c = dz0Var;
+        this.d = wieVar;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        wie wieVar = this.d;
+        dz0 dz0Var = this.c;
+        v61 v61Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                v61Var.setLoading(false);
+                if (!TextUtils.isEmpty(str)) {
+                    new u41(dz0Var.H, wieVar).f0(str, false);
+                    return;
+                } else {
+                    dz0Var.dismiss();
+                    return;
                 }
-            }
-        }
-        if (!TextUtils.isEmpty(replace)) {
-            return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
-        }
-        return str;
-    }
-
-    public static void b(String str, String str2) {
-        synchronized (a) {
-            Log.d(str, a(str2, null));
-        }
-    }
-
-    public static void c(String str, String str2, Exception exc) {
-        synchronized (a) {
-            Log.d(str, a(str2, exc));
-        }
-    }
-
-    public static void d(String str, String str2) {
-        synchronized (a) {
-            Log.e(str, a(str2, null));
-        }
-    }
-
-    public static void e(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.e(str, a(str2, th));
-        }
-    }
-
-    public static void f(String str, String str2) {
-        synchronized (a) {
-            Log.i(str, a(str2, null));
-        }
-    }
-
-    public static void g(String str, String str2) {
-        synchronized (a) {
-            Log.w(str, a(str2, null));
-        }
-    }
-
-    public static void h(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.w(str, a(str2, th));
+            default:
+                v61Var.setLoading(false);
+                if (str != null) {
+                    new u41(dz0Var.H, wieVar).f0(str, false);
+                    return;
+                } else {
+                    dz0Var.dismiss();
+                    return;
+                }
         }
     }
 }

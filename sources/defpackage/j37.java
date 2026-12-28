@@ -1,57 +1,77 @@
 package defpackage;
-public final class j37 implements Runnable {
-    public final q57 a;
-    public final long b;
-    public final boolean c;
-    public final int d;
-    public final byte e;
-    public final int f;
-    public final long h;
-    public final int n;
 
-    public j37(q57 q57Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
-        this.a = q57Var;
-        this.b = j;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = j2;
-        this.n = i4;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Handler;
+import android.os.RemoteCallbackList;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.support.v4.media.session.d;
+import java.util.ArrayList;
+public class j37 {
+    public final MediaSession a;
+    public final d b;
+    public final MediaSessionCompat$Token c;
+    public final Object d = new Object();
+    public final RemoteCallbackList e = new RemoteCallbackList();
+    public PlaybackStateCompat f;
+    public ArrayList g;
+    public MediaMetadataCompat h;
+    public byte i;
+    public int j;
+    public i37 k;
+    public x47 l;
+
+    public j37(Context context, String str) {
+        MediaSession a = a(context, str);
+        this.a = a;
+        d dVar = new d(this);
+        this.b = dVar;
+        this.c = new MediaSessionCompat$Token(a.getSessionToken(), dVar);
+        a.setFlags(3);
     }
 
-    @Override
-    public final void run() {
-        boolean z;
-        int i;
-        long j = this.b;
-        boolean B = dm3.B(j);
-        boolean z2 = this.c;
-        int i2 = this.d;
-        byte b = this.e;
-        if (z2 && ((i2 == -1 || (i2 == 0 && b == 2)) && !B)) {
-            z = true;
-        } else {
-            z = false;
+    public MediaSession a(Context context, String str) {
+        return new MediaSession(context, str);
+    }
+
+    public final i37 b() {
+        i37 i37Var;
+        synchronized (this.d) {
+            i37Var = this.k;
         }
-        q57 q57Var = this.a;
-        long j2 = this.h;
-        if (z || (this.f == 1 && !B)) {
-            q57Var.g0(b, this.n, j, j2, false);
+        return i37Var;
+    }
+
+    public x47 c() {
+        x47 x47Var;
+        synchronized (this.d) {
+            x47Var = this.l;
         }
-        if (!z) {
-            if (!z2) {
-                q57Var.M1(b, i2, j, j2);
-            }
-            e38 notificationCenter = q57Var.getNotificationCenter();
-            Long valueOf = Long.valueOf(j);
-            Long valueOf2 = Long.valueOf(j2);
-            if (z2 && i2 == -1) {
-                i = 0;
+        return x47Var;
+    }
+
+    public final void d(i37 i37Var, Handler handler) {
+        h37 h37Var;
+        synchronized (this.d) {
+            this.k = i37Var;
+            MediaSession mediaSession = this.a;
+            if (i37Var == null) {
+                h37Var = null;
             } else {
-                i = i2;
+                h37Var = (h37) i37Var.e;
             }
-            notificationCenter.k(e38.Y, valueOf, valueOf2, Integer.valueOf(i), Boolean.valueOf(z2), Integer.valueOf(b));
+            mediaSession.setCallback(h37Var, handler);
+            if (i37Var != null) {
+                i37Var.c0(this, handler);
+            }
+        }
+    }
+
+    public void e(x47 x47Var) {
+        synchronized (this.d) {
+            this.l = x47Var;
         }
     }
 }

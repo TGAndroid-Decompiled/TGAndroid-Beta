@@ -1,17 +1,32 @@
 package defpackage;
-public final class z80 implements t68 {
-    public static final z80 a = new Object();
-    public static final cj4 b = cj4.c("name");
-    public static final cj4 c = cj4.c("importance");
-    public static final cj4 d = cj4.c("frames");
+
+import android.view.View;
+public final class z80 implements View.OnClickListener {
+    public final byte a;
+    public final tr8 b;
+
+    public z80(tr8 tr8Var, byte b) {
+        this.a = b;
+        this.b = tr8Var;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        f43 f43Var = (f43) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, ((sb0) f43Var).a);
-        sb0 sb0Var = (sb0) f43Var;
-        u68Var.e(c, sb0Var.b);
-        u68Var.a(d, sb0Var.c);
+    public final void onClick(View view) {
+        byte b = this.a;
+        tr8 tr8Var = this.b;
+        switch (b) {
+            case 0:
+                tr8Var.b(true);
+                return;
+            case 1:
+                tr8Var.b(true);
+                return;
+            case 2:
+                tr8Var.b(true);
+                return;
+            default:
+                tr8Var.b(true);
+                return;
+        }
     }
 }

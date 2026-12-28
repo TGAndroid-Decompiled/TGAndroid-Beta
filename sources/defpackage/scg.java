@@ -1,42 +1,34 @@
 package defpackage;
-public final class scg {
-    public final byte a;
+public abstract class scg {
+    public static final Class a;
+    public static final boolean b;
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = qbg.a(j, bArr);
-                    byte a2 = qbg.a(j + 1, bArr);
-                    scg scgVar = hcg.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    ye5.i();
-                    return 0;
-                }
-            } else {
-                byte a3 = qbg.a(j, bArr);
-                scg scgVar2 = hcg.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
-            }
-            return i ^ i3;
+    static {
+        Class<?> cls;
+        boolean z;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
         }
-        scg scgVar3 = hcg.a;
-        if (i > -12) {
-            return -1;
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
         }
-        return i;
+        if (cls2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
     }
 
-    public final boolean b(byte[] r22, int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.scg.b(byte[], int, int):boolean");
+    public static boolean a() {
+        if (a != null && !b) {
+            return true;
+        }
+        return false;
     }
 }

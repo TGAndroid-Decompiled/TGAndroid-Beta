@@ -1,20 +1,21 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-public final class da5 {
-    public final View a;
-    public final u95 b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public final RectF e = new RectF();
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public boolean h;
-    public boolean i;
+import org.telegram.ui.PasscodeActivity;
+public final class da5 extends PasscodeActivity {
+    public final boolean[] a0;
+    public final d8f b0;
 
-    public da5(View view, u95 u95Var) {
-        this.a = view;
-        this.b = u95Var;
+    public da5(boolean[] zArr, d8f d8fVar) {
+        super(3);
+        this.a0 = zArr;
+        this.b0 = d8fVar;
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (!this.a0[0]) {
+            this.b0.a("PASSCODE_FAILED");
+        }
     }
 }

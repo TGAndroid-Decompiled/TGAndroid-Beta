@@ -1,13 +1,7 @@
 package defpackage;
+
+import android.util.SparseArray;
 public final class fye {
-    public boolean a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public long h;
-    public long i;
-    public long j;
+    public final SparseArray a = new SparseArray();
+    public int b = -1;
 }

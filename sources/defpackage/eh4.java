@@ -1,29 +1,25 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class eh4 implements vh4, tz5 {
-    public final qh4 a;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+public class eh4 implements ml2 {
+    public final File a;
+    public final yga b;
+    public final AtomicBoolean c;
 
-    public eh4(qh4 qh4Var) {
-        this.a = qh4Var;
+    public eh4(File file, yga ygaVar) {
+        ygaVar.getClass();
+        this.a = file;
+        this.b = ygaVar;
+        this.c = new AtomicBoolean(false);
+    }
+
+    public static java.lang.Object a(defpackage.eh4 r7, defpackage.vy2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eh4.a(eh4, vy2):java.lang.Object");
     }
 
     @Override
-    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (z && !z2) {
-            qh4 qh4Var = this.a;
-            if (qh4Var.h0 >= 1.0f) {
-                qh4Var.post(new dh4(qh4Var, (byte) 1));
-            }
-        }
-    }
-
-    @Override
-    public final void v(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void N(int i, Drawable drawable) {
+    public final void close() {
+        this.c.set(true);
     }
 }

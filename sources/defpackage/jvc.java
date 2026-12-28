@@ -2,31 +2,31 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
-public final class jvc extends TLMethod {
-    public boolean display_close_button;
+public final class jvc extends zsc {
     private int flags;
-    public boolean open_external_browser;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
-    }
+    public vxb params;
+    public boolean presentation;
 
     @Override
     public final String getName() {
-        return "account.updateWebBrowserSettings";
+        return "updateGroupCallConnection";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.presentation = TLObject.hasFlag(readInt32, 1);
+        this.params = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1696627970);
-        int flag = TLObject.setFlag(this.flags, 1, this.open_external_browser);
+        outputSerializedData.writeInt32(192428418);
+        int flag = TLObject.setFlag(this.flags, 1, this.presentation);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.display_close_button);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(flag);
+        this.params.serializeToStream(outputSerializedData);
     }
 }

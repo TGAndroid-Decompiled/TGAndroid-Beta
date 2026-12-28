@@ -1,72 +1,156 @@
 package defpackage;
 
 import java.util.List;
-public final class xa0 extends s33 {
-    public final int a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final String h;
-    public final List i;
+public final class xa0 extends n13 {
+    public final ya0 a;
+    public final List b;
+    public final List c;
+    public final Boolean d;
+    public final m13 e;
+    public final List f;
+    public final int g;
 
-    public xa0(int i, String str, int i2, int i3, long j, long j2, long j3, String str2, List list) {
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-        this.d = i3;
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = str2;
-        this.i = list;
+    public xa0(ya0 ya0Var, List list, List list2, Boolean bool, m13 m13Var, List list3, int i) {
+        this.a = ya0Var;
+        this.b = list;
+        this.c = list2;
+        this.d = bool;
+        this.e = m13Var;
+        this.f = list3;
+        this.g = i;
+    }
+
+    public final wa0 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        obj.h = (byte) 1;
+        return obj;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof s33) {
-            xa0 xa0Var = (xa0) ((s33) obj);
-            if (this.a == xa0Var.a && this.b.equals(xa0Var.b) && this.c == xa0Var.c && this.d == xa0Var.d && this.e == xa0Var.e && this.f == xa0Var.f && this.g == xa0Var.g) {
-                String str = xa0Var.h;
-                String str2 = this.h;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    List list = xa0Var.i;
-                    List list2 = this.i;
-                    if (list2 != null ? list2.equals(list) : list == null) {
+        if (obj != this) {
+            if (obj instanceof n13) {
+                xa0 xa0Var = (xa0) ((n13) obj);
+                if (this.a.equals(xa0Var.a)) {
+                    List list = xa0Var.b;
+                    List list2 = this.b;
+                    if (list2 == null) {
+                        if (list != null) {
+                            return false;
+                        }
+                    } else if (!list2.equals(list)) {
+                        return false;
+                    }
+                    List list3 = xa0Var.c;
+                    List list4 = this.c;
+                    if (list4 == null) {
+                        if (list3 != null) {
+                            return false;
+                        }
+                    } else if (!list4.equals(list3)) {
+                        return false;
+                    }
+                    Boolean bool = xa0Var.d;
+                    Boolean bool2 = this.d;
+                    if (bool2 == null) {
+                        if (bool != null) {
+                            return false;
+                        }
+                    } else if (!bool2.equals(bool)) {
+                        return false;
+                    }
+                    m13 m13Var = xa0Var.e;
+                    m13 m13Var2 = this.e;
+                    if (m13Var2 == null) {
+                        if (m13Var != null) {
+                            return false;
+                        }
+                    } else if (!m13Var2.equals(m13Var)) {
+                        return false;
+                    }
+                    List list5 = xa0Var.f;
+                    List list6 = this.f;
+                    if (list6 == null) {
+                        if (list5 != null) {
+                            return false;
+                        }
+                    } else if (!list6.equals(list5)) {
+                        return false;
+                    }
+                    if (this.g == xa0Var.g) {
                         return true;
                     }
+                    return false;
                 }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
         int hashCode;
-        long j = this.e;
-        long j2 = this.f;
-        long j3 = this.g;
-        int hashCode2 = (((((((((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ this.d) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4;
+        int hashCode5 = (this.a.hashCode() ^ 1000003) * 1000003;
         int i = 0;
-        String str = this.h;
-        if (str == null) {
+        List list = this.b;
+        if (list == null) {
             hashCode = 0;
         } else {
-            hashCode = str.hashCode();
+            hashCode = list.hashCode();
         }
-        int i2 = (hashCode2 ^ hashCode) * 1000003;
-        List list = this.i;
-        if (list != null) {
-            i = list.hashCode();
+        int i2 = (hashCode5 ^ hashCode) * 1000003;
+        List list2 = this.c;
+        if (list2 == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = list2.hashCode();
         }
-        return i2 ^ i;
+        int i3 = (i2 ^ hashCode2) * 1000003;
+        Boolean bool = this.d;
+        if (bool == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = bool.hashCode();
+        }
+        int i4 = (i3 ^ hashCode3) * 1000003;
+        m13 m13Var = this.e;
+        if (m13Var == null) {
+            hashCode4 = 0;
+        } else {
+            hashCode4 = m13Var.hashCode();
+        }
+        int i5 = (i4 ^ hashCode4) * 1000003;
+        List list3 = this.f;
+        if (list3 != null) {
+            i = list3.hashCode();
+        }
+        return ((i5 ^ i) * 1000003) ^ this.g;
     }
 
     public final String toString() {
-        return "ApplicationExitInfo{pid=" + this.a + ", processName=" + this.b + ", reasonCode=" + this.c + ", importance=" + this.d + ", pss=" + this.e + ", rss=" + this.f + ", timestamp=" + this.g + ", traceFile=" + this.h + ", buildIdMappingForArch=" + this.i + "}";
+        StringBuilder sb = new StringBuilder("Application{execution=");
+        sb.append(this.a);
+        sb.append(", customAttributes=");
+        sb.append(this.b);
+        sb.append(", internalKeys=");
+        sb.append(this.c);
+        sb.append(", background=");
+        sb.append(this.d);
+        sb.append(", currentProcessDetails=");
+        sb.append(this.e);
+        sb.append(", appProcessDetails=");
+        sb.append(this.f);
+        sb.append(", uiOrientation=");
+        return emb.k(sb, this.g, "}");
     }
 }

@@ -1,21 +1,18 @@
 package defpackage;
-public final class qc4 {
-    public final char a;
-    public final String b;
-    public final byte c;
-    public final int d;
 
-    public qc4(String str, int i, int i2) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = -1;
+import java.util.HashMap;
+public final class qc4 extends r0a {
+    public final HashMap e = new HashMap();
+
+    @Override
+    public final o0a c(Object obj) {
+        return (o0a) this.e.get(obj);
     }
 
-    public qc4(int i, int i2, int i3, String str) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
+    @Override
+    public final Object g(Object obj) {
+        Object g = super.g(obj);
+        this.e.remove(obj);
+        return g;
     }
 }

@@ -1,24 +1,3 @@
 package defpackage;
-
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-public interface m5f {
-    void a(boolean z, i5f i5fVar, float f, boolean z2);
-
-    TextureView b(View view, boolean z, float f, int i, boolean z2);
-
-    void c();
-
-    void d(float f);
-
-    void e();
-
-    TextureView f(View view, boolean z, int i, int i2, boolean z2);
-
-    void g(p5f p5fVar, boolean z);
-
-    ViewGroup h();
-
-    boolean i();
+public final class m5f extends Exception {
 }

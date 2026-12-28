@@ -1,64 +1,10 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class d14 extends FrameLayout {
-    public final EditTextBoldCursor a;
+import androidx.emoji2.text.EmojiCompatInitializer;
+public final class d14 implements ca6 {
+    public final v96 a;
 
-    public d14(Context context) {
-        super(context);
-        int i;
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.a = editTextBoldCursor;
-        qsd.X(editTextBoldCursor, ord.A6, null);
-        qsd.D(editTextBoldCursor, ord.B6, null);
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setLines(1);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
-        if (qo6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        editTextBoldCursor.setGravity(i | 16);
-        editTextBoldCursor.setBackgroundDrawable(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | 16384);
-        addView(editTextBoldCursor, tzg.d(-1, -1.0f, (qo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-    }
-
-    public final void a(String str) {
-        EditTextBoldCursor editTextBoldCursor = this.a;
-        editTextBoldCursor.setText("");
-        editTextBoldCursor.setHint(str);
-        setWillNotDraw(true);
-    }
-
-    public String getText() {
-        return this.a.getText().toString();
-    }
-
-    public EditTextBoldCursor getTextView() {
-        return this.a;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(50.0f));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - an.M(42.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
+    public d14(EmojiCompatInitializer emojiCompatInitializer, v96 v96Var) {
+        this.a = v96Var;
     }
 }

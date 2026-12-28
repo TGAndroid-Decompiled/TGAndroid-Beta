@@ -1,51 +1,47 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-public final class rtd extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
-    public final jud e;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class rtd extends TLMethod {
+    public boolean bots;
+    public boolean broadcasts;
+    private int flags;
+    public int limit;
+    public String q;
 
-    public rtd(jud judVar, boolean z, int i, int i2, boolean z2) {
-        this.e = judVar;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = z2;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1290580579 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.my_results = new ArrayList<>();
+            tLObject2.results = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (j7d) TLObject.TLdeserialize("contacts.found", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        jud judVar = this.e;
-        judVar.w1 = null;
-        FrameLayout[] frameLayoutArr = judVar.Q0;
-        int i = this.c;
-        boolean z = this.b;
-        if (this.a) {
-            if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
-                frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
-                frameLayoutArr[z ? 1 : 0].setVisibility(4);
-            }
-        } else {
-            frameLayoutArr[i].setVisibility(4);
-        }
-        byte b = judVar.b;
-        char c = 2;
-        if (b != 1 && b != 2) {
-            if (i == 1) {
-                frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
-                return;
-            }
-            return;
-        }
-        k2f[] k2fVarArr = judVar.O0;
-        if (this.d) {
-            c = 0;
-        }
-        k2fVarArr[c].setVisibility(4);
+    public final String getName() {
+        return "contacts.search";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(99978511);
+        int flag = TLObject.setFlag(this.flags, 1, this.broadcasts);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.bots);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

@@ -1,45 +1,41 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class mo1 implements ValueAnimator.AnimatorUpdateListener {
+public final class mo1 implements ql7 {
     public final byte a;
-    public final rx1 b;
+    public final yv1 b;
 
-    public mo1(rx1 rx1Var, byte b) {
+    public mo1(yv1 yv1Var, byte b) {
         this.a = b;
-        this.b = rx1Var;
+        this.b = yv1Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void a(int i) {
         byte b = this.a;
-        rx1 rx1Var = this.b;
+        yv1 yv1Var = this.b;
         switch (b) {
             case 0:
-                rx1Var.B3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rx1Var.md();
-                return;
-            case 1:
-                rx1Var.nb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rx1Var.W7();
-                return;
-            case 2:
-                rx1Var.nb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rx1Var.W7();
-                return;
-            case 3:
-                rx1Var.B3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rx1Var.md();
-                return;
-            default:
-                rx1Var.j9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ew1 ew1Var = rx1Var.q1;
-                if (ew1Var != null) {
-                    ew1Var.invalidate();
-                    rx1Var.E0.invalidate();
+                if (yv1Var.getParentActivity() != null && yv1Var.fragmentView != null && i > 0) {
+                    u41.b0(yv1Var).m(t41.r, i, 0, 0, yv1Var.Na).j();
                     return;
                 }
                 return;
+            case 1:
+                yv1 yv1Var2 = this.b;
+                if (i == 0) {
+                    yv1Var2.J6 = false;
+                    yv1Var2.ha();
+                    return;
+                }
+                yv1Var2.l(i, 0, false, 0, true, 0);
+                return;
+            default:
+                if (i == 0) {
+                    yv1Var.Sd(true);
+                    return;
+                } else {
+                    yv1Var.finishFragment();
+                    return;
+                }
         }
     }
 }

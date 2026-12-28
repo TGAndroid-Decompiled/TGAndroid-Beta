@@ -1,21 +1,22 @@
 package defpackage;
-
-import android.opengl.EGLContext;
-import org.webrtc.EglBase14;
-public final class wpe implements EglBase14.Context {
-    public final EGLContext a;
-
-    public wpe(EGLContext eGLContext) {
-        this.a = eGLContext;
+public enum wpe extends vre {
+    public wpe() {
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
     @Override
-    public final long getNativeEglContext() {
-        return this.a.getNativeHandle();
-    }
-
-    @Override
-    public final EGLContext getRawContext() {
-        return this.a;
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        if (xl1Var.o()) {
+            fpeVar.e();
+            fpeVar.h.append(xl1Var.i());
+            fpeVar.h("<" + xl1Var.i());
+            fpeVar.a(vre.U);
+        } else if (xl1Var.m('/')) {
+            fpeVar.e();
+            fpeVar.a(vre.S);
+        } else {
+            fpeVar.f('<');
+            fpeVar.c = vre.O;
+        }
     }
 }

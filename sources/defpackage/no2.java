@@ -1,76 +1,55 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import java.util.HashMap;
-public final class no2 extends CharacterStyle {
-    public final int a;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import java.util.regex.Pattern;
+public final class no2 implements TextWatcher {
+    public final byte a;
+    public final Object b;
+    public Object c;
+    public final ViewGroup d;
 
-    public no2(int i) {
-        this.a = i;
+    public no2(oo2 oo2Var) {
+        this.a = (byte) 0;
+        this.d = oo2Var;
+        this.b = Pattern.compile("^[0-9a-fA-F]*$");
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        HashMap hashMap = y39.b;
-        int i2 = this.a & 255;
-        switch (i2) {
-            case 8:
-            case 18:
-                i2 = 1;
-                break;
-            case 9:
-            case 10:
-            case 14:
-            case 15:
-                i2 = 3;
-                break;
-            case 11:
-            case 13:
-                i2 = 7;
-                break;
-            case 12:
-            case 16:
-            case 17:
-            case 19:
-                i2 = 4;
-                break;
-            case 20:
-                i2 = 6;
-                break;
-            case 21:
-                i2 = 2;
-                break;
-        }
-        switch (i2) {
-            case 1:
-                i = ord.rl;
-                break;
-            case 2:
-                i = ord.sl;
-                break;
-            case 3:
-                i = ord.tl;
-                break;
-            case 4:
-                i = ord.ul;
-                break;
-            case 5:
-                i = ord.vl;
-                break;
-            case 6:
-                i = ord.wl;
-                break;
-            case 7:
-                i = ord.xl;
-                break;
+    public final void afterTextChanged(android.text.Editable r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.no2.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.c = charSequence.toString();
+                return;
             default:
-                i = -1;
-                break;
+                return;
         }
-        if (i >= 0) {
-            textPaint.setColor(ord.v0(null, i, false));
-        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public no2(ImageView imageView, uw6 uw6Var, bm3 bm3Var) {
+        this.a = (byte) 1;
+        this.b = imageView;
+        this.c = uw6Var;
+        this.d = bm3Var;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

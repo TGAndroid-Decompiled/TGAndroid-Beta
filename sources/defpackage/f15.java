@@ -1,3 +1,4 @@
 package defpackage;
-public interface f15 extends l15 {
+public interface f15 {
+    void q(c15 c15Var);
 }

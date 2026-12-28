@@ -1,34 +1,17 @@
 package defpackage;
-public abstract class dqg {
-    public static final Class a;
-    public static final boolean b;
+public final class dqg implements mz7 {
+    public static final dqg a = new Object();
 
     static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
     }
 
-    public static boolean a() {
-        if (a != null && !b) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

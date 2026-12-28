@@ -1,20 +1,4 @@
 package defpackage;
-
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class ty7 extends FrameLayout {
-    public final FrameLayout a;
-
-    public ty7(Context context) {
-        super(context);
-        setClipChildren(false);
-        setClipToPadding(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        addView(frameLayout, tzg.e(-1, -2, 80));
-    }
-
-    public FrameLayout getContent() {
-        return this.a;
-    }
+public interface ty7 {
+    void c(int i);
 }

@@ -1,46 +1,61 @@
 package defpackage;
-public final class osa {
+
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class osa extends c4 {
+    public static final Parcelable.Creator<osa> CREATOR = new l3g((byte) 24);
     public final String a;
     public final String b;
-    public final int c;
-    public final long d;
-    public final qb3 e;
+    public final String c;
+    public final String d;
+    public final Uri e;
     public final String f;
-    public final String g;
+    public final String h;
+    public final String n;
+    public final i69 r;
 
-    public osa(String str, String str2, int i, long j, qb3 qb3Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
+    public osa(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, i69 i69Var) {
+        dvh.h(str);
         this.a = str;
         this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = qb3Var;
-        this.f = str3;
-        this.g = str4;
+        this.c = str3;
+        this.d = str4;
+        this.e = uri;
+        this.f = str5;
+        this.h = str6;
+        this.n = str7;
+        this.r = i69Var;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof osa) {
-                osa osaVar = (osa) obj;
-                if (!i46.a(this.a, osaVar.a) || !i46.a(this.b, osaVar.b) || this.c != osaVar.c || this.d != osaVar.d || !this.e.equals(osaVar.e) || !this.f.equals(osaVar.f) || !i46.a(this.g, osaVar.g)) {
-                    return false;
-                }
-                return true;
-            }
+        if (!(obj instanceof osa)) {
+            return false;
+        }
+        osa osaVar = (osa) obj;
+        if (!tth.a(this.a, osaVar.a) || !tth.a(this.b, osaVar.b) || !tth.a(this.c, osaVar.c) || !tth.a(this.d, osaVar.d) || !tth.a(this.e, osaVar.e) || !tth.a(this.f, osaVar.f) || !tth.a(this.h, osaVar.h) || !tth.a(this.n, osaVar.n) || !tth.a(this.r, osaVar.r)) {
             return false;
         }
         return true;
     }
 
     public final int hashCode() {
-        long j = this.d;
-        return this.g.hashCode() + sw2.k((this.e.hashCode() + ((((sw2.k(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r});
     }
 
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 1, this.a);
+        wwh.l(parcel, 2, this.b);
+        wwh.l(parcel, 3, this.c);
+        wwh.l(parcel, 4, this.d);
+        wwh.k(parcel, 5, this.e, i);
+        wwh.l(parcel, 6, this.f);
+        wwh.l(parcel, 7, this.h);
+        wwh.l(parcel, 8, this.n);
+        wwh.k(parcel, 9, this.r, i);
+        wwh.s(parcel, r);
     }
 }

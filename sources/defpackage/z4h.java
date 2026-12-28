@@ -1,15 +1,15 @@
 package defpackage;
-public final class z4h implements t68 {
+public final class z4h implements mz7 {
     public static final z4h a = new Object();
 
     static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)), 5)), 6)));
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            u68 u68Var = (u68) obj2;
+            nz7 nz7Var = (nz7) obj2;
             throw null;
         }
         throw new ClassCastException();

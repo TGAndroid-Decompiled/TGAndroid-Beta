@@ -1,47 +1,36 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
-public final class vx2 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
+import android.content.ClipData;
+import android.view.ContentInfo;
+public final class vx2 implements wx2 {
+    public final ContentInfo a;
 
-    public vx2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public vx2(ContentInfo contentInfo) {
+        contentInfo.getClass();
+        this.a = contentInfo;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(i2, i);
-                return;
-            case 1:
-                ConnectionsManager.lambda$onConnectionStateChanged$14(i2, i);
-                return;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                e38.f(i2).k(159, Integer.valueOf(i));
-                return;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-        }
+    public final int a() {
+        return this.a.getFlags();
+    }
+
+    @Override
+    public final ClipData b() {
+        return this.a.getClip();
+    }
+
+    @Override
+    public final ContentInfo e() {
+        return this.a;
+    }
+
+    @Override
+    public final int f() {
+        return this.a.getSource();
+    }
+
+    public final String toString() {
+        return "ContentInfoCompat{" + this.a + "}";
     }
 }

@@ -1,39 +1,41 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class f4e extends AnimatorListenerAdapter {
-    public final byte a;
-    public final n4e b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class f4e extends TLMethod {
+    public zxb filter;
+    private int flags;
+    public int id;
 
-    public f4e(n4e n4eVar, byte b) {
-        this.a = b;
-        this.b = n4eVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        n4e n4eVar = this.b;
-        switch (b) {
-            case 0:
-                if (n4eVar.e0 == animator) {
-                    n4eVar.e0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                if (n4eVar.n0 == animator) {
-                    n4eVar.n0 = null;
-                }
-                n4eVar.b(1.0f);
-                return;
-            default:
-                if (n4eVar.N == animator) {
-                    n4eVar.N = null;
-                    return;
-                }
-                return;
+    public final String getName() {
+        return "messages.updateDialogFilter";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(450142282);
+        int i = this.flags;
+        if (this.filter != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.filter.serializeToStream(outputSerializedData);
         }
     }
 }

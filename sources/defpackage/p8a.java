@@ -1,55 +1,65 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
-import org.telegram.messenger.voip.VoIPService;
-public final class p8a implements TextureView.SurfaceTextureListener {
-    public final y8a a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class p8a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final v9a c;
 
-    public p8a(y8a y8aVar) {
-        this.a = y8aVar;
+    public p8a(v9a v9aVar, boolean z, byte b) {
+        this.a = b;
+        this.c = v9aVar;
+        this.b = z;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        Surface surface = new Surface(surfaceTexture);
-        y8a y8aVar = this.a;
-        y8aVar.u0 = surface;
-        y8aVar.v();
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        y8a y8aVar = this.a;
-        Surface surface = y8aVar.u0;
-        y8aVar.u0 = null;
-        dn6 dn6Var = new dn6(surface, surfaceTexture, (byte) 3);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (y8aVar.v0 && sharedInstance != null) {
-            y8aVar.v0 = false;
-            sharedInstance.setRtmpStreamVideoOutput(null, dn6Var);
-        } else {
-            y8aVar.v0 = false;
-            dn6Var.run();
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        byte b = this.a;
+        int i2 = 8;
+        boolean z = this.b;
+        v9a v9aVar = this.c;
+        switch (b) {
+            case 0:
+                j8a j8aVar = v9aVar.m0;
+                if (z) {
+                    i = 0;
+                } else {
+                    i = 8;
+                }
+                j8aVar.setVisibility(i);
+                t8a t8aVar = v9aVar.l0;
+                if (!z) {
+                    i2 = 0;
+                }
+                t8aVar.setVisibility(i2);
+                v9aVar.J1 = null;
+                if (!z && (arrayList2 = v9aVar.F1) != null) {
+                    arrayList2.clear();
+                    ArrayList arrayList3 = v9aVar.I1;
+                    if (arrayList3 != null) {
+                        arrayList3.clear();
+                    }
+                    v9aVar.u0.E(false);
+                }
+                if (!z && (arrayList = v9aVar.G1) != null) {
+                    arrayList.clear();
+                    return;
+                }
+                return;
+            default:
+                FrameLayout frameLayout = v9aVar.n0;
+                if (z && v9aVar.m0.getVisibility() == 0) {
+                    i2 = 0;
+                }
+                frameLayout.setVisibility(i2);
+                v9aVar.M1 = null;
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        y8a y8aVar = this.a;
-        if (!y8aVar.x0) {
-            y8aVar.x0 = true;
-            an.r(y8aVar.P0);
-            y8aVar.w.setVisibility(8);
-            y8aVar.x.setVisibility(8);
-            y8aVar.p();
-            y8aVar.j();
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

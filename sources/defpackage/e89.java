@@ -1,15 +1,17 @@
 package defpackage;
-public final class e89 extends xp6 {
-    public final byte a1;
+public final class e89 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public e89(int i, byte b) {
-        super(i);
-        this.a1 = b;
+    public e89(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final boolean r0() {
-        byte b = this.a1;
-        return true;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e89.run():void");
     }
 }

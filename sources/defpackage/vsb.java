@@ -1,59 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-public final class vsb extends no9 {
-    public final wsb c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class vsb extends esb {
+    public s1d new_value;
+    public s1d prev_value;
 
-    public vsb(wsb wsbVar) {
-        this.c = wsbVar;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionChangeWallpaper";
     }
 
     @Override
-    public final boolean D(pp9 pp9Var) {
-        if (pp9Var.f == 2) {
-            return true;
-        }
-        return false;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = s1d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_value = s1d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final int b() {
-        return this.c.l1.size() + 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i == 1) {
-            return 1;
-        }
-        return 2;
-    }
-
-    @Override
-    public final void t(defpackage.pp9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vsb.t(pp9, int):void");
-    }
-
-    @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        View view;
-        int M;
-        wsb wsbVar = this.c;
-        if (i != 0 && i != 1) {
-            view = new otb(wsbVar.getContext(), wsbVar.K0);
-        } else {
-            view = new View(wsbVar.getContext());
-            if (i == 0) {
-                M = (an.q.y + an.m) - an.M(306.0f);
-            } else {
-                M = an.M(54.0f);
-            }
-            view.setLayoutParams(new bp9(-1, M));
-        }
-        return new pp9(view);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(834362706);
+        this.prev_value.serializeToStream(outputSerializedData);
+        this.new_value.serializeToStream(outputSerializedData);
     }
 }

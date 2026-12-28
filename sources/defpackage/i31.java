@@ -1,17 +1,12 @@
 package defpackage;
-public final class i31 extends p31 {
+
+import android.widget.FrameLayout;
+public abstract class i31 extends FrameLayout implements n31 {
     @Override
-    public final int b() {
-        return -30208;
+    public final void a() {
     }
 
     @Override
-    public final float c() {
-        return 0.25f;
-    }
-
-    @Override
-    public final float i() {
-        return 0.25f;
+    public final void b() {
     }
 }

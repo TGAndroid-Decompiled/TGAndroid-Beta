@@ -1,85 +1,72 @@
 package defpackage;
 
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class zz7 implements qhe {
-    public final byte a;
-    public final y08 b;
+import java.io.EOFException;
+public final class zz7 {
+    public short a;
+    public long b;
+    public short c;
+    public int d;
+    public int e;
+    public final int[] f = new int[255];
+    public final z68 g = new z68(255);
 
-    public zz7(y08 y08Var, byte b) {
-        this.a = b;
-        this.b = y08Var;
+    public final boolean a(sd3 sd3Var, boolean z) {
+        boolean z2;
+        boolean z3;
+        this.a = (short) 0;
+        this.b = 0L;
+        this.c = (short) 0;
+        this.d = 0;
+        this.e = 0;
+        z68 z68Var = this.g;
+        z68Var.K(27);
+        try {
+            z2 = sd3Var.i(z68Var.a, 0, 27, z);
+        } catch (EOFException e) {
+            if (z) {
+                z2 = false;
+            } else {
+                throw e;
+            }
+        }
+        if (z2 && z68Var.C() == 1332176723) {
+            if (z68Var.A() != 0) {
+                if (!z) {
+                    throw c78.d("unsupported bit stream revision");
+                }
+            } else {
+                this.a = z68Var.A();
+                this.b = z68Var.p();
+                z68Var.r();
+                z68Var.r();
+                z68Var.r();
+                ?? A = z68Var.A();
+                this.c = A;
+                this.d = A + 27;
+                z68Var.K(A);
+                try {
+                    z3 = sd3Var.i(z68Var.a, 0, this.c, z);
+                } catch (EOFException e2) {
+                    if (z) {
+                        z3 = false;
+                    } else {
+                        throw e2;
+                    }
+                }
+                if (z3) {
+                    for (int i = 0; i < this.c; i++) {
+                        int A2 = z68Var.A();
+                        this.f[i] = A2;
+                        this.e += A2;
+                    }
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void a(Object obj) {
-        t08 t08Var;
-        byte b = this.a;
-        y08 y08Var = this.b;
-        switch (b) {
-            case 0:
-                if (((Boolean) obj).booleanValue() && !y08Var.h) {
-                    an.i3(new yz7(y08Var, (byte) 4), 420L);
-                    return;
-                }
-                return;
-            case 1:
-                if (((Boolean) obj).booleanValue() && !y08Var.h) {
-                    an.i3(new yz7(y08Var, (byte) 4), 420L);
-                    y08Var.y1(1, true);
-                    return;
-                }
-                return;
-            case 2:
-                Integer num = (Integer) obj;
-                num.getClass();
-                HashSet hashSet = y08Var.d;
-                if (!y08Var.f) {
-                    if (!hashSet.remove(num)) {
-                        hashSet.add(num);
-                    }
-                    y08Var.g2(y08Var.b[0]);
-                    y08Var.h2(true);
-                    return;
-                }
-                return;
-            case 3:
-                y08Var.u1((String) obj);
-                return;
-            case 4:
-                y08Var.getClass();
-                Integer z = Utilities.z((String) obj);
-                HashSet hashSet2 = y08Var.o0;
-                if (!hashSet2.remove(z)) {
-                    hashSet2.add(z);
-                }
-                y08Var.g2(y08Var.b[1]);
-                y08Var.h2(true);
-                return;
-            case 5:
-                TLRPC.Message message = (TLRPC.Message) obj;
-                if (!y08Var.h && (t08Var = y08Var.b[0].h) != null) {
-                    for (int i = 0; i < t08Var.getChildCount(); i++) {
-                        View childAt = t08Var.getChildAt(i);
-                        if (childAt instanceof qh4) {
-                            qh4 qh4Var = (qh4) childAt;
-                            if (qh4Var.getMessage() != null && qh4Var.getMessage().k == message) {
-                                qh4Var.D(true);
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
-            default:
-                HashSet hashSet3 = y08Var.x0;
-                hashSet3.clear();
-                hashSet3.addAll((HashSet) obj);
-                y08Var.g2(y08Var.b[0]);
-                y08Var.h2(true);
-                return;
-        }
+    public final boolean b(defpackage.sd3 r9, long r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zz7.b(sd3, long):boolean");
     }
 }

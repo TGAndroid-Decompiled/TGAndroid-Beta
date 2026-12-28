@@ -1,10 +1,5 @@
 package defpackage;
-public final class wga {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
+public final class wga extends gxh {
+    public static final wga b = new gxh();
+    public static final wga c = new gxh();
 }

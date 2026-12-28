@@ -1,280 +1,193 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class u44 implements f13 {
-    public final i54 a;
+public final class u44 extends jf9 {
+    public boolean H;
+    public boolean I;
+    public final t54 J;
+    public final p44 c;
+    public long d;
+    public TLRPC.StickerSet e;
+    public ArrayList f;
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final ArrayList r = new ArrayList();
+    public final ArrayList s = new ArrayList();
+    public String w;
+    public String x;
+    public t44 y;
 
-    public u44(i54 i54Var) {
-        this.a = i54Var;
+    public u44(t54 t54Var, Context context) {
+        this.J = t54Var;
+        p44 p44Var = new p44(context, t54Var.g1, new fa2(this, (byte) 25), new tu3(this, (byte) 6), t54Var.d2);
+        this.c = p44Var;
+        p44Var.setPadding(nm.M(10.0f), 0, nm.M(10.0f), nm.M(5.0f));
+        p44Var.setClipToPadding(false);
+        p44Var.j3.r = false;
+        p44Var.setNestedScrollingEnabled(false);
+        p44Var.setDrawSelection(false);
+        p44Var.setOnTouchListener(new q44(this, (byte) 0));
     }
 
     @Override
-    public final vh7 D() {
-        return null;
-    }
-
-    @Override
-    public final boolean E() {
-        return false;
-    }
-
-    @Override
-    public final void F(TLRPC.Document document) {
-        i54 i54Var = this.a;
-        e eVar = i54Var.l1;
-        if (eVar instanceof rx1) {
-            ((rx1) eVar).Jb(document);
+    public final boolean D(kg9 kg9Var) {
+        int i = kg9Var.f;
+        if (i != 0 && i != 4) {
+            return false;
         }
-        i54Var.C0();
-        i54Var.dismiss();
-    }
-
-    @Override
-    public final boolean G() {
-        return false;
-    }
-
-    @Override
-    public final boolean H(TLRPC.Document document) {
-        if (mfe.h(mfe.w0).p() && vh7.R2(document)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final String J(boolean z) {
-        return null;
-    }
-
-    @Override
-    public final void K(TLRPC.Document document) {
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(vh7.V(document));
-        valueOf.setSpan(new ao(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
-        if (an.g(valueOf)) {
-            i54 i54Var = this.a;
-            new x51((FrameLayout) i54Var.b, i54Var.K0).i(qo6.M0(2131751107, null)).j();
-        }
-    }
-
-    @Override
-    public final boolean L() {
-        return false;
-    }
-
-    @Override
-    public final y66 N(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final boolean V(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final Boolean X(TLRPC.Document document) {
-        TLRPC.User f;
-        boolean z;
-        if (!mfe.h(mfe.w0).p() || !vh7.R2(document) || (f = mfe.h(mfe.w0).f()) == null) {
-            return null;
-        }
-        Long i = zfe.i(f);
-        if (document != null && (i == null || i.longValue() != document.id)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final boolean Z() {
         return true;
     }
 
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean d() {
-        e eVar = this.a.l1;
-        if (eVar instanceof rx1) {
-            return ((rx1) eVar).f8();
-        }
-        return false;
-    }
-
-    @Override
-    public final TLRPC.TL_messageMediaPoll e() {
-        return null;
-    }
-
-    @Override
-    public final boolean f(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PollAnswer h() {
-        return null;
-    }
-
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final boolean n(int i) {
-        e eVar = this.a.l1;
-        if ((eVar instanceof rx1) && ((rx1) eVar).U4()) {
-            if (!mfe.h(mfe.w0).p()) {
-                if (((rx1) eVar).j() != null && zfe.D(((rx1) eVar).j())) {
-                    return true;
-                }
-                return false;
+    public final void E(String str, boolean z) {
+        t54 t54Var = this.J;
+        h44 h44Var = t54Var.T;
+        long j = 0;
+        if (TextUtils.isEmpty(str)) {
+            this.w = null;
+            of9 adapter = h44Var.getAdapter();
+            f44 f44Var = t54Var.V;
+            if (adapter != f44Var) {
+                h44Var.setAdapter(f44Var);
+                this.H = false;
             }
-            return true;
+            this.d = 0L;
+            t54Var.b.a(false, true);
+            f();
+        } else {
+            this.w = str.toLowerCase();
         }
-        return false;
+        t44 t44Var = this.y;
+        if (t44Var != null) {
+            nm.r(t44Var);
+        }
+        if (!TextUtils.isEmpty(this.w)) {
+            this.n.clear();
+            this.I = false;
+            t54Var.c0.d(true);
+            t44 t44Var2 = new t44(this);
+            this.y = t44Var2;
+            if (z) {
+                j = 300;
+            }
+            nm.i3(t44Var2, j);
+        }
     }
 
-    @Override
-    public final boolean s() {
-        return false;
-    }
-
-    @Override
-    public final void x(TLRPC.Document document) {
-        TLRPC.EmojiStatus emojiStatus;
-        Object obj;
-        if (document == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
+    public final void F(Runnable runnable, ArrayList arrayList, boolean z) {
+        String str;
+        t54 t54Var = this.J;
+        String[] strArr = t54Var.a1;
+        if (strArr != null && strArr.length != 0) {
+            str = strArr[0];
         } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = document.id;
-            emojiStatus = tL_emojiStatus;
+            str = "";
         }
-        TLRPC.User f = mfe.h(mfe.w0).f();
-        if (f == null) {
-            obj = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            obj = f.emoji_status;
-        }
-        i54 i54Var = this.a;
-        kq7.w1(i54Var.a).C5(emojiStatus, null);
-        e34 e34Var = new e34(this, obj, (byte) 1);
-        if (document == null) {
-            i51 i51Var = new i51(i54Var.getContext(), i54Var.K0);
-            i51Var.b.setText(qo6.M0(2131745851, null));
-            i51Var.a.setImageResource(2131232377);
-            o51 o51Var = new o51(i54Var.K0, i54Var.getContext(), true);
-            o51Var.b = e34Var;
-            i51Var.setButton(o51Var);
-            q51.f((FrameLayout) i54Var.b, i51Var, 1500).j();
+        String str2 = str;
+        String str3 = this.w;
+        if (str3 == null) {
             return;
         }
-        new x51((FrameLayout) i54Var.b, i54Var.K0).r(document, qo6.M0(2131745101, null), qo6.M0(2131743334, null), e34Var).j();
+        sy6.e0(t54Var.g1).d2(true, str2, str3, new bw0((Object) this, str3, (Object) arrayList, (Object) runnable, (byte) 8), z);
     }
 
     @Override
-    public final boolean z() {
-        return true;
+    public final int b() {
+        if (this.d != 0) {
+            return this.f.size() + 4;
+        }
+        ArrayList arrayList = this.h;
+        boolean isEmpty = arrayList.isEmpty();
+        ArrayList arrayList2 = this.s;
+        ArrayList arrayList3 = this.r;
+        if (isEmpty && arrayList3.isEmpty() && arrayList2.isEmpty() && !this.H) {
+            return this.J.getRecentEmoji().size() + 1;
+        }
+        int i = 2;
+        if (arrayList.isEmpty() && arrayList3.isEmpty() && arrayList2.isEmpty()) {
+            return 2;
+        }
+        if (!arrayList2.isEmpty()) {
+            i = 3;
+        } else if (arrayList.isEmpty()) {
+            i = 1;
+        }
+        int size = arrayList.size() + i;
+        if (!arrayList3.isEmpty()) {
+            return arrayList3.size() + size + 1;
+        }
+        return size;
     }
 
     @Override
-    public final void R() {
+    public final int d(int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u44.d(int):int");
     }
 
     @Override
-    public final void T() {
+    public final void f() {
+        this.c.j3.O(false);
+        super.f();
     }
 
     @Override
-    public final void v() {
+    public final void t(defpackage.kg9 r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u44.t(kg9, int):void");
     }
 
     @Override
-    public final void w() {
-    }
-
-    @Override
-    public final void B(String str) {
-    }
-
-    @Override
-    public final void I(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void O(ppa ppaVar) {
-    }
-
-    @Override
-    public final void W(String str) {
-    }
-
-    @Override
-    public final void p(String str) {
-    }
-
-    @Override
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void u(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void P(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void U(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void y(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override
-    public final void q(CharSequence charSequence, String str, pw1 pw1Var) {
-    }
-
-    @Override
-    public final void A(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void o(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        ie ieVar;
+        t54 t54Var = this.J;
+        wie wieVar = t54Var.d2;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            ie ieVar2 = new ie((byte) 19, t54Var.getContext(), this);
+                            TextView textView = new TextView(t54Var.getContext());
+                            rh4.u(16.0f, 2131747782, 1, textView, null);
+                            int i2 = aje.xf;
+                            cke.X(textView, i2, wieVar);
+                            ieVar2.addView(textView, nqh.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
+                            ImageView imageView = new ImageView(t54Var.getContext());
+                            imageView.setScaleType(ImageView.ScaleType.CENTER);
+                            imageView.setImageResource(2131232139);
+                            cke.s(imageView, i2, wieVar, PorterDuff.Mode.MULTIPLY);
+                            ieVar2.addView(imageView, nqh.e(48, 48, 85));
+                            imageView.setOnClickListener(new g6(this, (byte) 5));
+                            ieVar2.setLayoutParams(new wf9(-1, -2));
+                            ieVar = ieVar2;
+                        } else {
+                            View view = new View(t54Var.getContext());
+                            view.setLayoutParams(new wf9(-1, nm.M(68.0f)));
+                            ieVar = view;
+                        }
+                    } else {
+                        ViewGroup.LayoutParams wf9Var = new wf9(-1, nm.M(79.0f));
+                        View view2 = this.c;
+                        view2.setLayoutParams(wf9Var);
+                        ieVar = view2;
+                    }
+                } else {
+                    ieVar = new vbb(t54Var.getContext(), true, false, t54Var.d2, t54Var.l2);
+                }
+            } else {
+                View view3 = new View(t54Var.getContext());
+                view3.setLayoutParams(new wf9(-1, t54Var.f1));
+                ieVar = view3;
+            }
+        } else {
+            ieVar = new d54(t54Var.getContext());
+        }
+        return new kg9(ieVar);
     }
 }

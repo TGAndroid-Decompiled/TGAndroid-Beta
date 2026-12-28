@@ -1,86 +1,78 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.WindowManager;
-import java.util.AbstractList;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
-public final class tq8 implements Runnable {
-    public final byte a;
-    public final PhotoViewer b;
-    public final zt8 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class tq8 extends od2 {
+    private final Path Ke;
+    public final Paint Le;
+    public final byte[] Me;
+    public final int Ne;
+    public final int Oe;
+    public final vq8 Pe;
 
-    public tq8(PhotoViewer photoViewer, zt8 zt8Var, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-        this.c = zt8Var;
+    public tq8(vq8 vq8Var, Context context, int i, wie wieVar, byte[] bArr, int i2, int i3) {
+        super(context, i, false, null, wieVar);
+        this.Pe = vq8Var;
+        this.Me = bArr;
+        this.Ne = i2;
+        this.Oe = i3;
+        this.Ke = new Path();
+        this.Le = new Paint(1);
     }
 
     @Override
-    public final void run() {
-        iza izaVar;
-        AbstractList abstractList;
-        AbstractList abstractList2;
-        byte b = this.a;
-        zt8 zt8Var = this.c;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                photoViewer.l0.setImageBitmap(null);
-                if (zt8Var != null && !an.S1() && (izaVar = zt8Var.m) != null) {
-                    izaVar.setImageBitmap(null);
-                }
-                try {
-                    if (photoViewer.k0.getParent() != null) {
-                        ((WindowManager) photoViewer.H.getSystemService("window")).removeView(photoViewer.k0);
-                        photoViewer.b1();
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                photoViewer.r4 = null;
-                photoViewer.i0.setLayerType(0, null);
-                photoViewer.p4 = (byte) 0;
-                photoViewer.I0();
-                photoViewer.d1(zt8Var);
-                MediaController.x().D0();
-                if (photoViewer.F7 && !photoViewer.G7 && (abstractList = photoViewer.j7) != null && !(abstractList instanceof d35)) {
-                    for (Object obj : abstractList) {
-                        if (obj instanceof t17) {
-                            ((t17) obj).g();
-                        }
-                    }
-                    return;
-                }
-                return;
-            default:
-                Drawable[] drawableArr3 = PhotoViewer.i9;
-                photoViewer.r4 = null;
-                ut8 ut8Var = photoViewer.i0;
-                if (ut8Var != null) {
-                    ut8Var.setLayerType(0, null);
-                    photoViewer.p4 = (byte) 0;
-                    photoViewer.d1(zt8Var);
-                    photoViewer.i0.setScaleX(1.0f);
-                    photoViewer.i0.setScaleY(1.0f);
-                    MediaController.x().D0();
-                    if (photoViewer.F7 && !photoViewer.G7 && (abstractList2 = photoViewer.j7) != null && !(abstractList2 instanceof d35)) {
-                        for (Object obj2 : abstractList2) {
-                            if (obj2 instanceof t17) {
-                                ((t17) obj2).g();
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void l1(Canvas canvas) {
+        this.Y4 = 0;
+        this.Z4 = this.W4.size() - 1;
+        this.a5 = (-nm.M(7.0f)) * this.Pe.H;
+        super.l1(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        canvas.save();
+        int c2 = c2(this.Me);
+        float b2 = b2(c2);
+        float a2 = a2(c2);
+        RectF rectF = nm.P;
+        rectF.set(getPollButtonsLeft(), b2, getPollButtonsRight(), a2);
+        float f2 = rectF.top;
+        float M = nm.M(3.0f);
+        vq8 vq8Var = this.Pe;
+        if (vq8Var.Z) {
+            f = -nm.M(3.0f);
+        } else {
+            f = 0.0f;
         }
+        rectF.top = nm.V1(M, f, vq8Var.H) + f2;
+        float f3 = rectF.bottom;
+        boolean z = vq8Var.Z;
+        float M2 = nm.M(3.0f);
+        if (!z) {
+            M2 = nm.V1(M2, 0.0f, vq8Var.H);
+        }
+        rectF.bottom = f3 + M2;
+        this.Ke.rewind();
+        this.Ke.addRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Le;
+        paint.setColor(0);
+        paint.setShadowLayer(nm.M(2.0f), 0.0f, nm.M(0.66f), aje.q1(vq8Var.H * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), paint);
+        canvas.clipPath(this.Ke);
+        f1(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.Ne, this.Oe);
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
     }
 }

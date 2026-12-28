@@ -1,20 +1,13 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public interface n95 {
-    void b();
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class n95 {
+    public final c a;
+    public final TL_wallet.walletTransaction b;
 
-    void c(h95 h95Var, o95 o95Var, long j);
-
-    void d(o95 o95Var);
-
-    void e(Executor executor, jj3 jj3Var);
-
-    void f(ta7 ta7Var);
-
-    void flush();
-
-    void g(l95 l95Var);
-
-    void release();
+    public n95(c cVar, TL_wallet.walletTransaction wallettransaction) {
+        this.a = cVar;
+        this.b = wallettransaction;
+    }
 }

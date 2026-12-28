@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class f2h {
-    public static boolean a(defpackage.kt7 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f2h.a(kt7):boolean");
+public final class f2h implements mz7 {
+    public static final f2h a = new Object();
+
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

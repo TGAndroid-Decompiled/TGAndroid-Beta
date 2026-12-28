@@ -1,327 +1,149 @@
 package defpackage;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedList;
-public final class vaf extends f6f {
-    public final LinkedList b;
-    public final kn8 c;
+import android.content.Context;
+import android.hardware.display.DisplayManager;
+import android.os.Build;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.Surface;
+public final class vaf {
+    public final wt6 a;
+    public final abf b;
+    public final short c;
     public boolean d;
-    public d6f e;
-    public boolean f;
+    public long g;
+    public boolean i;
+    public boolean l;
+    public boolean m;
+    public int e = 0;
+    public long f = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public float j = 1.0f;
+    public apb k = apb.a;
 
-    public vaf(z5f z5fVar) {
-        super("WritingThread", z5fVar, 2);
-        this.b = new LinkedList();
-        this.c = z5fVar.u;
+    public vaf(Context context, wt6 wt6Var, long j) {
+        this.a = wt6Var;
+        this.c = (int) j;
+        this.b = new abf(context);
     }
 
-    @Override
-    public final void a() {
-        try {
-            c();
-        } catch (Throwable th) {
-            a6f a6fVar = new a6f(39, "An uncaught throwable was detected in the writing thread: " + th.getMessage(), th);
-            mq4 mq4Var = this.a.d;
-            mq4Var.d(a6fVar);
-            ArrayList arrayList = (ArrayList) mq4Var.q();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                qf5 qf5Var = (qf5) obj;
-                try {
-                    try {
-                        qf5Var.getClass();
-                    } catch (Throwable unused) {
-                    }
-                } catch (Throwable unused2) {
-                    qf5Var.getClass();
-                }
-            }
-        }
-        synchronized (this) {
-            this.f = true;
-            notifyAll();
-        }
-        d();
+    public final int a(long r29, long r31, long r33, long r35, boolean r37, boolean r38, long r39, long r41, defpackage.h01 r43) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vaf.a(long, long, long, long, boolean, boolean, long, long, h01):int");
     }
 
-    public final void b() {
-        try {
-            this.a.i.flush();
-            synchronized (this) {
+    public final boolean b(boolean z) {
+        if (z && (this.e == 3 || (this.m && !this.l))) {
+            this.h = -9223372036854775807L;
+            return true;
+        } else if (this.h == -9223372036854775807L) {
+            return false;
+        } else {
+            this.k.getClass();
+            if (SystemClock.elapsedRealtime() < this.h) {
+                return true;
             }
-        } catch (IOException e) {
-            a6f a6fVar = new a6f(27, "Flushing frames to the server failed: " + e.getMessage(), e);
-            mq4 mq4Var = this.a.d;
-            mq4Var.d(a6fVar);
-            ArrayList arrayList = (ArrayList) mq4Var.q();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                qf5 qf5Var = (qf5) obj;
-                try {
-                    try {
-                        qf5Var.getClass();
-                    } catch (Throwable unused) {
-                        qf5Var.getClass();
-                    }
-                } catch (Throwable unused2) {
-                }
-            }
-            throw a6fVar;
+            this.h = -9223372036854775807L;
+            return false;
         }
     }
 
-    public final void c() {
-        boolean z;
-        z5f z5fVar = this.a;
-        synchronized (z5fVar.g) {
-            z5fVar.p = true;
-            z = z5fVar.o;
+    public final void c(boolean z) {
+        long j;
+        this.i = z;
+        long j2 = this.c;
+        if (j2 > 0) {
+            this.k.getClass();
+            j = SystemClock.elapsedRealtime() + j2;
+        } else {
+            j = -9223372036854775807L;
         }
-        z5fVar.a();
-        if (z) {
-            z5fVar.f();
-        }
-        while (true) {
-            int i = i();
-            if (i != 1) {
-                if (i == 3) {
-                    try {
-                        this.a.i.flush();
-                    } catch (IOException unused) {
-                    }
-                } else if (i != 2) {
-                    try {
-                        h(false);
-                    } catch (a6f unused2) {
-                    }
-                } else {
-                    continue;
-                }
-            }
-            try {
-                h(true);
-                return;
-            } catch (a6f unused3) {
-                return;
-            }
-        }
+        this.h = j;
     }
 
     public final void d() {
-        z5f z5fVar = this.a;
-        d6f d6fVar = this.e;
-        synchronized (z5fVar.g) {
-            z5fVar.r = true;
-            z5fVar.t = d6fVar;
-            if (!z5fVar.q) {
-                return;
-            }
-            z5fVar.d();
-        }
-    }
-
-    public final void e(d6f d6fVar) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        synchronized (this) {
-            if (this.f) {
-                return;
-            }
-            if (!this.d && this.e == null) {
-                int i = d6fVar.e;
-                if (8 <= i && i <= 15) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                if (!z3) {
-                    this.a.getClass();
-                }
-            }
-            int i2 = d6fVar.e;
-            if (i2 == 9 || i2 == 10) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                LinkedList linkedList = this.b;
-                Iterator it = linkedList.iterator();
-                int i3 = 0;
-                while (it.hasNext()) {
-                    int i4 = ((d6f) it.next()).e;
-                    if (i4 == 9 || i4 == 10) {
-                        z2 = true;
+        xaf xafVar;
+        this.d = true;
+        this.k.getClass();
+        this.g = t7f.X(SystemClock.elapsedRealtime());
+        abf abfVar = this.b;
+        abfVar.d = true;
+        abfVar.b();
+        if (!abfVar.b) {
+            DisplayManager displayManager = (DisplayManager) abfVar.a.getSystemService("display");
+            xaf xafVar2 = null;
+            if (displayManager != null) {
+                try {
+                    Choreographer choreographer = Choreographer.getInstance();
+                    if (Build.VERSION.SDK_INT >= 33) {
+                        xafVar = new zaf(choreographer, displayManager);
                     } else {
-                        z2 = false;
+                        xafVar = new xaf(choreographer, displayManager);
                     }
-                    if (!z2) {
-                        break;
-                    }
-                    i3++;
+                    xafVar2 = xafVar;
+                } catch (RuntimeException e) {
+                    cdg.h("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
                 }
-                linkedList.add(i3, d6fVar);
+            }
+            abfVar.c = xafVar2;
+            abfVar.b = true;
+        }
+        xaf xafVar3 = abfVar.c;
+        if (xafVar3 != null) {
+            xafVar3.a();
+        }
+        abfVar.c(false);
+    }
+
+    public final void e(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i == 2) {
+                    this.e = Math.min(this.e, 2);
+                } else {
+                    vce.a();
+                    return;
+                }
             } else {
-                this.b.addLast(d6fVar);
+                this.e = 0;
             }
-            notifyAll();
+        } else {
+            this.e = 1;
         }
+        this.b.b();
     }
 
-    public final void f() {
-        synchronized (this) {
-            this.d = true;
-            notifyAll();
+    public final void f(Surface surface) {
+        boolean z;
+        if (surface != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        this.l = z;
+        this.m = false;
+        abf abfVar = this.b;
+        if (abfVar.e != surface) {
+            abfVar.a();
+            abfVar.e = surface;
+            abfVar.c(true);
+        }
+        this.e = Math.min(this.e, 1);
     }
 
-    public final void g(d6f d6fVar) {
-        int i;
-        byte[] bArr;
-        byte[] bArr2;
-        kn8 kn8Var = this.c;
-        boolean z = true;
-        if (kn8Var != null && (((i = d6fVar.e) == 1 || i == 2) && d6fVar.a && !d6fVar.b && (bArr = d6fVar.g) != null && bArr.length != 0)) {
-            try {
-                bArr2 = kn8Var.b(bArr);
-            } catch (a6f unused) {
-                bArr2 = bArr;
-            }
-            if (bArr.length > bArr2.length) {
-                d6fVar.c(bArr2);
-                d6fVar.b = true;
-            }
+    public final void g(float f) {
+        boolean z;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
         }
-        ArrayList arrayList = (ArrayList) this.a.d.q();
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            qf5 qf5Var = (qf5) obj;
-            try {
-                try {
-                    qf5Var.getClass();
-                } catch (Throwable unused2) {
-                    qf5Var.getClass();
-                }
-            } catch (Throwable unused3) {
-            }
-        }
-        if (this.e != null) {
-            ArrayList arrayList2 = (ArrayList) this.a.d.q();
-            int size2 = arrayList2.size();
-            while (i2 < size2) {
-                Object obj2 = arrayList2.get(i2);
-                i2++;
-                qf5 qf5Var2 = (qf5) obj2;
-                try {
-                    try {
-                        qf5Var2.getClass();
-                    } catch (Throwable unused4) {
-                        qf5Var2.getClass();
-                    }
-                } catch (Throwable unused5) {
-                }
-            }
+        evh.f(z);
+        if (f == this.j) {
             return;
         }
-        int i4 = d6fVar.e;
-        if (i4 == 8) {
-            this.e = d6fVar;
-        }
-        if (i4 == 8) {
-            ai9 ai9Var = this.a.b;
-            synchronized (ai9Var) {
-                int i5 = ai9Var.b;
-                if (i5 != 4 && i5 != 5) {
-                    ai9Var.b = 4;
-                    if (ai9Var.c == 1) {
-                        ai9Var.c = 3;
-                    }
-                } else {
-                    z = false;
-                }
-            }
-            if (z) {
-                this.a.d.e();
-            }
-        }
-        try {
-            this.a.i.a(d6fVar);
-            ArrayList arrayList3 = (ArrayList) this.a.d.q();
-            int size3 = arrayList3.size();
-            while (i2 < size3) {
-                Object obj3 = arrayList3.get(i2);
-                i2++;
-                qf5 qf5Var3 = (qf5) obj3;
-                try {
-                    try {
-                        qf5Var3.getClass();
-                    } catch (Throwable unused6) {
-                        qf5Var3.getClass();
-                    }
-                } catch (Throwable unused7) {
-                }
-            }
-        } catch (IOException e) {
-            a6f a6fVar = new a6f(26, "An I/O error occurred when a frame was tried to be sent: " + e.getMessage(), e);
-            mq4 mq4Var = this.a.d;
-            mq4Var.d(a6fVar);
-            ArrayList arrayList4 = (ArrayList) mq4Var.q();
-            int size4 = arrayList4.size();
-            while (i2 < size4) {
-                Object obj4 = arrayList4.get(i2);
-                i2++;
-                qf5 qf5Var4 = (qf5) obj4;
-                try {
-                    try {
-                        qf5Var4.getClass();
-                    } catch (Throwable unused8) {
-                        qf5Var4.getClass();
-                    }
-                } catch (Throwable unused9) {
-                }
-            }
-            throw a6fVar;
-        }
-    }
-
-    public final void h(boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vaf.h(boolean):void");
-    }
-
-    public final int i() {
-        synchronized (this) {
-            if (this.d) {
-                return 1;
-            }
-            if (this.e != null) {
-                return 1;
-            }
-            if (this.b.size() == 0) {
-                try {
-                    wait();
-                } catch (InterruptedException unused) {
-                }
-            }
-            if (this.d) {
-                return 1;
-            }
-            if (this.b.size() == 0) {
-                return 2;
-            }
-            return 0;
-        }
+        this.j = f;
+        abf abfVar = this.b;
+        abfVar.h = f;
+        abfVar.c(false);
     }
 }

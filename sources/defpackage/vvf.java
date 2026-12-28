@@ -1,17 +1,27 @@
 package defpackage;
-public final class vvf implements t68 {
-    public static final vvf a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class vvf extends AnimatorListenerAdapter {
+    public final byte a;
+    public final wvf b;
+
+    public vvf(wvf wvfVar, byte b) {
+        this.a = b;
+        this.b = wvfVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wvf wvfVar = this.b;
+        switch (b) {
+            case 0:
+                wvfVar.H = null;
+                return;
+            default:
+                wvfVar.H = null;
+                return;
         }
-        throw new ClassCastException();
     }
 }

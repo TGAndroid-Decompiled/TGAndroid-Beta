@@ -1,30 +1,45 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class o3g {
-    protected int zza;
+import android.os.Looper;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.locks.ReentrantLock;
+public final class o3g implements fi0 {
+    public final WeakReference a;
+    public final mp b;
+    public final boolean c;
 
-    public final byte[] a() {
-        try {
-            ydg ydgVar = (ydg) this;
-            int e = ydgVar.e();
-            byte[] bArr = new byte[e];
-            y7g y7gVar = new y7g(e, bArr);
-            vmg a = dmg.c.a(ydgVar.getClass());
-            g9a g9aVar = y7gVar.a;
-            if (g9aVar == null) {
-                g9aVar = new g9a(y7gVar);
-            }
-            a.b(ydgVar, g9aVar);
-            if (e - y7gVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            zwd.h(qz6.n("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
-        }
+    public o3g(t3g t3gVar, mp mpVar, boolean z) {
+        this.a = new WeakReference(t3gVar);
+        this.b = mpVar;
+        this.c = z;
     }
 
-    public abstract int b(vmg vmgVar);
+    @Override
+    public final void a(vu2 vu2Var) {
+        boolean z;
+        t3g t3gVar = (t3g) this.a.get();
+        if (t3gVar == null) {
+            return;
+        }
+        ReentrantLock reentrantLock = t3gVar.b;
+        if (Looper.myLooper() == t3gVar.a.o.h) {
+            z = true;
+        } else {
+            z = false;
+        }
+        dvh.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", z);
+        reentrantLock.lock();
+        try {
+            if (t3gVar.j(0)) {
+                if (!vu2Var.d()) {
+                    t3gVar.c(vu2Var, this.b, this.c);
+                }
+                if (t3gVar.k()) {
+                    t3gVar.a();
+                }
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
 }

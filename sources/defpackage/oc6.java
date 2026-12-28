@@ -1,91 +1,67 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class oc6 implements qhe {
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class oc6 implements TextWatcher {
     public final byte a;
-    public final LaunchActivity b;
-    public final hc6 c;
-    public final Long d;
+    public final sc6 b;
 
-    public oc6(LaunchActivity launchActivity, hc6 hc6Var, Long l, byte b) {
+    public oc6(sc6 sc6Var, byte b) {
         this.a = b;
-        this.b = launchActivity;
-        this.c = hc6Var;
-        this.d = l;
+        this.b = sc6Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        Long l = this.d;
-        hc6 hc6Var = this.c;
-        LaunchActivity launchActivity = this.b;
-        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+        sc6 sc6Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.I1;
-                try {
-                    hc6Var.run();
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                }
-                e R = LaunchActivity.R();
-                if (storyItem == null) {
-                    x51 Y = x51.Y();
-                    if (Y != null) {
-                        sw2.v(null, 2131744056, Y, 2131624248, 36);
+                if (!sc6Var.R) {
+                    if (editable.toString().equals("0")) {
+                        sc6Var.J.setText("");
                         return;
                     }
-                    return;
-                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    x51 Y2 = x51.Y();
-                    if (Y2 != null) {
-                        sw2.v(null, 2131744056, Y2, 2131624247, 36);
+                    try {
+                        int parseInt = Integer.parseInt(editable.toString());
+                        if (parseInt > 100000) {
+                            sc6Var.k0();
+                            return;
+                        } else {
+                            sc6Var.j0(parseInt);
+                            return;
+                        }
+                    } catch (NumberFormatException unused) {
+                        sc6Var.k0();
                         return;
                     }
-                    return;
-                } else if (R != null) {
-                    storyItem.dialogId = l.longValue();
-                    ewb createOverlayStoryViewer = R.createOverlayStoryViewer();
-                    createOverlayStoryViewer.z();
-                    createOverlayStoryViewer.J(launchActivity, storyItem, null);
-                    return;
-                } else {
-                    return;
                 }
+                return;
             default:
-                String str2 = LaunchActivity.I1;
-                try {
-                    hc6Var.run();
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                }
-                e R2 = LaunchActivity.R();
-                if (storyItem == null) {
-                    x51 Y3 = x51.Y();
-                    if (Y3 != null) {
-                        sw2.v(null, 2131744056, Y3, 2131624248, 36);
-                        return;
-                    }
-                    return;
-                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    x51 Y4 = x51.Y();
-                    if (Y4 != null) {
-                        sw2.v(null, 2131744056, Y4, 2131624247, 36);
-                        return;
-                    }
-                    return;
-                } else if (R2 != null) {
-                    storyItem.dialogId = l.longValue();
-                    ewb createOverlayStoryViewer2 = R2.createOverlayStoryViewer();
-                    createOverlayStoryViewer2.z();
-                    createOverlayStoryViewer2.J(launchActivity, storyItem, null);
-                    return;
-                } else {
-                    return;
-                }
+                nz3.l(editable, sc6Var.O.getPaint().getFontMetricsInt(), false);
+                return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

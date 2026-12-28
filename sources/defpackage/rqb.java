@@ -1,48 +1,35 @@
 package defpackage;
-public final class rqb implements Runnable {
-    public final byte a;
-    public final jrb b;
-    public final t63 c;
 
-    public rqb(jrb jrbVar, t63 t63Var, byte b) {
-        this.a = b;
-        this.b = jrbVar;
-        this.c = t63Var;
-    }
-
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class rqb extends pqb {
     @Override
-    public final void run() {
-        Runnable runnable;
-        byte b = this.a;
-        t63 t63Var = this.c;
-        jrb jrbVar = this.b;
-        switch (b) {
-            case 0:
-                if (!jrbVar.i) {
-                    jrbVar.f = t63Var;
-                    jrbVar.a();
-                    Runnable runnable2 = jrbVar.e;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (t63Var != null) {
-                    jrb.M = jrbVar.b;
-                    jrb.N = t63Var;
-                }
-                if (!jrbVar.i) {
-                    jrbVar.f = t63Var;
-                    if (t63Var != null && (runnable = jrbVar.e) != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-769);
+        this.flags = readInt32;
+        this.has_preview_medias = TLObject.hasFlag(readInt32, 64);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.user_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.description = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.description_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.menu_button = jrb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.privacy_policy_url = inputSerializedData.readString(z);
         }
     }
 }

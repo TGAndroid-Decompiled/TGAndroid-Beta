@@ -1,51 +1,18 @@
 package defpackage;
+public final class bu2 extends xt2 {
+    public float d;
 
-import android.hardware.GeomagneticField;
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.location.Location;
-public final class bu2 implements SensorEventListener {
-    public float H;
-    public boolean I;
-    public float J;
-    public boolean K;
-    public long L;
-    public final fp6 a;
-    public SensorManager b;
-    public Sensor c;
-    public Sensor d;
-    public Sensor e;
-    public boolean f;
-    public final float[] h = new float[9];
-    public final float[] n = new float[9];
-    public final float[] r = new float[4];
-    public final float[] s = new float[3];
-    public final float[] w = new float[3];
-    public boolean x;
-    public float y;
-
-    public bu2(fp6 fp6Var) {
-        this.a = fp6Var;
-    }
-
-    public final void a(Location location) {
-        if (location == null) {
-            return;
+    public final cu2 u(bl2 bl2Var) {
+        boolean z;
+        float f = this.d;
+        if (f >= -3.4028235E38f && f <= Float.MAX_VALUE) {
+            z = true;
+        } else {
+            z = false;
         }
-        try {
-            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bu2.onSensorChanged(android.hardware.SensorEvent):void");
-    }
-
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+        r(z, Float.valueOf(f));
+        cu2 cu2Var = new cu2(s(), this.a, this.d);
+        q(bl2Var, cu2Var);
+        return cu2Var;
     }
 }

@@ -1,33 +1,17 @@
 package defpackage;
-public final class m8h {
-    public final kpg a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+public final class m8h implements mz7 {
+    public static final m8h a = new Object();
 
-    public m8h(kpg kpgVar, String str, Object[] objArr) {
-        this.a = kpgVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
-            }
-        }
+        throw new ClassCastException();
     }
 }

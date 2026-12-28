@@ -1,43 +1,49 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
-public final class rve extends wn6 {
-    public final Paint M;
-    public final tve N;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.TimeUnit;
+public final class rve extends BroadcastReceiver {
+    public sve a;
+    public final sve b;
 
-    public rve(tve tveVar, krd krdVar) {
-        super(krdVar);
-        this.N = tveVar;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+    public rve(sve sveVar, sve sveVar2) {
+        this.b = sveVar;
+        this.a = sveVar2;
     }
 
-    @Override
-    public final void b(Canvas canvas, Path path) {
-        super.b(canvas, path);
-        tve tveVar = this.N;
-        RectF rectF = tveVar.f;
-        if (tveVar.o0 != null) {
-            canvas.saveLayer(rectF, null);
-            tveVar.o0.c((tveVar.getWidth() - tveVar.o0.j()) / 2.0f, (rectF.bottom - an.M(7.0f)) - tveVar.o0.h(), 1.0f, -1, canvas);
-            Shader shader = this.x.getShader();
-            Paint paint = this.M;
-            paint.setShader(shader);
-            canvas.drawRect(rectF, paint);
-            canvas.restore();
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
         }
+        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
     }
 
     @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.N.a.invalidate();
+    public final synchronized void onReceive(Context context, Intent intent) {
+        boolean z;
+        sve sveVar = this.a;
+        if (sveVar == null) {
+            return;
+        }
+        if (!sveVar.d()) {
+            return;
+        }
+        if (!Log.isLoggable("FirebaseMessaging", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3))) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+        }
+        sve sveVar2 = this.a;
+        sveVar2.d.e.schedule(sveVar2, 0L, TimeUnit.SECONDS);
+        context.unregisterReceiver(this);
+        this.a = null;
     }
 }

@@ -1,17 +1,56 @@
 package defpackage;
-public final class m7g implements t68 {
-    public static final m7g a = new Object();
+
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class m7g {
+    public static final el6 a = new el6("MetadataUtils", null);
+    public static final String[] b;
+    public static final String c;
 
     static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
+        b = strArr;
+        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public static java.util.Calendar a(java.lang.String r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m7g.a(java.lang.String):java.util.Calendar");
+    }
+
+    public static JSONArray b(ArrayList arrayList) {
+        arrayList.getClass();
+        JSONArray jSONArray = new JSONArray();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            avf avfVar = (avf) obj;
+            avfVar.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", avfVar.b.toString());
+                jSONObject.put("width", avfVar.c);
+                jSONObject.put("height", avfVar.d);
+            } catch (JSONException unused) {
+            }
+            jSONArray.put(jSONObject);
         }
-        throw new ClassCastException();
+        return jSONArray;
+    }
+
+    public static void c(ArrayList arrayList, JSONArray jSONArray) {
+        try {
+            arrayList.clear();
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    arrayList.add(new avf(jSONArray.getJSONObject(i)));
+                } catch (IllegalArgumentException unused) {
+                }
+            }
+        } catch (JSONException unused2) {
+        }
     }
 }

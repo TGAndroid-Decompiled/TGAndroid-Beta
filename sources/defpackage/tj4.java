@@ -1,56 +1,113 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLRPC;
-public final class tj4 implements Runnable {
-    public final hk4 a;
-    public final rj4[] b;
-    public final TLRPC.Document c;
-    public final oz5 d;
-    public final Object e;
-    public final int f;
-    public final sj4 h;
-    public final long n;
-    public final boolean r;
-    public final int s;
-    public final CountDownLatch w;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class tj4 extends bk4 {
+    public final uj4 I;
 
-    public tj4(hk4 hk4Var, rj4[] rj4VarArr, TLRPC.Document document, oz5 oz5Var, Object obj, int i, sj4 sj4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
-        this.a = hk4Var;
-        this.b = rj4VarArr;
-        this.c = document;
-        this.d = oz5Var;
-        this.e = obj;
-        this.f = i;
-        this.h = sj4Var;
-        this.n = j;
-        this.r = z;
-        this.s = i2;
-        this.w = countDownLatch;
+    public tj4(uj4 uj4Var, Context context, int i, int i2) {
+        super(context, null, i, i2);
+        this.I = uj4Var;
     }
 
     @Override
-    public final void run() {
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
-        long j;
-        TLRPC.Document document = this.c;
-        oz5 oz5Var = this.d;
-        String str = null;
-        if (document == null && oz5Var != null) {
-            tL_fileLocationToBeDeprecated = oz5Var.f;
-        } else {
-            tL_fileLocationToBeDeprecated = null;
+    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
+        vj4 vj4Var = this.I.d;
+        vj4Var.T1.remove(tL_exportedChatlistInvite);
+        vj4Var.X0();
+        vj4Var.Y0(true);
+    }
+
+    @Override
+    public final void c() {
+        g16 I = g16.I(this.I.d.c, null, this);
+        I.b(2131232118, ki6.M0(2131751685, null), new Runnable(this) {
+            public final tj4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                tj4 tj4Var = this.b;
+                switch (b) {
+                    case 0:
+                        String str = tj4Var.y;
+                        if (str != null && nm.g(str)) {
+                            new u41(tj4Var.I.d.U1, null).k(false).j();
+                            return;
+                        }
+                        return;
+                    case 1:
+                        tj4Var.d();
+                        return;
+                    default:
+                        tj4Var.a();
+                        return;
+                }
+            }
+        }, false);
+        I.b(2131232335, ki6.M0(2131750352, null), new Runnable(this) {
+            public final tj4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                tj4 tj4Var = this.b;
+                switch (b) {
+                    case 0:
+                        String str = tj4Var.y;
+                        if (str != null && nm.g(str)) {
+                            new u41(tj4Var.I.d.U1, null).k(false).j();
+                            return;
+                        }
+                        return;
+                    case 1:
+                        tj4Var.d();
+                        return;
+                    default:
+                        tj4Var.a();
+                        return;
+                }
+            }
+        }, false);
+        I.b(2131232123, ki6.M0(2131751457, null), new Runnable(this) {
+            public final tj4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                tj4 tj4Var = this.b;
+                switch (b) {
+                    case 0:
+                        String str = tj4Var.y;
+                        if (str != null && nm.g(str)) {
+                            new u41(tj4Var.I.d.U1, null).k(false).j();
+                            return;
+                        }
+                        return;
+                    case 1:
+                        tj4Var.d();
+                        return;
+                    default:
+                        tj4Var.a();
+                        return;
+                }
+            }
+        }, true);
+        if (ki6.a0) {
+            I.i = (byte) 3;
         }
-        if (document == null && oz5Var != null) {
-            str = "mp4";
-        }
-        String str2 = str;
-        if (document == null && oz5Var != null) {
-            j = oz5Var.r;
-        } else {
-            j = 0;
-        }
-        this.b[0] = this.a.b0(document, null, null, tL_fileLocationToBeDeprecated, oz5Var, this.e, str2, j, this.f, this.h, this.n, this.r, this.s);
-        this.w.countDown();
+        I.c0();
     }
 }

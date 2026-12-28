@@ -1,31 +1,27 @@
 package defpackage;
+public final class nx9 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public final char d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
 
-import android.animation.ValueAnimator;
-public final class nx9 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ey9 b;
-
-    public nx9(ey9 ey9Var, byte b) {
-        this.a = b;
-        this.b = ey9Var;
+    public nx9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+        this.d = (int) j3;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ey9 ey9Var = this.b;
-        switch (b) {
-            case 0:
-                ey9Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ey9Var.I0();
-                ey9Var.T.setTranslationX(an.Y1(ey9Var.M, ey9Var.K[0] - ey9Var.L[0], 0));
-                ey9Var.T.setTranslationY(an.Y1(ey9Var.M, ey9Var.K[1] - ey9Var.L[1], 0));
-                ey9Var.S.invalidate();
-                return;
-            default:
-                ey9Var.U0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ey9Var.k0();
-                return;
+    public final boolean a() {
+        if (this.a == 3 && !this.f) {
+            return true;
         }
+        return false;
     }
 }

@@ -1,15 +1,19 @@
 package defpackage;
-public final class c94 implements qhe {
-    public final byte a;
-    public final d94 b;
+public final class c94 {
+    public final long a;
+    public final long b;
 
-    public c94(d94 d94Var, byte b) {
-        this.a = b;
-        this.b = d94Var;
+    public c94(long j, long j2) {
+        if (j2 == 0) {
+            this.a = 0L;
+            this.b = 1L;
+            return;
+        }
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void a(java.lang.Object r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c94.a(java.lang.Object):void");
+    public final String toString() {
+        return this.a + "/" + this.b;
     }
 }

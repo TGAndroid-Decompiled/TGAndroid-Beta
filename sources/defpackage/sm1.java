@@ -1,69 +1,82 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class sm1 extends zx5 implements rm1 {
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final zx5[] g;
+import android.app.Activity;
+import android.net.Uri;
+import android.text.TextUtils;
+public final class sm1 implements Runnable {
+    public final byte a;
+    public final yv1 b;
+    public final String c;
 
-    public sm1(String str, int i, int i2, long j, long j2, zx5[] zx5VarArr) {
-        super("CHAP");
-        boolean z;
-        String str2;
-        if (i <= i2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        this.b = str;
-        this.c = i;
-        this.d = i2;
-        int length = zx5VarArr.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 < length) {
-                zx5 zx5Var = zx5VarArr[i3];
-                if (zx5Var instanceof yod) {
-                    yod yodVar = (yod) zx5Var;
-                    t06 t06Var = yodVar.c;
-                    if (yodVar.a.equals("TIT2") && !t06Var.isEmpty()) {
-                        str2 = (String) t06Var.get(0);
-                        break;
-                    }
-                }
-                i3++;
-            } else {
-                str2 = null;
-                break;
-            }
-        }
-        if (str2 != null) {
-            new sb6(null, str2);
-        }
-        this.e = j;
-        this.f = j2;
-        this.g = zx5VarArr;
+    public sm1(yv1 yv1Var, String str, byte b) {
+        this.a = b;
+        this.b = yv1Var;
+        this.c = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && sm1.class == obj.getClass()) {
-                sm1 sm1Var = (sm1) obj;
-                if (this.c == sm1Var.c && this.d == sm1Var.d && this.e == sm1Var.e && this.f == sm1Var.f && this.b.equals(sm1Var.b) && Arrays.equals(this.g, sm1Var.g)) {
-                    return true;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                yv1 yv1Var = this.b;
+                String str = this.c;
+                yv1Var.getClass();
+                if (str != null && str.length() != 0) {
+                    yv1Var.getMessagesController().T4(yv1Var.f, str);
+                    return;
+                } else {
+                    yv1Var.getSendMessagesHelper().q0(tfa.c("/start", yv1Var.q6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    return;
                 }
-                return false;
-            }
-            return false;
+            case 1:
+                this.b.Ma(this.c);
+                return;
+            case 2:
+                this.b.g9(this.c);
+                return;
+            case 3:
+                this.b.Da(this.c, false);
+                return;
+            case 4:
+                yv1 yv1Var2 = this.b;
+                String str2 = this.c;
+                yv1Var2.getClass();
+                yv1Var2.presentFragment(new nrf(str2));
+                return;
+            case 5:
+                yv1 yv1Var3 = this.b;
+                String str3 = this.c;
+                String str4 = (String) yv1Var3.getMessagesController().r4.W1.g;
+                if (TextUtils.isEmpty(str4)) {
+                    str4 = "https://tonviewer.com/";
+                } else if (!str4.endsWith("/")) {
+                    str4 = str4.concat("/");
+                }
+                Activity parentActivity = yv1Var3.getParentActivity();
+                e21.w(parentActivity, str4 + Uri.encode(str3), false);
+                return;
+            case 6:
+                e21.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                return;
+            case 7:
+                yv1 yv1Var4 = this.b;
+                nm.g(this.c);
+                u41.b0(yv1Var4).i(ki6.M0(2131746860, null)).j();
+                return;
+            case 8:
+                this.b.h9(this.c);
+                return;
+            case 9:
+                e21.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                return;
+            case 10:
+                yv1 yv1Var5 = this.b;
+                nm.g(this.c);
+                u41.b0(yv1Var5).i(ki6.M0(2131746860, null)).j();
+                return;
+            default:
+                e21.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
     }
 }

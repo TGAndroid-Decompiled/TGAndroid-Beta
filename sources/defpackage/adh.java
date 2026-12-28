@@ -1,21 +1,17 @@
 package defpackage;
+public final class adh implements mz7 {
+    public static final adh a = new Object();
 
-import java.util.Iterator;
-import java.util.Map;
-public abstract class adh {
-    public static final void a(StringBuilder sb, Iterator it, qff qffVar) {
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            sb.append(qff.a(entry.getKey()));
-            sb.append(" : ");
-            sb.append(qff.a(entry.getValue()));
-            while (it.hasNext()) {
-                sb.append(",\n  ");
-                Map.Entry entry2 = (Map.Entry) it.next();
-                sb.append(qff.a(entry2.getKey()));
-                sb.append(" : ");
-                sb.append(qff.a(entry2.getValue()));
-            }
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

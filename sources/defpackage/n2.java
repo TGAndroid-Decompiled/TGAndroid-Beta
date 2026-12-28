@@ -1,3 +1,3 @@
 package defpackage;
-public final class n2 extends hxf {
+public final class n2 extends tng {
 }

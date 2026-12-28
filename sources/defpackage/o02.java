@@ -1,30 +1,26 @@
 package defpackage;
+public interface o02 {
+    zua I();
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class o02 implements co9 {
-    public final ChatActivityEnterView a;
+    boolean Q();
 
-    public o02(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
-    }
+    long S();
 
-    @Override
-    public final void e(int i, View view) {
-        if (view instanceof wr0) {
-            String command = ((wr0) view).getCommand();
-            if (!TextUtils.isEmpty(command)) {
-                ChatActivityEnterView chatActivityEnterView = this.a;
-                if (chatActivityEnterView.d()) {
-                    dl.I(chatActivityEnterView.G3, chatActivityEnterView.I3, new a31(this, command, (byte) 21), chatActivityEnterView.N4);
-                    return;
-                }
-                rx1 rx1Var = chatActivityEnterView.H3;
-                if (rx1Var == null || !rx1Var.x5(view)) {
-                    dl.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new pw1(this, command, (byte) 2));
-                }
-            }
-        }
-    }
+    long a();
+
+    long b();
+
+    tub e();
+
+    ne2 getGroupCall();
+
+    qzc i();
+
+    void l(int i, int i2, boolean z, int i3, boolean z2, int i4);
+
+    boolean q();
+
+    u92 s();
+
+    void u();
 }

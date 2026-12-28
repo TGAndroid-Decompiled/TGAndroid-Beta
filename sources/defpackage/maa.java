@@ -1,19 +1,14 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.Surface;
-public interface maa {
-    Surface a();
+import android.view.View;
+public final class maa implements d8f {
+    public final boolean a;
 
-    te3 b();
-
-    int d();
-
-    int e(Bitmap bitmap, by2 by2Var);
-
-    void f();
-
-    boolean g();
-
-    boolean h(long j);
+    @Override
+    public final void a(Object obj) {
+        View view = (View) obj;
+        if (view instanceof hba) {
+            ((hba) view).g(this.a, true);
+        }
+    }
 }

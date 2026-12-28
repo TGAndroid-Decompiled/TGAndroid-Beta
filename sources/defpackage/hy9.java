@@ -1,10 +1,18 @@
 package defpackage;
-public final class hy9 {
-    public final gy9[] a;
-    public final fy9 b;
 
-    public hy9(gy9[] gy9VarArr, fy9 fy9Var) {
-        this.a = gy9VarArr;
-        this.b = fy9Var;
+import org.telegram.messenger.voip.NativeInstance;
+public final class hy9 implements Runnable {
+    public final byte a;
+    public final NativeInstance b;
+
+    public hy9(NativeInstance nativeInstance, byte b) {
+        this.a = b;
+        this.b = nativeInstance;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        this.b.stopGroup();
     }
 }

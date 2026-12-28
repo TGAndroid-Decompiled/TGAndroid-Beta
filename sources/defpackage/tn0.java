@@ -1,125 +1,138 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.os.Build;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import javax.microedition.khronos.egl.EGLContext;
 public final class tn0 {
-    public kv3 a;
-    public final boolean b;
-    public final View c;
-    public final ya1 d;
-    public Bitmap[] e;
-    public Bitmap[] f;
-    public Bitmap[] g;
-    public Canvas[] h;
-    public Canvas[] i;
-    public Canvas[] j;
-    public boolean k;
-    public float m;
-    public boolean n;
-    public boolean o;
-    public int q;
-    public int r;
-    public int s;
-    public boolean t;
-    public float u;
-    public final Paint x;
-    public final krd y;
-    public boolean l = true;
-    public boolean p = true;
-    public sn0 v = new sn0(this);
-    public final Paint w = new Paint(2);
+    public boolean a;
+    public final View b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final Object f;
+    public EGLContext g;
+    public final Object h;
+    public int i;
+    public kjb j;
+    public Object k;
+    public Object l;
+    public yn0 m;
+    public final ek0 n;
+    public Bitmap o;
+    public int p;
 
-    public tn0(View view, ya1 ya1Var, krd krdVar) {
-        Paint paint = new Paint();
-        this.x = paint;
-        this.b = true;
-        this.c = view;
-        this.d = ya1Var;
-        this.y = krdVar;
-        paint.setColor(-16777216);
+    public tn0(View view) {
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new Object();
+        this.h = new Object();
+        this.n = new ek0(0, new qz(this, (byte) 16));
+        this.p = 0;
+        this.b = view;
+        if (view.isAttachedToWindow()) {
+            arrayList.clear();
+            for (View view2 = view; view2 != null; view2 = (View) view2.getParent()) {
+                arrayList.add(0, view2);
+                if (!(view2.getParent() instanceof View)) {
+                    break;
+                }
+            }
+        }
+        view.addOnAttachStateChangeListener(new ge(this, (byte) 3));
     }
 
-    public final void a() {
-        Bitmap[] bitmapArr = this.g;
-        if (bitmapArr == null) {
-            bitmapArr = new Bitmap[2];
-            this.g = bitmapArr;
-            this.h = new Canvas[2];
-        }
-        if (this.e == null) {
-            this.e = new Bitmap[2];
-            this.j = new Canvas[2];
-        }
-        this.v.a = true;
-        this.v = new sn0(this);
-        for (int i = 0; i < 2; i++) {
-            ya1 ya1Var = this.d;
-            int measuredHeight = ya1Var.getMeasuredHeight();
-            int measuredWidth = ya1Var.getMeasuredWidth();
-            int M = an.M(200.0f) + an.m;
-            this.s = M;
-            if (i != 0) {
-                M = measuredHeight;
-            }
-            Bitmap bitmap = bitmapArr[i];
-            if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != ya1Var.getMeasuredWidth()) {
-                kv3 kv3Var = this.a;
-                if (kv3Var != null) {
-                    kv3Var.cleanupQueue();
-                }
-                Bitmap[] bitmapArr2 = this.e;
-                int i2 = (int) (measuredWidth / 15.0f);
-                Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
-                krd krdVar = this.y;
-                if (i == 1) {
-                    this.e[i].eraseColor(ord.u0(ord.X5, krdVar));
-                }
-                this.j[i] = new Canvas(this.e[i]);
-                if (i == 0) {
-                    measuredHeight = this.s;
-                }
-                this.g[i] = Bitmap.createBitmap(i2, (int) (measuredHeight / 15.0f), config);
-                this.h[i] = new Canvas(this.g[i]);
-                this.h[i].scale(this.g[i].getWidth() / this.e[i].getWidth(), this.g[i].getHeight() / this.e[i].getHeight());
-                this.j[i].save();
-                this.j[i].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
-                View view = this.c;
-                Drawable background = view.getBackground();
-                if (background == null) {
-                    if (krdVar instanceof px1) {
-                        background = ((px1) krdVar).m();
-                    } else {
-                        background = ord.r0();
-                    }
-                }
-                view.setTag(67108867, Integer.valueOf(i));
-                if (i == 0) {
-                    this.j[i].translate(0.0f, -this.u);
-                    view.draw(this.j[i]);
-                }
-                if (i == 1) {
-                    Rect bounds = background.getBounds();
-                    background.setBounds(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                    background.draw(this.j[i]);
-                    background.setBounds(bounds);
-                    view.draw(this.j[i]);
-                }
-                view.setTag(67108867, null);
-                this.j[i].restore();
-                Utilities.stackBlurBitmap(this.e[i], 15);
-                Paint paint = this.w;
-                paint.setAlpha(255);
-                if (i == 1) {
-                    this.g[i].eraseColor(ord.u0(ord.X5, krdVar));
-                }
-                this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
+    public final void a(EGLContext eGLContext) {
+        synchronized (this.f) {
+            if (this.g == null) {
+                this.g = eGLContext;
             }
         }
+    }
+
+    public final Bitmap b() {
+        Bitmap bitmap;
+        yn0 yn0Var = this.m;
+        if (yn0Var == null) {
+            return this.o;
+        }
+        synchronized (yn0Var.n) {
+            if (!yn0Var.q) {
+                bitmap = null;
+            } else {
+                bitmap = yn0Var.p;
+            }
+        }
+        if (bitmap == null) {
+            return this.o;
+        }
+        return bitmap;
+    }
+
+    public final boolean c() {
+        if (this.l != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void d() {
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ((xn0) obj).b.invalidate();
+        }
+        ArrayList arrayList2 = this.e;
+        int size2 = arrayList2.size();
+        while (i < size2) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            ((Runnable) obj2).run();
+        }
+    }
+
+    public final void e() {
+        yn0 yn0Var = this.m;
+        if (yn0Var != null) {
+            synchronized (yn0Var.n) {
+                yn0Var.q = false;
+            }
+        }
+    }
+
+    public final void f(Bitmap bitmap, boolean z) {
+        int i = this.p;
+        this.p = i + 1;
+        this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
+    }
+
+    public final void g(kjb kjbVar, Object obj) {
+        this.j = kjbVar;
+        this.k = obj;
+        this.i = -14737633;
+        if (obj != null && Build.VERSION.SDK_INT >= 31) {
+            RenderNode renderNode = (RenderNode) obj;
+            RenderNode renderNode2 = new RenderNode("blurRenderNode");
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(nm.M(35.0f), nm.M(35.0f), Shader.TileMode.CLAMP));
+            renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
+            RecordingCanvas beginRecording = renderNode2.beginRecording();
+            beginRecording.drawColor(-14737633);
+            beginRecording.drawRenderNode(renderNode);
+            renderNode2.endRecording();
+            this.l = renderNode2;
+            return;
+        }
+        this.l = null;
     }
 }

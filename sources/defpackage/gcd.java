@@ -2,44 +2,31 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gcd extends TLMethod {
+public final class gcd extends ecd {
     private int flags;
-    public TLRPC.InputPeer peer;
-    public TLRPC.InputPeer saved_peer_id;
-    public int top_msg_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
-    }
+    public int next_offset;
 
     @Override
     public final String getName() {
-        return "messages.unpinAllMessages";
+        return "messages.foundStickersNotModified";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.next_offset = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(103667527);
-        int i = this.flags;
-        if (this.saved_peer_id != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 2, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1611711796);
+        outputSerializedData.writeInt32(this.flags);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.next_offset);
         }
     }
 }

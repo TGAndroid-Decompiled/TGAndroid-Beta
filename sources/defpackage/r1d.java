@@ -2,30 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class r1d extends TLMethod {
-    private int flags;
-    public TLRPC.InputPeer id;
-    public boolean my_stories_from;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class r1d extends TLObject {
+    public static final int a = 0;
+    public TLRPC.Document document;
+    public int version;
 
     @Override
     public final String getName() {
-        return "contacts.unblock";
+        return "voipModel";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1252994264);
-        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(389459662);
+        this.document.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.version);
     }
 }

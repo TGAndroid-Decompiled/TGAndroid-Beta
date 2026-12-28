@@ -2,27 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class yxc extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public String username;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class yxc extends zsc {
+    public r5d sent_code;
 
     @Override
     public final String getName() {
-        return "channels.checkUsername";
+        return "updateSentPhoneCode";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.sent_code = r5d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(283557164);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeInt32(1347068303);
+        this.sent_code.serializeToStream(outputSerializedData);
     }
 }

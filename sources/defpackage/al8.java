@@ -1,45 +1,25 @@
 package defpackage;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-public final class al8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+import android.graphics.Paint;
+import android.text.style.LineHeightSpan;
+public final class al8 implements LineHeightSpan {
     public final byte a;
-    public final PeerConnection b;
-    public final MediaStream c;
 
-    public al8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+    public al8(byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = mediaStream;
     }
 
     @Override
-    public final Object call() {
-        Boolean lambda$addStream$17;
-        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
-        return lambda$addStream$17;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        MediaStream mediaStream = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
             case 0:
-                peerConnection.lambda$removeStream$19(mediaStream);
+                fontMetricsInt.descent = nm.M(4.0f) + fontMetricsInt.descent;
+                fontMetricsInt.ascent = fontMetricsInt.ascent;
                 return;
             default:
-                peerConnection.lambda$dispose$47(mediaStream);
+                fontMetricsInt.ascent -= nm.M(2.0f);
+                fontMetricsInt.top -= nm.M(2.0f);
                 return;
         }
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$addStream$16;
-        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
-        return lambda$addStream$16;
     }
 }

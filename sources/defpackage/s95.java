@@ -1,58 +1,40 @@
 package defpackage;
+public final class s95 implements Runnable {
+    public final byte a;
+    public final w7f b;
+    public final Exception c;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class s95 implements wa5, fa5 {
-    public final int a;
-    public final t95 b;
-
-    public s95(t95 t95Var, int i) {
-        this.b = t95Var;
-        this.a = i;
+    public s95(w7f w7fVar, Exception exc, byte b) {
+        this.a = b;
+        this.b = w7fVar;
+        this.c = exc;
     }
 
     @Override
-    public final int a() {
-        boolean e = kl4.e(this.a);
-        t95 t95Var = this.b;
-        if (e) {
-            return t95Var.s;
+    public final void run() {
+        byte b = this.a;
+        String str = "NULL_ERROR";
+        Exception exc = this.c;
+        w7f w7fVar = this.b;
+        switch (b) {
+            case 0:
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
+                }
+                w7fVar.a(null, str);
+                return;
+            case 1:
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
+                }
+                w7fVar.a(null, str);
+                return;
+            case 2:
+                w7fVar.a(null, exc.getMessage());
+                return;
+            default:
+                w7fVar.a(null, exc.getMessage());
+                return;
         }
-        return t95Var.q;
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        this.b.b(this.a, canvas, rectF, i, f, f2);
-    }
-
-    @Override
-    public final int f() {
-        boolean e = kl4.e(this.a);
-        t95 t95Var = this.b;
-        if (e) {
-            return t95Var.n;
-        }
-        return t95Var.m;
-    }
-
-    @Override
-    public final int g() {
-        boolean e = kl4.e(this.a);
-        t95 t95Var = this.b;
-        if (e) {
-            return t95Var.r;
-        }
-        return t95Var.p;
-    }
-
-    @Override
-    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
-        this.b.c(f, f2, f3, f4, this.a, canvas);
-    }
-
-    @Override
-    public final boolean i() {
-        return true;
     }
 }

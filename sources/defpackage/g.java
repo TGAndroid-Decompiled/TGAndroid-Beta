@@ -1,8 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_aicompose;
-public final class g implements qhe {
+public final class g implements d8f {
     public final byte a;
     public final a1 b;
 
@@ -19,43 +18,43 @@ public final class g implements qhe {
         a1 a1Var = this.b;
         switch (b) {
             case 0:
-                TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+                lpb lpbVar = (lpb) obj;
                 z0 z0Var = a1Var.t2;
-                ns5 ns5Var = a1Var.x2;
-                if (ns5Var != null) {
-                    ns5Var.f(true);
+                ym5 ym5Var = a1Var.x2;
+                if (ym5Var != null) {
+                    ym5Var.f(true);
                 }
-                if (aiComposeTone instanceof t0) {
-                    z0Var.d(aiComposeTone, true);
+                if (lpbVar instanceof t0) {
+                    z0Var.d(lpbVar, true);
                     a1Var.P2.O(true);
-                    an.i3(new a(a1Var, (byte) 3), 150L);
+                    nm.i3(new a(a1Var, (byte) 3), 150L);
                     return;
-                } else if (aiComposeTone == null) {
+                } else if (lpbVar == null) {
                     ArrayList arrayList = a1Var.q2.b;
                     int i2 = 0;
                     while (i < arrayList.size()) {
-                        if (arrayList.get(i) instanceof TL_aicompose.TL_aiComposeTone) {
+                        if (arrayList.get(i) instanceof npb) {
                             i2++;
                         }
                         i++;
                     }
                     int i3 = i2 + 1;
-                    boolean p = mfe.h(a1Var.a).p();
+                    boolean p = b6f.h(a1Var.a).p();
                     int i4 = a1Var.a;
                     if (p) {
-                        f = kq7.w1(i4).r4.l0.f();
+                        f = gj7.w1(i4).r4.k0.f();
                     } else {
-                        f = kq7.w1(i4).r4.k0.f();
+                        f = gj7.w1(i4).r4.j0.f();
                     }
                     if (i3 > f) {
-                        a1.n1(new x51(a1Var.C2, a1Var.K0), a1Var.a);
+                        a1.n1(new u41(a1Var.C2, a1Var.K0), a1Var.a);
                         return;
                     }
                     r0 r0Var = new r0(a1Var.getContext(), a1Var.K0);
                     r0Var.e2 = new g(a1Var, (byte) 1);
                     r0Var.show();
                     return;
-                } else if (z0Var.getSelectedTone() == aiComposeTone) {
+                } else if (z0Var.getSelectedTone() == lpbVar) {
                     if (a1Var.W2 || a1Var.W1) {
                         a1Var.W0();
                     }
@@ -64,11 +63,11 @@ public final class g implements qhe {
                     a1Var.X1 = null;
                     a1Var.Y1 = null;
                     a1Var.X2[1] = null;
-                    if (a1Var.d1() && sd.b(a1Var.a, a1Var.f2) != null) {
-                        sd.e(a1Var.a, a1Var.f2, null);
-                        bz1 bz1Var = a1Var.S2;
-                        if (bz1Var != null) {
-                            bz1Var.run();
+                    if (a1Var.d1() && od.b(a1Var.a, a1Var.f2) != null) {
+                        od.e(a1Var.a, a1Var.f2, null);
+                        hx1 hx1Var = a1Var.S2;
+                        if (hx1Var != null) {
+                            hx1Var.run();
                         }
                     }
                     a1Var.p1(true);
@@ -76,28 +75,28 @@ public final class g implements qhe {
                     a1Var.P2.O(true);
                     return;
                 } else {
-                    z0Var.d(aiComposeTone, true);
+                    z0Var.d(lpbVar, true);
                     a1Var.h1();
                     a1Var.P2.O(true);
                     return;
                 }
             case 1:
-                TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
-                a1Var.q2.b.add(0, aiComposeTone2);
+                lpb lpbVar2 = (lpb) obj;
+                a1Var.q2.b.add(0, lpbVar2);
                 a1Var.r1();
-                new x51(a1Var.C2, a1Var.K0).p(aiComposeTone2.emoji_id, qo6.a0(null, null, 2131754953, aiComposeTone2.title), qo6.M0(2131754954, null)).j();
+                new u41(a1Var.C2, a1Var.K0).p(lpbVar2.emoji_id, ki6.a0(null, null, 2131754953, lpbVar2.title), ki6.M0(2131754954, null)).j();
                 return;
             case 2:
-                TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
-                if (aiComposeTone3 instanceof TL_aicompose.TL_aiComposeTone) {
-                    vd vdVar = a1Var.q2;
-                    TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone3;
-                    ArrayList arrayList2 = vdVar.b;
+                lpb lpbVar3 = (lpb) obj;
+                if (lpbVar3 instanceof npb) {
+                    rd rdVar = a1Var.q2;
+                    npb npbVar = (npb) lpbVar3;
+                    ArrayList arrayList2 = rdVar.b;
                     while (true) {
                         if (i < arrayList2.size()) {
-                            if ((arrayList2.get(i) instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.TL_aiComposeTone) arrayList2.get(i)).id == tL_aiComposeTone.id) {
-                                arrayList2.set(i, tL_aiComposeTone);
-                                vdVar.c();
+                            if ((arrayList2.get(i) instanceof npb) && ((npb) arrayList2.get(i)).id == npbVar.id) {
+                                arrayList2.set(i, npbVar);
+                                rdVar.c();
                             } else {
                                 i++;
                             }
@@ -110,9 +109,9 @@ public final class g implements qhe {
                 int intValue = ((Integer) obj).intValue();
                 z0 z0Var2 = a1Var.s2;
                 if (z0Var2.getSelectedTab() != intValue) {
-                    ns5 ns5Var2 = a1Var.x2;
-                    if (ns5Var2 != null) {
-                        ns5Var2.f(true);
+                    ym5 ym5Var2 = a1Var.x2;
+                    if (ym5Var2 != null) {
+                        ym5Var2.f(true);
                     }
                     z0Var2.c(intValue, true);
                     a1Var.h1();

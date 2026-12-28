@@ -1,50 +1,50 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class i2d extends TLMethod {
-    public ArrayList<String> do_not_translate_langs;
+public final class i2d extends TLObject {
+    public String domain;
+    public long favicon;
     private int flags;
-    public String translate_to_lang;
+    public String title;
+    public String url;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return i3c.a(inputSerializedData, i, z);
+    public static i2d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1824741993 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (i2d) TLObject.TLdeserialize("webDomainException", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "feed.setForYouSettings";
+        return "webDomainException";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.domain = inputSerializedData.readString(z);
+        this.url = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.favicon = inputSerializedData.readInt64(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-567868313);
-        int i = this.flags;
-        boolean z2 = false;
-        if (this.translate_to_lang != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        if (this.do_not_translate_langs != null) {
-            z2 = true;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z2);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(-1824741993);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.domain);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeString(this.title);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.translate_to_lang);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serializeString(outputSerializedData, this.do_not_translate_langs);
+            outputSerializedData.writeInt64(this.favicon);
         }
     }
 }

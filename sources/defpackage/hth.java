@@ -1,48 +1,61 @@
 package defpackage;
 
-import java.util.Map;
-import java.util.Set;
-public abstract class hth implements fpf {
-    public transient qbh a;
-    public transient e3 b;
-
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            oth othVar = (oth) this;
-            e3 e3Var2 = new e3(othVar, othVar.c, (byte) 1);
-            this.b = e3Var2;
-            return e3Var2;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.drawable.NinePatchDrawable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import org.telegram.messenger.a;
+public abstract class hth {
+    public static NinePatchDrawable a(Bitmap bitmap, Rect rect, int i, int i2) {
+        if (bitmap != null) {
+            if (!bitmap.isRecycled()) {
+                if (i >= 0 && i < bitmap.getWidth() && i2 >= 0 && i2 < bitmap.getHeight()) {
+                    return new NinePatchDrawable(a.b.getResources(), bitmap, c(i, i + 1, i2, i2 + 1, rect.left, rect.top, rect.right, rect.bottom, bitmap.getPixel(i, i2)).array(), rect, null);
+                }
+                StringBuilder p = du2.p("center pixel is outside bitmap: (", i, ", ", i2, ") for ");
+                p.append(bitmap.getWidth());
+                p.append("x");
+                qwf.b(bitmap.getHeight(), p);
+                return null;
+            }
+            ji6.l("bitmap is recycled");
+            return null;
         }
-        return e3Var;
+        ji6.l("bitmap == null");
+        return null;
     }
 
-    public final Set b() {
-        qbh qbhVar = this.a;
-        if (qbhVar == null) {
-            oth othVar = (oth) this;
-            qbh qbhVar2 = new qbh(othVar, othVar.c);
-            this.a = qbhVar2;
-            return qbhVar2;
-        }
-        return qbhVar;
+    public static android.graphics.drawable.NinePatchDrawable b(android.graphics.Bitmap[] r39, int r40, float[] r41, float r42, int r43, float r44, int r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hth.b(android.graphics.Bitmap[], int, float[], float, int, float, int):android.graphics.drawable.NinePatchDrawable");
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof fpf)) {
-            return false;
-        }
-        return a().equals(((hth) ((fpf) obj)).a());
-    }
-
-    public final int hashCode() {
-        return ((wt2) ((e3) a()).d).hashCode();
-    }
-
-    public final String toString() {
-        return ((wt2) ((e3) a()).d).toString();
+    public static ByteBuffer c(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
+        ByteBuffer order = ByteBuffer.allocate(84).order(ByteOrder.nativeOrder());
+        order.put((byte) 1);
+        order.put((byte) 2);
+        order.put((byte) 2);
+        order.put((byte) 9);
+        order.putInt(0);
+        order.putInt(0);
+        order.putInt(i5);
+        order.putInt(i7);
+        order.putInt(i6);
+        order.putInt(i8);
+        order.putInt(0);
+        order.putInt(i);
+        order.putInt(i2);
+        order.putInt(i3);
+        order.putInt(i4);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(i9);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        return order;
     }
 }

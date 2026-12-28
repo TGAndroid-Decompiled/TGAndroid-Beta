@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class jbc extends x9c {
-    public int shortcut_id;
+public final class jbc extends ibc {
+    public int boosts;
 
     @Override
     public final String getName() {
-        return "updateDeleteQuickReply";
+        return "messageActionBoostApply";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.shortcut_id = inputSerializedData.readInt32(z);
+        this.boosts = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1407644140);
-        outputSerializedData.writeInt32(this.shortcut_id);
+        outputSerializedData.writeInt32(-872240531);
+        outputSerializedData.writeInt32(this.boosts);
     }
 }

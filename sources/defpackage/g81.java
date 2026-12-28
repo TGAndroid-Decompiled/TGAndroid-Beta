@@ -1,57 +1,127 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.util.ArrayDeque;
-import java.util.Arrays;
-public abstract class g81 {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public class g81 extends FrameLayout implements tie {
+    public final ie a;
+    public final uo b;
+    public final uo c;
+
+    public g81(Context context) {
+        super(context);
+        ie ieVar = new ie((byte) 7, context, this);
+        this.a = ieVar;
+        int i = aje.xi;
+        ieVar.setBackground(sie.f(i, 24.0f));
+        ieVar.setImportantForAccessibility(1);
+        cxh.b(ieVar, 0.02f, 1.2f);
+        if (ki6.a0) {
+            TextView textView = new TextView(context);
+            textView.setText(ki6.M0(2131752021, null));
+            textView.setGravity(17);
+            du2.t(textView, 1, 14.0f);
+            cke.X(textView, aje.Bi, null);
+            ieVar.addView(textView, nqh.e(-2, -1, 17));
         }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
-        }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+        uo uoVar = new uo(true, true, true);
+        this.b = uoVar;
+        h63 h63Var = h63.h;
+        uoVar.n(0.25f, 300L, h63Var);
+        uoVar.setCallback(ieVar);
+        uoVar.w(nm.M(14.0f));
+        uoVar.t(ki6.M0(2131752021, null), true, true);
+        uoVar.b = 5;
+        uoVar.x(nm.o());
+        int i2 = aje.Bi;
+        uoVar.u(aje.v0(null, i2, false));
+        uo uoVar2 = new uo(true, true, true);
+        this.c = uoVar2;
+        uoVar2.n(0.25f, 300L, h63Var);
+        uoVar2.setCallback(ieVar);
+        uoVar2.w(nm.M(14.0f));
+        uoVar2.x(nm.o());
+        uoVar2.u(aje.s(aje.v0(null, i, false), aje.q1(0.7f, aje.v0(null, i2, false))));
+        uoVar2.t("", true, true);
+        ieVar.setContentDescription(TextUtils.concat(uoVar.i, "\t", uoVar2.i));
+        addView(ieVar, nqh.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
     }
 
-    public static byte[] b(InputStream inputStream) {
-        int i;
-        inputStream.getClass();
-        ArrayDeque arrayDeque = new ArrayDeque(20);
-        int i2 = 128;
-        int i3 = 0;
-        while (i3 < 2147483639) {
-            int min = Math.min(i2, 2147483639 - i3);
-            byte[] bArr = new byte[min];
-            arrayDeque.add(bArr);
-            int i4 = 0;
-            while (i4 < min) {
-                int read = inputStream.read(bArr, i4, min - i4);
-                if (read == -1) {
-                    return a(arrayDeque, i3);
-                }
-                i4 += read;
-                i3 += read;
-            }
-            if (i2 < 4096) {
-                i = 4;
-            } else {
-                i = 2;
-            }
-            i2 = wxg.e(i2 * i);
+    public final void a(long j, boolean z) {
+        String M0;
+        String j0;
+        boolean z2;
+        if (z) {
+            M0 = ki6.M0(2131752021, null);
+        } else {
+            M0 = ki6.M0(2131751973, null);
         }
-        if (inputStream.read() == -1) {
-            return a(arrayDeque, 2147483639);
+        uo uoVar = this.b;
+        uoVar.t(M0, true, true);
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        if (i <= 0) {
+            j0 = "";
+        } else {
+            j0 = nm.j0(j, false, false);
         }
-        throw new OutOfMemoryError("input is too large to fit in a byte array");
+        uo uoVar2 = this.c;
+        uoVar2.t(j0, true, true);
+        if (i <= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        setDisabled(z2);
+        ie ieVar = this.a;
+        ieVar.invalidate();
+        ieVar.setContentDescription(TextUtils.concat(uoVar.i, "\t", uoVar2.i));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.xi));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setDisabled(boolean z) {
+        float f;
+        ie ieVar = this.a;
+        ieVar.animate().cancel();
+        ViewPropertyAnimator animate = ieVar.animate();
+        if (z) {
+            f = 0.65f;
+        } else {
+            f = 1.0f;
+        }
+        animate.alpha(f).start();
+        ieVar.setClickable(!z);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            uo uoVar = this.b;
+            if (uoVar != null) {
+                uoVar.u(aje.v0(null, aje.Bi, false));
+            }
+            uo uoVar2 = this.c;
+            if (uoVar2 != null) {
+                uoVar2.u(aje.s(aje.v0(null, aje.xi, false), aje.q1(0.7f, aje.v0(null, aje.Bi, false))));
+            }
+            ie ieVar = this.a;
+            if (ieVar != null) {
+                ieVar.invalidate();
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
     }
 }

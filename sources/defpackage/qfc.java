@@ -2,33 +2,36 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class qfc extends x9c {
-    public String first_name;
-    public String last_name;
-    public long user_id;
-    public ArrayList<cgc> usernames;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class qfc extends TLObject {
+    public boolean can_see_list;
+    public int flags;
+    public boolean min;
+    public boolean reactions_as_tags;
+    public ArrayList<TLRPC.ReactionCount> results = new ArrayList<>();
+    public ArrayList<kfc> recent_reactions = new ArrayList<>();
+    public ArrayList<tfc> top_reactors = new ArrayList<>();
 
-    @Override
-    public final String getName() {
-        return "updateUserName";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.first_name = inputSerializedData.readString(z);
-        this.last_name = inputSerializedData.readString(z);
-        this.usernames = Vector.deserialize(inputSerializedData, new akd((byte) 8), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1484486364);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeString(this.first_name);
-        outputSerializedData.writeString(this.last_name);
-        Vector.serialize(outputSerializedData, this.usernames);
+    public static qfc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_messageReactions_layer137;
+        switch (i) {
+            case -1199954735:
+                tL_messageReactions_layer137 = new TLRPC.TL_messageReactions_layer137();
+                break;
+            case 142306870:
+                tL_messageReactions_layer137 = new TLRPC.TL_messageReactionsOld();
+                break;
+            case 171155211:
+                tL_messageReactions_layer137 = new qfc();
+                break;
+            case 1328256121:
+                tL_messageReactions_layer137 = new qfc();
+                break;
+            default:
+                tL_messageReactions_layer137 = null;
+                break;
+        }
+        return (qfc) TLObject.TLdeserialize("MessageReactions", tL_messageReactions_layer137, inputSerializedData, i, z);
     }
 }

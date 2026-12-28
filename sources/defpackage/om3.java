@@ -1,46 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-public final class om3 extends kr2 {
-    public int H;
-    public final Drawable I;
-    public final Drawable J;
-    public final oo3 K;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
+public final class om3 implements Runnable {
+    public final byte a = 1;
+    public final qm3 b;
+    public final ni7 c;
+    public final boolean d;
 
-    public om3(oo3 oo3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super(drawable, drawable2);
-        this.K = oo3Var;
-        this.I = drawable3;
-        this.J = drawable4;
+    public om3(qm3 qm3Var, ni7 ni7Var, boolean z) {
+        this.b = qm3Var;
+        this.c = ni7Var;
+        this.d = z;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        int i2;
-        oo3 oo3Var = this.K;
-        int i3 = oo3Var.b;
-        if (i3 == 0) {
-            i = ord.m8;
-        } else {
-            i = ord.G8;
+    public final void run() {
+        e hk4Var;
+        byte b = this.a;
+        boolean z = this.d;
+        ni7 ni7Var = this.c;
+        qm3 qm3Var = this.b;
+        switch (b) {
+            case 0:
+                zm3 zm3Var = qm3Var.b;
+                if (z) {
+                    hk4Var = new FiltersSetupActivity();
+                } else {
+                    hk4Var = new hk4(ni7Var, null);
+                }
+                zm3Var.presentFragment(hk4Var);
+                return;
+            default:
+                qm3Var.b.getMessagesController().d5(ni7Var, !z);
+                return;
         }
-        int f = oo3Var.f(i);
-        if (this.H != f) {
-            this.H = f;
-            if (i3 == 0) {
-                i2 = ord.u8;
-            } else {
-                i2 = ord.J8;
-            }
-            int f2 = gr2.f(0.1f, oo3Var.f(i2), f);
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            this.I.setColorFilter(new PorterDuffColorFilter(f2, mode));
-            this.J.setColorFilter(new PorterDuffColorFilter(f, mode));
-        }
-        super.draw(canvas);
+    }
+
+    public om3(qm3 qm3Var, boolean z, ni7 ni7Var) {
+        this.b = qm3Var;
+        this.d = z;
+        this.c = ni7Var;
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public final class pbg extends qee {
+public abstract class pbg {
+    private static boolean zzey = false;
+    protected int zzex;
 }

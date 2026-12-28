@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class och {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 9);
-                sb.append("at index ");
-                sb.append(i2);
-                throw new NullPointerException(sb.toString());
-            }
+public final class och implements mz7 {
+    public static final och a = new Object();
+
+    static {
+        fhg.l(fhg.i(qmg.class, new ilg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

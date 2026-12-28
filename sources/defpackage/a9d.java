@@ -1,30 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class a9d extends TLMethod {
-    public TLRPC.InputUser bot;
-    public ArrayList<TLRPC.InputUser> users;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class a9d extends z8d {
+    public vxb countries_langs;
+    public int hash;
 
     @Override
     public final String getName() {
-        return "messages.inviteUsersToBot";
+        return "help.passportConfig";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.countries_langs = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(498593787);
-        this.bot.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-1600596305);
+        outputSerializedData.writeInt32(this.hash);
+        this.countries_langs.serializeToStream(outputSerializedData);
     }
 }

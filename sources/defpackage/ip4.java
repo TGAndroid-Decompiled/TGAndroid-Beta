@@ -1,99 +1,190 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorSpace;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-public final class ip4 extends nxa {
-    public final byte p0;
-    public final no9 q0;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
+public final class ip4 {
+    public final Activity a;
+    public final ep4 b;
+    public final ep4 c;
+    public final WindowManager e;
+    public final View f;
+    public final WindowManager.LayoutParams g;
+    public ValueAnimator i;
+    public int j;
+    public int k;
+    public int l;
+    public float m;
+    public int n;
+    public RadialGradient r;
+    public final Paint s;
+    public final ArrayList d = new ArrayList();
+    public float h = 0.0f;
+    public float o = 0.75f;
+    public float p = 1.0f;
+    public final Matrix q = new Matrix();
 
-    public ip4(jp4 jp4Var, Context context) {
-        super(1, null, context);
-        this.p0 = (byte) 0;
-        this.q0 = jp4Var;
+    public ip4(Activity activity, WindowManager windowManager, View view, WindowManager.LayoutParams layoutParams) {
+        Paint paint = new Paint(1);
+        this.s = paint;
+        this.a = activity;
+        this.e = windowManager;
+        this.f = view;
+        this.g = layoutParams;
+        this.b = new ep4(this, activity, (byte) 0);
+        this.c = new ep4(this, activity, (byte) 1);
+        paint.setAlpha(0);
     }
 
-    @Override
-    public final boolean d(vh7 vh7Var) {
-        long playlistTopicId;
-        long playlistTopicId2;
-        byte b = this.p0;
-        ArrayList arrayList = null;
-        no9 no9Var = this.q0;
-        switch (b) {
-            case 0:
-                op4 op4Var = ((jp4) no9Var).w;
-                if (!vh7.d5(vh7Var.k) && !vh7Var.s4()) {
-                    if (!vh7Var.U3()) {
-                        return false;
-                    }
-                    String str = op4Var.U;
-                    long j = op4Var.I;
-                    long j2 = op4Var.L;
-                    u17 u17Var = new u17(str, j, j2, j2, op4Var.H);
-                    u17Var.g = op4Var.R;
-                    u17Var.h = op4Var.w;
-                    u17Var.f = op4Var.S;
-                    u17Var.i = op4Var.N;
-                    return MediaController.x().m0(op4Var.f, vh7Var, 0L, true, u17Var, 0L);
-                }
-                boolean Q = MediaController.x().Q(vh7Var);
-                MediaController x = MediaController.x();
-                if (Q) {
-                    arrayList = op4Var.f;
-                }
-                x.q0(arrayList, false);
-                return Q;
-            case 1:
-                p0b p0bVar = (p0b) no9Var;
-                if (!vh7.d5(vh7Var.k) && !vh7Var.s4()) {
-                    if (!vh7Var.U3()) {
-                        return false;
-                    }
-                    MediaController x2 = MediaController.x();
-                    ArrayList arrayList2 = p0bVar.d;
-                    s1b s1bVar = p0bVar.w;
-                    long j3 = s1bVar.V0;
-                    playlistTopicId = s1bVar.getPlaylistTopicId();
-                    return x2.m0(arrayList2, vh7Var, j3, true, null, playlistTopicId);
-                }
-                boolean Q2 = MediaController.x().Q(vh7Var);
-                MediaController x3 = MediaController.x();
-                if (Q2) {
-                    arrayList = p0bVar.d;
-                }
-                x3.q0(arrayList, false);
-                if (vh7Var.s4()) {
-                    MediaController.x().i0(false);
-                }
-                return Q2;
-            default:
-                f1b f1bVar = (f1b) no9Var;
-                byte b2 = f1bVar.d;
-                s1b s1bVar2 = f1bVar.f;
-                if (!vh7.d5(vh7Var.k) && !vh7Var.s4()) {
-                    if (!vh7Var.U3()) {
-                        return false;
-                    }
-                    MediaController x4 = MediaController.x();
-                    ArrayList arrayList3 = s1bVar2.i1[b2].a;
-                    long j4 = s1bVar2.V0;
-                    playlistTopicId2 = s1bVar2.getPlaylistTopicId();
-                    return x4.m0(arrayList3, vh7Var, j4, true, null, playlistTopicId2);
-                }
-                boolean Q3 = MediaController.x().Q(vh7Var);
-                MediaController x5 = MediaController.x();
-                if (Q3) {
-                    arrayList = s1bVar2.i1[b2].a;
-                }
-                x5.q0(arrayList, false);
-                return Q3;
+    public static int f(float f) {
+        if (f < 0.5f) {
+            return ro2.f(Utilities.i(f / 0.5f, 1.0f, 0.0f), -7544833, -1);
+        }
+        return ro2.f(Utilities.i((f - 0.5f) / 0.5f, 1.0f, 0.0f), -1, -70004);
+    }
+
+    public final void a(hp4 hp4Var) {
+        hp4Var.setInvert(this.h);
+        this.d.add(hp4Var);
+    }
+
+    public final void b(Canvas canvas, boolean z) {
+        if (this.r != null) {
+            g();
+            this.r.setLocalMatrix(this.q);
+            Paint paint = this.s;
+            if (z) {
+                canvas.drawRect(0.0f, 0.0f, this.j, this.k, paint);
+                return;
+            }
+            RectF rectF = nm.P;
+            ep4 ep4Var = this.c;
+            rectF.set(0.0f, 0.0f, ep4Var.getMeasuredWidth(), ep4Var.getMeasuredHeight());
+            canvas.drawRoundRect(rectF, nm.M(12.0f) - 2, nm.M(12.0f) - 2, paint);
         }
     }
 
-    public ip4(no9 no9Var, Context context, krd krdVar, byte b) {
-        super(0, krdVar, context);
-        this.p0 = b;
-        this.q0 = no9Var;
+    public final void c(wib wibVar) {
+        h(this.p);
+        e(1.0f, 320L, wibVar);
+    }
+
+    public final void d() {
+        h(-1.0f);
+        e(0.0f, 240L, null);
+    }
+
+    public final void e(float f, long j, Runnable runnable) {
+        ValueAnimator valueAnimator = this.i;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.i = null;
+        }
+        if (j <= 0) {
+            this.h = f;
+            i();
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.i = ofFloat;
+        ofFloat.addUpdateListener(new nd4(this, (byte) 9));
+        this.i.addListener(new fp4(this, f, runnable, (byte) 0));
+        this.i.setDuration(j);
+        this.i.setInterpolator(h63.i);
+        this.i.start();
+    }
+
+    public final void g() {
+        RadialGradient radialGradient;
+        int i = this.l;
+        int i2 = this.n;
+        ep4 ep4Var = this.b;
+        if (i != i2 || this.j != ep4Var.getMeasuredWidth() || this.k != ep4Var.getMeasuredHeight() || Math.abs(this.m - this.h) > 0.005f) {
+            this.l = this.n;
+            this.j = ep4Var.getMeasuredWidth();
+            int measuredHeight = ep4Var.getMeasuredHeight();
+            this.k = measuredHeight;
+            this.m = this.h;
+            if (this.j > 0 && measuredHeight > 0) {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    int i3 = this.j;
+                    int i4 = this.k;
+                    float min = (2.0f - this.h) * (Math.min(i3, i4) / 2.0f) * 1.35f;
+                    ColorSpace.Named named = ColorSpace.Named.EXTENDED_SRGB;
+                    float[] fArr = {nm.V1(0.9f, 0.22f, this.h), 1.0f};
+                    Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                    radialGradient = aw1.b(i3 * 0.5f, i4 * 0.4f, min, new long[]{Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 0.0f, ColorSpace.get(named)).pack(), Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 1.0f, ColorSpace.get(named)).pack()}, fArr);
+                    this.r = radialGradient;
+                } else {
+                    int i5 = this.j;
+                    int i6 = this.k;
+                    RadialGradient radialGradient2 = new RadialGradient(i5 * 0.5f, i6 * 0.4f, (2.0f - this.h) * (Math.min(i5, i6) / 2.0f) * 1.35f, new int[]{ro2.p(this.n, 0), this.n}, new float[]{nm.V1(0.9f, 0.22f, this.h), 1.0f}, Shader.TileMode.CLAMP);
+                    this.r = radialGradient2;
+                    radialGradient = radialGradient2;
+                }
+                this.s.setShader(radialGradient);
+                ep4Var.invalidate();
+                this.c.invalidate();
+            }
+        }
+    }
+
+    public final void h(float f) {
+        Window window;
+        WindowManager.LayoutParams layoutParams;
+        View view = this.f;
+        if (view != null && (layoutParams = this.g) != null) {
+            layoutParams.screenBrightness = f;
+            WindowManager windowManager = this.e;
+            if (windowManager != null) {
+                windowManager.updateViewLayout(view, layoutParams);
+                return;
+            }
+            return;
+        }
+        Activity X = nm.X(this.a);
+        if (X == null) {
+            X = LaunchActivity.N1;
+        }
+        if (X != null && !X.isFinishing() && (window = X.getWindow()) != null) {
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            attributes.screenBrightness = f;
+            window.setAttributes(attributes);
+        }
+    }
+
+    public final void i() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((hp4) arrayList.get(i)).setInvert(this.h);
+                ((hp4) arrayList.get(i)).invalidate();
+                i++;
+            } else {
+                this.s.setAlpha((int) (this.p * 255.0f * this.h));
+                this.b.invalidate();
+                this.c.invalidate();
+                return;
+            }
+        }
     }
 }

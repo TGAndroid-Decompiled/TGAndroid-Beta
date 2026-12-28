@@ -1,29 +1,10 @@
 package defpackage;
+public interface ec6 {
+    void c();
 
-import org.telegram.ui.LanguageSelectActivity;
-public final class ec6 implements Runnable {
-    public final byte a;
-    public final LanguageSelectActivity b;
+    void e();
 
-    public ec6(LanguageSelectActivity languageSelectActivity, byte b) {
-        this.a = b;
-        this.b = languageSelectActivity;
-    }
+    void i();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.t0();
-                return;
-            case 1:
-                languageSelectActivity.a.f();
-                return;
-            default:
-                languageSelectActivity.p0();
-                return;
-        }
-    }
+    void m();
 }

@@ -2,22 +2,24 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class z3c extends w3c {
-    public String slug;
-
+public final class z3c extends p3c {
     @Override
     public final String getName() {
-        return "inputChatThemeUniqueGift";
+        return "inputFileBig";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.slug = inputSerializedData.readString(z);
+        this.id = inputSerializedData.readInt64(z);
+        this.parts = inputSerializedData.readInt32(z);
+        this.name = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2014978076);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(-95482955);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt32(this.parts);
+        outputSerializedData.writeString(this.name);
     }
 }

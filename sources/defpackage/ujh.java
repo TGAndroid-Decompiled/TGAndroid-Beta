@@ -1,41 +1,49 @@
 package defpackage;
-public final class ujh extends oqh {
-    private static final ujh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private byte zzh = 2;
 
-    static {
-        ujh ujhVar = new ujh();
-        zzb = ujhVar;
-        oqh.e(ujh.class, ujhVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ujh extends c4 {
+    public static final Parcelable.Creator<ujh> CREATOR = new sjh((byte) 11);
+    public final byte a;
+    public final byte b;
+    public final String c;
+
+    public ujh(byte b, byte b2, String str) {
+        this.a = b;
+        this.b = b2;
+        this.c = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ujh.class != obj.getClass()) {
+            return false;
+        }
+        ujh ujhVar = (ujh) obj;
+        if (this.a == ujhVar.a && this.b == ujhVar.b && this.c.equals(ujhVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + ((((this.a + 31) * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return h50.k(du2.p("AmsEntityUpdateParcelable{, mEntityId=", this.a, ", mAttributeId=", this.b, ", mValue='"), this.c, "'}");
     }
 
     @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            byte b = 1;
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            if (oqhVar == null) {
-                                b = 0;
-                            }
-                            this.zzh = b;
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new nqh(zzb);
-                }
-                return new ujh();
-            }
-            return new lsh(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0001\u0001ᴌ\u0000\u0002င\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", yhg.r, "zzf", "zzg", sr5.y});
-        }
-        return Byte.valueOf(this.zzh);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        wwh.l(parcel, 4, this.c);
+        wwh.s(parcel, r);
     }
 }

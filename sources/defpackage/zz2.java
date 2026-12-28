@@ -1,31 +1,51 @@
 package defpackage;
 
-import android.database.ContentObserver;
-import org.telegram.messenger.Utilities;
-public final class zz2 extends ContentObserver {
-    public final wd a;
-    public final b03 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+public final class zz2 extends View {
+    public final yz2 a;
 
-    public zz2(b03 b03Var) {
-        super(null);
-        this.b = b03Var;
-        this.a = new wd((byte) 25);
+    public zz2(Context context, wie wieVar) {
+        super(context);
+        setVisibility(8);
+        yz2 yz2Var = new yz2(wieVar, this, true);
+        this.a = yz2Var;
+        yz2Var.E = true;
     }
 
-    @Override
-    public final boolean deliverSelfNotifications() {
-        return false;
-    }
-
-    @Override
-    public final void onChange(boolean z) {
-        super.onChange(z);
-        synchronized (this.b.f) {
-            if (this.b.d) {
-                return;
+    public float getEnterProgress() {
+        int i;
+        yz2 yz2Var = this.a;
+        float f = yz2Var.k;
+        if (f != 1.0f && ((i = yz2Var.c) == 0 || i == 1)) {
+            if (i == 0) {
+                return f;
             }
-            Utilities.e.a(this.a);
-            Utilities.e.c(this.a, 500L);
+            return 1.0f - f;
+        } else if (yz2Var.g != 0) {
+            return 1.0f;
+        } else {
+            return 0.0f;
         }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        this.a.a(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.d(getMeasuredHeight(), getMeasuredWidth());
+    }
+
+    public void setGravity(int i) {
+        this.a.y = i;
+    }
+
+    public void setReverse(boolean z) {
+        this.a.B = z;
     }
 }

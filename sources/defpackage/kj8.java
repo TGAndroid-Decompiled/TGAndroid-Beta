@@ -1,35 +1,30 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import org.telegram.ui.p;
-public final class kj8 extends AsyncTask {
-    public final yf1 a;
-    public final p b;
+import android.net.Uri;
+public final class kj8 implements d8f {
+    public final byte a;
+    public final pj8 b;
+    public final boolean c;
 
-    public kj8(p pVar, yf1 yf1Var) {
-        this.b = pVar;
-        this.a = yf1Var;
+    public kj8(pj8 pj8Var, boolean z, byte b) {
+        this.a = b;
+        this.b = pj8Var;
+        this.c = z;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kj8.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        p pVar = this.b;
-        if (pVar.U0) {
-            return;
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        pj8 pj8Var = this.b;
+        Uri uri = (Uri) obj;
+        switch (b) {
+            case 0:
+                u41.F(pj8Var.b.i0, z).j();
+                return;
+            default:
+                u41.F(pj8Var.b.i0, z).j();
+                return;
         }
-        if (str == null) {
-            dl.t0(qo6.M0(2131746969, null), pVar);
-        } else {
-            pVar.A0 = str;
-            pVar.q0();
-        }
-        pVar.V0(true, false);
-        pVar.R0(false);
     }
 }

@@ -1,24 +1,32 @@
 package defpackage;
 
-import android.opengl.GLES20;
-public class r5a extends jf0 {
-    public final int d;
+import org.telegram.tgnet.TLRPC;
+public final class r5a implements Runnable {
+    public final byte a;
+    public final y5a b;
+    public final TLRPC.TL_encryptedChatDiscarded c;
 
-    public r5a(String str, byte b) {
-        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
-        switch (b) {
-            case 1:
-                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
-                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
-                return;
-            default:
-                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
-                return;
-        }
+    public r5a(y5a y5aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
+        this.a = b;
+        this.b = y5aVar;
+        this.c = tL_encryptedChatDiscarded;
     }
 
-    public r5a() {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", v5a.M);
-        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        y5a y5aVar = this.b;
+        switch (b) {
+            case 0:
+                y5aVar.getMessagesController().m4(tL_encryptedChatDiscarded, false);
+                y5aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                return;
+            default:
+                y5aVar.getMessagesController().m4(tL_encryptedChatDiscarded, false);
+                y5aVar.getMessagesStorage().b2(tL_encryptedChatDiscarded);
+                y5aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                return;
+        }
     }
 }

@@ -1,43 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class wcd extends TLMethod {
-    public Boolean canceled;
-    private int flags;
-    public TLRPC.InputPeer peer;
-    public String subscription_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class wcd extends TLObject {
+    public ArrayList<tub> chats;
+    public kic settings;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "payments.changeStarsSubscription";
+        return "messages.peerSettings";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.settings = kic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-948500360);
-        int i = this.flags;
-        if (this.canceled != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.subscription_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeBool(this.canceled.booleanValue());
-        }
+        outputSerializedData.writeInt32(1753266509);
+        this.settings.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,26 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-public final class vgf implements pof, jz3, ev2, sqh {
-    @Override
-    public final int a(Context context, String str, boolean z) {
-        return lz3.d(context, str, z);
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+public final class vgf implements View.OnClickListener {
+    public final byte a;
+    public final lhf b;
+    public final VoIPService c;
+
+    public vgf(lhf lhfVar, VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = lhfVar;
+        this.c = voIPService;
     }
 
     @Override
-    public final int b(Context context, String str) {
-        return lz3.a(context, str);
-    }
-
-    @Override
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
-    }
-
-    @Override
-    public final Object x(jq2 jq2Var) {
-        return new hr9(jq2Var.c(yhg.class));
+    public final void onClick(View view) {
+        byte b = this.a;
+        VoIPService voIPService = this.c;
+        lhf lhfVar = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new xgf(lhfVar, (byte) 8));
+                int i = lhfVar.P;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
+                    return;
+                }
+                return;
+            default:
+                nm.h3(new xgf(lhfVar, (byte) 10));
+                int i2 = lhfVar.P;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    return;
+                }
+                return;
+        }
     }
 }

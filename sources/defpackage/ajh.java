@@ -1,41 +1,47 @@
 package defpackage;
-public final class ajh {
-    public Object a;
-    public aqh b;
-    public yrh c;
-    public boolean d;
+public final class ajh extends tkh {
+    public final int e;
+    public final int f;
 
-    public final void a(Object obj) {
-        this.d = true;
-        aqh aqhVar = this.b;
-        if (aqhVar != null) {
-            moh mohVar = aqhVar.b;
-            mohVar.getClass();
-            if (obj == null) {
-                obj = sgh.h;
-            }
-            if (sgh.f.d(mohVar, null, obj)) {
-                sgh.d(mohVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+    public ajh(byte[] bArr, int i, int i2) {
+        super(bArr);
+        tkh.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    public final void finalize() {
-        yrh yrhVar;
-        aqh aqhVar = this.b;
-        if (aqhVar != null) {
-            moh mohVar = aqhVar.b;
-            if (!mohVar.isDone()) {
-                if (sgh.f.d(mohVar, null, new vhg(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    sgh.d(mohVar);
-                }
+    @Override
+    public final byte c(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                StringBuilder sb = new StringBuilder(22);
+                sb.append("Index < 0: ");
+                sb.append(i);
+                throw new ArrayIndexOutOfBoundsException(sb.toString());
             }
+            StringBuilder sb2 = new StringBuilder(40);
+            sb2.append("Index > length: ");
+            sb2.append(i);
+            sb2.append(", ");
+            sb2.append(i2);
+            throw new ArrayIndexOutOfBoundsException(sb2.toString());
         }
-        if (!this.d && (yrhVar = this.c) != null) {
-            yrhVar.i(null);
-        }
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int g() {
+        return this.f;
+    }
+
+    @Override
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int m() {
+        return this.e;
     }
 }

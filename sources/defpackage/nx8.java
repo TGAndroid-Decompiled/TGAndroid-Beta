@@ -1,269 +1,160 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class nx8 extends awd {
-    public static final int n = 0;
-    public final int e;
-    public final c3b f;
-    public final int g;
-    public final int h;
-    public final int[] i;
-    public final int[] j;
-    public final awd[] k;
-    public final Object[] l;
-    public final HashMap m;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ProfileActivity;
+public final class nx8 implements bp4, re, c08, lx8, af9, kc4, n3b, dj5, ol7, v29 {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public nx8(awd[] awdVarArr, Object[] objArr, c3b c3bVar) {
-        this.f = c3bVar;
-        this.e = c3bVar.c();
-        int length = awdVarArr.length;
-        this.k = awdVarArr;
-        this.i = new int[length];
-        this.j = new int[length];
-        this.l = objArr;
-        this.m = new HashMap();
-        int length2 = awdVarArr.length;
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        while (i < length2) {
-            awd awdVar = awdVarArr[i];
-            this.k[i4] = awdVar;
-            this.j[i4] = i2;
-            this.i[i4] = i3;
-            i2 += awdVar.o();
-            i3 += this.k[i4].h();
-            this.m.put(objArr[i4], Integer.valueOf(i4));
-            i++;
-            i4++;
-        }
-        this.g = i2;
-        this.h = i3;
+    public nx8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final int a(boolean z) {
-        if (this.e == 0) {
-            return -1;
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        RectF rectF = ProfileActivity.o7;
+        this.b.g4();
+    }
+
+    @Override
+    public final boolean f(int i, View view) {
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.b;
+        s09 s09Var = profileActivity.e;
+        if (s09Var.x || s09Var.w.isEmpty()) {
+            return false;
         }
-        int i = 0;
-        if (z) {
-            int[] iArr = this.f.b;
-            if (iArr.length > 0) {
-                i = iArr[0];
-            } else {
-                i = -1;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.D0, profileActivity.getParentActivity());
+        String M0 = ki6.M0(2131751979, null);
+        ze zeVar = alertDialog$Builder.a;
+        zeVar.V = M0;
+        zeVar.X = ki6.M0(2131751984, null);
+        alertDialog$Builder.j(ki6.M0(2131752022, null), new nx8(profileActivity, (byte) 1));
+        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+        profileActivity.showDialog(zeVar);
+        TextView textView = (TextView) zeVar.d(-1);
+        if (textView != null) {
+            cke.X(textView, aje.k7, null);
+        }
+        return true;
+    }
+
+    @Override
+    public final void g(int i, ArrayList arrayList) {
+        lwb lwbVar;
+        RectF rectF = ProfileActivity.o7;
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList2 = new ArrayList();
+        ProfileActivity profileActivity = this.b;
+        vub vubVar = profileActivity.y2;
+        if (vubVar != null && (lwbVar = vubVar.participants) != null && lwbVar.participants != null) {
+            for (int i2 = 0; i2 < profileActivity.y2.participants.participants.size(); i2++) {
+                hashSet.add(Long.valueOf(profileActivity.y2.participants.participants.get(i2).user_id));
             }
         }
-        while (x(i).p()) {
-            i = w(i, z);
-            if (i == -1) {
-                return -1;
+        profileActivity.getMessagesController().l(profileActivity.I2, profileActivity, arrayList, i, new px(arrayList2, (byte) 13), new px(profileActivity, (byte) 14), new o28(profileActivity, arrayList2, hashSet, (byte) 22));
+    }
+
+    @Override
+    public final void n(boolean z) {
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.b;
+        profileActivity.M1 = (byte) 0;
+        yv7 notificationCenter = profileActivity.getNotificationCenter();
+        int i = yv7.s;
+        notificationCenter.n(profileActivity, i);
+        profileActivity.getNotificationCenter().k(i, new Object[0]);
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(yv7.L2, Long.valueOf(-profileActivity.I2.id), null, profileActivity.I2, Boolean.valueOf(z));
+    }
+
+    @Override
+    public final g0g q1(View view, g0g g0gVar) {
+        RectF rectF = ProfileActivity.o7;
+        int i = g0gVar.a.f(519).d;
+        ProfileActivity profileActivity = this.b;
+        profileActivity.e7 = i;
+        FrameLayout frameLayout = profileActivity.H5;
+        if (frameLayout != null) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
+            int i2 = profileActivity.e7 + profileActivity.d7;
+            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
+                marginLayoutParams.bottomMargin = i2;
+                profileActivity.H5.setLayoutParams(marginLayoutParams);
             }
         }
-        return x(i).a(z) + v(i);
-    }
-
-    @Override
-    public final int b(Object obj) {
-        int b;
-        if (!(obj instanceof Pair)) {
-            return -1;
-        }
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        if (q == -1 || (b = x(q).b(obj3)) == -1) {
-            return -1;
-        }
-        return u(q) + b;
-    }
-
-    @Override
-    public final int c(boolean z) {
-        int i;
-        int i2 = this.e;
-        if (i2 == 0) {
-            return -1;
-        }
-        c3b c3bVar = this.f;
-        if (z) {
-            int[] iArr = c3bVar.b;
-            if (iArr.length > 0) {
-                i = iArr[iArr.length - 1];
-            } else {
-                i = -1;
-            }
-        } else {
-            i = i2 - 1;
-        }
-        while (x(i).p()) {
-            if (z) {
-                i = c3bVar.d(i);
-                continue;
-            } else if (i > 0) {
-                i--;
-                continue;
-            } else {
-                i = -1;
-                continue;
-            }
-            if (i == -1) {
-                return -1;
+        if (profileActivity.R != null) {
+            profileActivity.M1();
+            loa loaVar = profileActivity.R.O;
+            if (loaVar != null) {
+                loaVar.setButtonOffset(profileActivity.e7 + profileActivity.d7);
             }
         }
-        return x(i).c(z) + v(i);
+        return g0g.b;
     }
 
     @Override
-    public final int e(int i, int i2, boolean z) {
-        int i3;
-        int s = s(i);
-        int v = v(s);
-        awd x = x(s);
-        int i4 = i - v;
-        if (i2 == 2) {
-            i3 = 0;
-        } else {
-            i3 = i2;
+    public final boolean run() {
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.b;
+        if (profileActivity.H2 == null && !profileActivity.K2()) {
+            return false;
         }
-        int e = x.e(i4, i3, z);
-        if (e != -1) {
-            return v + e;
-        }
-        int w = w(s, z);
-        while (w != -1) {
-            if (x(w).p()) {
-                w = w(w, z);
-            } else {
-                return x(w).a(z) + v(w);
-            }
-        }
-        if (i2 != 2) {
-            return -1;
-        }
-        return a(z);
+        return true;
     }
 
     @Override
-    public final xvd f(int i, xvd xvdVar, boolean z) {
-        int r = r(i);
-        int v = v(r);
-        x(r).f(i - u(r), xvdVar, z);
-        xvdVar.c += v;
-        if (z) {
-            Object t = t(r);
-            Object obj = xvdVar.b;
-            obj.getClass();
-            xvdVar.b = Pair.create(t, obj);
-        }
-        return xvdVar;
-    }
-
-    @Override
-    public final xvd g(Object obj, xvd xvdVar) {
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        int v = v(q);
-        x(q).g(obj3, xvdVar);
-        xvdVar.c += v;
-        xvdVar.b = obj;
-        return xvdVar;
-    }
-
-    @Override
-    public final int h() {
-        return this.h;
-    }
-
-    @Override
-    public final int k(int r6, int r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nx8.k(int, int, boolean):int");
-    }
-
-    @Override
-    public final Object l(int i) {
-        int r = r(i);
-        return Pair.create(t(r), x(r).l(i - u(r)));
-    }
-
-    @Override
-    public final zvd m(int i, zvd zvdVar, long j) {
-        int s = s(i);
-        int v = v(s);
-        int u = u(s);
-        x(s).m(i - v, zvdVar, j);
-        Object t = t(s);
-        Object obj = zvd.p;
-        Object obj2 = zvdVar.a;
-        if (obj != obj2) {
-            t = Pair.create(t, obj2);
-        }
-        zvdVar.a = t;
-        zvdVar.m += u;
-        zvdVar.n += u;
-        return zvdVar;
-    }
-
-    @Override
-    public final int o() {
-        return this.g;
-    }
-
-    public final int q(Object obj) {
-        Integer num = (Integer) this.m.get(obj);
-        if (num == null) {
-            return -1;
-        }
-        return num.intValue();
-    }
-
-    public final int r(int i) {
-        return ghe.e(this.i, i + 1, false, false);
-    }
-
-    public final int s(int i) {
-        return ghe.e(this.j, i + 1, false, false);
-    }
-
-    public final Object t(int i) {
-        return this.l[i];
-    }
-
-    public final int u(int i) {
-        return this.i[i];
-    }
-
-    public final int v(int i) {
-        return this.j[i];
-    }
-
-    public final int w(int i, boolean z) {
-        if (z) {
-            c3b c3bVar = this.f;
-            int i2 = c3bVar.c[i] + 1;
-            int[] iArr = c3bVar.b;
-            if (i2 >= iArr.length) {
-                return -1;
-            }
-            return iArr[i2];
-        } else if (i >= this.e - 1) {
-            return -1;
-        } else {
-            return i + 1;
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 1:
+                RectF rectF = ProfileActivity.o7;
+                s09 s09Var = profileActivity.e;
+                s09Var.w.clear();
+                gj7.g1().edit().remove("settingsSearchRecent2").commit();
+                s09Var.f();
+                return;
+            case 2:
+                RectF rectF2 = ProfileActivity.o7;
+                profileActivity.getClass();
+                fna.k = null;
+                fna.l = null;
+                fna.z();
+                profileActivity.getConnectionsManager().switchBackend(true);
+                return;
+            case 6:
+                RectF rectF3 = ProfileActivity.o7;
+                my8 my8Var = profileActivity.R;
+                if (my8Var != null) {
+                    my8Var.J();
+                    return;
+                }
+                return;
+            default:
+                RectF rectF4 = ProfileActivity.o7;
+                profileActivity.getMessagesController().u(profileActivity.h1);
+                if (u41.a(profileActivity)) {
+                    u41.d(profileActivity, true).j();
+                    return;
+                }
+                return;
         }
     }
 
-    public final awd x(int i) {
-        return this.k[i];
+    @Override
+    public final void e(qzc qzcVar) {
     }
 
-    public nx8(java.util.ArrayList r8, defpackage.c3b r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nx8.<init>(java.util.ArrayList, c3b):void");
+    @Override
+    public final void a0(float f, int i) {
     }
 }

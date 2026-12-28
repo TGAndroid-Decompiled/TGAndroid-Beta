@@ -1,63 +1,62 @@
 package defpackage;
-public final class gp6 implements Runnable {
-    public final byte a;
-    public final xp6 b;
 
-    public gp6(xp6 xp6Var, byte b) {
-        this.a = b;
-        this.b = xp6Var;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class gp6 extends c4 {
+    public static final Parcelable.Creator<gp6> CREATOR = new d2i((byte) 20);
+    public ArrayList H;
+    public String I;
+    public String J;
+    public ArrayList K;
+    public boolean L;
+    public ArrayList M;
+    public ArrayList N;
+    public ArrayList O;
+    public ep6 P;
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public String s;
+    public int w;
+    public ArrayList x;
+    public qme y;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xp6 xp6Var = this.b;
-        switch (b) {
-            case 0:
-                xp6Var.C0();
-                return;
-            case 1:
-                uv5 uv5Var = xp6Var.J;
-                if (uv5Var != null) {
-                    xp6Var.I.h(uv5Var);
-                    xp6Var.J = null;
-                    return;
-                }
-                return;
-            case 2:
-                xp6Var.F0();
-                return;
-            case 3:
-                xp6Var.getLocationController().o(0, xp6Var.p0, true);
-                xp6Var.y = false;
-                return;
-            case 4:
-                mc5 mc5Var = xp6Var.I;
-                if (mc5Var != null) {
-                    mc5Var.n(an.M(70.0f), 0, an.M(70.0f), xp6Var.w0());
-                }
-                if (!xp6Var.R.getRadiusSet()) {
-                    double d = xp6Var.P;
-                    int i = (d > 0.0d ? 1 : (d == 0.0d ? 0 : -1));
-                    ti4 ti4Var = xp6Var.O;
-                    if (i > 0) {
-                        ti4Var.B(d);
-                    } else if (ti4Var != null) {
-                        ti4Var.z();
-                        xp6Var.O = null;
-                    }
-                }
-                xp6Var.R = null;
-                return;
-            case 5:
-                xp6Var.L0();
-                return;
-            case 6:
-                xp6Var.L0();
-                return;
-            default:
-                an.h3(new gp6(xp6Var, (byte) 1));
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.l(parcel, 3, this.b);
+        wwh.l(parcel, 4, this.c);
+        wwh.l(parcel, 5, this.d);
+        wwh.l(parcel, 6, this.e);
+        wwh.l(parcel, 7, this.f);
+        wwh.l(parcel, 8, this.h);
+        wwh.l(parcel, 9, this.n);
+        wwh.l(parcel, 10, this.r);
+        wwh.l(parcel, 11, this.s);
+        int i2 = this.w;
+        wwh.q(parcel, 12, 4);
+        parcel.writeInt(i2);
+        wwh.p(parcel, 13, this.x);
+        wwh.k(parcel, 14, this.y, i);
+        wwh.p(parcel, 15, this.H);
+        wwh.l(parcel, 16, this.I);
+        wwh.l(parcel, 17, this.J);
+        wwh.p(parcel, 18, this.K);
+        boolean z = this.L;
+        wwh.q(parcel, 19, 4);
+        parcel.writeInt(z ? 1 : 0);
+        wwh.p(parcel, 20, this.M);
+        wwh.p(parcel, 21, this.N);
+        wwh.p(parcel, 22, this.O);
+        wwh.k(parcel, 23, this.P, i);
+        wwh.s(parcel, r);
     }
 }

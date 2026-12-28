@@ -1,114 +1,262 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
+import java.util.Arrays;
 import org.telegram.tgnet.TLRPC;
-public abstract class xi7 extends FrameLayout {
-    public final u04 H;
-    public final ArrayList I;
-    public final ti7 J;
-    public final go0 K;
-    public TLRPC.Peer a;
-    public final boolean b;
-    public final rx1 c;
-    public final zh7 d;
-    public final vi7 e;
-    public final bi7 f;
-    public ValueAnimator h;
-    public final TLRPC.User n;
-    public final TLRPC.Chat r;
-    public boolean s;
-    public boolean w;
-    public final int x;
-    public boolean y;
+public final class xi7 {
+    public boolean b;
+    public int c;
+    public boolean d;
+    public int e;
+    public int f;
+    public int a = 0;
+    public final int[] g = new int[6];
+    public final int[] h = new int[6];
 
-    public xi7(Context context, rx1 rx1Var, go0 go0Var, zh7 zh7Var, TLRPC.User user, TLRPC.Chat chat, int i, ti7 ti7Var, int i2, final boolean z) {
-        super(context);
-        this.H = new u04(this, (byte) 29);
-        this.I = new ArrayList(10);
-        this.b = z;
-        this.c = rx1Var;
-        this.x = i;
-        this.K = go0Var;
-        this.n = user;
-        this.r = chat;
-        this.d = zh7Var;
-        this.J = ti7Var;
-        this.f = new bi7(this, context, ti7Var);
-        vi7 vi7Var = new vi7(context, ti7Var);
-        this.e = vi7Var;
-        eo0 c = go0Var.c(vi7Var, null, false);
-        c.q(r1g.k(ti7Var));
-        c.V.e = true;
-        c.r(an.M(8.0f));
-        c.s(an.M(16.0f));
-        vi7Var.setBackground(c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < 3; i4++) {
-            if (i4 == 0 && zh7Var.a != null) {
-                this.e.a(0, qo6.M0(2131748186, null));
-            } else if (i4 == 1 && zh7Var.b != null && !z) {
-                this.e.a(1, qo6.M0(2131748190, null));
-            } else {
-                if (i4 == 2 && zh7Var.c != null && !z) {
-                    this.e.a(2, qo6.M0(2131748189, null));
-                }
-            }
-            if (i4 == i2) {
-                i3 = this.e.a.size() - 1;
-            }
+    public static xi7 a(TLRPC.EmojiStatus emojiStatus) {
+        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
+            return null;
         }
-        this.f.setAdapter(new ci7(this, context));
-        this.f.setPosition(i3);
-        this.e.setSelectedTab(i3);
-        addView(this.e, tzg.e(-1, 66, 87));
-        addView(this.f, tzg.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, 66.0f));
-        this.e.setOnTabClick(new eq3(this, (byte) 29));
-        setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public final boolean onTouch(View view, MotionEvent motionEvent) {
-                if (motionEvent.getAction() == 1 && !z) {
-                    xi7.this.a(true);
-                }
-                return true;
-            }
-        });
-        this.s = true;
-        setAlpha(0.0f);
-        setScaleX(0.95f);
-        setScaleY(0.95f);
-        animate().alpha(1.0f).scaleX(1.0f).setDuration(250L).setInterpolator(ye2.V).scaleY(1.0f);
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+        xi7 xi7Var = new xi7();
+        xi7Var.c = -1;
+        xi7Var.d = true;
+        int i = tL_emojiStatusCollectible.edge_color | (-16777216);
+        int[] iArr = xi7Var.g;
+        iArr[0] = i;
+        int i2 = tL_emojiStatusCollectible.center_color | (-16777216);
+        iArr[1] = i2;
+        iArr[2] = i;
+        iArr[3] = i2;
+        int i3 = tL_emojiStatusCollectible.text_color | (-16777216);
+        iArr[4] = i3;
+        iArr[5] = i3;
+        System.arraycopy(iArr, 0, xi7Var.h, 0, 6);
+        xi7Var.a = tL_emojiStatusCollectible.pattern_color | (-16777216);
+        return xi7Var;
     }
 
-    public final void a(boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xi7.a(boolean):void");
+    public static xi7 b(c9d c9dVar) {
+        if (c9dVar == null) {
+            return null;
+        }
+        xi7 xi7Var = new xi7();
+        xi7Var.c = c9dVar.color_id;
+        xi7Var.d = c9dVar.hidden;
+        int i = c9dVar.flags;
+        if ((i & 8) != 0) {
+            xi7Var.e = c9dVar.channel_min_level;
+        }
+        if ((i & 16) != 0) {
+            xi7Var.f = c9dVar.group_min_level;
+        }
+        System.arraycopy(p(c9dVar.colors), 0, xi7Var.g, 0, 6);
+        System.arraycopy(p(c9dVar.dark_colors), 0, xi7Var.h, 0, 6);
+        return xi7Var;
     }
 
-    public abstract void b();
-
-    public abstract void c(boolean z);
-
-    public void setSendAsPeer(TLRPC.Peer peer) {
-        this.a = peer;
-        int i = 0;
-        while (true) {
-            View[] viewArr = this.f.e;
-            if (i < viewArr.length) {
-                View view = viewArr[i];
-                if (view != null) {
-                    ri7 ri7Var = (ri7) view;
-                    if (ri7Var.a == 1) {
-                        ri7Var.i();
-                    }
+    public static int[] p(d9d d9dVar) {
+        ArrayList<Integer> arrayList;
+        int[] iArr = new int[6];
+        iArr[0] = 0;
+        iArr[1] = 0;
+        iArr[2] = 0;
+        iArr[3] = 0;
+        iArr[4] = 0;
+        iArr[5] = 0;
+        if (d9dVar instanceof f9d) {
+            arrayList = ((f9d) d9dVar).colors;
+        } else if (d9dVar instanceof e9d) {
+            e9d e9dVar = (e9d) d9dVar;
+            ArrayList<Integer> arrayList2 = e9dVar.palette_colors;
+            ArrayList<Integer> arrayList3 = e9dVar.bg_colors;
+            ArrayList<Integer> arrayList4 = e9dVar.story_colors;
+            ArrayList<Integer> arrayList5 = new ArrayList<>();
+            if (arrayList2 != null) {
+                for (int i = 0; i < Math.min(2, arrayList2.size()); i++) {
+                    arrayList5.add(arrayList2.get(i));
                 }
-                i++;
-            } else {
-                return;
+            }
+            if (arrayList3 != null) {
+                for (int i2 = 0; i2 < Math.min(2, arrayList3.size()); i2++) {
+                    arrayList5.add(arrayList3.get(i2));
+                }
+            }
+            if (arrayList4 != null) {
+                for (int i3 = 0; i3 < Math.min(2, arrayList4.size()); i3++) {
+                    arrayList5.add(arrayList4.get(i3));
+                }
+            }
+            arrayList = arrayList5;
+        } else {
+            arrayList = null;
+        }
+        if (arrayList != null) {
+            if (arrayList.size() > 0) {
+                Arrays.fill(iArr, arrayList.get(0).intValue() | (-16777216));
+            }
+            for (int i4 = 0; i4 < Math.min(6, arrayList.size()); i4++) {
+                iArr[i4] = arrayList.get(i4).intValue() | (-16777216);
             }
         }
+        return iArr;
+    }
+
+    public final int c(boolean z) {
+        if (o(z)) {
+            return j(z);
+        }
+        return h(z);
+    }
+
+    public final int d(boolean z) {
+        int[] iArr;
+        if (o(z)) {
+            if (z) {
+                iArr = this.h;
+            } else {
+                iArr = this.g;
+            }
+            return iArr[3];
+        }
+        return h(z);
+    }
+
+    public final int e(int i, wie wieVar) {
+        boolean o;
+        int[] iArr;
+        int i2;
+        if (i >= 0 && i <= 5) {
+            if (this.b && (i2 = this.c) >= 0 && i2 < 7) {
+                return aje.u0(aje.l8[i2], wieVar);
+            }
+            if (wieVar != null) {
+                o = wieVar.a();
+            } else {
+                o = aje.I.o();
+            }
+            if (o) {
+                iArr = this.h;
+            } else {
+                iArr = this.g;
+            }
+            return iArr[i];
+        }
+        return 0;
+    }
+
+    public final int f() {
+        int[] iArr;
+        if (aje.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[0];
+    }
+
+    public final int g() {
+        int[] iArr;
+        if (aje.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[1];
+    }
+
+    public final int h(boolean z) {
+        int[] iArr;
+        if (z) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[1];
+    }
+
+    public final int i() {
+        int[] iArr;
+        if (aje.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[2];
+    }
+
+    public final int j(boolean z) {
+        int[] iArr;
+        if (z) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[2];
+    }
+
+    public final int k() {
+        int[] iArr;
+        if (aje.I.o()) {
+            iArr = this.h;
+        } else {
+            iArr = this.g;
+        }
+        return iArr[4];
+    }
+
+    public final int l(boolean z) {
+        if (z) {
+            return this.f;
+        }
+        return this.e;
+    }
+
+    public final int m(boolean z) {
+        int[] iArr;
+        if (o(z)) {
+            if (z) {
+                iArr = this.h;
+            } else {
+                iArr = this.g;
+            }
+            return iArr[4];
+        }
+        return j(z);
+    }
+
+    public final int n(boolean z) {
+        boolean o = o(z);
+        int[] iArr = this.g;
+        int[] iArr2 = this.h;
+        if (o) {
+            if (z) {
+                iArr = iArr2;
+            }
+            return iArr[5];
+        }
+        if (z) {
+            iArr = iArr2;
+        }
+        return iArr[3];
+    }
+
+    public final boolean o(boolean z) {
+        int[] iArr;
+        int[] iArr2 = this.g;
+        int[] iArr3 = this.h;
+        if (z) {
+            iArr = iArr3;
+        } else {
+            iArr = iArr2;
+        }
+        int i = iArr[5];
+        if (z) {
+            iArr2 = iArr3;
+        }
+        if (i == iArr2[0]) {
+            return false;
+        }
+        return true;
     }
 }

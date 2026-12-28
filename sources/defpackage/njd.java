@@ -1,30 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class njd extends TLMethod {
-    public int limit;
-    public TLRPC.InputWebFileLocation location;
-    public int offset;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_upload_webFile.TLdeserialize(inputSerializedData, i, z);
+import org.telegram.tgnet.tl.TL_keyboard;
+public abstract class njd {
+    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (keyboardButtonProto != null) {
+            TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+            if (cls.isInstance(type)) {
+                return (TL_keyboard.ButtonTypeProto) cls.cast(type);
+            }
+            return null;
+        }
+        return null;
     }
 
-    @Override
-    public final String getName() {
-        return "upload.getWebFile";
+    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        if (!c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) && !c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class)) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(619086221);
-        this.location.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (a(keyboardButtonProto, cls) != null) {
+            return true;
+        }
+        return false;
     }
 }

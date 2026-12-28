@@ -1,89 +1,51 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class zvf implements wyf {
-    public static final Object d = new Object();
-    public static final gf6 e = new gf6(p0g.class, (byte) 3);
-    public static final boolean f;
-    public static final qdh h;
-    public volatile Object a;
-    public volatile lvf b;
-    public volatile tvf c;
+import android.os.AsyncTask;
+import java.util.concurrent.CountDownLatch;
+public final class zvf extends AsyncTask {
+    public static final int f = 0;
+    public final String a;
+    public final CountDownLatch b = new CountDownLatch(1);
+    public final String[] c = new String[2];
+    public String d;
+    public final awf e;
 
-    static {
-        boolean z;
-        Object obj;
-        Throwable th;
-        Throwable th2;
-        ?? r0;
-        Object obj2;
-        try {
-            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
-        } catch (SecurityException unused) {
-            z = false;
-        }
-        f = z;
-        String property = System.getProperty("java.runtime.name", "");
-        Throwable th3 = null;
-        if (property != null && !property.contains("Android")) {
-            try {
-                obj2 = new Object();
-            } catch (NoClassDefFoundError unused2) {
-                obj2 = new Object();
-            }
-        } else {
-            try {
-                obj2 = new Object();
-            } catch (Error | Exception e2) {
-                try {
-                    obj = new Object();
-                } catch (Error | Exception e3) {
-                    th3 = e3;
-                    obj = new Object();
-                }
-                th = th3;
-                th2 = e2;
-                r0 = obj;
-            }
-        }
-        th = null;
-        th2 = null;
-        r0 = obj2;
-        h = r0;
-        if (th != null) {
-            gf6 gf6Var = e;
-            Logger c = gf6Var.c();
-            Level level = Level.SEVERE;
-            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
-            gf6Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
-        }
+    public zvf(awf awfVar, String str) {
+        this.e = awfVar;
+        this.a = str;
     }
 
-    public final void a(tvf tvfVar) {
-        tvfVar.a = null;
-        while (true) {
-            tvf tvfVar2 = this.c;
-            if (tvfVar2 != tvf.c) {
-                tvf tvfVar3 = null;
-                while (tvfVar2 != null) {
-                    tvf tvfVar4 = tvfVar2.b;
-                    if (tvfVar2.a != null) {
-                        tvfVar3 = tvfVar2;
-                    } else if (tvfVar3 != null) {
-                        tvfVar3.b = tvfVar4;
-                        if (tvfVar3.a == null) {
-                            break;
-                        }
-                    } else if (h.g(this, tvfVar2, tvfVar4)) {
-                    }
-                    tvfVar2 = tvfVar4;
-                }
-                return;
-            }
-            return;
-        }
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zvf.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
-    public abstract Throwable d();
+    @Override
+    public final void onPostExecute(Object obj) {
+        String[] strArr = (String[]) obj;
+        String str = strArr[0];
+        awf awfVar = this.e;
+        if (str != null) {
+            if (y21.a) {
+                StringBuilder sb = new StringBuilder("start play youtube video ");
+                sb.append(strArr[1]);
+                sb.append(" ");
+                g59.r(strArr[0], sb);
+            }
+            awfVar.x = true;
+            awfVar.y = strArr[0];
+            String str2 = strArr[1];
+            awfVar.H = str2;
+            if (str2.equals("hls")) {
+                awfVar.L = true;
+            }
+            if (awfVar.s) {
+                awfVar.i();
+            }
+            awfVar.j(false, true);
+            awfVar.j0.d(true, true);
+        } else if (!isCancelled()) {
+            awfVar.h();
+        }
+    }
 }

@@ -1,137 +1,129 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.ui.ProfileActivity;
-public final class u66 extends View {
-    private final Path H;
-    public final int[] I;
-    public final int[] J;
-    public Paint K;
-    public Paint L;
-    public LinearGradient M;
-    public final Matrix N;
-    public final y66 O;
-    public boolean a;
-    public final Bitmap b;
-    public final Paint c;
-    public Bitmap d;
-    public final Paint e;
-    public final float f;
-    public final float h;
-    public final int n;
-    private final Path r;
-    public final RectF s;
-    public float w;
-    public float x;
-    public float y;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.LaunchActivity;
+public final class u66 implements tm3, re {
+    public final int a;
+    public final KeyEvent.Callback b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public u66(y66 y66Var, Context context) {
-        super(context);
-        float f;
-        this.O = y66Var;
-        this.r = new Path();
-        this.s = new RectF();
-        this.H = new Path();
-        this.I = new int[2];
-        this.J = new int[2];
-        this.N = new Matrix();
-        View view = y66Var.f;
-        Rect rect = y66Var.G;
-        if (view != null && (view.getParent() instanceof View)) {
-            this.f = view.getY() + ((View) view.getParent()).getY();
-            if (y66Var.S) {
-                f = Math.min(an.M(68.0f), Math.max(0.0f, view.getY() + ((View) view.getParent()).getY() + view.getHeight()));
+    public u66(b61 b61Var, bw0 bw0Var, int i, p99 p99Var, TextView textView, d8f d8fVar) {
+        this.b = b61Var;
+        this.c = bw0Var;
+        this.a = i;
+        this.d = p99Var;
+        this.e = textView;
+        this.f = d8fVar;
+    }
+
+    @Override
+    public final boolean K() {
+        return false;
+    }
+
+    @Override
+    public final boolean t(zm3 zm3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, uue uueVar) {
+        String str;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        final LaunchActivity launchActivity = (LaunchActivity) this.b;
+        final qzc qzcVar = (qzc) this.c;
+        final String str2 = (String) this.d;
+        final String str3 = (String) this.e;
+        final zm3 zm3Var2 = (zm3) this.f;
+        String str4 = LaunchActivity.I1;
+        final long j = ((wl7) arrayList.get(0)).a;
+        final tub O0 = gj7.w1(launchActivity.S).O0(Long.valueOf(-j));
+        final int i3 = this.a;
+        if (O0 != null && (O0.creator || ((tL_chatAdminRights = O0.admin_rights) != null && tL_chatAdminRights.add_admins))) {
+            gj7.w1(i3).I(O0, qzcVar, new vi7() {
+                @Override
+                public final void a(boolean z3, TLRPC.TL_chatAdminRights tL_chatAdminRights2, String str5) {
+                    String str6 = LaunchActivity.I1;
+                    nm.h3(new s76(LaunchActivity.this, str2, tL_chatAdminRights2, z3, str3, i3, O0, zm3Var2, qzcVar, j, str5));
+                }
+            });
+        } else {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
+            String M0 = ki6.M0(2131754456, null);
+            ze zeVar = alertDialog$Builder.a;
+            zeVar.V = M0;
+            if (O0 == null) {
+                str = "";
             } else {
-                f = 0.0f;
+                str = O0.title;
             }
-            this.h = f;
-        } else {
-            this.f = 0.0f;
-            this.h = 0.0f;
+            zeVar.X = nm.X2(ki6.a0("AddMembersAlertNamesText", null, 2131754392, n6f.r(qzcVar), str));
+            alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+            alertDialog$Builder.j(ki6.M0(2131754456, null), new re() {
+                @Override
+                public final void u(ze zeVar2, int i4) {
+                    String str5 = LaunchActivity.I1;
+                    Bundle m = du2.m("scrollToTopOnResume", true);
+                    long j2 = -j;
+                    m.putLong("chat_id", j2);
+                    yv1 yv1Var = new yv1(m);
+                    int i5 = i3;
+                    yv7.f(i5).k(yv7.s, new Object[0]);
+                    gj7.w1(i5).k(j2, qzcVar, str3, yv1Var, false, null, null);
+                    ((ActionBarLayout) LaunchActivity.this.O()).U(yv1Var, true, false);
+                }
+            });
+            alertDialog$Builder.o();
         }
-        this.n = gr2.p(0, y66Var.s);
-        if (y66Var.t && (view instanceof jfe) && (y66Var.c instanceof ProfileActivity)) {
-            this.c = new Paint(3);
-            Bitmap createBitmap = Bitmap.createBitmap(rect.width() + view.getWidth(), rect.height() + view.getHeight(), Bitmap.Config.ARGB_8888);
-            this.b = createBitmap;
-            Canvas canvas = new Canvas(createBitmap);
-            canvas.translate(rect.left, rect.top);
-            view.draw(canvas);
-        } else {
-            this.c = null;
-            this.b = null;
-        }
-        if (!y66Var.u && !y66Var.v) {
-            return;
-        }
-        this.e = new Paint(3);
-        view.setAlpha(0.0f);
-        ViewGroup viewGroup = y66Var.b;
-        j35 j35Var = new j35(this, (byte) 13);
-        if (viewGroup == null) {
-            ica.d(j35Var);
-            return;
-        }
-        int i = ica.S;
-        an.n2(new pu9(viewGroup, j35Var, (byte) 6), 15.0f);
-    }
-
-    public final boolean a() {
-        int[] iArr;
-        int[] iArr2;
-        this.H.rewind();
-        getLocationInWindow(this.J);
-        ArrayList arrayList = this.O.Y;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view.isShown() && view.getAlpha() > 0.0f) {
-                view.getLocationInWindow(this.I);
-                ((v66) view).e(new t66(this, iArr2[0] - iArr[0], iArr2[1] - iArr[1], (byte) 0));
-            }
-        }
-        return !this.H.isEmpty();
-    }
-
-    public final void b(float f, float f2, Path path) {
-        this.H.addPath(path, f, f2);
+        return true;
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u66.onDraw(android.graphics.Canvas):void");
+    public final void u(ze zeVar, int i) {
+        int i2;
+        b61 b61Var = (b61) this.b;
+        bw0 bw0Var = (bw0) this.c;
+        p99 p99Var = (p99) this.d;
+        TextView textView = (TextView) this.e;
+        d8f d8fVar = (d8f) this.f;
+        String obj = b61Var.getText().toString();
+        if (obj.length() > 0 && obj.length() <= 32) {
+            q99 f = q99.f(this.a);
+            if (p99Var == null) {
+                i2 = -1;
+            } else {
+                i2 = p99Var.a;
+            }
+            p99 d = f.d(obj);
+            if (d != null && d.a != i2) {
+                nm.E3(b61Var);
+                textView.setText(ki6.M0(2131752605, null));
+                bw0Var.a(Boolean.TRUE);
+                return;
+            }
+            d8fVar.a(obj);
+            zeVar.dismiss();
+            return;
+        }
+        nm.E3(b61Var);
+        bw0Var.a(Boolean.FALSE);
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        y66 y66Var = this.O;
-        rn0.d(y66Var.n, this);
-        ViewGroup viewGroup = y66Var.H;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
-        }
+    public final boolean w(zm3 zm3Var) {
+        return false;
     }
 
-    public void setProgress(float f) {
-        if (this.y == f) {
-            return;
-        }
-        this.y = f;
-        invalidate();
+    public u66(LaunchActivity launchActivity, int i, qzc qzcVar, String str, String str2, zm3 zm3Var) {
+        this.b = launchActivity;
+        this.a = i;
+        this.c = qzcVar;
+        this.d = str;
+        this.e = str2;
+        this.f = zm3Var;
     }
 }

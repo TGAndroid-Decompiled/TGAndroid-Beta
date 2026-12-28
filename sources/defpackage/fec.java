@@ -2,25 +2,34 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class fec extends x9c {
-    public long channel_id;
-    public int max_id;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+public final class fec extends ibc {
+    public boolean expired;
+    public TL_stars.StarGift gift;
+    public TL_stars.StarsAmount price;
 
     @Override
     public final String getName() {
-        return "updateReadChannelOutbox";
+        return "messageActionStarGiftPurchaseOfferDeclined";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.max_id = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.expired = TLObject.hasFlag(readInt32, 1);
+        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.price = TL_stars.StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1218471511);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(1940760427);
+        int flag = TLObject.setFlag(this.flags, 1, this.expired);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.gift.serializeToStream(outputSerializedData);
+        this.price.serializeToStream(outputSerializedData);
     }
 }

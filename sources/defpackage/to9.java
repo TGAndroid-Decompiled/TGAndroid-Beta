@@ -1,142 +1,141 @@
 package defpackage;
 
 import android.content.Context;
-import android.database.Observable;
-import android.os.Trace;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.List;
-public abstract class to9 {
-    public final uo9 a = new Observable();
-    public boolean b = false;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class to9 extends ImageView implements tie {
+    public final int a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public byte e;
+    public int f;
+    public final wie h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public void B(vo9 vo9Var) {
-        this.a.registerObserver(vo9Var);
+    public to9(int i, wie wieVar, Context context) {
+        super(context);
+        this.e = (byte) 20;
+        this.f = aje.X5;
+        this.n = true;
+        this.s = true;
+        this.b = i;
+        this.a = i;
+        this.h = wieVar;
+        if (i != 0) {
+            setImageResource(i);
+        }
+        setScaleType(ImageView.ScaleType.CENTER);
+        cxh.a(this);
+        updateColors();
     }
 
-    public final void C(boolean z) {
-        if (!this.a.a()) {
-            this.b = z;
+    public final void a() {
+        e(this.a);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.xi));
+        hashSet.add(Integer.valueOf(aje.A6));
+        hashSet.add(Integer.valueOf(aje.c6));
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final void b() {
+        if (!this.s) {
+            return;
+        }
+        this.s = false;
+        updateColors();
+    }
+
+    public final void c(int i) {
+        if (this.f == i) {
+            return;
+        }
+        this.f = i;
+        updateColors();
+    }
+
+    public final void d() {
+        this.c = true;
+        vo9 vo9Var = new vo9(getContext(), this.b);
+        vo9Var.d = this.f;
+        vo9Var.a(this.d);
+        setImageDrawable(vo9Var);
+    }
+
+    public final void e(int i) {
+        if (this.b == i) {
+            return;
+        }
+        this.b = i;
+        if (this.c) {
+            vo9 vo9Var = new vo9(getContext(), i);
+            vo9Var.d = this.f;
+            vo9Var.a(this.d);
+            nm.R3(this, vo9Var);
+            return;
+        }
+        nm.Q3(this, i);
+    }
+
+    @Override
+    public void setEnabled(boolean z) {
+        float f;
+        if (this.n == z) {
+            return;
+        }
+        setClickable(z);
+        ViewPropertyAnimator animate = animate();
+        this.n = z;
+        if (z) {
+            f = 1.0f;
         } else {
-            dld.b("Cannot change whether this adapter has stable IDs while the adapter has registered observers.");
+            f = 0.5f;
+        }
+        animate.alpha(f).setDuration(320L).setInterpolator(h63.h).start();
+    }
+
+    public void setPremiumLocked(boolean z) {
+        this.d = z;
+        if (getDrawable() instanceof vo9) {
+            ((vo9) getDrawable()).a(z);
         }
     }
 
-    public final pp9 a(ViewGroup viewGroup, int i) {
-        try {
-            int i2 = o5e.a;
-            Trace.beginSection("RV CreateView");
-            pp9 x = x(viewGroup, i);
-            if (x.a.getParent() == null) {
-                x.f = i;
-                Trace.endSection();
-                return x;
+    @Override
+    public void setSelected(boolean z) {
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        updateColors();
+    }
+
+    @Override
+    public final void updateColors() {
+        int i;
+        boolean z = this.r;
+        wie wieVar = this.h;
+        if (z) {
+            if (this.s) {
+                i = aje.xi;
+            } else {
+                i = aje.A6;
             }
-            throw new IllegalStateException("ViewHolder views must not be attached when created. Ensure that you are not passing 'true' to the attachToRoot parameter of LayoutInflater.inflate(..., boolean attachToRoot)");
-        } catch (Throwable th) {
-            int i3 = o5e.a;
-            Trace.endSection();
-            throw th;
+            int v0 = aje.v0(null, i, false);
+            setBackground(aje.X(aje.s(aje.u0(this.f, wieVar), aje.q1(0.1f, v0)), aje.q1(0.1f, v0), nm.M(this.e), nm.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            return;
         }
-    }
-
-    public int b() {
-        return 14;
-    }
-
-    public long c(int i) {
-        return -1L;
-    }
-
-    public int d(int i) {
-        return 0;
-    }
-
-    public int e() {
-        return b();
-    }
-
-    public void f() {
-        this.a.b();
-    }
-
-    public void g(int i) {
-        this.a.d(i, 1, null);
-    }
-
-    public final void h(int i, Object obj) {
-        this.a.d(i, 1, obj);
-    }
-
-    public void i(int i) {
-        this.a.e(i, 1);
-    }
-
-    public void j(int i, int i2) {
-        this.a.c(i, i2);
-    }
-
-    public void m(int i, int i2) {
-        this.a.d(i, i2, null);
-    }
-
-    public void n(int i, int i2, Object obj) {
-        this.a.d(i, i2, obj);
-    }
-
-    public void p(int i, int i2) {
-        this.a.e(i, i2);
-    }
-
-    public void q(int i, int i2) {
-        this.a.f(i, i2);
-    }
-
-    public void s(int i) {
-        this.a.f(i, 1);
-    }
-
-    public void w(pp9 pp9Var, int i, List list) {
-        t(pp9Var, i);
-    }
-
-    public pp9 x(ViewGroup viewGroup, int i) {
-        Context context = viewGroup.getContext();
-        ?? linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setPadding(an.M(16.0f), an.M(8.0f), an.M(16.0f), an.M(8.0f));
-        ac acVar = new ac(context, (byte) 13);
-        linearLayout.b = acVar;
-        e38.i(acVar);
-        acVar.setTextSize(1, 16.0f);
-        int i2 = ord.A6;
-        qsd.X(acVar, i2, null);
-        acVar.setTag(Integer.valueOf(i2));
-        acVar.setMaxLines(2);
-        acVar.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(acVar, tzg.q(-1, -2, 1.0f, 16, 0, 0, an.M(8.0f), 0));
-        TextView textView = new TextView(context);
-        linearLayout.a = textView;
-        textView.setTextSize(1, 14.0f);
-        int i3 = ord.s6;
-        qsd.X(textView, i3, null);
-        textView.setTag(Integer.valueOf(i3));
-        linearLayout.addView(textView, tzg.p(-2, -2, 0.0f, 16));
-        linearLayout.setLayoutParams(new bp9(-1, -2));
-        return new pp9(linearLayout);
-    }
-
-    public void A(pp9 pp9Var) {
-    }
-
-    public void y(pp9 pp9Var) {
-    }
-
-    public void z(pp9 pp9Var) {
-    }
-
-    public void t(pp9 pp9Var, int i) {
+        setBackground(aje.X(aje.u0(this.f, wieVar), aje.u0(aje.c6, wieVar), nm.M(this.e), nm.M(this.e)));
+        setColorFilter(new PorterDuffColorFilter(aje.u0(aje.A6, wieVar), PorterDuff.Mode.SRC_IN));
     }
 }

@@ -1,55 +1,41 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.app.FragmentTransaction;
-import android.app.PendingIntent;
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-public abstract class fa0 {
-    public static final long a = SystemClock.elapsedRealtime();
-    public static final int b = 0;
+import java.io.File;
+public final class fa0 {
+    public final ea0 a;
+    public final String b;
+    public final File c;
 
-    public static void a(Task task, Activity activity) {
-        ?? obj = new Object();
-        int incrementAndGet = ctf.f.incrementAndGet();
-        obj.a = incrementAndGet;
-        ctf.e.put(incrementAndGet, obj);
-        ctf.d.postDelayed(obj, 600000L);
-        task.addOnCompleteListener(obj);
-        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
-        int i = obj.a;
-        Bundle bundle = new Bundle();
-        bundle.putInt("resolveCallId", i);
-        bundle.putInt("requestCode", 991);
-        bundle.putLong("initializationElapsedRealtime", a);
-        Fragment fragment = new Fragment();
-        fragment.setArguments(bundle);
-        int i2 = obj.a;
-        StringBuilder sb = new StringBuilder(58);
-        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
-        sb.append(i2);
-        beginTransaction.add(fragment, sb.toString()).commit();
-    }
-
-    public static void b(Activity activity, int i, int i2, Intent intent) {
-        PendingIntent createPendingResult = activity.createPendingResult(i, intent, 1073741824);
-        if (createPendingResult == null) {
-            if (Log.isLoggable("AutoResolveHelper", 5)) {
-                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
-                return;
-            }
+    public fa0(ea0 ea0Var, String str, File file) {
+        this.a = ea0Var;
+        if (str != null) {
+            this.b = str;
+            this.c = file;
             return;
         }
-        try {
-            createPendingResult.send(i2);
-        } catch (PendingIntent.CanceledException e) {
-            if (Log.isLoggable("AutoResolveHelper", 6)) {
-                Log.e("AutoResolveHelper", "Exception sending pending result", e);
+        i1g.h("Null sessionId");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof fa0) {
+                fa0 fa0Var = (fa0) obj;
+                if (this.a.equals(fa0Var.a) && this.b.equals(fa0Var.b) && this.c.equals(fa0Var.c)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
     }
 }

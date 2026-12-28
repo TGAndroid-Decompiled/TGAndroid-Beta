@@ -1,45 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class m9d extends TLMethod {
-    public int flags;
-    public TLRPC.InputPeer peer;
-    public TLRPC.InputPeer saved_peer_id;
-    public int top_msg_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class m9d extends TLObject {
+    public ArrayList<tub> chats;
+    public ArrayList<flc> urls;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "messages.readReactions";
+        return "help.recentMeUrls";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.urls = Vector.deserialize(inputSerializedData, new y6d((byte) 15), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1631301741);
-        int i = this.flags;
-        if (this.saved_peer_id != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 2, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(235081943);
+        Vector.serialize(outputSerializedData, this.urls);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

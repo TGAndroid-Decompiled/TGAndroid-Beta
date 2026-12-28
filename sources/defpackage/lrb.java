@@ -1,26 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class lrb implements qhe {
+import org.telegram.tgnet.OutputSerializedData;
+public final class lrb extends jrb {
     public final byte a;
-    public final mrb b;
 
-    public lrb(mrb mrbVar, byte b) {
-        this.a = b;
-        this.b = mrbVar;
+    @Override
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "botMenuButtonCommands";
+            default:
+                return "botMenuButtonDefault";
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        mrb mrbVar = this.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-        switch (b) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        switch (this.a) {
             case 0:
-                mrbVar.d(tL_messages_stickerSet);
+                outputSerializedData.writeInt32(1113113093);
                 return;
             default:
-                mrbVar.b(tL_messages_stickerSet);
+                outputSerializedData.writeInt32(1966318984);
                 return;
         }
     }

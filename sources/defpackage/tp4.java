@@ -1,318 +1,287 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Display;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.FiltersSetupActivity;
-public final class tp4 extends FrameLayout implements hrd {
-    public ValueAnimator H;
-    public boolean I;
-    public final go J;
-    public final Paint K;
-    public final FiltersSetupActivity L;
-    public final i5b a;
-    public final TextView b;
-    public final ImageView c;
-    public int d;
-    public int e;
-    public final View f;
-    public final ImageView h;
-    public final sp4 n;
-    public boolean r;
-    public final wn6 s;
-    public boolean w;
-    public float x;
-    public qp7 y;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.WindowManager;
+import android.widget.PopupMenu;
+import java.util.Arrays;
+public final class tp4 extends ActionMode {
+    public final Context a;
+    public final ActionMode.Callback2 b;
+    public final Menu c;
+    public final Rect d;
+    public final Rect e;
+    public final Rect f;
+    public final int[] g;
+    public final int[] h;
+    public final int[] i;
+    public final Rect j;
+    public final Rect k;
+    public final Rect l;
+    public final View m;
+    public final Point n;
+    public final int o;
+    public final rp4 p = new rp4(this, (byte) 0);
+    public final rp4 q = new rp4(this, (byte) 1);
+    public final dr4 r;
+    public final sp4 s;
 
-    public tp4(FiltersSetupActivity filtersSetupActivity, Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        krd krdVar;
-        int i4;
-        float f;
-        float f2;
-        int i5;
-        int i6;
-        float f3;
-        float f4;
-        int i7;
-        float f5;
-        float f6;
-        int i8;
-        this.L = filtersSetupActivity;
-        this.d = -2;
-        this.e = -1;
-        this.r = false;
-        this.J = new go(this, 0L, 420L, d93.h);
-        this.K = new Paint(1);
-        setWillNotDraw(false);
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setFocusable(false);
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(2131231637);
-        int i9 = ord.Di;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        qsd.s(imageView, i9, null, mode);
-        imageView.setContentDescription(qo6.M0(2131750628, null));
-        imageView.setClickable(true);
-        if (qo6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        addView(imageView, tzg.d(48, 48.0f, i | 16, 7.0f, 0.0f, 6.0f, 0.0f));
-        View view = new View(context);
-        this.f = view;
-        if (qo6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(view, tzg.d(20, 20.0f, i2 | 16, 22.0f, 0.0f, 22.0f, 0.0f));
-        i5b i5bVar = new i5b(context);
-        this.a = i5bVar;
-        i5bVar.setPadding(0, an.M(4.0f), 0, an.M(4.0f));
-        qsd.W(i5bVar, ord.A6, null);
-        i5bVar.setTextSize(16);
-        i5bVar.setMaxLines(1);
-        if (qo6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        i5bVar.setGravity(i3 | 16);
-        Drawable drawable = getContext().getDrawable(2131232505);
-        qsd.x(this, drawable, i9, null, mode);
-        i5bVar.i(drawable);
-        int i10 = ord.xi;
-        krdVar = ((e) filtersSetupActivity).resourceProvider;
-        i5bVar.setEmojiColor(ord.u0(i10, krdVar));
-        boolean z = qo6.a0;
-        if (z) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i11 = i4 | 48;
-        if (z) {
-            f = 80.0f;
-        } else {
-            f = 64.0f;
-        }
-        if (z) {
-            f2 = 64.0f;
-        } else {
-            f2 = 80.0f;
-        }
-        addView(i5bVar, tzg.d(-1, -2.0f, i11, f, 10.0f, f2, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        qsd.X(textView, ord.t6, null);
-        textView.setTextSize(1, 13.0f);
-        if (qo6.a0) {
-            i5 = 5;
-        } else {
-            i5 = 3;
-        }
-        textView.setGravity(i5);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setPadding(0, 0, 0, 0);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z2 = qo6.a0;
-        if (z2) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        int i12 = i6 | 48;
-        if (z2) {
-            f3 = 80.0f;
-        } else {
-            f3 = 64.0f;
-        }
-        if (z2) {
-            f4 = 64.0f;
-        } else {
-            f4 = 80.0f;
-        }
-        addView(textView, tzg.d(-2, -2.0f, i12, f3, 35.0f, f4, 0.0f));
-        textView.setVisibility(8);
-        wn6 wn6Var = new wn6();
-        this.s = wn6Var;
-        wn6Var.D = true;
-        wn6Var.t = 2.0f;
-        int i13 = ord.c6;
-        int v0 = ord.v0(null, i13, false);
-        wn6Var.h(ord.q1(0.4f, v0), ord.q1(1.0f, v0), ord.q1(0.9f, v0), ord.q1(1.7f, v0));
-        int M = an.M(1.0f);
-        wn6Var.x.setStrokeWidth(M);
-        wn6Var.k(40.0f);
-        sp4 sp4Var = new sp4(this, context, M, (byte) 0);
-        this.n = sp4Var;
-        wn6Var.setCallback(sp4Var);
-        sp4Var.setFocusable(false);
-        sp4Var.setScaleType(scaleType);
-        e4a d0 = ord.d0(v0, 1, -1);
-        msd M2 = qsd.M(i13);
-        sp4Var.setBackground(d0);
-        qsd.j(sp4Var, d0, null, M2, null);
-        qsd.s(sp4Var, i9, null, mode);
-        sp4Var.setContentDescription(qo6.M0(2131750627, null));
-        sp4Var.setVisibility(8);
-        sp4Var.setImageResource(2131232222);
-        qsd.s(sp4Var, i9, null, mode);
-        boolean z3 = qo6.a0;
-        if (z3) {
-            i7 = 3;
-        } else {
-            i7 = 5;
-        }
-        int i14 = i7 | 16;
-        if (z3) {
-            f5 = 52.0f;
-        } else {
-            f5 = 6.0f;
-        }
-        if (z3) {
-            f6 = 6.0f;
-        } else {
-            f6 = 52.0f;
-        }
-        addView(sp4Var, tzg.d(40, 40.0f, i14, f5, 0.0f, f6, 0.0f));
-        sp4Var.setOnClickListener(new pk3(this, (byte) 18));
-        ImageView imageView2 = new ImageView(context);
-        this.h = imageView2;
-        imageView2.setFocusable(false);
-        imageView2.setScaleType(scaleType);
-        e4a d02 = ord.d0(ord.v0(null, i13, false), 1, -1);
-        msd M3 = qsd.M(i13);
-        imageView2.setBackground(d02);
-        qsd.j(imageView2, d02, null, M3, null);
-        qsd.s(imageView2, i9, null, mode);
-        imageView2.setImageResource(2131232056);
-        imageView2.setContentDescription(qo6.M0(2131754834, null));
-        if (qo6.a0) {
-            i8 = 3;
-        } else {
-            i8 = 5;
-        }
-        addView(imageView2, tzg.d(40, 40.0f, i8 | 16, 6.0f, 0.0f, 6.0f, 0.0f));
-    }
-
-    public qp7 getCurrentFilter() {
-        return this.y;
-    }
-
-    public float getDraggingProgress() {
-        return this.J.c;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        float e = this.J.e(this.I);
-        int i = 0;
-        if (e > 0.0f) {
-            int v0 = ord.v0(null, ord.X5, false);
-            Paint paint = this.K;
-            paint.setColor(v0);
-            paint.setAlpha((int) (255.0f * e));
-            paint.setShadowLayer(an.M(12.0f) * e, 0.0f, an.M(3.0f), ord.q1(e, 301989888));
-            float M2 = an.M(8.0f) * e;
-            float M3 = an.M(12.0f) * e;
-            canvas.drawRoundRect(M2, 0.0f, getWidth() - M2, getHeight(), M3, M3, paint);
-        }
-        if (this.w && e < 1.0f) {
-            int alpha = ord.h0.getAlpha();
-            ord.h0.setAlpha((int) ((1.0f - e) * alpha));
-            if (qo6.a0) {
-                M = 0.0f;
-            } else {
-                M = an.M(62.0f);
+    public tp4(Context context, ActionMode.Callback2 callback2, View view, dr4 dr4Var) {
+        this.a = context;
+        this.b = callback2;
+        PopupMenu popupMenu = new PopupMenu(context, null);
+        Menu menu = popupMenu.getMenu();
+        this.c = menu;
+        setType(1);
+        popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public final boolean onMenuItemClick(MenuItem menuItem) {
+                tp4 tp4Var = tp4.this;
+                return tp4Var.b.onActionItemClicked(tp4Var, menuItem);
             }
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (qo6.a0) {
-                i = an.M(62.0f);
+        });
+        this.d = new Rect();
+        this.e = new Rect();
+        this.f = new Rect();
+        int[] iArr = new int[2];
+        this.g = iArr;
+        this.h = new int[2];
+        this.i = new int[2];
+        this.j = new Rect();
+        this.k = new Rect();
+        this.l = new Rect();
+        this.m = view;
+        view.getLocationOnScreen(iArr);
+        this.o = nm.M(20.0f);
+        this.n = new Point();
+        dr4Var.e = menu;
+        dr4Var.g = new MenuItem.OnMenuItemClickListener() {
+            @Override
+            public final boolean onMenuItemClick(MenuItem menuItem) {
+                tp4 tp4Var = tp4.this;
+                return tp4Var.b.onActionItemClicked(tp4Var, menuItem);
             }
-            canvas.drawLine(M, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
-            ord.h0.setAlpha(alpha);
+        };
+        this.r = dr4Var;
+        sp4 sp4Var = new sp4(dr4Var);
+        this.s = sp4Var;
+        sp4Var.b = false;
+        sp4Var.c = false;
+        sp4Var.d = false;
+        sp4Var.e = true;
+        sp4Var.f = true;
+    }
+
+    public static boolean a(Rect rect, Rect rect2) {
+        if (rect.left <= rect2.right && rect2.left <= rect.right && rect.top <= rect2.bottom && rect2.top <= rect.bottom) {
+            return true;
         }
-        qp7 qp7Var = this.y;
-        if (qp7Var != null) {
-            boolean z = qp7Var.p;
-            float f = this.x;
-            if (z) {
-                if (f != 1.0f) {
-                    this.x = f + 0.10666667f;
-                    invalidate();
+        return false;
+    }
+
+    public final void b() {
+        Rect rect = this.d;
+        Rect rect2 = this.e;
+        rect2.set(rect);
+        View view = this.m;
+        ViewParent parent = view.getParent();
+        if (parent instanceof ViewGroup) {
+            parent.getChildVisibleRect(view, rect2, null);
+            int[] iArr = this.i;
+            rect2.offset(iArr[0], iArr[1]);
+        } else {
+            int[] iArr2 = this.g;
+            rect2.offset(iArr2[0], iArr2[1]);
+        }
+        Display defaultDisplay = ((WindowManager) this.a.getSystemService(WindowManager.class)).getDefaultDisplay();
+        Point point = this.n;
+        defaultDisplay.getRealSize(point);
+        int i = point.x;
+        int i2 = point.y;
+        Rect rect3 = this.l;
+        rect3.set(0, 0, i, i2);
+        boolean a = a(rect2, rect3);
+        sp4 sp4Var = this.s;
+        Rect rect4 = this.f;
+        if (a) {
+            Rect rect5 = this.j;
+            if (a(rect2, rect5)) {
+                sp4Var.d = false;
+                rect2.set(Math.max(rect2.left, rect5.left), Math.max(rect2.top, rect5.top), Math.min(rect2.right, rect5.right), Math.min(rect2.bottom, rect5.bottom + this.o));
+                if (!rect2.equals(rect4)) {
+                    rp4 rp4Var = this.p;
+                    view.removeCallbacks(rp4Var);
+                    sp4Var.getClass();
+                    if (System.currentTimeMillis() - sp4Var.g > 500) {
+                        sp4Var.c = true;
+                    }
+                    view.postDelayed(rp4Var, 50L);
+                    dr4 dr4Var = this.r;
+                    dr4Var.c.set(rect2);
+                    if (dr4Var.b.e()) {
+                        dr4Var.c();
+                    }
                 }
-            } else if (f != 0.0f) {
-                this.x = f - 0.10666667f;
-                invalidate();
+                sp4Var.a();
+                rect4.set(rect2);
             }
         }
-        float i2 = Utilities.i(this.x, 1.0f, 0.0f);
-        this.x = i2;
-        i5b i5bVar = this.a;
-        i5bVar.setRightDrawableScale(i2);
-        i5bVar.invalidate();
+        sp4Var.d = true;
+        rect2.setEmpty();
+        sp4Var.a();
+        rect4.set(rect2);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), 1073741824));
-    }
-
-    public void setDragging(boolean z) {
-        if (this.I == z) {
+    public final void c() {
+        View view = this.m;
+        int[] iArr = this.g;
+        view.getLocationOnScreen(iArr);
+        View rootView = view.getRootView();
+        int[] iArr2 = this.i;
+        rootView.getLocationOnScreen(iArr2);
+        Rect rect = this.j;
+        view.getGlobalVisibleRect(rect);
+        rect.offset(iArr2[0], iArr2[1]);
+        int[] iArr3 = this.h;
+        boolean equals = Arrays.equals(iArr, iArr3);
+        Rect rect2 = this.k;
+        if (equals && rect.equals(rect2)) {
             return;
         }
-        this.I = z;
-        invalidate();
-    }
-
-    public void setOnOptionsClick(View.OnClickListener onClickListener) {
-        this.h.setOnClickListener(onClickListener);
-    }
-
-    public void setOnReorderButtonTouchListener(View.OnTouchListener onTouchListener) {
-        this.c.setOnTouchListener(onTouchListener);
+        b();
+        iArr3[0] = iArr[0];
+        iArr3[1] = iArr[1];
+        rect2.set(rect);
     }
 
     @Override
-    public final void updateColors() {
-        krd krdVar;
-        try {
-            i5b i5bVar = this.a;
-            if (i5bVar != null) {
-                int i = ord.xi;
-                krdVar = ((e) this.L).resourceProvider;
-                i5bVar.setEmojiColor(ord.u0(i, krdVar));
-            }
-        } catch (Exception e) {
-            mk4.g(e, true);
+    public final void finish() {
+        dr4 dr4Var = this.r;
+        dr4Var.a.removeOnLayoutChangeListener(dr4Var.l);
+        br4 br4Var = dr4Var.b;
+        if (!br4Var.F) {
+            br4Var.G = false;
+            br4Var.F = true;
+            br4Var.x.cancel();
+            br4Var.w.start();
+            br4Var.D.setEmpty();
         }
+        sp4 sp4Var = this.s;
+        sp4Var.f = false;
+        dr4 dr4Var2 = sp4Var.a;
+        dr4Var2.a.removeOnLayoutChangeListener(dr4Var2.l);
+        br4 br4Var2 = dr4Var2.b;
+        if (!br4Var2.F) {
+            br4Var2.G = false;
+            br4Var2.F = true;
+            br4Var2.x.cancel();
+            br4Var2.w.start();
+            br4Var2.D.setEmpty();
+        }
+        rp4 rp4Var = this.p;
+        View view = this.m;
+        view.removeCallbacks(rp4Var);
+        view.removeCallbacks(this.q);
+        this.b.onDestroyActionMode(this);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final View getCustomView() {
+        return null;
+    }
+
+    @Override
+    public final Menu getMenu() {
+        return this.c;
+    }
+
+    @Override
+    public final MenuInflater getMenuInflater() {
+        return new MenuInflater(this.a);
+    }
+
+    @Override
+    public final CharSequence getSubtitle() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getTitle() {
+        return null;
+    }
+
+    @Override
+    public final void hide(long j) {
+        if (j == -1) {
+            j = ViewConfiguration.getDefaultActionModeHideDuration();
+        }
+        long min = Math.min(3000L, j);
+        View view = this.m;
+        rp4 rp4Var = this.q;
+        view.removeCallbacks(rp4Var);
+        if (min <= 0) {
+            rp4Var.run();
+            return;
+        }
+        sp4 sp4Var = this.s;
+        sp4Var.b = true;
+        sp4Var.a();
+        view.postDelayed(rp4Var, min);
+    }
+
+    @Override
+    public final void invalidate() {
+        this.b.onPrepareActionMode(this, this.c);
+        invalidateContentRect();
+    }
+
+    @Override
+    public final void invalidateContentRect() {
+        ActionMode.Callback2 callback2 = this.b;
+        View view = this.m;
+        Rect rect = this.d;
+        callback2.onGetContentRect(this, view, rect);
+        if (rect.left == 0 && rect.right == 0) {
+            rect.left = 1;
+            rect.right = 1;
+        }
+        b();
+    }
+
+    @Override
+    public final void onWindowFocusChanged(boolean z) {
+        sp4 sp4Var = this.s;
+        sp4Var.e = z;
+        sp4Var.a();
+    }
+
+    @Override
+    public final void setSubtitle(int i) {
+    }
+
+    @Override
+    public final void setTitle(int i) {
+    }
+
+    @Override
+    public final void setCustomView(View view) {
+    }
+
+    @Override
+    public final void setSubtitle(CharSequence charSequence) {
+    }
+
+    @Override
+    public final void setTitle(CharSequence charSequence) {
     }
 }

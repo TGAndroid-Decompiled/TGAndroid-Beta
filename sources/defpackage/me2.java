@@ -1,18 +1,13 @@
 package defpackage;
+public final class me2 {
+    public int a;
+    public boolean b;
+    public long c;
 
-import android.content.Context;
-import org.telegram.ui.Components.RadioButton;
-public final class me2 extends RadioButton {
-    public final ne2 y;
-
-    public me2(ne2 ne2Var, Context context) {
-        super(context);
-        this.y = ne2Var;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.y.invalidate();
+    public final boolean a() {
+        if (this.b && (System.currentTimeMillis() - this.c) / 1000 <= gj7.w1(b6f.w0).f3) {
+            return true;
+        }
+        return false;
     }
 }

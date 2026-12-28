@@ -1,56 +1,61 @@
 package defpackage;
 
-import android.os.Build;
-public final class jd0 {
-    public final boolean a;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class jd0 extends v9a {
+    public boolean i2;
+    public final qd0 j2;
 
-    public jd0(boolean z) {
-        String str = Build.VERSION.RELEASE;
-        String str2 = Build.VERSION.CODENAME;
-        if (str != null) {
-            if (str2 != null) {
-                this.a = z;
-                return;
-            } else {
-                yaf.i("Null osCodeName");
-                throw null;
-            }
-        }
-        yaf.i("Null osRelease");
-        throw null;
+    public jd0(qd0 qd0Var, qd0 qd0Var2, Activity activity, int i) {
+        super(qd0Var2, activity, false, null, 4, true, null, 16, i);
+        this.j2 = qd0Var;
+        this.i2 = true;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof jd0) {
-                jd0 jd0Var = (jd0) obj;
-                String str = Build.VERSION.RELEASE;
-                if (str.equals(str)) {
-                    String str2 = Build.VERSION.CODENAME;
-                    if (str2.equals(str2) && this.a == jd0Var.a) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
+    @Override
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
         int i;
-        int hashCode = (((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003;
-        if (this.a) {
-            i = 1231;
+        jzb jzbVar;
+        boolean z;
+        long j;
+        int i2;
+        boolean z2 = this.V;
+        qd0 qd0Var = this.j2;
+        if (z2) {
+            i2 = ((e) qd0Var).currentAccount;
+            jzbVar = sy6.e0(i2).P1;
         } else {
-            i = 1237;
+            i = ((e) qd0Var).currentAccount;
+            jzbVar = sy6.e0(i).Q1;
         }
-        return hashCode ^ i;
+        long j2 = 0;
+        if (jzbVar != null) {
+            if (document != null) {
+                j = document.id;
+            } else if (l != null) {
+                j = l.longValue();
+            } else {
+                j = 0;
+            }
+            z = jzbVar.document_id.contains(Long.valueOf(j));
+        } else {
+            z = false;
+        }
+        if (l != null) {
+            j2 = l.longValue();
+        }
+        qd0Var.w0(z, j2, document);
     }
 
-    public final String toString() {
-        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.i2) {
+            this.i2 = false;
+            this.j2.b.q(null);
+        }
     }
 }

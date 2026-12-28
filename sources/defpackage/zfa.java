@@ -1,52 +1,25 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import org.telegram.ui.SecretMediaViewer;
-public final class zfa extends AnimatorListenerAdapter {
-    public final byte a;
-    public final SecretMediaViewer b;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class zfa extends LinearLayout {
+    public final int a;
+    public final int b;
 
-    public zfa(SecretMediaViewer secretMediaViewer, byte b) {
-        this.a = b;
-        this.b = secretMediaViewer;
+    public zfa(Context context, int i, int i2) {
+        super(context);
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        SecretMediaViewer secretMediaViewer = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = secretMediaViewer.q0;
-                if (runnable != null) {
-                    runnable.run();
-                    secretMediaViewer.q0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                AnimatorSet animatorSet = secretMediaViewer.K;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    secretMediaViewer.J.setVisibility(8);
-                    secretMediaViewer.K = null;
-                    secretMediaViewer.c0.scrollTo(0, 0);
-                    return;
-                }
-                return;
-            case 2:
-                Runnable runnable2 = secretMediaViewer.q0;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    secretMediaViewer.q0 = null;
-                    return;
-                }
-                return;
-            default:
-                secretMediaViewer.M0 = null;
-                secretMediaViewer.e.invalidate();
-                return;
-        }
+    public final int getSuggestedMinimumWidth() {
+        return nm.M(260.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
     }
 }

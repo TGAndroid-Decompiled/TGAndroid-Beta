@@ -1,384 +1,569 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.view.animation.DecelerateInterpolator;
-public final class xh5 {
-    public final oo9 a;
-    public final wh5 b;
-    public final zh5 c;
-    public final yh5 d;
-    public byte e;
-    public int f;
-    public int g;
-    public boolean h;
-    public float i;
-    public int j;
-    public ValueAnimator k;
-    public final float[] l;
-    public final int[] m;
-    public to9 n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public int s;
-    public Object t;
-    public final int[] u;
-    public final vh5 v;
-    public final lb5 w;
+import android.app.Activity;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.ui.LaunchActivity;
+public final class xh5 extends ViewGroup {
+    public final wh5 H;
+    public float I;
+    public long J;
+    public long K;
+    public int[] L;
+    public final qu3 M;
+    public final ix0 N;
+    public final ArrayList a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final TextView d;
+    public final ImageView e;
+    public final eb1 f;
+    public final int h;
+    public float n;
+    public float r;
+    public ValueAnimator s;
+    public boolean w;
+    public long x;
+    public boolean y;
 
-    public xh5(oo9 oo9Var, wh5 wh5Var, zh5 zh5Var) {
-        this.e = (byte) 0;
-        this.l = new float[2];
-        this.m = new int[2];
-        this.s = Integer.MIN_VALUE;
-        this.u = new int[2];
-        this.v = new vh5(this, (byte) 0);
-        this.w = new lb5(this, (byte) 8);
-        this.a = oo9Var;
-        this.b = wh5Var;
-        this.c = zh5Var;
-        this.d = new yh5(oo9Var, this);
+    public xh5(ix0 ix0Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.N = ix0Var;
+        this.a = new ArrayList();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.h = nm.M(2.0f);
+        this.r = 1.0f;
+        this.H = new wh5(this, (byte) 1);
+        this.M = new qu3(this, (byte) 17);
+        setBackgroundColor(-16777216);
+        setChildrenDrawingOrderEnabled(true);
+        this.n = ix0Var.a;
+        ImageView imageView = new ImageView(launchActivity);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(-1);
+        imageView.setBackground(aje.I(nm.M(28.0f), 1711276032));
+        addView(imageView);
+        TextView textView = new TextView(launchActivity);
+        this.d = textView;
+        textView.setTextColor(-1275068417);
+        textView.setTextSize(1, 11.0f);
+        textView.setSingleLine();
+        textView.setGravity(1);
+        textView.setShadowLayer(nm.M(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
+        textView.setVisibility(8);
+        addView(textView);
+        eb1 eb1Var = new eb1(launchActivity);
+        this.f = eb1Var;
+        addView(eb1Var);
     }
 
-    public final void a(float f, float f2, int i, int i2) {
-        this.r = true;
-        try {
-            this.b.v(f, f2, i, i2);
-        } finally {
-            this.r = false;
+    public final void a() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            zh5 zh5Var = (zh5) obj;
+            zh5Var.a();
+            removeView(zh5Var);
         }
+        arrayList.clear();
+        this.L = null;
     }
 
-    public final boolean b(float r12, float r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xh5.b(float, float):boolean");
-    }
-
-    public final void c() {
-        if (this.e != 0) {
-            f();
-            if (this.e == 3) {
-                boolean z = false;
-                this.e = (byte) 0;
-                this.h = false;
-                m();
-                int i = this.j;
-                if (i != this.f) {
-                    z = true;
-                }
-                this.b.N(i, z);
-            }
-        }
-    }
-
-    public final void d() {
-        int i;
-        zh5 zh5Var = this.c;
-        if (zh5Var.G > 0.0f) {
-            i = zh5Var.w;
-        } else {
-            i = zh5Var.v;
-        }
-        if (i > this.g) {
-            this.g = i;
-            j();
-        } else if (!this.h) {
-            oo9 oo9Var = this.a;
-            int[] iArr = this.m;
-            if (zh5Var.h(oo9Var.getHeight(), iArr)) {
-                int childCount = oo9Var.getChildCount();
-                int i2 = Integer.MAX_VALUE;
-                int i3 = Integer.MIN_VALUE;
-                for (int i4 = 0; i4 < childCount; i4++) {
-                    int c = this.b.c(oo9Var.getChildAt(i4));
-                    if (c >= 0) {
-                        i2 = Math.min(i2, c);
-                        i3 = Math.max(i3, c);
-                    }
-                }
-                if (i2 > iArr[0] || i3 < iArr[1]) {
-                    j();
-                }
-            }
-        }
-    }
-
-    public final void e() {
-        int i;
-        int i2 = this.j;
-        zh5 zh5Var = this.c;
-        o(false, zh5Var.d[i2]);
-        this.e = (byte) 3;
-        this.g = this.j;
-        if (zh5Var.c(0) == this.j) {
-            i = 0;
-        } else {
-            i = 1;
-        }
-        float a = zh5Var.a(i);
-        oo9 oo9Var = this.a;
-        int[] iArr = this.m;
-        if (zh5Var.h(oo9Var.getHeight(), iArr)) {
-            int i3 = iArr[0];
-            float[] fArr = this.l;
-            zh5Var.l(i, i3, fArr);
-            a(a, fArr[1], this.j, i3);
-        } else {
-            a(a, 0.0f, this.j, Integer.MIN_VALUE);
-        }
-        oo9Var.invalidate();
-    }
-
-    public final void f() {
-        byte b = this.e;
-        if (b == 1) {
-            yh5 yh5Var = this.d;
-            if (yh5Var.e == 2) {
-                yh5Var.e = (byte) 3;
-                yh5Var.g = -1;
-                yh5Var.f = -1;
-            }
-            zh5 zh5Var = this.c;
-            this.j = zh5Var.j(zh5Var.B);
-            this.e = (byte) 2;
-            b = 2;
-        }
-        if (b == 2) {
-            ValueAnimator valueAnimator = this.k;
-            if (valueAnimator != null) {
-                this.k = null;
-                valueAnimator.cancel();
-            }
-            e();
-        }
-    }
-
-    public final boolean g() {
-        if (this.e != 0) {
+    public final boolean b() {
+        Activity X = nm.X(getContext());
+        if (X != null && nm.J1(X) && SystemClock.elapsedRealtime() - this.x > 1000) {
             return true;
         }
         return false;
     }
 
-    public final void h() {
-        if (!this.r && this.e != 0) {
-            this.o = true;
-            boolean z = this.p;
-            oo9 oo9Var = this.a;
-            if (!z) {
-                this.p = true;
-                oo9Var.postOnAnimation(this.w);
+    public final void c(zh5 zh5Var, int i, int i2) {
+        float f;
+        float f2;
+        float f3;
+        float[] fArr = zh5Var.S;
+        float f4 = this.r;
+        for (int i3 = 0; i3 < 4; i3++) {
+            float f5 = zh5Var.Q[i3];
+            fArr[i3] = rh4.z(zh5Var.R[i3], f5, f4, f5);
+        }
+        float f6 = this.h / 2.0f;
+        float f7 = fArr[0];
+        float f8 = i;
+        float f9 = f7 * f8;
+        if (f7 > 0.001f) {
+            f = f6;
+        } else {
+            f = 0.0f;
+        }
+        int round = Math.round(f9 + f);
+        float f10 = fArr[1];
+        float f11 = i2;
+        float f12 = f10 * f11;
+        if (f10 > 0.001f) {
+            f2 = f6;
+        } else {
+            f2 = 0.0f;
+        }
+        int round2 = Math.round(f12 + f2);
+        float f13 = fArr[2];
+        float f14 = f8 * f13;
+        if (f13 < 0.999f) {
+            f3 = f6;
+        } else {
+            f3 = 0.0f;
+        }
+        int round3 = Math.round(f14 - f3);
+        float f15 = fArr[3];
+        float f16 = f11 * f15;
+        if (f15 >= 0.999f) {
+            f6 = 0.0f;
+        }
+        int round4 = Math.round(f16 - f6);
+        int max = Math.max(1, round3 - round);
+        int max2 = Math.max(1, round4 - round2);
+        if (zh5Var.getMeasuredWidth() != max || zh5Var.getMeasuredHeight() != max2 || zh5Var.isLayoutRequested()) {
+            zh5Var.measure(View.MeasureSpec.makeMeasureSpec(max, 1073741824), View.MeasureSpec.makeMeasureSpec(max2, 1073741824));
+        }
+        zh5Var.layout(round, round2, max + round, max2 + round2);
+        float f17 = this.r;
+        float f18 = zh5Var.T;
+        float f19 = ((zh5Var.U - f18) * f17) + f18;
+        zh5Var.setAlpha(f19);
+        float f20 = (f19 * 0.2f) + 0.8f;
+        zh5Var.setScaleX(f20);
+        zh5Var.setScaleY(f20);
+    }
+
+    public final void d() {
+        int width = getWidth();
+        int height = getHeight();
+        if (width != 0 && height != 0) {
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                c((zh5) obj, width, height);
             }
-            oo9Var.invalidate();
+            ArrayList arrayList2 = this.a;
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                c((zh5) obj2, width, height);
+            }
+            invalidate();
         }
     }
 
-    public final void i() {
-        boolean z = false;
-        this.h = false;
-        if (this.e == 3) {
-            this.e = (byte) 0;
-            m();
-            int i = this.j;
-            if (i != this.f) {
-                z = true;
-            }
-            this.b.N(i, z);
+    public final boolean e(int i, int i2) {
+        if (Math.abs(Math.log((i / i2) / this.n)) < 0.06d) {
+            return true;
         }
+        return false;
+    }
+
+    public final void f(boolean z) {
+        float f;
+        boolean z2;
+        int i;
+        boolean z3;
+        float f2;
+        String str;
+        float f3;
+        int i2;
+        boolean z4;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        float[] fArr = new float[size];
+        float[] fArr2 = new float[size];
+        int[] iArr = new int[size];
+        boolean z5 = false;
+        for (int i3 = 0; i3 < size; i3++) {
+            zh5 zh5Var = (zh5) arrayList.get(i3);
+            float f4 = zh5Var.N;
+            fArr[i3] = f4;
+            oe2 oe2Var = zh5Var.b;
+            if (oe2Var != null && oe2Var.b) {
+                f3 = 2.0f;
+            } else {
+                f3 = 1.0f;
+            }
+            fArr2[i3] = f3;
+            boolean z6 = zh5Var.P;
+            if (z6) {
+                i2 = i3;
+            } else {
+                i2 = -1;
+            }
+            iArr[i3] = i2;
+            if (z6 && zh5Var.O <= 0.0f && f4 > 0.0f) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            z5 |= z4;
+        }
+        if (z5) {
+            f = 0.0f;
+        } else {
+            f = this.n;
+        }
+        tn7 a = nsh.a(fArr, fArr2, 0.45f, 2.35f, iArr, f);
+        int width = getWidth();
+        int height = getHeight();
+        float f5 = 0.001f;
+        if (Math.abs(a.a - this.n) <= 0.001f && width > 0 && height > 0 && !e(width, height) && b()) {
+            float f6 = width / height;
+            a = nsh.a(fArr, fArr2, f6, f6, iArr, 0.0f);
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.I = a.a;
+        if (y21.a) {
+            StringBuilder sb = new StringBuilder("group call pip: mosaic ");
+            sb.append(Arrays.toString(fArr));
+            if (z2) {
+                str = " in the window";
+            } else {
+                str = "";
+            }
+            sb.append(str);
+            sb.append(" -> ");
+            sb.append(a);
+            tg4.b(sb.toString());
+        }
+        int size2 = arrayList.size();
+        int i4 = 0;
+        while (true) {
+            i = 4;
+            if (i4 >= size2) {
+                break;
+            }
+            Object obj = arrayList.get(i4);
+            i4++;
+            zh5 zh5Var2 = (zh5) obj;
+            float f7 = this.r;
+            float f8 = f5;
+            float[] fArr3 = zh5Var2.Q;
+            for (int i5 = 0; i5 < 4; i5++) {
+                float f9 = fArr3[i5];
+                fArr3[i5] = rh4.z(zh5Var2.R[i5], f9, f7, f9);
+            }
+            float f10 = zh5Var2.T;
+            zh5Var2.T = rh4.z(zh5Var2.U, f10, f7, f10);
+            f5 = f8;
+        }
+        float f11 = f5;
+        ArrayList arrayList2 = this.b;
+        int size3 = arrayList2.size();
+        int i6 = 0;
+        while (i6 < size3) {
+            Object obj2 = arrayList2.get(i6);
+            i6++;
+            zh5 zh5Var3 = (zh5) obj2;
+            float f12 = this.r;
+            float[] fArr4 = zh5Var3.Q;
+            float[] fArr5 = zh5Var3.R;
+            int i7 = 0;
+            while (i7 < i) {
+                float f13 = fArr4[i7];
+                fArr4[i7] = rh4.z(fArr5[i7], f13, f12, f13);
+                i7++;
+                i = 4;
+            }
+            float f14 = zh5Var3.T;
+            zh5Var3.T = rh4.z(zh5Var3.U, f14, f12, f14);
+            System.arraycopy(zh5Var3.Q, 0, fArr5, 0, 4);
+            zh5Var3.U = 0.0f;
+            i = 4;
+        }
+        ArrayList arrayList3 = new ArrayList(size);
+        for (int i8 = 0; i8 < size; i8++) {
+            zh5 zh5Var4 = (zh5) arrayList.get(i8);
+            System.arraycopy(a.b, i8 << 2, zh5Var4.R, 0, 4);
+            zh5Var4.U = 1.0f;
+            zh5Var4.O = fArr[i8];
+            if (!zh5Var4.P || !z) {
+                System.arraycopy(zh5Var4.R, 0, zh5Var4.Q, 0, 4);
+                if (z) {
+                    f2 = 0.0f;
+                } else {
+                    f2 = 1.0f;
+                }
+                zh5Var4.T = f2;
+                zh5Var4.P = true;
+            }
+        }
+        for (int i9 : a.c) {
+            arrayList3.add((zh5) arrayList.get(i9));
+        }
+        arrayList.clear();
+        arrayList.addAll(arrayList3);
+        this.L = null;
+        if (!z2 && Math.abs(a.a - this.n) > f11) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (z3) {
+            this.n = a.a;
+            xm8 xm8Var = (xm8) this.N.b;
+            if (xm8Var != null) {
+                xm8Var.e();
+            }
+        }
+        j();
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.s.cancel();
+            this.s = null;
+        }
+        this.y = false;
+        wh5 wh5Var = this.H;
+        nm.r(wh5Var);
+        if (z) {
+            this.r = 0.0f;
+            if (z3 && getWidth() > 0 && getHeight() > 0 && !e(getWidth(), getHeight())) {
+                this.y = true;
+                nm.i3(wh5Var, 500L);
+            } else {
+                g();
+            }
+        } else {
+            this.r = 1.0f;
+            a();
+        }
+        d();
+    }
+
+    public final void g() {
+        this.y = false;
+        nm.r(this.H);
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.s.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.s = ofFloat;
+        ofFloat.setDuration(420L);
+        this.s.setInterpolator(h63.h);
+        this.s.addUpdateListener(new nd4(this, (byte) 21));
+        this.s.addListener(new ti4(this, (byte) 12));
+        this.s.start();
+    }
+
+    @Override
+    public final int getChildDrawingOrder(int i, int i2) {
+        int[] iArr = this.L;
+        if (iArr == null || iArr.length != i) {
+            iArr = new int[i];
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            int i3 = 0;
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                int indexOfChild = indexOfChild((zh5) obj);
+                if (indexOfChild >= 0 && i3 < i) {
+                    iArr[i3] = indexOfChild;
+                    i3++;
+                }
+            }
+            ArrayList arrayList2 = this.b;
+            int size2 = arrayList2.size();
+            int i5 = 0;
+            while (i5 < size2) {
+                Object obj2 = arrayList2.get(i5);
+                i5++;
+                int indexOfChild2 = indexOfChild((zh5) obj2);
+                if (indexOfChild2 >= 0 && i3 < i) {
+                    iArr[i3] = indexOfChild2;
+                    i3++;
+                }
+            }
+            ArrayList arrayList3 = this.a;
+            int size3 = arrayList3.size();
+            int i6 = 0;
+            while (i6 < size3) {
+                Object obj3 = arrayList3.get(i6);
+                i6++;
+                int indexOfChild3 = indexOfChild((zh5) obj3);
+                if (indexOfChild3 >= 0 && i3 < i) {
+                    iArr[i3] = indexOfChild3;
+                    i3++;
+                }
+            }
+            for (int i7 = 0; i7 < i && i3 < i; i7++) {
+                if (!(getChildAt(i7) instanceof zh5)) {
+                    iArr[i3] = i7;
+                    i3++;
+                }
+            }
+            if (i3 != i) {
+                for (int i8 = 0; i8 < i; i8++) {
+                    iArr[i8] = i8;
+                }
+            }
+            this.L = iArr;
+        }
+        return iArr[i2];
+    }
+
+    public final void h() {
+        if (!this.w) {
+            return;
+        }
+        int i = 0;
+        this.w = false;
+        nm.r(this.M);
+        this.f.b();
+        this.y = false;
+        nm.r(this.H);
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.s.cancel();
+            this.s = null;
+        }
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            zh5 zh5Var = (zh5) obj;
+            zh5Var.a();
+            removeView(zh5Var);
+        }
+        ArrayList arrayList2 = this.b;
+        int size2 = arrayList2.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList2.get(i3);
+            i3++;
+            zh5 zh5Var2 = (zh5) obj2;
+            zh5Var2.a();
+            removeView(zh5Var2);
+        }
+        ArrayList arrayList3 = this.c;
+        int size3 = arrayList3.size();
+        while (i < size3) {
+            Object obj3 = arrayList3.get(i);
+            i++;
+            zh5 zh5Var3 = (zh5) obj3;
+            zh5Var3.a();
+            removeView(zh5Var3);
+        }
+        arrayList.clear();
+        arrayList2.clear();
+        arrayList3.clear();
+        this.r = 1.0f;
+    }
+
+    public final void i(boolean r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xh5.i(boolean):void");
     }
 
     public final void j() {
-        this.h = true;
-        zh5 zh5Var = this.c;
-        int[] iArr = this.m;
-        int i = 0;
-        if (zh5Var.h(this.a.getHeight(), iArr)) {
-            int i2 = (iArr[0] + iArr[1]) / 2;
-            if (zh5Var.G > 0.0f) {
-                i = 1;
-            }
-            float[] fArr = this.l;
-            zh5Var.l(i, i2, fArr);
-            a(zh5Var.a(i), fArr[1], this.g, i2);
-            return;
-        }
-        a(zh5.i(zh5Var.a(0), zh5Var.a(1), zh5Var.G), 0.0f, this.g, Integer.MIN_VALUE);
-    }
-
-    public final void k() {
-        Object obj;
-        int m;
-        int i;
-        int i2;
-        int i3;
-        if (!this.o) {
-            zh5 zh5Var = this.c;
-            int i4 = Integer.MIN_VALUE;
-            if (zh5Var.v >= 0) {
-                if (zh5Var.G < 0.5f) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                int c = zh5Var.c(i2);
-                if (i2 == 0) {
-                    i3 = zh5Var.A;
-                } else {
-                    i3 = 0;
-                }
-                int k = zh5Var.k(c, (Math.max(0, (int) Math.floor((zh5Var.s - zh5Var.a(i2)) / zh5Var.F)) * c) + Math.max(0, Math.min(c - 1, ((int) Math.floor((zh5Var.r - zh5Var.H) / zh5Var.E)) - i3)));
-                if (zh5Var.j) {
-                    if (k == 0) {
-                        i4 = -1;
+        int width = getWidth();
+        int height = getHeight();
+        if (width != 0 && height != 0) {
+            ArrayList arrayList = this.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                zh5 zh5Var = (zh5) obj;
+                float[] fArr = zh5Var.R;
+                int round = Math.round((fArr[2] - fArr[0]) * width);
+                float[] fArr2 = zh5Var.R;
+                int round2 = Math.round((fArr2[3] - fArr2[1]) * height);
+                int max = Math.max(1, round);
+                int max2 = Math.max(1, round2);
+                float f = zh5Var.N;
+                if (f > 0.0f) {
+                    float f2 = max;
+                    float f3 = max2;
+                    if (f2 / f3 > f) {
+                        max2 = Math.round(f2 / f);
                     } else {
-                        k--;
+                        max = Math.round(f3 * f);
                     }
                 }
-                ?? r6 = zh5Var.k;
-                if (k < r6) {
-                    i4 = (-3) - k;
-                } else {
-                    int i5 = k - (r6 == true ? 1 : 0);
-                    if (i5 >= 0 && i5 < zh5Var.l) {
-                        i4 = i5;
-                    }
+                if (max != zh5Var.V || max2 != zh5Var.W) {
+                    zh5Var.V = max;
+                    zh5Var.W = max2;
+                    zh5Var.requestLayout();
                 }
-            }
-            this.s = i4;
-            if (i4 >= 0) {
-                obj = this.b.i(i4);
-            } else {
-                obj = null;
-            }
-            this.t = obj;
-            int i6 = this.s;
-            for (int i7 = 0; i7 <= 1; i7++) {
-                int c2 = zh5Var.c(i7);
-                if (zh5Var.v < 0) {
-                    m = -1;
-                } else {
-                    m = zh5Var.m(c2, i6);
-                }
-                if (m < 0) {
-                    i = -1;
-                } else {
-                    i = m / c2;
-                }
-                this.u[i7] = i;
             }
         }
     }
 
-    public final void l(int i) {
-        this.e = (byte) 2;
-        this.j = i;
-        zh5 zh5Var = this.c;
-        float log = (float) Math.log(zh5Var.B);
-        float log2 = (float) Math.log(zh5Var.d[i]);
-        float abs = Math.abs(log2 - log);
-        if (abs < 0.002f) {
-            e();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.k = ofFloat;
-        ofFloat.setDuration(Math.min(280.0f, (abs * 300.0f) + 160.0f));
-        this.k.setInterpolator(new DecelerateInterpolator(1.5f));
-        this.k.addUpdateListener(new d12(this, log, log2, (byte) 5));
-        this.k.addListener(new jo4(this, (byte) 7));
-        this.k.start();
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M = nm.M(6.0f);
+        int M2 = nm.M(6.0f);
+        int M3 = nm.M(6.0f);
+        ImageView imageView = this.e;
+        imageView.layout(M, M2, imageView.getMeasuredWidth() + M3, imageView.getMeasuredHeight() + nm.M(6.0f));
+        int i5 = i3 - i;
+        TextView textView = this.d;
+        int measuredWidth = (i5 - textView.getMeasuredWidth()) / 2;
+        textView.layout(measuredWidth, nm.M(8.0f), textView.getMeasuredWidth() + measuredWidth, textView.getMeasuredHeight() + nm.M(8.0f));
+        this.f.layout(0, 0, i5, i4 - i2);
+        d();
     }
 
-    public final void m() {
-        to9 to9Var = this.n;
-        if (to9Var != null) {
-            to9Var.a.unregisterObserver(this.v);
-            this.n = null;
-        }
-        this.a.removeCallbacks(this.w);
-        this.q = false;
-        this.p = false;
-        this.o = false;
-        this.s = Integer.MIN_VALUE;
-        this.t = null;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        this.e.measure(View.MeasureSpec.makeMeasureSpec(nm.M(28.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(28.0f), 1073741824));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - nm.M(64.0f)), 1073741824), 0);
+        this.f.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
     }
 
-    public final void n() {
-        int i;
-        float f;
-        if (this.o && this.e != 0) {
-            this.o = false;
-            zh5 zh5Var = this.c;
-            boolean z = zh5Var.j;
-            boolean z2 = zh5Var.k;
-            int i2 = zh5Var.m;
-            wh5 wh5Var = this.b;
-            wh5Var.G(zh5Var);
-            if (zh5Var.l > 0 && zh5Var.j == z && zh5Var.k == z2 && zh5Var.m == i2) {
-                int i3 = this.s;
-                if (i3 >= 0) {
-                    Object obj = this.t;
-                    if (obj != null) {
-                        i3 = wh5Var.E(obj);
-                    } else {
-                        i3 = Integer.MIN_VALUE;
-                    }
-                    if (i3 == Integer.MIN_VALUE) {
-                        i3 = Math.min(this.s, zh5Var.l - 1);
-                    }
-                }
-                int i4 = zh5Var.v;
-                if (i4 >= 0) {
-                    int i5 = zh5Var.w;
-                    if (!zh5Var.o) {
-                        int[] iArr = this.u;
-                        if (iArr[0] >= 0 && iArr[1] >= 0) {
-                            i = zh5Var.m(i4, i3);
-                        } else {
-                            i = -1;
-                        }
-                        if (i >= 0) {
-                            int i6 = (i / i4) - iArr[0];
-                            int m = (zh5Var.m(i5, i3) / i5) - iArr[1];
-                            zh5Var.x -= zh5Var.n(i4) * i6;
-                            zh5Var.y -= zh5Var.n(i5) * m;
-                            zh5Var.z -= i6 - m;
-                        }
-                        float b = zh5Var.b(zh5Var.x, i4);
-                        float b2 = zh5Var.b(zh5Var.y, i5);
-                        if (b != zh5Var.x || b2 != zh5Var.y) {
-                            zh5Var.x = b;
-                            zh5Var.y = b2;
-                            zh5Var.z = Math.round(((b - b2) * 2.0f) / (zh5Var.n(i5) + zh5Var.n(i4)));
-                        }
-                        if (zh5Var.t == i4) {
-                            f = zh5Var.x;
-                        } else {
-                            f = zh5Var.y;
-                        }
-                        zh5Var.u = f;
-                    }
-                    zh5Var.o(zh5Var.B);
-                }
-                k();
-                return;
-            }
-            this.q = true;
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        j();
+        if (this.y && i > 0 && i2 > 0 && e(i, i2)) {
+            post(this.H);
+        } else if (!this.y) {
+            post(new wh5(this, (byte) 0));
         }
     }
 
-    public final void o(boolean z, float f) {
-        n();
-        this.c.o(f);
-        k();
-        if (z) {
-            d();
-        }
-        this.a.invalidate();
-        this.b.s();
+    @Override
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        this.L = null;
     }
 
-    public xh5(i1b i1bVar, wh5 wh5Var, int[] iArr) {
-        this(i1bVar, wh5Var, new zh5(iArr));
+    @Override
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.L = null;
     }
 }

@@ -2,23 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class n4c extends TLObject {
-    public int id;
+public final class n4c extends l4c {
+    public int msg_id;
+    public p5c peer;
 
     @Override
     public final String getName() {
-        return "inputMessageID";
+        return "inputInvoiceMessage";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt32(z);
+        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1502174430);
-        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(-977967015);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

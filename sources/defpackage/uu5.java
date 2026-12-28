@@ -1,54 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
-public abstract class uu5 extends FrameLayout {
-    public static final HashSet b = new HashSet();
-    public static boolean c = false;
-    public final boolean a;
-
-    public uu5(Context context) {
-        super(context);
-        boolean z;
-        if (pxa.o() == 2) {
-            z = true;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Set;
+public abstract class uu5 extends hv5 {
+    public static uu5 j(HashMap hashMap) {
+        int i;
+        Set entrySet = hashMap.entrySet();
+        if (entrySet != null) {
+            i = entrySet.size();
         } else {
-            z = false;
+            i = 4;
         }
-        this.a = z;
-    }
-
-    public final void a(boolean z) {
-        c = false;
-        if (z) {
-            setLayerType(0, null);
-        }
-        HashSet hashSet = b;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        hashSet.clear();
+        ?? wqVar = new wq(i);
+        wqVar.F(entrySet);
+        return wqVar.D();
     }
 
     @Override
-    public final void invalidate() {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate();
-        }
+    public final yu5 i() {
+        return ((nh9) this).n.keySet();
     }
 
     @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
+    public final Collection values() {
+        return ((nh9) this).n.keySet();
     }
 }

@@ -1,88 +1,61 @@
 package defpackage;
+public final class eth extends g4h {
+    private static final eth zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private long zzg;
+    private boolean zzh;
+    private int zzi;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.RemoteException;
-import com.google.android.gms.cast.CastDevice;
-public final class eth extends sb5 {
-    public static final lr6 I = new lr6("CastClientImplCxless", null);
-    public final CastDevice F;
-    public final Bundle G;
-    public final String H;
+    static {
+        ?? g4hVar = new g4h();
+        zzb = g4hVar;
+        g4h.k(eth.class, g4hVar);
+    }
 
-    public eth(Context context, Looper looper, tl4 tl4Var, CastDevice castDevice, Bundle bundle, String str, yb5 yb5Var, zb5 zb5Var) {
-        super(10, tl4Var, yb5Var, zb5Var, context, looper);
-        this.F = castDevice;
-        this.G = bundle;
-        this.H = str;
+    public static void n(eth ethVar, boolean z) {
+        ethVar.zzd |= 8;
+        ethVar.zzh = z;
+    }
+
+    public static void o(eth ethVar) {
+        ethVar.zzd |= 16;
+        ethVar.zzi = 0;
+    }
+
+    public static void p(eth ethVar, long j) {
+        ethVar.zzd |= 4;
+        ethVar.zzg = j;
+    }
+
+    public static void q(eth ethVar) {
+        ethVar.zzd |= 2;
+        ethVar.zzf = true;
+    }
+
+    public static wsh r() {
+        return (wsh) zzb.f();
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
-        if (queryLocalInterface instanceof zif) {
-            return (zif) queryLocalInterface;
-        }
-        return new zif(iBinder);
-    }
-
-    @Override
-    public final void c() {
-        try {
-            try {
-                ((zif) k()).Z();
-            } finally {
-                super.c();
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new i2h(zzb);
+                }
+                return new g4h();
             }
-        } catch (RemoteException | IllegalStateException e) {
-            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
+            return new wch(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
         }
-    }
-
-    @Override
-    public final ig4[] f() {
-        return oqf.e;
-    }
-
-    @Override
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        I.b("getRemoteService()", new Object[0]);
-        CastDevice castDevice = this.F;
-        castDevice.getClass();
-        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
-        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
-        bundle.putString("connectionless_client_record_id", this.H);
-        Bundle bundle2 = this.G;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 19390000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastDeviceController";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        return (byte) 1;
     }
 }

@@ -1,38 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class svc extends TLMethod {
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2027776014) {
-            if (i != 1140283053) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.providers = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (eic) TLObject.TLdeserialize("agent.Providers", tLObject, inputSerializedData, i, z);
-    }
+public final class svc extends zsc {
+    public long bot_id;
+    public int qts;
+    public long user_id;
 
     @Override
     public final String getName() {
-        return "agent.getProviders";
+        return "updateManagedBot";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.qts = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-837913581);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1216408986);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt32(this.qts);
     }
 }

@@ -1,25 +1,48 @@
 package defpackage;
 
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
 import java.util.ArrayList;
-import org.webrtc.RendererCommon;
-public final class mm5 implements RendererCommon.RendererEvents {
-    public final pm5 a;
+import java.util.HashMap;
+public final class mm5 {
+    public final TextPaint a;
+    public final float b;
+    public final HashMap c;
+    public final RectF d;
+    public final RectF e;
+    public final Paint f;
+    public final ArrayList g;
+    public final float h;
 
-    public mm5(pm5 pm5Var) {
-        this.a = pm5Var;
-    }
-
-    @Override
-    public final void onFirstFrameRendered() {
-        ArrayList arrayList = this.a.p0;
-        for (int i = 0; i < arrayList.size(); i++) {
-            an.r((Runnable) arrayList.get(i));
-            ((Runnable) arrayList.get(i)).run();
+    public mm5() {
+        float f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = 1.0f;
+        this.c = new HashMap();
+        this.d = new RectF();
+        this.e = new RectF();
+        Paint paint = new Paint();
+        this.f = paint;
+        this.g = new ArrayList();
+        this.h = 1000.0f / nm.r;
+        textPaint.setTypeface(nm.o());
+        textPaint.setColor(-1);
+        int o = fna.o();
+        if (o != 0) {
+            if (o != 1) {
+                f = 0.75f;
+                this.b = 0.75f;
+            } else {
+                f = 0.5f;
+                this.b = 0.5f;
+            }
+        } else {
+            f = 0.25f;
+            this.b = 0.25f;
         }
-        arrayList.clear();
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        textPaint.setTextSize(nm.M(f * 24.0f));
+        paint.setColor(-1);
     }
 }

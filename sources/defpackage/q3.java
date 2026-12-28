@@ -27,16 +27,16 @@ public final class q3 extends AbstractCollection {
                 ((z2) obj).b();
                 return;
             case 2:
-                ((wt2) obj).clear();
+                ((hr2) obj).clear();
                 return;
             case 3:
                 ((AbstractMap) obj).clear();
                 return;
             case 4:
-                ((wt2) obj).clear();
+                ((hr2) obj).clear();
                 return;
             case 5:
-                ((wt2) obj).clear();
+                ((hr2) obj).clear();
                 return;
             case 6:
                 ((e3) obj).clear();
@@ -106,32 +106,32 @@ public final class q3 extends AbstractCollection {
             case 1:
                 return new b3((z2) obj, (byte) 0);
             case 2:
-                wt2 wt2Var = (wt2) obj;
-                Map d = wt2Var.d();
+                hr2 hr2Var = (hr2) obj;
+                Map d = hr2Var.d();
                 if (d != null) {
                     return d.values().iterator();
                 }
-                return new st2(wt2Var, (byte) 2);
+                return new dr2(hr2Var, (byte) 2);
             case 3:
-                return new z6e(((AbstractMap) obj).entrySet().iterator());
+                return new bye(((AbstractMap) obj).entrySet().iterator());
             case 4:
-                wt2 wt2Var2 = (wt2) obj;
-                Map m = wt2Var2.m();
+                hr2 hr2Var2 = (hr2) obj;
+                Map m = hr2Var2.m();
                 if (m != null) {
                     return m.values().iterator();
                 }
-                return new yhf(wt2Var2, (byte) 2);
+                return new f8g(hr2Var2, (byte) 2);
             case 5:
-                wt2 wt2Var3 = (wt2) obj;
-                Map n = wt2Var3.n();
+                hr2 hr2Var3 = (hr2) obj;
+                Map n = hr2Var3.n();
                 if (n != null) {
                     return n.values().iterator();
                 }
-                return new lkf(wt2Var3, (byte) 2);
+                return new sag(hr2Var3, (byte) 2);
             case 6:
-                return new dof(((e3) obj).entrySet().iterator(), (byte) 0);
+                return new leg(((e3) obj).entrySet().iterator(), (byte) 0);
             default:
-                return new dof(((e3) obj).entrySet().iterator(), (byte) 1);
+                return new leg(((e3) obj).entrySet().iterator(), (byte) 1);
         }
     }
 
@@ -152,7 +152,7 @@ public final class q3 extends AbstractCollection {
                     return super.remove(obj);
                 } catch (UnsupportedOperationException unused) {
                     for (Map.Entry entry2 : abstractMap.entrySet()) {
-                        if (z2h.a(obj, entry2.getValue())) {
+                        if (qth.a(obj, entry2.getValue())) {
                             abstractMap.remove(entry2.getKey());
                             return true;
                         }
@@ -165,7 +165,7 @@ public final class q3 extends AbstractCollection {
                     return super.remove(obj);
                 } catch (UnsupportedOperationException unused2) {
                     for (Map.Entry entry3 : e3Var.entrySet()) {
-                        if (eeh.a(obj, entry3.getValue())) {
+                        if (h5i.a(obj, entry3.getValue())) {
                             e3Var.remove(entry3.getKey());
                             return true;
                         }
@@ -178,7 +178,7 @@ public final class q3 extends AbstractCollection {
                     return super.remove(obj);
                 } catch (UnsupportedOperationException unused3) {
                     for (Map.Entry entry4 : e3Var2.entrySet()) {
-                        if (gih.a(obj, entry4.getValue())) {
+                        if (b9i.a(obj, entry4.getValue())) {
                             e3Var2.remove(entry4.getKey());
                             return true;
                         }
@@ -227,7 +227,7 @@ public final class q3 extends AbstractCollection {
                             hashSet2.add(entry2.getKey());
                         }
                     }
-                    return ((oth) e3Var.e).b().removeAll(hashSet2);
+                    return ((vji) e3Var.e).b().removeAll(hashSet2);
                 }
             case 7:
                 e3 e3Var2 = (e3) obj;
@@ -243,7 +243,7 @@ public final class q3 extends AbstractCollection {
                             hashSet3.add(entry3.getKey());
                         }
                     }
-                    return ((ljf) e3Var2.e).b().removeAll(hashSet3);
+                    return ((s9g) e3Var2.e).b().removeAll(hashSet3);
                 }
         }
     }
@@ -285,7 +285,7 @@ public final class q3 extends AbstractCollection {
                             hashSet2.add(entry2.getKey());
                         }
                     }
-                    return ((oth) e3Var.e).b().retainAll(hashSet2);
+                    return ((vji) e3Var.e).b().retainAll(hashSet2);
                 }
             case 7:
                 e3 e3Var2 = (e3) obj;
@@ -301,7 +301,7 @@ public final class q3 extends AbstractCollection {
                             hashSet3.add(entry3.getKey());
                         }
                     }
-                    return ((ljf) e3Var2.e).b().retainAll(hashSet3);
+                    return ((s9g) e3Var2.e).b().retainAll(hashSet3);
                 }
         }
     }
@@ -316,13 +316,13 @@ public final class q3 extends AbstractCollection {
             case 1:
                 return ((z2) obj).f;
             case 2:
-                return ((wt2) obj).size();
+                return ((hr2) obj).size();
             case 3:
                 return ((AbstractMap) obj).size();
             case 4:
-                return ((wt2) obj).size();
+                return ((hr2) obj).size();
             case 5:
-                return ((wt2) obj).size();
+                return ((hr2) obj).size();
             case 6:
                 return ((e3) obj).size();
             default:

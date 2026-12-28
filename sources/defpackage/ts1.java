@@ -1,42 +1,76 @@
 package defpackage;
-public final class ts1 implements Runnable {
-    public final boolean a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
-    public final vl9 e;
-    public final float f;
-    public final float h;
-    public final jm9 n;
-    public final vh7 r;
-    public final rx1 s;
 
-    public ts1(rx1 rx1Var, boolean z, boolean z2, int i, boolean z3, vl9 vl9Var, float f, float f2, jm9 jm9Var, vh7 vh7Var) {
-        this.s = rx1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = i;
-        this.d = z3;
-        this.e = vl9Var;
-        this.f = f;
-        this.h = f2;
-        this.n = jm9Var;
-        this.r = vh7Var;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+public final class ts1 extends jw1 {
+    public wu9 e;
+    public int f;
+    public final boolean h;
+    public final yv1 n;
+
+    public ts1(yv1 yv1Var, Context context, boolean z) {
+        super(context);
+        this.n = yv1Var;
+        this.h = z;
     }
 
     @Override
-    public final void run() {
-        if (!this.a) {
-            rx1 rx1Var = this.s;
-            if (rx1Var.sd != null) {
-                rx1Var.sd = null;
-                if (this.b) {
-                    rx1Var.G6(new ss1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-                } else {
-                    rx1Var.G6(new xk1(this, this.r, (byte) 21));
+    public final void d() {
+        int i;
+        try {
+            int themedColor = this.n.getThemedColor(aje.gf);
+            if (this.e != null) {
+                Drawable background = getBackground();
+                Drawable drawable = this.e;
+                if (background == drawable) {
+                    if (themedColor != this.f) {
+                        aje.G1(drawable, 436207615 & themedColor, true);
+                    }
+                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
+                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+                    }
+                    this.f = themedColor;
+                    if (getTextView() == null && getTextView().getCurrentTextColor() != themedColor) {
+                        getTextView().setTextColor(themedColor);
+                        return;
+                    }
                 }
-                rx1Var.T5(true);
             }
+            if (this.h) {
+                i = nm.M(4.0f);
+            } else {
+                i = 0;
+            }
+            int i2 = i;
+            wu9 U = aje.U(nm.M(19.0f), themedColor & 436207615, i2, nm.M(3.0f), 0, nm.M(3.0f));
+            this.e = U;
+            setBackground(U);
+            if (getImageView() != null) {
+                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+            }
+            this.f = themedColor;
+            if (getTextView() == null) {
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void setEditButton(boolean z) {
+        int i;
+        super.setEditButton(z);
+        if (this.h) {
+            TextView textView = getTextView();
+            if (z) {
+                i = nm.M(116.0f);
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            textView.setMaxWidth(i);
         }
     }
 }

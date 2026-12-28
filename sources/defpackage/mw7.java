@@ -1,22 +1,20 @@
 package defpackage;
 
-import java.io.FileOutputStream;
-public final class mw7 extends q13 {
-    public FileOutputStream a;
-    public long b;
-    public Object c;
-    public final ju7 d;
-    public int e;
-
-    public mw7(ju7 ju7Var, p13 p13Var) {
-        super(p13Var);
-        this.d = ju7Var;
-    }
+import android.app.Notification;
+import android.os.Build;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public final class mw7 extends uw7 {
+    public int[] e;
+    public MediaSessionCompat$Token f;
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.i(null, this);
+    public final void b(h51 h51Var) {
+        int i = Build.VERSION.SDK_INT;
+        Notification.Builder builder = (Notification.Builder) h51Var.c;
+        if (i >= 34) {
+            bw7.d(builder, bw7.b(cw7.a(bw7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
+        } else {
+            bw7.d(builder, bw7.b(bw7.a(), this.e, this.f));
+        }
     }
 }

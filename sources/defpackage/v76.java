@@ -1,113 +1,103 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Process;
-import android.util.Log;
-import java.util.LinkedHashSet;
-import java.util.List;
-public final class v76 {
-    public static final z96[] d;
-    public final String a;
-    public final ThreadLocal b;
-    public final v09 c;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class v76 implements Runnable {
+    public final LaunchActivity a;
+    public final e b;
+    public final int c;
+    public final qzc d;
+    public final iad e;
+    public final AtomicBoolean f;
+    public final String h;
+    public final boolean n;
+    public final boolean r;
+    public final boolean s;
+    public final boolean w;
 
-    static {
-        wd9 wd9Var = new wd9(qc1.NO_RECEIVER, v76.class, "dataStore", "getDataStore(Landroid/content/Context;)Landroidx/datastore/core/DataStore;", 0);
-        cq9.a.getClass();
-        d = new z96[]{wd9Var};
+    public v76(LaunchActivity launchActivity, e eVar, int i, qzc qzcVar, iad iadVar, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = launchActivity;
+        this.b = eVar;
+        this.c = i;
+        this.d = qzcVar;
+        this.e = iadVar;
+        this.f = atomicBoolean;
+        this.h = str;
+        this.n = z;
+        this.r = z2;
+        this.s = z3;
+        this.w = z4;
     }
 
-    public v76(Context context, String str) {
-        v09 v09Var;
-        context.getClass();
-        this.a = str;
-        this.b = new ThreadLocal();
-        kc5 kc5Var = new kc5(new w05(this) {
-            public final v76 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke(Object obj) {
-                byte b = r2;
-                v76 v76Var = this.b;
-                switch (b) {
-                    case 0:
-                        p23 p23Var = (p23) obj;
-                        p23Var.getClass();
-                        String b2 = cq9.a(v76.class).b();
-                        Log.w(b2, "CorruptionException in " + v76Var.a + " DataStore running in process " + Process.myPid(), p23Var);
-                        return new mx7(true);
-                    default:
-                        Context context2 = (Context) obj;
-                        context2.getClass();
-                        String str2 = v76Var.a;
-                        LinkedHashSet linkedHashSet = c2b.a;
-                        linkedHashSet.getClass();
-                        return cq2.a(new a2b(context2, str2, d2b.a, new tc3(linkedHashSet, null, (byte) 3), new b0c(3, null)));
+    @Override
+    public final void run() {
+        ppb ppbVar;
+        String a0;
+        String str = LaunchActivity.I1;
+        e eVar = this.b;
+        if (eVar != null && LaunchActivity.K1) {
+            LaunchActivity launchActivity = this.a;
+            if (!launchActivity.isFinishing() && !launchActivity.isDestroyed()) {
+                qzc qzcVar = this.d;
+                long j = qzcVar.id;
+                iad iadVar = this.e;
+                iqb iqbVar = iadVar.app;
+                boolean z = this.f.get();
+                int i = this.c;
+                String str2 = this.h;
+                boolean z2 = this.n;
+                boolean z3 = this.r;
+                zwf b = zwf.b(i, j, j, null, null, 3, 0, 0L, iqbVar, z, str2, qzcVar, 0, z2, z3);
+                if (launchActivity.P() == null || launchActivity.P().m(b) == null) {
+                    nxh.c(launchActivity.S, qzcVar.id);
+                    ny0 ny0Var = new ny0(launchActivity, eVar.getResourceProvider());
+                    fy0 fy0Var = ny0Var.H;
+                    if (fy0Var != null) {
+                        fy0Var.setWasOpenedByLinkIntent(this.s);
+                    }
+                    ny0Var.B(!z2);
+                    if (z3) {
+                        ny0Var.C(true, false, ny0Var.j0);
+                    }
+                    ny0Var.F0 = false;
+                    ny0Var.p0 = launchActivity;
+                    ny0Var.x(eVar, b);
+                    ny0Var.show();
+                    if (iadVar.inactive || this.w) {
+                        qzc b2 = gj7.w1(ny0Var.L).b2(Long.valueOf(ny0Var.M));
+                        ArrayList<ppb> arrayList = sy6.e0(ny0Var.L).b.bots;
+                        int size = arrayList.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size) {
+                                ppb ppbVar2 = arrayList.get(i2);
+                                i2++;
+                                ppbVar = ppbVar2;
+                                if (ppbVar.bot_id == ny0Var.M) {
+                                    break;
+                                }
+                            } else {
+                                ppbVar = null;
+                                break;
+                            }
+                        }
+                        if (ppbVar != null) {
+                            if (ppbVar.show_in_side_menu) {
+                                if (ppbVar.show_in_attach_menu) {
+                                    a0 = ki6.a0(null, null, 2131753093, b2.first_name);
+                                } else {
+                                    a0 = ki6.a0(null, null, 2131753092, b2.first_name);
+                                }
+                            } else {
+                                a0 = ki6.a0(null, null, 2131753094, b2.first_name);
+                            }
+                            nm.i3(new j20(ny0Var, a0, (byte) 25), 200L);
+                        }
+                    }
                 }
             }
-        }, (byte) 25);
-        w05 w05Var = new w05(this) {
-            public final v76 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke(Object obj) {
-                byte b = r2;
-                v76 v76Var = this.b;
-                switch (b) {
-                    case 0:
-                        p23 p23Var = (p23) obj;
-                        p23Var.getClass();
-                        String b2 = cq9.a(v76.class).b();
-                        Log.w(b2, "CorruptionException in " + v76Var.a + " DataStore running in process " + Process.myPid(), p23Var);
-                        return new mx7(true);
-                    default:
-                        Context context2 = (Context) obj;
-                        context2.getClass();
-                        String str2 = v76Var.a;
-                        LinkedHashSet linkedHashSet = c2b.a;
-                        linkedHashSet.getClass();
-                        return cq2.a(new a2b(context2, str2, d2b.a, new tc3(linkedHashSet, null, (byte) 3), new b0c(3, null)));
-                }
-            }
-        };
-        di3 di3Var = rv3.a;
-        ch3 ch3Var = ch3.c;
-        b86 b86Var = new b86();
-        ch3Var.getClass();
-        n13 a = fng.a(fmg.c(ch3Var, b86Var));
-        gf6 gf6Var = new gf6(str, kc5Var, w05Var, a);
-        d[0].getClass();
-        v09 v09Var2 = (v09) gf6Var.c;
-        if (v09Var2 == null) {
-            synchronized (gf6Var.b) {
-                if (((v09) gf6Var.c) == null) {
-                    Context applicationContext = context.getApplicationContext();
-                    applicationContext.getClass();
-                    w09 w09Var = new w09((byte) 0, applicationContext, gf6Var);
-                    gf6Var.c = new v09(new v09(new ld3(new ol4(vqh.d, ml4.c, new nl4(w09Var, (byte) 2)), cq2.a(new hl1((List) w05Var.invoke(applicationContext), null, (byte) 3)), kc5Var, a)));
-                }
-                v09Var = (v09) gf6Var.c;
-                v09Var.getClass();
-            }
-            v09Var2 = v09Var;
         }
-        this.c = v09Var2;
-    }
-
-    public final void a(w05 w05Var) {
-        mx7 mx7Var = (mx7) h2g.a(new hl1(this, w05Var, null, (byte) 6));
-    }
-
-    public final Object b(x09 x09Var, Long l) {
-        x09Var.getClass();
-        return h2g.a(new t76(this, x09Var, l, null, (byte) 0));
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
-public interface ha4 {
-    void a(Object obj, Object obj2);
+public final class ha4 {
+    public final oa4 a;
 }

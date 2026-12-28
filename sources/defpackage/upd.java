@@ -1,28 +1,30 @@
 package defpackage;
 
-import android.graphics.Path;
-public class upd extends Path {
-    public float a;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class upd extends TLMethod {
+    public b9c bot;
+    public ArrayList<String> order;
 
-    private upd() {
-        this.a = 0.0f;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
-        }
+    public final String getName() {
+        return "bots.reorderUsernames";
     }
 
     @Override
-    public final void reset() {
-        super.reset();
-        this.a = 0.0f;
-    }
-
-    public upd(int i) {
-        this();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1760972350);
+        this.bot.serializeToStream(outputSerializedData);
+        Vector.serializeString(outputSerializedData, this.order);
     }
 }

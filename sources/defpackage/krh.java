@@ -1,48 +1,17 @@
 package defpackage;
+public final class krh implements mz7 {
+    public static final krh a = new Object();
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class krh extends c4 {
-    public static final Parcelable.Creator<krh> CREATOR = new vbh((byte) 28);
-    public final float[] a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int h;
-
-    public krh(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
-        this.a = fArr;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.h = i5;
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        float[] fArr = this.a;
-        if (fArr != null) {
-            int r2 = g6h.r(parcel, 1);
-            parcel.writeFloatArray(fArr);
-            g6h.s(parcel, r2);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        g6h.k(parcel, 2, this.b, i);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        g6h.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        g6h.q(parcel, 6, 4);
-        parcel.writeInt(this.f);
-        g6h.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        g6h.s(parcel, r);
+        throw new ClassCastException();
     }
 }

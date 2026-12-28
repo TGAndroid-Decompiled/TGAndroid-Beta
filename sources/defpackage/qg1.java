@@ -1,83 +1,83 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import java.net.URL;
-public final class qg1 {
-    public int a;
-    public long b;
-    public Object c;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class qg1 implements ql7 {
+    public final byte a;
+    public final Object b;
 
-    public qg1(int i, URL url, long j) {
-        this.a = i;
-        this.c = url;
-        this.b = j;
-    }
-
-    public final void a(jn0 jn0Var, ui9 ui9Var) {
-        long j;
-        boolean z;
-        int i;
-        int b = r5h.b(jn0Var);
-        if (jn0Var != null) {
-            j = jn0Var.a;
-        } else {
-            j = Long.MIN_VALUE;
-        }
-        if (j == this.b && this.a >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
-        }
-        if (z && (i = this.a) != b) {
-            ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-            ofInt.addUpdateListener(new em(this, ui9Var, (byte) 28));
-            ofInt.setInterpolator(d93.f);
-            ofInt.setDuration(200L);
-            this.c = ofInt;
-            ofInt.start();
-            return;
-        }
+    public qg1(Object obj, byte b) {
         this.a = b;
-        ui9Var.a(b);
+        this.b = obj;
     }
 
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
+    @Override
+    public final void a(int i) {
+        jl8 jl8Var;
+        byte b = this.a;
+        vk vkVar = vk.b;
+        vk vkVar2 = vk.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((jh1) obj).f1(true);
+                return;
+            case 1:
+                a62 a62Var = (a62) obj;
+                v22 v22Var = a62Var.d;
+                qk.X(v22Var.Q2, v22Var.k0(), v22Var.f0() + 1, new fs0(a62Var, i, (byte) 1));
+                return;
+            case 2:
+                n35 n35Var = (n35) obj;
+                if (i == 0) {
+                    vkVar = vkVar2;
+                }
+                n35Var.A0(uk.j(0L, vkVar), true, false, true);
+                n35Var.q1.setText("");
+                return;
+            case 3:
+                ((NotificationsCustomSettingsActivity) obj).y0(true);
+                return;
+            case 4:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                if (photoViewer.H != null && (jl8Var = photoViewer.i0) != null && i > 0) {
+                    u41.F(jl8Var, true).j();
+                    return;
+                }
+                return;
+            case 5:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                RectF rectF = ProfileActivity.o7;
+                if (i == 1) {
+                    profileActivity.getNotificationCenter().n(profileActivity, 4);
+                    profileActivity.getNotificationCenter().k(4, new Object[0]);
+                    profileActivity.M1 = (byte) 0;
+                    profileActivity.finishFragment();
+                    return;
+                }
+                profileActivity.getNotificationCenter().k(82, Long.valueOf(profileActivity.h1));
+                return;
+            case 6:
+                h2b h2bVar = (h2b) obj;
+                if (i == 0) {
+                    vkVar = vkVar2;
+                }
+                h2bVar.t = vkVar;
+                h2bVar.a(true);
+                return;
+            default:
+                uue uueVar = ((bue) obj).a;
+                if (i == 0) {
+                    uueVar.a1(false);
+                    return;
+                } else {
+                    uueVar.finishFragment();
+                    return;
+                }
         }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
-    }
-
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((uhe) this.c).a.getClass();
-            if (System.currentTimeMillis() <= this.b) {
-                z = false;
-            }
-        }
-        z = true;
-        return z;
-    }
-
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i < 200 || i >= 300) && i != 401 && i != 404) {
-            this.a++;
-            long b = b(i);
-            ((uhe) this.c).a.getClass();
-            this.b = System.currentTimeMillis() + b;
-            return;
-        }
-        d();
     }
 }

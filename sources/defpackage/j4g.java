@@ -1,17 +1,19 @@
 package defpackage;
-public final class j4g implements t68 {
-    public static final j4g a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, new hif(1)));
-    }
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+public interface j4g {
+    boolean a(h6g h6gVar);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void b();
+
+    void c(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
+
+    void d();
+
+    ji0 e(ji0 ji0Var);
+
+    void f();
+
+    boolean g();
 }

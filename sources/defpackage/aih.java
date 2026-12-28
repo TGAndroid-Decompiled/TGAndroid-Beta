@@ -1,44 +1,40 @@
 package defpackage;
-public final class aih extends oqh {
-    private static final aih zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
 
-    static {
-        aih aihVar = new aih();
-        zzb = aihVar;
-        oqh.e(aih.class, aihVar);
-    }
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import org.telegram.messenger.Utilities;
+public abstract class aih {
+    public static float[] a;
 
-    public static zhh l() {
-        return (zhh) zzb.j();
-    }
-
-    public static void m(aih aihVar, String str) {
-        str.getClass();
-        aihVar.zzd |= 1;
-        aihVar.zze = str;
-    }
-
-    @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new nqh(zzb);
-                }
-                return new aih();
-            }
-            return new lsh(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+    public static int a(int i, boolean z) {
+        float f;
+        float[] fArr = a;
+        if (fArr == null) {
+            fArr = new float[3];
+            a = fArr;
         }
-        return (byte) 1;
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = a;
+        float f2 = fArr2[2];
+        if (z) {
+            f = -0.05f;
+        } else {
+            f = 0.07f;
+        }
+        fArr2[2] = Utilities.i(f2 + f, 0.85f, 0.15f);
+        float[] fArr3 = a;
+        float f3 = fArr3[1];
+        if (f3 > 0.1f && f3 <= 0.95f) {
+            if (f3 <= 0.5f) {
+                fArr3[1] = Utilities.i(f3 + 0.2f, 1.0f, 0.0f);
+            } else if (f3 > 0.8f) {
+                fArr3[1] = Utilities.i(f3 - 0.4f, 1.0f, 0.0f);
+            }
+        }
+        return Color.HSVToColor(a);
+    }
+
+    public static int[] b(Bitmap bitmap, boolean z) {
+        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
     }
 }

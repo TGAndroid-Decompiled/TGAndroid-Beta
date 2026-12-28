@@ -1,44 +1,28 @@
 package defpackage;
-public final class se1 implements Runnable {
-    public final byte a;
-    public final cvb b;
 
-    public se1(cvb cvbVar, byte b) {
-        this.a = b;
-        this.b = cvbVar;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class se1 extends c4 {
+    public static final Parcelable.Creator<se1> CREATOR = new u0h((byte) 10);
+    public ArrayList a;
+    public boolean b;
+    public boolean c;
+    public int d;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        cvb cvbVar = this.b;
-        switch (b) {
-            case 0:
-                cvbVar.n();
-                return;
-            case 1:
-                cvbVar.N0 = false;
-                cvbVar.O0 = Integer.MIN_VALUE;
-                cvbVar.invalidate();
-                cvbVar.V0.setVisibility(0);
-                cvbVar.W0.setVisibility(0);
-                return;
-            default:
-                lvb lvbVar = cvbVar.V1;
-                bvb bvbVar = lvbVar.b1;
-                if (bvbVar != null) {
-                    bvbVar.S = false;
-                    bvbVar.b();
-                    bvb bvbVar2 = lvbVar.b1;
-                    bvbVar2.m(0L);
-                    owd owdVar = bvbVar2.J;
-                    if (owdVar != null) {
-                        owdVar.setProgress(0L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.h(parcel, 1, this.a);
+        boolean z = this.b;
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.c;
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        int i2 = this.d;
+        wwh.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        wwh.s(parcel, r);
     }
 }

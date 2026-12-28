@@ -1,22 +1,16 @@
 package defpackage;
-public interface gb3 {
-    long C(long j, long j2);
 
-    long C0(long j, long j2);
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface gb3 {
+    String c() default "";
 
-    dk9 N(long j);
+    String f() default "";
 
-    long R1();
+    int[] l() default {};
 
-    long Z1(long j);
+    String m() default "";
 
-    long b2(long j, long j2);
-
-    long f(long j);
-
-    long t(long j, long j2);
-
-    boolean t1();
-
-    long y(long j, long j2);
+    int v() default 1;
 }

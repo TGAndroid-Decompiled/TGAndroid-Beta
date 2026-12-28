@@ -1,16 +1,17 @@
 package defpackage;
+public final class bog implements mz7 {
+    public static final bog a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class bog implements IInterface {
-    public final IBinder a;
-
-    public bog(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        fhg.l(emb.q(rag.class, new k9g(1)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

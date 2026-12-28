@@ -1,54 +1,36 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
-public abstract class mpf extends BasePendingResult {
-    public tee o;
-    public final boolean p;
-    public final fr9 q;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class mpf implements Runnable {
+    public final byte a;
+    public final WalletEngine2 b;
+    public final w7f c;
+    public final TL_wallet.walletTransaction d;
+    public final String e;
 
-    public mpf(fr9 fr9Var, boolean z) {
-        super(null);
-        this.q = fr9Var;
-        this.p = z;
+    public mpf(WalletEngine2 walletEngine2, w7f w7fVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = w7fVar;
+        this.d = wallettransaction;
+        this.e = str;
     }
 
     @Override
-    public final qv9 d(Status status) {
-        return new vof(status, (byte) 1);
-    }
-
-    public abstract void n();
-
-    public final glf o() {
-        tee teeVar = this.o;
-        if (teeVar == null) {
-            tee teeVar2 = new tee(this, (byte) 8);
-            this.o = teeVar2;
-            return teeVar2;
-        }
-        return teeVar;
-    }
-
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = this.q.i.iterator();
-                while (it2.hasNext()) {
-                    ((er9) it2.next()).f();
-                }
-            } else {
-                throw qz6.k(it);
-            }
-        }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (okf unused) {
-            a(new vof(new Status(2100, null, null, null), (byte) 1));
+    public final void run() {
+        byte b = this.a;
+        String str = this.e;
+        TL_wallet.walletTransaction wallettransaction = this.d;
+        w7f w7fVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$emulateRotateKey$32(w7fVar, wallettransaction, str);
+                return;
+            default:
+                walletEngine2.lambda$previewTonConnect$1(w7fVar, wallettransaction, str);
+                return;
         }
     }
 }

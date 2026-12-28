@@ -1,16 +1,37 @@
 package defpackage;
-public interface z5e {
-    void a(long j, int i, int i2, int i3, y5e y5eVar);
 
-    void b(te8 te8Var, int i, int i2);
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class z5e extends TLMethod {
+    public u7c auction;
+    public int version;
 
-    int c(wb3 wb3Var, int i, boolean z);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1798960364 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.users = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (nfd) TLObject.TLdeserialize("payments.starGiftAuctionState", tLObject, inputSerializedData, i, z);
+    }
 
-    void d(long j);
+    @Override
+    public final String getName() {
+        return "payments.getStarGiftAuctionState";
+    }
 
-    void e(int i, te8 te8Var);
-
-    int f(wb3 wb3Var, int i, boolean z);
-
-    void g(cx4 cx4Var);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1553986774);
+        this.auction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.version);
+    }
 }

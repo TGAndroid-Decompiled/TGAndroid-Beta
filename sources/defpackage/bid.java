@@ -1,32 +1,16 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class bid extends TLMethod {
-    private int flags;
-    public boolean future;
-    public boolean past;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "stories.activateStealthMode";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1471926630);
-        int flag = TLObject.setFlag(this.flags, 1, this.past);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.future);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-    }
+public abstract class bid extends TLObject {
+    public int flags;
+    public boolean isFinal;
+    public int pts;
+    public int timeout;
+    public ArrayList<TLRPC.Message> new_messages = new ArrayList<>();
+    public ArrayList<zsc> other_updates = new ArrayList<>();
+    public ArrayList<tub> chats = new ArrayList<>();
+    public ArrayList<qzc> users = new ArrayList<>();
+    public ArrayList<TLRPC.Message> messages = new ArrayList<>();
 }

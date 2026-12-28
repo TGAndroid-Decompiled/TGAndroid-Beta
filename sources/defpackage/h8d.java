@@ -1,26 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class h8d extends TLMethod {
-    public int hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.ShareThemeBackdrops.TLdeserialize(inputSerializedData, i, z);
-    }
-
+public final class h8d extends g8d {
     @Override
     public final String getName() {
-        return "messages.getShareThemeBackdrops";
+        return "fragment.assignUsernameResultAssigned";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-195453198);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(1352137268);
     }
 }

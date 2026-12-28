@@ -1,17 +1,24 @@
 package defpackage;
-public final class lrg implements t68 {
-    public static final lrg a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, new zrf(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+import java.io.File;
+public abstract class lrg {
+    public static boolean a(File file) {
+        if (file.isDirectory()) {
+            File[] listFiles = file.listFiles();
+            if (listFiles == null) {
+                return false;
+            }
+            boolean z = true;
+            for (File file2 : listFiles) {
+                if (a(file2) && z) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            return z;
         }
-        throw new ClassCastException();
+        file.delete();
+        return true;
     }
 }

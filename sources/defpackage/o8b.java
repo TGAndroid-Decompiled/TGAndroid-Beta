@@ -1,45 +1,24 @@
 package defpackage;
+public final class o8b extends vy2 {
+    public p8b a;
+    public fr4 b;
+    public q8b c;
+    public h26 d;
+    public Object e;
+    public Object f;
+    public final p8b h;
+    public int n;
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class o8b implements Runnable {
-    public final byte a;
-    public final q8b b;
-
-    public o8b(q8b q8bVar, byte b) {
-        this.a = b;
-        this.b = q8bVar;
+    public o8b(p8b p8bVar, uy2 uy2Var) {
+        super(uy2Var);
+        this.h = p8bVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        q8b q8bVar = this.b;
-        switch (b) {
-            case 0:
-                if (q8bVar.j.isEmpty()) {
-                    q8bVar.i = true;
-                    q8b.n = null;
-                    p8b p8bVar = q8bVar.f;
-                    if (p8bVar != null) {
-                        p8bVar.a = false;
-                        q8bVar.f = null;
-                    }
-                    q8bVar.d.removeView(q8bVar.e);
-                    if (q8bVar.d.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) q8bVar.d.getParent()).removeView(q8bVar.d);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = q8bVar.j;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((View) arrayList.get(i)).invalidate();
-                }
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= Integer.MIN_VALUE;
+        this.h.f(null, this);
+        return qz2.a;
     }
 }

@@ -2,27 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class k7c extends TLObject {
-    public static final int a = 0;
-    public int date;
-    public long user_id;
+public final class k7c extends j7c {
+    public long access_hash;
+    public long id;
 
     @Override
     public final String getName() {
-        return "readParticipantDate";
+        return "inputSecureFile";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.date = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1246753138);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(1399317950);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

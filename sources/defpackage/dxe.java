@@ -1,36 +1,40 @@
 package defpackage;
+public final class dxe {
+    public static final dxe d = new dxe(new y02());
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class dxe extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final gc d;
-    public final pxe e;
-
-    public dxe(pxe pxeVar, Context context) {
-        super(context);
-        this.e = pxeVar;
-        this.d = new gc(this, (byte) 13);
+    static {
+        String str = t7f.a;
+        e = "1";
+        f = "2";
+        g = "3";
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
+    public dxe(y02 y02Var) {
+        this.a = y02Var.a;
+        this.b = y02Var.b;
+        this.c = y02Var.c;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && dxe.class == obj.getClass()) {
+            dxe dxeVar = (dxe) obj;
+            if (this.a == dxeVar.a && this.b == dxeVar.b && this.c == dxeVar.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.m1();
+    public final int hashCode() {
+        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
     }
 }

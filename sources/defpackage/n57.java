@@ -1,6 +1,7 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface n57 {
-    void c(String str, ArrayList arrayList);
+public final class n57 implements su2 {
+    @Override
+    public final se6 run() {
+        return su5.b;
+    }
 }

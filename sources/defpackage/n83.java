@@ -1,65 +1,67 @@
 package defpackage;
-public final class n83 {
-    public boolean a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
 
-    public final n83 clone() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.g = this.g;
-        obj.h = this.h;
-        obj.i = this.i;
-        obj.j = this.j;
-        obj.k = this.k;
-        obj.l = this.l;
-        obj.m = this.m;
-        return obj;
-    }
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.DataAutoDownloadActivity;
+public final class n83 extends rs6 {
+    public final int e;
+    public final jge f;
+    public final xfe[] h;
+    public final AnimatorSet[] n;
+    public final DataAutoDownloadActivity r;
 
-    public final void b(boolean z, float f, float f2, float f3, int i, float f4, float f5, float f6, float f7, float f8, float f9, float f10, boolean z2) {
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.f = f4;
-        this.g = f3;
-        this.i = i;
-        while (true) {
-            int i2 = this.i;
-            if (i2 >= 0) {
-                break;
-            }
-            this.i = i2 + 360;
+    public n83(DataAutoDownloadActivity dataAutoDownloadActivity, Activity activity, int i, jge jgeVar, xfe[] xfeVarArr, AnimatorSet[] animatorSetArr) {
+        super(activity);
+        int i2;
+        int i3;
+        int i4;
+        this.r = dataAutoDownloadActivity;
+        this.e = i;
+        this.f = jgeVar;
+        this.h = xfeVarArr;
+        this.n = animatorSetArr;
+        setWillNotDraw(false);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        cke.X(textView, aje.d5, null);
+        vs8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (ki6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
         }
-        while (true) {
-            int i3 = this.i;
-            if (i3 >= 360) {
-                this.i = i3 - 360;
-            } else {
-                this.j = f7;
-                this.k = f8;
-                this.d = f9;
-                this.e = f10;
-                this.l = f5;
-                this.m = f6;
-                this.h = z2;
-                return;
-            }
+        textView.setGravity(i2 | 48);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        if (ki6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
         }
+        addView(textView, nqh.d(-1, -1.0f, i3 | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        cke.X(textView2, aje.h5, null);
+        vs8.x(textView2, 1, 16.0f, 1, 1);
+        textView2.setSingleLine(true);
+        if (ki6.a0) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        textView2.setGravity(i4 | 48);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, nqh.d(-2, -1.0f, (ki6.a0 ? 3 : 5) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        s01 s01Var = new s01(activity);
+        this.c = s01Var;
+        s01Var.setReportChanges(true);
+        s01Var.setDelegate(new bf3(this, (byte) 20));
+        s01Var.setImportantForAccessibility(2);
+        addView(s01Var, nqh.d(-1, 38.0f, 51, 6.0f, 36.0f, 6.0f, 0.0f));
+        setImportantForAccessibility(1);
+        setAccessibilityDelegate(s01Var.getSeekBarAccessibilityDelegate());
     }
 }

@@ -1,50 +1,57 @@
 package defpackage;
 
-import android.net.Uri;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class fj implements RequestDelegate {
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class fj extends FrameLayout {
     public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final ni2[] b;
 
-    public fj(int i, qi0 qi0Var, e eVar, rcd rcdVar) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.c = qi0Var;
-        this.e = eVar;
-        this.d = rcdVar;
+    public fj(Context context, ni2[] ni2VarArr, byte b) {
+        super(context);
+        this.a = b;
+        this.b = ni2VarArr;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r21, org.telegram.tgnet.TLRPC.TL_error r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fj.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
-    }
-
-    public fj(Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-    }
-
-    public fj(Object obj, Object obj2, int i, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
-        this.e = obj3;
-    }
-
-    public fj(LaunchActivity launchActivity, Uri uri, int i, df dfVar) {
-        this.a = (byte) 4;
-        this.c = launchActivity;
-        this.e = uri;
-        this.b = i;
-        this.d = dfVar;
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        ni2[] ni2VarArr = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (ni2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), nm.M(7.0f) + ni2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
+            case 1:
+                super.onMeasure(i, i2);
+                if (ni2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), nm.M(7.0f) + ni2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
+            case 2:
+                super.onMeasure(i, i2);
+                if (ni2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), ni2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
+            case 3:
+                super.onMeasure(i, i2);
+                if (ni2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), nm.M(7.0f) + ni2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                if (ni2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), nm.M(7.0f) + ni2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
+        }
     }
 }

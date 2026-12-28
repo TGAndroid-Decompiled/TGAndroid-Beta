@@ -1,104 +1,59 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.ColorFilter;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
-import java.lang.reflect.Field;
-public final class a44 extends PopupWindow {
-    public static Field f;
-    public static final g8 g = new Object();
-    public ViewTreeObserver.OnScrollChangedListener a;
-    public ViewTreeObserver b;
-    public final z34 c;
-    public boolean d;
-    public final int e;
+import java.util.ArrayList;
+public final class a44 extends q24 {
+    public final t54 j0;
 
-    public a44(z34 z34Var) {
-        super(z34Var);
-        float f2;
-        if (an.S1()) {
-            f2 = 40.0f;
-        } else {
-            f2 = 32.0f;
-        }
-        this.e = an.M(f2);
-        this.c = z34Var;
-        setOutsideTouchable(true);
-        setClippingEnabled(true);
-        setInputMethodMode(2);
-        setSoftInputMode(0);
-        z34Var.setFocusableInTouchMode(true);
-        z34Var.setOnKeyListener(new y6(this, (byte) 3));
+    public a44(t54 t54Var, Context context, wie wieVar, boolean z, a34 a34Var, boolean z2) {
+        super(context, wieVar, true, false, true, z, 0, a34Var, aje.u0(aje.p6, wieVar), z2);
+        this.j0 = t54Var;
     }
 
-    public final void a(View view) {
-        ViewTreeObserver viewTreeObserver;
-        if (this.a != null) {
-            if (view.getWindowToken() != null) {
-                viewTreeObserver = view.getViewTreeObserver();
-            } else {
-                viewTreeObserver = null;
+    @Override
+    public final boolean d() {
+        return this.j0.Y0;
+    }
+
+    @Override
+    public final void e() {
+        t54 t54Var = this.j0;
+        ArrayList arrayList = t54Var.r1;
+        if (arrayList.size() > 0 && ((rrc) arrayList.get(0)).set != null && gj7.w1(t54Var.g1).e4.getLong("emoji_featured_hidden", 0L) != ((rrc) arrayList.get(0)).set.id) {
+            b6f.h(b6f.w0);
+        }
+    }
+
+    @Override
+    public final boolean g(i44 i44Var) {
+        if (!i44Var.f && !this.j0.t1.contains(Long.valueOf(i44Var.b.id))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final ColorFilter getEmojiColorFilter() {
+        return this.j0.h2;
+    }
+
+    @Override
+    public final boolean h(int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a44.h(int):boolean");
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            t54 t54Var = this.j0;
+            View view = t54Var.S;
+            if (view != null) {
+                view.setTranslationY(f);
             }
-            ViewTreeObserver viewTreeObserver2 = this.b;
-            if (viewTreeObserver != viewTreeObserver2) {
-                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                    this.b.removeOnScrollChangedListener(this.a);
-                }
-                this.b = viewTreeObserver;
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.addOnScrollChangedListener(this.a);
-                }
-            }
+            t54Var.N.invalidate();
         }
-    }
-
-    @Override
-    public final void dismiss() {
-        ViewTreeObserver viewTreeObserver;
-        setFocusable(false);
-        try {
-            super.dismiss();
-        } catch (Exception unused) {
-        }
-        if (this.a != null && (viewTreeObserver = this.b) != null) {
-            if (viewTreeObserver.isAlive()) {
-                this.b.removeOnScrollChangedListener(this.a);
-            }
-            this.b = null;
-        }
-    }
-
-    @Override
-    public final void showAsDropDown(View view, int i, int i2) {
-        try {
-            super.showAsDropDown(view, i, i2);
-            a(view);
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void showAtLocation(View view, int i, int i2, int i3) {
-        ViewTreeObserver viewTreeObserver;
-        super.showAtLocation(view, i, i2, i3);
-        if (this.a != null && (viewTreeObserver = this.b) != null) {
-            if (viewTreeObserver.isAlive()) {
-                this.b.removeOnScrollChangedListener(this.a);
-            }
-            this.b = null;
-        }
-    }
-
-    @Override
-    public final void update(View view, int i, int i2, int i3, int i4) {
-        super.update(view, i, i2, i3, i4);
-        a(view);
-    }
-
-    @Override
-    public final void update(View view, int i, int i2) {
-        super.update(view, i, i2);
-        a(view);
     }
 }

@@ -1,118 +1,47 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class ou implements Iterator, Map.Entry {
-    public int a;
-    public int b = -1;
-    public boolean c;
-    public final pu d;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.l;
+public final class ou implements Runnable {
+    public final byte a;
+    public final float b;
+    public final uv7 c;
+    public final Object d;
 
-    public ou(pu puVar) {
-        this.d = puVar;
-        this.a = puVar.c - 1;
+    public ou(uv7 uv7Var, Object obj, float f, byte b) {
+        this.a = b;
+        this.c = uv7Var;
+        this.d = obj;
+        this.b = f;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this.c) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                int i = this.b;
-                pu puVar = this.d;
-                if (i46.a(key, puVar.f(i)) && i46.a(entry.getValue(), puVar.i(this.b))) {
-                    return true;
+    public final void run() {
+        byte b = this.a;
+        float f = this.b;
+        Object obj = this.d;
+        uv7 uv7Var = this.c;
+        switch (b) {
+            case 0:
+                l lVar = (l) uv7Var;
+                g16 g16Var = (g16) obj;
+                lVar.l0.Q.c(true, 0.0f);
+                g16Var.p = new su(lVar, f, (byte) 0);
+                g16Var.c0();
+                return;
+            default:
+                MediaController mediaController = (MediaController) uv7Var;
+                xa7 xa7Var = (xa7) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                if (mediaController.m0 != null && mediaController.y0 != null && !mediaController.k0) {
+                    if (mediaController.K(xa7Var)) {
+                        mediaController.f0(mediaController.y0, f);
+                    }
+                    mediaController.m0.g0();
+                    return;
                 }
-            }
-            return false;
+                return;
         }
-        dld.b("This container does not support retaining Map.Entry objects");
-        return false;
-    }
-
-    @Override
-    public final Object getKey() {
-        if (this.c) {
-            return this.d.f(this.b);
-        }
-        dld.b("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override
-    public final Object getValue() {
-        if (this.c) {
-            return this.d.i(this.b);
-        }
-        dld.b("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.b < this.a) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        if (this.c) {
-            int i2 = this.b;
-            pu puVar = this.d;
-            Object f = puVar.f(i2);
-            Object i3 = puVar.i(this.b);
-            if (f == null) {
-                hashCode = 0;
-            } else {
-                hashCode = f.hashCode();
-            }
-            if (i3 != null) {
-                i = i3.hashCode();
-            }
-            return hashCode ^ i;
-        }
-        dld.b("This container does not support retaining Map.Entry objects");
-        return 0;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b++;
-            this.c = true;
-            return this;
-        }
-        ye5.p();
-        return null;
-    }
-
-    @Override
-    public final void remove() {
-        if (this.c) {
-            this.d.g(this.b);
-            this.b--;
-            this.a--;
-            this.c = false;
-            return;
-        }
-        dld.a();
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        if (this.c) {
-            return this.d.h(this.b, obj);
-        }
-        dld.b("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    public final String toString() {
-        return getKey() + "=" + getValue();
     }
 }

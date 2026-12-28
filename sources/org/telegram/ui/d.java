@@ -2,55 +2,141 @@ package org.telegram.ui;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import org.telegram.tgnet.TLRPC;
 public final class d extends AnimatorListenerAdapter {
-    public final o a;
+    public final byte a;
+    public final l b;
 
-    public d(o oVar) {
-        this.a = oVar;
+    public d(l lVar, byte b) {
+        this.a = b;
+        this.b = lVar;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        o oVar = this.a;
-        qy qyVar = oVar.O;
-        if (oVar.j0.e) {
-            oVar.y0[0].setBackgroundDrawable(null);
-            m[] mVarArr = oVar.y0;
-            m mVar = mVarArr[1];
-            mVarArr[1] = mVarArr[0];
-            mVarArr[0] = mVar;
-            oVar.l0.i();
-            oVar.e1.a(oVar.y0[0].getBackgroundColor(), true);
-            oVar.f1.a(oVar.y0[1].getBackgroundColor(), true);
-            if (qyVar != null) {
-                qyVar.z();
-            }
-            Object n = kl4.n(1, oVar.h0);
-            oVar.T0.Q(oVar.y0[0].b);
-            qpd qpdVar = oVar.T0;
-            qpdVar.z0 = oVar.y0[0].d;
-            qpdVar.e(true);
-            oVar.g0(false);
-            oVar.d0();
-            oVar.y0[1].a();
-            oVar.y0[1].setVisibility(8);
-            if (n instanceof wx) {
-                ((wx) n).a();
-            }
-            if (n instanceof TLRPC.WebPage) {
-                z4f.o((TLRPC.WebPage) n);
-            }
-        } else if (qyVar != null) {
-            qyVar.release();
-            oVar.p();
-        } else {
-            oVar.S();
-            oVar.K();
+        byte b = this.a;
+        l lVar = this.b;
+        switch (b) {
+            case 0:
+                ay ayVar = lVar.O;
+                if (lVar.j0.e) {
+                    lVar.y0[0].setBackgroundDrawable(null);
+                    k[] kVarArr = lVar.y0;
+                    k kVar = kVarArr[1];
+                    kVarArr[1] = kVarArr[0];
+                    kVarArr[0] = kVar;
+                    lVar.l0.i();
+                    lVar.e1.a(lVar.y0[0].getBackgroundColor(), true);
+                    lVar.f1.a(lVar.y0[1].getBackgroundColor(), true);
+                    if (ayVar != null) {
+                        ayVar.z();
+                    }
+                    Object n = rh4.n(1, lVar.h0);
+                    lVar.T0.Q(lVar.y0[0].b);
+                    che cheVar = lVar.T0;
+                    cheVar.z0 = lVar.y0[0].d;
+                    cheVar.e(true);
+                    lVar.g0(false);
+                    lVar.d0();
+                    lVar.y0[1].a();
+                    lVar.y0[1].setVisibility(8);
+                    if (n instanceof ix) {
+                        ((ix) n).a();
+                    }
+                    if (n instanceof j2d) {
+                        jvf.o((j2d) n);
+                    }
+                } else if (ayVar != null) {
+                    ayVar.release();
+                    lVar.p();
+                } else {
+                    lVar.S();
+                    lVar.K();
+                }
+                ArticleViewer$WindowView articleViewer$WindowView = lVar.j0;
+                articleViewer$WindowView.e = false;
+                articleViewer$WindowView.d = false;
+                lVar.Y0 = false;
+                return;
+            case 1:
+                if (lVar.j0.f) {
+                    lVar.y0[0].setBackgroundDrawable(null);
+                    k[] kVarArr2 = lVar.y0;
+                    k kVar2 = kVarArr2[1];
+                    kVarArr2[1] = kVarArr2[0];
+                    kVarArr2[0] = kVar2;
+                    lVar.l0.i();
+                    lVar.e1.a(lVar.y0[0].getBackgroundColor(), true);
+                    lVar.f1.a(lVar.y0[1].getBackgroundColor(), true);
+                    ay ayVar2 = lVar.O;
+                    if (ayVar2 != null) {
+                        ayVar2.z();
+                    }
+                    Object n2 = rh4.n(1, lVar.h0);
+                    lVar.T0.Q(lVar.y0[0].b);
+                    che cheVar2 = lVar.T0;
+                    cheVar2.z0 = lVar.y0[0].d;
+                    cheVar2.e(true);
+                    lVar.g0(false);
+                    lVar.d0();
+                    lVar.y0[1].a();
+                    lVar.y0[1].setVisibility(8);
+                    if (n2 instanceof ix) {
+                        ((ix) n2).a();
+                    }
+                    if (n2 instanceof j2d) {
+                        jvf.o((j2d) n2);
+                    }
+                } else {
+                    lVar.S();
+                    lVar.K();
+                }
+                ArticleViewer$WindowView articleViewer$WindowView2 = lVar.j0;
+                articleViewer$WindowView2.f = false;
+                articleViewer$WindowView2.d = false;
+                lVar.Y0 = false;
+                return;
+            default:
+                ArticleViewer$WindowView articleViewer$WindowView3 = lVar.j0;
+                ay ayVar3 = lVar.O;
+                if (articleViewer$WindowView3.e) {
+                    lVar.y0[0].setBackgroundDrawable(null);
+                    k[] kVarArr3 = lVar.y0;
+                    k kVar3 = kVarArr3[1];
+                    kVarArr3[1] = kVarArr3[0];
+                    kVarArr3[0] = kVar3;
+                    lVar.l0.i();
+                    lVar.e1.a(lVar.y0[0].getBackgroundColor(), true);
+                    lVar.f1.a(lVar.y0[1].getBackgroundColor(), true);
+                    if (ayVar3 != null) {
+                        ayVar3.z();
+                    }
+                    Object n3 = rh4.n(1, lVar.h0);
+                    lVar.T0.Q(lVar.y0[0].b);
+                    che cheVar3 = lVar.T0;
+                    cheVar3.z0 = lVar.y0[0].d;
+                    cheVar3.e(true);
+                    lVar.g0(false);
+                    lVar.d0();
+                    lVar.y0[1].a();
+                    lVar.y0[1].setVisibility(8);
+                    if (n3 instanceof ix) {
+                        ((ix) n3).a();
+                    }
+                    if (n3 instanceof j2d) {
+                        jvf.o((j2d) n3);
+                    }
+                } else if (ayVar3 != null) {
+                    ayVar3.release();
+                    lVar.p();
+                } else {
+                    lVar.S();
+                    lVar.K();
+                }
+                ArticleViewer$WindowView articleViewer$WindowView4 = lVar.j0;
+                articleViewer$WindowView4.e = false;
+                articleViewer$WindowView4.d = false;
+                lVar.Y0 = false;
+                return;
         }
-        ArticleViewer$WindowView articleViewer$WindowView = oVar.j0;
-        articleViewer$WindowView.e = false;
-        articleViewer$WindowView.d = false;
-        oVar.Y0 = false;
     }
 }

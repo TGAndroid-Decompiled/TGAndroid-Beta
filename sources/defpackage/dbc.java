@@ -1,26 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class dbc extends x9c {
-    public ArrayList<TLRPC.TL_dcOption> dc_options;
+public final class dbc extends uac {
+    public String slug;
 
     @Override
     public final String getName() {
-        return "updateDcOptions";
+        return "mediaAreaStarGift";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.dc_options = Vector.deserialize(inputSerializedData, new akd((byte) 16), z);
+        this.coordinates = vac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.slug = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1906403213);
-        Vector.serialize(outputSerializedData, this.dc_options);
+        outputSerializedData.writeInt32(1468491885);
+        this.coordinates.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.slug);
     }
 }

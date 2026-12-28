@@ -1,26 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
-public final class muc extends TLMethod {
-    public TL_account.TL_reactionsNotifySettings settings;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_account.TL_reactionsNotifySettings.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class muc extends zsc {
+    public ArrayList<Integer> messages;
+    public int shortcut_id;
 
     @Override
     public final String getName() {
-        return "account.setReactionsNotifySettings";
+        return "updateDeleteQuickReplyMessages";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.shortcut_id = inputSerializedData.readInt32(z);
+        this.messages = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(829220168);
-        this.settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1450174413);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        Vector.serializeInt(outputSerializedData, this.messages);
     }
 }

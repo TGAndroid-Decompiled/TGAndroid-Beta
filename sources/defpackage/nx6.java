@@ -1,43 +1,29 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class nx6 {
-    public static volatile kv3 a;
-    public static volatile kv3 b;
-    public static final oc c = new oc((byte) 1);
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+public final class nx6 implements Runnable {
+    public final sy6 a;
+    public final long b;
+    public final byte c;
 
-    public static kv3 a() {
-        if (b == null) {
-            synchronized (nx6.class) {
-                if (b == null) {
-                    b = new kv3("mapIO", true);
-                }
-            }
-        }
-        return b;
+    public nx6(sy6 sy6Var, long j, int i) {
+        this.a = sy6Var;
+        this.b = j;
+        this.c = i;
     }
 
-    public static kv3 b() {
-        if (a == null) {
-            synchronized (nx6.class) {
-                if (a == null) {
-                    a = new kv3("mapNetwork", true);
-                }
-            }
+    @Override
+    public final void run() {
+        sy6 sy6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        try {
+            SQLiteDatabase sQLiteDatabase = sy6Var.getMessagesStorage().b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-        return a;
-    }
-
-    public static Task c(Task task, Task task2) {
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        wy2 wy2Var = new wy2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
-        oc ocVar = c;
-        task.continueWithTask(ocVar, wy2Var);
-        task2.continueWithTask(ocVar, wy2Var);
-        return taskCompletionSource.getTask();
     }
 }

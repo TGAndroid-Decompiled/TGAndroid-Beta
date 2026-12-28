@@ -1,31 +1,18 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class ev3 implements Executor {
-    public static final ev3 a;
-    public static final ev3[] b;
+import android.os.Looper;
+public interface ev3 {
+    public static final egi u = new egi((byte) 19);
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new ev3[]{r0};
-    }
+    void a();
 
-    public static ev3 valueOf(String str) {
-        return (ev3) Enum.valueOf(ev3.class, str);
-    }
+    yu3 b(bv3 bv3Var, dt4 dt4Var);
 
-    public static ev3[] values() {
-        return (ev3[]) b.clone();
-    }
+    dv3 d(bv3 bv3Var, dt4 dt4Var);
 
-    @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
+    void o(Looper looper, uo8 uo8Var);
 
-    @Override
-    public final String toString() {
-        return "DirectExecutor";
-    }
+    void release();
+
+    int v(dt4 dt4Var);
 }

@@ -1,12 +1,13 @@
 package defpackage;
+public final class vn2 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public Object e;
+    public int f;
 
-import java.io.IOException;
-public final class vn2 extends IOException {
-    public vn2(long r4, int r6, long r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vn2.<init>(long, int, long):void");
-    }
-
-    public vn2(int i) {
-        this(-9223372036854775807L, i, -9223372036854775807L);
+    public final wn2 a() {
+        return new wn2(this.a, this.b, this.c, (byte[]) this.e, this.d, this.f);
     }
 }

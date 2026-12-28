@@ -1,25 +1,18 @@
 package defpackage;
+public abstract class v7a {
+    public final cb9 a;
+    public final long b;
+    public final long c;
 
-import org.telegram.messenger.voip.Instance;
-public final class v7a implements Instance.OnStateUpdatedListener {
-    public final x7a a;
-
-    public v7a(x7a x7aVar) {
-        this.a = x7aVar;
+    public v7a(cb9 cb9Var, long j, long j2) {
+        this.a = cb9Var;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override
-    public final void onStateUpdated(int i, boolean z) {
-        mk4.b("[LivePlayer] connectionState = " + i);
-        x7a x7aVar = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
-        }
-        if (x7aVar.J == z2) {
-            return;
-        }
-        x7aVar.J = z2;
-        an.h3(new wm6(x7aVar, (byte) 3));
+    public abstract v7a a();
+
+    public cb9 b(bk9 bk9Var) {
+        return this.a;
     }
 }

@@ -1,77 +1,53 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import java.util.Set;
-public final class ddf implements pdf {
-    public final rdf a;
+import android.view.Surface;
+import java.util.List;
+public interface ddf {
+    Surface a();
 
-    public ddf(rdf rdfVar) {
-        this.a = rdfVar;
-    }
+    void b();
 
-    @Override
-    public final cj0 b(cj0 cj0Var) {
-        rdf rdfVar = this.a;
-        try {
-            mdf mdfVar = rdfVar.o;
-            sa7 sa7Var = mdfVar.Q;
-            ((Set) sa7Var.b).add(cj0Var);
-            cj0Var.g.set((kef) sa7Var.c);
-            xp xpVar = cj0Var.o;
-            sb5 sb5Var = (sb5) mdfVar.I.get(xpVar);
-            g4h.i(sb5Var, "Appropriate Api was not requested.");
-            if (!sb5Var.q() && rdfVar.i.containsKey(xpVar)) {
-                cj0Var.o(new Status(17, null, null, null));
-                return cj0Var;
-            }
-            try {
-                cj0Var.n(sb5Var);
-            } catch (DeadObjectException e) {
-                cj0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                throw e;
-            } catch (RemoteException e2) {
-                cj0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
-            }
-            return cj0Var;
-        } catch (DeadObjectException unused) {
-            cdf cdfVar = new cdf(this, this);
-            kdf kdfVar = rdfVar.e;
-            kdfVar.sendMessage(kdfVar.obtainMessage(1, cdfVar));
-            return cj0Var;
-        }
-    }
+    boolean c();
 
-    @Override
-    public final void j(int i) {
-        rdf rdfVar = this.a;
-        rdfVar.h();
-        rdfVar.p.s(i);
-    }
+    void d();
 
-    @Override
-    public final boolean z() {
-        rdf rdfVar = this.a;
-        rdfVar.o.getClass();
-        rdfVar.h();
-        return true;
-    }
+    void e(float f);
 
-    @Override
-    public final void B() {
-    }
+    void f(Surface surface, vua vuaVar);
 
-    @Override
-    public final void a() {
-    }
+    boolean g(long j, bdf bdfVar);
 
-    @Override
-    public final void f(Bundle bundle) {
-    }
+    void h();
 
-    @Override
-    public final void A(nx2 nx2Var, zp zpVar, boolean z) {
-    }
+    void i(mk4 mk4Var);
+
+    void j();
+
+    void k(long j);
+
+    void l(int i);
+
+    void m();
+
+    boolean n(dt4 dt4Var);
+
+    void o(boolean z);
+
+    void p(List list);
+
+    void q(long j, long j2);
+
+    void r(boolean z);
+
+    void release();
+
+    boolean s(boolean z);
+
+    void t(kaf kafVar);
+
+    boolean u();
+
+    void v(int i, long j, dt4 dt4Var, List list);
+
+    void w();
 }

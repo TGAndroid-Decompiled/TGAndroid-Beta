@@ -1,7 +1,5 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_aicompose;
-public final class l implements qhe {
+public final class l implements d8f {
     public final byte a;
     public final a1 b;
     public final z0 c;
@@ -27,10 +25,10 @@ public final class l implements qhe {
                 }
                 return;
             default:
-                TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                if (a1Var.o2 != aiComposeTone) {
-                    z0Var.d(aiComposeTone, true);
-                    a1Var.m1(aiComposeTone);
+                lpb lpbVar = (lpb) obj;
+                if (a1Var.o2 != lpbVar) {
+                    z0Var.d(lpbVar, true);
+                    a1Var.m1(lpbVar);
                     return;
                 }
                 return;

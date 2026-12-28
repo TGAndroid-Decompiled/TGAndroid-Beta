@@ -1,7 +1,17 @@
 package defpackage;
-public abstract class f9h {
-    public abstract void a(boolean z);
+public final class f9h implements mz7 {
+    public static final f9h a = new Object();
 
-    public void b() {
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

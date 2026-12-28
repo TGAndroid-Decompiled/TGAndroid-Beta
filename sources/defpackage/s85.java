@@ -1,75 +1,49 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class s85 extends View {
-    public final u85 a;
-    public String b;
+import android.content.pm.PackageInfo;
+import android.content.pm.Signature;
+import android.util.Log;
+public final class s85 {
+    public static s85 b;
+    public final Context a;
 
     public s85(Context context) {
-        super(context);
-        u85 u85Var = new u85(this, 1.0f);
-        this.a = u85Var;
-        u85Var.setCallback(this);
+        this.a = context.getApplicationContext();
     }
 
-    public final void a(int i, int i2) {
-        ((Paint) this.a.b).setShader(new LinearGradient(0.0f, 0.0f, an.M(48.0f), an.M(48.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(String str, boolean z) {
-        int i;
-        this.b = str;
-        if (z) {
-            i = 10;
-        } else {
-            i = 11;
+    public static s85 a(Context context) {
+        s85 s85Var;
+        dvh.h(context);
+        synchronized (s85.class) {
+            s85Var = b;
+            if (s85Var == null) {
+                i7i.a(context);
+                s85Var = new s85(context);
+                b = s85Var;
+            }
         }
-        this.a.h(i, str, z);
+        return s85Var;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int width = getWidth();
-        int height = getHeight();
-        u85 u85Var = this.a;
-        u85Var.setBounds(0, 0, width, height);
-        u85Var.draw(canvas);
+    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s85.b(android.content.pm.PackageInfo, boolean):boolean");
     }
 
-    public CharSequence getText() {
-        return this.b;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(an.M(50.0f), an.M(50.0f));
-    }
-
-    public void setBackdrop(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.a.e(stargiftattributebackdrop, false, false);
-        invalidate();
-    }
-
-    public void setColor(int i) {
-        this.a.f(i);
-    }
-
-    public void setStrokeColor(int i) {
-        this.a.r.setColor(i);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.a != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public static xoh c(PackageInfo packageInfo, xoh... xohVarArr) {
+        Signature[] signatureArr = packageInfo.signatures;
+        if (signatureArr != null) {
+            if (signatureArr.length != 1) {
+                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
+                return null;
+            }
+            euh euhVar = new euh(packageInfo.signatures[0].toByteArray());
+            for (int i = 0; i < xohVarArr.length; i++) {
+                if (xohVarArr[i].equals(euhVar)) {
+                    return xohVarArr[i];
+                }
+            }
         }
-        return true;
+        return null;
     }
 }

@@ -1,26 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class puc extends TLMethod {
-    public boolean enabled;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class puc extends zsc {
+    public ArrayList<Integer> order;
 
     @Override
     public final String getName() {
-        return "account.toggleSponsoredMessages";
+        return "updateDialogFilterOrder";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.order = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1176919155);
-        outputSerializedData.writeBool(this.enabled);
+        outputSerializedData.writeInt32(-1512627963);
+        Vector.serializeInt(outputSerializedData, this.order);
     }
 }

@@ -1,55 +1,30 @@
 package defpackage;
+public final class yj6 implements Runnable {
+    public final byte a;
+    public final ek6 b;
+    public final Integer c;
 
-import android.graphics.RectF;
-public final class yj6 implements Comparable {
-    public final Object a;
-    public int b;
-    public final bie c;
-    public final bie d;
-    public final cie e;
-    public final bie f;
-    public boolean h = false;
-
-    public yj6(int i, Object obj, boolean z) {
-        float f;
-        this.a = obj;
-        this.b = i;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d = new bie(f);
-        this.c = new bie(i);
-        this.e = new cie();
-        this.f = new bie(0.0f);
-        a(false);
-    }
-
-    public final void a(boolean z) {
-        this.c.c(z);
-        this.d.c(z);
-        this.e.c(z);
-        this.f.c(z);
-        Object obj = this.a;
-        if (obj instanceof cie) {
-            ((cie) obj).c(z);
-        }
-    }
-
-    public final RectF b() {
-        cie cieVar = this.e;
-        RectF rectF = cieVar.e;
-        rectF.set(cieVar.a.a, cieVar.b.a, cieVar.c.a, cieVar.d.a);
-        return rectF;
-    }
-
-    public final float c() {
-        return x0h.a(this.d.a, 0.0f, 1.0f);
+    public yj6(ek6 ek6Var, Integer num, byte b) {
+        this.a = b;
+        this.b = ek6Var;
+        this.c = num;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.b, ((yj6) obj).b);
+    public final void run() {
+        byte b = this.a;
+        Integer num = this.c;
+        ek6 ek6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!ek6Var.b.isEmpty()) {
+                    nm.h3(new yj6(ek6Var, num, (byte) 1));
+                    return;
+                }
+                return;
+            default:
+                ek6Var.getNotificationCenter().k(79, num);
+                return;
+        }
     }
 }

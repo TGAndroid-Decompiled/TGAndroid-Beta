@@ -1,32 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-public final class kjc extends jjc {
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<TLRPC.TL_sponsoredPeer> peers;
-    public ArrayList<TLRPC.User> users;
-
-    @Override
-    public final String getName() {
-        return "contacts.sponsoredPeers";
-    }
-
+public final class kjc extends ejc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peers = Vector.deserialize(inputSerializedData, new fjc((byte) 1), z);
-        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-352114556);
-        Vector.serialize(outputSerializedData, this.peers);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        int readInt32 = inputSerializedData.readInt32(z) & (-385);
+        this.flags = readInt32;
+        this.p2p_allowed = TLObject.hasFlag(readInt32, 32);
+        this.video = TLObject.hasFlag(this.flags, 64);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.admin_id = inputSerializedData.readInt64(z);
+        this.participant_id = inputSerializedData.readInt64(z);
+        this.g_a_or_b = inputSerializedData.readByteArray(z);
+        this.key_fingerprint = inputSerializedData.readInt64(z);
+        this.protocol = cjc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.connections = Vector.deserialize(inputSerializedData, new dpb((byte) 22), z);
+        this.start_date = inputSerializedData.readInt32(z);
     }
 }

@@ -1,17 +1,84 @@
 package defpackage;
-public final class mfg implements t68 {
-    public static final mfg a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
-    }
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+public final class mfg {
+    public final vcg a;
+    public boolean b;
+    public long c;
+    public long d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
+    public mfg(vcg vcgVar) {
+        if (vcgVar != null) {
+            this.a = vcgVar;
+        } else {
+            i1g.h("ticker");
             throw null;
         }
-        throw new ClassCastException();
+    }
+
+    public final void a() {
+        if (!this.b) {
+            this.b = true;
+            this.d = this.a.a();
+            return;
+        }
+        vce.b("This stopwatch is already running.");
+    }
+
+    public final String toString() {
+        long j;
+        TimeUnit timeUnit;
+        String str;
+        if (this.b) {
+            j = (this.a.a() - this.d) + this.c;
+        } else {
+            j = this.c;
+        }
+        int i = ((j / 86400000000000L) > 0L ? 1 : ((j / 86400000000000L) == 0L ? 0 : -1));
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        if (i > 0) {
+            timeUnit = TimeUnit.DAYS;
+        } else if (j / 3600000000000L > 0) {
+            timeUnit = TimeUnit.HOURS;
+        } else if (j / 60000000000L > 0) {
+            timeUnit = TimeUnit.MINUTES;
+        } else if (j / 1000000000 > 0) {
+            timeUnit = TimeUnit.SECONDS;
+        } else if (j / 1000000 > 0) {
+            timeUnit = TimeUnit.MILLISECONDS;
+        } else if (j / 1000 > 0) {
+            timeUnit = TimeUnit.MICROSECONDS;
+        } else {
+            timeUnit = timeUnit2;
+        }
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(j / timeUnit2.convert(1L, timeUnit)));
+        switch (hfg.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                ua5.i();
+                return null;
+        }
+        return ss6.o(format, " ", str);
     }
 }

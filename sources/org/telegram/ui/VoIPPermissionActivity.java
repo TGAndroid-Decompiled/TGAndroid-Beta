@@ -6,7 +6,6 @@ import android.os.Bundle;
 import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPPreNotificationService;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.tl.TL_phone;
 public class VoIPPermissionActivity extends Activity {
     @Override
     public final void onCreate(Bundle bundle) {
@@ -15,8 +14,8 @@ public class VoIPPermissionActivity extends Activity {
         super.onCreate(bundle);
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null) {
-            TL_phone.PhoneCall phoneCall = sharedInstance.privateCall;
-            if (phoneCall != null && phoneCall.video) {
+            wic wicVar = sharedInstance.privateCall;
+            if (wicVar != null && wicVar.video) {
                 isVideo = true;
             } else {
                 isVideo = false;
@@ -41,7 +40,7 @@ public class VoIPPermissionActivity extends Activity {
                 }
                 requestPermissions(strArr, i);
             } catch (Exception e) {
-                mk4.g(e, true);
+                tg4.g(e, true);
             }
         }
     }
@@ -78,7 +77,7 @@ public class VoIPPermissionActivity extends Activity {
             } else {
                 VoIPPreNotificationService.decline(this, 1);
             }
-            lre.h(this, new mre(this, (byte) 2), i);
+            yhf.h(this, new ehf(this, (byte) 5), i);
         } else {
             finish();
         }

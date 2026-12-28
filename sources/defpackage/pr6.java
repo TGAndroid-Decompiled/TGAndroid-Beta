@@ -1,42 +1,72 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
-public final class pr6 implements OnSuccessListener {
-    public final byte a = 0;
-    public final xu6 b;
-    public final String c;
-    public final TLRPC.auth_SentCode d;
-    public final Bundle e;
-    public final boolean f;
-
-    public pr6(xu6 xu6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = xu6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.NoSuchElementException;
+public abstract class pr6 {
+    public static Object a(Map map, Object obj) {
+        map.getClass();
+        if (map instanceof hr6) {
+            return ((hr6) map).a();
+        }
+        Object obj2 = map.get(obj);
+        if (obj2 == null && !map.containsKey(obj)) {
+            throw new NoSuchElementException("Key " + obj + " is missing in the map.");
+        }
+        return obj2;
     }
 
-    @Override
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
-            case 0:
-                this.b.J1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
-                return;
-            default:
-                this.b.K1(this.c, this.d, this.e, this.f, (laa) obj);
-                return;
+    public static int b(int i) {
+        if (i < 0) {
+            return i;
+        }
+        if (i < 3) {
+            return i + 1;
+        }
+        if (i < 1073741824) {
+            return (int) ((i / 0.75f) + 1.0f);
+        }
+        return Integer.MAX_VALUE;
+    }
+
+    public static Map c(m68... m68VarArr) {
+        if (m68VarArr.length > 0) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap(b(m68VarArr.length));
+            d(linkedHashMap, m68VarArr);
+            return linkedHashMap;
+        }
+        return d64.a;
+    }
+
+    public static final void d(LinkedHashMap linkedHashMap, m68[] m68VarArr) {
+        for (m68 m68Var : m68VarArr) {
+            linkedHashMap.put(m68Var.a, m68Var.b);
         }
     }
 
-    public pr6(xu6 xu6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = xu6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
+    public static Map e(ArrayList arrayList) {
+        int size = arrayList.size();
+        if (size != 0) {
+            int i = 0;
+            if (size != 1) {
+                LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
+                int size2 = arrayList.size();
+                while (i < size2) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    m68 m68Var = (m68) obj;
+                    linkedHashMap.put(m68Var.a, m68Var.b);
+                }
+                return linkedHashMap;
+            }
+            m68 m68Var2 = (m68) arrayList.get(0);
+            m68Var2.getClass();
+            Map singletonMap = Collections.singletonMap(m68Var2.a, m68Var2.b);
+            singletonMap.getClass();
+            return singletonMap;
+        }
+        return d64.a;
     }
 }

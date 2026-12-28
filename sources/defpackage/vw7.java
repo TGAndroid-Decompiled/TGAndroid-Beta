@@ -1,10 +1,18 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-public final class vw7 implements ozb, Serializable {
-    @Override
-    public final Object get() {
-        return new ArrayList(2);
+import android.app.Notification;
+import android.app.RemoteInput;
+import android.os.Bundle;
+public abstract class vw7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
+        return builder.addExtras(bundle);
+    }
+
+    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
+        return builder.addRemoteInput(remoteInput);
+    }
+
+    public static Notification.Action c(Notification.Action.Builder builder) {
+        return builder.build();
     }
 }

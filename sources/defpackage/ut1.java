@@ -1,36 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class ut1 extends e2e {
-    public final rx1 e;
+import org.telegram.tgnet.TLRPC;
+public final class ut1 extends hl8 {
+    public final yv1 a;
 
-    public ut1(rx1 rx1Var, Context context, int i, krd krdVar) {
-        super(i, krdVar, context);
-        this.e = rx1Var;
+    public ut1(yv1 yv1Var) {
+        this.a = yv1Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            rx1 rx1Var = this.e;
-            aVar = ((e) rx1Var).actionBar;
-            if (!aVar.D() && !rx1Var.m8()) {
-                return super.onTouchEvent(motionEvent);
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
+    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.m7(xa7Var, fileLocation, i, z, false);
     }
 }

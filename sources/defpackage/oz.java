@@ -1,52 +1,40 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class oz implements Runnable {
-    public static Handler f;
-    public final zff e;
-    public volatile int b = 1;
-    public final AtomicBoolean c = new AtomicBoolean();
-    public final AtomicBoolean d = new AtomicBoolean();
-    public final lu7 a = new lu7(this, new ku7(this, (byte) 0));
+import android.os.Build;
+public final class oz extends o0g {
+    public final byte M;
+    public final Object N;
 
-    public oz(zff zffVar) {
-        this.e = zffVar;
-    }
-
-    public final void a() {
-        zff zffVar = this.e;
-        int i = 0;
-        for (ac5 ac5Var : zffVar.j) {
-            if (ac5Var.a(zffVar)) {
-                i++;
-            }
-        }
-        try {
-            zffVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final void b(Object obj) {
-        Handler handler;
-        synchronized (oz.class) {
-            handler = f;
-            if (handler == null) {
-                handler = new Handler(Looper.getMainLooper());
-                f = handler;
-            }
-        }
-        handler.post(new sxf(this, obj, false, (byte) 7));
+    public oz(Object obj, Runnable runnable, byte b) {
+        super(runnable);
+        this.M = b;
+        this.N = obj;
     }
 
     @Override
-    public final void run() {
-        this.e.a();
+    public final g0g b(g0g g0gVar) {
+        wzf szfVar;
+        byte b = this.M;
+        Object obj = this.N;
+        switch (b) {
+            case 0:
+                if (g0gVar != null && !((xz) obj).i(g0gVar)) {
+                    int i = Build.VERSION.SDK_INT;
+                    if (i >= 34) {
+                        szfVar = new vzf(g0gVar);
+                    } else if (i >= 30) {
+                        szfVar = new uzf(g0gVar);
+                    } else if (i >= 29) {
+                        szfVar = new tzf(g0gVar);
+                    } else {
+                        szfVar = new szf(g0gVar);
+                    }
+                    szfVar.c(8, dx5.e);
+                    return szfVar.b();
+                }
+                return g0gVar;
+            default:
+                return ((yv1) obj).a7(g0gVar);
+        }
     }
 }

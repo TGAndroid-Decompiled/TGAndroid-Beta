@@ -2,14 +2,14 @@ package org.telegram.ui;
 
 import android.webkit.JavascriptInterface;
 class PaymentFormActivity$TelegramWebviewProxy {
-    public final p a;
+    public final m a;
 
-    public PaymentFormActivity$TelegramWebviewProxy(p pVar) {
-        this.a = pVar;
+    public PaymentFormActivity$TelegramWebviewProxy(m mVar) {
+        this.a = mVar;
     }
 
     @JavascriptInterface
     public void postEvent(String str, String str2) {
-        an.h3(new h(this, str, str2, (byte) 1));
+        nm.h3(new f(this, str, str2, (byte) 1));
     }
 }

@@ -1,28 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class z1d extends TLMethod {
-    public int msg_id;
-    public TLRPC.InputPeer peer;
+public enum z1d implements TLEnum {
+    walletStakingActionDeposit(1438248251),
+    walletStakingActionWithdraw(253279603),
+    walletStakingActionWithdrawPending(887385256);
+    
+    private final int constructor;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    z1d(int i) {
+        this.constructor = i;
     }
 
     @Override
-    public final String getName() {
-        return "feed.dislikePost";
+    public final boolean is(TLObject tLObject) {
+        return emb.d(this, tLObject);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1299191644);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

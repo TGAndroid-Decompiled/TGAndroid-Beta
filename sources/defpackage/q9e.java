@@ -1,22 +1,28 @@
 package defpackage;
 
-import java.util.Set;
-public final class q9e implements p9e {
-    public final Set a;
-    public final ld0 b;
-    public final s9e c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class q9e extends TLMethod {
+    public TLRPC.TL_inputStickerSetItem sticker;
+    public x7c stickerset;
 
-    public q9e(Set set, ld0 ld0Var, s9e s9eVar) {
-        this.a = set;
-        this.b = ld0Var;
-        this.c = s9eVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final r9e a(String str, la4 la4Var, b7e b7eVar) {
-        Set set = this.a;
-        if (set.contains(la4Var)) {
-            return new r9e(this.b, str, la4Var, b7eVar, this.c);
-        }
-        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", la4Var, set));
+    @Override
+    public final String getName() {
+        return "stickers.addStickerToSet";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2041315650);
+        this.stickerset.serializeToStream(outputSerializedData);
+        this.sticker.serializeToStream(outputSerializedData);
     }
 }

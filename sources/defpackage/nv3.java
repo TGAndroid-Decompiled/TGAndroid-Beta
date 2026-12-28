@@ -1,15 +1,16 @@
 package defpackage;
-public final class nv3 implements Runnable {
-    public final boolean a;
-    public final cz5 b;
+public final class nv3 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final long e;
 
-    public nv3(int i, cz5 cz5Var) {
-        this.a = i;
-        this.b = cz5Var;
-    }
-
-    @Override
-    public final void run() {
-        this.b.run();
+    public nv3(String str, int i, int i2, int i3, long j) {
+        this.a = str;
+        this.c = i;
+        this.b = i2;
+        this.d = i3;
+        this.e = j;
     }
 }

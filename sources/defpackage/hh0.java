@@ -1,27 +1,83 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class hh0 extends c4 {
-    public static final Parcelable.Creator<hh0> CREATOR = new mag((byte) 1);
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public gh0 f;
-    public gh0 h;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+public abstract class hh0 extends ViewGroup {
+    public boolean a;
+    public fh0 b;
+    public int c;
+    public o1 d;
+
+    public hh0(Context context) {
+        super(context);
+        this.a = false;
+        this.b = null;
+        this.c = 0;
+        this.d = null;
+        setWillNotDraw(false);
+        setFocusable(true);
+        setHapticFeedbackEnabled(true);
+    }
+
+    public static float q(Drawable drawable, float f, float f2, float f3) {
+        float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
+        int i = (int) f;
+        int i2 = (int) f2;
+        drawable.setBounds(i, i2, ((int) intrinsicWidth) + i, ((int) f3) + i2);
+        return intrinsicWidth;
+    }
+
+    public static void r(int i, int i2, Drawable drawable) {
+        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
+    }
+
+    public static void s(Drawable drawable, float f, float f2) {
+        int i = (int) f;
+        int i2 = (int) f2;
+        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
+    }
+
+    public int getBoundsLeft() {
+        return 0;
+    }
+
+    public int getBoundsRight() {
+        return getWidth();
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.l(parcel, 3, this.b);
-        g6h.l(parcel, 4, this.c);
-        g6h.l(parcel, 5, this.d);
-        g6h.l(parcel, 6, this.e);
-        g6h.k(parcel, 7, this.f, i);
-        g6h.k(parcel, 8, this.h, i);
-        g6h.s(parcel, r);
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    public final void m() {
+        this.a = false;
+        fh0 fh0Var = this.b;
+        if (fh0Var != null) {
+            removeCallbacks(fh0Var);
+        }
+        o1 o1Var = this.d;
+        if (o1Var != null) {
+            removeCallbacks(o1Var);
+        }
+    }
+
+    public boolean o() {
+        return true;
+    }
+
+    public final void t() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        o1 o1Var = this.d;
+        if (o1Var == null) {
+            o1Var = new o1(this, (byte) 9);
+            this.d = o1Var;
+        }
+        postDelayed(o1Var, ViewConfiguration.getTapTimeout());
     }
 }

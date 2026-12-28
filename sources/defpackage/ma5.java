@@ -1,79 +1,184 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import java.lang.reflect.Array;
-public abstract class ma5 {
-    public static final Paint a;
-    public static final LinearGradient b;
-    public static final Matrix c;
-    public static final RectF d;
-    public static int e;
-    public static int f;
-    public static final ColorFilter[][] g;
+import j$.util.DesugarCollections;
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class ma5 {
+    public final String a;
+    public final long b;
+    public final byte[] c;
+    public final byte[] d;
+    public final int e;
+    public ma5 f;
+    public List g;
+    public TL_wallet.WalletOnchainGiftAction h;
+    public TL_stars.StarGift i;
+    public boolean j;
+    public z1d k;
+    public long l;
+    public volatile boolean m;
 
-    static {
-        Paint paint = new Paint(1);
-        a = paint;
-        Paint paint2 = new Paint(1);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
-        b = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
-        c = new Matrix();
-        d = new RectF();
-        paint.setShader(linearGradient);
-        paint2.setShader(linearGradient2);
-        paint2.setStyle(Paint.Style.STROKE);
-        e = -16733772;
-        f = -14774554;
-        g = (ColorFilter[][]) Array.newInstance(ColorFilter.class, 2, 49);
+    public ma5(String str, long j, byte[] bArr, byte[] bArr2, int i) {
+        this.a = str;
+        this.b = j;
+        this.c = bArr;
+        this.d = bArr2;
+        this.e = i;
     }
 
-    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
-        float f9;
-        int f10;
-        if (f7 <= 0.01f) {
-            return;
-        }
-        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
-        ColorFilter[][] colorFilterArr = g;
-        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
-        if (colorFilter == null) {
-            float f11 = round / 48.0f;
-            if (z) {
-                f10 = rt3.e(gr2.f(f11, -14717953, -7447553));
+    public static ma5 a(ufd ufdVar) {
+        byte[] bArr;
+        ne neVar;
+        int i;
+        int i2;
+        int[] iArr;
+        tfd tfdVar = ufdVar.init_state;
+        ne neVar2 = null;
+        if (tfdVar != null) {
+            byte[] bArr2 = tfdVar.code;
+            byte[] bArr3 = tfdVar.data;
+            if (bArr2 != null && bArr2.length > 0) {
+                neVar = n0i.b(bArr2);
             } else {
-                f10 = gr2.f(f11, e, f);
+                neVar = null;
             }
-            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
-            colorFilter = new PorterDuffColorFilter(f10, PorterDuff.Mode.SRC_IN);
-            colorFilterArr2[round] = colorFilter;
-        }
-        Paint paint = a;
-        paint.setColorFilter(colorFilter);
-        float f12 = f5 - f3;
-        Matrix matrix = c;
-        matrix.setScale(1.0f, 0.65f * f12);
-        matrix.postTranslate(0.0f, (f12 * 0.35f) + f3);
-        b.setLocalMatrix(matrix);
-        float f13 = f7 * 255.0f;
-        if (z) {
-            f9 = 0.26f;
+            if (bArr3 != null && bArr3.length > 0) {
+                neVar2 = n0i.b(bArr3);
+            }
+            ArrayList arrayList = new ArrayList();
+            ?? obj = new Object();
+            arrayList.add(obj);
+            ArrayList arrayList2 = new ArrayList();
+            if (neVar != null) {
+                arrayList2.add(Integer.valueOf(n0i.a(arrayList, neVar)));
+            }
+            if (neVar2 != null) {
+                arrayList2.add(Integer.valueOf(n0i.a(arrayList, neVar2)));
+            }
+            if (neVar != null) {
+                i = 4;
+            } else {
+                i = 0;
+            }
+            if (neVar2 != null) {
+                i2 = 2;
+            } else {
+                i2 = 0;
+            }
+            obj.c = new byte[]{(byte) (((i | i2) << 3) | 4)};
+            obj.d = new int[arrayList2.size()];
+            int i3 = 0;
+            while (true) {
+                iArr = obj.d;
+                if (i3 >= iArr.length) {
+                    break;
+                }
+                iArr[i3] = ((Integer) arrayList2.get(i3)).intValue();
+                i3++;
+            }
+            obj.a = iArr.length;
+            obj.b = 1;
+            int size = arrayList.size();
+            int i4 = 1;
+            while (i4 < 4 && (size >>> (i4 << 3)) != 0) {
+                i4++;
+            }
+            int size2 = arrayList.size();
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < size2) {
+                Object obj2 = arrayList.get(i6);
+                i6++;
+                xre xreVar = (xre) obj2;
+                i5 += (xreVar.d.length * i4) + xreVar.c.length + 2;
+            }
+            int i7 = 1;
+            while (i7 < 4 && (i5 >>> (i7 << 3)) != 0) {
+                i7++;
+            }
+            int max = Math.max(1, i7);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            n0i.d(byteArrayOutputStream, -1242653582, 4);
+            byteArrayOutputStream.write(i4 | 64);
+            byteArrayOutputStream.write(max);
+            n0i.d(byteArrayOutputStream, arrayList.size(), i4);
+            n0i.d(byteArrayOutputStream, 1, i4);
+            n0i.d(byteArrayOutputStream, 0, i4);
+            n0i.d(byteArrayOutputStream, i5, max);
+            n0i.d(byteArrayOutputStream, 0, i4);
+            int size3 = arrayList.size();
+            int i8 = 0;
+            while (i8 < size3) {
+                Object obj3 = arrayList.get(i8);
+                i8++;
+                xre xreVar2 = (xre) obj3;
+                byteArrayOutputStream.write(xreVar2.a);
+                byteArrayOutputStream.write(xreVar2.b);
+                byte[] bArr4 = xreVar2.c;
+                byteArrayOutputStream.write(bArr4, 0, bArr4.length);
+                for (int i9 : xreVar2.d) {
+                    n0i.d(byteArrayOutputStream, i9, i4);
+                }
+            }
+            byte[] byteArray = byteArrayOutputStream.toByteArray();
+            if (n0i.a == null) {
+                int[] iArr2 = new int[256];
+                for (int i10 = 0; i10 < 256; i10++) {
+                    int i11 = i10;
+                    for (int i12 = 0; i12 < 8; i12++) {
+                        int i13 = i11 & 1;
+                        i11 >>>= 1;
+                        if (i13 != 0) {
+                            i11 ^= -2097792136;
+                        }
+                    }
+                    iArr2[i10] = i11;
+                }
+                n0i.a = iArr2;
+            }
+            int i14 = -1;
+            for (byte b : byteArray) {
+                i14 = (i14 >>> 8) ^ n0i.a[(b ^ i14) & 255];
+            }
+            int i15 = ~i14;
+            byte[] bArr5 = new byte[byteArray.length + 4];
+            System.arraycopy(byteArray, 0, bArr5, 0, byteArray.length);
+            bArr5[byteArray.length] = (byte) i15;
+            bArr5[byteArray.length + 1] = (byte) (i15 >>> 8);
+            bArr5[byteArray.length + 2] = (byte) (i15 >>> 16);
+            bArr5[byteArray.length + 3] = (byte) (i15 >>> 24);
+            bArr = bArr5;
         } else {
-            f9 = 0.2f;
+            bArr = null;
         }
-        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + f9) * f13));
-        RectF rectF = d;
-        rectF.set(f2, f3, f4, f5);
-        canvas.drawRoundRect(rectF, f6, f6, paint);
+        return new ma5(ufdVar.destination, ufdVar.value, ufdVar.body, bArr, ufdVar.mode);
+    }
+
+    public static ma5 b(ArrayList arrayList) {
+        if (arrayList != null && !arrayList.isEmpty() && arrayList.size() <= 255) {
+            if (arrayList.size() == 1) {
+                return a((ufd) arrayList.get(0));
+            }
+            ArrayList arrayList2 = new ArrayList(arrayList.size());
+            int size = arrayList.size();
+            long j = 0;
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ma5 a = a((ufd) obj);
+                arrayList2.add(a);
+                j += a.b;
+            }
+            ma5 ma5Var = (ma5) arrayList2.get(0);
+            ma5 ma5Var2 = new ma5(ma5Var.a, j, ma5Var.c, ma5Var.d, ma5Var.e);
+            ma5Var2.g = DesugarCollections.unmodifiableList(arrayList2);
+            return ma5Var2;
+        }
+        ji6.l("Invalid prepared message count");
+        return null;
     }
 }

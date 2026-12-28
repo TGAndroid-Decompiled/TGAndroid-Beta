@@ -1,17 +1,21 @@
 package defpackage;
-public final class mng implements t68 {
-    public static final mng a = new Object();
 
-    static {
-        ayb.w(kuf.i(jwf.class, new bvf(1)));
-    }
+import java.io.Serializable;
+public enum mng {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(ifg.class, ifg.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    mng(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

@@ -1,29 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class wpc extends vpc {
-    public ArrayList<TL_stories.TL_storyAlbum> albums;
-    public long hash;
-
-    @Override
-    public final String getName() {
-        return "stories.albums";
-    }
-
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.albums = Vector.deserialize(inputSerializedData, new npc((byte) 6), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1013417414);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.albums);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            long readInt64 = inputSerializedData.readInt64(z);
+            ?? tLObject = new TLObject();
+            tLObject.user_id = readInt64;
+            this.sender_id = tLObject;
+        }
+        long readInt642 = inputSerializedData.readInt64(z);
+        ?? tLObject2 = new TLObject();
+        tLObject2.user_id = readInt642;
+        this.recipient_id = tLObject2;
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

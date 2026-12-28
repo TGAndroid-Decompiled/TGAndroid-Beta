@@ -1,26 +1,9 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-public final class k0a extends kce {
-    public static final int b = 0;
-
-    static {
-        kce.h(new kce());
-    }
+public final class k0a extends wx4 implements mx4 {
+    public static final k0a a = new wx4(3, fr4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
     @Override
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        ((l0a) view).h((jn0) lceVar.H, (j0a) lceVar.I);
-    }
-
-    @Override
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new l0a(i, krdVar, context);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((fr4) obj).c(obj2, (uy2) obj3);
     }
 }

@@ -1,84 +1,212 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import androidx.core.widget.NestedScrollView;
-public final class qt8 extends lqd {
-    public boolean a;
-    public float b;
-    public NestedScrollView c;
-    public FrameLayout d;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
+public class qt8 extends ImageView {
+    public static final int P = 0;
+    public Paint H;
+    public ImageReceiver I;
+    public cn J;
+    public float K;
+    public boolean L;
+    public boolean M;
+    public uf1 N;
+    public Integer O;
+    public final byte a;
+    public final float[] b;
+    public final i3b c;
+    public final wie d;
+    public boolean e;
+    public final float f;
+    public boolean h;
+    public int n;
+    public int r;
+    public int s;
+    public LinearGradient w;
+    Path x;
+    public Paint y;
 
-    public qt8(Context context) {
+    public qt8(int i, wie wieVar, Context context) {
         super(context);
-        this.a = false;
-        this.b = 1.0f;
-    }
-
-    public final void b(int i, boolean z) {
-        super.setVisibility(i);
-        if (this.a && z) {
-            this.c.setVisibility(i);
+        int i2;
+        this.b = new float[3];
+        this.f = 1.0f;
+        this.h = false;
+        this.n = -1;
+        this.w = null;
+        this.x = new Path();
+        this.y = new Paint(1);
+        this.K = 1.0f;
+        this.a = i;
+        this.d = wieVar;
+        if (i == 0) {
+            i2 = 2131232323;
+        } else {
+            i2 = 2131232260;
+        }
+        setImageResource(i2);
+        if (i == 0) {
+            i3b i3bVar = new i3b(5);
+            this.c = i3bVar;
+            i3bVar.g();
+            i3bVar.L = false;
+            i3bVar.s = (byte) 4;
+            i3bVar.t = (byte) 4;
+            i3bVar.r = (byte) 2;
+            i3bVar.o = 0.1f;
+            i3bVar.c();
+        } else if (i == 2) {
+            this.f = 0.8f;
+            this.y.setColor(aje.v0(null, aje.U6, false));
+        } else if (i == 3) {
+            setScaleType(ImageView.ScaleType.CENTER);
+            setImageResource(2131232068);
+        } else if (i == 4) {
+            setScaleType(ImageView.ScaleType.CENTER);
+            setImageResource(2131232216);
         }
     }
 
-    @Override
-    public float getAlpha() {
-        if (this.a) {
-            return this.b;
+    public final void a() {
+        if (this.e && getMeasuredHeight() != 0 && getMeasuredWidth() != 0) {
+            int i = this.n;
+            float[] fArr = this.b;
+            Color.colorToHSV(i, fArr);
+            fArr[1] = fArr[1] * 1.0f;
+            if (fArr[2] > 0.7f) {
+                fArr[2] = 0.7f;
+            }
+            int HSVToColor = Color.HSVToColor(fArr);
+            int i2 = aje.X5;
+            wie wieVar = this.d;
+            int f = ro2.f(0.5f, HSVToColor, aje.u0(i2, wieVar));
+            int f2 = ro2.f(0.4f, HSVToColor, aje.u0(i2, wieVar));
+            if (this.w == null || this.r != f2 || this.s != f) {
+                if (this.M) {
+                    Paint paint = this.y;
+                    this.H = paint;
+                    paint.setAlpha(255);
+                    this.K = 0.0f;
+                }
+                this.y = new Paint(1);
+                this.r = f2;
+                this.s = f;
+                LinearGradient linearGradient = new LinearGradient(0.0f, getMeasuredHeight(), 0.0f, 0.0f, new int[]{f2, f}, (float[]) null, Shader.TileMode.CLAMP);
+                this.w = linearGradient;
+                this.y.setShader(linearGradient);
+                invalidate();
+            }
         }
-        return super.getAlpha();
+    }
+
+    public ImageReceiver getImageReceiver() {
+        return this.I;
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (this.d != null && getParent() == this.d) {
-            this.a = true;
-            this.c.setVisibility(getVisibility());
-            this.c.setAlpha(this.b);
-            super.setAlpha(1.0f);
+        this.e = true;
+        if (this.a != 0) {
+            a();
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        if (this.a) {
-            this.a = false;
-            this.c.setVisibility(8);
-            super.setAlpha(this.b);
+        this.e = false;
+        Paint paint = this.y;
+        if (paint != null && this.a != 2) {
+            paint.setShader(null);
+            this.y = null;
         }
+        this.w = null;
+        this.M = false;
     }
 
     @Override
-    public void setAlpha(float f) {
-        this.b = f;
-        if (this.a) {
-            this.c.setAlpha(f);
-        } else {
-            super.setAlpha(f);
-        }
-    }
-
-    public void setContainer(FrameLayout frameLayout) {
-        this.d = frameLayout;
-    }
-
-    public void setScrollView(NestedScrollView nestedScrollView) {
-        this.c = nestedScrollView;
+    public final void onDraw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qt8.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        if (this.a) {
-            this.c.invalidate();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.a == 0) {
+            this.x.rewind();
+            RectF rectF = nm.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            Path.Direction direction = Path.Direction.CW;
+            this.x.addCircle(rectF.width() / 2.0f, rectF.centerY(), rectF.width() / 2.0f, direction);
+            rectF.set((getMeasuredWidth() / 2.0f) + nm.M(2.5f), nm.O(5.7f) + (getMeasuredHeight() / 2.0f), getMeasuredWidth() - nm.O(0.2f), getMeasuredHeight());
+            this.x.addRoundRect(rectF, nm.M(2.0f), nm.M(2.0f), direction);
+            this.x.close();
+            i3b i3bVar = this.c;
+            i3bVar.a.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            i3bVar.a.inset(nm.M(6.0f), nm.M(6.0f));
+            return;
+        }
+        a();
+    }
+
+    public void setAnimatedEmojiDrawable(cn cnVar) {
+        this.J = cnVar;
+        if (cnVar != null) {
+            this.L = true;
+            invalidate();
         }
     }
 
-    @Override
-    public void setVisibility(int i) {
-        b(i, true);
+    public void setBlendWithColor(Integer num) {
+        this.O = num;
+    }
+
+    public void setColor(int i) {
+        this.h = true;
+        Integer num = this.O;
+        if (num != null) {
+            i = aje.s(i, num.intValue());
+        }
+        if (this.n != i) {
+            this.n = i;
+            byte b = this.a;
+            if (b != 0 && b != 2) {
+                a();
+            } else {
+                Paint paint = this.y;
+                if (paint != null) {
+                    paint.setColor(i);
+                }
+            }
+            invalidate();
+        }
+    }
+
+    public void setImageReceiver(ImageReceiver imageReceiver) {
+        this.I = imageReceiver;
+        if (imageReceiver != null) {
+            this.L = true;
+            invalidate();
+        }
+    }
+
+    public void setLocked(boolean z) {
+        int i;
+        if (this.a != 0) {
+            if (z) {
+                i = 2131232260;
+            } else {
+                i = 2131232264;
+            }
+            setImageResource(i);
+        }
     }
 }

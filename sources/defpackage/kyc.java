@@ -2,29 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class kyc extends TLMethod {
-    public String address;
-    public TLRPC.InputChannel channel;
-    public TLRPC.InputGeoPoint geo_point;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class kyc extends zsc {
+    public wrc stealth_mode;
 
     @Override
     public final String getName() {
-        return "channels.editLocation";
+        return "updateStoriesStealthMode";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.stealth_mode = wrc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1491484525);
-        this.channel.serializeToStream(outputSerializedData);
-        this.geo_point.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.address);
+        outputSerializedData.writeInt32(738741697);
+        this.stealth_mode.serializeToStream(outputSerializedData);
     }
 }

@@ -1,41 +1,34 @@
 package defpackage;
-public final class xp1 implements ts7 {
-    public final byte a;
-    public final rx1 b;
 
-    public xp1(rx1 rx1Var, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xp1 implements RequestDelegate {
+    public final byte a;
+    public final yv1 b;
+    public final ppb c;
+    public final qzc d;
+
+    public xp1(yv1 yv1Var, ppb ppbVar, qzc qzcVar, byte b) {
         this.a = b;
-        this.b = rx1Var;
+        this.b = yv1Var;
+        this.c = ppbVar;
+        this.d = qzcVar;
     }
 
     @Override
-    public final void a(int i) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        rx1 rx1Var = this.b;
+        qzc qzcVar = this.d;
+        ppb ppbVar = this.c;
+        yv1 yv1Var = this.b;
         switch (b) {
             case 0:
-                if (rx1Var.getParentActivity() != null && rx1Var.fragmentView != null && i > 0) {
-                    x51.b0(rx1Var).m(w51.r, i, 0, 0, rx1Var.Na).j();
-                    return;
-                }
-                return;
-            case 1:
-                rx1 rx1Var2 = this.b;
-                if (i == 0) {
-                    rx1Var2.J6 = false;
-                    rx1Var2.ha();
-                    return;
-                }
-                rx1Var2.l(i, 0, false, 0, true, 0);
+                nm.h3(new dq1(yv1Var, ppbVar, tL_error, qzcVar));
                 return;
             default:
-                if (i == 0) {
-                    rx1Var.Sd(true);
-                    return;
-                } else {
-                    rx1Var.finishFragment();
-                    return;
-                }
+                nm.h3(new dq1(yv1Var, tL_error, ppbVar, qzcVar));
+                return;
         }
     }
 }

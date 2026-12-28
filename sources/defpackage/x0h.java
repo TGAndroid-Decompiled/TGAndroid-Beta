@@ -1,22 +1,20 @@
 package defpackage;
-public abstract class x0h {
-    public static float a(float f, float f2, float f3) {
-        if (f < f2) {
-            return f2;
-        }
-        if (f > f3) {
-            return f3;
-        }
-        return f;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class x0h extends c4 {
+    public static final Parcelable.Creator<x0h> CREATOR = new u0h((byte) 11);
+    public final int a;
+
+    public x0h(int i) {
+        this.a = i;
     }
 
-    public static int b(int i, int i2, int i3) {
-        if (i < i2) {
-            return i2;
-        }
-        if (i > i3) {
-            return i3;
-        }
-        return i;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.s(parcel, r);
     }
 }

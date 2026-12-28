@@ -1,18 +1,15 @@
 package defpackage;
-public interface msh {
-    void a(Object obj);
 
-    void b(Object obj, fqh fqhVar);
-
-    boolean c(oqh oqhVar, oqh oqhVar2);
-
-    void d(Object obj, Object obj2);
-
-    int e(oqh oqhVar);
-
-    int f(oqh oqhVar);
-
-    boolean g(Object obj);
-
-    oqh zzc();
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ScheduledExecutorService;
+public abstract class msh {
+    public static on7 a(ExecutorService executorService) {
+        if (executorService instanceof on7) {
+            return (on7) executorService;
+        }
+        if (executorService instanceof ScheduledExecutorService) {
+            return new rn7((ScheduledExecutorService) executorService);
+        }
+        return new on7(executorService);
+    }
 }

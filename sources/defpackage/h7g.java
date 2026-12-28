@@ -1,24 +1,37 @@
 package defpackage;
-public final class h7g implements t68 {
-    public static final h7g a = new Object();
-    public static final cj4 b = new cj4("durationMs", w50.o(ayb.o(ijf.class, new hif(1))));
-    public static final cj4 c = new cj4("imageSource", w50.o(ayb.o(ijf.class, new hif(2))));
-    public static final cj4 d = new cj4("imageFormat", w50.o(ayb.o(ijf.class, new hif(3))));
-    public static final cj4 e = new cj4("imageByteSize", w50.o(ayb.o(ijf.class, new hif(4))));
-    public static final cj4 f = new cj4("imageWidth", w50.o(ayb.o(ijf.class, new hif(5))));
-    public static final cj4 g = new cj4("imageHeight", w50.o(ayb.o(ijf.class, new hif(6))));
-    public static final cj4 h = new cj4("rotationDegrees", w50.o(ayb.o(ijf.class, new hif(7))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class h7g extends c4 {
+    public static final Parcelable.Creator<h7g> CREATOR = new sbg((byte) 15);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public boolean s;
+    public String w;
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        rwg rwgVar = (rwg) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, rwgVar.a);
-        u68Var.a(c, rwgVar.b);
-        u68Var.a(d, rwgVar.c);
-        u68Var.a(e, rwgVar.d);
-        u68Var.a(f, rwgVar.e);
-        u68Var.a(g, rwgVar.f);
-        u68Var.a(h, rwgVar.g);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.l(parcel, 3, this.b);
+        wwh.l(parcel, 4, this.c);
+        wwh.l(parcel, 5, this.d);
+        wwh.l(parcel, 6, this.e);
+        wwh.l(parcel, 7, this.f);
+        wwh.l(parcel, 8, this.h);
+        wwh.l(parcel, 9, this.n);
+        wwh.l(parcel, 10, this.r);
+        boolean z = this.s;
+        wwh.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        wwh.l(parcel, 12, this.w);
+        wwh.s(parcel, r);
     }
 }

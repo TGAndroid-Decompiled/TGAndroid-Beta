@@ -1,44 +1,17 @@
 package defpackage;
+public final class myg implements mz7 {
+    public static final myg a = new Object();
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class myg extends dbf {
-    public final byte b;
-    public final TaskCompletionSource c;
-
-    public myg(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 13);
-        this.b = b;
-        this.c = taskCompletionSource;
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void P(Status status, w16 w16Var) {
-        switch (this.b) {
-            case 0:
-                return;
-            default:
-                status.getClass();
-                t8h.a(status, w16Var, this.c);
-                return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final void f(Status status, ic4 ic4Var) {
-        switch (this.b) {
-            case 0:
-                status.getClass();
-                t8h.a(status, ic4Var, this.c);
-                return;
-            default:
-                return;
-        }
-    }
-
-    private final void T(Status status, ic4 ic4Var) {
-    }
-
-    private final void U(Status status, w16 w16Var) {
+        throw new ClassCastException();
     }
 }

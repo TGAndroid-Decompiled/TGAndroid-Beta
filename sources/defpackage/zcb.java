@@ -1,411 +1,381 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.lang.reflect.Array;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-public final class zcb extends FrameLayout {
-    public static final int N = 0;
-    public final float[] H;
-    public float I;
-    public int J;
-    public ValueAnimator K;
-    public ycb L;
-    public final tcb M;
-    public final View[] a;
-    public final Matrix b;
-    public final float[] c;
-    public float d;
-    public float e;
-    public boolean f;
-    public final float[][] h;
-    public final float[] n;
-    public final float[] r;
-    public final Integer[] s;
-    public final HashSet w;
-    public final HashMap x;
-    public final HashMap y;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+public final class zcb extends jf9 {
+    public int H;
+    public ImageView P;
+    public TextView Q;
+    public int R;
+    public int S;
+    public int T;
+    public boolean U;
+    public String V;
+    public final wie X;
+    public final Context d;
+    public final ck9 e;
+    public final rrc[] f;
+    public final LongSparseArray h;
+    public final LongSparseArray n;
+    public final int c = b6f.w0;
+    public final SparseArray r = new SparseArray();
+    public final SparseArray s = new SparseArray();
+    public final SparseArray w = new SparseArray();
+    public final SparseIntArray x = new SparseIntArray();
+    public final SparseArray y = new SparseArray();
+    public final ArrayList I = new ArrayList();
+    public final ArrayList J = new ArrayList();
+    public final HashMap K = new HashMap();
+    public final HashMap L = new HashMap();
+    public final HashMap M = new HashMap();
+    public final ArrayList N = new ArrayList();
+    public final SparseArray O = new SparseArray();
+    public final ycb W = new ycb(this);
 
-    public zcb(Context context, View[] viewArr) {
-        super(context);
-        this.b = new Matrix();
-        float[] fArr = new float[16];
-        this.c = fArr;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = true;
-        this.h = new float[][]{new float[]{-1.0f, 0.0f, 0.0f, 0.0f}, new float[]{1.0f, 0.0f, 0.0f, 0.0f}, new float[]{0.0f, 1.0f, 0.0f, 0.0f}, new float[]{0.0f, -1.0f, 0.0f, 0.0f}, new float[]{0.0f, 0.0f, -1.0f, 0.0f}, new float[]{0.0f, 0.0f, 1.0f, 0.0f}};
-        this.n = new float[4];
-        this.r = new float[6];
-        this.s = new Integer[]{0, 1, 2, 3, 4, 5};
-        this.w = new HashSet();
-        this.x = new HashMap();
-        this.y = new HashMap();
-        this.H = new float[6];
-        this.J = -1;
-        this.M = new tcb(this, (byte) 2);
-        setClipToOutline(false);
-        setClipToPadding(false);
-        android.opengl.Matrix.setIdentityM(fArr, 0);
-        this.a = viewArr;
-        for (View view : viewArr) {
-            addView(view, tzg.e(108, 108, 17));
+    public zcb(Context context, ck9 ck9Var, rrc[] rrcVarArr, LongSparseArray longSparseArray, LongSparseArray longSparseArray2, wie wieVar) {
+        this.d = context;
+        this.e = ck9Var;
+        this.f = rrcVarArr;
+        this.h = longSparseArray;
+        this.n = longSparseArray2;
+        this.X = wieVar;
+    }
+
+    @Override
+    public final boolean D(kg9 kg9Var) {
+        return false;
+    }
+
+    public final void E(defpackage.xc4 r13, int r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zcb.E(xc4, int, boolean):void");
+    }
+
+    public final void F(defpackage.rrc r8, defpackage.xc4 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zcb.F(rrc, xc4):void");
+    }
+
+    @Override
+    public final int b() {
+        return Math.max(1, this.H + 1);
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0 && this.H == 0) {
+            return 5;
         }
-    }
-
-    public static void b(float f, float f2, float f3, float[] fArr) {
-        double d = f3;
-        float cos = (float) Math.cos(d);
-        float sin = (float) Math.sin(d);
-        float f4 = 1.0f - cos;
-        float f5 = f4 * f;
-        fArr[0] = (f5 * f) + cos;
-        float f6 = f5 * f2;
-        float f7 = sin * 0.0f;
-        fArr[4] = f6 - f7;
-        float f8 = f5 * 0.0f;
-        float f9 = sin * f2;
-        fArr[8] = f8 + f9;
-        fArr[12] = 0.0f;
-        fArr[1] = f6 + f7;
-        float f10 = f4 * f2;
-        fArr[5] = (f2 * f10) + cos;
-        float f11 = f10 * 0.0f;
-        float f12 = sin * f;
-        fArr[9] = f11 - f12;
-        fArr[13] = 0.0f;
-        fArr[2] = f8 - f9;
-        fArr[6] = f11 + f12;
-        fArr[10] = w50.y(f4, 0.0f, 0.0f, cos);
-        fArr[14] = 0.0f;
-        fArr[3] = 0.0f;
-        fArr[7] = 0.0f;
-        fArr[11] = 0.0f;
-        fArr[15] = 1.0f;
-    }
-
-    public static void c(float[] fArr, float[] fArr2, float[] fArr3) {
-        float f = fArr[1];
-        float f2 = fArr2[2];
-        float f3 = fArr[2];
-        fArr3[0] = (f * f2) - (fArr2[1] * f3);
-        float f4 = fArr2[0];
-        float f5 = fArr[0];
-        fArr3[1] = (f3 * f4) - (f2 * f5);
-        fArr3[2] = (f5 * fArr2[1]) - (fArr[1] * f4);
-    }
-
-    public static void d(float[] fArr, float[] fArr2, float[] fArr3) {
-        float[] fArr4 = new float[16];
-        android.opengl.Matrix.multiplyMM(fArr4, 0, fArr, 0, fArr2, 0);
-        System.arraycopy(fArr4, 0, fArr3, 0, 16);
-    }
-
-    public static void e(float[] fArr) {
-        float f = fArr[0];
-        float f2 = fArr[1];
-        float f3 = fArr[2];
-        float f4 = f3 * f3;
-        float sqrt = (float) Math.sqrt(f4 + (f2 * f2) + (f * f));
-        if (sqrt > 0.0f) {
-            fArr[0] = fArr[0] / sqrt;
-            fArr[1] = fArr[1] / sqrt;
-            fArr[2] = fArr[2] / sqrt;
+        if (i == b() - 1) {
+            return 4;
         }
+        Object obj = this.s.get(i);
+        if (obj == null) {
+            return 1;
+        }
+        if (obj instanceof TLRPC.Document) {
+            return 0;
+        }
+        if (obj instanceof rrc) {
+            return 3;
+        }
+        return 2;
     }
 
-    public final void a() {
-        if (Math.abs(this.d) > 1.0E-4f || Math.abs(this.e) > 1.0E-4f) {
-            float[] fArr = new float[16];
-            b(1.0f, 0.0f, this.d, fArr);
-            float[] fArr2 = this.c;
-            d(fArr, fArr2, fArr2);
-            b(0.0f, 1.0f, this.e, fArr);
-            d(fArr, fArr2, fArr2);
-            if (this.f) {
-                this.d *= 0.96f;
-                this.e *= 0.96f;
+    @Override
+    public final void f() {
+        ck9 ck9Var;
+        int i;
+        SparseArray sparseArray;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        int i2;
+        ArrayList<TLRPC.Document> arrayList3;
+        ArrayList arrayList4;
+        rrc rrcVar;
+        SparseArray sparseArray2 = this.r;
+        sparseArray2.clear();
+        SparseIntArray sparseIntArray = this.x;
+        sparseIntArray.clear();
+        SparseArray sparseArray3 = this.s;
+        sparseArray3.clear();
+        SparseArray sparseArray4 = this.O;
+        sparseArray4.clear();
+        SparseArray sparseArray5 = this.y;
+        sparseArray5.clear();
+        this.H = 0;
+        ArrayList arrayList5 = this.I;
+        int size = arrayList5.size();
+        ArrayList arrayList6 = this.J;
+        int size2 = arrayList6.size();
+        ArrayList arrayList7 = this.N;
+        int i3 = !arrayList7.isEmpty();
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < size + size2 + i3) {
+            SparseArray sparseArray6 = this.w;
+            ck9 ck9Var2 = this.e;
+            if (i4 < size2) {
+                ck9Var = ck9Var2;
+                ?? r6 = (TLRPC.TL_messages_stickerSet) arrayList6.get(i4);
+                i = size;
+                arrayList3 = r6.documents;
+                sparseArray = sparseArray5;
+                arrayList = arrayList6;
+                arrayList2 = arrayList7;
+                i2 = i3;
+                rrcVar = r6;
+            } else {
+                ck9Var = ck9Var2;
+                i = size;
+                int i6 = i4 - size2;
+                if (i6 < i3) {
+                    int size3 = arrayList7.size();
+                    String str = "";
+                    arrayList = arrayList6;
+                    i2 = i3;
+                    int i7 = 0;
+                    int i8 = 0;
+                    while (i7 < size3) {
+                        int i9 = size3;
+                        ArrayList arrayList8 = (ArrayList) arrayList7.get(i7);
+                        int i10 = i7;
+                        String str2 = (String) this.M.get(arrayList8);
+                        if (str2 != null && !str.equals(str2)) {
+                            sparseArray5.put(this.H + i8, str2);
+                            str = str2;
+                        }
+                        int size4 = arrayList8.size();
+                        SparseArray sparseArray7 = sparseArray5;
+                        int i11 = 0;
+                        while (i11 < size4) {
+                            String str3 = str;
+                            int i12 = this.H + i8;
+                            int i13 = size4;
+                            int g = (i8 / ck9Var.g()) + i5;
+                            int i14 = i11;
+                            TLRPC.Document document = (TLRPC.Document) arrayList8.get(i11);
+                            sparseArray3.put(i12, document);
+                            ArrayList arrayList9 = arrayList7;
+                            int i15 = i8;
+                            TLRPC.TL_messages_stickerSet q0 = sy6.e0(this.c).q0(sy6.s0(document));
+                            if (q0 != null) {
+                                sparseArray6.put(i12, q0);
+                            }
+                            sparseIntArray.put(i12, g);
+                            i8 = i15 + 1;
+                            i11 = i14 + 1;
+                            str = str3;
+                            size4 = i13;
+                            arrayList7 = arrayList9;
+                        }
+                        i7 = i10 + 1;
+                        size3 = i9;
+                        sparseArray5 = sparseArray7;
+                    }
+                    sparseArray = sparseArray5;
+                    arrayList2 = arrayList7;
+                    int ceil = (int) Math.ceil(i8 / ck9Var.g());
+                    for (int i16 = 0; i16 < ceil; i16++) {
+                        sparseArray2.put(i5 + i16, Integer.valueOf(i8));
+                    }
+                    this.H = (ck9Var.g() * ceil) + this.H;
+                    i5 += ceil;
+                    arrayList4 = arrayList5;
+                    i4++;
+                    size = i;
+                    arrayList6 = arrayList;
+                    i3 = i2;
+                    sparseArray5 = sparseArray;
+                    arrayList5 = arrayList4;
+                    arrayList7 = arrayList2;
+                } else {
+                    sparseArray = sparseArray5;
+                    arrayList = arrayList6;
+                    arrayList2 = arrayList7;
+                    i2 = i3;
+                    rrc rrcVar2 = (rrc) arrayList5.get(i6 - i2);
+                    arrayList3 = rrcVar2.covers;
+                    rrcVar = rrcVar2;
+                }
             }
+            if (!arrayList3.isEmpty()) {
+                int ceil2 = (int) Math.ceil(arrayList3.size() / ck9Var.g());
+                sparseArray3.put(this.H, rrcVar);
+                if (i4 >= size2 && (rrcVar instanceof rrc)) {
+                    sparseArray4.put(this.H, rrcVar);
+                }
+                sparseIntArray.put(this.H, i5);
+                int size5 = arrayList3.size();
+                int i17 = 0;
+                while (i17 < size5) {
+                    int i18 = i17 + 1;
+                    int i19 = ceil2;
+                    int i20 = this.H + i18;
+                    int g2 = i17 / ck9Var.g();
+                    ArrayList arrayList10 = arrayList5;
+                    sparseArray3.put(i20, arrayList3.get(i17));
+                    sparseArray6.put(i20, rrcVar);
+                    sparseIntArray.put(i20, g2 + i5 + 1);
+                    if (i4 >= size2 && (rrcVar instanceof rrc)) {
+                        sparseArray4.put(i20, rrcVar);
+                    }
+                    i17 = i18;
+                    ceil2 = i19;
+                    arrayList5 = arrayList10;
+                }
+                int i21 = ceil2;
+                arrayList4 = arrayList5;
+                int i22 = i21 + 1;
+                for (int i23 = 0; i23 < i22; i23++) {
+                    sparseArray2.put(i5 + i23, rrcVar);
+                }
+                this.H = (ck9Var.g() * i21) + 1 + this.H;
+                i5 += i22;
+                i4++;
+                size = i;
+                arrayList6 = arrayList;
+                i3 = i2;
+                sparseArray5 = sparseArray;
+                arrayList5 = arrayList4;
+                arrayList7 = arrayList2;
+            }
+            arrayList4 = arrayList5;
+            i4++;
+            size = i;
+            arrayList6 = arrayList;
+            i3 = i2;
+            sparseArray5 = sparseArray;
+            arrayList5 = arrayList4;
+            arrayList7 = arrayList2;
+        }
+        super.f();
+    }
+
+    @Override
+    public final void t(kg9 kg9Var, int i) {
+        int i2;
+        int i3 = kg9Var.f;
+        View view = kg9Var.a;
+        SparseArray sparseArray = this.s;
+        if (i3 != 0) {
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 == 3) {
+                        E((xc4) view, i, false);
+                        return;
+                    }
+                    return;
+                }
+                vbb vbbVar = (vbb) view;
+                Object obj = sparseArray.get(i);
+                if (obj instanceof TLRPC.TL_messages_stickerSet) {
+                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+                    if (!TextUtils.isEmpty(this.V) && this.K.containsKey(tL_messages_stickerSet)) {
+                        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                        if (stickerSet != null) {
+                            vbbVar.a(0, stickerSet.title);
+                        }
+                        vbbVar.c(this.V.length(), tL_messages_stickerSet.set.short_name);
+                        return;
+                    }
+                    Integer num = (Integer) this.L.get(tL_messages_stickerSet);
+                    TLRPC.StickerSet stickerSet2 = tL_messages_stickerSet.set;
+                    if (stickerSet2 != null && num != null) {
+                        String str = stickerSet2.title;
+                        int intValue = num.intValue();
+                        if (!TextUtils.isEmpty(this.V)) {
+                            i2 = this.V.length();
+                        } else {
+                            i2 = 0;
+                        }
+                        vbbVar.b(str, 0, null, intValue, i2);
+                    }
+                    vbbVar.c(0, null);
+                    return;
+                }
+                return;
+            }
+            ((y54) view).setHeight(0);
+            return;
+        }
+        ((xab) view).d((TLRPC.Document) sparseArray.get(i), null, this.w.get(i), (String) this.y.get(i), false, false);
+    }
+
+    @Override
+    public final void w(kg9 kg9Var, int i, List list) {
+        if (list.contains(0) && kg9Var.f == 3) {
+            E((xc4) kg9Var.a, i, true);
+        } else {
+            t(kg9Var, i);
         }
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        RectF rectF;
-        boolean z;
-        boolean z2;
-        float f;
-        char c;
-        float f2;
-        int i;
-        int i2;
-        float f3;
-        float f4;
-        float f5;
-        int indexOfChild = indexOfChild(view);
-        float f6 = 1.0f;
-        if (indexOfChild >= 6) {
-            if (this.J == indexOfChild) {
-                z = true;
-            } else {
-                z = false;
-            }
-            rectF = (RectF) this.y.get(Integer.valueOf(indexOfChild));
-            Integer num = (Integer) this.x.get(Integer.valueOf(indexOfChild));
-            if (num != null) {
-                indexOfChild = num.intValue();
-            }
-            if (view instanceof ddb) {
-                ddb ddbVar = (ddb) view;
-                if (z) {
-                    f5 = this.I;
-                } else {
-                    f5 = 1.0f;
-                }
-                float f7 = 1.0f - f5;
-                ddbVar.d.setAlpha(f7);
-                ddbVar.e.setAlpha(f7);
-                if (!z || this.I >= 1.0f) {
-                    this.a[indexOfChild].setVisibility(8);
-                }
-            }
-            z2 = true;
-        } else {
-            rectF = null;
-            z = false;
-            z2 = false;
-        }
-        float[][] fArr = this.h;
-        android.opengl.Matrix.multiplyMV(this.n, 0, this.c, 0, fArr[indexOfChild], 0);
-        float f8 = this.n[2];
-        if (f8 < 0.001f) {
-            return false;
-        }
-        view.setAlpha(Math.min(1.0f, f8 / 0.3f));
-        float width = view.getWidth() / 2.0f;
-        if (z2 && (view instanceof ddb)) {
-            float M = an.M(-6.0f);
-            f = 1.0f;
-            if (z) {
-                f6 = this.I;
-            }
-            c = 6;
-            f2 = (f6 * an.M(2.0f)) + M;
-        } else {
-            f = 1.0f;
-            c = 6;
-            f2 = 0.0f;
-        }
-        float M2 = an.M(108.0f) / 2.0f;
-        float width2 = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float[] fArr2 = new float[4];
-        float[] fArr3 = new float[4];
-        float[] fArr4 = new float[4];
-        System.arraycopy(fArr[indexOfChild], 0, fArr2, 0, 4);
-        if (indexOfChild != 0) {
-            if (indexOfChild != 1) {
-                i = 3;
-                if (indexOfChild != 2) {
-                    if (indexOfChild != 3) {
-                        if (indexOfChild != 4) {
-                            if (indexOfChild == 5) {
-                                fArr3[0] = f;
-                                fArr3[1] = 0.0f;
-                                fArr3[2] = 0.0f;
-                                fArr4[0] = 0.0f;
-                                fArr4[1] = -1.0f;
-                                fArr4[2] = 0.0f;
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View view;
+        wie wieVar = this.X;
+        Context context = this.d;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            view = null;
+                            if (i == 5) {
+                                LinearLayout linearLayout = new LinearLayout(context);
+                                linearLayout.setOrientation(1);
+                                linearLayout.setGravity(17);
+                                ImageView imageView = new ImageView(context);
+                                this.P = imageView;
+                                imageView.setScaleType(ImageView.ScaleType.CENTER);
+                                this.P.setImageResource(2131232800);
+                                ImageView imageView2 = this.P;
+                                int i2 = aje.xf;
+                                cke.s(imageView2, i2, wieVar, PorterDuff.Mode.MULTIPLY);
+                                linearLayout.addView(this.P, nqh.o(-2, -2));
+                                linearLayout.addView(new Space(context), nqh.o(-1, 15));
+                                TextView textView = new TextView(context);
+                                this.Q = textView;
+                                textView.setText(ki6.M0(2131747718, null));
+                                this.Q.setTextSize(1, 16.0f);
+                                cke.X(this.Q, i2, wieVar);
+                                linearLayout.addView(this.Q, nqh.o(-2, -2));
+                                linearLayout.setMinimumHeight(nm.M(112.0f));
+                                linearLayout.setLayoutParams(nqh.c(-1.0f, -1));
+                                view = linearLayout;
                             }
                         } else {
-                            fArr3[0] = -1.0f;
-                            fArr3[1] = 0.0f;
-                            fArr3[2] = 0.0f;
-                            fArr4[0] = 0.0f;
-                            fArr4[1] = -1.0f;
-                            fArr4[2] = 0.0f;
+                            view = new View(context);
                         }
                     } else {
-                        fArr3[0] = f;
-                        fArr3[1] = 0.0f;
-                        fArr3[2] = 0.0f;
-                        fArr4[0] = 0.0f;
-                        fArr4[1] = 0.0f;
-                        fArr4[2] = -1.0f;
+                        xc4 xc4Var = new xc4(17, this.X, this.d, true, true);
+                        xc4Var.setAddOnClickListener(new dja(this, (byte) 19));
+                        view = xc4Var;
                     }
                 } else {
-                    fArr3[0] = f;
-                    fArr3[1] = 0.0f;
-                    fArr3[2] = 0.0f;
-                    fArr4[0] = 0.0f;
-                    fArr4[1] = 0.0f;
-                    fArr4[2] = f;
+                    view = new vbb(this.d, false, true, this.X, false);
                 }
             } else {
-                i = 3;
-                fArr3[0] = 0.0f;
-                fArr3[1] = 0.0f;
-                fArr3[2] = -1.0f;
-                fArr4[0] = 0.0f;
-                fArr4[1] = -1.0f;
-                fArr4[2] = 0.0f;
+                view = new y54(context);
             }
         } else {
-            i = 3;
-            fArr3[0] = 0.0f;
-            fArr3[1] = 0.0f;
-            fArr3[2] = f;
-            fArr4[0] = 0.0f;
-            fArr4[1] = -1.0f;
-            fArr4[2] = 0.0f;
+            k54 k54Var = new k54(context, false, wieVar, (byte) 2);
+            k54Var.getImageView().k0(3);
+            view = k54Var;
         }
-        fArr3[i] = 0.0f;
-        fArr4[i] = 0.0f;
-        float f9 = this.H[indexOfChild];
-        if (f9 != 0.0f) {
-            double radians = (float) Math.toRadians(f9);
-            float cos = (float) Math.cos(radians);
-            float sin = (float) Math.sin(radians);
-            float f10 = fArr3[0];
-            float f11 = fArr4[0];
-            float f12 = fArr3[1];
-            float f13 = fArr4[1];
-            float f14 = fArr3[2];
-            float f15 = fArr4[2];
-            fArr3[0] = (f11 * sin) + (f10 * cos);
-            fArr3[1] = (f13 * sin) + (f12 * cos);
-            fArr3[2] = (f15 * sin) + (f14 * cos);
-            fArr4[0] = (f11 * cos) + ((-f10) * sin);
-            fArr4[1] = (f13 * cos) + ((-f12) * sin);
-            fArr4[2] = (f15 * cos) + ((-f14) * sin);
-            i2 = 4;
-        } else {
-            i2 = 4;
-        }
-        float[] fArr5 = new float[i2];
-        float[] fArr6 = new float[i2];
-        float[] fArr7 = new float[i2];
-        android.opengl.Matrix.multiplyMV(fArr5, 0, this.c, 0, fArr2, 0);
-        float[] fArr8 = fArr5;
-        android.opengl.Matrix.multiplyMV(fArr6, 0, this.c, 0, fArr3, 0);
-        float[] fArr9 = fArr6;
-        android.opengl.Matrix.multiplyMV(fArr7, 0, this.c, 0, fArr4, 0);
-        float f16 = 64.0f * M2;
-        int i3 = 2;
-        int i4 = 1;
-        float[][] fArr10 = (float[][]) Array.newInstance(Float.TYPE, 4, i);
-        int i5 = 0;
-        for (int i6 = 4; i5 < i6; i6 = 4) {
-            if (i5 != i4 && i5 != i3) {
-                f3 = -1.0f;
-            } else {
-                f3 = f;
-            }
-            if (i5 != 0 && i5 != i4) {
-                f4 = -1.0f;
-            } else {
-                f4 = f;
-            }
-            float[] fArr11 = fArr10[i5];
-            float[] fArr12 = fArr8;
-            float[] fArr13 = fArr9;
-            fArr11[0] = ayb.A(fArr7[0], f4, (fArr9[0] * f3) + fArr8[0], M2);
-            fArr11[1] = ayb.A(fArr7[1], f4, (fArr13[1] * f3) + fArr12[1], M2);
-            fArr11[2] = ayb.A(fArr7[2], f4, (fArr13[2] * f3) + fArr12[2], M2);
-            i5++;
-            fArr9 = fArr13;
-            fArr8 = fArr12;
-            i3 = 2;
-            i4 = 1;
-        }
-        int i7 = i3;
-        float[] fArr14 = new float[8];
-        int i8 = 0;
-        while (i8 < 4) {
-            float[] fArr15 = fArr10[i8];
-            float f17 = f16 / (f16 - fArr15[i7]);
-            int i9 = i8 << 1;
-            fArr14[i9] = (fArr15[0] * f17) + width2;
-            fArr14[i9 + 1] = (fArr15[1] * f17) + height;
-            i8++;
-            i7 = 2;
-        }
-        float f18 = (width2 - width) - f2;
-        float f19 = (height - width) - f2;
-        float f20 = width2 + width + f2;
-        float f21 = height + width + f2;
-        float[] fArr16 = new float[8];
-        fArr16[0] = f18;
-        fArr16[1] = f19;
-        fArr16[2] = f20;
-        fArr16[i] = f19;
-        fArr16[4] = f20;
-        fArr16[5] = f21;
-        fArr16[c] = f18;
-        fArr16[7] = f21;
-        if (z && rectF != null) {
-            float f22 = rectF.left;
-            float f23 = rectF.top;
-            float f24 = rectF.right;
-            float f25 = rectF.bottom;
-            float[] fArr17 = new float[8];
-            fArr17[0] = f22;
-            fArr17[1] = f23;
-            fArr17[2] = f24;
-            fArr17[i] = f23;
-            fArr17[4] = f24;
-            fArr17[5] = f25;
-            fArr17[c] = f22;
-            fArr17[7] = f25;
-            an.c2(fArr17, fArr14, this.I, fArr14);
-        }
-        Matrix matrix = this.b;
-        matrix.reset();
-        matrix.setPolyToPoly(fArr16, 0, fArr14, 0, 4);
-        canvas.save();
-        canvas.concat(matrix);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    public final void f(int i, FrameLayout frameLayout) {
-        if (i == -1) {
-            i = 5;
-        }
-        an.F2(frameLayout);
-        int childCount = getChildCount();
-        addView(frameLayout, tzg.e(64, 64, 17));
-        this.w.add(Integer.valueOf(i));
-        this.x.put(Integer.valueOf(childCount), Integer.valueOf(i));
-    }
-
-    @Override
-    public final int getChildDrawingOrder(int i, int i2) {
-        if (i2 < 6) {
-            Integer[] numArr = this.s;
-            if (i2 < numArr.length) {
-                return numArr[i2].intValue();
-            }
-        }
-        return i2;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        an.i3(this.M, 16L);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        an.r(this.M);
+        return new kg9(view);
     }
 }

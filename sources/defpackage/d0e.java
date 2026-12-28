@@ -1,36 +1,58 @@
 package defpackage;
-public enum d0e extends u0e {
-    public d0e() {
-        super("BeforeDoctypePublicIdentifier", 55);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class d0e extends TLMethod {
+    public agc filter;
+    private int flags;
+    public int offset_date;
+    public int offset_id;
+    public p5c peer;
+    public p5c saved_peer_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (343859772 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.periods = new ArrayList<>();
+            tLObject2.messages = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (sdd) TLObject.TLdeserialize("messages.searchResultsCalendar", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char d = in1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    pyd pydVar = u0e.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            eydVar.m(this);
-                            eydVar.c = u0e.G0;
-                            return;
-                        }
-                        eydVar.l(this);
-                        eydVar.j();
-                        eydVar.c = pydVar;
-                        return;
-                    }
-                    eydVar.m(this);
-                    eydVar.j();
-                    eydVar.c = pydVar;
-                    return;
-                }
-                eydVar.c = u0e.y0;
-                return;
-            }
-            eydVar.c = u0e.x0;
+    public final String getName() {
+        return "messages.getSearchResultsCalendar";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1789130429);
+        int i = this.flags;
+        if (this.saved_peer_id != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        int flag = TLObject.setFlag(i, 4, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
+        }
+        this.filter.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.offset_date);
     }
 }

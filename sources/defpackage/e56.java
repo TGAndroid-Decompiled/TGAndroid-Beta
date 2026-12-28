@@ -1,139 +1,145 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class e56 extends FrameLayout {
-    public final RectF a;
-    public boolean b;
-    public Boolean c;
-    public final s56 d;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class e56 implements Runnable {
+    public final byte a;
+    public final t56 b;
+    public final n74 c;
 
-    public e56(s56 s56Var, Context context) {
-        super(context);
-        this.d = s56Var;
-        this.a = new RectF();
+    public e56(t56 t56Var, n74 n74Var, byte b) {
+        this.a = b;
+        this.b = t56Var;
+        this.c = n74Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        boolean z;
-        boolean z2;
-        s56 s56Var = this.d;
-        int M = (s56Var.S1 - s56Var.u0) - an.M(8.0f);
-        int M2 = an.M(36.0f) + getMeasuredHeight();
-        int i2 = s56Var.u0;
-        int i3 = an.m;
-        int i4 = M + i3;
-        int i5 = (M2 + i2) - i3;
-        boolean z3 = true;
-        if (this.b) {
-            int i6 = i3 << 1;
-            if (i4 + i2 < i6) {
-                int min = Math.min(i3, (i6 - i4) - i2);
-                i4 -= min;
-                i5 += min;
-                f = 1.0f - Math.min(1.0f, (min << 1) / an.m);
-            } else {
-                f = 1.0f;
-            }
-            int i7 = s56Var.u0;
-            int i8 = i4 + i7;
-            int i9 = an.m;
-            if (i8 < i9) {
-                i = Math.min(i9, (i9 - i4) - i7);
-            } else {
-                i = 0;
-            }
-        } else {
-            i = 0;
-            f = 1.0f;
+    public final void run() {
+        byte b = this.a;
+        final n74 n74Var = this.c;
+        final t56 t56Var = this.b;
+        switch (b) {
+            case 0:
+                t56Var.m0(n74Var);
+                return;
+            case 1:
+                n74Var.m();
+                t56Var.n0(n74Var, true);
+                return;
+            default:
+                LinearLayout linearLayout = new LinearLayout(t56Var.getContext());
+                linearLayout.setOrientation(0);
+                TextView textView = new TextView(t56Var.getContext());
+                int i = aje.y8;
+                u46 u46Var = t56Var.v1;
+                cke.X(textView, i, u46Var);
+                textView.setBackground(aje.L0(false));
+                textView.setGravity(16);
+                textView.setPadding(nm.M(16.0f), 0, nm.M(14.0f), 0);
+                textView.setTextSize(1, 14.0f);
+                textView.setTag(0);
+                textView.setText(ki6.M0(2131747237, null));
+                TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+                textView.setEllipsize(truncateAt);
+                textView.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public final void onClick(View view) {
+                        byte b2 = r3;
+                        n74 n74Var2 = n74Var;
+                        t56 t56Var2 = t56Var;
+                        switch (b2) {
+                            case 0:
+                                t56Var2.m0(n74Var2);
+                                m8 m8Var = t56Var2.w1;
+                                if (m8Var != null && m8Var.isShowing()) {
+                                    t56Var2.w1.d(true);
+                                    return;
+                                }
+                                return;
+                            default:
+                                ((xbb) n74Var2).r(true);
+                                m8 m8Var2 = t56Var2.w1;
+                                if (m8Var2 != null && m8Var2.isShowing()) {
+                                    t56Var2.w1.d(true);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                linearLayout.addView(textView, nqh.o(-2, 48));
+                if (n74Var instanceof tge) {
+                    TextView textView2 = new TextView(t56Var.getContext());
+                    cke.X(textView2, i, u46Var);
+                    textView2.setBackground(aje.L0(false));
+                    textView2.setGravity(16);
+                    textView2.setPadding(nm.M(16.0f), 0, nm.M(16.0f), 0);
+                    textView2.setTextSize(1, 14.0f);
+                    textView2.setEllipsize(truncateAt);
+                    textView2.setTag(1);
+                    textView2.setText(ki6.M0(2131747235, null));
+                    textView2.setOnClickListener(new t46(t56Var, (byte) 2));
+                    linearLayout.addView(textView2, nqh.o(-2, 48));
+                }
+                if (n74Var instanceof xbb) {
+                    TextView textView3 = new TextView(t56Var.getContext());
+                    cke.X(textView3, i, u46Var);
+                    textView3.setBackgroundDrawable(aje.L0(false));
+                    textView3.setGravity(16);
+                    textView3.setEllipsize(truncateAt);
+                    textView3.setPadding(nm.M(14.0f), 0, nm.M(16.0f), 0);
+                    textView3.setTextSize(1, 14.0f);
+                    textView3.setTag(2);
+                    textView3.setText(ki6.M0(2131750608, null));
+                    textView3.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public final void onClick(View view) {
+                            byte b2 = r3;
+                            n74 n74Var2 = n74Var;
+                            t56 t56Var2 = t56Var;
+                            switch (b2) {
+                                case 0:
+                                    t56Var2.m0(n74Var2);
+                                    m8 m8Var = t56Var2.w1;
+                                    if (m8Var != null && m8Var.isShowing()) {
+                                        t56Var2.w1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    ((xbb) n74Var2).r(true);
+                                    m8 m8Var2 = t56Var2.w1;
+                                    if (m8Var2 != null && m8Var2.isShowing()) {
+                                        t56Var2.w1.d(true);
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    linearLayout.addView(textView3, nqh.o(-2, 48));
+                }
+                if (!(n74Var instanceof ei8) && !(n74Var instanceof ae1)) {
+                    TextView textView4 = new TextView(t56Var.getContext());
+                    cke.X(textView4, i, u46Var);
+                    textView4.setBackgroundDrawable(aje.L0(false));
+                    textView4.setGravity(16);
+                    textView4.setEllipsize(truncateAt);
+                    textView4.setPadding(nm.M(14.0f), 0, nm.M(16.0f), 0);
+                    textView4.setTextSize(1, 14.0f);
+                    textView4.setTag(2);
+                    textView4.setText(ki6.M0(2131747236, null));
+                    textView4.setOnClickListener(new t46(t56Var, (byte) 3));
+                    linearLayout.addView(textView4, nqh.o(-2, 48));
+                }
+                t56Var.x1.addView(linearLayout);
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) linearLayout.getLayoutParams();
+                layoutParams.width = -2;
+                layoutParams.height = -2;
+                linearLayout.setLayoutParams(layoutParams);
+                return;
         }
-        s56Var.t0.setBounds(0, i4, getMeasuredWidth(), an.M(10.0f) + i5 + an.n);
-        s56Var.t0.draw(canvas);
-        if (f != 1.0f) {
-            ord.q0.setColor(ord.v0(null, ord.b5, false));
-            int i10 = s56Var.u0 + i4;
-            RectF rectF = this.a;
-            rectF.set(s56Var.v0, s56Var.u0 + i4, getMeasuredWidth() - s56Var.v0, an.M(24.0f) + i10);
-            canvas.drawRoundRect(rectF, an.M(12.0f) * f, an.M(12.0f) * f, ord.q0);
-        }
-        if (i > 0) {
-            ord.q0.setColor(ord.v0(null, ord.b5, false));
-            canvas.drawRect(s56Var.v0, an.m - i, getMeasuredWidth() - s56Var.v0, an.m, ord.q0);
-        }
-        if (i > an.m / 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Boolean bool = this.c;
-        if (bool != null && bool.booleanValue() == z) {
-            return;
-        }
-        if (an.B(ord.u0(ord.b5, s56Var.K0)) > 0.721f) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (an.B(ord.s(ord.u0(ord.m8, s56Var.K0), 855638016)) <= 0.721f) {
-            z3 = false;
-        }
-        this.c = Boolean.valueOf(z);
-        if (!z) {
-            z2 = z3;
-        }
-        an.s3(s56Var.getWindow(), z2);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            s56 s56Var = this.d;
-            if (s56Var.S1 != 0 && motionEvent.getY() < s56Var.S1) {
-                s56Var.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.d.E0();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        s56 s56Var = this.d;
-        s56Var.T1 = true;
-        int i3 = s56Var.v0;
-        setPadding(i3, an.m, i3, 0);
-        s56Var.T1 = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-        this.b = true;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.d.L && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.d.T1) {
-            return;
-        }
-        super.requestLayout();
     }
 }

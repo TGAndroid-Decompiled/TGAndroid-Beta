@@ -1,13 +1,17 @@
 package defpackage;
+public final class lih implements mz7 {
+    public static final lih a = new Object();
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public abstract class lih {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, nnh nnhVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(nnhVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(nnhVar) != obj && atomicReferenceFieldUpdater.get(nnhVar) != obj) {
-                return false;
-            }
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return true;
+        throw new ClassCastException();
     }
 }

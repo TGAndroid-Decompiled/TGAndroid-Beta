@@ -4,44 +4,32 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class lkd extends TLMethod {
-    public byte[] data_gasless;
-    public byte[] data_normal;
-    private int flags;
-    public String gaslessMessageBodyHash;
-    public String normalMessageBodyHash;
-    public long random_id;
-    public TLRPC.InputUser user_id;
+    public long bot_id;
+    public String public_key;
+    public String scope;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        x2d x2dVar;
+        if (-1389486888 != i) {
+            x2dVar = null;
+        } else {
+            x2dVar = new x2d();
+        }
+        return (x2d) TLObject.TLdeserialize("account.authorizationForm", x2dVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.sendTransfer";
+        return "account.getAuthorizationForm";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-639247902);
-        int i = this.flags;
-        if (this.data_gasless != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeByteArray(this.data_normal);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeByteArray(this.data_gasless);
-        }
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeInt32(-1456907910);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.scope);
+        outputSerializedData.writeString(this.public_key);
     }
 }

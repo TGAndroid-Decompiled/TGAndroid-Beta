@@ -1,4 +1,12 @@
 package defpackage;
-public interface g55 {
-    void q(d55 d55Var);
+
+import java.nio.FloatBuffer;
+public final class g55 {
+    public final int a;
+    public FloatBuffer b;
+    public byte c;
+
+    public g55(String str, int i) {
+        this.a = i;
+    }
 }

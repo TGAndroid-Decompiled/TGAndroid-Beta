@@ -1,65 +1,80 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-public final class vg9 implements Runnable {
-    public final byte a;
-    public final zg9 b;
+import java.lang.ref.Reference;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
+public final class vg9 implements Iterator {
+    public int a;
+    public Object b;
+    public final wg9 c;
 
-    public vg9(zg9 zg9Var, byte b) {
-        this.a = b;
-        this.b = zg9Var;
+    public vg9(wg9 wg9Var) {
+        this.c = wg9Var;
+        this.a = wg9Var.b.size();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        zg9 zg9Var = this.b;
-        switch (b) {
-            case 0:
-                zg9Var.g();
-                zg9Var.a.F0(zg9Var);
-                return;
-            case 1:
-                sh0 sh0Var = zg9Var.m0;
-                if (sh0Var != null) {
-                    sh0Var.d();
-                    zg9Var.m0 = null;
+    public final boolean hasNext() {
+        Object obj;
+        int i;
+        synchronized (this.c.b) {
+            this.b = null;
+            while (true) {
+                obj = this.b;
+                if (obj != null || (i = this.a) <= 0) {
+                    break;
                 }
-                Bitmap bitmap = zg9Var.o0;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    zg9Var.o0 = null;
+                ArrayList arrayList = this.c.b;
+                int i2 = i - 1;
+                this.a = i2;
+                Reference reference = (Reference) arrayList.get(i2);
+                Object obj2 = reference.get();
+                if (obj2 != null && !this.c.c.contains(reference)) {
+                    this.b = obj2;
+                    obj = obj2;
+                    break;
                 }
-                zg9Var.j0.quitSafely();
-                return;
-            case 2:
-                try {
-                    Context context = a.b;
-                    ?? obj = new Object();
-                    obj.a = 256;
-                    zg9Var.m0 = new sh0(new knf(context, (t3h) obj));
-                } catch (Throwable th) {
-                    mk4.g(th, true);
+            }
+            if (obj == null) {
+                wg9 wg9Var = this.c;
+                if (wg9Var.a) {
+                    ArrayList arrayList2 = wg9Var.b;
+                    ArrayList arrayList3 = wg9Var.d;
+                    ArrayList arrayList4 = wg9Var.c;
+                    if (wg9Var.e) {
+                        wg9Var.e = false;
+                        if (!arrayList4.isEmpty()) {
+                            arrayList2.removeAll(arrayList4);
+                            arrayList4.clear();
+                        }
+                        if (!arrayList3.isEmpty()) {
+                            arrayList2.addAll(arrayList3);
+                            arrayList3.clear();
+                        }
+                    } else {
+                        throw new IllegalStateException();
+                    }
                 }
-                zg9Var.n0 = new kc5();
-                return;
-            default:
-                if (!zg9Var.c0 && !zg9Var.b0 && zg9Var.b == null && CameraView.isCameraAllowed()) {
-                    CameraController.getInstance().initCamera(null);
-                    CameraView cameraView = new CameraView(zg9Var.getContext(), false);
-                    cameraView.setUseMaxPreview(true);
-                    cameraView.setOptimizeForBarcode(true);
-                    cameraView.setAlpha(0.0f);
-                    cameraView.setDelegate(new il8(zg9Var, cameraView, (byte) 21));
-                    zg9Var.b = cameraView;
-                    zg9Var.addView(cameraView, 0, tzg.c(-1.0f, -1));
-                    return;
-                }
-                return;
+            }
         }
+        if (this.b == null) {
+            Semaphore semaphore = this.c.f;
+            if (semaphore != null) {
+                semaphore.release();
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        if (obj != null) {
+            return obj;
+        }
+        ua5.n();
+        return null;
     }
 }

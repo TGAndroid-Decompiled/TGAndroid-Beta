@@ -1,17 +1,15 @@
 package defpackage;
-public final class h9g implements t68 {
-    public static final h9g a = new Object();
+public final class h9g {
+    public static final h9g a;
+    public static final h9g[] b;
 
     static {
-        ayb.w(kuf.i(jwf.class, new bvf(1)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new h9g[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static h9g[] values() {
+        return (h9g[]) b.clone();
     }
 }

@@ -1,46 +1,72 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class nl {
-    public final long a;
-    public final awd b;
-    public final int c;
-    public final xc7 d;
-    public final long e;
-    public final awd f;
-    public final int g;
-    public final xc7 h;
-    public final long i;
-    public final long j;
+import android.content.Intent;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public final class nl implements Runnable {
+    public final byte a;
+    public final Intent b;
 
-    public nl(long j, awd awdVar, int i, xc7 xc7Var, long j2, awd awdVar2, int i2, xc7 xc7Var2, long j3, long j4) {
-        this.a = j;
-        this.b = awdVar;
-        this.c = i;
-        this.d = xc7Var;
-        this.e = j2;
-        this.f = awdVar2;
-        this.g = i2;
-        this.h = xc7Var2;
-        this.i = j3;
-        this.j = j4;
+    public nl(Intent intent, byte b) {
+        this.a = b;
+        this.b = intent;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && nl.class == obj.getClass()) {
-                nl nlVar = (nl) obj;
-                if (this.a == nlVar.a && this.c == nlVar.c && this.e == nlVar.e && this.g == nlVar.g && this.i == nlVar.i && this.j == nlVar.j && this.b.equals(nlVar.b) && Objects.equals(this.d, nlVar.d) && Objects.equals(this.f, nlVar.f) && Objects.equals(this.h, nlVar.h)) {
-                    return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    int i = b6f.w0;
+                    a.v();
+                    if (!nm.r2(false) && !fna.A) {
+                        String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
+                        if (!TextUtils.isEmpty(stringExtra)) {
+                            String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
+                            long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
+                            qzc b2 = gj7.w1(i).b2(Long.valueOf(parseLong));
+                            if (b2 == null && (b2 = xl7.b0(i).k0(parseLong)) != null) {
+                                gj7.w1(i).p4(b2, true, false);
+                            }
+                            if (b2 != null) {
+                                hx2.r(i);
+                                if (stringExtra2 != null) {
+                                    Utilities.h.b(new nw2(stringExtra2, (byte) 0));
+                                }
+                                vfa.B(i).q0(tfa.c(stringExtra, b2.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return;
                 }
-                return false;
-            }
-            return false;
+            case 1:
+                a.b.sendBroadcast(intent);
+                return;
+            case 2:
+                a.b.sendBroadcast(intent);
+                return;
+            case 3:
+                a.b.sendBroadcast(intent);
+                return;
+            case 4:
+                try {
+                    a.b.sendBroadcast(intent);
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+            default:
+                a.b.sendBroadcast(intent);
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
     }
 }

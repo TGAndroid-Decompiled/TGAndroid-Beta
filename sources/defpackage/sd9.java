@@ -1,140 +1,99 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Looper;
-import j$.util.Objects;
-public final class sd9 extends kj0 {
-    public final cc3 i;
-    public final ha8 j;
-    public final fy3 k;
-    public final yhg l;
-    public final int m;
-    public final cx4 n;
-    public boolean o = true;
-    public long p = -9223372036854775807L;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public w6e t;
-    public l67 u;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class sd9 extends d01 {
+    public final ArrayList R1;
+    public final ArrayList S1;
+    public final tub T1;
+    public final u85 U1;
+    public rd9 V1;
+    public pd9 W1;
 
-    public sd9(l67 l67Var, cc3 cc3Var, ha8 ha8Var, fy3 fy3Var, yhg yhgVar, int i, cx4 cx4Var) {
-        this.u = l67Var;
-        this.i = cc3Var;
-        this.j = ha8Var;
-        this.k = fy3Var;
-        this.l = yhgVar;
-        this.m = i;
-        this.n = cx4Var;
-    }
-
-    @Override
-    public final boolean a(l67 l67Var) {
-        g67 g67Var = i().b;
-        g67Var.getClass();
-        g67 g67Var2 = l67Var.b;
-        if (g67Var2 != null && g67Var2.a.equals(g67Var.a) && g67Var2.h == g67Var.h && Objects.equals(g67Var2.f, g67Var.f)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final c77 c(xc7 xc7Var, t63 t63Var, long j) {
-        ec3 createDataSource = this.i.createDataSource();
-        w6e w6eVar = this.t;
-        if (w6eVar != null) {
-            createDataSource.addTransferListener(w6eVar);
-        }
-        g67 g67Var = i().b;
-        g67Var.getClass();
-        Uri uri = g67Var.a;
-        this.g.getClass();
-        return new qd9(uri, createDataSource, new ta7((pf4) this.j.b, (byte) 11), this.k, new cy3(this.d.c, 0, xc7Var), this.l, b(xc7Var), this, t63Var, g67Var.f, this.m, this.n, ghe.X(g67Var.h), null);
-    }
-
-    @Override
-    public final synchronized l67 i() {
-        return this.u;
-    }
-
-    @Override
-    public final void m(w6e w6eVar) {
-        this.t = w6eVar;
-        Looper myLooper = Looper.myLooper();
-        myLooper.getClass();
-        ex8 ex8Var = this.g;
-        ex8Var.getClass();
-        fy3 fy3Var = this.k;
-        fy3Var.N(myLooper, ex8Var);
-        fy3Var.d();
-        u();
-    }
-
-    @Override
-    public final void o(c77 c77Var) {
-        saa[] saaVarArr;
-        qd9 qd9Var = (qd9) c77Var;
-        if (qd9Var.S) {
-            for (saa saaVar : qd9Var.P) {
-                saaVar.l();
-                zx3 zx3Var = saaVar.h;
-                if (zx3Var != null) {
-                    zx3Var.c(saaVar.e);
-                    saaVar.h = null;
-                    saaVar.g = null;
-                }
+    public sd9(e eVar, bhd bhdVar, tub tubVar) {
+        super(eVar, false);
+        this.R1 = new ArrayList();
+        this.S1 = new ArrayList();
+        this.t1 = 0.3f;
+        this.T1 = tubVar;
+        ArrayList<ngc> arrayList = bhdVar.my_boosts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            ngc ngcVar = arrayList.get(i);
+            i++;
+            ngc ngcVar2 = ngcVar;
+            cic cicVar = ngcVar2.peer;
+            if (cicVar != null && fj3.n(cicVar) != (-tubVar.id)) {
+                this.S1.add(ngcVar2);
             }
         }
-        qd9Var.y.i0(qd9Var);
-        qd9Var.L.removeCallbacksAndMessages(null);
-        qd9Var.M = null;
-        qd9Var.n0 = true;
+        ys0 ys0Var = new ys0(getContext(), this.K0, this.m1);
+        ys0Var.setClickable(true);
+        ys0Var.setOrientation(1);
+        ys0Var.setPadding(nm.M(8.0f), nm.M(8.0f), nm.M(8.0f), nm.M(8.0f));
+        cke.h(aje.b5, this.K0, ys0Var);
+        u85 u85Var = new u85(getContext(), this.K0);
+        this.U1 = u85Var;
+        u85Var.k();
+        u85Var.setCounterColor(-6785796);
+        u85Var.setOnClickListener(new zx8(this, tubVar, (byte) 6));
+        ys0Var.addView(u85Var, nqh.r(-1, 48, 87));
+        ViewGroup viewGroup = this.b;
+        int i2 = this.v0;
+        viewGroup.addView(ys0Var, nqh.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        kf9 kf9Var = this.m1;
+        int i3 = this.v0;
+        kf9Var.setPadding(i3, 0, i3, nm.M(64.0f));
+        this.m1.setOnItemClickListener(new k0(this, tubVar, (byte) 20));
+        D();
+        S0();
+        U0(false);
+        n41.a(this.c, new o00((byte) 12));
     }
 
     @Override
-    public final void q() {
-        this.k.release();
+    public final jf9 C0(kf9 kf9Var) {
+        return new vc(this, (byte) 15);
     }
 
     @Override
-    public final synchronized void t(l67 l67Var) {
-        this.u = l67Var;
+    public final CharSequence F0() {
+        return ki6.M0(2131753276, null);
     }
 
-    public final void u() {
-        f67 f67Var;
-        long j = this.p;
-        boolean z = this.q;
-        boolean z2 = this.r;
-        l67 i = i();
-        if (z2) {
-            f67Var = i.c;
+    public final void U0(boolean z) {
+        u85 u85Var = this.U1;
+        boolean z2 = false;
+        u85Var.setShowZero(false);
+        ArrayList arrayList = this.R1;
+        if (arrayList.size() > 1) {
+            u85Var.i(ki6.M0(2131753271, null), z, true);
         } else {
-            f67Var = null;
+            u85Var.i(ki6.M0(2131753276, null), z, true);
         }
-        awd l5bVar = new l5b(-9223372036854775807L, -9223372036854775807L, j, j, 0L, 0L, z, false, false, null, i, f67Var);
-        if (this.o) {
-            l5bVar = new iv6(l5bVar, (byte) 1);
+        u85Var.c(arrayList.size(), z);
+        if (arrayList.size() > 0) {
+            z2 = true;
         }
-        n(l5bVar);
+        u85Var.setEnabled(z2);
     }
 
-    public final void v(long j, aha ahaVar, boolean z) {
-        if (!this.s || !ahaVar.d()) {
-            this.s = !ahaVar.d();
-            if (j == -9223372036854775807L) {
-                j = this.p;
-            }
-            boolean c = ahaVar.c();
-            if (!this.o && this.p == j && this.q == c && this.r == z) {
-                return;
-            }
-            this.p = j;
-            this.q = c;
-            this.r = z;
-            this.o = false;
-            u();
-        }
+    @Override
+    public final void j0() {
+        this.W1.start();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.W1 = new pd9(this);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.W1.cancel();
     }
 }

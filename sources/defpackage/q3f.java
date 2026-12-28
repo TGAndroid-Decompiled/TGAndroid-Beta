@@ -1,28 +1,37 @@
 package defpackage;
 
-import com.google.android.gms.tasks.OnFailureListener;
-public final class q3f implements OnFailureListener {
-    public final byte a;
-    public final z71 b;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+public final class q3f extends OutputStream {
+    public final FileOutputStream a;
 
-    public q3f(z71 z71Var, byte b) {
-        this.a = b;
-        this.b = z71Var;
+    public q3f(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        z71 z71Var = this.b;
-        switch (b) {
-            case 0:
-                mk4.d("wear-auth: /answer send failed: " + exc.getMessage());
-                z71Var.setLoading(false);
-                return;
-            default:
-                mk4.d("wear-auth: /token send failed: " + exc.getMessage());
-                z71Var.setLoading(false);
-                return;
-        }
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+        this.a.write(bArr);
+    }
+
+    @Override
+    public final void write(int i) {
+        this.a.write(i);
+    }
+
+    @Override
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        this.a.write(bArr, i, i2);
+    }
+
+    @Override
+    public final void close() {
     }
 }

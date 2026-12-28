@@ -1,27 +1,30 @@
 package defpackage;
-public final class f96 implements Runnable {
-    public final byte a;
-    public final h96 b;
-    public final boolean c;
 
-    public f96(h96 h96Var, boolean z, byte b) {
-        this.a = b;
-        this.b = h96Var;
-        this.c = z;
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Set;
+public final class f96 implements n59 {
+    public volatile Set a;
+    public volatile Set b;
+
+    public final synchronized void a() {
+        for (n59 n59Var : this.a) {
+            this.b.add(n59Var.get());
+        }
+        this.a = null;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        h96 h96Var = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new f96(h96Var, z, (byte) 1));
-                return;
-            default:
-                h96Var.setJoinRequest(z);
-                return;
+    public final Object get() {
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
+            }
         }
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

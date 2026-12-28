@@ -1,34 +1,26 @@
 package defpackage;
 
-import java.util.function.ToLongFunction;
-public final class zi implements ToLongFunction {
+import android.content.DialogInterface;
+import java.util.ArrayList;
+public final class zi implements DialogInterface.OnClickListener {
     public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public zi(byte b) {
+    public zi(Object obj, Object obj2, byte b) {
         this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final long applyAsLong(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((vh7) obj).d1();
-            case 1:
-                return Long.parseLong((String) obj);
-            case 2:
-                return ((b58) obj).e;
-            case 3:
-                return ((b58) obj).e;
-            case 4:
-                vh7 vh7Var = ((clb) obj).b;
-                if (vh7Var == null) {
-                    return 0L;
-                }
-                return vh7Var.k.date;
-            case 5:
-                return ((tze) obj).I;
-            default:
-                return ((tze) obj).J;
-        }
+    public final void onClick(android.content.DialogInterface r19, int r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zi.onClick(android.content.DialogInterface, int):void");
+    }
+
+    public zi(Object obj, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = arrayList;
     }
 }

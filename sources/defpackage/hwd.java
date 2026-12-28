@@ -1,44 +1,51 @@
 package defpackage;
-public interface hwd {
-    void C(long j, boolean z);
 
-    void C0(float f, int i);
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class hwd extends TLMethod {
+    private int flags;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public boolean revoke;
 
-    void D1(float f);
+    public static hwd a(int i, NativeByteBuffer nativeByteBuffer) {
+        hwd hwdVar;
+        if (-443640366 != i) {
+            hwdVar = null;
+        } else {
+            hwdVar = new hwd();
+        }
+        return (hwd) TLObject.TLdeserialize("messages.deleteMessages", hwdVar, (InputSerializedData) nativeByteBuffer, i, false);
+    }
 
-    void G1(float f, int i);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return x9d.a(inputSerializedData, i, z);
+    }
 
-    void H0(float f);
+    @Override
+    public final String getName() {
+        return "messages.deleteMessages";
+    }
 
-    void R1(float f);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.revoke = TLObject.hasFlag(readInt32, 1);
+        this.id = Vector.deserializeInt(inputSerializedData, z);
+    }
 
-    void S();
-
-    void T1();
-
-    void X0(long j);
-
-    void Y(boolean z, float f);
-
-    void Z1(float f);
-
-    void b2(int i, long j);
-
-    void c0(float f);
-
-    void e1(boolean z);
-
-    void g2(long j);
-
-    void m(int i);
-
-    void q1(float f, int i);
-
-    void s0(boolean z);
-
-    void t(float f);
-
-    void t1(float f);
-
-    void z(float f);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-443640366);
+        int flag = TLObject.setFlag(this.flags, 1, this.revoke);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serializeInt(outputSerializedData, this.id);
+    }
 }

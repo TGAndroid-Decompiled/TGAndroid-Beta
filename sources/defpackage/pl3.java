@@ -1,34 +1,42 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class pl3 implements Interpolator {
+import android.view.View;
+public final class pl3 {
     public final byte a;
+    public final ql3 b;
+    public final View c;
 
-    public pl3(byte b) {
+    public pl3(ql3 ql3Var, View view, byte b) {
         this.a = b;
+        this.b = ql3Var;
+        this.c = view;
     }
 
-    @Override
-    public final float getInterpolation(float f) {
-        switch (this.a) {
+    public final void a(boolean z) {
+        byte b = this.a;
+        View view = this.c;
+        ql3 ql3Var = this.b;
+        switch (b) {
             case 0:
-                if (f < 0.33f) {
-                    return (f / 0.33f) * 0.1f;
+                if (view instanceof yj3) {
+                    ql3Var.S0.I0.i((yj3) view, false);
+                    if (z) {
+                        nm.i3(new sd((byte) 27), 500L);
+                        return;
+                    }
+                    return;
                 }
-                float f2 = f - 0.33f;
-                if (f2 < 0.33f) {
-                    return ayb.x(f2, 0.34f, 0.15f, 0.1f);
-                }
-                return (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
-            case 1:
-                return f * f * f * f * f;
-            case 2:
-            case 3:
+                return;
             default:
-                float f3 = f - 1.0f;
-                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
-            case 4:
-                return (float) Math.pow(f, 2.0d);
+                if (view instanceof yj3) {
+                    ql3Var.S0.I0.i((yj3) view, false);
+                    if (z) {
+                        nm.i3(new sd((byte) 27), 500L);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

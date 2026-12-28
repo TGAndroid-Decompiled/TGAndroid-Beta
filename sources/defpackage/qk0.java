@@ -1,31 +1,31 @@
 package defpackage;
-
-import java.util.Collections;
 public final class qk0 implements Runnable {
     public final byte a;
-    public final vk0 b;
+    public final zk0 b;
 
-    public qk0(vk0 vk0Var, byte b) {
+    public qk0(zk0 zk0Var, byte b) {
         this.a = b;
-        this.b = vk0Var;
+        this.b = zk0Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        vk0 vk0Var = this.b;
+        zk0 zk0Var = this.b;
         switch (b) {
             case 0:
-                vk0Var.getClass();
-                try {
-                    vk0Var.o(Collections.singletonList(vk0.k), new rk0(vk0Var, (byte) 0));
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
+                kl0 kl0Var = zk0Var.p0;
+                yrg yrgVar = kl0Var.c;
+                yrg yrgVar2 = yrgVar;
+                if (yrgVar == null) {
+                    ?? obj = new Object();
+                    kl0Var.c = obj;
+                    yrgVar2 = obj;
                 }
+                yrgVar2.b();
+                return;
             default:
-                vk0Var.q();
+                zk0Var.p0.u = false;
                 return;
         }
     }

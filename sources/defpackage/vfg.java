@@ -1,23 +1,12 @@
 package defpackage;
-public enum vfg {
-    VOID(Void.class),
-    INT(Integer.class),
-    LONG(Long.class),
-    FLOAT(Float.class),
-    DOUBLE(Double.class),
-    BOOLEAN(Boolean.class),
-    STRING(String.class),
-    BYTE_STRING(v6g.class),
-    ENUM(Integer.class),
-    MESSAGE(Object.class);
-    
-    public final Class a;
 
-    static {
-        v6g v6gVar = v6g.c;
+import java.io.Serializable;
+public abstract class vfg implements Serializable {
+    public Object a() {
+        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
     }
 
-    vfg(Class cls) {
-        this.a = cls;
+    public boolean b() {
+        return false;
     }
 }

@@ -1,77 +1,89 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class vu3 extends CharacterStyle implements UpdateAppearance {
-    public final byte a;
-    public final Object b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
+public final class vu3 implements Parcelable {
+    public static final Parcelable.Creator<vu3> CREATOR = new x41((byte) 16);
+    public int a;
+    public final UUID b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public vu3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public vu3(Parcel parcel) {
+        this.b = new UUID(parcel.readLong(), parcel.readLong());
+        this.c = parcel.readString();
+        String readString = parcel.readString();
+        String str = t7f.a;
+        this.d = readString;
+        this.e = parcel.createByteArray();
+    }
+
+    public final boolean a(UUID uuid) {
+        UUID uuid2 = h71.b;
+        UUID uuid3 = this.b;
+        if (!uuid2.equals(uuid3) && !uuid.equals(uuid3)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        float z;
-        float z2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                wu3 wu3Var = (wu3) obj;
-                LinearGradient linearGradient = wu3Var.k;
-                if (linearGradient != null && wu3Var.m > 0.0f) {
-                    textPaint.setShader(linearGradient);
-                    textPaint.setColor(-1);
-                    return;
-                }
-                return;
-            case 1:
-                zte zteVar = (zte) obj;
-                float f = ((float) (bue.W3 - zteVar.c)) / 360.0f;
-                if (f <= 0.0f) {
-                    z = zteVar.d;
-                } else if (f >= 1.0f) {
-                    z = 1.0f;
-                } else {
-                    float f2 = zteVar.d;
-                    z = kl4.z(1.0f, (float) Math.pow(1.0f - f, 3.0d), 1.0f - f2, f2);
-                }
-                float max = Math.max(0.0f, Math.min(1.0f, ((((float) (bue.W3 - zteVar.c)) / 1500.0f) - 0.2f) / 0.8f));
-                float B = ayb.B(max, 2.0f, 3.0f, max * max);
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(gr2.f(B, bue.X3, bue.Y3));
-                textPaint.setAlpha((int) (alpha * z));
-                float f3 = bue.Z3;
-                if (f3 > 0.0f && B < 1.0f) {
-                    textPaint.setShadowLayer(f3, 0.0f, 0.0f, ord.q1((1.0f - B) * 0.55f * z, bue.X3));
-                    return;
-                }
-                return;
-            default:
-                nue nueVar = (nue) obj;
-                float f4 = ((float) (oue.h2 - nueVar.c)) / 360.0f;
-                if (f4 <= 0.0f) {
-                    z2 = nueVar.d;
-                } else if (f4 >= 1.0f) {
-                    z2 = 1.0f;
-                } else {
-                    float f5 = nueVar.d;
-                    z2 = kl4.z(1.0f, (float) Math.pow(1.0f - f4, 3.0d), 1.0f - f5, f5);
-                }
-                float b2 = oue.b(((((float) (oue.h2 - nueVar.c)) / 1900.0f) - 0.2f) / 0.8f);
-                float B2 = ayb.B(b2, 2.0f, 3.0f, b2 * b2);
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(gr2.f(B2, oue.d2, oue.e2));
-                textPaint.setAlpha((int) (alpha2 * z2));
-                if (B2 < 1.0f) {
-                    textPaint.setShadowLayer(oue.f2, 0.0f, 0.0f, ord.q1((1.0f - B2) * 0.55f * z2, oue.d2));
-                    return;
-                }
-                return;
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vu3)) {
+            return false;
         }
+        if (obj == this) {
+            return true;
+        }
+        vu3 vu3Var = (vu3) obj;
+        if (!Objects.equals(this.c, vu3Var.c) || !Objects.equals(this.d, vu3Var.d) || !Objects.equals(this.b, vu3Var.b) || !Arrays.equals(this.e, vu3Var.e)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = this.a;
+        if (i == 0) {
+            int hashCode2 = this.b.hashCode() * 31;
+            String str = this.c;
+            if (str == null) {
+                hashCode = 0;
+            } else {
+                hashCode = str.hashCode();
+            }
+            int hashCode3 = Arrays.hashCode(this.e) + du2.k((hashCode2 + hashCode) * 31, 31, this.d);
+            this.a = hashCode3;
+            return hashCode3;
+        }
+        return i;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        UUID uuid = this.b;
+        parcel.writeLong(uuid.getMostSignificantBits());
+        parcel.writeLong(uuid.getLeastSignificantBits());
+        parcel.writeString(this.c);
+        parcel.writeString(this.d);
+        parcel.writeByteArray(this.e);
+    }
+
+    public vu3(UUID uuid, String str, String str2, byte[] bArr) {
+        uuid.getClass();
+        this.b = uuid;
+        this.c = str;
+        str2.getClass();
+        this.d = sm7.n(str2);
+        this.e = bArr;
     }
 }

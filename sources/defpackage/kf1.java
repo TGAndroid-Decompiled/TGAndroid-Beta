@@ -1,88 +1,195 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-public abstract class kf1 {
-    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
+import java.util.ArrayList;
+public final class kf1 {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final StringBuilder c;
+    public int d;
+    public int e;
+    public int f;
+    public byte g;
+    public byte h;
 
-    public static String a(byte[] bArr) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if (bArr == 0) {
-            return null;
-        }
-        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
-        StringBuilder sb = new StringBuilder(length);
-        int i6 = 0;
-        while (true) {
-            int i7 = i6 / 8;
-            if (bArr.length <= i7) {
-                i3 = -1;
-            } else {
-                if (bArr.length - 1 == i7) {
-                    i = 0;
-                } else {
-                    i = bArr[i7 + 1];
-                }
-                int i8 = (i6 % 24) / 6;
-                if (i8 != 0) {
-                    if (i8 != 1) {
-                        if (i8 != 2) {
-                            if (i8 != 3) {
-                                i3 = 0;
-                            } else {
-                                i2 = bArr[i7];
-                            }
-                        } else {
-                            i4 = (bArr[i7] << 2) & 60;
-                            i5 = (i >> 6) & 3;
-                        }
-                    } else {
-                        i4 = (bArr[i7] << 4) & 48;
-                        i5 = (i >> 4) & 15;
-                    }
-                    i3 = i4 | i5;
-                } else {
-                    i2 = bArr[i7] >> 2;
-                }
-                i3 = i2 & 63;
-            }
-            if (i3 < 0) {
-                break;
-            }
-            sb.append((char) a[i3]);
-            i6 += 6;
-        }
-        for (int length2 = sb.length(); length2 < length; length2++) {
-            sb.append('=');
-        }
-        return sb.toString();
+    public kf1(int i, int i2) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        StringBuilder sb = new StringBuilder();
+        this.c = sb;
+        this.g = i;
+        arrayList.clear();
+        arrayList2.clear();
+        sb.setLength(0);
+        this.d = 15;
+        this.e = 0;
+        this.f = 0;
+        this.h = i2;
     }
 
-    public static int b() {
-        ClassLoader classLoader = kf1.class.getClassLoader();
-        Objects.requireNonNull(classLoader);
-        InputStream resourceAsStream = classLoader.getResourceAsStream("car-app-api.level");
-        if (resourceAsStream != null) {
-            try {
-                String readLine = new BufferedReader(new InputStreamReader(resourceAsStream)).readLine();
-                int parseInt = Integer.parseInt(readLine);
-                if (parseInt >= 1 && parseInt <= 7) {
-                    return parseInt;
+    public final void a(char c) {
+        StringBuilder sb = this.c;
+        if (sb.length() < 32) {
+            sb.append(c);
+        }
+    }
+
+    public final void b() {
+        StringBuilder sb = this.c;
+        int length = sb.length();
+        if (length > 0) {
+            sb.delete(length - 1, length);
+            ArrayList arrayList = this.a;
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                jf1 jf1Var = (jf1) arrayList.get(size);
+                int i = jf1Var.c;
+                if (i == length) {
+                    jf1Var.c = i - 1;
+                } else {
+                    return;
                 }
-                throw new IllegalStateException("Unrecognized Car API level: " + readLine);
-            } catch (IOException unused) {
-                dld.b("Unable to read Car API level file");
-                return 0;
             }
         }
-        dld.b("Car API level file car-app-api.level not found");
-        return 0;
+    }
+
+    public final j63 c(int i) {
+        float f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
+            spannableStringBuilder.append('\n');
+            i2++;
+        }
+        spannableStringBuilder.append((CharSequence) d());
+        if (spannableStringBuilder.length() == 0) {
+            return null;
+        }
+        int i3 = this.e + this.f;
+        int length = (32 - i3) - spannableStringBuilder.length();
+        int i4 = i3 - length;
+        int i5 = i;
+        if (i5 == Integer.MIN_VALUE) {
+            if (this.g == 2 && (Math.abs(i4) < 3 || length < 0)) {
+                i5 = 1;
+            } else if (this.g == 2 && i4 > 0) {
+                i5 = 2;
+            } else {
+                i5 = 0;
+            }
+        }
+        if (i5 != 1) {
+            if (i5 != 2) {
+                f = h50.B(i3, 32.0f, 0.8f, 0.1f);
+            } else {
+                f = h50.B(32 - length, 32.0f, 0.8f, 0.1f);
+            }
+        } else {
+            f = 0.5f;
+        }
+        int i6 = this.d;
+        if (i6 > 7) {
+            i6 -= 17;
+        } else if (this.g == 1) {
+            i6 -= this.h - 1;
+        }
+        return new j63(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, Integer.MIN_VALUE, f, i5, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
+    }
+
+    public final SpannableString d() {
+        int i;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
+        int length = spannableStringBuilder.length();
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        int i6 = -1;
+        int i7 = 0;
+        int i8 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i7 >= arrayList.size()) {
+                break;
+            }
+            jf1 jf1Var = (jf1) arrayList.get(i7);
+            boolean z2 = jf1Var.b;
+            int i9 = jf1Var.a;
+            if (i9 != 8) {
+                if (i9 == 7) {
+                    z = true;
+                } else {
+                    i6 = lf1.B[i9];
+                    z = false;
+                }
+            }
+            int i10 = jf1Var.c;
+            i7++;
+            if (i7 < arrayList.size()) {
+                i = ((jf1) arrayList.get(i7)).c;
+            } else {
+                i = length;
+            }
+            if (i10 != i) {
+                if (i3 != -1) {
+                    if (!z2) {
+                        i2 = 33;
+                        spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i10, 33);
+                        i3 = -1;
+                    } else {
+                        i2 = 33;
+                    }
+                } else {
+                    i2 = 33;
+                    if (z2) {
+                        i3 = i10;
+                    }
+                }
+                if (i4 != -1) {
+                    if (!z) {
+                        spannableStringBuilder.setSpan(new StyleSpan(2), i4, i10, i2);
+                        i4 = -1;
+                    }
+                } else if (z) {
+                    i4 = i10;
+                }
+                if (i6 != i5) {
+                    if (i5 != -1) {
+                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, i10, 33);
+                    }
+                    i5 = i6;
+                    i8 = i10;
+                }
+            }
+        }
+        if (i3 != -1 && i3 != length) {
+            spannableStringBuilder.setSpan(new UnderlineSpan(), i3, length, 33);
+        }
+        if (i4 != -1 && i4 != length) {
+            spannableStringBuilder.setSpan(new StyleSpan(2), i4, length, 33);
+        }
+        if (i8 != length && i5 != -1) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, length, 33);
+        }
+        return new SpannableString(spannableStringBuilder);
+    }
+
+    public final boolean e() {
+        if (this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0) {
+            return true;
+        }
+        return false;
     }
 }

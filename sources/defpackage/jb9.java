@@ -1,27 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-public final class jb9 extends geb {
-    public final byte F3;
-    public final kb9 G3;
+import android.media.Rating;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jb9 implements Parcelable {
+    public static final Parcelable.Creator<jb9> CREATOR = new r37((byte) 12);
+    public final int a;
+    public final float b;
+    public Rating c;
 
-    public jb9(kb9 kb9Var, Context context, int i, long j, krd krdVar, byte b) {
-        super(context, i, j, krdVar, null);
-        this.F3 = b;
-        this.G3 = kb9Var;
+    public jb9(int i, float f) {
+        this.a = i;
+        this.b = f;
+    }
+
+    public static jb9 c(float f) {
+        if (f >= 0.0f && f <= 100.0f) {
+            return new jb9(6, f);
+        }
+        cdg.d("Rating", "Invalid percentage-based rating value");
+        return null;
+    }
+
+    public static jb9 d(float f, int i) {
+        float f2;
+        if (i != 3) {
+            if (i != 4) {
+                if (i != 5) {
+                    cdg.d("Rating", "Invalid rating style (" + i + ") for a star rating");
+                    return null;
+                }
+                f2 = 5.0f;
+            } else {
+                f2 = 4.0f;
+            }
+        } else {
+            f2 = 3.0f;
+        }
+        if (f >= 0.0f && f <= f2) {
+            return new jb9(i, f);
+        }
+        cdg.d("Rating", "Trying to set out of range star-based rating");
+        return null;
+    }
+
+    public final float a() {
+        int i = this.a;
+        if ((i == 3 || i == 4 || i == 5) && b()) {
+            return this.b;
+        }
+        return -1.0f;
+    }
+
+    public final boolean b() {
+        if (this.b >= 0.0f) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final x51 j() {
-        byte b = this.F3;
-        kb9 kb9Var = this.G3;
-        switch (b) {
-            case 0:
-                return x51.b0(kb9Var.a.a);
-            case 1:
-                return x51.b0(kb9Var.a.a);
-            default:
-                return x51.b0(kb9Var.a.a);
+    public final int describeContents() {
+        return this.a;
+    }
+
+    public final String toString() {
+        String valueOf;
+        StringBuilder sb = new StringBuilder("Rating:style=");
+        sb.append(this.a);
+        sb.append(" rating=");
+        float f = this.b;
+        if (f < 0.0f) {
+            valueOf = "unrated";
+        } else {
+            valueOf = String.valueOf(f);
         }
+        sb.append(valueOf);
+        return sb.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeFloat(this.b);
     }
 }

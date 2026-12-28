@@ -1,69 +1,10 @@
 package defpackage;
+public final class wf4 {
+    public final long a;
+    public final long b;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-public final class wf4 implements TextWatcher {
-    public boolean a;
-    public final int b;
-    public final uf4 c;
-    public final TextView[] d;
-    public final c3c e;
-
-    public wf4(int i, uf4 uf4Var, TextView[] textViewArr, c3c c3cVar) {
-        this.b = i;
-        this.c = uf4Var;
-        this.d = textViewArr;
-        this.e = c3cVar;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        int i2;
-        if (!this.a) {
-            int length = editable.length();
-            boolean z = true;
-            int i3 = this.b;
-            if (length > i3) {
-                this.a = true;
-                editable.delete(i3, editable.length());
-                uf4 uf4Var = this.c;
-                an.E3(uf4Var);
-                try {
-                    uf4Var.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                this.a = false;
-            }
-            TextView[] textViewArr = this.d;
-            if (textViewArr[0] != null) {
-                if (editable.length() <= 0 && this.e != null) {
-                    z = false;
-                }
-                TextView textView = textViewArr[0];
-                if (z) {
-                    i = 2131751277;
-                } else {
-                    i = 2131745885;
-                }
-                textView.setText(qo6.M0(i, null));
-                TextView textView2 = textViewArr[0];
-                if (z) {
-                    i2 = ord.B5;
-                } else {
-                    i2 = ord.k7;
-                }
-                textView2.setTextColor(ord.v0(null, i2, false));
-            }
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public wf4(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

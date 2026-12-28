@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class ldh {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
-            }
-            yaf.i(qz6.n("null value in entry: ", obj.toString(), "=null"));
-            return;
+public final class ldh implements mz7 {
+    public static final ldh a = new Object();
+
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        yaf.i("null key in entry: null=".concat(String.valueOf(obj2)));
+        throw new ClassCastException();
     }
 }

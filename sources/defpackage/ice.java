@@ -1,53 +1,47 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class ice extends MetricAffectingSpan {
-    public Typeface a;
-    public int b;
-    public int c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ice extends TLMethod {
+    public String app_request_id;
+    public byte[] challenge_answer;
+    public boolean declined;
+    private int flags;
+    public int msg_id;
+    public long session_id;
 
-    public ice() {
-        Typeface typeface = Typeface.DEFAULT;
-        this.c = -1;
-        this.a = typeface;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.c;
-        if (i >= 0) {
-            this.b = ord.v0(null, i, false);
-        }
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
-        }
-        int i2 = this.b;
-        if (i2 != 0) {
-            textPaint.setColor(i2);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
+    public final String getName() {
+        return "wallet.tonConnectClaimRequest";
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1723169601);
+        int flag = TLObject.setFlag(this.flags, 2, this.declined);
+        this.flags = flag;
+        if (this.challenge_answer != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    public ice(Typeface typeface) {
-        this.c = -1;
-        this.a = typeface;
-    }
-
-    public ice(Typeface typeface, int i) {
-        this.c = -1;
-        this.a = typeface;
-        this.b = i;
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeString(this.app_request_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.challenge_answer);
+        }
     }
 }

@@ -1,23 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class fdc extends x9c {
-    public i7c quick_reply;
-
+public final class fdc extends ibc {
     @Override
     public final String getName() {
-        return "updateNewQuickReply";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.quick_reply = i7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        return "messageActionNoPaidMessagesTokenUsed";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-180508905);
-        this.quick_reply.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1043140154);
     }
 }

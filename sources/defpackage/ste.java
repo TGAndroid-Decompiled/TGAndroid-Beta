@@ -1,4 +1,6 @@
 package defpackage;
-public interface ste {
-    void c(tte tteVar);
+public final class ste {
+    public int a;
+    public int b;
+    public int c;
 }

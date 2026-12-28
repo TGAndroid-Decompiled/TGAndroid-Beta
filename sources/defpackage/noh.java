@@ -1,44 +1,86 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class noh extends c4 {
-    public static final Parcelable.Creator<noh> CREATOR = new qrh((byte) 1);
-    public int a;
-    public int b;
-    public int c;
-    public long d;
-    public int e;
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.ServiceConfigurationError;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class noh {
+    public static final Logger a = Logger.getLogger(mlh.class.getName());
+    public static final String b = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
 
-    public static noh b(t63 t63Var) {
-        ?? obj = new Object();
-        jf0 jf0Var = (jf0) t63Var.b;
-        obj.a = jf0Var.a;
-        obj.b = jf0Var.b;
-        obj.e = jf0Var.c;
-        obj.c = 0;
-        obj.d = 0L;
-        return obj;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        int i2 = this.a;
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        long j = this.d;
-        g6h.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        int i5 = this.e;
-        g6h.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        g6h.s(parcel, r);
+    public static smh a() {
+        String str;
+        String str2;
+        ClassLoader classLoader = noh.class.getClassLoader();
+        if (!smh.class.equals(smh.class)) {
+            if (!smh.class.getPackage().equals(noh.class.getPackage())) {
+                ji6.l(smh.class.getName());
+                return null;
+            }
+            str = smh.class.getPackage().getName() + ".BlazeGenerated" + smh.class.getSimpleName() + "Loader";
+        } else {
+            str = b;
+        }
+        try {
+            try {
+                try {
+                    du2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    throw null;
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                } catch (InstantiationException e2) {
+                    throw new IllegalStateException(e2);
+                }
+            } catch (NoSuchMethodException e3) {
+                throw new IllegalStateException(e3);
+            } catch (InvocationTargetException e4) {
+                throw new IllegalStateException(e4);
+            }
+        } catch (ClassNotFoundException unused) {
+            try {
+                ArrayList arrayList = new ArrayList();
+                for (Object obj : Arrays.asList(new noh[0])) {
+                    try {
+                        if (obj == null) {
+                            throw null;
+                        }
+                        throw new ClassCastException();
+                        break;
+                    } catch (ServiceConfigurationError e5) {
+                        Level level = Level.SEVERE;
+                        String simpleName = smh.class.getSimpleName();
+                        if (simpleName.length() != 0) {
+                            str2 = "Unable to load ".concat(simpleName);
+                        } else {
+                            str2 = new String("Unable to load ");
+                        }
+                        a.logp(level, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", str2, (Throwable) e5);
+                    }
+                }
+                if (arrayList.size() == 1) {
+                    return (smh) arrayList.get(0);
+                }
+                if (arrayList.size() == 0) {
+                    return null;
+                }
+                try {
+                    return (smh) smh.class.getMethod("combine", Collection.class).invoke(null, arrayList);
+                } catch (IllegalAccessException e6) {
+                    t6a.q(e6);
+                    return null;
+                } catch (NoSuchMethodException e7) {
+                    t6a.q(e7);
+                    return null;
+                } catch (InvocationTargetException e8) {
+                    t6a.q(e8);
+                    return null;
+                }
+            } catch (Throwable th) {
+                throw new ServiceConfigurationError(th.getMessage(), th);
+            }
+        }
     }
 }

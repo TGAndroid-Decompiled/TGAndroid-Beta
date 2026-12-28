@@ -1,14 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class dkc extends bkc {
-    @Override
-    public final String getName() {
-        return "help.countriesListNotModified";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1815339214);
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class dkc extends TLObject {
+    public static final int a = 0;
+    public long amount;
+    public String bot_url;
+    public boolean can_purchase_upgrade;
+    public String currency;
+    public boolean current;
+    public int months;
+    public String store_product;
+    public String transaction;
 }

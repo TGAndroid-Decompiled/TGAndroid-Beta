@@ -1,12 +1,10 @@
 package defpackage;
+public final class k90 implements mz7 {
+    public static final k90 a = new Object();
+    public static final kf4 b = new kf4("messagingClientEvent", h50.o(h50.n(e59.class, new hz(1))));
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
-public final class k90 extends s81 {
-    public final long e;
-
-    public k90(File file) {
-        super(file);
-        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        ((nz7) obj2).a(b, ((dm7) obj).a);
     }
 }

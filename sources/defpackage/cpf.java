@@ -1,118 +1,25 @@
 package defpackage;
+public final class cpf implements fw3 {
+    public final byte a;
+    public final hpf b;
 
-import java.io.Serializable;
-import java.util.Iterator;
-public final class cpf implements Serializable, Iterable {
-    public static final cpf c = new cpf(dvf.b);
-    public static final pof d;
-    public int a = 0;
-    public final byte[] b;
-
-    static {
-        ?? r0;
-        if (kmf.a()) {
-            r0 = new Object();
-        } else {
-            r0 = new Object();
-        }
-        d = r0;
-    }
-
-    public cpf(byte[] bArr) {
-        this.b = bArr;
-    }
-
-    public static cpf g(int i, int i2, byte[] bArr) {
-        return new cpf(d.c(i, i2, bArr));
-    }
-
-    public final int c() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if ((obj instanceof cpf) && size() == ((cpf) obj).size()) {
-                if (size() != 0) {
-                    if (obj instanceof cpf) {
-                        cpf cpfVar = (cpf) obj;
-                        int i = this.a;
-                        int i2 = cpfVar.a;
-                        if (i == 0 || i2 == 0 || i == i2) {
-                            int size = size();
-                            if (size <= cpfVar.size()) {
-                                if (size <= cpfVar.size()) {
-                                    byte[] bArr = cpfVar.b;
-                                    int c2 = c() + size;
-                                    int c3 = c();
-                                    int c4 = cpfVar.c();
-                                    while (c3 < c2) {
-                                        if (this.b[c3] != bArr[c4]) {
-                                            return false;
-                                        }
-                                        c3++;
-                                        c4++;
-                                    }
-                                    return true;
-                                }
-                                int size2 = cpfVar.size();
-                                StringBuilder sb = new StringBuilder(59);
-                                sb.append("Ran off end of other: 0, ");
-                                sb.append(size);
-                                sb.append(", ");
-                                sb.append(size2);
-                                throw new IllegalArgumentException(sb.toString());
-                            }
-                            int size3 = size();
-                            StringBuilder sb2 = new StringBuilder(40);
-                            sb2.append("Length too large: ");
-                            sb2.append(size);
-                            sb2.append(size3);
-                            throw new IllegalArgumentException(sb2.toString());
-                        }
-                        return false;
-                    }
-                    return obj.equals(this);
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final byte h(int i) {
-        return this.b[i];
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i == 0) {
-            int size = size();
-            int c2 = c();
-            int i2 = size;
-            for (int i3 = c2; i3 < c2 + size; i3++) {
-                i2 = (i2 * 31) + this.b[i3];
-            }
-            if (i2 == 0) {
-                i2 = 1;
-            }
-            this.a = i2;
-            return i2;
-        }
-        return i;
+    public cpf(hpf hpfVar, byte b) {
+        this.a = b;
+        this.b = hpfVar;
     }
 
     @Override
-    public final Iterator iterator() {
-        return new h81(this);
-    }
-
-    public final int size() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
+    public final void a(xxa xxaVar, float f, float f2) {
+        byte b = this.a;
+        hpf hpfVar = this.b;
+        switch (b) {
+            case 0:
+                hpfVar.c.setScaleX(f);
+                hpfVar.c.setScaleY(f);
+                return;
+            default:
+                hpfVar.T = f2;
+                return;
+        }
     }
 }

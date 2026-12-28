@@ -1,12 +1,5 @@
 package defpackage;
-public abstract class eih {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
-    }
+
+import java.util.RandomAccess;
+public abstract class eih extends pgh implements ayh, RandomAccess {
 }

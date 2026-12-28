@@ -1,70 +1,62 @@
 package defpackage;
+public final class ex9 implements Runnable {
+    public final byte a;
+    public final p77 b;
+    public final Exception c;
 
-import android.os.SystemClock;
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class ex9 implements TextWatcher {
-    public final ix9 a;
-
-    public ex9(ix9 ix9Var) {
-        this.a = ix9Var;
+    public ex9(p77 p77Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = p77Var;
+        this.c = exc;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        Editable editable2;
-        ix9 ix9Var = this.a;
-        if (!ix9Var.m2 && ix9Var.i2 != null) {
-            if (ix9Var.u2 && editable.length() > 0) {
-                editable2 = editable;
-                r3a.o(editable2, 0, editable.length(), 1, true, ix9Var.B2);
-            } else {
-                editable2 = editable;
-            }
-            if (!ix9Var.r2 && !ix9Var.n2 && !ix9Var.o2) {
-                ix9Var.m2 = true;
-                boolean z = false;
-                for (int length = editable2.length() - 1; length >= 0; length--) {
-                    if (editable2.charAt(length) == '\n') {
-                        editable2.delete(length, length + 1);
-                        z = true;
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        p77 p77Var = this.b;
+        switch (b) {
+            case 0:
+                ox9 ox9Var = (ox9) p77Var.b;
+                rv9 rv9Var = ox9Var.o;
+                int i = ox9Var.l0;
+                if (i == 3) {
+                    rv9Var.a("recording segment failed", exc);
+                    ox9Var.i0 = true;
+                    ox9Var.x();
+                    return;
+                } else if (i == 2 && ox9Var.N > 0) {
+                    rv9Var.a("resumed segment failed to start", exc);
+                    ox9Var.i0 = true;
+                    ox9Var.I = false;
+                    ox9Var.F(4);
+                    boolean b0 = ox9Var.l.b0();
+                    ox9Var.J = b0;
+                    if (!b0) {
+                        ox9Var.f();
+                        return;
                     }
-                }
-                ix9Var.m2 = false;
-                hx9 hx9Var = ix9Var.i2;
-                if (z) {
-                    hx9Var.I1(ix9Var);
+                    return;
+                } else if (i == 4 && ox9Var.i0) {
+                    rv9Var.a("error while the failed segment stops", exc);
                     return;
                 } else {
-                    hx9Var.z1(editable2);
+                    ox9Var.l(exc);
                     return;
                 }
-            }
-            ix9Var.i2.z1(editable2);
+            default:
+                ox9 ox9Var2 = (ox9) p77Var.b;
+                ox9Var2.o.a("recording segment interrupted in state=".concat(g59.B(ox9Var2.l0)), exc);
+                int i2 = ox9Var2.l0;
+                if (i2 == 3) {
+                    ox9Var2.x();
+                    return;
+                } else if (i2 == 2) {
+                    ox9Var2.I = true;
+                    return;
+                } else {
+                    return;
+                }
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        hx9 hx9Var;
-        ix9 ix9Var = this.a;
-        if (!ix9Var.m2 && (hx9Var = ix9Var.i2) != null) {
-            hx9Var.v(i2, i3);
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ix9 ix9Var = this.a;
-        if (i2 > 0 && i3 == 0) {
-            ix9Var.C2 = SystemClock.uptimeMillis();
-        }
-        boolean z = true;
-        ix9Var.z2 = true;
-        ix9Var.O();
-        if (ix9Var.length() != 0) {
-            z = false;
-        }
-        ix9Var.setLongClickable(z);
     }
 }

@@ -1,6 +1,8 @@
 package defpackage;
-public interface rwa {
-    boolean s0();
 
-    void z();
+import android.view.ViewGroup;
+public abstract class rwa {
+    public abstract void a(ViewGroup viewGroup);
+
+    public abstract void b();
 }

@@ -1,59 +1,66 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class zl2 implements aha {
-    public final int a;
-    public final int[] b;
-    public final long[] c;
-    public final long[] d;
-    public final long[] e;
-    public final long f;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import java.lang.reflect.Array;
+public class zl2 extends SpannableString {
+    public static final int b = 0;
+    public volatile boolean a;
 
-    public zl2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
-        this.b = iArr;
-        this.c = jArr;
-        this.d = jArr2;
-        this.e = jArr3;
-        int length = iArr.length;
-        this.a = length;
-        if (length > 0) {
-            int i = length - 1;
-            this.f = jArr2[i] + jArr3[i];
-            return;
+    public zl2(CharSequence charSequence) {
+        super(charSequence);
+        this.a = false;
+    }
+
+    public final int a(CharacterStyle characterStyle) {
+        return super.getSpanEnd(characterStyle);
+    }
+
+    public final int b(CharacterStyle characterStyle) {
+        return super.getSpanStart(characterStyle);
+    }
+
+    public final Object[] c(int i, int i2, Class cls) {
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public int getSpanEnd(Object obj) {
+        if (!this.a) {
+            return -1;
         }
-        this.f = 0L;
+        return super.getSpanEnd(obj);
     }
 
     @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final zga e(long j) {
-        long[] jArr = this.e;
-        int f = ghe.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.c;
-        cha chaVar = new cha(j2, jArr2[f]);
-        if (j2 < j && f != this.a - 1) {
-            int i = f + 1;
-            return new zga(chaVar, new cha(jArr[i], jArr2[i]));
+    public int getSpanFlags(Object obj) {
+        if (!this.a) {
+            return 0;
         }
-        return new zga(chaVar, chaVar);
+        return super.getSpanFlags(obj);
     }
 
     @Override
-    public final long h() {
-        return this.f;
+    public int getSpanStart(Object obj) {
+        if (!this.a) {
+            return -1;
+        }
+        return super.getSpanStart(obj);
     }
 
-    public final String toString() {
-        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
+    @Override
+    public Object[] getSpans(int i, int i2, Class cls) {
+        if (!this.a) {
+            return (Object[]) Array.newInstance(cls, 0);
+        }
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public int nextSpanTransition(int i, int i2, Class cls) {
+        if (!this.a) {
+            return i2;
+        }
+        return super.nextSpanTransition(i, i2, cls);
     }
 }

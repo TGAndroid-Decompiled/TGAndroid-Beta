@@ -1,10 +1,23 @@
 package defpackage;
+public abstract class dob extends vy2 implements ux4 {
+    private final int arity;
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class dob extends AlertDialog$Builder {
-    public ArrayList c;
-    public boolean d;
-    public e e;
+    public dob(int i, uy2 uy2Var) {
+        super(uy2Var);
+        this.arity = i;
+    }
+
+    @Override
+    public int getArity() {
+        return this.arity;
+    }
+
+    @Override
+    public String toString() {
+        if (getCompletion() == null) {
+            xg9.a.getClass();
+            return yg9.a(this);
+        }
+        return super.toString();
+    }
 }

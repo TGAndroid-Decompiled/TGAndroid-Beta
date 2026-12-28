@@ -1,6 +1,5 @@
 package org.telegram.tgnet.tl;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
@@ -8,55 +7,11 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 public class TL_ephemeral {
 
-    public static abstract class EphemeralMessage extends TLObject {
-        public int anchor_msg_id;
-        public long chat_instance;
-        public int date;
-        public ArrayList<TLRPC.MessageEntity> entities;
-        public int flags;
-        public TLRPC.Peer from_id;
-        public int id;
-        public boolean invert_media;
-        public TLRPC.MessageMedia media;
-        public String message;
-        public boolean noforwards;
-        public boolean out;
-        public TLRPC.Peer peer_id;
-        public long receiver_id;
-        public TLRPC.ReplyMarkup reply_markup;
-        public TLRPC.MessageReplyHeader reply_to;
-        public r7c rich_message;
-        public int top_msg_id;
-        public boolean transcribed;
-        public ArrayList<TLRPC.TL_transcriptionTimestamp> transcription_timestamps;
-        public long via_bot_id;
-        public boolean welcome;
-
-        public static EphemeralMessage TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (EphemeralMessage) TLObject.TLdeserialize(EphemeralMessage.class, fromConstructor(i), inputSerializedData, i, z);
-        }
-
-        private static EphemeralMessage fromConstructor(int i) {
-            switch (i) {
-                case -1896618863:
-                    return new TL_ephemeralMessage_layer229_old();
-                case -641278950:
-                    return new TL_ephemeralMessage_layer228();
-                case -584597783:
-                    return new TL_ephemeralMessage_layer239();
-                case -73705384:
-                    return new TL_ephemeralMessage();
-                default:
-                    return null;
-            }
-        }
-    }
-
-    public static class TL_editMessage extends a5d {
+    public static class TL_editMessage extends cxd {
         public static final int constructor = 582672693;
         public int flags;
         public boolean invert_media;
-        public TLRPC.InputUser receiver_id;
+        public b9c receiver_id;
         public boolean welcome;
 
         @Override
@@ -155,253 +110,7 @@ public class TL_ephemeral {
         }
     }
 
-    public static class TL_ephemeralMessage extends EphemeralMessage {
-        public static final int constructor = -73705384;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.out = TLObject.hasFlag(readInt32, 1);
-            this.welcome = TLObject.hasFlag(this.flags, 32);
-            this.invert_media = TLObject.hasFlag(this.flags, 128);
-            this.noforwards = TLObject.hasFlag(this.flags, 4096);
-            this.transcribed = TLObject.hasFlag(this.flags, 8192);
-            this.id = inputSerializedData.readInt32(z);
-            this.from_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            if (TLObject.hasFlag(this.flags, 512)) {
-                this.peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            this.receiver_id = inputSerializedData.readInt64(z);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.top_msg_id = inputSerializedData.readInt32(z);
-            }
-            this.date = inputSerializedData.readInt32(z);
-            this.message = inputSerializedData.readString(z);
-            if (TLObject.hasFlag(this.flags, 16384)) {
-                this.transcription_timestamps = Vector.deserialize(inputSerializedData, new akd((byte) 6), z);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new gc7((byte) 28), z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.rich_message = r7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                this.chat_instance = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 2048)) {
-                this.anchor_msg_id = inputSerializedData.readInt32(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            boolean z2;
-            boolean z3;
-            boolean z4;
-            boolean z5;
-            boolean z6;
-            outputSerializedData.writeInt32(-73705384);
-            boolean z7 = true;
-            int flag = TLObject.setFlag(this.flags, 1, this.out);
-            this.flags = flag;
-            if (this.entities != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 4, z);
-            this.flags = flag2;
-            if (this.media != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            int flag3 = TLObject.setFlag(flag2, 8, z2);
-            this.flags = flag3;
-            if (this.reply_markup != null) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            int flag4 = TLObject.setFlag(flag3, 16, z3);
-            this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 32, this.welcome);
-            this.flags = flag5;
-            if (this.reply_to != null) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            int flag6 = TLObject.setFlag(flag5, 64, z4);
-            this.flags = flag6;
-            int flag7 = TLObject.setFlag(flag6, 128, this.invert_media);
-            this.flags = flag7;
-            if (this.rich_message != null) {
-                z5 = true;
-            } else {
-                z5 = false;
-            }
-            int flag8 = TLObject.setFlag(flag7, 256, z5);
-            this.flags = flag8;
-            if (this.peer_id != null) {
-                z6 = true;
-            } else {
-                z6 = false;
-            }
-            int flag9 = TLObject.setFlag(flag8, 512, z6);
-            this.flags = flag9;
-            int flag10 = TLObject.setFlag(flag9, 4096, this.noforwards);
-            this.flags = flag10;
-            int flag11 = TLObject.setFlag(flag10, 8192, this.transcribed);
-            this.flags = flag11;
-            if (this.transcription_timestamps == null) {
-                z7 = false;
-            }
-            int flag12 = TLObject.setFlag(flag11, 16384, z7);
-            this.flags = flag12;
-            outputSerializedData.writeInt32(flag12);
-            outputSerializedData.writeInt32(this.id);
-            this.from_id.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 512)) {
-                this.peer_id.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeInt64(this.receiver_id);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            outputSerializedData.writeInt32(this.date);
-            outputSerializedData.writeString(this.message);
-            if (TLObject.hasFlag(this.flags, 16384)) {
-                Vector.serialize(outputSerializedData, this.transcription_timestamps);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.rich_message.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                outputSerializedData.writeInt64(this.chat_instance);
-            }
-            if (TLObject.hasFlag(this.flags, 2048)) {
-                outputSerializedData.writeInt32(this.anchor_msg_id);
-            }
-        }
-    }
-
-    public static class TL_ephemeralMessage_layer228 extends TL_ephemeralMessage {
-        public static final int constructor = -641278950;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.out = TLObject.hasFlag(readInt32, 1);
-            this.id = inputSerializedData.readInt32(z);
-            this.from_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.receiver_id = inputSerializedData.readInt64(z);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.top_msg_id = inputSerializedData.readInt32(z);
-            }
-            this.date = inputSerializedData.readInt32(z);
-            this.message = inputSerializedData.readString(z);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new gc7((byte) 28), z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            boolean z2;
-            boolean z3;
-            outputSerializedData.writeInt32(-641278950);
-            boolean z4 = true;
-            int flag = TLObject.setFlag(this.flags, 1, this.out);
-            this.flags = flag;
-            if (this.entities != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 4, z);
-            this.flags = flag2;
-            if (this.media != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            int flag3 = TLObject.setFlag(flag2, 8, z2);
-            this.flags = flag3;
-            if (this.reply_markup != null) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            int flag4 = TLObject.setFlag(flag3, 16, z3);
-            this.flags = flag4;
-            if (this.reply_to == null) {
-                z4 = false;
-            }
-            int flag5 = TLObject.setFlag(flag4, 64, z4);
-            this.flags = flag5;
-            outputSerializedData.writeInt32(flag5);
-            outputSerializedData.writeInt32(this.id);
-            this.from_id.serializeToStream(outputSerializedData);
-            this.peer_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.receiver_id);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            outputSerializedData.writeInt32(this.date);
-            outputSerializedData.writeString(this.message);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_ephemeralMessage_layer229_old extends TL_ephemeralMessage {
+    public static class TL_ephemeralMessage_layer229_old extends uzb {
         public static final int constructor = -1896618863;
 
         @Override
@@ -412,8 +121,8 @@ public class TL_ephemeral {
             this.welcome = TLObject.hasFlag(this.flags, 32);
             this.invert_media = TLObject.hasFlag(this.flags, 128);
             this.id = inputSerializedData.readInt32(z);
-            this.from_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.receiver_id = inputSerializedData.readInt64(z);
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.top_msg_id = inputSerializedData.readInt32(z);
@@ -421,7 +130,7 @@ public class TL_ephemeral {
             this.date = inputSerializedData.readInt32(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new gc7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -433,7 +142,7 @@ public class TL_ephemeral {
                 this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
-                this.rich_message = r7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.rich_message = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 
@@ -508,144 +217,6 @@ public class TL_ephemeral {
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.rich_message.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_ephemeralMessage_layer239 extends TL_ephemeralMessage {
-        public static final int constructor = -584597783;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z) & (-24577);
-            this.flags = readInt32;
-            this.out = TLObject.hasFlag(readInt32, 1);
-            this.welcome = TLObject.hasFlag(this.flags, 32);
-            this.invert_media = TLObject.hasFlag(this.flags, 128);
-            this.noforwards = TLObject.hasFlag(this.flags, 4096);
-            this.id = inputSerializedData.readInt32(z);
-            this.from_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            if (TLObject.hasFlag(this.flags, 512)) {
-                this.peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            this.receiver_id = inputSerializedData.readInt64(z);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.top_msg_id = inputSerializedData.readInt32(z);
-            }
-            this.date = inputSerializedData.readInt32(z);
-            this.message = inputSerializedData.readString(z);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new gc7((byte) 28), z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.rich_message = r7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                this.chat_instance = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 2048)) {
-                this.anchor_msg_id = inputSerializedData.readInt32(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            boolean z2;
-            boolean z3;
-            boolean z4;
-            boolean z5;
-            outputSerializedData.writeInt32(-584597783);
-            boolean z6 = true;
-            int flag = TLObject.setFlag(this.flags, 1, this.out);
-            this.flags = flag;
-            if (this.entities != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 4, z);
-            this.flags = flag2;
-            if (this.media != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            int flag3 = TLObject.setFlag(flag2, 8, z2);
-            this.flags = flag3;
-            if (this.reply_markup != null) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            int flag4 = TLObject.setFlag(flag3, 16, z3);
-            this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 32, this.welcome);
-            this.flags = flag5;
-            if (this.reply_to != null) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            int flag6 = TLObject.setFlag(flag5, 64, z4);
-            this.flags = flag6;
-            int flag7 = TLObject.setFlag(flag6, 128, this.invert_media);
-            this.flags = flag7;
-            if (this.rich_message != null) {
-                z5 = true;
-            } else {
-                z5 = false;
-            }
-            int flag8 = TLObject.setFlag(flag7, 256, z5);
-            this.flags = flag8;
-            if (this.peer_id == null) {
-                z6 = false;
-            }
-            int flag9 = TLObject.setFlag(flag8, 512, z6);
-            this.flags = flag9;
-            int flag10 = TLObject.setFlag(flag9, 4096, this.noforwards) & (-24577);
-            this.flags = flag10;
-            outputSerializedData.writeInt32(flag10);
-            outputSerializedData.writeInt32(this.id);
-            this.from_id.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 512)) {
-                this.peer_id.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeInt64(this.receiver_id);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            outputSerializedData.writeInt32(this.date);
-            outputSerializedData.writeString(this.message);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.media.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_markup.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.rich_message.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                outputSerializedData.writeInt64(this.chat_instance);
-            }
-            if (TLObject.hasFlag(this.flags, 2048)) {
-                outputSerializedData.writeInt32(this.anchor_msg_id);
             }
         }
     }

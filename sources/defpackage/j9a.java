@@ -1,12 +1,24 @@
 package defpackage;
-public final class j9a extends u07 {
-    @Override
-    public final boolean V0(g07 g07Var) {
-        return false;
+public final class j9a implements Runnable {
+    public final byte a;
+    public final p00 b;
+
+    public j9a(p00 p00Var, byte b) {
+        this.a = b;
+        this.b = p00Var;
     }
 
     @Override
-    public final boolean W0(g07 g07Var) {
-        return false;
+    public final void run() {
+        byte b = this.a;
+        p00 p00Var = this.b;
+        switch (b) {
+            case 0:
+                nm.J3(((n8a) p00Var.j2).h);
+                return;
+            default:
+                p00Var.requestFocus();
+                return;
+        }
     }
 }

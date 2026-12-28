@@ -1,27 +1,28 @@
 package defpackage;
-public final class rxb extends IllegalStateException {
-    public final byte a;
-    public final int b;
 
-    public rxb(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rxb.<init>(int, int):void");
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public class rxb extends TLObject {
+    public static final int a = 0;
+    public boolean mutual;
+    public long user_id;
+
+    @Override
+    public final String getName() {
+        return "contact";
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && rxb.class == obj.getClass()) {
-                rxb rxbVar = (rxb) obj;
-                if (this.a == rxbVar.a && this.b == rxbVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.mutual = inputSerializedData.readBool(z);
     }
 
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(341499403);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeBool(this.mutual);
     }
 }

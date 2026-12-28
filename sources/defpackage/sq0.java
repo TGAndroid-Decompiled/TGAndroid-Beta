@@ -1,64 +1,80 @@
 package defpackage;
 
-import org.telegram.ui.ProfileActivity;
-public final class sq0 implements Runnable {
-    public final byte a;
-    public final rx1 b;
-    public final long c;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class sq0 {
+    public final Runnable a;
+    public boolean b;
+    public float c;
+    public int d;
+    public float e;
+    public int f;
+    public int g;
+    public qfe h;
+    public TL_keyboard.KeyboardInlineButton i;
+    public es0 j;
+    public cs0 k;
+    public boolean l;
+    public boolean m;
+    private final Path n = new Path();
+    public final Paint o = new Paint(1);
+    public final RectF p = new RectF();
+    public final float[] q = new float[8];
+    public qh6 r;
+    public wu9 s;
+    public Drawable t;
+    public cn u;
+    public boolean v;
+    public float w;
+    public ValueAnimator x;
 
-    public sq0(long j, rx1 rx1Var) {
-        this.a = (byte) 7;
-        this.c = j;
-        this.b = rx1Var;
+    public sq0(Runnable runnable) {
+        this.a = runnable;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        rx1 rx1Var = this.b;
-        long j = this.c;
-        switch (b) {
-            case 0:
-                x51.b0(rx1Var).I(2131624238, qo6.M0(2131744545, null), an.X2(qo6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
-                return;
-            case 1:
-                rx1Var.getMessagesController().j3(0, j, true);
-                return;
-            case 2:
-                rx1Var.j6.put(j, 0);
-                m5e m5eVar = rx1Var.k2;
-                if (m5eVar != null) {
-                    m5eVar.setAllTopicsHidden(false);
-                }
-                if (j == rx1Var.w4) {
-                    rx1Var.H0.J(false);
-                    return;
-                }
-                return;
-            case 3:
-                rx1 rx1Var2 = this.b;
-                q51 v = x51.v(rx1Var2.getParentActivity(), rx1Var2, null, 1, this.c, 1, rx1Var2.getThemedColor(ord.oj), rx1Var2.getThemedColor(ord.qj), 5000, true, null);
-                v.k = true;
-                v.k(true);
-                return;
-            case 4:
-                rx1Var.presentFragment(rx1.ra(j));
-                return;
-            case 5:
-                rx1Var.presentFragment(ProfileActivity.m3(j));
-                return;
-            case 6:
-                rx1Var.r9(j);
-                return;
-            default:
-                rx1Var.presentFragment(new ProfileActivity(qz6.j(j, "user_id"), null));
-                return;
+    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.wie r23, defpackage.dha r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sq0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, wie, dha):boolean");
+    }
+
+    public final float b() {
+        if (this.v) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / nm.r) / 100.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                this.a.run();
+            }
         }
+        return rh4.z(1.0f, this.w, 0.04f, 0.96f);
     }
 
-    public sq0(rx1 rx1Var, long j, byte b) {
-        this.a = b;
-        this.b = rx1Var;
-        this.c = j;
+    public final void c(boolean z) {
+        ValueAnimator valueAnimator;
+        if (this.v != z) {
+            this.v = z;
+            this.a.run();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (!z) {
+                float f = this.w;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.x = ofFloat;
+                    ofFloat.addUpdateListener(new f0(this, (byte) 18));
+                    this.x.addListener(new g0(this, (byte) 25));
+                    h50.p(2.0f, this.x);
+                    this.x.setDuration(350L);
+                    this.x.start();
+                }
+            }
+        }
     }
 }

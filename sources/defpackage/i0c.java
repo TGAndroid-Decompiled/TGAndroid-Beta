@@ -1,15 +1,14 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class i0c {
-    public final HashMap a = new HashMap();
+import org.telegram.tgnet.OutputSerializedData;
+public final class i0c extends h0c {
+    @Override
+    public final String getName() {
+        return "feedItemInterestCategories";
+    }
 
-    public i0c(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
-            }
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1810307195);
     }
 }

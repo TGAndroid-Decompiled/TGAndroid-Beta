@@ -1,38 +1,39 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class eu7 extends zx5 {
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
+public final class eu7 implements Runnable {
+    public final byte a;
+    public final gu7 b;
+    public final long c;
 
-    public eu7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        super("MLLT");
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
+    public eu7(gu7 gu7Var, long j, byte b) {
+        this.a = b;
+        this.b = gu7Var;
+        this.c = j;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && eu7.class == obj.getClass()) {
-                eu7 eu7Var = (eu7) obj;
-                if (this.b == eu7Var.b && this.c == eu7Var.c && this.d == eu7Var.d && Arrays.equals(this.e, eu7Var.e) && Arrays.equals(this.f, eu7Var.f)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        gu7 gu7Var = this.b;
+        switch (b) {
+            case 0:
+                gu7Var.a.presentFragment(yv1.ra(j));
+                return;
+            case 1:
+                gu7Var.a.presentFragment(ProfileActivity.m3(j));
+                return;
+            default:
+                st7 st7Var = gu7Var.a;
+                Activity parentActivity = st7Var.getParentActivity();
+                int i = aje.oj;
+                wie wieVar = gu7Var.b;
+                n41 v = u41.v(parentActivity, st7Var, null, 1, this.c, 1, aje.u0(i, wieVar), aje.u0(aje.qj, wieVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.e);
-        return Arrays.hashCode(this.f) + ((hashCode + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

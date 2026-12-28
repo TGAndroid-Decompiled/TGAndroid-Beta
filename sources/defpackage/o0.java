@@ -1,5 +1,5 @@
 package defpackage;
-public final class o0 extends lh3 {
+public final class o0 extends qe3 {
     public final r0 F;
 
     public o0(r0 r0Var) {
@@ -7,7 +7,7 @@ public final class o0 extends lh3 {
     }
 
     @Override
-    public final void P(pp9 pp9Var) {
+    public final void P(kg9 kg9Var) {
         this.F.b.invalidate();
     }
 }

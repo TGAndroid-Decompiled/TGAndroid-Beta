@@ -1,17 +1,13 @@
 package defpackage;
-public final class opg implements t68 {
-    public static final opg a = new Object();
+public final class opg {
+    public final ovg a;
+    public final w84 b;
+    public final c6i c;
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public opg(ovg ovgVar, w84 w84Var) {
+        c6i c = n7i.c();
+        this.a = ovgVar;
+        this.b = w84Var;
+        this.c = c;
     }
 }

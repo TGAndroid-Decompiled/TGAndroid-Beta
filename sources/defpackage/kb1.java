@@ -1,24 +1,17 @@
 package defpackage;
-public final class kb1 implements Runnable {
-    public final byte a;
-    public final gc1 b;
+public final class kb1 extends b4 {
+    public final lb1 n;
 
-    public kb1(gc1 gc1Var, byte b) {
-        this.a = b;
-        this.b = gc1Var;
+    public kb1(lb1 lb1Var) {
+        this.n = lb1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        gc1 gc1Var = this.b;
-        switch (b) {
-            case 0:
-                gc1Var.t0(false);
-                return;
-            default:
-                gc1Var.k0();
-                return;
+    public final String i() {
+        jb1 jb1Var = (jb1) this.n.a.get();
+        if (jb1Var == null) {
+            return "Completer object has been garbage collected, future will fail soon";
         }
+        return "tag=[" + jb1Var.a + "]";
     }
 }

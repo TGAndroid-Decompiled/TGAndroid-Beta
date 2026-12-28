@@ -26,23 +26,23 @@ public class VoIPDebugToSend {
         this.currentAccount = i;
     }
 
-    public void lambda$done$0(pgd pgdVar, TLRPC.InputFile inputFile) {
-        if (inputFile == null) {
+    public void lambda$done$0(n8e n8eVar, p3c p3cVar) {
+        if (p3cVar == null) {
             return;
         }
         ?? tLMethod = new TLMethod();
-        tLMethod.peer = pgdVar.peer;
-        tLMethod.file = inputFile;
+        tLMethod.peer = n8eVar.peer;
+        tLMethod.file = p3cVar;
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, null);
     }
 
-    public void lambda$done$1(File file, pgd pgdVar) {
-        hk4.I(this.currentAccount).i0(new pu9(this, pgdVar, (byte) 28), file.getAbsolutePath());
+    public void lambda$done$1(File file, n8e n8eVar) {
+        og4.I(this.currentAccount).i0(new jl9(this, n8eVar, (byte) 28), file.getAbsolutePath());
     }
 
-    public void lambda$done$2(Data data, File file, pgd pgdVar) {
+    public void lambda$done$2(Data data, File file, n8e n8eVar) {
         File file2 = new File(data.logPath);
-        Typeface typeface = an.a;
+        Typeface typeface = nm.a;
         try {
             BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file2));
             GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(new FileOutputStream(file)));
@@ -54,27 +54,27 @@ public class VoIPDebugToSend {
                 } else {
                     gZIPOutputStream.close();
                     bufferedInputStream.close();
-                    an.h3(new yle(this, file, pgdVar, (byte) 5));
+                    nm.h3(new ocf(this, file, n8eVar, (byte) 4));
                     return;
                 }
             }
         } catch (FileNotFoundException e) {
-            mk4.g(e, true);
+            tg4.g(e, true);
         } catch (IOException e2) {
-            mk4.g(e2, true);
+            tg4.g(e2, true);
         }
     }
 
-    public void lambda$done$3(final Data data, final pgd pgdVar, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (a41.a) {
-            mk4.b("Sent debug logs, response = " + tLObject);
+    public void lambda$done$3(final Data data, final n8e n8eVar, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (y21.a) {
+            tg4.b("Sent debug logs, response = " + tLObject);
         }
-        if ((tLObject instanceof TLRPC.TL_boolFalse) && !TextUtils.isEmpty(data.logPath)) {
-            final File file = new File(w50.k(new StringBuilder(), data.logPath, ".gzip"));
+        if (emb.d(hqb.boolFalse, tLObject) && !TextUtils.isEmpty(data.logPath)) {
+            final File file = new File(h50.k(new StringBuilder(), data.logPath, ".gzip"));
             Utilities.g.b(new Runnable() {
                 @Override
                 public final void run() {
-                    VoIPDebugToSend.this.lambda$done$2(data, file, pgdVar);
+                    VoIPDebugToSend.this.lambda$done$2(data, file, n8eVar);
                 }
             });
         }
@@ -103,7 +103,7 @@ public class VoIPDebugToSend {
     public void push(long j, long j2, Instance.FinalState finalState, String str) {
         if (TextUtils.isEmpty(finalState.debugLog)) {
             try {
-                finalState.debugLog = VoIPService.getStringFromFile(lre.e(String.valueOf(j)));
+                finalState.debugLog = VoIPService.getStringFromFile(yhf.e(String.valueOf(j)));
             } catch (Exception e) {
                 e.printStackTrace();
             }

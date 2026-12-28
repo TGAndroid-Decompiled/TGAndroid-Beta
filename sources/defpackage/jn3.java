@@ -1,98 +1,147 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class jn3 implements View.OnLongClickListener {
-    public final byte a;
-    public final zp3 b;
+import org.telegram.ui.ActionBar.a;
+public final class jn3 extends FrameLayout {
+    public boolean a;
+    public final kn3 b;
 
-    public jn3(zp3 zp3Var, byte b) {
-        this.a = b;
-        this.b = zp3Var;
+    public jn3(kn3 kn3Var, Context context) {
+        super(context);
+        this.b = kn3Var;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
+    public final void onMeasure(int i, int i2) {
         boolean z;
-        boolean z2;
-        int i;
-        int i2;
-        byte b = this.a;
-        zp3 zp3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = zp3Var.N2;
-                if (zp3Var.getParentActivity() == null) {
-                    return false;
+        int i3;
+        int i4;
+        float f;
+        int i5;
+        int i6;
+        float f2;
+        kn3 kn3Var = this.b;
+        int size = kn3Var.Q.size();
+        int i7 = kn3Var.r;
+        int i8 = 0;
+        if (i7 == 0 && kn3Var.h == 0 && gj7.w1(kn3Var.J).W.f(2305843009213693953L) != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        View view = (View) getParent();
+        if (view instanceof sn0) {
+            i3 = ((sn0) view).i3;
+        } else {
+            i3 = 0;
+        }
+        boolean z2 = kn3Var.N;
+        int paddingTop = view.getPaddingTop();
+        int paddingBottom = view.getPaddingBottom();
+        int i9 = paddingTop - i3;
+        if (i7 == 1 && size == 1 && ((in3) kn3Var.Q.get(0)).a == 19) {
+            i4 = View.MeasureSpec.getSize(i2);
+            if (i4 == 0) {
+                i4 = view.getMeasuredHeight();
+            }
+            if (i4 == 0) {
+                i4 = (nm.q.y - a.getCurrentActionBarHeight()) - nm.m;
+            }
+            if (kn3Var.V.O) {
+                i4 += nm.M(81.0f);
+            }
+        } else {
+            if (size != 0 && (i9 != 0 || z)) {
+                int size2 = View.MeasureSpec.getSize(i2);
+                if (size2 == 0) {
+                    size2 = view.getMeasuredHeight();
                 }
-                boolean z3 = !arrayList.isEmpty();
-                boolean z4 = true;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    long longValue = ((Long) arrayList.get(i3)).longValue();
-                    if (z3 && longValue != zp3Var.getUserConfig().e()) {
-                        z3 = false;
-                    }
-                    if (dm3.B(longValue)) {
-                        z4 = false;
-                    }
-                    TLRPC.Chat O0 = zp3Var.getMessagesController().O0(Long.valueOf(-longValue));
-                    if (O0 != null && !yg2.B(O0)) {
-                        z4 = false;
-                    }
+                if (size2 == 0) {
+                    size2 = (nm.q.y - a.getCurrentActionBarHeight()) - nm.m;
                 }
-                if (zp3Var.G3() && zp3Var.N2()) {
-                    z = true;
+                int i10 = size2 - i3;
+                if (fna.l1) {
+                    f = 76.0f;
                 } else {
-                    z = false;
+                    f = 70.0f;
+                }
+                int M = nm.M(f);
+                int i11 = 0;
+                for (int i12 = 0; i12 < size; i12++) {
+                    int i13 = ((in3) kn3Var.Q.get(i12)).a;
+                    ArrayList arrayList = kn3Var.Q;
+                    if (i13 == 0) {
+                        if (((in3) arrayList.get(i12)).f && !z2) {
+                            if (fna.l1) {
+                                f2 = 86.0f;
+                            } else {
+                                f2 = 91.0f;
+                            }
+                            i11 += nm.M(f2);
+                        }
+                        i11 += M;
+                    } else {
+                        if (((in3) arrayList.get(i12)).a != 1) {
+                        }
+                        i11 += M;
+                    }
+                }
+                int i14 = (size - 1) + i11;
+                ArrayList arrayList2 = kn3Var.d;
+                if (arrayList2 != null) {
+                    i14 = g59.v(52.0f, (kn3Var.d.size() - 1) + (nm.M(58.0f) * arrayList2.size()), i14);
                 }
                 if (z) {
-                    ArrayList arrayList2 = zp3Var.I2;
-                    int size = arrayList2.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < size) {
-                            Object obj = arrayList2.get(i4);
-                            i4++;
-                            if (((t17) obj).b()) {
-                                z = false;
+                    i5 = M + 1;
+                } else {
+                    i5 = 0;
+                }
+                if (i14 < i10) {
+                    i4 = ((i10 - i14) + i5) - paddingBottom;
+                    if (i9 != 0) {
+                        i4 -= nm.m;
+                        if (!z2) {
+                            if (!kn3Var.W) {
+                                i4 -= a.getCurrentActionBarHeight();
+                                if (getParent() instanceof vm3) {
+                                    i6 = ((vm3) getParent()).D3;
+                                    i4 -= i6;
+                                }
                             }
+                        }
+                        i4 -= i9;
+                    }
+                } else {
+                    int i15 = i14 - i10;
+                    if (i15 < i5) {
+                        i4 = (i5 - i15) - paddingBottom;
+                        if (i9 != 0) {
+                            i4 -= nm.m;
+                            if (!z2) {
+                                if (!kn3Var.W) {
+                                    i4 -= a.getCurrentActionBarHeight();
+                                    if (getParent() instanceof vm3) {
+                                        i6 = ((vm3) getParent()).D3;
+                                        i4 -= i6;
+                                    }
+                                }
+                            }
+                            i4 -= i9;
                         }
                     }
                 }
-                ArrayList arrayList3 = zp3Var.I2;
-                if (arrayList3 != null && arrayList3.size() > 1) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                y66 K = y66.K(zp3Var, view);
-                if (z2) {
-                    i = 2131745191;
-                } else {
-                    i = 2131745192;
-                }
-                K.l(2131232374, qo6.M0(i, null), new zm3(zp3Var, (byte) 22), z);
-                K.b(2131231518, qo6.M0(2131745139, null), new zm3(zp3Var, (byte) 23), false);
-                if (z3) {
-                    i2 = 2131745070;
-                } else {
-                    i2 = 2131745421;
-                }
-                K.l(2131232092, qo6.M0(i2, null), new lfe((byte) 15, zp3Var, z3), z4);
-                K.c0();
-                return true;
-            case 1:
-                zp3 zp3Var2 = this.b;
-                zp3Var2.S4(zp3Var2.N2, 104, true, true, null);
-                return true;
-            case 2:
-                zp3Var.M4(view);
-                return true;
-            default:
-                zp3Var.getContactsController().B();
-                zp3Var.n5();
-                return true;
+            }
+            i4 = 0;
         }
+        if (i4 >= 0) {
+            i8 = i4;
+        }
+        if (kn3Var.W) {
+            i8 += nm.M(1000.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i8, 1073741824));
     }
 }

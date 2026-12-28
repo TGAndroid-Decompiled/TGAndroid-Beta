@@ -1,25 +1,10 @@
 package defpackage;
+public final class b1a {
+    public final dt4 a;
+    public final dv3 b;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class b1a implements tz5 {
-    public final c1a a;
-
-    public b1a(c1a c1aVar) {
-        this.a = c1aVar;
-    }
-
-    @Override
-    public final void v(ImageReceiver imageReceiver) {
-        c1a c1aVar = this.a;
-        c1aVar.m(c1aVar.W, true);
-    }
-
-    @Override
-    public final void N(int i, Drawable drawable) {
-    }
-
-    @Override
-    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    public b1a(dt4 dt4Var, dv3 dv3Var) {
+        this.a = dt4Var;
+        this.b = dv3Var;
     }
 }

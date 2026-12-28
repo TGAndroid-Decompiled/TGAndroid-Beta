@@ -1,63 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class xud extends FrameLayout {
-    public TextView a;
-    public ImageView b;
-    public boolean c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class xud extends TLMethod {
+    public String path;
 
-    public final void a(String str, boolean z, boolean z2) {
-        int i;
-        this.a.setText(str);
-        ImageView imageView = this.b;
-        if (z) {
-            i = 0;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 1722786150) {
+            if (i != 1783556146) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.entities = new ArrayList<>();
+                tLObject = tLObject2;
+            }
         } else {
-            i = 4;
+            tLObject = new TLObject();
         }
-        imageView.setVisibility(i);
-        this.c = z2;
+        return (v8d) TLObject.TLdeserialize("help.DeepLinkInfo", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (qo6.a0) {
-                M = 0.0f;
-            } else {
-                M = an.M(20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (qo6.a0) {
-                i = an.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
-        }
+    public final String getName() {
+        return "help.getDeepLinkInfo";
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(50.0f) + (this.c ? 1 : 0), 1073741824));
-    }
-
-    public void setTypeChecked(boolean z) {
-        int i;
-        ImageView imageView = this.b;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        imageView.setVisibility(i);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1072547679);
+        outputSerializedData.writeString(this.path);
     }
 }

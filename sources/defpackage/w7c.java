@@ -1,23 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class w7c extends TLObject {
-    public static w7c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2042159726) {
-            if (i != -1141711456) {
-                if (i != 4883767) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (w7c) TLObject.TLdeserialize("SecurePasswordKdfAlgo", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public final class w7c extends u7c {
+    public String slug;
+
+    @Override
+    public final String getName() {
+        return "inputStarGiftAuctionSlug";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.slug = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2058715912);
+        outputSerializedData.writeString(this.slug);
     }
 }

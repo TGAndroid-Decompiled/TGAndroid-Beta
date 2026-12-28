@@ -1,6 +1,17 @@
 package defpackage;
-public interface y15 {
-    void g(Throwable th);
 
-    void onSuccess(Object obj);
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class y15 {
+    public long a;
+    public String b;
+    public TL_stars.StarGift d;
+    public TLRPC.Document e;
+    public rpc f;
+    public String g;
+    public Integer h;
+    public int j;
+    public boolean k;
+    public int c = -1;
+    public double i = -1.0d;
 }

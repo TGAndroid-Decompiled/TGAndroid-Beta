@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class hch {
-    public void a() {
-        throw null;
+public final class hch implements mz7 {
+    public static final hch a = new Object();
+
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,25 +1,17 @@
 package defpackage;
+public final class r0h implements mz7 {
+    public static final r0h a = new Object();
 
-import java.util.Map;
-public abstract class r0h {
-    public static int a(int i) {
-        if (i < 3) {
-            u5g.b(i, "expectedSize");
-            return i + 1;
-        } else if (i < 1073741824) {
-            return (int) Math.ceil(i / 0.75d);
-        } else {
-            return Integer.MAX_VALUE;
-        }
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
     }
 
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

@@ -1,26 +1,21 @@
 package defpackage;
+public final class bs4 implements d8f {
+    public final byte a = 1;
+    public final av1 b;
+    public final jr5 c;
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-public final class bs4 extends q13 {
-    public LinkedHashMap a;
-    public Iterator b;
-    public wsa c;
-    public LinkedHashMap d;
-    public Object e;
-    public Object f;
-    public final cs4 h;
-    public int n;
-
-    public bs4(cs4 cs4Var, p13 p13Var) {
-        super(p13Var);
-        this.h = cs4Var;
+    public bs4(av1 av1Var, jr5 jr5Var) {
+        this.b = av1Var;
+        this.c = jr5Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        return this.h.b(this);
+    public final void a(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bs4.a(java.lang.Object):void");
+    }
+
+    public bs4(jr5 jr5Var, av1 av1Var) {
+        this.c = jr5Var;
+        this.b = av1Var;
     }
 }

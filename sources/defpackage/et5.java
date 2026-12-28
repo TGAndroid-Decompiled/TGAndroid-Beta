@@ -1,18 +1,112 @@
 package defpackage;
 
-import java.util.List;
-public final class et5 extends ft5 {
-    public final String x;
-    public final t06 y;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.ArrayList;
+public final class et5 extends ur {
+    public final byte e;
+    public final xt5 f;
 
-    public et5(String str, et5 et5Var, String str2, long j, int i, long j2, xx3 xx3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
-        super(str, et5Var, j, i, j2, xx3Var, str3, str4, j3, j4, z);
-        this.x = str2;
-        this.y = t06.q(list);
+    public et5(xt5 xt5Var) {
+        super(10485760);
+        this.e = (byte) 2;
+        this.f = xt5Var;
     }
 
-    public et5(String str, long j, long j2, String str2, String str3) {
-        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, tq9.e);
-        vv4 vv4Var = t06.b;
+    @Override
+    public final void i(Object obj, Object obj2, String str) {
+        byte b = this.e;
+        xt5 xt5Var = this.f;
+        switch (b) {
+            case 0:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj2;
+                String str2 = xt5Var.F;
+                if (str2 == null || !str2.equals(str)) {
+                    Integer num = (Integer) xt5Var.a.get(str);
+                    if (num == null || num.intValue() == 0) {
+                        Bitmap bitmap = bitmapDrawable.getBitmap();
+                        if (!bitmap.isRecycled()) {
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(bitmap);
+                            nm.B2(arrayList);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
+                BitmapDrawable bitmapDrawable4 = (BitmapDrawable) obj2;
+                String str3 = xt5Var.F;
+                if (str3 == null || !str3.equals(str)) {
+                    Integer num2 = (Integer) xt5Var.a.get(str);
+                    if (num2 == null || num2.intValue() == 0) {
+                        Bitmap bitmap2 = bitmapDrawable3.getBitmap();
+                        if (!bitmap2.isRecycled()) {
+                            ArrayList arrayList2 = new ArrayList();
+                            arrayList2.add(bitmap2);
+                            nm.B2(arrayList2);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                BitmapDrawable bitmapDrawable5 = (BitmapDrawable) obj;
+                BitmapDrawable bitmapDrawable6 = (BitmapDrawable) obj2;
+                Integer num3 = (Integer) xt5Var.a.get(str);
+                boolean z = bitmapDrawable5 instanceof rn;
+                if (z) {
+                    xt5Var.f.remove((rn) bitmapDrawable5);
+                }
+                if (num3 == null || num3.intValue() == 0) {
+                    if (z) {
+                        ((rn) bitmapDrawable5).u();
+                    }
+                    if (bitmapDrawable5 instanceof pa9) {
+                        ((pa9) bitmapDrawable5).y(false);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final Object p(String str, Object obj) {
+        switch (this.e) {
+            case 2:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                if (bitmapDrawable instanceof rn) {
+                    this.f.f.add((rn) bitmapDrawable);
+                }
+                return (BitmapDrawable) super.p(str, bitmapDrawable);
+            default:
+                return super.p(str, obj);
+        }
+    }
+
+    @Override
+    public final int v(Object obj) {
+        switch (this.e) {
+            case 0:
+                return xt5.a0((BitmapDrawable) obj);
+            case 1:
+                return xt5.a0((BitmapDrawable) obj);
+            default:
+                return xt5.a0((BitmapDrawable) obj);
+        }
+    }
+
+    public et5(xt5 xt5Var, int i, byte b) {
+        super(i);
+        this.e = b;
+        this.f = xt5Var;
     }
 }

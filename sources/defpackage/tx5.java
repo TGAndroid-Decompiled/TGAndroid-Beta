@@ -1,65 +1,61 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.CharacterCodingException;
-import java.nio.charset.CharsetDecoder;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class tx5 extends b7h {
-    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
-    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
-    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.s;
+public final class tx5 extends cg0 {
+    public final byte K;
+    public final Object L;
+    public final FrameLayout M;
+
+    public tx5(FrameLayout frameLayout, Context context, Object obj, byte b) {
+        super(context);
+        this.K = b;
+        this.M = frameLayout;
+        this.L = obj;
+    }
 
     @Override
-    public final mt7 b(ot7 ot7Var, ByteBuffer byteBuffer) {
-        String str;
-        CharsetDecoder charsetDecoder = this.b;
-        CharsetDecoder charsetDecoder2 = this.a;
-        String str2 = null;
-        try {
-            str = charsetDecoder2.decode(byteBuffer).toString();
-        } catch (CharacterCodingException unused) {
-            try {
-                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = charBuffer;
-            } catch (CharacterCodingException unused2) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = null;
-            } catch (Throwable th) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                throw th;
-            }
-        } finally {
-            charsetDecoder2.reset();
-            byteBuffer.rewind();
-        }
-        byte[] bArr = new byte[byteBuffer.limit()];
-        byteBuffer.get(bArr);
-        if (str == null) {
-            return new mt7(new vx5(bArr, null, null));
-        }
-        Matcher matcher = c.matcher(str);
-        String str3 = null;
-        for (int i = 0; matcher.find(i); i = matcher.end()) {
-            String group = matcher.group(1);
-            String group2 = matcher.group(2);
-            if (group != null) {
-                String c2 = xzf.c(group);
-                c2.getClass();
-                if (!c2.equals("streamurl")) {
-                    if (c2.equals("streamtitle")) {
-                        str2 = group2;
+    public final void onDraw(Canvas canvas) {
+        float min;
+        int M;
+        switch (this.K) {
+            case 0:
+                super.onDraw(canvas);
+                s sVar = (s) this.M;
+                if (sVar.r0) {
+                    if (sVar.Y1 != null) {
+                        min = 0.0f;
+                    } else {
+                        min = Math.min(getWidth(), getHeight()) * 0.5f;
                     }
-                } else {
-                    str3 = group2;
+                    RectF rectF = nm.P;
+                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                    canvas.drawRoundRect(rectF, min, min, (Paint) this.L);
+                    return;
                 }
-            }
+                return;
+            default:
+                aab aabVar = (aab) this.M;
+                qeb qebVar = aabVar.r;
+                x9b x9bVar = aabVar.w;
+                if (x9bVar != null && (x9bVar.a instanceof bkc)) {
+                    float M2 = nm.M(1.0f);
+                    qebVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
+                    qebVar.a = false;
+                    qebVar.b = false;
+                    qebVar.v = true;
+                    qebVar.o = false;
+                    qebVar.z = 1;
+                    qebVar.J = (wie) this.L;
+                    teb.h(0L, canvas, this.a, qebVar);
+                    return;
+                }
+                super.onDraw(canvas);
+                return;
         }
-        return new mt7(new vx5(bArr, str2, str3));
     }
 }

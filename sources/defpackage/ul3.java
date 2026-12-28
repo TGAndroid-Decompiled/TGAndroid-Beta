@@ -1,163 +1,98 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import j$.util.Comparator$CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
+import android.app.Activity;
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class ul3 {
-    public final vl3 a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public HashMap f;
-    public CharSequence g;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class ul3 extends v9a {
+    public final m9a[] i2;
+    public final zm3 j2;
 
-    public ul3(vl3 vl3Var) {
-        this.a = vl3Var;
+    public ul3(zm3 zm3Var, zm3 zm3Var2, Activity activity, Integer num, wie wieVar, m9a[] m9aVarArr) {
+        super(zm3Var2, activity, true, num, 0, wieVar);
+        this.j2 = zm3Var;
+        this.i2 = m9aVarArr;
     }
 
-    public final void a(int i, vh7 vh7Var, TLRPC.Chat chat) {
+    @Override
+    public final boolean E(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        int i;
+        if (tL_starGiftUnique != null) {
+            i = ((e) this.j2).currentAccount;
+            if (o5b.v(i, false).k(tL_starGiftUnique.id) != null && gj7.g1().getInt("statusgiftpage", 0) < 2) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
         int i2;
         int i3;
-        int i4;
-        ArrayList arrayList;
-        long j;
-        boolean z;
-        int i5;
-        boolean z2;
-        if (vh7Var != null && chat != null) {
-            i2 = vh7Var.i1();
-        } else {
-            i2 = 0;
-        }
-        if (this.b != i2 || this.e) {
-            this.f = null;
-            this.c = 0;
-            this.d = false;
-            this.e = false;
-            this.b = i2;
-            TextPaint textPaint = ord.C0[0];
-            if (chat != null) {
-                ArrayList m = kq7.w1(i).m4.m(chat.id);
-                if (m != null && !m.isEmpty()) {
-                    ArrayList arrayList2 = new ArrayList(m);
-                    Collections.sort(arrayList2, Comparator$CC.comparingInt(new ho((byte) 4)));
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    if (vh7Var != null && !yg2.p0(chat)) {
-                        j = vh7.i2(i, vh7Var.k, true, false);
-                        i4 = 1;
-                        arrayList = arrayList2;
-                        TLRPC.TL_forumTopic g = kq7.w1(i).m4.g(chat.id, j);
-                        if (g != null) {
-                            CharSequence j2 = jx4.j(g, textPaint, null);
-                            spannableStringBuilder.append(j2);
-                            if (g.unread_count > 0) {
-                                i5 = j2.length();
-                            } else {
-                                i5 = 0;
-                            }
-                            this.c = j2.length();
-                            if (vh7Var.a4()) {
-                                this.d = false;
-                                z2 = false;
-                            } else {
-                                if (g.unread_count > 0) {
-                                    z2 = true;
-                                } else {
-                                    z2 = false;
-                                }
-                                this.d = z2;
-                            }
-                        } else {
-                            this.d = false;
-                            z2 = false;
-                            i5 = 0;
-                        }
-                        if (z2) {
-                            spannableStringBuilder.append((CharSequence) " ");
-                            spannableStringBuilder.setSpan(new tl3(an.M(3.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                    } else {
-                        i4 = 1;
-                        arrayList = arrayList2;
-                        j = 0;
-                        z = false;
-                        i5 = 0;
-                    }
-                    if (yg2.p0(chat)) {
-                        this.f = new HashMap();
-                        int i6 = 0;
-                        while (i6 < Math.min(4, arrayList.size())) {
-                            if (spannableStringBuilder.length() != 0) {
-                                spannableStringBuilder.append((CharSequence) "  ");
-                            }
-                            ArrayList arrayList3 = arrayList;
-                            long n = dm3.n(((TLRPC.TL_forumTopic) arrayList3.get(i6)).from_id);
-                            ye0 ye0Var = new ye0(i, this.a);
-                            ye0Var.h = false;
-                            ye0Var.c(n);
-                            this.f.put(Long.valueOf(n), ye0Var);
-                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(dm3.k(mfe.w0, n));
-                            valueOf.insert(0, (CharSequence) "  ");
-                            valueOf.setSpan(ye0Var, 0, i4, 33);
-                            spannableStringBuilder.append((CharSequence) valueOf);
-                            i6++;
-                            arrayList = arrayList3;
-                            i4 = 1;
-                        }
-                    } else {
-                        ArrayList arrayList4 = arrayList;
-                        boolean z3 = true;
-                        for (int i7 = 0; i7 < Math.min(4, arrayList4.size()); i7++) {
-                            TextPaint textPaint2 = textPaint;
-                            if (((TLRPC.TL_forumTopic) arrayList4.get(i7)).id == j) {
-                                textPaint = textPaint2;
-                            } else {
-                                if (spannableStringBuilder.length() != 0) {
-                                    if (z3 && z) {
-                                        spannableStringBuilder.append((CharSequence) " ");
-                                    } else {
-                                        spannableStringBuilder.append((CharSequence) ", ");
-                                    }
-                                }
-                                textPaint = textPaint2;
-                                spannableStringBuilder.append(jx4.j((TLRPC.ForumTopic) arrayList4.get(i7), textPaint, null));
-                                z3 = false;
-                            }
-                        }
-                    }
-                    if (i5 > 0) {
-                        Typeface o = an.o();
-                        int i8 = ord.R8;
-                        ?? metricAffectingSpan = new MetricAffectingSpan();
-                        metricAffectingSpan.a = o;
-                        metricAffectingSpan.c = i8;
-                        metricAffectingSpan.b = ord.v0(null, i8, false);
-                        spannableStringBuilder.setSpan(metricAffectingSpan, 0, Math.min(spannableStringBuilder.length(), i5 + 2), 0);
-                    }
-                    this.g = spannableStringBuilder;
-                } else if (!kq7.w1(i).m4.f(chat.id)) {
-                    kq7.w1(i).m4.o(0, chat.id, true);
-                    this.g = qo6.M0(2131748418, null);
-                    this.e = true;
-                } else {
-                    if (yg2.p0(chat)) {
-                        i3 = 2131747759;
-                    } else {
-                        i3 = 2131747706;
-                    }
-                    this.g = qo6.M0(i3, null);
+        wie wieVar;
+        TLRPC.TL_emojiStatusEmpty tL_emojiStatusEmpty;
+        m9a[] m9aVarArr = this.i2;
+        zm3 zm3Var = this.j2;
+        if (l == null) {
+            tL_emojiStatusEmpty = new TLRPC.TL_emojiStatusEmpty();
+        } else if (tL_starGiftUnique != null) {
+            i = ((e) zm3Var).currentAccount;
+            dmc k = o5b.v(i, false).k(tL_starGiftUnique.id);
+            if (k != null && gj7.g1().getInt("statusgiftpage", 0) < 2) {
+                gj7.g1().edit().putInt("statusgiftpage", gj7.g1().getInt("statusgiftpage", 0) + 1).apply();
+                Context context = getContext();
+                i2 = ((e) zm3Var).currentAccount;
+                i3 = ((e) zm3Var).currentAccount;
+                long e = b6f.h(i3).e();
+                wieVar = ((e) zm3Var).resourceProvider;
+                c3b c3bVar = new c3b(context, i2, e, wieVar, null);
+                c3bVar.m2(k, null);
+                c3bVar.t2();
+                c3bVar.show();
+                m9a m9aVar = m9aVarArr[0];
+                if (m9aVar != null) {
+                    zm3Var.Q0 = null;
+                    m9aVar.dismiss();
+                    return;
                 }
+                return;
             }
+            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible = new TLRPC.TL_inputEmojiStatusCollectible();
+            tL_inputEmojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
+            tL_emojiStatusEmpty = tL_inputEmojiStatusCollectible;
+            if (num != null) {
+                tL_inputEmojiStatusCollectible.flags |= 1;
+                tL_inputEmojiStatusCollectible.until = num.intValue();
+                tL_emojiStatusEmpty = tL_inputEmojiStatusCollectible;
+            }
+        } else {
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = l.longValue();
+            tL_emojiStatusEmpty = tL_emojiStatus;
+            if (num != null) {
+                tL_emojiStatus.flags |= 1;
+                tL_emojiStatus.until = num.intValue();
+                tL_emojiStatusEmpty = tL_emojiStatus;
+            }
+        }
+        zm3Var.getMessagesController().C5(tL_emojiStatusEmpty, tL_starGiftUnique);
+        if (l != null) {
+            lo loVar = zm3Var.J3;
+            ?? obj = new Object();
+            long longValue = l.longValue();
+            obj.g = longValue;
+            obj.h = longValue;
+            loVar.a(obj);
+        }
+        m9a m9aVar2 = m9aVarArr[0];
+        if (m9aVar2 != null) {
+            zm3Var.Q0 = null;
+            m9aVar2.dismiss();
         }
     }
 }

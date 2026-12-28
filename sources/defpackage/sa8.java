@@ -1,229 +1,180 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-public final class sa8 extends mw2 {
-    public final byte d;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.m;
+public final class sa8 implements View.OnClickListener {
+    public final byte a;
+    public final m b;
 
-    public sa8(xh6 xh6Var, byte b) {
-        this.d = b;
-        this.a = Integer.MIN_VALUE;
-        this.c = new Rect();
-        this.b = xh6Var;
+    public sa8(m mVar, byte b) {
+        this.a = b;
+        this.b = mVar;
     }
 
     @Override
-    public final int a(View view) {
-        int x;
-        int i;
-        switch (this.d) {
+    public final void onClick(View view) {
+        boolean z;
+        byte b = this.a;
+        m mVar = this.b;
+        switch (b) {
             case 0:
-                x = ap9.x(view);
-                i = ((ViewGroup.MarginLayoutParams) ((bp9) view.getLayoutParams())).rightMargin;
-                break;
-            default:
-                x = ap9.v(view);
-                i = ((ViewGroup.MarginLayoutParams) ((bp9) view.getLayoutParams())).bottomMargin;
-                break;
-        }
-        return x + i;
-    }
-
-    @Override
-    public final int b(View view) {
-        int measuredWidth;
-        int i;
-        switch (this.d) {
-            case 0:
-                bp9 bp9Var = (bp9) view.getLayoutParams();
-                Rect rect = ((bp9) view.getLayoutParams()).b;
-                measuredWidth = view.getMeasuredWidth() + rect.left + rect.right + ((ViewGroup.MarginLayoutParams) bp9Var).leftMargin;
-                i = ((ViewGroup.MarginLayoutParams) bp9Var).rightMargin;
-                break;
-            default:
-                bp9 bp9Var2 = (bp9) view.getLayoutParams();
-                Rect rect2 = ((bp9) view.getLayoutParams()).b;
-                measuredWidth = view.getMeasuredHeight() + rect2.top + rect2.bottom + ((ViewGroup.MarginLayoutParams) bp9Var2).topMargin;
-                i = ((ViewGroup.MarginLayoutParams) bp9Var2).bottomMargin;
-                break;
-        }
-        return measuredWidth + i;
-    }
-
-    @Override
-    public final int c(View view) {
-        int measuredHeight;
-        int i;
-        switch (this.d) {
-            case 0:
-                bp9 bp9Var = (bp9) view.getLayoutParams();
-                Rect rect = ((bp9) view.getLayoutParams()).b;
-                measuredHeight = view.getMeasuredHeight() + rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) bp9Var).topMargin;
-                i = ((ViewGroup.MarginLayoutParams) bp9Var).bottomMargin;
-                break;
-            default:
-                bp9 bp9Var2 = (bp9) view.getLayoutParams();
-                Rect rect2 = ((bp9) view.getLayoutParams()).b;
-                measuredHeight = view.getMeasuredWidth() + rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) bp9Var2).leftMargin;
-                i = ((ViewGroup.MarginLayoutParams) bp9Var2).rightMargin;
-                break;
-        }
-        return measuredHeight + i;
-    }
-
-    @Override
-    public final int d(View view) {
-        int w;
-        int i;
-        switch (this.d) {
-            case 0:
-                w = ap9.w(view);
-                i = ((ViewGroup.MarginLayoutParams) ((bp9) view.getLayoutParams())).leftMargin;
-                break;
-            default:
-                w = ap9.y(view);
-                i = ((ViewGroup.MarginLayoutParams) ((bp9) view.getLayoutParams())).topMargin;
-                break;
-        }
-        return w - i;
-    }
-
-    @Override
-    public final int e() {
-        switch (this.d) {
-            case 0:
-                return ((xh6) this.b).m;
-            default:
-                return ((xh6) this.b).n;
-        }
-    }
-
-    @Override
-    public final int f() {
-        int i;
-        int D;
-        switch (this.d) {
-            case 0:
-                xh6 xh6Var = (xh6) this.b;
-                i = xh6Var.m;
-                D = xh6Var.D();
-                break;
-            default:
-                xh6 xh6Var2 = (xh6) this.b;
-                i = xh6Var2.n;
-                D = xh6Var2.B();
-                break;
-        }
-        return i - D;
-    }
-
-    @Override
-    public final int g() {
-        switch (this.d) {
-            case 0:
-                return ((xh6) this.b).D();
-            default:
-                return ((xh6) this.b).B();
-        }
-    }
-
-    @Override
-    public final int h() {
-        switch (this.d) {
-            case 0:
-                return ((xh6) this.b).k;
-            default:
-                return ((xh6) this.b).l;
-        }
-    }
-
-    @Override
-    public final int i() {
-        switch (this.d) {
-            case 0:
-                return ((xh6) this.b).l;
-            default:
-                return ((xh6) this.b).k;
-        }
-    }
-
-    @Override
-    public final int j() {
-        switch (this.d) {
-            case 0:
-                return ((xh6) this.b).C();
-            default:
-                return ((xh6) this.b).I();
-        }
-    }
-
-    @Override
-    public final int k() {
-        switch (this.d) {
-            case 0:
-                xh6 xh6Var = (xh6) this.b;
-                return (xh6Var.m - xh6Var.C()) - xh6Var.D();
-            default:
-                return ((xh6) this.b).J();
-        }
-    }
-
-    @Override
-    public final int l(View view) {
-        switch (this.d) {
-            case 0:
-                Rect rect = (Rect) this.c;
-                ((xh6) this.b).K(view, rect);
-                return rect.right;
-            default:
-                Rect rect2 = (Rect) this.c;
-                ((xh6) this.b).K(view, rect2);
-                return rect2.bottom;
-        }
-    }
-
-    @Override
-    public final int m(View view) {
-        switch (this.d) {
-            case 0:
-                Rect rect = (Rect) this.c;
-                ((xh6) this.b).K(view, rect);
-                return rect.left;
-            default:
-                Rect rect2 = (Rect) this.c;
-                ((xh6) this.b).K(view, rect2);
-                return rect2.top;
-        }
-    }
-
-    @Override
-    public final void p(int i) {
-        int i2 = 0;
-        switch (this.d) {
-            case 0:
-                RecyclerView recyclerView = ((xh6) this.b).b;
-                if (recyclerView != null) {
-                    int J = recyclerView.e.J();
-                    while (i2 < J) {
-                        recyclerView.e.H(i2).offsetLeftAndRight(i);
-                        i2++;
-                    }
+                mVar.z0 = false;
+                mVar.q0();
+                return;
+            case 1:
+                mVar.f[0].requestFocus();
+                nm.J3(mVar.f[0]);
+                return;
+            case 2:
+                if (mVar.getParentActivity() != null) {
+                    mVar.U0(null);
                     return;
                 }
                 return;
-            default:
-                RecyclerView recyclerView2 = ((xh6) this.b).b;
-                if (recyclerView2 != null) {
-                    int J2 = recyclerView2.e.J();
-                    while (i2 < J2) {
-                        recyclerView2.e.H(i2).offsetTopAndBottom(i);
-                        i2++;
-                    }
+            case 3:
+                m mVar2 = new m(mVar.f1, mVar.G0, mVar.R0, mVar.S0, 0, mVar.I0, mVar.K0, mVar.L0, null, mVar.B0, mVar.M0, mVar.Y0, null, mVar.v0, mVar.a1);
+                mVar2.g1 = mVar.g1;
+                mVar2.h1 = mVar.h1;
+                mVar2.X = new ab8(mVar, (byte) 0);
+                mVar.presentFragment(mVar2);
+                return;
+            case 4:
+                m mVar3 = new m(mVar.f1, mVar.G0, mVar.R0, mVar.S0, 0, mVar.I0, mVar.K0, mVar.L0, null, mVar.B0, mVar.M0, mVar.Y0, null, mVar.v0, mVar.a1);
+                mVar3.g1 = mVar.g1;
+                mVar3.h1 = mVar.h1;
+                mVar3.X = new bb8(mVar);
+                mVar.presentFragment(mVar3);
+                return;
+            case 5:
+                m mVar4 = new m(mVar.f1, mVar.G0, mVar.R0, mVar.S0, 0, mVar.I0, mVar.K0, mVar.L0, null, mVar.B0, mVar.M0, mVar.Y0, null, mVar.v0, mVar.a1);
+                mVar4.g1 = mVar.g1;
+                mVar4.h1 = mVar.h1;
+                mVar4.X = new p77(mVar, (byte) 6);
+                mVar.presentFragment(mVar4);
+                return;
+            case 6:
+                m mVar5 = new m(mVar.f1, mVar.G0, mVar.R0, mVar.S0, 0, mVar.I0, mVar.K0, mVar.L0, null, mVar.B0, mVar.M0, mVar.Y0, null, mVar.v0, mVar.a1);
+                mVar5.g1 = mVar.g1;
+                mVar5.h1 = mVar.h1;
+                mVar5.X = new f98(mVar, (byte) 1);
+                mVar.presentFragment(mVar5);
+                return;
+            case 7:
+                if (!mVar.T0) {
+                    boolean z2 = !mVar.J;
+                    mVar.J = z2;
+                    mVar.Z.setChecked(z2);
+                    mVar.a0.a(mVar.J, true);
                     return;
                 }
                 return;
+            case 8:
+                mVar.x0();
+                return;
+            case 9:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mVar.getParentActivity());
+                String M0 = ki6.M0(2131743389, null);
+                if (mVar.e0.has_secure_values) {
+                    StringBuilder l = h50.l(M0, "\n\n");
+                    l.append(ki6.M0(2131743390, null));
+                    M0 = l.toString();
+                }
+                ze zeVar = alertDialog$Builder.a;
+                zeVar.X = M0;
+                zeVar.V = ki6.M0(2131743388, null);
+                alertDialog$Builder.j(ki6.M0(2131751358, null), new ua8(mVar, (byte) 3));
+                alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+                mVar.showDialog(zeVar);
+                TextView textView = (TextView) zeVar.d(-1);
+                if (textView != null) {
+                    cke.X(textView, aje.k7, mVar.c1);
+                    return;
+                }
+                return;
+            case 10:
+                boolean z3 = !mVar.X0;
+                mVar.X0 = z3;
+                mVar.P.setChecked(z3);
+                return;
+            case 11:
+                boolean z4 = !mVar.Y0;
+                mVar.Y0 = z4;
+                mVar.P.setChecked(z4);
+                return;
+            case 12:
+                boolean z5 = !mVar.Y0;
+                mVar.Y0 = z5;
+                mVar.P.setChecked(z5);
+                return;
+            case 13:
+                int intValue = ((Integer) view.getTag()).intValue();
+                int i = 0;
+                while (true) {
+                    wa9[] wa9VarArr = mVar.h;
+                    if (i < wa9VarArr.length) {
+                        wa9 wa9Var = wa9VarArr[i];
+                        if (intValue == i) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        wa9Var.a(z, true);
+                        i++;
+                    } else {
+                        return;
+                    }
+                }
+            default:
+                mVar.T.setClickable(false);
+                try {
+                    JSONObject put = new JSONObject().put("apiVersion", 2).put("apiVersionMinor", 0);
+                    JSONObject l0 = m.l0();
+                    if (mVar.O0 != null && mVar.Q0 == null) {
+                        l0.put("tokenizationSpecification", new em7(mVar, (byte) 2));
+                    } else {
+                        l0.put("tokenizationSpecification", new em7(mVar, (byte) 4));
+                    }
+                    put.put("allowedPaymentMethods", new JSONArray().put(l0));
+                    JSONObject jSONObject = new JSONObject();
+                    ArrayList arrayList = new ArrayList(mVar.G0.invoice.prices);
+                    yoc yocVar = mVar.K0;
+                    if (yocVar != null) {
+                        arrayList.addAll(yocVar.prices);
+                    }
+                    jSONObject.put("totalPrice", mVar.o0(arrayList));
+                    jSONObject.put("totalPriceStatus", "FINAL");
+                    if (!TextUtils.isEmpty(mVar.P0)) {
+                        jSONObject.put("countryCode", mVar.P0);
+                    }
+                    jSONObject.put("currencyCode", mVar.G0.invoice.currency);
+                    jSONObject.put("checkoutOption", "COMPLETE_IMMEDIATE_PURCHASE");
+                    put.put("transactionInfo", jSONObject);
+                    put.put("merchantInfo", new JSONObject().put("merchantName", mVar.t0));
+                    String jSONObject2 = put.toString();
+                    ?? obj = new Object();
+                    obj.r = true;
+                    dvh.i(jSONObject2, "paymentDataRequestJson cannot be null!");
+                    obj.s = jSONObject2;
+                    hf4 hf4Var = mVar.e;
+                    hf4Var.getClass();
+                    xee b2 = yee.b();
+                    b2.a = new x6b((Object) obj, (byte) 15);
+                    b2.c = new sc4[]{fng.a};
+                    b2.b = true;
+                    b2.d = (char) 23707;
+                    p90.a(hf4Var.e(1, b2.a()), mVar.getParentActivity());
+                    return;
+                } catch (JSONException e) {
+                    tg4.g(e, true);
+                    return;
+                }
         }
     }
 }

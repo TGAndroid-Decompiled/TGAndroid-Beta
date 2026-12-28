@@ -1,4 +1,20 @@
 package defpackage;
-public interface to8 {
-    void c(uo8 uo8Var);
+
+import android.media.metrics.LogSessionId;
+public final class to8 {
+    public LogSessionId a;
+
+    public to8() {
+        LogSessionId logSessionId;
+        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
+        this.a = logSessionId;
+    }
+
+    public final void a(LogSessionId logSessionId) {
+        LogSessionId logSessionId2;
+        LogSessionId logSessionId3 = this.a;
+        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
+        evh.q(logSessionId3.equals(logSessionId2));
+        this.a = logSessionId;
+    }
 }

@@ -1,8 +1,6 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class u65 {
-    public long a;
-    public String b;
-    public TLRPC.Document c;
+import android.graphics.Canvas;
+public interface u65 {
+    void n(float f, float f2, float f3, float f4, Canvas canvas);
 }

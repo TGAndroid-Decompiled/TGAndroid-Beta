@@ -1,3 +1,16 @@
 package defpackage;
-public interface j15 extends l15 {
+
+import android.graphics.Canvas;
+import android.graphics.RenderNode;
+public final class j15 {
+    public final RenderNode a = aw1.o();
+
+    public final Canvas a(int i, int i2) {
+        this.a.setPosition(0, 0, i, i2);
+        return this.a.beginRecording(i, i2);
+    }
+
+    public final void b() {
+        this.a.endRecording();
+    }
 }

@@ -1,32 +1,38 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-public final class z07 implements Runnable {
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+public final class z07 extends Animation {
     public final byte a;
-    public final qhe b;
-    public final Uri c;
+    public final int b;
+    public final int c;
+    public final View d;
 
-    public z07(qhe qheVar, Uri uri, byte b) {
+    public z07(int i, int i2, View view, byte b) {
         this.a = b;
-        this.b = qheVar;
-        this.c = uri;
+        this.b = i;
+        this.c = i2;
+        this.d = view;
     }
 
     @Override
-    public final void run() {
+    public final void applyTransformation(float f, Transformation transformation) {
         byte b = this.a;
-        Uri uri = this.c;
-        qhe qheVar = this.b;
+        View view = this.d;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                qheVar.a(uri);
+                g17.o(i2 - ((int) ((i2 - i) * f)), view);
                 return;
             default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
-                qheVar.a(uri);
+                int i3 = i + ((int) ((i2 - i) * f));
+                int i4 = b27.n0;
+                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+                layoutParams.height = i3;
+                view.setLayoutParams(layoutParams);
                 return;
         }
     }

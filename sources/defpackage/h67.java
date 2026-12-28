@@ -1,79 +1,36 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-public final class h67 {
-    public static final h67 d = new h67(new t63((byte) 22, false));
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final Uri a;
-    public final String b;
-    public final Bundle c;
+import android.util.Pair;
+public final class h67 implements Runnable {
+    public final byte a;
+    public final k67 b;
+    public final Pair c;
+    public final rz6 d;
 
-    static {
-        String str = ghe.a;
-        e = "0";
-        f = "1";
-        g = "2";
+    public h67(k67 k67Var, Pair pair, rz6 rz6Var, byte b) {
+        this.a = b;
+        this.b = k67Var;
+        this.c = pair;
+        this.d = rz6Var;
     }
 
-    public h67(t63 t63Var) {
-        this.a = (Uri) t63Var.b;
-        this.b = (String) t63Var.c;
-        this.c = (Bundle) t63Var.d;
-    }
-
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        rz6 rz6Var = this.d;
+        Pair pair = this.c;
+        k67 k67Var = this.b;
+        switch (b) {
+            case 0:
+                ic3 ic3Var = k67Var.b.i;
+                int intValue = ((Integer) pair.first).intValue();
+                a67 a67Var = (a67) pair.second;
+                a67Var.getClass();
+                ic3Var.d(intValue, a67Var, rz6Var);
+                return;
+            default:
+                k67Var.b.i.b(((Integer) pair.first).intValue(), (a67) pair.second, rz6Var);
+                return;
         }
-        if (!(obj instanceof h67)) {
-            return false;
-        }
-        h67 h67Var = (h67) obj;
-        if (Objects.equals(this.a, h67Var.a) && Objects.equals(this.b, h67Var.b)) {
-            if (this.c == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (h67Var.c == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z == z2) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int i = 0;
-        Uri uri = this.a;
-        if (uri == null) {
-            hashCode = 0;
-        } else {
-            hashCode = uri.hashCode();
-        }
-        int i2 = hashCode * 31;
-        String str = this.b;
-        if (str == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        if (this.c != null) {
-            i = 1;
-        }
-        return i3 + i;
     }
 }

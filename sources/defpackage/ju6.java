@@ -1,29 +1,26 @@
 package defpackage;
 
-import android.view.View;
-public final class ju6 implements View.OnClickListener {
-    public final byte a = 0;
-    public final mu6 b;
+import org.telegram.messenger.a;
+public final class ju6 implements Runnable {
+    public final byte a;
+    public final String b;
+    public final float c;
 
-    public ju6(mu6 mu6Var) {
-        this.b = mu6Var;
+    public ju6(String str, float f, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = f;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        mu6 mu6Var = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                mu6Var.a();
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
                 return;
             default:
-                mu6Var.a();
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
                 return;
         }
-    }
-
-    public ju6(mu6 mu6Var, bl3 bl3Var) {
-        this.b = mu6Var;
     }
 }

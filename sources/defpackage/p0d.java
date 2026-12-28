@@ -1,41 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class p0d extends TLMethod {
-    public TLRPC.InputChannel community;
-    public int limit;
-    public String offset;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (574926765 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.requests = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (zic) TLObject.TLdeserialize("communities.peerLinkRequests", tLObject, inputSerializedData, i, z);
-    }
+public class p0d extends n0d {
+    int flags;
 
     @Override
     public final String getName() {
-        return "communities.getPeerLinkRequests";
+        return "userStatusLastMonth";
+    }
+
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.by_me = TLObject.hasFlag(readInt32, 1);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1820904636);
-        this.community.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(1703516023);
+        int flag = TLObject.setFlag(this.flags, 1, this.by_me);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

@@ -1,170 +1,64 @@
 package defpackage;
-public final class cve implements kt7 {
-    public final String a;
+
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class cve implements y7f {
+    public final nve a;
     public final String b;
+    public final long c;
+    public final Boolean d;
 
-    public cve(String str, String str2) {
-        this.a = xzf.d(str);
-        this.b = str2;
+    public cve(nve nveVar, String str, long j, Boolean bool) {
+        this.a = nveVar;
+        this.b = str;
+        this.c = j;
+        this.d = bool;
     }
 
     @Override
-    public final cx4 a() {
-        return null;
-    }
-
-    @Override
-    public final void b(r67 r67Var) {
-        String str = this.a;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1935137620:
-                if (str.equals("TOTALTRACKS")) {
-                    c = 0;
-                    break;
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) obj;
+        ste steVar = (ste) obj2;
+        Integer num = (Integer) obj3;
+        nve nveVar = this.a;
+        ArrayList arrayList2 = nveVar.Q;
+        boolean z = false;
+        nveVar.R = 0;
+        if (this.b.equals(nveVar.P)) {
+            if (this.c == nveVar.b0) {
+                if (Objects.equals(this.d, nveVar.c0)) {
+                    int size = arrayList.size();
+                    boolean z2 = false;
+                    int i = 0;
+                    while (i < size) {
+                        Object obj4 = arrayList.get(i);
+                        i++;
+                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj4;
+                        int size2 = arrayList2.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size2) {
+                                Object obj5 = arrayList2.get(i2);
+                                i2++;
+                                if (((TLRPC.TL_forumTopic) obj5).id == tL_forumTopic.id) {
+                                    break;
+                                }
+                            } else {
+                                arrayList2.add(tL_forumTopic);
+                                z2 = true;
+                                break;
+                            }
+                        }
+                    }
+                    nveVar.T = steVar;
+                    if (steVar == null || !z2) {
+                        z = true;
+                    }
+                    nveVar.U = z;
+                    nveVar.n();
                 }
-                break;
-            case -215998278:
-                if (str.equals("TOTALDISCS")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case -113312716:
-                if (str.equals("TRACKNUMBER")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 62359119:
-                if (str.equals("ALBUM")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 67703139:
-                if (str.equals("GENRE")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 79833656:
-                if (str.equals("TITLE")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 428414940:
-                if (str.equals("DESCRIPTION")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 905239725:
-                if (str.equals("DISCSUBTITLE")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 993300766:
-                if (str.equals("DISCNUMBER")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 1746739798:
-                if (str.equals("ALBUMARTIST")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 1939198791:
-                if (str.equals("ARTIST")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-        }
-        String str2 = this.b;
-        switch (c) {
-            case 0:
-                Integer g = wxg.g(str2);
-                if (g != null) {
-                    r67Var.p = g;
-                    return;
-                }
-                return;
-            case 1:
-                Integer g2 = wxg.g(str2);
-                if (g2 != null) {
-                    r67Var.E = g2;
-                    return;
-                }
-                return;
-            case 2:
-                Integer g3 = wxg.g(str2);
-                if (g3 != null) {
-                    r67Var.o = g3;
-                    return;
-                }
-                return;
-            case 3:
-                r67Var.c = str2;
-                return;
-            case 4:
-                r67Var.F = str2;
-                return;
-            case 5:
-                r67Var.a = str2;
-                return;
-            case 6:
-                r67Var.g = str2;
-                return;
-            case 7:
-                r67Var.C = str2;
-                return;
-            case '\b':
-                Integer g4 = wxg.g(str2);
-                if (g4 != null) {
-                    r67Var.D = g4;
-                    return;
-                }
-                return;
-            case '\t':
-                r67Var.d = str2;
-                return;
-            case '\n':
-                r67Var.b = str2;
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && cve.class == obj.getClass()) {
-            cve cveVar = (cve) obj;
-            if (this.a.equals(cveVar.a) && this.b.equals(cveVar.b)) {
-                return true;
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + sw2.k(527, 31, this.a);
-    }
-
-    public final String toString() {
-        return "VC: " + this.a + "=" + this.b;
     }
 }

@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.hardware.biometrics.BiometricPrompt;
-public abstract class ql0 {
-    public static void a(BiometricPrompt.Builder builder, int i) {
-        builder.setAllowedAuthenticators(i);
-    }
+import java.lang.ref.WeakReference;
+public final class ql0 {
+    public WeakReference a;
+    public long b;
+    public boolean c;
 }

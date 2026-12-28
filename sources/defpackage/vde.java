@@ -1,23 +1,11 @@
 package defpackage;
+public final class vde {
+    public final bee a;
+    public final dee b;
+    public boolean c = true;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
-public final class vde extends ColorDrawable {
-    public final int a;
-    public final krd b;
-
-    public vde(int i, krd krdVar) {
-        super(ord.u0(i, krdVar));
-        this.a = i;
-        this.b = krdVar;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int u0 = ord.u0(this.a, this.b);
-        if (getColor() != u0) {
-            setColor(u0);
-        }
-        super.draw(canvas);
+    public vde(bee beeVar, dee deeVar) {
+        this.a = beeVar;
+        this.b = deeVar;
     }
 }

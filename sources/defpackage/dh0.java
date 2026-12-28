@@ -1,43 +1,121 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import java.util.ArrayList;
-public final class dh0 extends gi0 {
-    @Override
-    public float getMinDistance() {
-        return 0.1f;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public abstract class dh0 implements q40 {
+    public m40 b;
+    public m40 c;
+    public m40 d;
+    public m40 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public boolean h;
+
+    public dh0() {
+        ByteBuffer byteBuffer = q40.a;
+        this.f = byteBuffer;
+        this.g = byteBuffer;
+        m40 m40Var = m40.e;
+        this.d = m40Var;
+        this.e = m40Var;
+        this.b = m40Var;
+        this.c = m40Var;
     }
 
-    @Override
-    public final void k(android.graphics.Canvas r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dh0.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.q0 = arrayList.size();
-        int i = 0;
-        while (true) {
-            this.r0 = i;
-            int i2 = this.r0;
-            if (i2 < this.q0) {
-                l(canvas, (rn1) arrayList.get(i2));
-                p(canvas, (rn1) arrayList.get(this.r0));
-                i = this.r0 + 1;
-            } else {
-                j(canvas);
-                m(canvas);
-                super.onDraw(canvas);
-                return;
+    public m40 a(m40 m40Var) {
+        if (m40Var.c == 2) {
+            if (m40Var.a == -1) {
+                return m40.e;
             }
+            return m40Var;
         }
+        throw new p40(m40Var);
     }
 
     @Override
-    public final void o(Canvas canvas) {
+    public boolean c() {
+        if (this.h && this.g == q40.a) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public ByteBuffer d() {
+        ByteBuffer byteBuffer = this.g;
+        this.g = q40.a;
+        return byteBuffer;
+    }
+
+    @Override
+    public final void e(o40 o40Var) {
+        this.g = q40.a;
+        this.h = false;
+        this.b = this.d;
+        this.c = this.e;
+        b();
+    }
+
+    @Override
+    public final m40 g(m40 m40Var) {
+        this.d = m40Var;
+        this.e = a(m40Var);
+        if (isActive()) {
+            return this.e;
+        }
+        return m40.e;
+    }
+
+    @Override
+    public final void h() {
+        this.h = true;
+        j();
+    }
+
+    @Override
+    public boolean isActive() {
+        if (this.e != m40.e) {
+            return true;
+        }
+        return false;
+    }
+
+    public final ByteBuffer l(int i) {
+        if (this.f.capacity() < i) {
+            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
+        } else {
+            this.f.clear();
+        }
+        ByteBuffer byteBuffer = this.f;
+        this.g = byteBuffer;
+        return byteBuffer;
+    }
+
+    @Override
+    public final void reset() {
+        ByteBuffer byteBuffer = q40.a;
+        this.g = byteBuffer;
+        this.h = false;
+        this.f = byteBuffer;
+        m40 m40Var = m40.e;
+        this.d = m40Var;
+        this.e = m40Var;
+        this.b = m40Var;
+        this.c = m40Var;
+        k();
+    }
+
+    public void b() {
+    }
+
+    public void j() {
+    }
+
+    public void k() {
+    }
+
+    @Override
+    public long i(long j) {
+        return j;
     }
 }

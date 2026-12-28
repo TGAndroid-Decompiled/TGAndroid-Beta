@@ -1,17 +1,9 @@
 package defpackage;
-public final class mm0 {
-    public final cx5 a;
+public final class mm0 extends x1 {
+    public final km0 a = new wp6();
 
-    public mm0(cx5 cx5Var, byte b) {
-        switch (b) {
-            case 1:
-                g4h.h(cx5Var);
-                this.a = cx5Var;
-                return;
-            default:
-                g4h.h(cx5Var);
-                this.a = cx5Var;
-                return;
-        }
+    @Override
+    public final im0 e() {
+        return this.a;
     }
 }

@@ -1,104 +1,53 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
-import java.io.IOException;
-public final class yaf implements Continuation {
-    public static void a() {
-        throw new UnsupportedOperationException();
-    }
-
-    public static void b(int i, int i2) {
-        throw new IllegalArgumentException("Length too large: " + i + i2);
-    }
-
-    public static void c(int i, int i2, Object obj) {
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(obj);
-        sb.append(i2);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void d(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static void e(int i, Object obj) {
-        String obj2 = obj.toString();
-        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
-    }
-
-    public static void f(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static void g(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void h(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
-    }
-
-    public static void i(String str) {
-        throw new NullPointerException(str);
-    }
-
-    public static void j(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
-    public static void k() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
-    }
-
-    public static void l(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
-    }
-
-    public static void m(String str) {
-        throw new IOException(str);
-    }
-
-    public static void n(String str) {
-        throw new zzsx(str);
+import android.view.Choreographer;
+import android.view.Display;
+public final class yaf extends xaf implements Choreographer.FrameCallback {
+    @Override
+    public final void a() {
+        long j;
+        this.b.registerDisplayListener(this, t7f.r(null));
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallback(this);
+        Display display = this.b.getDisplay(0);
+        if (display != null) {
+            j = (long) (1.0E9d / display.getRefreshRate());
+        } else {
+            cdg.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+            j = -9223372036854775807L;
+        }
+        this.d = j;
     }
 
     @Override
-    public final Object then(Task task) {
-        int i;
-        Task forException;
-        String message;
-        task.getClass();
-        ml4 ml4Var = ml4.e;
-        boolean isSuccessful = task.isSuccessful();
-        ek0 ek0Var = hcf.b;
-        if (isSuccessful) {
-            ek0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(ml4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
-        }
-        Log.e(ek0Var.b, ek0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception != null && (message = exception.getMessage()) != null && wwb.f(0, 2, message, "test_number_token is invalid") >= 0) {
-            ek0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new uq4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
-        } else {
-            if (exception instanceof aq) {
-                i = ((aq) exception).getStatus().a;
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.a.removeFrameCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
+    }
+
+    @Override
+    public final void doFrame(long j) {
+        this.c = j;
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallbackDelayed(this, 500L);
+    }
+
+    @Override
+    public final void onDisplayChanged(int i) {
+        long j;
+        if (i == 0) {
+            this.a.removeFrameCallback(this);
+            this.a.postFrameCallback(this);
+            Display display = this.b.getDisplay(0);
+            if (display != null) {
+                j = (long) (1.0E9d / display.getRefreshRate());
             } else {
-                i = 55501;
+                cdg.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+                j = -9223372036854775807L;
             }
-            forException = Tasks.forException(new uq4(i, "Failed to fetch the Verification Support Info"));
+            this.d = j;
         }
-        forException.getClass();
-        return forException;
     }
 }

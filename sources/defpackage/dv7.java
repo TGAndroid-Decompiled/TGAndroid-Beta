@@ -1,3 +1,3 @@
 package defpackage;
-public final class dv7 extends a2 {
+public final class dv7 extends kwf {
 }

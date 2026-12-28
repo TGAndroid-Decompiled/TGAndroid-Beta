@@ -1,43 +1,46 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class he8 {
-    public final Object a;
-    public final Object b;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public final class he8 implements uc9 {
+    public final bf8 a;
 
-    public he8(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public he8(bf8 bf8Var) {
+        this.a = bf8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof he8)) {
-            return false;
+    @Override
+    public final void B(View view, id9 id9Var, boolean z, boolean z2) {
+        o28 o28Var = new o28(this, id9Var, view, (byte) 9);
+        if (!z) {
+            this.a.X(o28Var);
+        } else {
+            o28Var.run();
         }
-        he8 he8Var = (he8) obj;
-        if (!Objects.equals(he8Var.a, this.a) || !Objects.equals(he8Var.b, this.b)) {
-            return false;
-        }
+    }
+
+    @Override
+    public final boolean J() {
         return true;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return hashCode ^ i;
+    @Override
+    public final boolean L() {
+        ((hkb) this.a.u1).b(false);
+        return false;
     }
 
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
+    @Override
+    public final boolean n0() {
+        return false;
+    }
+
+    @Override
+    public final void b0() {
+    }
+
+    @Override
+    public final void Z(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

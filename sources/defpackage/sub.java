@@ -1,76 +1,21 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Dialog;
-import org.telegram.ui.ActionBar.e;
-public final class sub extends e {
-    public final byte a;
-    public final lvb b;
-
-    public sub(lvb lvbVar, byte b) {
-        super(null);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = lvbVar;
-                super(null);
-                this.currentAccount = lvbVar.c;
-                return;
-            default:
-                this.b = lvbVar;
-                return;
-        }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class sub extends nub {
+    @Override
+    public final String getName() {
+        return "channelParticipantsSearch";
     }
 
     @Override
-    public final Activity getParentActivity() {
-        byte b = this.a;
-        lvb lvbVar = this.b;
-        switch (b) {
-            case 0:
-                return lvbVar.b;
-            default:
-                return lvbVar.b;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.q = inputSerializedData.readString(z);
     }
 
     @Override
-    public final krd getResourceProvider() {
-        byte b = this.a;
-        lvb lvbVar = this.b;
-        switch (b) {
-            case 0:
-                return new gx0(lvbVar.a, (byte) 8);
-            default:
-                return new gx0(lvbVar.a, (byte) 9);
-        }
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final boolean presentFragment(e eVar) {
-        switch (this.a) {
-            case 0:
-                this.b.T();
-                return false;
-            default:
-                return super.presentFragment(eVar);
-        }
-    }
-
-    @Override
-    public final Dialog showDialog(Dialog dialog) {
-        switch (this.a) {
-            case 1:
-                dialog.show();
-                return dialog;
-            default:
-                return super.showDialog(dialog);
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(106343499);
+        outputSerializedData.writeString(this.q);
     }
 }

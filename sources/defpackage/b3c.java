@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class b3c extends TLObject {
-    public String link;
+public final class b3c extends z2c {
+    public String username;
 
     @Override
     public final String getName() {
-        return "exportedStoryLink";
+        return "inputCollectibleUsername";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.link = inputSerializedData.readString(z);
+        this.username = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1070138683);
-        outputSerializedData.writeString(this.link);
+        outputSerializedData.writeInt32(-476815191);
+        outputSerializedData.writeString(this.username);
     }
 }

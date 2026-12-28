@@ -1,31 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class vbd extends TLMethod {
-    private int flags;
-    public h4c peer;
-    public boolean pinned;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class vbd extends ubd {
+    public long hash;
+    public ArrayList<qrc> packs;
+    public ArrayList<TLRPC.Document> stickers;
 
     @Override
     public final String getName() {
-        return "messages.toggleDialogPin";
+        return "messages.favedStickers";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.packs = Vector.deserialize(inputSerializedData, new wbe((byte) 24), z);
+        this.stickers = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1489903017);
-        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(750063767);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.packs);
+        Vector.serialize(outputSerializedData, this.stickers);
     }
 }

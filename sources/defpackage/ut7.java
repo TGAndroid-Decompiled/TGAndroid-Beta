@@ -1,3 +1,19 @@
 package defpackage;
-public abstract class ut7 {
+
+import java.util.ArrayList;
+public final class ut7 {
+    public final int a;
+    public final boolean b;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public int e = 1;
+    public int f = 10;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+
+    public ut7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+    }
 }

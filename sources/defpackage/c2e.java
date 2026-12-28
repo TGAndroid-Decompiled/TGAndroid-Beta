@@ -1,44 +1,62 @@
 package defpackage;
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-public final class c2e {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class c2e extends TLMethod {
+    public x1c app;
+    public boolean compact;
+    private int flags;
+    public boolean fullscreen;
+    public p5c peer;
+    public String platform;
+    public String start_param;
+    public vxb theme_params;
+    public boolean write_allowed;
 
-    public c2e(String str, String str2) {
-        String str3;
-        if (str2 != null && str2.startsWith("/topics/")) {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return s2d.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.requestAppWebView";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1398901710);
+        boolean z2 = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 128, this.compact);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 256, this.fullscreen);
+        this.flags = flag3;
+        if (this.start_param != null) {
+            z = true;
         } else {
-            str3 = str2;
+            z = false;
         }
-        if (str3 != null && d.matcher(str3).matches()) {
-            this.a = str3;
-            this.b = str;
-            this.c = kl4.r(str, "!", str2);
-            return;
+        int flag4 = TLObject.setFlag(flag3, 2, z);
+        this.flags = flag4;
+        if (this.theme_params == null) {
+            z2 = false;
         }
-        po6.j(qz6.n("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof c2e) {
-            c2e c2eVar = (c2e) obj;
-            if (this.a.equals(c2eVar.a) && this.b.equals(c2eVar.b)) {
-                return true;
-            }
-            return false;
+        int flag5 = TLObject.setFlag(flag4, 4, z2);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        this.peer.serializeToStream(outputSerializedData);
+        this.app.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.start_param);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.theme_params.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.platform);
     }
 }

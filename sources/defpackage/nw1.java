@@ -1,42 +1,66 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class nw1 implements ts7 {
-    public final byte a;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class nw1 implements d8f {
+    public final byte a = 0;
     public final Object b;
-    public final Object c;
+    public final boolean c;
+    public final int d;
+    public final int e;
+    public final boolean f;
+    public final String g;
+    public final Object h;
+    public final Object i;
+    public final Object j;
 
-    public nw1(Object obj, Object obj2, byte b) {
-        this.a = b;
+    public nw1(sz1 sz1Var, Object obj, uu6 uu6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
+        this.h = sz1Var;
         this.b = obj;
-        this.c = obj2;
+        this.i = uu6Var;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.f = z2;
+        this.g = str;
+        this.j = obj2;
     }
 
     @Override
-    public final void a(int i) {
-        w51 w51Var;
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        Object obj2 = this.i;
+        Object obj3 = this.h;
         switch (b) {
             case 0:
-                TLRPC.Document document = (TLRPC.Document) obj;
-                rx1 rx1Var = ((bx1) obj2).a;
-                if (i > 0 && rx1Var.getParentActivity() != null && rx1Var.fragmentView != null) {
-                    x51 b0 = x51.b0(rx1Var);
-                    if (vh7.V3(document)) {
-                        w51Var = w51.K;
-                    } else {
-                        w51Var = w51.M;
-                    }
-                    b0.m(w51Var, i, 0, 0, rx1Var.Na).j();
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
+                float f = ChatActivityEnterView.s9;
+                yw1 yw1Var = new yw1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (sa7) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
+                if (!chatActivityEnterView.m2(yw1Var)) {
+                    yw1Var.run();
                     return;
                 }
                 return;
             default:
-                ((int[]) obj2)[0] = i;
-                ((jg2) obj).run();
+                sz1 sz1Var = (sz1) obj3;
+                yw1 yw1Var2 = new yw1(sz1Var, this.b, (uu6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
+                if (!sz1Var.a.m2(yw1Var2)) {
+                    yw1Var2.run();
+                    return;
+                }
                 return;
         }
+    }
+
+    public nw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, sa7 sa7Var, boolean z, int i, int i2, Object obj, boolean z2) {
+        this.h = chatActivityEnterView;
+        this.i = document;
+        this.g = str;
+        this.j = sa7Var;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.b = obj;
+        this.f = z2;
     }
 }

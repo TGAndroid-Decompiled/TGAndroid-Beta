@@ -1,145 +1,130 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class a72 extends h42 {
-    public final j94 M;
-    public final oo9 N;
-    public final xh6 O;
-    public final HorizontalScrollView P;
-    public final boolean Q;
+import java.util.HashMap;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public abstract class a72 extends hl8 {
+    public final ChatAttachAlertPhotoLayout a;
 
-    public a72(t42 t42Var, Context context, krd krdVar, boolean z) {
-        super(t42Var, krdVar, context);
-        this.Q = z;
-        this.n = true;
-        e eVar = t42Var.n1;
-        boolean z2 = !z ? 1 : 0;
-        j94 j94Var = new j94(eVar, z2, z, false, getContext(), true, null, null, false, krdVar, false, true);
-        this.M = j94Var;
-        j94Var.A0 = false;
-        j94Var.G(z2, z, false, false);
-        j94Var.q2 = true;
-        a74 a74Var = j94Var.y;
-        if (a74Var != null) {
-            a74Var.setVisibility(8);
+    public a72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = chatAttachAlertPhotoLayout;
+    }
+
+    @Override
+    public final int D(int i, daf dafVar) {
+        boolean z;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
+        q62 q62Var = chatAttachAlertPhotoLayout.N;
+        q62 q62Var2 = chatAttachAlertPhotoLayout.T;
+        v22 v22Var = chatAttachAlertPhotoLayout.d;
+        if (v22Var.Z2 < 0 || ChatAttachAlertPhotoLayout.V1.size() < v22Var.Z2 || w(i)) {
+            boolean z2 = ChatAttachAlertPhotoLayout.T1;
+            uu6 x0 = chatAttachAlertPhotoLayout.x0(i);
+            if (x0 != null && !chatAttachAlertPhotoLayout.o0(x0)) {
+                int i2 = 1;
+                if (ChatAttachAlertPhotoLayout.V1.size() + 1 <= chatAttachAlertPhotoLayout.E0()) {
+                    int f0 = chatAttachAlertPhotoLayout.f0(x0, -1);
+                    if (f0 == -1) {
+                        f0 = ChatAttachAlertPhotoLayout.W1.indexOf(Integer.valueOf(x0.C));
+                        z = true;
+                    } else {
+                        x0.s = null;
+                        z = false;
+                    }
+                    x0.s = dafVar;
+                    int childCount = q62Var2.getChildCount();
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= childCount) {
+                            break;
+                        }
+                        View childAt = q62Var2.getChildAt(i3);
+                        if ((childAt instanceof lg8) && ((Integer) childAt.getTag()).intValue() == i) {
+                            if ((v22Var.n1 instanceof yv1) && v22Var.a3) {
+                                ((lg8) childAt).e(f0, z, false);
+                            } else {
+                                ((lg8) childAt).e(-1, z, false);
+                            }
+                        } else {
+                            i3++;
+                        }
+                    }
+                    int childCount2 = q62Var.getChildCount();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= childCount2) {
+                            break;
+                        }
+                        View childAt2 = q62Var.getChildAt(i4);
+                        if ((childAt2 instanceof lg8) && ((Integer) childAt2.getTag()).intValue() == i) {
+                            if ((v22Var.n1 instanceof yv1) && v22Var.a3) {
+                                ((lg8) childAt2).e(f0, z, false);
+                            } else {
+                                ((lg8) childAt2).e(-1, z, false);
+                            }
+                        } else {
+                            i4++;
+                        }
+                    }
+                    if (!z) {
+                        i2 = 2;
+                    }
+                    v22Var.m1(i2);
+                    return f0;
+                }
+            }
         }
-        j94Var.r2 = true;
-        ImageView imageView = j94Var.H;
-        if (imageView != null) {
-            imageView.setVisibility(8);
+        return -1;
+    }
+
+    @Override
+    public final int G() {
+        return ChatAttachAlertPhotoLayout.V1.size();
+    }
+
+    @Override
+    public final boolean O() {
+        v22 v22Var = this.a.d;
+        if (v22Var != null && v22Var.r1) {
+            return true;
         }
-        j94Var.U2 = true;
-        addView(j94Var, tzg.c(-1.0f, -1));
-        HorizontalScrollView w = j94Var.w(z2 ? 1 : 0);
-        this.P = w;
-        oo9 v = j94Var.v(z2 ? 1 : 0);
-        this.N = v;
-        v.l(new x(this, (byte) 22));
-        this.O = (xh6) v.getLayoutManager();
-        a(v);
-        w.setTranslationY(Math.max(0, getCurrentItemTop()));
+        return false;
     }
 
     @Override
-    public final void L(int i, int i2) {
-        int i3;
-        t42 t42Var = this.d;
-        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = t42Var.N0();
-        if (t42Var.l()) {
-            i3 = (int) (i2 / 3.5f);
-        } else {
-            i3 = (i2 / 5) << 1;
+    public final int S(int i) {
+        boolean z = ChatAttachAlertPhotoLayout.T1;
+        uu6 x0 = this.a.x0(i);
+        if (x0 == null) {
+            return -1;
         }
-        int M = i3 - an.M(52.0f);
-        if (M < 0) {
-            M = 0;
+        return ChatAttachAlertPhotoLayout.W1.indexOf(Integer.valueOf(x0.C));
+    }
+
+    @Override
+    public final ArrayList d() {
+        return ChatAttachAlertPhotoLayout.W1;
+    }
+
+    @Override
+    public final void m() {
+        boolean z = ChatAttachAlertPhotoLayout.T1;
+        this.a.X0();
+    }
+
+    @Override
+    public final HashMap u() {
+        return ChatAttachAlertPhotoLayout.V1;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        boolean z = ChatAttachAlertPhotoLayout.T1;
+        uu6 x0 = this.a.x0(i);
+        if (x0 != null && ChatAttachAlertPhotoLayout.V1.containsKey(Integer.valueOf(x0.C))) {
+            return true;
         }
-        int M2 = an.M(36.0f) + M;
-        oo9 oo9Var = this.N;
-        if (oo9Var.getPaddingTop() != M2) {
-            oo9Var.setPadding(an.M(6.0f), M2, an.M(6.0f), an.M(48.0f));
-        }
-    }
-
-    @Override
-    public final void T(h42 h42Var) {
-        int i;
-        try {
-            this.d.k2.getTitleTextView().setBuildFullLayout(true);
-        } catch (Exception unused) {
-        }
-        if (this.Q) {
-            i = 2131745208;
-        } else {
-            i = 2131745214;
-        }
-        setHeaderTitle(qo6.M0(i, null));
-        this.O.g1(0, 0);
-    }
-
-    @Override
-    public final void V() {
-        this.N.E0(0);
-    }
-
-    @Override
-    public int getCurrentItemTop() {
-        oo9 oo9Var = this.N;
-        if (oo9Var.getChildCount() <= 0) {
-            oo9Var.setTopGlowOffset(oo9Var.getPaddingTop());
-            return Integer.MAX_VALUE;
-        }
-        View childAt = oo9Var.getChildAt(0);
-        yn9 yn9Var = (yn9) oo9Var.J(childAt);
-        int top = childAt.getTop() - an.M(36.0f);
-        int M = an.M(7.0f);
-        if (top < an.M(7.0f) || yn9Var == null || yn9Var.b() != 0) {
-            top = M;
-        }
-        oo9Var.setTopGlowOffset(top);
-        return top;
-    }
-
-    @Override
-    public int getFirstOffset() {
-        return an.M(56.0f) + getListTopPadding();
-    }
-
-    @Override
-    public int getListTopPadding() {
-        return this.N.getPaddingTop();
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.M);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.P.setTranslationY(Math.max(0, getCurrentItemTop()));
-    }
-
-    @Override
-    public final int r() {
-        return 1;
-    }
-
-    public void setDelegate(k84 k84Var) {
-        this.M.setDelegate(k84Var);
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
-        invalidate();
+        return false;
     }
 }

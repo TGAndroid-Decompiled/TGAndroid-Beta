@@ -1,23 +1,11 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public interface w96 extends v96 {
-    Object call(Object... objArr);
+import android.app.Activity;
+public final class w96 {
+    public final Activity a;
 
-    Object callBy(Map map);
-
-    List getParameters();
-
-    ba6 getReturnType();
-
-    List getTypeParameters();
-
-    ca6 getVisibility();
-
-    boolean isAbstract();
-
-    boolean isFinal();
-
-    boolean isOpen();
+    public w96(Activity activity) {
+        dvh.i(activity, "Activity must not be null");
+        this.a = activity;
+    }
 }

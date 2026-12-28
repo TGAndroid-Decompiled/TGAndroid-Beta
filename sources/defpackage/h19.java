@@ -1,187 +1,224 @@
 package defpackage;
-public final class h19 extends c45 {
-    public static final int BOOLEAN_FIELD_NUMBER = 1;
-    public static final int BYTES_FIELD_NUMBER = 8;
-    private static final h19 DEFAULT_INSTANCE;
-    public static final int DOUBLE_FIELD_NUMBER = 7;
-    public static final int FLOAT_FIELD_NUMBER = 2;
-    public static final int INTEGER_FIELD_NUMBER = 3;
-    public static final int LONG_FIELD_NUMBER = 4;
-    private static volatile ve8 PARSER = null;
-    public static final int STRING_FIELD_NUMBER = 5;
-    public static final int STRING_SET_FIELD_NUMBER = 6;
-    private int valueCase_ = 0;
-    private Object value_;
 
-    static {
-        h19 h19Var = new h19();
-        DEFAULT_INSTANCE = h19Var;
-        c45.j(h19.class, h19Var);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public abstract class h19 extends FrameLayout implements tie {
+    public final wie a;
+    public final TextView b;
+    public final wk2 c;
+    public final xi3 d;
+    public boolean e;
+    public final sn f;
+    public final qh6 h;
+    public boolean n;
+
+    public h19(e eVar) {
+        super(eVar.getContext());
+        h63 h63Var = h63.h;
+        this.f = new sn(320L, h63Var);
+        this.n = false;
+        Context context = eVar.getContext();
+        wie resourceProvider = eVar.getResourceProvider();
+        this.a = resourceProvider;
+        LinearLayout j = g59.j(context, 0);
+        addView(j, nqh.d(-1, -2.0f, 55, 16.66f, 11.6f, 16.66f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTypeface(nm.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setText(ki6.M0(2131746249, null));
+        j.addView(textView, nqh.r(-2, -2, 51));
+        wk2 wk2Var = new wk2(context);
+        this.c = wk2Var;
+        wk2Var.getDrawable().r(true, true);
+        wk2Var.b(0.3f, 165L, h63Var);
+        wk2Var.setTypeface(nm.o());
+        wk2Var.setTextSize(nm.M(11.0f));
+        wk2Var.setPadding(nm.M(4.33f), 0, nm.M(4.33f), 0);
+        wk2Var.setGravity(3);
+        j.addView(wk2Var, nqh.t(-1, 17, 51, 4, 1, 4, 0));
+        xi3 xi3Var = new xi3(null, context, true, b6f.w0, resourceProvider);
+        this.d = xi3Var;
+        xi3Var.setBackgroundColor(0);
+        xi3Var.setDialogCellDelegate(new e19((yz8) this, eVar, context));
+        xi3Var.K = (byte) 15;
+        xi3Var.L = (byte) 83;
+        addView(xi3Var, nqh.e(-1, -2, 87));
+        updateColors();
+        setWillNotDraw(false);
+        qh6 qh6Var = new qh6();
+        this.h = qh6Var;
+        int i = aje.c6;
+        qh6Var.g(aje.q1(1.25f, aje.u0(i, resourceProvider)), aje.q1(0.8f, aje.u0(i, resourceProvider)));
+        qh6Var.k(8.0f);
     }
 
-    public static h19 n() {
-        return DEFAULT_INSTANCE;
-    }
-
-    public static f19 v() {
-        return (f19) ((a45) DEFAULT_INSTANCE.c(5));
-    }
-
-    public final void A(int i) {
-        this.valueCase_ = 3;
-        this.value_ = Integer.valueOf(i);
-    }
-
-    public final void B(long j) {
-        this.valueCase_ = 4;
-        this.value_ = Long.valueOf(j);
-    }
-
-    public final void C(String str) {
-        this.valueCase_ = 5;
-        this.value_ = str;
-    }
-
-    public final void D(e19 e19Var) {
-        this.value_ = e19Var;
-        this.valueCase_ = 6;
+    public final void a(tub tubVar, ArrayList arrayList) {
+        boolean z;
+        float f;
+        float f2;
+        String S;
+        boolean z2;
+        float f3;
+        boolean z3 = this.n;
+        if (tubVar != null && tubVar.participants_count <= 0) {
+            z = false;
+        } else {
+            z = true;
+        }
+        wk2 wk2Var = this.c;
+        wk2Var.a();
+        float f4 = 0.0f;
+        wk2Var.setPivotX(0.0f);
+        float f5 = 1.0f;
+        if (z3) {
+            ViewPropertyAnimator animate = wk2Var.animate();
+            if (z) {
+                f4 = 1.0f;
+            }
+            ViewPropertyAnimator alpha = animate.alpha(f4);
+            if (z) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.8f;
+            }
+            ViewPropertyAnimator scaleX = alpha.scaleX(f3);
+            if (!z) {
+                f5 = 0.8f;
+            }
+            scaleX.scaleY(f5).setDuration(420L).setInterpolator(h63.h).start();
+        } else {
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            wk2Var.setAlpha(f);
+            if (z) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.0f;
+            }
+            wk2Var.setScaleX(f2);
+            if (z) {
+                f4 = 1.0f;
+            }
+            wk2Var.setScaleY(f4);
+        }
+        if (tubVar != null) {
+            int[] iArr = new int[1];
+            boolean E1 = nm.E1();
+            int i = tubVar.participants_count;
+            if (E1) {
+                iArr[0] = i;
+                S = String.valueOf(i);
+            } else {
+                S = ki6.S(iArr, i);
+            }
+            wk2Var.c(ki6.G(iArr[0], "Subscribers", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S), true, true);
+            if (arrayList != null && !arrayList.isEmpty()) {
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            this.e = z2;
+            xi3 xi3Var = this.d;
+            if (z2) {
+                xi3Var.d0(-tubVar.id, null, 0, false, z3);
+            } else {
+                xa7 xa7Var = (xa7) h50.g(1, arrayList);
+                long j = -tubVar.id;
+                int i2 = xa7Var.k.date;
+                if (xi3Var.K0 != j) {
+                    xi3Var.B4 = -1;
+                }
+                xi3Var.K0 = j;
+                xi3Var.F4 = System.currentTimeMillis();
+                xi3Var.i1 = xa7Var;
+                xi3Var.y2 = false;
+                xi3Var.Q0 = false;
+                xi3Var.U0 = i2;
+                int i3 = xa7Var.k.edit_date;
+                xi3Var.V0 = 0;
+                xi3Var.W0 = false;
+                xi3Var.o1 = xa7Var.j1();
+                xi3Var.X0 = 0;
+                xi3Var.Y0 = 0;
+                xi3Var.Z0 = 0;
+                xi3Var.a1 = xa7Var.S4();
+                xi3Var.j1 = arrayList;
+                xa7 xa7Var2 = xi3Var.i1;
+                if (xa7Var2 != null) {
+                    xi3Var.b1 = xa7Var2.k.send_state;
+                }
+                xi3Var.j0(0, z3);
+            }
+        }
+        if (!z3) {
+            this.f.g(this.e, true);
+        }
+        invalidate();
+        this.n = true;
     }
 
     @Override
-    public final Object c(int i) {
-        ve8 ve8Var;
-        switch (g19.F(i)) {
-            case 0:
-                return (byte) 1;
-            case 1:
-                return null;
-            case 2:
-                return new lk9(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", e19.class});
-            case 3:
-                return new h19();
-            case 4:
-                return new a45(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                ve8 ve8Var2 = PARSER;
-                if (ve8Var2 == null) {
-                    synchronized (h19.class) {
-                        ve8 ve8Var3 = PARSER;
-                        ve8Var = ve8Var3;
-                        if (ve8Var3 == null) {
-                            ?? obj = new Object();
-                            PARSER = obj;
-                            ve8Var = obj;
-                        }
-                    }
-                    return ve8Var;
-                }
-                return ve8Var2;
-            default:
-                yaf.a();
-                return null;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.F6));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float e = this.f.e(this.e);
+        if (e > 0.0f) {
+            qh6 qh6Var = this.h;
+            qh6Var.setAlpha((int) (e * 255.0f));
+            RectF rectF = nm.P;
+            xi3 xi3Var = this.d;
+            rectF.set(xi3Var.getX() + nm.M(xi3Var.L + 6), xi3Var.getY() + nm.M(38.0f), (getWidth() * 0.5f) + xi3Var.getX() + nm.M(xi3Var.L + 6), xi3Var.getY() + nm.M(46.33f));
+            qh6Var.f(rectF);
+            qh6Var.draw(canvas);
+            rectF.set(xi3Var.getX() + nm.M(xi3Var.L + 6), xi3Var.getY() + nm.M(56.0f), (getWidth() * 0.36f) + xi3Var.getX() + nm.M(xi3Var.L + 6), xi3Var.getY() + nm.M(64.33f));
+            qh6Var.f(rectF);
+            qh6Var.draw(canvas);
+            rectF.set(((xi3Var.getX() + xi3Var.getWidth()) - nm.M(16.0f)) - nm.M(43.0f), xi3Var.getY() + nm.M(12.0f), (xi3Var.getX() + xi3Var.getWidth()) - nm.M(16.0f), xi3Var.getY() + nm.M(20.33f));
+            qh6Var.f(rectF);
+            qh6Var.draw(canvas);
+            invalidate();
         }
     }
 
-    public final boolean l() {
-        if (this.valueCase_ == 1) {
-            return ((Boolean) this.value_).booleanValue();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(102.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        int u0 = aje.u0(aje.F6, this.a);
+        RectF rectF = ProfileActivity.o7;
+        wk2 wk2Var = this.c;
+        wk2Var.setTextColor(u0);
+        wk2Var.setBackground(aje.a0(nm.M(9.0f), nm.M(9.0f), aje.q1(0.1f, u0)));
+        this.b.setTextColor(u0);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.h != drawable && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        return false;
-    }
-
-    public final k81 m() {
-        if (this.valueCase_ == 8) {
-            return (k81) this.value_;
-        }
-        return k81.c;
-    }
-
-    public final double o() {
-        if (this.valueCase_ == 7) {
-            return ((Double) this.value_).doubleValue();
-        }
-        return 0.0d;
-    }
-
-    public final float p() {
-        if (this.valueCase_ == 2) {
-            return ((Float) this.value_).floatValue();
-        }
-        return 0.0f;
-    }
-
-    public final int q() {
-        if (this.valueCase_ == 3) {
-            return ((Integer) this.value_).intValue();
-        }
-        return 0;
-    }
-
-    public final long r() {
-        if (this.valueCase_ == 4) {
-            return ((Long) this.value_).longValue();
-        }
-        return 0L;
-    }
-
-    public final String s() {
-        if (this.valueCase_ == 5) {
-            return (String) this.value_;
-        }
-        return "";
-    }
-
-    public final e19 t() {
-        if (this.valueCase_ == 6) {
-            return (e19) this.value_;
-        }
-        return e19.m();
-    }
-
-    public final int u() {
-        switch (this.valueCase_) {
-            case 0:
-                return 9;
-            case 1:
-                return 1;
-            case 2:
-                return 2;
-            case 3:
-                return 3;
-            case 4:
-                return 4;
-            case 5:
-                return 5;
-            case 6:
-                return 6;
-            case 7:
-                return 7;
-            case 8:
-                return 8;
-            default:
-                return 0;
-        }
-    }
-
-    public final void w(boolean z) {
-        this.valueCase_ = 1;
-        this.value_ = Boolean.valueOf(z);
-    }
-
-    public final void x(k81 k81Var) {
-        this.valueCase_ = 8;
-        this.value_ = k81Var;
-    }
-
-    public final void y(double d) {
-        this.valueCase_ = 7;
-        this.value_ = Double.valueOf(d);
-    }
-
-    public final void z(float f) {
-        this.valueCase_ = 2;
-        this.value_ = Float.valueOf(f);
+        return true;
     }
 }

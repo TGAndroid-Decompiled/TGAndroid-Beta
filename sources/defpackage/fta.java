@@ -1,36 +1,10 @@
 package defpackage;
+public final class fta {
+    public final long a;
+    public final n7c b;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.SessionsActivity;
-public final class fta implements ve {
-    public final byte a;
-    public final SessionsActivity b;
-
-    public fta(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-    }
-
-    @Override
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    sessionsActivity.getParentActivity().startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
-            default:
-                sessionsActivity.r0();
-                return;
-        }
+    public fta(long j, n7c n7cVar) {
+        this.a = j;
+        this.b = n7cVar;
     }
 }

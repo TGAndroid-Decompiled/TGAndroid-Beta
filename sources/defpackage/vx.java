@@ -1,32 +1,63 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.Build;
-import android.view.Surface;
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.util.SparseArray;
 public final class vx {
-    public long a;
-    public Bitmap b;
+    public TextPaint a;
+    public final SparseArray b = new SparseArray();
+    public final SparseArray c = new SparseArray();
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public final SparseArray g = new SparseArray();
+    public final SparseArray h = new SparseArray();
+    public final SparseArray i = new SparseArray();
+    public final SparseArray j = new SparseArray();
+    public final SparseArray k = new SparseArray();
+    public final SparseArray l = new SparseArray();
+    public final SparseArray m = new SparseArray();
+    public final SparseArray n = new SparseArray();
+    public final SparseArray o = new SparseArray();
+    public final SparseArray p = new SparseArray();
+    public final SparseArray q = new SparseArray();
+    public final SparseArray r = new SparseArray();
+    public final SparseArray s = new SparseArray();
+    public final SparseArray t = new SparseArray();
+    public final SparseArray u = new SparseArray();
+    public final SparseArray v = new SparseArray();
+    public final SparseArray w = new SparseArray();
+    public final SparseArray x = new SparseArray();
+    public final SparseArray y = new SparseArray();
+    public final SparseArray z = new SparseArray();
+    public final SparseArray A = new SparseArray();
 
-    public static vx a(VideoPlayerHolderBase videoPlayerHolderBase, ux uxVar) {
-        ?? obj = new Object();
-        obj.a = videoPlayerHolderBase.getCurrentPosition();
-        if (videoPlayerHolderBase.firstFrameRendered) {
-            TextureView textureView = uxVar.n;
-            TextureView textureView2 = uxVar.n;
-            if (textureView != null && textureView.getSurfaceTexture() != null) {
-                if (Build.VERSION.SDK_INT >= 24) {
-                    Surface surface = new Surface(textureView2.getSurfaceTexture());
-                    Bitmap createBitmap = Bitmap.createBitmap(textureView2.getMeasuredWidth(), textureView2.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                    an.z0(surface, createBitmap);
-                    surface.release();
-                    obj.b = createBitmap;
-                    return obj;
+    public static void a(kp5 kp5Var, SparseArray sparseArray) {
+        for (int i = 0; i < sparseArray.size(); i++) {
+            int keyAt = sparseArray.keyAt(i);
+            TextPaint textPaint = (TextPaint) sparseArray.valueAt(i);
+            if (textPaint != null) {
+                if ((keyAt & 8) == 0 && (keyAt & 512) == 0) {
+                    textPaint.setColor(aje.v0(null, aje.A6, false));
+                } else {
+                    textPaint.setColor(aje.v0(null, aje.D6, false));
                 }
-                obj.b = textureView2.getBitmap();
             }
         }
-        return obj;
+    }
+
+    public static void b(int i, TextPaint textPaint, Typeface typeface, Typeface typeface2, Typeface typeface3, Typeface typeface4) {
+        if ((i & 1) != 0) {
+            if ((i & 2) != 0) {
+                textPaint.setTypeface(typeface2);
+            } else {
+                textPaint.setTypeface(typeface3);
+            }
+        } else if ((i & 2) != 0) {
+            textPaint.setTypeface(typeface4);
+        } else if ((i & 4) != 0) {
+        } else {
+            textPaint.setTypeface(typeface);
+        }
     }
 }

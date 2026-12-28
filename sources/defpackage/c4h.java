@@ -1,11 +1,17 @@
 package defpackage;
+public final class c4h implements mz7 {
+    public static final c4h a = new Object();
 
-import android.os.Build;
-public abstract class c4h {
-    public static boolean a() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return true;
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

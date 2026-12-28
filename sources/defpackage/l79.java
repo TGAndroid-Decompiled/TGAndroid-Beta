@@ -1,52 +1,96 @@
 package defpackage;
 
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class l79 implements rh2 {
-    public final TLRPC.Chat a;
-    public final uh2 b;
-    public final ProfileActivity c;
+public final class l79 extends of9 {
+    public final g89 c;
 
-    public l79(ProfileActivity profileActivity, TLRPC.Chat chat, uh2 uh2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = uh2Var;
+    public l79(g89 g89Var) {
+        this.c = g89Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        int i;
-        ProfileActivity profileActivity = this.c;
-        UndoView undoView = profileActivity.P;
-        long j = -profileActivity.i1;
-        if (profileActivity.I2.megagroup) {
-            i = 10;
-        } else {
-            i = 9;
+    public final int b() {
+        return this.c.s;
+    }
+
+    @Override
+    public final int d(int i) {
+        g89 g89Var = this.c;
+        p79 p79Var = (p79) g89Var.n.get(g89Var.f(i));
+        if (p79Var.b != null && i == p79Var.d) {
+            return 0;
         }
-        undoView.m(j, user, i);
+        return 1;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User b2 = profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1));
-        if (b2 != null && (chat = this.a) != null && profileActivity.h1 != 0) {
-            uh2 uh2Var = this.b;
-            if (uh2Var.U && uh2Var.getParentLayout() != null) {
-                for (e eVar : uh2Var.getParentLayout().getFragmentStack()) {
-                    if (eVar instanceof ui1) {
-                        ui1 ui1Var = (ui1) eVar;
-                        ui1Var.h1();
-                        an.h3(new m98(ui1Var, b2, chat, (byte) 26));
-                        return;
-                    }
-                }
+    public final void t(kg9 kg9Var, int i) {
+        String str;
+        int i2;
+        g89 g89Var = this.c;
+        p79 p79Var = (p79) g89Var.n.get(g89Var.f(i));
+        int i3 = kg9Var.f;
+        View view = kg9Var.a;
+        int i4 = 1;
+        int i5 = 0;
+        if (i3 == 0) {
+            o79 o79Var = (o79) view;
+            String str2 = p79Var.b;
+            if (g89Var.x || p79Var.a != 2) {
+                i4 = 0;
             }
+            TextView textView = o79Var.b;
+            TextView textView2 = o79Var.a;
+            if (str2 != null) {
+                str = str2.replace('\n', ' ');
+            } else {
+                str = null;
+            }
+            textView2.setText(str);
+            textView2.setTextColor(o79Var.c.y);
+            if (i4 != 0) {
+                i2 = 0;
+            } else {
+                i2 = 8;
+            }
+            textView.setVisibility(i2);
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+            int M = nm.M(15.0f);
+            if (i4 != 0) {
+                i5 = nm.M(6.0f) + nm.M(20.0f) + nm.M(12.0f) + ((int) Math.ceil(vs8.e(textView, textView.getPaint())));
+            }
+            int i6 = M + i5;
+            if (layoutParams.rightMargin != i6) {
+                layoutParams.rightMargin = i6;
+                textView2.setLayoutParams(layoutParams);
+                return;
+            }
+            return;
         }
+        ArrayList arrayList = p79Var.c;
+        int i7 = i - p79Var.d;
+        if (p79Var.b == null) {
+            i4 = 0;
+        }
+        ((m79) view).set((TLRPC.Document) arrayList.get(i7 - i4));
+    }
+
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View m79Var;
+        g89 g89Var = this.c;
+        if (i == 0) {
+            m79Var = new o79(g89Var, viewGroup.getContext());
+            m79Var.setLayoutParams(new wf9(-1, nm.M(44.0f)));
+        } else {
+            m79Var = new m79(viewGroup.getContext(), g89Var.a);
+            m79Var.setLayoutParams(new wf9(-1, -2));
+        }
+        return new kg9(m79Var);
     }
 }

@@ -1,23 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class s1c extends TLObject {
-    public static s1c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1007487743) {
-            if (i != -910564679) {
-                if (i != -867328308) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (s1c) TLObject.TLdeserialize("BusinessAwayMessageSchedule", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public final class s1c extends r1c {
+    public String tone;
+
+    @Override
+    public final String getName() {
+        return "inputAiComposeToneDefault";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.tone = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(535407039);
+        outputSerializedData.writeString(this.tone);
     }
 }

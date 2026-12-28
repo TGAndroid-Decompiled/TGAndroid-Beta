@@ -2,27 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ztc extends TLMethod {
-    public h5c theme;
-    public boolean unsave;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class ztc extends zsc {
+    public long chat_id;
+    public long user_id;
+    public int version;
 
     @Override
     public final String getName() {
-        return "account.saveTheme";
+        return "updateChatParticipantDelete";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt64(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-229175188);
-        this.theme.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.unsave);
+        outputSerializedData.writeInt32(-483443337);
+        outputSerializedData.writeInt64(this.chat_id);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.version);
     }
 }

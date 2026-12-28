@@ -1,28 +1,26 @@
 package defpackage;
 
-import android.view.Menu;
-public final class opd implements zb6, yb6 {
-    public final l04 a;
-    public final Menu b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class opd extends TLMethod {
+    public b9c bot;
 
-    public opd(l04 l04Var, Menu menu) {
-        this.a = l04Var;
-        this.b = menu;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new vsc((byte) 25));
     }
 
     @Override
-    public final void a(String str) {
-        l04 l04Var = this.a;
-        l04Var.b = str;
-        l04Var.b(this.b);
+    public final String getName() {
+        return "bots.getPreviewMedias";
     }
 
     @Override
-    public final void n(Exception exc) {
-        mk4.d("mlkit: failed to detect language in selection");
-        mk4.g(exc, true);
-        l04 l04Var = this.a;
-        l04Var.b = null;
-        l04Var.b(this.b);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1566222003);
+        this.bot.serializeToStream(outputSerializedData);
     }
 }

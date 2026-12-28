@@ -1,83 +1,82 @@
 package defpackage;
-public abstract class xuf {
-    public static final int a = 0;
 
-    static {
-        int i = cvf.G;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class xuf extends FrameLayout implements tie {
+    public final ImageView a;
+    public final TextView b;
+    public final vy0 c;
+    public cn d;
+    public String e;
+    public boolean f;
+    public ShapeDrawable h;
+
+    public xuf(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        addView(imageView, nqh.d(32, 32.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        cke.X(textView, aje.A6, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setMaxLines(1);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        addView(textView, nqh.d(-1, -2.0f, 55, 68.0f, 7.0f, 54.0f, 0.0f));
+        vy0 vy0Var = new vy0((byte) 12, context, this);
+        this.c = vy0Var;
+        cke.X(vy0Var, aje.s6, null);
+        vy0Var.setTextSize(1, 13.0f);
+        vy0Var.setMaxLines(1);
+        vy0Var.setEllipsize(truncateAt);
+        vy0Var.setPivotX(0.0f);
+        addView(vy0Var, nqh.d(-1, -2.0f, 55, 68.0f, 30.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        imageView2.setImageResource(2131231253);
+        cke.s(imageView2, aje.u6, null, PorterDuff.Mode.SRC_IN);
+        addView(imageView2, nqh.d(32, 32.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
     }
 
-    public static String a(Exception exc) {
-        if (exc == null) {
-            return null;
-        }
-        try {
-            String simpleName = exc.getClass().getSimpleName();
-            String message = exc.getMessage();
-            if (message == null) {
-                message = "";
-            }
-            String str = simpleName + ":" + message;
-            int i = vsf.a;
-            if (str.length() > 40) {
-                return str.substring(0, 40);
-            }
-            return str;
-        } catch (Throwable th) {
-            vsf.i("BillingLogger", "Unable to get truncated exception info", th);
-            return null;
-        }
-    }
-
-    public static zsg b(int i, int i2, yk0 yk0Var, String str, xvg xvgVar) {
-        try {
-            gug s = zug.s();
-            int i3 = yk0Var.a;
-            s.b();
-            zug.r((zug) s.b, i3);
-            String str2 = yk0Var.c;
-            s.b();
-            zug.o((zug) s.b, str2);
-            int i4 = yk0Var.b;
-            if (i4 != 0) {
-                s.b();
-                zug.p((zug) s.b, i4);
-            }
-            if (i != 0) {
-                s.b();
-                zug.q((zug) s.b, i);
-            }
-            if (str != null) {
-                s.b();
-                zug.n((zug) s.b, str);
-            }
-            nsg u = zsg.u();
-            u.c(s);
-            u.b();
-            zsg.t((zsg) u.b, i2);
-            if (!xvgVar.equals(xvg.BROADCAST_ACTION_UNSPECIFIED)) {
-                u.b();
-                zsg.p((zsg) u.b, xvgVar);
-            }
-            return (zsg) u.a();
-        } catch (Throwable th) {
-            vsf.i("BillingLogger", "Unable to create logging payload", th);
-            return null;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            canvas.drawRect(nm.M(64.0f), getHeight() - 1, getWidth(), getHeight(), aje.h0);
         }
     }
 
-    public static ztg c(int i, xvg xvgVar) {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(56.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
         try {
-            htg s = ztg.s();
-            s.b();
-            ztg.r((ztg) s.b, i);
-            if (!xvgVar.equals(xvg.BROADCAST_ACTION_UNSPECIFIED)) {
-                s.b();
-                ztg.o((ztg) s.b, xvgVar);
+            ShapeDrawable shapeDrawable = this.h;
+            if (shapeDrawable != null) {
+                aje.B1(aje.q1(0.1f, aje.v0(null, aje.A6, false)), shapeDrawable);
+                ImageView imageView = this.a;
+                if (imageView != null) {
+                    imageView.invalidate();
+                }
             }
-            return (ztg) s.a();
         } catch (Exception e) {
-            vsf.i("BillingLogger", "Unable to create logging payload", e);
-            return null;
+            tg4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

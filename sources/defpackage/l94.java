@@ -1,31 +1,10 @@
 package defpackage;
-public final class l94 implements n16 {
-    public final boolean a;
+public final class l94 {
+    public final byte[] a;
+    public final String b;
 
-    public l94(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final j28 b() {
-        return null;
-    }
-
-    @Override
-    public final boolean isActive() {
-        return this.a;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Empty{");
-        if (this.a) {
-            str = "Active";
-        } else {
-            str = "New";
-        }
-        sb.append(str);
-        sb.append('}');
-        return sb.toString();
+    public l94(String str, byte[] bArr) {
+        this.a = bArr;
+        this.b = str;
     }
 }

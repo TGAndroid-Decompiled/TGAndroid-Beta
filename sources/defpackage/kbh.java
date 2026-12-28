@@ -1,18 +1,17 @@
 package defpackage;
+public final class kbh implements mz7 {
+    public static final kbh a = new Object();
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-public abstract class kbh {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            y2b.u(window);
-        } else if (i >= 30) {
-            y2b.t(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

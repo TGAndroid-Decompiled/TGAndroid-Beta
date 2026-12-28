@@ -1,37 +1,79 @@
 package defpackage;
-public final class tqb implements Runnable {
-    public final byte a;
-    public final jrb b;
-    public final int c;
-    public final int d;
 
-    public tqb(jrb jrbVar, int i, int i2, byte b) {
-        this.a = b;
-        this.b = jrbVar;
-        this.c = i;
-        this.d = i2;
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class tqb extends TLObject {
+    public String address;
+    public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
+    public String first_name;
+    public t0c geo;
+    public int heading;
+    public boolean invert_media;
+    public String last_name;
+    public String message;
+    public boolean no_webpage;
+    public int period;
+    public String phone_number;
+    public String provider;
+    public int proximity_notification_radius;
+    public TLRPC.ReplyMarkup reply_markup;
+    public ylc rich_message;
+    public String title;
+    public String vcard;
+    public String venue_id;
+    public String venue_type;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        jrb jrbVar = this.b;
-        switch (b) {
-            case 0:
-                jrbVar.f(i2 + 1, i + 1);
-                return;
+    public static tqb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tqbVar;
+        switch (i) {
+            case -2137335386:
+                tqbVar = new tqb();
+                break;
+            case -1970903652:
+                tqbVar = new tqb();
+                break;
+            case -1937807902:
+                tqbVar = new tqb();
+                break;
+            case -1222451611:
+                tqbVar = new tqb();
+                break;
+            case -1163823052:
+                tqbVar = new tqb();
+                break;
+            case 85477117:
+                tqbVar = new tqb();
+                break;
+            case 174161531:
+                tqbVar = new tqb();
+                break;
+            case 175419739:
+                tqbVar = new TLRPC.TL_botInlineMessageMediaAuto_layer74();
+                break;
+            case 416402882:
+                tqbVar = new tqb();
+                break;
+            case 894081801:
+                tqbVar = new tqb();
+                break;
+            case 904770772:
+                tqbVar = new TLRPC.TL_botInlineMessageMediaContact_layer81();
+                break;
+            case 982505656:
+                tqbVar = new tqb();
+                break;
+            case 1130767150:
+                tqbVar = new TLRPC.TL_botInlineMessageMediaVenue_layer77();
+                break;
+            case 1984755728:
+                tqbVar = new tqb();
+                break;
             default:
-                if (!jrbVar.i && i2 == jrbVar.h) {
-                    if (jrbVar.m == i) {
-                        jrbVar.m = -1;
-                    }
-                    jrbVar.A = false;
-                    jrbVar.o();
-                    return;
-                }
-                return;
+                tqbVar = null;
+                break;
         }
+        return (tqb) TLObject.TLdeserialize("BotInlineMessage", tqbVar, inputSerializedData, i, z);
     }
 }

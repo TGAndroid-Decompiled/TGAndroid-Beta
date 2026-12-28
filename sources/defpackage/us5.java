@@ -1,20 +1,135 @@
 package defpackage;
-public final class us5 {
-    public final ft5 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
 
-    public us5(ft5 ft5Var, long j, int i) {
-        boolean z;
-        this.a = ft5Var;
-        this.b = j;
-        this.c = i;
-        if ((ft5Var instanceof ct5) && ((ct5) ft5Var).y) {
-            z = true;
+import android.content.Context;
+import android.graphics.Bitmap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+public final class us5 implements wy {
+    public final Context a;
+    public final jy3 b;
+    public final j93 c;
+    public final vy d;
+    public final boolean e;
+    public final ScheduledExecutorService f;
+    public x0a g;
+    public byte h;
+    public volatile byte i;
+
+    public us5(Context context, jy3 jy3Var, vy vyVar, j93 j93Var, boolean z) {
+        boolean z2;
+        if (jy3Var.d != -9223372036854775807L) {
+            z2 = true;
         } else {
-            z = false;
+            z2 = false;
         }
-        this.d = z;
+        evh.q(z2);
+        evh.q(jy3Var.e != -2147483647);
+        this.a = context;
+        this.b = jy3Var;
+        this.d = vyVar;
+        this.c = j93Var;
+        this.e = z;
+        this.f = Executors.newSingleThreadScheduledExecutor();
+        this.h = (byte) 0;
+    }
+
+    public final void a(final Bitmap bitmap, final dt4 dt4Var) {
+        try {
+            x0a x0aVar = this.g;
+            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+            if (x0aVar == null) {
+                this.g = this.d.d(dt4Var);
+                this.f.schedule(new Runnable(this) {
+                    public final us5 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r4;
+                        dt4 dt4Var2 = dt4Var;
+                        Bitmap bitmap2 = bitmap;
+                        us5 us5Var = this.b;
+                        switch (b) {
+                            case 0:
+                                us5Var.a(bitmap2, dt4Var2);
+                                return;
+                            default:
+                                us5Var.a(bitmap2, dt4Var2);
+                                return;
+                        }
+                    }
+                }, 10L, timeUnit);
+                return;
+            }
+            jy3 jy3Var = this.b;
+            int e = x0aVar.e(bitmap, new jv2(jy3Var.e, 0, jy3Var.d));
+            if (e != 1) {
+                if (e != 2) {
+                    if (e == 3) {
+                        this.i = (byte) 100;
+                        return;
+                    }
+                    throw new IllegalStateException();
+                }
+                this.f.schedule(new Runnable(this) {
+                    public final us5 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r4;
+                        dt4 dt4Var2 = dt4Var;
+                        Bitmap bitmap2 = bitmap;
+                        us5 us5Var = this.b;
+                        switch (b) {
+                            case 0:
+                                us5Var.a(bitmap2, dt4Var2);
+                                return;
+                            default:
+                                us5Var.a(bitmap2, dt4Var2);
+                                return;
+                        }
+                    }
+                }, 10L, timeUnit);
+                return;
+            }
+            this.i = (byte) 100;
+            this.g.f();
+        } catch (bb4 e2) {
+            this.d.a(e2);
+        } catch (RuntimeException e3) {
+            this.d.a(bb4.a(1000, e3));
+        }
+    }
+
+    @Override
+    public final int b(i50 i50Var) {
+        if (this.h == 2) {
+            i50Var.a = this.i;
+        }
+        return this.h;
+    }
+
+    @Override
+    public final hv5 e() {
+        return th9.h;
+    }
+
+    @Override
+    public final void release() {
+        this.h = (byte) 0;
+        this.f.shutdownNow();
+    }
+
+    @Override
+    public final void start() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.us5.start():void");
     }
 }

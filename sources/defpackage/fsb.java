@@ -1,26 +1,26 @@
 package defpackage;
 
-import android.view.View;
-public final class fsb implements View.OnClickListener {
-    public final byte a;
-    public final ksb b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class fsb extends esb {
+    public String new_value;
+    public String prev_value;
 
-    public fsb(ksb ksbVar, byte b) {
-        this.a = b;
-        this.b = ksbVar;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionChangeAbout";
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        ksb ksbVar = this.b;
-        switch (b) {
-            case 0:
-                ksbVar.V0();
-                return;
-            default:
-                ksbVar.Y0();
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = inputSerializedData.readString(z);
+        this.new_value = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1427671598);
+        outputSerializedData.writeString(this.prev_value);
+        outputSerializedData.writeString(this.new_value);
     }
 }

@@ -1,17 +1,24 @@
 package defpackage;
-public final class ayf implements t68 {
-    public static final ayf a = new Object();
+public final class ayf implements ed5 {
+    public final cyf a;
+    public final lyf b;
+    public final long c;
+    public final byte[] d;
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)));
+    public ayf(cyf cyfVar, lyf lyfVar, long j, byte[] bArr) {
+        this.a = cyfVar;
+        this.b = lyfVar;
+        this.c = j;
+        this.d = bArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void a() {
+        this.b.b(5, null, this.c);
+    }
+
+    @Override
+    public final void b() {
+        this.b.b(3, null, this.c);
     }
 }

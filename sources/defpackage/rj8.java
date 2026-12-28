@@ -1,13 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public interface rj8 {
-    void a(TL_account.Password password);
+import org.telegram.ui.PhotoViewer;
+public final class rj8 implements Runnable {
+    public final PhotoViewer a;
 
-    void b();
+    public rj8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
+    }
 
-    void c(jfd jfdVar);
-
-    boolean d(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, s6c s6cVar);
+    @Override
+    public final void run() {
+        PhotoViewer photoViewer = this.a;
+        xa7 xa7Var = photoViewer.V4;
+        if (xa7Var == null) {
+            return;
+        }
+        og4.I(xa7Var.K1).e0(photoViewer.V4.I0(), true, false);
+    }
 }

@@ -1,29 +1,128 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ib6 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final rb6 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
+public final class ib6 extends View {
+    public static DecelerateInterpolator w;
+    public static Paint x;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public uf1 s;
 
-    public ib6(rb6 rb6Var, byte b) {
-        this.a = b;
-        this.b = rb6Var;
+    public ib6(Context context) {
+        super(context);
+        this.f = 1.0f;
+        this.r = new RectF();
+        if (w == null) {
+            w = new DecelerateInterpolator();
+            Paint paint = new Paint(1);
+            x = paint;
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            x.setStrokeWidth(nm.M(2.0f));
+        }
+    }
+
+    public final void a(boolean z, float f) {
+        if (!z) {
+            this.e = f;
+            this.c = f;
+        } else {
+            this.c = this.e;
+        }
+        if (f != 1.0f) {
+            this.f = 1.0f;
+        }
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        invalidate();
+    }
+
+    public float getCurrentProgress() {
+        return this.b;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        rb6 rb6Var = this.b;
-        switch (b) {
-            case 0:
-                rb6Var.O1.setTranslationY(0.0f);
-                return;
-            default:
-                rb6Var.R1 = false;
-                rb6Var.O1.setTranslationY(0.0f);
-                rb6Var.e0();
-                return;
+    public final void onDraw(Canvas canvas) {
+        int i = this.h;
+        RectF rectF = this.r;
+        if (i != 0 && this.e != 1.0f) {
+            x.setColor(i);
+            x.setAlpha((int) (this.f * 255.0f));
+            getWidth();
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
         }
+        x.setColor(this.n);
+        x.setAlpha((int) (this.f * 255.0f));
+        rectF.set(0.0f, 0.0f, getWidth() * this.e, getHeight());
+        canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        if (this.f > 0.0f) {
+            uf1 uf1Var = this.s;
+            if (uf1Var == null) {
+                uf1Var = new uf1(160, 0);
+                this.s = uf1Var;
+                uf1Var.k = false;
+                uf1Var.n = 0.8f;
+                uf1Var.m = 1.2f;
+            }
+            uf1Var.f = getMeasuredWidth();
+            this.s.a(getHeight() / 2.0f, canvas, rectF, null);
+            invalidate();
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        float f = this.e;
+        if (f != 1.0f) {
+            float f2 = this.b;
+            if (f != f2) {
+                float f3 = this.c;
+                float f4 = f2 - f3;
+                if (f4 > 0.0f) {
+                    long j2 = this.d + j;
+                    this.d = j2;
+                    if (j2 >= 300) {
+                        this.e = f2;
+                        this.c = f2;
+                        this.d = 0L;
+                    } else {
+                        this.e = (w.getInterpolation(((float) j2) / 300.0f) * f4) + f3;
+                    }
+                }
+                invalidate();
+            }
+        }
+        int i2 = (this.e > 1.0f ? 1 : (this.e == 1.0f ? 0 : -1));
+        if (i2 >= 0 && i2 == 0) {
+            float f5 = this.f;
+            if (f5 != 0.0f) {
+                float f6 = f5 - (((float) j) / 200.0f);
+                this.f = f6;
+                if (f6 <= 0.0f) {
+                    this.f = 0.0f;
+                }
+                invalidate();
+            }
+        }
+    }
+
+    public void setBackColor(int i) {
+        this.h = i;
+    }
+
+    public void setProgressColor(int i) {
+        this.n = i;
     }
 }

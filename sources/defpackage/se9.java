@@ -1,26 +1,28 @@
 package defpackage;
-
-import android.view.View;
-import org.telegram.ui.ProxyListActivity;
-public final class se9 implements eo9, ve {
-    public final ProxyListActivity a;
-
-    public se9(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
+public abstract class se9 extends jf9 {
+    public boolean E(kf9 kf9Var) {
+        return true;
     }
 
-    @Override
-    public final boolean e(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i >= proxyListActivity.n && i < proxyListActivity.r) {
-            proxyListActivity.a.N(i);
-            return true;
-        }
-        return false;
+    public String F(int i) {
+        return null;
     }
 
-    @Override
-    public final void o(df dfVar, int i) {
-        this.a.n0();
+    public void G(kf9 kf9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    public float H(kf9 kf9Var) {
+        return kf9Var.computeVerticalScrollOffset() / ((e() * kf9Var.getChildAt(0).getMeasuredHeight()) - kf9Var.getMeasuredHeight());
+    }
+
+    public void I() {
+    }
+
+    public void K() {
+    }
+
+    public void J(kf9 kf9Var) {
     }
 }

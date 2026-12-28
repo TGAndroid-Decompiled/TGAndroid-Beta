@@ -1,32 +1,27 @@
 package defpackage;
-public final class jmd {
-    public final int a;
-    public final int b;
 
-    public jmd(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class jmd extends TLMethod {
+    public String phone_number;
+    public lxb settings;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return r5d.a(inputSerializedData, i, z);
     }
 
-    public final int a() {
-        return this.b - this.a;
+    @Override
+    public final String getName() {
+        return "account.sendVerifyPhoneCode";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || jmd.class != obj.getClass()) {
-            return false;
-        }
-        jmd jmdVar = (jmd) obj;
-        if (this.b == jmdVar.b && this.a == jmdVar.a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1516022023);
+        outputSerializedData.writeString(this.phone_number);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

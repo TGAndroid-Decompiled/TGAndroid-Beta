@@ -1,27 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class k56 implements RequestDelegate {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class k56 extends AnimatorListenerAdapter {
     public final byte a;
-    public final m56 b;
+    public final t56 b;
 
-    public k56(m56 m56Var, byte b) {
+    public k56(t56 t56Var, byte b) {
         this.a = b;
-        this.b = m56Var;
+        this.b = t56Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        m56 m56Var = this.b;
+        t56 t56Var = this.b;
         switch (b) {
             case 0:
-                an.h3(new c56(m56Var, tL_error, tLObject, (byte) 1));
+                t56Var.O1.setTranslationY(0.0f);
                 return;
             default:
-                an.h3(new xe5(m56Var, tL_error, (byte) 24));
+                t56Var.R1 = false;
+                t56Var.O1.setTranslationY(0.0f);
+                t56Var.d0();
                 return;
         }
     }

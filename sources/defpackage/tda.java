@@ -1,297 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.ui.SessionsActivity;
-public final class tda extends oo9 {
-    public final byte i3;
-    public final Object j3;
+import java.util.HashMap;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tda implements Runnable {
+    public final byte a;
+    public final ph0 b;
+    public final ArrayList c;
+    public final boolean d;
+    public final int e;
+    public final TLObject f;
+    public final boolean h;
+    public final TLObject n;
+    public final Object r;
+    public final int s;
 
-    public tda(byte b, Context context, Object obj) {
-        super(context, null);
-        this.i3 = b;
-        this.j3 = obj;
+    public tda(gj7 gj7Var, qzc qzcVar, int i, boolean z, rzc rzcVar, ArrayList arrayList, HashMap hashMap, int i2, boolean z2) {
+        this.a = (byte) 2;
+        this.b = gj7Var;
+        this.f = qzcVar;
+        this.e = i;
+        this.d = z;
+        this.n = rzcVar;
+        this.c = arrayList;
+        this.r = hashMap;
+        this.s = i2;
+        this.h = z2;
     }
 
     @Override
-    public final boolean O0(View view, float f, float f2) {
-        switch (this.i3) {
-            case 5:
-                return true;
-            case 8:
-                if (!((epe) this.j3).n) {
-                    return true;
-                }
-                int M = an.M(6.0f);
-                RectF rectF = ((cpe) view).c;
-                float f3 = M;
-                if (rectF.left - f3 >= f || rectF.right + f3 <= f) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.O0(view, f, f2);
-        }
-    }
-
-    @Override
-    public final boolean Z0() {
-        switch (this.i3) {
-            case 7:
-                if (getAdapter() != null && ((xge) this.j3).A1 && getAdapter().b() <= 2) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.Z0();
-        }
-    }
-
-    @Override
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        switch (this.i3) {
-            case 8:
-                super.addView(view, i, layoutParams);
-                if (((epe) this.j3).c0) {
-                    view.setScaleX(0.3f);
-                    view.setScaleY(0.3f);
-                    view.setAlpha(0.0f);
-                    return;
-                }
-                view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
-                view.setAlpha(1.0f);
-                return;
-            default:
-                super.addView(view, i, layoutParams);
-                return;
-        }
-    }
-
-    @Override
-    public final Integer d1(int i) {
-        int i2;
-        switch (this.i3) {
-            case 1:
-                return 0;
-            case 2:
-            default:
-                return super.d1(i);
-            case 3:
-                i2 = ((SessionsActivity) this.j3).terminateAllSessionsRow;
-                krd krdVar = this.r2;
-                if (i == i2) {
-                    return Integer.valueOf(ord.q1(0.1f, ord.u0(ord.j7, krdVar)));
-                }
-                return Integer.valueOf(ord.u0(ord.c6, krdVar));
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.i3) {
-            case 2:
-                gp3 gp3Var = (gp3) this.j3;
-                xh6 xh6Var = gp3Var.i0;
-                lh3 lh3Var = gp3Var.g0;
-                dfa dfaVar = gp3Var.h0;
-                if (dfaVar != null && lh3Var != null && xh6Var != null && dfaVar.q0) {
-                    canvas.save();
-                    invalidate();
-                    int b = dfaVar.b() - 1;
-                    int i = 0;
-                    while (true) {
-                        if (i < getChildCount()) {
-                            View childAt = getChildAt(i);
-                            if (RecyclerView.U(childAt) == b) {
-                                canvas.clipRect(0.0f, 0.0f, getWidth(), childAt.getTranslationY() + childAt.getBottom());
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                super.dispatchDraw(canvas);
-                if (dfaVar != null && lh3Var != null && xh6Var != null && dfaVar.q0) {
-                    canvas.restore();
-                }
-                if (dfaVar != null && dfaVar.s0 != null) {
-                    canvas.save();
-                    canvas.translate(dfaVar.s0.getLeft(), dfaVar.s0.getTranslationY() + dfaVar.s0.getTop());
-                    dfaVar.s0.draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 1:
-                LinearLayout linearLayout = ((mea) this.j3).f;
-                if (linearLayout != null && linearLayout.getAlpha() > 0.5f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float floatValue;
-        float floatValue2;
-        switch (this.i3) {
-            case 6:
-                bob bobVar = (bob) this.j3;
-                dr drVar = bobVar.e2;
-                if ((view instanceof fmb) && bobVar.K1) {
-                    int b = bobVar.l1.W(view).b();
-                    canvas.save();
-                    ArrayList arrayList = (ArrayList) drVar.d;
-                    float f = 0.0f;
-                    if (arrayList.isEmpty()) {
-                        floatValue = 0.0f;
-                    } else {
-                        floatValue = ((Float) arrayList.get(b - ((b / 6) * 6))).floatValue();
-                    }
-                    canvas.rotate(floatValue, (view.getMeasuredWidth() / 2.0f) + view.getLeft(), (view.getMeasuredHeight() / 2.0f) + view.getTop());
-                    ArrayList arrayList2 = (ArrayList) drVar.e;
-                    if (arrayList2.isEmpty()) {
-                        floatValue2 = 0.0f;
-                    } else {
-                        floatValue2 = ((Float) arrayList2.get(b - ((b / 6) * 6))).floatValue();
-                    }
-                    ArrayList arrayList3 = (ArrayList) drVar.f;
-                    if (!arrayList3.isEmpty()) {
-                        f = ((Float) arrayList3.get(b - ((b / 6) * 6))).floatValue();
-                    }
-                    canvas.translate(floatValue2, f);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    invalidate();
-                    return drawChild;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i3;
-        krd krdVar = this.r2;
-        Object obj = this.j3;
-        switch (b) {
-            case 4:
-                boolean h = h13.e().h(motionEvent, ((p2b) obj).k1, null, krdVar);
-                if (super.onInterceptTouchEvent(motionEvent) || h) {
-                    return true;
-                }
-                return false;
-            case 5:
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-            case 6:
-                bob bobVar = (bob) obj;
-                if (bobVar.K1) {
-                    return super.onInterceptTouchEvent(motionEvent);
-                }
-                boolean h2 = h13.e().h(motionEvent, bobVar.l1, bobVar.f2, krdVar);
-                if (super.onInterceptTouchEvent(motionEvent) || h2) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.i3;
-        Object obj = this.j3;
+    public final void run() {
+        int i;
+        byte b = this.a;
+        Object obj = this.r;
+        TLObject tLObject = this.n;
+        TLObject tLObject2 = this.f;
+        ph0 ph0Var = this.b;
         switch (b) {
             case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                ((yda) obj).a();
+                vfa vfaVar = (vfa) ph0Var;
+                is3 is3Var = vfaVar.getMessagesStorage().a;
+                ArrayList arrayList = this.c;
+                boolean z = this.d;
+                int i2 = this.e;
+                boolean z2 = this.h;
+                is3Var.b(new tda(vfaVar, arrayList, z ? 1 : 0, i2, (TLRPC.Message) tLObject2, z2 ? 1 : 0, (TLRPC.Message) tLObject, (xa7) obj, this.s, (byte) 1));
                 return;
-            case 5:
-                ((iab) obj).z0();
-                super.onLayout(z, i, i2, i3, i4);
+            case 1:
+                vfa vfaVar2 = (vfa) ph0Var;
+                xl7 messagesStorage = vfaVar2.getMessagesStorage();
+                ArrayList arrayList2 = this.c;
+                boolean z3 = this.d;
+                messagesStorage.o1(arrayList2, true, false, false, 0, false, z3 ? 1 : 0, 0L);
+                int i3 = this.e;
+                boolean z4 = this.h;
+                int i4 = this.s;
+                nm.h3(new fea(vfaVar2, i3, (TLRPC.Message) tLObject2, z4 ? 1 : 0, z3 ? 1 : 0, (TLRPC.Message) tLObject, (xa7) obj, i4));
                 return;
             default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void requestLayout() {
-        byte b = this.i3;
-        Object obj = this.j3;
-        switch (b) {
-            case 4:
-                if (!((p2b) obj).p1) {
-                    super.requestLayout();
-                    return;
+                gj7 gj7Var = (gj7) ph0Var;
+                qzc qzcVar = (qzc) tLObject2;
+                rzc rzcVar = (rzc) tLObject;
+                HashMap hashMap = (HashMap) obj;
+                xo6 xo6Var = gj7Var.g1;
+                LongSparseIntArray longSparseIntArray = gj7Var.C0;
+                long currentTimeMillis = System.currentTimeMillis() - gj7Var.n1.get(qzcVar.id, 0L);
+                if (qzcVar.bot) {
+                    i = 5000;
+                } else {
+                    i = 60000;
                 }
-                return;
-            case 5:
-            default:
-                super.requestLayout();
-                return;
-            case 6:
-                if (!((bob) obj).Z1) {
-                    super.requestLayout();
-                    return;
+                if (currentTimeMillis > i) {
+                    gj7Var.k3(qzcVar, this.e, this.d, null);
                 }
+                if (rzcVar != null) {
+                    if (xo6Var.f(qzcVar.id) == null) {
+                        xo6Var.k(qzcVar.id, rzcVar);
+                        gj7Var.o4.O(qzcVar.id);
+                        o5b.v(gj7Var.currentAccount, false).N(rzcVar);
+                        int indexOfKey = longSparseIntArray.indexOfKey(qzcVar.id);
+                        if (rzcVar.blocked) {
+                            if (indexOfKey < 0) {
+                                longSparseIntArray.put(qzcVar.id, 1);
+                                gj7Var.getNotificationCenter().k(46, new Object[0]);
+                            }
+                        } else if (indexOfKey >= 0) {
+                            longSparseIntArray.removeAt(indexOfKey);
+                            gj7Var.getNotificationCenter().k(46, new Object[0]);
+                        }
+                    }
+                    gj7Var.getNotificationCenter().k(70, Long.valueOf(qzcVar.id), rzcVar);
+                }
+                gj7Var.getNotificationCenter().k(71, Long.valueOf(qzcVar.id), this.c, hashMap, Integer.valueOf(this.s), Boolean.valueOf(this.h));
                 return;
         }
     }
 
-    @Override
-    public final void setAlpha(float f) {
-        switch (this.i3) {
-            case 8:
-                super.setAlpha(f);
-                ((epe) this.j3).invalidate();
-                return;
-            default:
-                super.setAlpha(f);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.i3) {
-            case 7:
-                super.setTranslationY(f);
-                getLocationInWindow(new int[2]);
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
-    }
-
-    public tda(KeyEvent.Callback callback, Context context, krd krdVar, byte b) {
-        super(context, krdVar);
-        this.i3 = b;
-        this.j3 = callback;
+    public tda(vfa vfaVar, ArrayList arrayList, int i, int i2, TLRPC.Message message, int i3, TLRPC.Message message2, xa7 xa7Var, int i4, byte b) {
+        this.a = b;
+        this.b = vfaVar;
+        this.c = arrayList;
+        this.d = i;
+        this.e = i2;
+        this.f = message;
+        this.h = i3;
+        this.n = message2;
+        this.r = xa7Var;
+        this.s = i4;
     }
 }

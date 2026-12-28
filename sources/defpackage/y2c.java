@@ -1,35 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class y2c extends TLObject {
-    public int from_version;
-    public ArrayList<v2c> keywords = new ArrayList<>();
-    public String lang_code;
-    public int version;
+public final class y2c extends w2c {
+    public byte[] A;
+    public byte[] M1;
+    public long srp_id;
 
     @Override
     public final String getName() {
-        return "emojiKeywordsDifference";
+        return "inputCheckPasswordSRP";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.lang_code = inputSerializedData.readString(z);
-        this.from_version = inputSerializedData.readInt32(z);
-        this.version = inputSerializedData.readInt32(z);
-        this.keywords = Vector.deserialize(inputSerializedData, new b1c((byte) 2), z);
+        this.srp_id = inputSerializedData.readInt64(z);
+        this.A = inputSerializedData.readByteArray(z);
+        this.M1 = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1556570557);
-        outputSerializedData.writeString(this.lang_code);
-        outputSerializedData.writeInt32(this.from_version);
-        outputSerializedData.writeInt32(this.version);
-        Vector.serialize(outputSerializedData, this.keywords);
+        outputSerializedData.writeInt32(-763367294);
+        outputSerializedData.writeInt64(this.srp_id);
+        outputSerializedData.writeByteArray(this.A);
+        outputSerializedData.writeByteArray(this.M1);
     }
 }

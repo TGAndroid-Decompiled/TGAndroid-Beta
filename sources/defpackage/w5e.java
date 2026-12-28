@@ -1,69 +1,62 @@
 package defpackage;
-public final class w5e {
-    public static final w5e d = new w5e(new v5e[0]);
-    public static final String e;
-    public final int a;
-    public final tq9 b;
-    public int c;
 
-    static {
-        String str = ghe.a;
-        e = "0";
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class w5e extends TLMethod {
+    public int collection_id;
+    public boolean exclude_hosted;
+    public boolean exclude_saved;
+    public boolean exclude_unique;
+    public boolean exclude_unlimited;
+    public boolean exclude_unsaved;
+    public boolean exclude_unupgradable;
+    public boolean exclude_upgradable;
+    public int flags;
+    public int limit;
+    public String offset;
+    public p5c peer;
+    public boolean peer_color_available;
+    public boolean sort_by_value;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ifd.a(inputSerializedData, i, z);
     }
 
-    public w5e(v5e... v5eVarArr) {
-        tq9 r = t06.r(v5eVarArr);
-        this.b = r;
-        this.a = v5eVarArr.length;
-        int i = 0;
-        while (i < r.d) {
-            int i2 = i + 1;
-            for (int i3 = i2; i3 < r.d; i3++) {
-                if (((v5e) r.get(i)).equals(r.get(i3))) {
-                    rmf.e("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
-                }
-            }
-            i = i2;
+    @Override
+    public final String getName() {
+        return "payments.getSavedStarGifts";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1558583959);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_unsaved);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.exclude_saved);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.exclude_unlimited);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.exclude_unique);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.sort_by_value);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 128, this.exclude_upgradable);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 256, this.exclude_unupgradable);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 512, this.peer_color_available);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, 1024, this.exclude_hosted);
+        this.flags = flag9;
+        outputSerializedData.writeInt32(flag9);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeInt32(this.collection_id);
         }
-    }
-
-    public final v5e a(int i) {
-        return (v5e) this.b.get(i);
-    }
-
-    public final int b(v5e v5eVar) {
-        int indexOf = this.b.indexOf(v5eVar);
-        if (indexOf >= 0) {
-            return indexOf;
-        }
-        return -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && w5e.class == obj.getClass()) {
-                w5e w5eVar = (w5e) obj;
-                if (this.a == w5eVar.a && this.b.equals(w5eVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = this.c;
-        if (i == 0) {
-            int hashCode = this.b.hashCode();
-            this.c = hashCode;
-            return hashCode;
-        }
-        return i;
-    }
-
-    public final String toString() {
-        return this.b.toString();
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

@@ -1,30 +1,50 @@
 package defpackage;
+public final class shb extends qe3 {
+    public final xhb F;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
-public final class shb implements j3b {
-    public final byte a;
-    public final ad5 b;
-
-    public shb(ad5 ad5Var, byte b) {
-        this.a = b;
-        this.b = ad5Var;
+    public shb(xhb xhbVar) {
+        this.F = xhbVar;
     }
 
     @Override
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
-        byte b = this.a;
-        ad5 ad5Var = this.b;
-        switch (b) {
-            case 0:
-                oo9 oo9Var = (oo9) recyclerView;
-                rn0.a(oo9Var, canvas, rectF, oo9Var, ad5Var);
-                return;
-            default:
-                oo9 oo9Var2 = (oo9) recyclerView;
-                rn0.a(oo9Var2, canvas, rectF, oo9Var2, ad5Var);
-                return;
-        }
+    public final void M() {
+        xhb xhbVar = this.F;
+        cib cibVar = xhbVar.d0;
+        int i = cib.W1;
+        cibVar.b.invalidate();
+        xhbVar.e.invalidate();
+    }
+
+    @Override
+    public final void O() {
+        xhb xhbVar = this.F;
+        cib cibVar = xhbVar.d0;
+        int i = cib.W1;
+        cibVar.b.invalidate();
+        xhbVar.e.invalidate();
+    }
+
+    @Override
+    public final void P(kg9 kg9Var) {
+        xhb xhbVar = this.F;
+        cib cibVar = xhbVar.d0;
+        int i = cib.W1;
+        cibVar.b.invalidate();
+        xhbVar.e.invalidate();
+        xhbVar.f.invalidate();
+    }
+
+    @Override
+    public final void Q() {
+        xhb xhbVar = this.F;
+        cib cibVar = xhbVar.d0;
+        int i = cib.W1;
+        cibVar.b.invalidate();
+        xhbVar.e.invalidate();
+    }
+
+    @Override
+    public final boolean t(kg9 kg9Var) {
+        return true;
     }
 }

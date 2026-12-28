@@ -1,27 +1,40 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class x0e extends AnimatorListenerAdapter {
-    public final byte a;
-    public final y0e b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class x0e extends TLMethod {
+    public boolean archived;
+    public x7c stickerset;
 
-    public x0e(y0e y0eVar, byte b) {
-        this.a = b;
-        this.b = y0eVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 904138920) {
+            if (i != 946083368) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.sets = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (aed) TLObject.TLdeserialize("messages.StickerSetInstallResult", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        y0e y0eVar = this.b;
-        switch (b) {
-            case 0:
-                y0eVar.b.s.setVisibility(8);
-                return;
-            default:
-                y0eVar.b.a.setVisibility(8);
-                return;
-        }
+    public final String getName() {
+        return "messages.installStickerSet";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946871200);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.archived);
     }
 }

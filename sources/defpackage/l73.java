@@ -1,39 +1,32 @@
 package defpackage;
-public final class l73 implements Runnable {
-    public final byte a;
-    public final o73 b;
-    public final Throwable c;
 
-    public l73(o73 o73Var, Throwable th, byte b) {
-        this.a = b;
-        this.b = o73Var;
-        this.c = th;
+import android.os.Bundle;
+import android.text.Spanned;
+public abstract class l73 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
+    public static final String e;
+
+    static {
+        String str = t7f.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+        e = "4";
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Throwable th = this.c;
-        o73 o73Var = this.b;
-        switch (b) {
-            case 0:
-                a73 a73Var = o73Var.f;
-                if (a73Var != null) {
-                    a73Var.v(new k63(new h1((byte) 26), th.getMessage()));
-                    return;
-                } else {
-                    i46.f("callback");
-                    throw null;
-                }
-            default:
-                a73 a73Var2 = o73Var.f;
-                if (a73Var2 != null) {
-                    a73Var2.v(new m53(th.getMessage(), (byte) 2));
-                    return;
-                } else {
-                    i46.f("callback");
-                    throw null;
-                }
+    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(a, spanned.getSpanStart(obj));
+        bundle2.putInt(b, spanned.getSpanEnd(obj));
+        bundle2.putInt(c, spanned.getSpanFlags(obj));
+        bundle2.putInt(d, i);
+        if (bundle != null) {
+            bundle2.putBundle(e, bundle);
         }
+        return bundle2;
     }
 }

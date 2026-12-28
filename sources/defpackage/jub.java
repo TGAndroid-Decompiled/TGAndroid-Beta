@@ -1,41 +1,26 @@
 package defpackage;
 
-import org.telegram.messenger.camera.CameraController;
-public final class jub implements Runnable {
-    public final byte a;
-    public final lub b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class jub extends iub {
+    public String address;
+    public t0c geo_point;
 
-    public jub(lub lubVar, byte b) {
-        this.a = b;
-        this.b = lubVar;
+    @Override
+    public final String getName() {
+        return "channelLocation";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        lub lubVar = this.b;
-        switch (b) {
-            case 0:
-                lvb lvbVar = lubVar.a;
-                ff1 ff1Var = lvbVar.G0;
-                if (ff1Var != null) {
-                    ff1Var.g(false);
-                }
-                if (lvbVar.U1 && lvbVar.V1 && lvbVar.F0 != null) {
-                    lvbVar.j0(false);
-                    CameraController.getInstance().stopVideoRecording(lvbVar.F0.getCameraSessionRecording(), false, false);
-                    return;
-                }
-                return;
-            case 1:
-                lubVar.a.J(1, true);
-                return;
-            case 2:
-                lubVar.a.J(1, true);
-                return;
-            default:
-                lubVar.a.J(1, true);
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.geo_point = t0c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.address = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(547062491);
+        this.geo_point.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.address);
     }
 }

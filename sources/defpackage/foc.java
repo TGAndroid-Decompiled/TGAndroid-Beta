@@ -3,57 +3,37 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class foc extends doc {
+public final class foc extends tnc {
+    public boolean can_stop;
     private int flags;
+    public boolean keep_on_stop;
+    public long random_id;
+    public ylc rich_message;
 
     @Override
     public final String getName() {
-        return "payments.paymentReceiptStars";
+        return "sendMessageRichMessageDraftAction";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.date = inputSerializedData.readInt32(z);
-        this.bot_id = inputSerializedData.readInt64(z);
-        this.title = inputSerializedData.readString(z);
-        this.description = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.photo = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.invoice = TLRPC.TL_invoice.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.currency = inputSerializedData.readString(z);
-        this.total_amount = inputSerializedData.readInt64(z);
-        this.transaction_id = inputSerializedData.readString(z);
-        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.can_stop = TLObject.hasFlag(readInt32, 1);
+        this.keep_on_stop = TLObject.hasFlag(this.flags, 2);
+        this.random_id = inputSerializedData.readInt64(z);
+        this.rich_message = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-625215430);
-        int i = this.flags;
-        if (this.photo != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 4, z);
+        outputSerializedData.writeInt32(1381386387);
+        int flag = TLObject.setFlag(this.flags, 1, this.can_stop);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.description);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.photo.serializeToStream(outputSerializedData);
-        }
-        this.invoice.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.total_amount);
-        outputSerializedData.writeString(this.transaction_id);
-        Vector.serialize(outputSerializedData, this.users);
+        int flag2 = TLObject.setFlag(flag, 2, this.keep_on_stop);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.random_id);
+        this.rich_message.serializeToStream(outputSerializedData);
     }
 }

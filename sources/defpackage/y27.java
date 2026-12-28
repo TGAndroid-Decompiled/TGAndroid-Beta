@@ -1,68 +1,87 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public final class y27 implements Runnable {
-    public final byte a;
-    public final q57 b;
-    public final ArrayList c;
-    public final int d;
-    public final int e;
+import android.content.Context;
+import android.graphics.Point;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.Display;
+import android.view.WindowManager;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.ui.LaunchActivity;
+public final class y27 {
+    public static final AtomicReference l = new AtomicReference(null);
+    public final Context a;
+    public final po8 b;
+    public String c;
+    public final dm5 d;
+    public final Bundle e;
+    public final Bundle f;
+    public ul0 g;
+    public final oh9 h;
+    public final oh9 i;
+    public final oh9 j;
+    public boolean k;
 
-    public y27(q57 q57Var, ArrayList arrayList, int i, int i2, byte b) {
-        this.a = b;
-        this.b = q57Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
+    public y27(LaunchActivity launchActivity, po8 po8Var) {
+        dm5 dm5Var = new dm5((byte) 23);
+        Context applicationContext = launchActivity.getApplicationContext();
+        applicationContext.getClass();
+        this.a = applicationContext;
+        this.b = po8Var;
+        evh.f(po8Var.N());
+        this.c = "";
+        this.d = dm5Var;
+        this.e = new Bundle();
+        this.f = new Bundle();
+        xr4 xr4Var = dv5.b;
+        oh9 oh9Var = oh9.e;
+        this.h = oh9Var;
+        this.i = oh9Var;
+        this.j = oh9Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        ArrayList arrayList = this.c;
-        q57 q57Var = this.b;
-        switch (b) {
-            case 0:
-                q57Var.A1(i2, i, arrayList, true);
-                return;
-            default:
-                try {
-                    if (arrayList != null) {
-                        q57Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
-                        SQLitePreparedStatement executeFast = q57Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
-                        executeFast.requery();
-                        int i3 = 4;
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            i3 += ((TLRPC.TL_availableReaction) arrayList.get(i4)).getObjectSize();
-                        }
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
-                        nativeByteBuffer.writeInt32(arrayList.size());
-                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                            ((TLRPC.TL_availableReaction) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
-                        }
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i2);
-                        executeFast.bindInteger(3, i);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                        executeFast.dispose();
-                        return;
-                    }
-                    SQLitePreparedStatement executeFast2 = q57Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
-                    executeFast2.requery();
-                    executeFast2.bindLong(1, i);
-                    executeFast2.step();
-                    executeFast2.dispose();
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
+    public final e37 a() {
+        evh.q(!this.k);
+        this.k = true;
+        Object obj = e37.c;
+        int intValue = ((Integer) d47.C.get()).intValue();
+        int i = Build.VERSION.SDK_INT;
+        Context context = this.a;
+        if (i < 27) {
+            intValue = Math.max(intValue, (int) TypedValue.applyDimension(1, 320.0f, context.getResources().getDisplayMetrics()));
         }
+        ul0 ul0Var = this.g;
+        if (ul0Var == null) {
+            iii iiiVar = new iii(context);
+            iiiVar.a = (intValue << 1) - 1;
+            j93 j93Var = new j93(iiiVar);
+            this.g = j93Var;
+            ul0Var = j93Var;
+        }
+        ul0 neVar = new ne(ul0Var, intValue, (byte) 14);
+        this.g = neVar;
+        if (i == 29) {
+            AtomicReference atomicReference = l;
+            av5 av5Var = (av5) atomicReference.get();
+            if (av5Var == null) {
+                Display defaultDisplay = ((WindowManager) context.getSystemService(WindowManager.class)).getDefaultDisplay();
+                Point point = new Point();
+                defaultDisplay.getSize(point);
+                Point point2 = new Point();
+                defaultDisplay.getRealSize(point2);
+                int i2 = point2.y;
+                int i3 = point2.x;
+                Point point3 = new Point(i2 - (i3 - point.x), i3 - (i2 - point.y));
+                av5 av5Var2 = new av5(new int[]{Math.max(point.x / 6, point.y / 6), Math.max(point3.x / 6, point3.y / 6)}, 2);
+                atomicReference.set(av5Var2);
+                av5Var = av5Var2;
+            }
+            ul0 cj9Var = new cj9(neVar, av5Var, false, (byte) 6);
+            this.g = cj9Var;
+            neVar = cj9Var;
+        }
+        this.g = new fj2(neVar, (byte) 12);
+        return new e37(context, this.c, this.b, this.h, this.i, this.j, this.d, this.e, this.f, this.g);
     }
 }

@@ -1,41 +1,26 @@
 package defpackage;
 
-import java.util.List;
-public abstract class qyb extends ve3 implements jyb {
-    public jyb a;
-    public long b;
-
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class qyb extends nyb {
     @Override
-    public final List C(long j) {
-        jyb jybVar = this.a;
-        jybVar.getClass();
-        return jybVar.C(j - this.b);
-    }
-
-    @Override
-    public final int Q() {
-        jyb jybVar = this.a;
-        jybVar.getClass();
-        return jybVar.Q();
-    }
-
-    @Override
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
-
-    @Override
-    public final int d(long j) {
-        jyb jybVar = this.a;
-        jybVar.getClass();
-        return jybVar.d(j - this.b);
-    }
-
-    @Override
-    public final long u(int i) {
-        jyb jybVar = this.a;
-        jybVar.getClass();
-        return jybVar.u(i) + this.b;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-1921);
+        this.flags = readInt32;
+        this.no_webpage = TLObject.hasFlag(readInt32, 2);
+        this.invert_media = TLObject.hasFlag(this.flags, 64);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_to = t6c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.media = TLRPC.InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.date = inputSerializedData.readInt32(z);
     }
 }

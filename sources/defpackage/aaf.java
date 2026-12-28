@@ -1,23 +1,33 @@
 package defpackage;
-public final class aaf extends z9f {
+
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class aaf extends TLRPC.TL_messageEntityCustomEmoji {
+    public String a;
+    public baf b;
+    public byte c;
+
     @Override
-    public final boolean b() {
-        if ((this.a.getSystemBarsAppearance() & 16) != 0) {
-            return true;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        super.readParams(inputSerializedData, z);
+        this.c = inputSerializedData.readByte(z);
+        if (inputSerializedData.readBool(z)) {
+            this.a = inputSerializedData.readString(z);
         }
-        return false;
+        if (TextUtils.isEmpty(this.a)) {
+            this.a = null;
+        }
     }
 
     @Override
-    public final boolean c() {
-        if ((this.a.getSystemBarsAppearance() & 8) != 0) {
-            return true;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        super.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByte(this.c);
+        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
+        if (!TextUtils.isEmpty(this.a)) {
+            outputSerializedData.writeString(this.a);
         }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        this.a.setSystemBarsBehavior(2);
     }
 }

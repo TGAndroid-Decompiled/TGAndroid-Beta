@@ -1,17 +1,34 @@
 package defpackage;
-public final class y9g implements t68 {
-    public static final y9g a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)));
+import android.util.Log;
+public final class y9g extends p8g {
+    public final byte i;
+
+    public y9g(y7g y7gVar, String str, Object obj, byte b) {
+        super(y7gVar, str, obj);
+        this.i = b;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (qji.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (qji.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
         }
-        throw new ClassCastException();
     }
 }

@@ -1,14 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class b9c extends z8c {
-    @Override
-    public final String getName() {
-        return "starGiftAttributeRarityEpic";
-    }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+public abstract class b9c extends TLObject {
+    public long access_hash;
+    public long user_id;
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2029777832);
+    public static b9c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1182234929:
+                tLObject = new TLObject();
+                break;
+            case -668391402:
+                tLObject = new TLObject();
+                break;
+            case -233744186:
+                tLObject = new TLObject();
+                break;
+            case -138301121:
+                tLObject = new TLObject();
+                break;
+            case 497305826:
+                tLObject = new TLObject();
+                break;
+            case 756118935:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        return (b9c) TLObject.TLdeserialize("InputUser", tLObject, inputSerializedData, i, z);
     }
 }

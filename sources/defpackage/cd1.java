@@ -1,33 +1,24 @@
 package defpackage;
+public final class cd1 extends uo {
+    public final byte e0;
+    public final dd1 f0;
 
-import android.animation.ValueAnimator;
-public final class cd1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final jd1 b;
-
-    public cd1(jd1 jd1Var, byte b) {
-        this.a = b;
-        this.b = jd1Var;
+    public cd1(dd1 dd1Var, byte b) {
+        super(true, false, false);
+        this.e0 = b;
+        this.f0 = dd1Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jd1 jd1Var = this.b;
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        dd1 dd1Var = this.f0;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jd1Var.d0 = floatValue;
-                jd1Var.b.setAlpha(1.0f - floatValue);
-                if (jd1Var.b0 == 3) {
-                    jd1Var.c.setAlpha(1.0f - jd1Var.d0);
-                }
-                jd1Var.w.setAlpha(1.0f - jd1Var.d0);
-                jd1Var.y = (jd1Var.d0 * 0.25f) + 0.5f;
-                jd1Var.fragmentView.invalidate();
+                dd1Var.invalidateSelf();
                 return;
             default:
-                jd1Var.w.invalidate();
+                dd1Var.invalidateSelf();
                 return;
         }
     }

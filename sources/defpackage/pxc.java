@@ -2,29 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pxc extends TLMethod {
-    public TLRPC.InputUser bot;
-    public String custom_method;
-    public l2c params;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return l2c.a(inputSerializedData, i, z);
-    }
+public final class pxc extends zsc {
+    public long channel_id;
+    public int read_max_id;
+    public cic saved_peer_id;
 
     @Override
     public final String getName() {
-        return "bots.invokeWebViewCustomMethod";
+        return "updateReadMonoForumOutbox";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.saved_peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.read_max_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(142591463);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.custom_method);
-        this.params.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1532521610);
+        outputSerializedData.writeInt64(this.channel_id);
+        this.saved_peer_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.read_max_id);
     }
 }

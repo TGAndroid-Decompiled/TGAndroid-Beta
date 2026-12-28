@@ -1,35 +1,35 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class rt5 {
-    public final cx4 a;
-    public final String b;
-    public final String c;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class rt5 implements Runnable {
+    public final byte a;
+    public final st5 b;
+    public final long c;
+    public final long d;
 
-    public rt5(cx4 cx4Var, String str, String str2) {
-        bx4 a = cx4Var.a();
-        a.a = null;
-        a.l = null;
-        this.a = new cx4(a);
-        this.b = str;
-        this.c = str2;
+    public rt5(st5 st5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = st5Var;
+        this.c = j;
+        this.d = j2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof rt5) {
-                rt5 rt5Var = (rt5) obj;
-                if (this.a.equals(rt5Var.a) && Objects.equals(this.b, rt5Var.b) && Objects.equals(this.c, rt5Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                st5 st5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = st5Var.h.u;
+                String str = st5Var.a.e;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                nm.h3(new rt5(st5Var, j, j2, (byte) 1));
+                return;
+            default:
+                lt5 lt5Var = this.b.a;
+                yv7.f(lt5Var.o).k(144, lt5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
     }
 }

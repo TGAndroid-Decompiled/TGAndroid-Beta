@@ -1,55 +1,47 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class j9f extends m9f {
-    public final WindowInsets.Builder c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class j9f extends c4 {
+    public static final Parcelable.Creator<j9f> CREATOR = new r37((byte) 23);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    public j9f(w9f w9fVar) {
-        super(w9fVar);
-        WindowInsets.Builder h;
-        WindowInsets g = w9fVar.g();
-        if (g != null) {
-            h = tx1.i(g);
-        } else {
-            h = tx1.h();
+    public j9f(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.c = h;
+        if (!(obj instanceof j9f)) {
+            return false;
+        }
+        j9f j9fVar = (j9f) obj;
+        if (this.a == j9fVar.a && uy5.a(this.b, j9fVar.b) && this.c == j9fVar.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return du2.k(this.a * 31, 31, this.b) + this.c;
     }
 
     @Override
-    public w9f b() {
-        a();
-        w9f h = w9f.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
-    }
-
-    @Override
-    public void e(t26 t26Var) {
-        this.c.setMandatorySystemGestureInsets(t26Var.d());
-    }
-
-    @Override
-    public void f(t26 t26Var) {
-        this.c.setStableInsets(t26Var.d());
-    }
-
-    @Override
-    public void g(t26 t26Var) {
-        this.c.setSystemGestureInsets(t26Var.d());
-    }
-
-    @Override
-    public void h(t26 t26Var) {
-        this.c.setSystemWindowInsets(t26Var.d());
-    }
-
-    @Override
-    public void i(t26 t26Var) {
-        this.c.setTappableElementInsets(t26Var.d());
-    }
-
-    public j9f() {
-        this.c = tx1.h();
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        wwh.l(parcel, 2, this.b);
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        wwh.s(parcel, r);
     }
 }

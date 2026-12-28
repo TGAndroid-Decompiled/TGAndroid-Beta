@@ -1,29 +1,26 @@
 package defpackage;
 
-import android.os.StrictMode;
-import java.util.Locale;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicLong;
-public final class ja3 implements ThreadFactory {
-    public static final ThreadFactory e = Executors.defaultThreadFactory();
-    public final AtomicLong a = new AtomicLong();
-    public final String b;
-    public final byte c;
-    public final StrictMode.ThreadPolicy d;
+import java.io.Serializable;
+public final class ja3 extends vy2 {
+    public Object a;
+    public Object b;
+    public Serializable c;
+    public ug9 d;
+    public boolean e;
+    public int f;
+    public Object h;
+    public final oa3 n;
+    public int r;
 
-    public ja3(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
-        this.b = str;
-        this.c = i;
-        this.d = threadPolicy;
+    public ja3(oa3 oa3Var, vy2 vy2Var) {
+        super(vy2Var);
+        this.n = oa3Var;
     }
 
     @Override
-    public final Thread newThread(Runnable runnable) {
-        Thread newThread = e.newThread(new sz2(this, runnable, (byte) 24));
-        Locale locale = Locale.ROOT;
-        long andIncrement = this.a.getAndIncrement();
-        newThread.setName(this.b + " Thread #" + andIncrement);
-        return newThread;
+    public final Object invokeSuspend(Object obj) {
+        this.h = obj;
+        this.r |= Integer.MIN_VALUE;
+        return this.n.h(false, this);
     }
 }

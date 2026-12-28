@@ -1,12 +1,14 @@
 package defpackage;
-public final class sg1 {
-    public final int a;
-    public final boolean b;
-    public int c;
+public final class sg1 implements oe9, y55 {
+    public final jh1 a;
 
-    public sg1(int i, int i2, boolean z) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
+    @Override
+    public final void c() {
+        this.a.p1();
+    }
+
+    @Override
+    public final void q(int i) {
+        this.a.Z0(i);
     }
 }

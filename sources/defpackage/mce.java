@@ -1,48 +1,31 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class mce extends pce {
-    public static boolean h = true;
-    public final int e;
-    public final gqd f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class mce extends TLMethod {
+    public long session_id;
 
-    public mce(String str, int i, gqd gqdVar) {
-        super(str, (gqd) null);
-        this.e = i;
-        this.f = gqdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1478780131 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (qsc) TLObject.TLdeserialize("tonConnectNextEventId", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        int i2;
-        super.updateDrawState(textPaint);
-        int i3 = this.e;
-        if (i3 == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i3 == 1) {
-                if (z) {
-                    i2 = ord.Sc;
-                } else {
-                    i2 = ord.Qc;
-                }
-                textPaint.setColor(ord.v0(null, i2, false));
-            } else {
-                if (z) {
-                    i = ord.Rc;
-                } else {
-                    i = ord.Pc;
-                }
-                textPaint.setColor(ord.v0(null, i, false));
-            }
-        }
-        gqd gqdVar = this.f;
-        if (gqdVar != null) {
-            gqdVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    public final String getName() {
+        return "wallet.tonConnectNextEventId";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2002612804);
+        outputSerializedData.writeInt64(this.session_id);
     }
 }

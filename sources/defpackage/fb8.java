@@ -1,21 +1,35 @@
 package defpackage;
 
-import java.util.HashSet;
-public abstract class fb8 {
-    public static final HashSet a;
+import android.os.AsyncTask;
+import org.telegram.ui.m;
+public final class fb8 extends AsyncTask {
+    public final pe1 a;
+    public final m b;
 
-    static {
-        HashSet hashSet = new HashSet();
-        a = hashSet;
-        hashSet.add("com.google.android.projection.gearhead");
-        hashSet.add("com.google.android.mediasimulator");
-        hashSet.add("com.android.car.media");
-        hashSet.add("com.android.car.carlauncher");
-        hashSet.add("com.google.android.car.kitchensink");
-        hashSet.add("com.google.android.wearable.app");
-        hashSet.add("com.google.android.wearable.media.sessions");
-        hashSet.add("com.google.android.googlequicksearchbox");
-        hashSet.add("com.google.android.apps.gsa.staticplugins");
-        hashSet.add("com.google.android.bluetooth");
+    public fb8(m mVar, pe1 pe1Var) {
+        this.b = mVar;
+        this.a = pe1Var;
+    }
+
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fb8.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        m mVar = this.b;
+        if (mVar.U0) {
+            return;
+        }
+        if (str == null) {
+            qk.t0(ki6.M0(2131746969, null), mVar);
+        } else {
+            mVar.A0 = str;
+            mVar.q0();
+        }
+        mVar.V0(true, false);
+        mVar.R0(false);
     }
 }

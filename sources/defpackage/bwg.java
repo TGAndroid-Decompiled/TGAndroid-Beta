@@ -1,17 +1,17 @@
 package defpackage;
-public final class bwg implements t68 {
-    public static final bwg a = new Object();
-
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+public abstract class bwg {
+    public static final boolean a(char c, char c2, boolean z) {
+        if (c == c2) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!z) {
+            return false;
+        }
+        char upperCase = Character.toUpperCase(c);
+        char upperCase2 = Character.toUpperCase(c2);
+        if (upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2)) {
+            return true;
+        }
+        return false;
     }
 }

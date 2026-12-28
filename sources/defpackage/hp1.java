@@ -1,44 +1,39 @@
 package defpackage;
-public final class hp1 implements Runnable {
-    public final byte a;
-    public final rx1 b;
-    public final ica c;
-    public final String d;
 
-    public hp1(rx1 rx1Var, ica icaVar, String str, byte b) {
+import org.telegram.ui.ActionBar.e;
+public final class hp1 implements d8f {
+    public final byte a;
+    public final long b;
+    public final long c;
+    public final Long d;
+    public final Object e;
+
+    public hp1(Object obj, long j, long j2, Long l, byte b) {
         this.a = b;
-        this.b = rx1Var;
-        this.c = icaVar;
-        this.d = str;
+        this.e = obj;
+        this.b = j;
+        this.c = j2;
+        this.d = l;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
+        int i;
         byte b = this.a;
-        String str = this.d;
-        ica icaVar = this.c;
-        rx1 rx1Var = this.b;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                icaVar.dismiss();
-                an.g(str);
-                x51.b0(rx1Var).i(qo6.M0(2131745899, null)).j();
-                return;
-            case 1:
-                rx1Var.getClass();
-                icaVar.dismiss();
-                an.g(str);
-                x51.b0(rx1Var).i(qo6.M0(2131742645, null)).j();
-                return;
-            case 2:
-                icaVar.dismiss();
-                an.g(str);
-                x51.b0(rx1Var).i(qo6.M0(2131752496, null)).j();
+                ((yv1) obj2).da(this.b, this.c, this.d, (Boolean) obj);
                 return;
             default:
-                icaVar.dismiss();
-                an.g("@".concat(str));
-                x51.b0(rx1Var).i(qo6.M0(2131743114, null)).j();
+                Boolean bool = (Boolean) obj;
+                i = ((e) ((vr1) obj2).b).currentAccount;
+                boolean z = false;
+                o5b v = o5b.v(i, false);
+                if (this.d.longValue() > 0 && bool.booleanValue()) {
+                    z = true;
+                }
+                v.h0(this.b, this.c, z, true);
                 return;
         }
     }

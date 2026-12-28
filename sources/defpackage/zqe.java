@@ -1,23 +1,28 @@
 package defpackage;
-
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-public final class zqe implements Continuation, b7e, sqh {
-    public static final zqe a = new Object();
-
-    @Override
-    public final Object apply(Object obj) {
-        return ((o0h) obj).a();
+public enum zqe extends vre {
+    public zqe() {
+        super("Doctype", 50);
     }
 
     @Override
-    public final Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new eo2(intent);
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        char d = xl1Var.d();
+        are areVar = vre.s0;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '>') {
+                if (d != 65535) {
+                    fpeVar.m(this);
+                    fpeVar.c = areVar;
+                    return;
+                }
+                fpeVar.l(this);
+            }
+            fpeVar.m(this);
+            fpeVar.m.s();
+            fpeVar.j();
+            fpeVar.c = vre.a;
+            return;
         }
-        return null;
+        fpeVar.c = areVar;
     }
 }

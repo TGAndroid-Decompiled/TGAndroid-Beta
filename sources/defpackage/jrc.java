@@ -2,25 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class jrc extends TLMethod {
-    public String username;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class jrc extends grc {
+    public String error;
 
     @Override
     public final String getName() {
-        return "account.checkUsername";
+        return "statsGraphError";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.error = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(655677548);
-        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeInt32(-1092839390);
+        outputSerializedData.writeString(this.error);
     }
 }

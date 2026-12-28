@@ -1,56 +1,39 @@
 package defpackage;
-public final class m31 extends p31 {
-    @Override
-    public final float a() {
-        return 0.7f;
+public final class m31 extends mp4 {
+    public final byte a;
+
+    public m31(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final int b() {
-        return -13318311;
-    }
-
-    @Override
-    public final float c() {
-        return 0.5f;
-    }
-
-    @Override
-    public final int d() {
-        return 2131624150;
-    }
-
-    @Override
-    public final float f() {
-        return 0.2f;
-    }
-
-    @Override
-    public final float g() {
-        return 1.45f;
-    }
-
-    @Override
-    public final String h(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return "brushLight";
-            }
-            return "compositeWithMaskLight";
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((s31) obj).inOutOffset;
+            case 1:
+                return ((fq6) obj).R;
+            default:
+                return ((fq6) obj).Q;
         }
-        return "blitWithMaskLight";
     }
 
     @Override
-    public final float j() {
-        return 0.07f;
-    }
-
-    @Override
-    public final int k() {
-        return 2131232541;
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                s31.b((s31) obj, f);
+                return;
+            case 1:
+                fq6 fq6Var = (fq6) obj;
+                fq6Var.R = f;
+                fq6Var.invalidate();
+                return;
+            default:
+                fq6 fq6Var2 = (fq6) obj;
+                fq6Var2.Q = f;
+                fq6Var2.invalidate();
+                return;
+        }
     }
 }

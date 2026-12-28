@@ -1,86 +1,86 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-public class tr3 extends no9 {
-    public final Context c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final krd h;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+public final class tr3 extends ReplacementSpan {
+    public final long a;
+    public final int b;
+    public int c;
 
-    public tr3(int i, krd krdVar, Context context, boolean z, boolean z2) {
-        this.e = z;
-        this.c = context;
-        this.d = i;
-        this.f = z2;
-        this.h = krdVar;
+    public tr3(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
     @Override
-    public final boolean D(pp9 pp9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return q57.e0(this.d).m1.size();
-    }
-
-    @Override
-    public void t(pp9 pp9Var, int i) {
-        TLRPC.Chat chat;
-        String str;
-        hs5 hs5Var = (hs5) pp9Var.a;
-        int i2 = this.d;
-        t9c t9cVar = (t9c) q57.e0(i2).m1.get(i);
-        new TLRPC.TL_dialog();
-        TLRPC.Peer peer = t9cVar.peer;
-        long j = peer.user_id;
-        TLRPC.User user = null;
-        if (j != 0) {
-            user = kq7.w1(i2).b2(Long.valueOf(t9cVar.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = kq7.w1(i2).O0(Long.valueOf(t9cVar.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = kq7.w1(i2).O0(Long.valueOf(t9cVar.peer.chat_id));
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        float f3;
+        tr3 tr3Var = this;
+        CharSequence charSequence2 = charSequence;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int color = paint.getColor();
+        float f4 = i4;
+        float textSize = f4 - (paint.getTextSize() * 0.35f);
+        paint.setColor(tr3Var.b);
+        int i7 = i;
+        while (i7 < i2) {
+            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
+            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
+                charCount++;
+            }
+            float f5 = f4;
+            float z = ss6.z((float) ((uptimeMillis - tr3Var.a) - ((i7 - i) * 22)), 320.0f, 1.0f, 0.0f);
+            if (z > 0.0f) {
+                float measureText = paint.measureText(charSequence2, i, i7) + f;
+                float measureText2 = paint.measureText(charSequence2, i7, charCount);
+                float f6 = z - 1.0f;
+                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
+                float min = 1.0f - Math.min(1.0f, z * 1.6f);
+                float alpha = (1.0f - ((min * min) * min)) * Color.alpha(i6);
+                if (!(charSequence2 instanceof Spanned)) {
+                    f2 = alpha;
+                    f3 = 1.0f;
                 } else {
-                    j = 0;
-                    chat = null;
+                    f2 = alpha;
+                    rr3[] rr3VarArr = (rr3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, rr3.class);
+                    int length = rr3VarArr.length;
+                    int i8 = 0;
+                    float f8 = 1.0f;
+                    while (i8 < length) {
+                        rr3[] rr3VarArr2 = rr3VarArr;
+                        f8 *= rr3VarArr2[i8].a(uptimeMillis);
+                        i8++;
+                        rr3VarArr = rr3VarArr2;
+                    }
+                    f3 = f8;
                 }
-            }
-        }
-        hs5Var.setTag(Long.valueOf(j));
-        if (user != null) {
-            str = zfe.k(user, true);
-        } else if (chat != null) {
-            if (chat.monoforum) {
-                str = jx4.i(i2, chat, false);
+                paint.setAlpha((int) (f2 * f3));
+                canvas.save();
+                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
+                f4 = f5;
+                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
+                canvas.restore();
             } else {
-                str = chat.title;
+                f4 = f5;
             }
-        } else {
-            str = "";
+            tr3Var = this;
+            charSequence2 = charSequence;
+            i7 = charCount;
         }
-        hs5Var.a(j, true, str);
+        paint.setColor(color);
     }
 
     @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        hs5 hs5Var = new hs5(this.h, this.c, this.e);
-        if (this.f && !hs5Var.y) {
-            hs5Var.y = true;
-            e38.f(hs5Var.h).h(hs5Var, e38.o3, new eq3(hs5Var, (byte) 18));
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        hs5Var.setLayoutParams(new bp9(an.M(80.0f), an.M(86.0f)));
-        return new pp9(hs5Var);
+        return Math.round(paint.measureText(charSequence, i, i2));
     }
 }

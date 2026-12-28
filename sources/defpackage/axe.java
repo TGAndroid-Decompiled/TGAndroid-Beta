@@ -1,31 +1,16 @@
 package defpackage;
+public interface axe {
+    void a(long j, int i, int i2, int i3, zwe zweVar);
 
-import android.content.Context;
-import android.view.View;
-public final class axe extends View {
-    public final byte a;
-    public final pxe b;
+    void b(z68 z68Var, int i, int i2);
 
-    public axe(pxe pxeVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = pxeVar;
-    }
+    int c(z83 z83Var, int i, boolean z);
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        pxe pxeVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                pxeVar.i0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - an.M(24.0f)), 1073741824), 0);
-                setMeasuredDimension(size, an.M(36.0f) + pxeVar.i0.getMeasuredHeight());
-                return;
-            default:
-                pxeVar.e.measure(i, 0);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), pxeVar.e.getMeasuredHeight());
-                return;
-        }
-    }
+    void d(long j);
+
+    void e(int i, z68 z68Var);
+
+    int f(z83 z83Var, int i, boolean z);
+
+    void g(dt4 dt4Var);
 }

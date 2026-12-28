@@ -1,105 +1,117 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class m3f implements l3f {
-    public final of4 a;
-    public final z5e b;
-    public final kq2 c;
-    public final cx4 d;
-    public final int e;
-    public long f;
-    public int g;
-    public long h;
+import android.net.Uri;
+import java.io.IOException;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.MulticastSocket;
+import java.net.SocketTimeoutException;
+public final class m3f extends qh0 {
+    public final byte[] a;
+    public final DatagramPacket b;
+    public Uri c;
+    public DatagramSocket d;
+    public MulticastSocket e;
+    public InetAddress f;
+    public boolean h;
+    public int n;
 
-    public m3f(of4 of4Var, z5e z5eVar, kq2 kq2Var, String str, int i) {
-        int i2;
-        this.a = of4Var;
-        this.b = z5eVar;
-        this.c = kq2Var;
-        int i3 = kq2Var.a;
-        int i4 = kq2Var.b;
-        int i5 = (kq2Var.d * i3) / 8;
-        int i6 = kq2Var.c;
-        if (i6 == i5) {
-            int i7 = i4 * i5;
-            int i8 = i7 << 3;
-            int max = Math.max(i5, i7 / 10);
-            this.e = max;
-            bx4 bx4Var = new bx4();
-            bx4Var.r = vt7.n("audio/wav");
-            bx4Var.s = vt7.n(str);
-            bx4Var.i = i8;
-            bx4Var.j = i8;
-            bx4Var.t = max;
-            bx4Var.M = i3;
-            int i9 = kq2Var.f;
-            if (i9 == 0) {
-                i2 = -1;
+    public m3f() {
+        super(true);
+        byte[] bArr = new byte[2000];
+        this.a = bArr;
+        this.b = new DatagramPacket(bArr, 0, 2000);
+    }
+
+    @Override
+    public final void close() {
+        this.c = null;
+        MulticastSocket multicastSocket = this.e;
+        if (multicastSocket != null) {
+            try {
+                InetAddress inetAddress = this.f;
+                inetAddress.getClass();
+                multicastSocket.leaveGroup(inetAddress);
+            } catch (IOException unused) {
+            }
+            this.e = null;
+        }
+        DatagramSocket datagramSocket = this.d;
+        if (datagramSocket != null) {
+            datagramSocket.close();
+            this.d = null;
+        }
+        this.f = null;
+        this.n = 0;
+        if (this.h) {
+            this.h = false;
+            transferEnded();
+        }
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.c;
+    }
+
+    @Override
+    public final long open(n93 n93Var) {
+        Uri uri = n93Var.a;
+        this.c = uri;
+        String host = uri.getHost();
+        host.getClass();
+        int port = this.c.getPort();
+        transferInitializing(n93Var);
+        try {
+            this.f = InetAddress.getByName(host);
+            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.f, port);
+            if (this.f.isMulticastAddress()) {
+                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
+                this.e = multicastSocket;
+                multicastSocket.joinGroup(this.f);
+                this.d = this.e;
             } else {
-                i2 = i9 << 2;
+                this.d = new DatagramSocket(inetSocketAddress);
             }
-            bx4Var.N = i2;
-            bx4Var.O = i4;
-            bx4Var.P = i;
-            this.d = new cx4(bx4Var);
-            return;
+            this.d.setSoTimeout(8000);
+            this.h = true;
+            transferStarted(n93Var);
+            return -1L;
+        } catch (IOException e) {
+            throw new k93(e, 2001);
+        } catch (SecurityException e2) {
+            throw new k93(e2, 2006);
         }
-        throw we8.a("Expected block size: " + i5 + "; got: " + i6, null);
     }
 
     @Override
-    public final boolean a(pg3 pg3Var, long j) {
-        int i;
-        int i2;
-        int i3;
-        long j2 = j;
-        while (true) {
-            i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-            if (i <= 0 || (i2 = this.g) >= (i3 = this.e)) {
-                break;
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.n;
+        DatagramPacket datagramPacket = this.b;
+        if (i3 == 0) {
+            try {
+                DatagramSocket datagramSocket = this.d;
+                datagramSocket.getClass();
+                datagramSocket.receive(datagramPacket);
+                int length = datagramPacket.getLength();
+                this.n = length;
+                bytesTransferred(length);
+            } catch (SocketTimeoutException e) {
+                throw new k93(e, 2002);
+            } catch (IOException e2) {
+                throw new k93(e2, 2001);
             }
-            int f = this.b.f(pg3Var, (int) Math.min(i3 - i2, j2), true);
-            if (f == -1) {
-                j2 = 0;
-            } else {
-                this.g += f;
-                j2 -= f;
-            }
         }
-        kq2 kq2Var = this.c;
-        int i4 = kq2Var.c;
-        int i5 = this.g / i4;
-        if (i5 > 0) {
-            long j3 = this.f;
-            long j4 = this.h;
-            long j5 = kq2Var.b;
-            String str = ghe.a;
-            int i6 = i5 * i4;
-            int i7 = this.g - i6;
-            this.b.a(j3 + ghe.g0(j4, 1000000L, j5, RoundingMode.DOWN), 1, i6, i7, null);
-            this.h += i5;
-            this.g = i7;
-        }
-        if (i <= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void b(long j) {
-        this.f = j;
-        this.g = 0;
-        this.h = 0L;
-    }
-
-    @Override
-    public final void c(int i, long j) {
-        p3f p3fVar = new p3f(this.c, 1, i, j);
-        this.a.F0(p3fVar);
-        cx4 cx4Var = this.d;
-        z5e z5eVar = this.b;
-        z5eVar.g(cx4Var);
-        z5eVar.d(p3fVar.e);
+        int length2 = datagramPacket.getLength();
+        int i4 = this.n;
+        int min = Math.min(i4, i2);
+        System.arraycopy(this.a, length2 - i4, bArr, i, min);
+        this.n -= min;
+        return min;
     }
 }

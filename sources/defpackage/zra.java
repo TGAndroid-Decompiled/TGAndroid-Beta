@@ -1,89 +1,37 @@
 package defpackage;
-public final class zra {
-    public static final yra Companion = new Object();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
 
-    public zra(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 == (i & 31)) {
-            this.a = bool;
-            this.b = d;
-            this.c = num;
-            this.d = num2;
-            this.e = l;
-            return;
-        }
-        e4h.a(i, 31, xra.a.d());
-        throw null;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.concurrent.Callable;
+public final class zra implements Callable {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
+
+    public zra(dn7 dn7Var, zw5 zw5Var) {
+        this.b = dn7Var;
+        this.c = zw5Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final Object call() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return (bsa) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
+            default:
+                int i = l1i.a;
+                k4i.k();
+                int i2 = g4i.a;
+                k4i.k();
+                int i3 = l1i.a;
+                return ((dn7) obj2).b.u((zw5) obj);
         }
-        if (!(obj instanceof zra)) {
-            return false;
-        }
-        zra zraVar = (zra) obj;
-        if (i46.a(this.a, zraVar.a) && i46.a(this.b, zraVar.b) && i46.a(this.c, zraVar.c) && i46.a(this.d, zraVar.d) && i46.a(this.e, zraVar.e)) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
-        int i = 0;
-        Boolean bool = this.a;
-        if (bool == null) {
-            hashCode = 0;
-        } else {
-            hashCode = bool.hashCode();
-        }
-        int i2 = hashCode * 31;
-        Double d = this.b;
-        if (d == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = d.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        Integer num = this.c;
-        if (num == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = num.hashCode();
-        }
-        int i4 = (i3 + hashCode3) * 31;
-        Integer num2 = this.d;
-        if (num2 == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = num2.hashCode();
-        }
-        int i5 = (i4 + hashCode4) * 31;
-        Long l = this.e;
-        if (l != null) {
-            i = l.hashCode();
-        }
-        return i5 + i;
-    }
-
-    public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
-    }
-
-    public zra(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+    public zra(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
+        this.c = shortcutInfoCompatSaverImpl;
+        this.b = str;
     }
 }

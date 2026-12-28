@@ -1,42 +1,52 @@
 package defpackage;
-public final class qt1 implements Runnable {
-    public final byte a;
-    public final rt1 b;
 
-    public qt1(rt1 rt1Var, byte b) {
-        this.a = b;
-        this.b = rt1Var;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class qt1 extends cg0 {
+    public final pxa K;
+    private Path L;
+    public final float[] M;
+
+    public qt1(Activity activity) {
+        super(activity);
+        this.K = new pxa();
+        this.L = new Path();
+        this.M = new float[8];
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        rt1 rt1Var = this.b;
-        switch (b) {
-            case 0:
-                rt1Var.W = null;
-                rx1 rx1Var = rt1Var.X;
-                if (rx1Var.qa != -1) {
-                    rx1Var.getNotificationCenter().j(rx1Var.qa);
-                    rx1Var.qa = -1;
-                }
-                if (a41.a) {
-                    mk4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
-            default:
-                rt1Var.W = null;
-                rx1 rx1Var2 = rt1Var.X;
-                if (rx1Var2.qa != -1) {
-                    rx1Var2.getNotificationCenter().j(rx1Var2.qa);
-                    rx1Var2.qa = -1;
-                }
-                if (a41.a) {
-                    mk4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.r) {
+            canvas.save();
+            RectF rectF = nm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            int[] iArr = this.a.a1;
+            float f = iArr[0];
+            float[] fArr = this.M;
+            fArr[1] = f;
+            fArr[0] = f;
+            float f2 = iArr[1];
+            fArr[3] = f2;
+            fArr[2] = f2;
+            float f3 = iArr[2];
+            fArr[5] = f3;
+            fArr[4] = f3;
+            float f4 = iArr[3];
+            fArr[7] = f4;
+            fArr[6] = f4;
+            this.L.rewind();
+            this.L.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.clipPath(this.L);
+            int p = ro2.p(-1, 82);
+            pxa pxaVar = this.K;
+            pxaVar.h(p);
+            pxaVar.setBounds(0, 0, getWidth(), getHeight());
+            pxaVar.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
     }
 }

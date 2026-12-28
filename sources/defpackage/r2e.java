@@ -1,17 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class r2e {
-    public int a = -1;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public int f;
-    public TLRPC.Message g;
-    public ArrayList h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class r2e extends TLMethod {
+    public boolean exclude_featured;
+    private int flags;
+    public long hash;
+    public String q;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return bcd.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.searchStickerSets";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(896555914);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_featured);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeInt64(this.hash);
+    }
 }

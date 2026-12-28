@@ -1,36 +1,69 @@
 package defpackage;
-public final class gc4 {
-    public final double a;
-    public final fc4 b = new fc4(9.0d);
-    public final fc4 c = new fc4(3.0d);
-    public final fc4 d = new fc4(9.0d);
 
-    public gc4(double d) {
-        this.a = d;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.TextView;
+public final class gc4 implements TextWatcher {
+    public boolean a;
+    public final int b;
+    public final ec4 c;
+    public final TextView[] d;
+    public final g0c e;
+
+    public gc4(int i, ec4 ec4Var, TextView[] textViewArr, g0c g0cVar) {
+        this.b = i;
+        this.c = ec4Var;
+        this.d = textViewArr;
+        this.e = g0cVar;
     }
 
-    public final double a() {
-        fc4 fc4Var = this.c;
-        if (fc4Var.c >= 0.001d) {
-            return Math.min(fc4Var.a(), this.b.a());
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        int i2;
+        if (!this.a) {
+            int length = editable.length();
+            boolean z = true;
+            int i3 = this.b;
+            if (length > i3) {
+                this.a = true;
+                editable.delete(i3, editable.length());
+                ec4 ec4Var = this.c;
+                nm.E3(ec4Var);
+                try {
+                    ec4Var.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                this.a = false;
+            }
+            TextView[] textViewArr = this.d;
+            if (textViewArr[0] != null) {
+                if (editable.length() <= 0 && this.e != null) {
+                    z = false;
+                }
+                TextView textView = textViewArr[0];
+                if (z) {
+                    i = 2131751277;
+                } else {
+                    i = 2131745885;
+                }
+                textView.setText(ki6.M0(i, null));
+                TextView textView2 = textViewArr[0];
+                if (z) {
+                    i2 = aje.B5;
+                } else {
+                    i2 = aje.k7;
+                }
+                textView2.setTextColor(aje.v0(null, i2, false));
+            }
         }
-        return this.a;
     }
 
-    public final double b() {
-        fc4 fc4Var = this.d;
-        if (fc4Var.c >= 0.001d) {
-            return fc4Var.a();
-        }
-        return 100.0d;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    public final void c(double d, long j) {
-        if (j <= 0) {
-            return;
-        }
-        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
-        this.c.b(1.0d, max);
-        this.b.b(1.0d, max);
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

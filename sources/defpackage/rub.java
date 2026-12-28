@@ -1,43 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-public final class rub extends qy3 {
-    public final lvb f0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class rub extends nub {
+    public int flags;
+    public int top_msg_id;
 
-    public rub(lvb lvbVar, Context context, boolean z) {
-        super(context, z);
-        this.f0 = lvbVar;
+    @Override
+    public final String getName() {
+        return "channelParticipantsMentions";
     }
 
     @Override
-    public final void k0(boolean z) {
-        lvb lvbVar = this.f0;
-        lvbVar.s1.b(lvbVar.g1.getText());
-        lvbVar.s1.a(false, z, lvbVar.o0);
-    }
-
-    @Override
-    public final void receivedAmplitude(double d) {
-        hn9 hn9Var = this.f0.S0;
-        if (hn9Var != null) {
-            hn9Var.k0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.q = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
         }
     }
 
     @Override
-    public final void toggleDual() {
-        int i;
-        super.toggleDual();
-        lvb lvbVar = this.f0;
-        lvbVar.J0.setValue(isDual());
-        rxd rxdVar = lvbVar.J0;
-        if (isDual()) {
-            i = 2131754882;
-        } else {
-            i = 2131754883;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-531931925);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.q);
         }
-        rxdVar.setContentDescription(qo6.M0(i, null));
-        lvbVar.e0(lvbVar.B());
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
     }
 }

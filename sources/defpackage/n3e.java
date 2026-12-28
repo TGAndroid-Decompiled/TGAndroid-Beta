@@ -1,25 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class n3e extends na {
-    public final TLRPC.TL_forumTopic c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class n3e extends TLMethod {
+    public tnc action;
+    public int flags;
+    public p5c peer;
+    public int top_msg_id;
 
-    public n3e(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, true);
-        this.c = tL_forumTopic;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final String getName() {
+        return "messages.setTyping";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1486110434);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
-        if (obj != null && n3e.class == obj.getClass()) {
-            n3e n3eVar = (n3e) obj;
-            int i = this.a;
-            if (i == n3eVar.a && i == 0 && this.c.id == n3eVar.c.id) {
-                return true;
-            }
-        }
-        return false;
+        this.action.serializeToStream(outputSerializedData);
     }
 }

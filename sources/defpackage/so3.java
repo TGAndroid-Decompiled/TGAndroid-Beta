@@ -1,98 +1,86 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class so3 extends pja {
-    public final gja[] i2;
-    public final zp3 j2;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+public class so3 extends jf9 {
+    public final Context c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final wie h;
 
-    public so3(zp3 zp3Var, zp3 zp3Var2, Activity activity, Integer num, krd krdVar, gja[] gjaVarArr) {
-        super(zp3Var2, activity, true, num, 0, krdVar);
-        this.j2 = zp3Var;
-        this.i2 = gjaVarArr;
+    public so3(int i, wie wieVar, Context context, boolean z, boolean z2) {
+        this.e = z;
+        this.c = context;
+        this.d = i;
+        this.f = z2;
+        this.h = wieVar;
     }
 
     @Override
-    public final boolean E(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i;
-        if (tL_starGiftUnique != null) {
-            i = ((e) this.j2).currentAccount;
-            if (sgb.v(i, false).k(tL_starGiftUnique.id) != null && kq7.g1().getInt("statusgiftpage", 0) < 2) {
-                return false;
-            }
-            return true;
-        }
+    public final boolean D(kg9 kg9Var) {
         return true;
     }
 
     @Override
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        int i2;
-        int i3;
-        krd krdVar;
-        TLRPC.TL_emojiStatusEmpty tL_emojiStatusEmpty;
-        gja[] gjaVarArr = this.i2;
-        zp3 zp3Var = this.j2;
-        if (l == null) {
-            tL_emojiStatusEmpty = new TLRPC.TL_emojiStatusEmpty();
-        } else if (tL_starGiftUnique != null) {
-            i = ((e) zp3Var).currentAccount;
-            TL_stars.SavedStarGift k = sgb.v(i, false).k(tL_starGiftUnique.id);
-            if (k != null && kq7.g1().getInt("statusgiftpage", 0) < 2) {
-                kq7.g1().edit().putInt("statusgiftpage", kq7.g1().getInt("statusgiftpage", 0) + 1).apply();
-                Context context = getContext();
-                i2 = ((e) zp3Var).currentAccount;
-                i3 = ((e) zp3Var).currentAccount;
-                long e = mfe.h(i3).e();
-                krdVar = ((e) zp3Var).resourceProvider;
-                geb gebVar = new geb(context, i2, e, krdVar, null);
-                gebVar.n2(k, null);
-                gebVar.t2();
-                gebVar.show();
-                gja gjaVar = gjaVarArr[0];
-                if (gjaVar != null) {
-                    zp3Var.Q0 = null;
-                    gjaVar.dismiss();
-                    return;
+    public final int b() {
+        return sy6.e0(this.d).m1.size();
+    }
+
+    @Override
+    public void t(kg9 kg9Var, int i) {
+        tub tubVar;
+        String str;
+        sm5 sm5Var = (sm5) kg9Var.a;
+        int i2 = this.d;
+        tsc tscVar = (tsc) sy6.e0(i2).m1.get(i);
+        new TLObject();
+        cic cicVar = tscVar.peer;
+        long j = cicVar.user_id;
+        qzc qzcVar = null;
+        if (j != 0) {
+            qzcVar = gj7.w1(i2).b2(Long.valueOf(tscVar.peer.user_id));
+            tubVar = null;
+        } else {
+            long j2 = cicVar.channel_id;
+            if (j2 != 0) {
+                j = -j2;
+                tubVar = gj7.w1(i2).O0(Long.valueOf(tscVar.peer.channel_id));
+            } else {
+                long j3 = cicVar.chat_id;
+                if (j3 != 0) {
+                    j = -j3;
+                    tubVar = gj7.w1(i2).O0(Long.valueOf(tscVar.peer.chat_id));
+                } else {
+                    j = 0;
+                    tubVar = null;
                 }
-                return;
             }
-            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible = new TLRPC.TL_inputEmojiStatusCollectible();
-            tL_inputEmojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
-            tL_emojiStatusEmpty = tL_inputEmojiStatusCollectible;
-            if (num != null) {
-                tL_inputEmojiStatusCollectible.flags |= 1;
-                tL_inputEmojiStatusCollectible.until = num.intValue();
-                tL_emojiStatusEmpty = tL_inputEmojiStatusCollectible;
+        }
+        sm5Var.setTag(Long.valueOf(j));
+        if (qzcVar != null) {
+            str = n6f.k(qzcVar, true);
+        } else if (tubVar != null) {
+            if (tubVar.monoforum) {
+                str = kt4.i(i2, tubVar, false);
+            } else {
+                str = tubVar.title;
             }
         } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = l.longValue();
-            tL_emojiStatusEmpty = tL_emojiStatus;
-            if (num != null) {
-                tL_emojiStatus.flags |= 1;
-                tL_emojiStatus.until = num.intValue();
-                tL_emojiStatusEmpty = tL_emojiStatus;
-            }
+            str = "";
         }
-        zp3Var.getMessagesController().C5(tL_emojiStatusEmpty, tL_starGiftUnique);
-        if (l != null) {
-            yo yoVar = zp3Var.J3;
-            ?? obj = new Object();
-            long longValue = l.longValue();
-            obj.g = longValue;
-            obj.h = longValue;
-            yoVar.a(obj);
+        sm5Var.a(j, true, str);
+    }
+
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        sm5 sm5Var = new sm5(this.h, this.c, this.e);
+        if (this.f && !sm5Var.y) {
+            sm5Var.y = true;
+            yv7.f(sm5Var.h).h(sm5Var, yv7.o3, new en3(sm5Var, (byte) 18));
         }
-        gja gjaVar2 = gjaVarArr[0];
-        if (gjaVar2 != null) {
-            zp3Var.Q0 = null;
-            gjaVar2.dismiss();
-        }
+        sm5Var.setLayoutParams(new wf9(nm.M(80.0f), nm.M(86.0f)));
+        return new kg9(sm5Var);
     }
 }

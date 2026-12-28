@@ -1,35 +1,19 @@
 package defpackage;
 
-import org.telegram.ui.SessionsActivity;
-public final class ata implements qhe {
+import org.telegram.tgnet.RequestDelegate;
+public final class ata implements RequestDelegate {
     public final byte a;
-    public final SessionsActivity b;
+    public final Object b;
+    public final Object c;
 
-    public ata(SessionsActivity sessionsActivity, byte b) {
+    public ata(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = sessionsActivity;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                zgc zgcVar = (zgc) obj;
-                if (zgcVar != null) {
-                    sessionsActivity.f = zgcVar.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.z0();
-                        sessionsActivity.a.f();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                sessionsActivity.v0((Boolean) obj);
-                return;
-        }
+    public final void run(org.telegram.tgnet.TLObject r12, org.telegram.tgnet.TLRPC.TL_error r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ata.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

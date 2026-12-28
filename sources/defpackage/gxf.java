@@ -1,17 +1,11 @@
 package defpackage;
-public final class gxf implements t68 {
-    public static final gxf a = new Object();
+public final class gxf {
+    public static final v5a c = new v5a((byte) 26);
+    public final hxf a;
+    public final int b;
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public gxf(hxf hxfVar, int i) {
+        this.a = hxfVar;
+        this.b = i;
     }
 }

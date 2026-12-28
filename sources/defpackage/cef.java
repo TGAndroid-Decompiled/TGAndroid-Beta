@@ -1,8 +1,13 @@
 package defpackage;
-public abstract class cef extends xef {
-    public abstract ig4[] f(udf udfVar);
 
-    public abstract boolean g(udf udfVar);
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class cef {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
 
-    public abstract int h(udf udfVar);
+    public static CharSequence b(View view) {
+        return view.getStateDescription();
+    }
 }

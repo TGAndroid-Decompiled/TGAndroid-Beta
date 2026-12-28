@@ -1,68 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.accessibility.AccessibilityEvent;
-import android.widget.ImageView;
-public final class sp4 extends ImageView {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import android.view.View;
+public final class sp4 {
+    public final dr4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public sp4(Object obj, Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public sp4(dr4 dr4Var) {
+        this.a = dr4Var;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.onDraw(canvas);
-                tp4 tp4Var = (tp4) this.c;
-                wn6 wn6Var = tp4Var.s;
-                if (tp4Var.r) {
-                    int i = this.b / 2;
-                    wn6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
-                    wn6Var.draw(canvas);
-                    return;
-                }
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            dr4 dr4Var = this.a;
+            if (!z && !this.c && !this.d && this.e) {
+                View view = dr4Var.a;
+                qq4 qq4Var = dr4Var.l;
+                view.removeOnLayoutChangeListener(qq4Var);
+                dr4Var.a.addOnLayoutChangeListener(qq4Var);
+                dr4Var.c();
+                this.g = System.currentTimeMillis();
                 return;
-            default:
-                super.onDraw(canvas);
+            }
+            br4 br4Var = dr4Var.b;
+            if (!br4Var.e()) {
                 return;
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                if (accessibilityEvent.getEventType() == 32768) {
-                    ((mk5) ((kn5) this.c).d).k1.x(this.b, true);
-                    return;
-                }
-                return;
-            default:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                if (drawable != ((tp4) this.c).s && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
-            default:
-                return super.verifyDrawable(drawable);
+            }
+            br4Var.G = true;
+            br4Var.x.start();
+            br4Var.D.setEmpty();
         }
     }
 }

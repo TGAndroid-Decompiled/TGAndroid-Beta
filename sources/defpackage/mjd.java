@@ -1,38 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mjd extends TLMethod {
-    public boolean cdn_supported;
-    private int flags;
-    public int limit;
-    public TLRPC.InputFileLocation location;
-    public long offset;
-    public boolean precise;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.upload_File.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class mjd extends TLObject {
+    public ArrayList<d2d> addresses;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "upload.getFile";
+        return "wallet.userAddresses";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.addresses = Vector.deserialize(inputSerializedData, new dhd((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1101843010);
-        int flag = TLObject.setFlag(this.flags, 1, this.precise);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.cdn_supported);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.location.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-1836156075);
+        Vector.serialize(outputSerializedData, this.addresses);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

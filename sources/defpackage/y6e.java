@@ -1,61 +1,31 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class y6e {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final int d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class y6e extends TLMethod {
+    public long amount;
+    public int duration;
+    public long random_id;
+    public String slug;
 
-    public y6e(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = i2;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return sfd.a(inputSerializedData, i, z);
     }
 
-    public final hs a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.c = this.b;
-        obj.d = this.c;
-        obj.b = this.d;
-        return obj;
+    @Override
+    public final String getName() {
+        return "payments.sendStarGiftOnchainOffer";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof y6e)) {
-            return false;
-        }
-        y6e y6eVar = (y6e) obj;
-        if (this.a == y6eVar.a && Objects.equals(this.b, y6eVar.b) && Objects.equals(this.c, y6eVar.c) && this.d == y6eVar.d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = this.a * 31;
-        int i3 = 0;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i4 = (i2 + i) * 31;
-        String str2 = this.c;
-        if (str2 != null) {
-            i3 = str2.hashCode();
-        }
-        return ((i4 + i3) * 31) + this.d;
-    }
-
-    public final String toString() {
-        return "TransformationRequest{outputHeight=" + this.a + ", audioMimeType='" + this.b + "', videoMimeType='" + this.c + "', hdrMode=" + this.d + '}';
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1250062274);
+        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(this.duration);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

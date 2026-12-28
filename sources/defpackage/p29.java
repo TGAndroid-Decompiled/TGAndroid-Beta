@@ -1,27 +1,27 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class p29 extends e39 {
-    public final q29 R;
+public final class p29 extends c3b {
+    public final byte F3;
+    public final q29 G3;
 
-    public p29(q29 q29Var, Context context) {
-        super(context);
-        this.R = q29Var;
+    public p29(q29 q29Var, Context context, int i, long j, wie wieVar, byte b) {
+        super(context, i, j, wieVar, null);
+        this.F3 = b;
+        this.G3 = q29Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        r29 r29Var = this.R.d;
-        TextView textView = this.r;
-        if (textView.getVisibility() == 0) {
-            RectF rectF = an.P;
-            rectF.set(textView.getLeft(), textView.getTop(), textView.getRight(), textView.getBottom());
-            r29Var.n.r0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, r29Var.n.S);
-            canvas.drawRoundRect(rectF, an.M(6.0f), an.M(6.0f), r29Var.n.r0.f);
+    public final u41 i() {
+        byte b = this.F3;
+        q29 q29Var = this.G3;
+        switch (b) {
+            case 0:
+                return u41.b0(q29Var.a.a);
+            case 1:
+                return u41.b0(q29Var.a.a);
+            default:
+                return u41.b0(q29Var.a.a);
         }
-        super.dispatchDraw(canvas);
     }
 }

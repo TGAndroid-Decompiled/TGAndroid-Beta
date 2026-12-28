@@ -1,40 +1,26 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class hed extends TLMethod {
-    private int flags;
-    public TLRPC.InputUser user_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 25));
-    }
+public final class hed extends TLObject {
+    public ArrayList<ylc> result;
 
     @Override
     public final String getName() {
-        return "payments.getStarsGiftOptions";
+        return "messages.translatedRichMessage";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.result = Vector.deserialize(inputSerializedData, new ncd((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-741774392);
-        int i = this.flags;
-        if (this.user_id != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.user_id.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1107532175);
+        Vector.serialize(outputSerializedData, this.result);
     }
 }

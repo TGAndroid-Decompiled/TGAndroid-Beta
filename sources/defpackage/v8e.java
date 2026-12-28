@@ -1,24 +1,34 @@
 package defpackage;
-public final class v8e implements zb6, yb6 {
-    public final l9e a;
-    public final vh7 b;
-    public final long c;
-    public final int d;
 
-    public v8e(l9e l9eVar, vh7 vh7Var, long j, int i) {
-        this.a = l9eVar;
-        this.b = vh7Var;
-        this.c = j;
-        this.d = i;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class v8e extends TLMethod {
+    public String comment;
+    private int flags;
+    public d6c peer;
+    public int rating;
+    public boolean user_initiative;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(String str) {
-        an.h3(new r8e(this.a, str, this.b, this.c, this.d, (byte) 1));
+    public final String getName() {
+        return "phone.setCallRating";
     }
 
     @Override
-    public final void n(Exception exc) {
-        an.h3(new zk7(this.a, this.b, this.c, this.d, (byte) 20));
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1508562471);
+        int flag = TLObject.setFlag(this.flags, 1, this.user_initiative);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.rating);
+        outputSerializedData.writeString(this.comment);
     }
 }

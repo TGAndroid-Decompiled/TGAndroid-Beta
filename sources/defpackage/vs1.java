@@ -1,28 +1,28 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class vs1 implements a38 {
-    public final int a;
-    public final n27 b;
-    public final rx1 c;
-    public final rx1 d;
+import android.content.Context;
+public final class vs1 extends fw1 {
+    public final yv1 Q;
 
-    public vs1(rx1 rx1Var, int i, n27 n27Var, rx1 rx1Var2) {
-        this.d = rx1Var;
-        this.a = i;
-        this.b = n27Var;
-        this.c = rx1Var2;
+    public vs1(yv1 yv1Var, Context context, wie wieVar, sr1 sr1Var, kn0 kn0Var) {
+        super(context, wieVar, sr1Var, kn0Var);
+        this.Q = yv1Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        int i4 = e38.C;
-        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
-            this.b.run();
-            an.i3(new us1(this.c, i, i2, objArr, (byte) 0), 50L);
-            i3 = ((e) this.d).currentAccount;
-            e38.f(i3).n(this, i4);
+    public final void setVisibility(int i) {
+        boolean z;
+        super.setVisibility(i);
+        iii iiiVar = this.Q.Sd;
+        boolean z2 = false;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        if (getMeasuredWidth() > 0) {
+            z2 = true;
+        }
+        iiiVar.s(3, z, z2);
     }
 }

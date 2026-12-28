@@ -1,46 +1,33 @@
 package defpackage;
-public final class eld implements g3b, ag4 {
-    public final byte a;
-    public final ild b;
 
-    public eld(ild ildVar, byte b) {
-        this.a = b;
-        this.b = ildVar;
-    }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class eld extends TLMethod {
+    public w2c password;
+    public int period;
 
     @Override
-    public final void P(int i, float f, float f2, bg4 bg4Var) {
-        byte b = this.a;
-        ild ildVar = this.b;
-        switch (b) {
-            case 1:
-                ildVar.P0();
-                return;
-            case 2:
-                ildVar.P0();
-                return;
-            default:
-                ildVar.a0.setAlpha(f);
-                return;
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-614138572 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
+        return (p4d) TLObject.TLdeserialize("account.tmpPassword", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final int b() {
-        return this.b.e0;
+    public final String getName() {
+        return "account.getTmpPassword";
     }
 
     @Override
-    public final void e0(float f, int i) {
-        byte b = this.a;
-    }
-
-    private final void a(float f, int i) {
-    }
-
-    private final void c(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1151208273);
+        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.period);
     }
 }

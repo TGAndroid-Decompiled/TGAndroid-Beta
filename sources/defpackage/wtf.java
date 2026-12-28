@@ -1,17 +1,105 @@
 package defpackage;
-public final class wtf implements t68 {
-    public static final wtf a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
+import java.math.RoundingMode;
+public final class wtf implements vtf {
+    public final yb4 a;
+    public final axe b;
+    public final vn2 c;
+    public final dt4 d;
+    public final int e;
+    public long f;
+    public int g;
+    public long h;
+
+    public wtf(yb4 yb4Var, axe axeVar, vn2 vn2Var, String str, int i) {
+        int i2;
+        this.a = yb4Var;
+        this.b = axeVar;
+        this.c = vn2Var;
+        int i3 = vn2Var.a;
+        int i4 = vn2Var.b;
+        int i5 = (vn2Var.d * i3) / 8;
+        int i6 = vn2Var.c;
+        if (i6 == i5) {
+            int i7 = i4 * i5;
+            int i8 = i7 << 3;
+            int max = Math.max(i5, i7 / 10);
+            this.e = max;
+            ct4 ct4Var = new ct4();
+            ct4Var.r = sm7.n("audio/wav");
+            ct4Var.s = sm7.n(str);
+            ct4Var.i = i8;
+            ct4Var.j = i8;
+            ct4Var.t = max;
+            ct4Var.M = i3;
+            int i9 = vn2Var.f;
+            if (i9 == 0) {
+                i2 = -1;
+            } else {
+                i2 = i9 << 2;
+            }
+            ct4Var.N = i2;
+            ct4Var.O = i4;
+            ct4Var.P = i;
+            this.d = new dt4(ct4Var);
+            return;
+        }
+        throw c78.a("Expected block size: " + i5 + "; got: " + i6, null);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final boolean a(sd3 sd3Var, long j) {
+        int i;
+        int i2;
+        int i3;
+        long j2 = j;
+        while (true) {
+            i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+            if (i <= 0 || (i2 = this.g) >= (i3 = this.e)) {
+                break;
+            }
+            int f = this.b.f(sd3Var, (int) Math.min(i3 - i2, j2), true);
+            if (f == -1) {
+                j2 = 0;
+            } else {
+                this.g += f;
+                j2 -= f;
+            }
         }
-        throw new ClassCastException();
+        vn2 vn2Var = this.c;
+        int i4 = vn2Var.c;
+        int i5 = this.g / i4;
+        if (i5 > 0) {
+            long j3 = this.f;
+            long j4 = this.h;
+            long j5 = vn2Var.b;
+            String str = t7f.a;
+            int i6 = i5 * i4;
+            int i7 = this.g - i6;
+            this.b.a(j3 + t7f.g0(j4, 1000000L, j5, RoundingMode.DOWN), 1, i6, i7, null);
+            this.h += i5;
+            this.g = i7;
+        }
+        if (i <= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void b(long j) {
+        this.f = j;
+        this.g = 0;
+        this.h = 0L;
+    }
+
+    @Override
+    public final void c(int i, long j) {
+        ztf ztfVar = new ztf(this.c, 1, i, j);
+        this.a.Z0(ztfVar);
+        dt4 dt4Var = this.d;
+        axe axeVar = this.b;
+        axeVar.g(dt4Var);
+        axeVar.d(ztfVar.e);
     }
 }

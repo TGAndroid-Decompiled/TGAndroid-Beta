@@ -1,17 +1,22 @@
 package defpackage;
-public final class olg implements t68 {
-    public static final olg a = new Object();
+public final class olg {
+    public static final olg c;
+    public static final olg d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)));
+        if (gmg.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new olg(false, null);
+        c = new olg(true, null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public olg(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

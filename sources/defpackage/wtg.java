@@ -1,46 +1,47 @@
 package defpackage;
-public abstract class wtg {
-    public static pi4 a(long j, int i, long j2, float f, float f2, float f3, float f4, oi4 oi4Var) {
-        float f5 = f4 - f3;
-        float max = Math.max(f, f3);
-        float min = Math.min(f2, f4);
-        if (f5 > 0.0f && max < min) {
-            float f6 = f2 - f;
-            if (min - max >= Math.min(f6, f5) / 2.0f) {
-                return new pi4(j, i, j2, max - f, min - f, f6, f5, oi4Var);
-            }
-            return null;
-        }
-        return null;
+public final class wtg extends qtg {
+    public static final wtg e = new wtg(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public wtg(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    public static String b(String str, boolean z) {
-        String str2;
-        if (str != null) {
-            if (str.indexOf(58) <= 0) {
-                str2 = "";
-            } else {
-                str2 = str.substring(0, str.indexOf(58)).toLowerCase();
-            }
-            String lowerCase = str.toLowerCase();
-            if (!str.startsWith("@") && !str2.equals("tg")) {
-                if (!str2.equals("http") && !str2.equals("https") && !str2.equals("tonsite")) {
-                    return null;
-                }
-                String str3 = lowerCase.substring(str2.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
-                if (!str3.equals("telegra.ph") && !str3.equals("te.legra.ph") && !str3.equals("graph.org")) {
-                    if (!str3.equals("telegram.org") || !lowerCase.matches(".*telegram\\.org/(faq|privacy|blog).*")) {
-                        if (!z) {
-                            return "external";
-                        }
-                        return "in_app";
-                    }
-                    return "iv";
-                }
-                return "iv";
-            }
-            return "in_app";
-        }
-        return null;
+    @Override
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int g() {
+        return this.d;
+    }
+
+    @Override
+    public final Object get(int i) {
+        u4i.a(i, this.d);
+        Object obj = this.c[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final Object[] l() {
+        return this.c;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

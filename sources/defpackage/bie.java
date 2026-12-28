@@ -1,43 +1,18 @@
 package defpackage;
-public final class bie {
-    public float a;
-    public float b;
-    public float c;
 
-    public bie(float f) {
-        d(f);
+import org.telegram.messenger.voip.OrientationHelper;
+public final class bie extends OrientationHelper {
+    public final die a;
+
+    public bie(die dieVar) {
+        this.a = dieVar;
     }
 
-    public final boolean a(float f) {
-        float f2 = this.b;
-        float z = kl4.z(this.c, f2, f, f2);
-        if (this.a != z) {
-            this.a = z;
-            return true;
+    @Override
+    public final void onOrientationUpdate(int i) {
+        die dieVar = this.a;
+        if (!dieVar.x) {
+            dieVar.f();
         }
-        return false;
-    }
-
-    public final boolean b(float f) {
-        if (this.c != f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void c(boolean z) {
-        if (z) {
-            float f = this.c;
-            this.a = f;
-            this.b = f;
-            return;
-        }
-        this.b = this.a;
-    }
-
-    public final void d(float f) {
-        this.b = f;
-        this.c = f;
-        this.a = f;
     }
 }

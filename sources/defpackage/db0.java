@@ -1,28 +1,31 @@
 package defpackage;
-public final class db0 extends w33 {
-    public final int a;
+public final class db0 {
+    public long a;
+    public String b;
+    public String c;
+    public long d;
+    public int e;
+    public byte f;
 
-    public db0(int i) {
-        this.a = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final eb0 a() {
+        String str;
+        if (this.f == 7 && (str = this.b) != null) {
+            return new eb0(str, this.e, this.c, this.a, this.d);
         }
-        if (obj instanceof w33) {
-            if (this.a == ((db0) ((w33) obj)).a) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if ((this.f & 1) == 0) {
+            sb.append(" pc");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a;
-    }
-
-    public final String toString() {
-        return ayb.j(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        if (this.b == null) {
+            sb.append(" symbol");
+        }
+        if ((this.f & 2) == 0) {
+            sb.append(" offset");
+        }
+        if ((this.f & 4) == 0) {
+            sb.append(" importance");
+        }
+        vce.b(du2.o("Missing required properties:", sb));
+        return null;
     }
 }

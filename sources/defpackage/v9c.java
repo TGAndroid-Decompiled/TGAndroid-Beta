@@ -1,74 +1,77 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
 import org.telegram.tgnet.Vector;
-public final class v9c extends TLObject {
-    public static final int a = 0;
-    public u9c category;
-    public int count;
-    public ArrayList<t9c> peers;
+public class v9c extends u9c {
+    public static final int constructor = 77522308;
 
     @Override
-    public final String getName() {
-        return "topPeerCategoryPeers";
+    public String getName() {
+        return "invoice";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        u9c u9cVar;
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
-        switch (readInt32) {
-            case -1472172887:
-                u9cVar = u9c.topPeerCategoryForwardUsers;
-                break;
-            case -1419371685:
-                u9cVar = u9c.topPeerCategoryBotsPM;
-                break;
-            case -1122524854:
-                u9cVar = u9c.topPeerCategoryGroups;
-                break;
-            case -68239120:
-                u9cVar = u9c.topPeerCategoryForwardChats;
-                break;
-            case -39945236:
-                u9cVar = u9c.topPeerCategoryBotsApp;
-                break;
-            case 104314861:
-                u9cVar = u9c.topPeerCategoryCorrespondents;
-                break;
-            case 344356834:
-                u9cVar = u9c.topPeerCategoryBotsInline;
-                break;
-            case 371037736:
-                u9cVar = u9c.topPeerCategoryChannels;
-                break;
-            case 511092620:
-                u9cVar = u9c.topPeerCategoryPhoneCalls;
-                break;
-            case 1814361053:
-                u9cVar = u9c.topPeerCategoryBotsGuestChat;
-                break;
-            default:
-                u9cVar = null;
-                break;
+        this.flags = readInt32;
+        this.test = TLObject.hasFlag(readInt32, 1);
+        this.name_requested = TLObject.hasFlag(this.flags, 2);
+        this.phone_requested = TLObject.hasFlag(this.flags, 4);
+        this.email_requested = TLObject.hasFlag(this.flags, 8);
+        this.shipping_address_requested = TLObject.hasFlag(this.flags, 16);
+        this.flexible = TLObject.hasFlag(this.flags, 32);
+        this.phone_to_provider = TLObject.hasFlag(this.flags, 64);
+        this.email_to_provider = TLObject.hasFlag(this.flags, 128);
+        this.recurring = TLObject.hasFlag(this.flags, 512);
+        this.currency = inputSerializedData.readString(z);
+        this.prices = Vector.deserialize(inputSerializedData, new wbe((byte) 16), z);
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.max_tip_amount = inputSerializedData.readInt64(z);
+            this.suggested_tip_amounts = Vector.deserializeLong(inputSerializedData, z);
         }
-        if (u9cVar == null) {
-            TLParseException.doThrowOrLog(inputSerializedData, "TopPeerCategory", readInt32, z);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.terms_url = inputSerializedData.readString(z);
         }
-        this.category = u9cVar;
-        this.count = inputSerializedData.readInt32(z);
-        this.peers = Vector.deserialize(inputSerializedData, new b1c((byte) 7), z);
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.subscription_period = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-75283823);
-        this.category.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.peers);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(77522308);
+        int flag = TLObject.setFlag(this.flags, 1, this.test);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.name_requested);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.phone_requested);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.email_requested);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.shipping_address_requested);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.flexible);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 64, this.phone_to_provider);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 128, this.email_to_provider);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, 512, this.recurring);
+        this.flags = flag9;
+        outputSerializedData.writeInt32(flag9);
+        outputSerializedData.writeString(this.currency);
+        Vector.serialize(outputSerializedData, this.prices);
+        if (TLObject.hasFlag(this.flags, 256)) {
+            outputSerializedData.writeInt64(this.max_tip_amount);
+            Vector.serializeLong(outputSerializedData, this.suggested_tip_amounts);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeString(this.terms_url);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            outputSerializedData.writeInt32(this.subscription_period);
+        }
     }
 }

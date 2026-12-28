@@ -1,35 +1,37 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-public final class cig extends kfh implements Serializable {
-    public final MessageDigest a;
-    public final int b;
-    public final boolean c;
-    public final String d;
+import java.util.Iterator;
+public final class cig extends gfg {
+    public final transient mig h;
+    public final transient gig n;
 
-    public cig() {
-        boolean z;
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            this.a = messageDigest;
-            this.b = messageDigest.getDigestLength();
-            this.d = "Hashing.sha256()";
-            try {
-                messageDigest.clone();
-                z = true;
-            } catch (CloneNotSupportedException unused) {
-                z = false;
-            }
-            this.c = z;
-        } catch (NoSuchAlgorithmException e) {
-            bt7.j(e);
-            throw null;
-        }
+    public cig(mig migVar, gig gigVar) {
+        super((byte) 1);
+        this.h = migVar;
+        this.n = gigVar;
     }
 
-    public final String toString() {
-        return this.d;
+    @Override
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

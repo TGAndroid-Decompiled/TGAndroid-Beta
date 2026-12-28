@@ -1,44 +1,61 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import java.io.Serializable;
-public final class f09 implements ve, ohe {
-    public final byte a;
-    public final g09 b;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
+public final class f09 extends View {
+    public int a;
+    public int b;
+    public final i09 c;
 
-    public f09(g09 g09Var, byte b) {
-        this.a = b;
-        this.b = g09Var;
+    public f09(i09 i09Var, Context context) {
+        super(context);
+        this.c = i09Var;
+        this.a = 0;
+        this.b = 0;
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        if (((lce) obj).d == 1) {
-            lod lodVar = (lod) view;
-            boolean z = !lodVar.e.h;
-            g09 g09Var = this.b;
-            g09Var.n = z;
-            lodVar.setChecked(z);
-            g09Var.d.j3.O(true);
-            g09Var.h0(true);
+    public final void onMeasure(int i, int i2) {
+        int measuredHeight;
+        int i3 = this.b;
+        ProfileActivity profileActivity = this.c.e;
+        int i4 = 0;
+        if (i3 != profileActivity.a.getMeasuredHeight()) {
+            this.a = 0;
         }
-    }
-
-    @Override
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        g09 g09Var = this.b;
-        switch (b) {
-            case 0:
-                g09Var.l0();
-                return;
-            default:
-                g09Var.finishFragment();
-                return;
+        this.b = profileActivity.a.getMeasuredHeight();
+        int childCount = profileActivity.a.getChildCount();
+        if (childCount == profileActivity.d.e.R2) {
+            int i5 = 0;
+            for (int i6 = 0; i6 < childCount; i6++) {
+                View childAt = profileActivity.a.getChildAt(i6);
+                profileActivity.a.getClass();
+                int U = RecyclerView.U(childAt);
+                if (U >= 0 && U != profileActivity.G3) {
+                    i5 += profileActivity.a.getChildAt(i6).getMeasuredHeight();
+                }
+            }
+            View view = profileActivity.fragmentView;
+            if (view == null) {
+                measuredHeight = 0;
+            } else {
+                measuredHeight = view.getMeasuredHeight();
+            }
+            int currentActionBarHeight = ((measuredHeight - a.getCurrentActionBarHeight()) - nm.m) - i5;
+            if (currentActionBarHeight > profileActivity.r2()) {
+                currentActionBarHeight = 0;
+            }
+            if (currentActionBarHeight > 0) {
+                i4 = currentActionBarHeight;
+            }
+            int measuredWidth = profileActivity.a.getMeasuredWidth();
+            this.a = i4;
+            setMeasuredDimension(measuredWidth, i4);
+            return;
         }
+        setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
     }
 }

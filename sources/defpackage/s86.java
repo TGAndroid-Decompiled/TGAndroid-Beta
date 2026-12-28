@@ -1,15 +1,16 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class s86 extends fp9 {
-    public final v86 a;
-
-    public s86(v86 v86Var) {
-        this.a = v86Var;
+import j$.util.function.Consumer$CC;
+import java.util.function.Consumer;
+import org.telegram.ui.LaunchActivity;
+public final class s86 implements Consumer {
+    @Override
+    public final void accept(Object obj) {
+        ((Boolean) obj).getClass();
+        String str = LaunchActivity.I1;
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.D0();
+    public final Consumer andThen(Consumer consumer) {
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

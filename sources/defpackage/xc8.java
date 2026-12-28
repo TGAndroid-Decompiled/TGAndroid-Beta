@@ -1,26 +1,29 @@
 package defpackage;
-public final class xc8 implements Runnable {
-    public final byte a;
-    public final sd8 b;
-    public final k7a c;
 
-    public xc8(sd8 sd8Var, k7a k7aVar, byte b) {
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class xc8 implements NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final boolean c;
+
+    public xc8(PeerConnection peerConnection, boolean z, byte b) {
         this.a = b;
-        this.b = sd8Var;
-        this.c = k7aVar;
+        this.b = peerConnection;
+        this.c = z;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        k7a k7aVar = this.c;
-        sd8 sd8Var = this.b;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                sd8Var.x0(k7aVar, true);
+                peerConnection.lambda$setAudioRecording$11(z);
                 return;
             default:
-                sd8Var.v0(k7aVar);
+                peerConnection.lambda$setAudioPlayout$10(z);
                 return;
         }
     }

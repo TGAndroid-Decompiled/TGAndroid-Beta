@@ -1,68 +1,47 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-public abstract class jmb extends View {
-    public final Paint a;
-    private final Path b;
+import java.util.Arrays;
+public final class jmb {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
 
-    public jmb(ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new Path();
-        paint.setColor(-1);
-        paint.setAlpha(40);
-        setLayerType(2, null);
+    public jmb(l20 l20Var) {
+        this.a = l20Var.a;
+        this.b = l20Var.b;
+        this.c = l20Var.c;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M = an.M(10.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        canvas.save();
-        RectF rectF = an.P;
-        float f2 = M + measuredWidth;
-        rectF.set(M, M, f2, f2);
-        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
-        float f3 = measuredWidth / 7.0f;
-        this.b.rewind();
-        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        int M2 = an.M(10.0f);
-        canvas.save();
-        canvas.translate(rectF.left, rectF.top);
-        float f4 = M2;
-        int width = ((int) (rectF.width() / f4)) + 1;
-        int height = ((int) (rectF.height() / f4)) + 1;
-        for (int i = 0; i < height; i++) {
-            canvas.save();
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = i2 % 2;
-                if ((i3 == 0 && i % 2 == 0) || (i3 != 0 && i % 2 != 0)) {
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
-                } else {
-                    canvas2 = canvas;
+    public final oei a() {
+        un2 un2Var = new un2((byte) 26, false);
+        Boolean bool = Boolean.FALSE;
+        un2Var.b = bool;
+        un2Var.c = Boolean.valueOf(this.a);
+        un2Var.d = Boolean.valueOf(this.b);
+        un2Var.e = bool;
+        un2Var.f = Boolean.valueOf(this.c);
+        return new oei(un2Var);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof jmb) {
+                jmb jmbVar = (jmb) obj;
+                if (this.a == jmbVar.a && this.b == jmbVar.b && this.c == jmbVar.c && tth.a(null, null)) {
+                    return true;
                 }
-                canvas2.translate(f4, 0.0f);
-                i2++;
-                canvas = canvas2;
+                return false;
             }
-            Canvas canvas3 = canvas;
-            canvas3.restore();
-            canvas3.translate(0.0f, f4);
+            return false;
         }
-        Canvas canvas4 = canvas;
-        canvas4.restore();
-        canvas4.restore();
+        return true;
+    }
+
+    public final int hashCode() {
+        Boolean valueOf = Boolean.valueOf(this.a);
+        Boolean valueOf2 = Boolean.valueOf(this.b);
+        Boolean valueOf3 = Boolean.valueOf(this.c);
+        Boolean bool = Boolean.FALSE;
+        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
     }
 }

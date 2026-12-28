@@ -1,28 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class mp3 extends iz4 {
-    public final byte O;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class mp3 implements Runnable {
+    public final byte a;
+    public final bl2 b;
 
-    public mp3(Context context, krd krdVar, byte b) {
-        super(context, krdVar);
-        this.O = b;
+    public mp3(bl2 bl2Var, byte b) {
+        this.a = b;
+        this.b = bl2Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.O) {
+    public final void run() {
+        byte b = this.a;
+        bl2 bl2Var = this.b;
+        switch (b) {
             case 0:
-                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
-                    return false;
+                xp3[] xp3VarArr = DictationAsr.a;
+                xp3 xp3Var = (xp3) bl2Var.b;
+                if (DictationAsr.o(xp3Var) != 0) {
+                    DictationAsr.s0(xp3Var);
+                    return;
                 }
-                return super.dispatchTouchEvent(motionEvent);
+                return;
             default:
-                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+                DictationAsr.O0((xp3) bl2Var.b, false, new Object());
+                return;
         }
     }
 }

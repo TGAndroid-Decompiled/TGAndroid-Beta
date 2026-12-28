@@ -1,113 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.ViewGroup;
+import java.lang.reflect.Modifier;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
 import java.util.HashSet;
-import org.telegram.ui.ActionBar.e;
-public class lz7 extends e11 implements hrd {
-    public wde R1;
-    public final ViewGroup S1;
-    public final Paint T1;
-    public float U1;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class lz7 {
+    public static final Logger a = Logger.getLogger(lz7.class.getName());
+    public static final HashMap b = new HashMap();
 
-    public lz7(Context context, ViewGroup viewGroup, krd krdVar) {
-        super(context, (e) null, true, false, krdVar);
-        this.T1 = new Paint();
-        this.t1 = 0.1f;
-        this.S1 = viewGroup;
-        oo9 oo9Var = this.m1;
-        int i = this.v0;
-        oo9Var.setPadding(i, 0, i, 0);
-        updateColors();
-        this.R1.O(false);
-    }
-
-    @Override
-    public final no9 C0(oo9 oo9Var) {
-        wde wdeVar = new wde(oo9Var, getContext(), this.a, 0, true, new j35(this, (byte) 22), this.K0);
-        this.R1 = wdeVar;
-        return wdeVar;
-    }
-
-    @Override
-    public final CharSequence F0() {
-        return null;
-    }
-
-    @Override
-    public void K0(float f) {
-        this.U1 = f;
-        if (this.H != null) {
-            this.H.setTranslationY(Math.max((this.b.getY() + f) + this.u0, this.H.getHeight() + (an.M(56.0f) + an.m)) - this.H.getBottom());
+    static {
+        HashSet hashSet = new HashSet();
+        hashSet.add(bc3.class);
+        hashSet.add(d0a.class);
+        hashSet.add(rh0.class);
+        hashSet.add(jb4.class);
+        hashSet.add(kz7.class);
+        hashSet.add(f39.class);
+        hashSet.add(b60.class);
+        hashSet.add(kb4.class);
+        hashSet.add(pw3.class);
+        hashSet.add(sb3.class);
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            Class cls = (Class) it.next();
+            di3 di3Var = (di3) cls.getAnnotation(di3.class);
+            int[] tags = di3Var.tags();
+            int objectTypeIndication = di3Var.objectTypeIndication();
+            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
+            if (map == null) {
+                map = new HashMap();
+            }
+            for (int i : tags) {
+                map.put(Integer.valueOf(i), cls);
+            }
+            b.put(Integer.valueOf(objectTypeIndication), map);
         }
     }
 
-    @Override
-    public final void T(Canvas canvas) {
-        float width;
-        float f;
-        uz0 uz0Var = this.c;
-        float height = uz0Var.getHeight();
-        float max = Math.max(height - an.n, this.b.getY() + this.U1 + this.u0);
-        if (max >= height) {
-            return;
+    public static rh0 a(int i, ByteBuffer byteBuffer) {
+        rh0 rh0Var;
+        int i2 = lph.i(byteBuffer);
+        Integer valueOf = Integer.valueOf(i);
+        HashMap hashMap = b;
+        Map map = (Map) hashMap.get(valueOf);
+        if (map == null) {
+            map = (Map) hashMap.get(-1);
         }
-        if (this.b.getWidth() < uz0Var.getWidth()) {
-            f = this.b.getX() + this.v0;
-            width = (this.b.getX() + this.b.getWidth()) - this.v0;
+        Class cls = (Class) map.get(Integer.valueOf(i2));
+        Logger logger = a;
+        if (cls != null && !cls.isInterface() && !Modifier.isAbstract(cls.getModifiers())) {
+            try {
+                rh0Var = (rh0) cls.newInstance();
+            } catch (Exception e) {
+                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
+                wte.l(e);
+                return null;
+            }
         } else {
-            width = uz0Var.getWidth();
-            f = 0.0f;
+            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
+            rh0Var = new Object();
         }
-        canvas.drawRect(f, max, width, height, this.T1);
-    }
-
-    public int U0() {
-        return ord.u0(ord.U6, this.K0);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.U6));
-    }
-
-    @Override
-    public void show() {
-        boolean z;
-        if (getWindow() != null) {
-            an.T(getWindow());
+        rh0Var.a = i2;
+        int a2 = lph.a(byteBuffer.get());
+        rh0Var.b = a2 & 127;
+        int i3 = 1;
+        while ((a2 >>> 7) == 1) {
+            a2 = lph.a(byteBuffer.get());
+            i3++;
+            rh0Var.b = (rh0Var.b << 7) | (a2 & 127);
         }
-        super.show();
-        int U0 = U0();
-        u0(U0);
-        if (an.B(U0) > 0.721f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        an.n3(this, z);
-        if (getWindow() != null) {
-            getWindow().getDecorView().requestApplyInsets();
-        }
-    }
-
-    @Override
-    public final void u0(int i) {
-        super.u0(i);
-        an.t3(this, 0, false, null);
-    }
-
-    @Override
-    public final void updateColors() {
-        int U0 = U0();
-        this.T1.setColor(U0);
-        p0(U0);
-        E(U0);
-        ViewGroup viewGroup = this.S1;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
-        }
+        rh0Var.c = i3;
+        ByteBuffer slice = byteBuffer.slice();
+        slice.limit(rh0Var.b);
+        rh0Var.b(slice);
+        byteBuffer.position(byteBuffer.position() + rh0Var.b);
+        return rh0Var;
     }
 }

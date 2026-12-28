@@ -1,17 +1,16 @@
 package defpackage;
-public final class t4g implements t68 {
-    public static final t4g a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class t4g extends yee {
+    public final xee d;
+
+    public t4g(xee xeeVar, sc4[] sc4VarArr, boolean z, int i) {
+        super(sc4VarArr, z, i);
+        this.d = xeeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void c(p75 p75Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(p75Var, taskCompletionSource);
     }
 }

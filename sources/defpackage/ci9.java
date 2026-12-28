@@ -1,4 +1,8 @@
 package defpackage;
-public interface ci9 {
-    void a(bi9 bi9Var, int i);
+public final class ci9 {
+    public final n59 a;
+
+    public ci9(n59 n59Var) {
+        this.a = n59Var;
+    }
 }

@@ -1,23 +1,27 @@
 package defpackage;
-public final class n23 {
-    public static final n23 a;
-    public static final n23 b;
-    public static final n23[] c;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        Enum r1 = new Enum("LAZY", 1);
-        ?? r3 = new Enum("ATOMIC", 2);
-        b = r3;
-        c = new n23[]{r0, r1, r3, new Enum("UNDISPATCHED", 3)};
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class n23 implements TextWatcher {
+    public final yw2 a;
+    public final l23 b;
+
+    public n23(yw2 yw2Var, l23 l23Var) {
+        this.a = yw2Var;
+        this.b = l23Var;
     }
 
-    public static n23 valueOf(String str) {
-        return (n23) Enum.valueOf(n23.class, str);
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        this.a.run();
+        this.b.run();
     }
 
-    public static n23[] values() {
-        return (n23[]) c.clone();
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

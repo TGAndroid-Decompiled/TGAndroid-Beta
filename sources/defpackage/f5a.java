@@ -1,12 +1,13 @@
 package defpackage;
+public final class f5a extends qe3 {
+    public final hm3 F;
 
-import java.util.concurrent.CountDownLatch;
-public final class f5a {
-    public final boolean[] a;
-    public final CountDownLatch b;
+    public f5a(hm3 hm3Var) {
+        this.F = hm3Var;
+    }
 
-    public f5a(boolean[] zArr, CountDownLatch countDownLatch) {
-        this.a = zArr;
-        this.b = countDownLatch;
+    @Override
+    public final void P(kg9 kg9Var) {
+        this.F.invalidate();
     }
 }

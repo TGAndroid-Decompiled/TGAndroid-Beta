@@ -1,41 +1,29 @@
 package defpackage;
-public final class by2 {
-    public final float a;
-    public final double b;
-    public final int c;
-    public final long d;
-    public int e;
 
-    public by2(float f, int i, long j) {
-        boolean z;
-        boolean z2;
-        if (j > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        if (f > 0.0f) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        i4h.f(z2);
-        i4h.f(0 < j);
-        this.d = j;
-        this.a = f;
-        this.c = Math.max(Math.round((((float) j) / 1000000.0f) * f), 1);
-        this.b = 1000000.0f / f;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class by2 implements Runnable {
+    public final byte a;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+
+    public by2(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
+        this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
     }
 
-    public final by2 a() {
-        return new by2(this.a, 0, this.d);
-    }
-
-    public final boolean b() {
-        if (this.e < this.c) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        switch (b) {
+            case 0:
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                return;
+            default:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                    return;
+                }
+                return;
         }
-        return false;
     }
 }

@@ -1,15 +1,75 @@
 package defpackage;
-public final class mg7 {
-    public final k15 a;
-    public final gu2 b;
-    public final rjb c;
-    public final c23 d;
 
-    public mg7(k15 k15Var, gu2 gu2Var, rjb rjbVar, c23 c23Var) {
-        c23Var.getClass();
-        this.a = k15Var;
-        this.b = gu2Var;
-        this.c = rjbVar;
-        this.d = c23Var;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class mg7 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+
+    public mg7(m5b m5bVar, TLObject tLObject, gj7 gj7Var, TLRPC.TL_error tL_error, long j) {
+        this.a = (byte) 20;
+        this.e = m5bVar;
+        this.c = tLObject;
+        this.d = gj7Var;
+        this.f = tL_error;
+        this.b = j;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mg7.a():void");
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mg7.run():void");
+    }
+
+    public mg7(bv0 bv0Var, ze zeVar, TLObject tLObject, long j, d8f d8fVar) {
+        this.a = (byte) 1;
+        this.d = bv0Var;
+        this.e = zeVar;
+        this.f = tLObject;
+        this.b = j;
+        this.c = d8fVar;
+    }
+
+    public mg7(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.e = obj2;
+        this.c = obj3;
+        this.f = obj4;
+    }
+
+    public mg7(Object obj, Object obj2, long j, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = j;
+        this.c = obj3;
+        this.f = obj4;
+    }
+
+    public mg7(Object obj, Object obj2, Object obj3, long j, Object obj4, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = obj3;
+        this.b = j;
+        this.f = obj4;
+    }
+
+    public mg7(Object obj, Object obj2, Object obj3, Object obj4, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = obj3;
+        this.f = obj4;
+        this.b = j;
     }
 }

@@ -1,88 +1,73 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-public final class jg2 implements Runnable {
+import org.telegram.ui.Wallet.c;
+public final class jg2 implements w7f {
     public final byte a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final Object b;
+    public final Object c;
 
-    public jg2(y66 y66Var, int i, long j, long j2, rx1 rx1Var, krd krdVar) {
-        this.a = (byte) 0;
-        this.e = y66Var;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.f = rx1Var;
-        this.h = krdVar;
+    public jg2(c cVar, String str, d8f d8fVar) {
+        this.a = (byte) 17;
+        this.b = str;
+        this.c = d8fVar;
+    }
+
+    private final void b(Object obj, Object obj2) {
+        boolean z;
+        qd8 qd8Var = (qd8) this.b;
+        b8e b8eVar = (b8e) this.c;
+        pgd pgdVar = (pgd) obj;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+        vf6 vf6Var = qd8Var.c0;
+        int i = qd8Var.R;
+        boolean z2 = false;
+        qd8Var.b0 = false;
+        h4c h4cVar = qd8Var.S;
+        if (h4cVar != null && h4cVar.id == b8eVar.call.id) {
+            if (pgdVar != null) {
+                gj7.w1(i).q4(pgdVar.users, false);
+                gj7.w1(i).j4(pgdVar.chats, false);
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= pgdVar.top_donors.size()) {
+                        break;
+                    } else if (pgdVar.top_donors.get(i2).my) {
+                        if (pgdVar.top_donors.get(i2).stars > 0) {
+                            z = true;
+                        }
+                    } else {
+                        i2++;
+                    }
+                }
+                z = false;
+                long j = pgdVar.total_stars;
+                if (j != qd8Var.U || qd8Var.W != z) {
+                    z2 = true;
+                }
+                qd8Var.U = j;
+                qd8Var.a0 = pgdVar.top_donors;
+                qd8Var.W = z;
+                if (z2) {
+                    qd8Var.i();
+                }
+                qd8Var.s();
+            }
+            if (qd8Var.isAttachedToWindow()) {
+                nm.r(vf6Var);
+                nm.i3(vf6Var, 5000L);
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg2.run():void");
+    public final void a(java.lang.Object r24, java.lang.Object r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg2.a(java.lang.Object, java.lang.Object):void");
     }
 
-    public jg2(int i, Object obj, long j, long j2, Object obj2, Object obj3, byte b) {
+    public jg2(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = i;
-        this.e = obj;
-        this.c = j;
-        this.d = j2;
-        this.f = obj2;
-        this.h = obj3;
-    }
-
-    public jg2(qm6 qm6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
-        this.a = (byte) 1;
-        this.e = qm6Var;
-        this.b = i;
-        this.f = tL_error;
-        this.c = j;
-        this.d = j2;
-        this.h = tL_textWithEntities;
-    }
-
-    public jg2(q57 q57Var, long j, long j2, TL_bots.BotInfo botInfo, mm7 mm7Var, int i) {
-        this.a = (byte) 2;
-        this.e = q57Var;
-        this.c = j;
-        this.d = j2;
-        this.f = botInfo;
-        this.h = mm7Var;
-        this.b = i;
-    }
-
-    public jg2(kq7 kq7Var, long j, long j2, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
-        this.a = (byte) 3;
-        this.e = kq7Var;
-        this.c = j;
-        this.d = j2;
-        this.f = inputPeer;
-        this.b = i;
-        this.h = iArr;
-    }
-
-    public jg2(at7 at7Var, int i, long j, String str, long j2, String str2) {
-        this.a = (byte) 5;
-        this.e = at7Var;
-        this.b = i;
-        this.c = j;
-        this.f = str;
-        this.d = j2;
-        this.h = str2;
-    }
-
-    public jg2(at7 at7Var, long j, String str, long j2, int i, c18 c18Var) {
-        this.a = (byte) 4;
-        this.e = at7Var;
-        this.c = j;
-        this.f = str;
-        this.d = j2;
-        this.b = i;
-        this.h = c18Var;
+        this.b = obj;
+        this.c = obj2;
     }
 }

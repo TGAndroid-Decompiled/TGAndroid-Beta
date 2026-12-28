@@ -1,151 +1,139 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-public class qn1 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public boolean e;
-    public boolean f;
-    public final Drawable h;
-    public final int n;
-    public final krd r;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class qn1 implements Runnable {
+    public final byte a;
+    public final yv1 b;
+    public final xa7 c;
 
-    public qn1(Context context, krd krdVar) {
-        super(context);
-        this.e = true;
-        new SimpleDateFormat("d MMM yyyy");
-        this.r = krdVar;
-        TextPaint textPaint = new TextPaint();
-        textPaint.setTextSize(14.0f);
-        textPaint.setTypeface(an.o());
-        int measureText = (int) textPaint.measureText("00 MMM 0000 - 00 MMM 000");
-        this.n = measureText;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        sw2.t(textView, 1, 15.0f);
-        addView(textView, tzg.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 15.0f);
-        textView2.setTypeface(Typeface.DEFAULT_BOLD);
-        textView2.setGravity(8388627);
-        addView(textView2, tzg.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.b = textView3;
-        textView3.setTextSize(1, 13.0f);
-        textView3.setTypeface(an.o());
-        textView3.setGravity(8388629);
-        addView(textView3, tzg.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
-        TextView textView4 = new TextView(context);
-        this.c = textView4;
-        textView4.setTextSize(1, 13.0f);
-        textView4.setTypeface(an.o());
-        textView4.setGravity(8388629);
-        addView(textView4, tzg.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
-        textView4.setVisibility(8);
-        textView2.setVisibility(8);
-        textView2.setText(qo6.M0(2131742133, null));
-        Drawable drawable = getContext().getDrawable(2131232455);
-        this.h = drawable;
-        textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);
-        textView2.setCompoundDrawablePadding(an.M(4.0f));
-        textView2.setPadding(an.M(8.0f), an.M(4.0f), an.M(8.0f), an.M(4.0f));
-        textView2.setBackground(ord.H0(an.M(3.0f), ord.u0(ord.Ai, krdVar)));
-        textView4.addOnLayoutChangeListener(new pn1(this, (byte) 0));
-        a();
+    public qn1(yv1 yv1Var, xa7 xa7Var, byte b) {
+        this.a = b;
+        this.b = yv1Var;
+        this.c = xa7Var;
     }
 
-    public final void a() {
-        int i = ord.d5;
-        TextView textView = this.a;
-        krd krdVar = this.r;
-        qsd.X(textView, i, krdVar);
-        qsd.X(this.b, i, krdVar);
-        qsd.X(this.c, i, krdVar);
-        int i2 = ord.Oj;
-        qsd.X(this.d, i2, krdVar);
-        qsd.x(this, this.h, i2, krdVar, PorterDuff.Mode.SRC_IN);
-    }
-
-    public final void b(long j, long j2) {
-        String format;
-        boolean z = this.e;
-        TextView textView = this.b;
-        if (!z) {
-            textView.setVisibility(8);
-            this.c.setVisibility(8);
-            return;
+    @Override
+    public final void run() {
+        j2d j2dVar;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        boolean z;
+        byte b = this.a;
+        yv1 yv1Var = this.b;
+        xa7 xa7Var = this.c;
+        switch (b) {
+            case 0:
+                xa7 xa7Var2 = this.c;
+                TLRPC.MessageMedia messageMedia = xa7Var2.k.media;
+                if (messageMedia != null && (j2dVar = messageMedia.webpage) != null && j2dVar.cached_page != null) {
+                    w02 w02Var = yv1Var.g4;
+                    if (w02Var != null) {
+                        String str = j2dVar.url;
+                        df4 df4Var = w02Var.n;
+                        long uptimeMillis = SystemClock.uptimeMillis();
+                        if (str == null || !str.equals(df4Var.a) || uptimeMillis - df4Var.b >= 1000) {
+                            df4Var.a = str;
+                            df4Var.b = uptimeMillis;
+                            w02Var.a(xa7Var2, "open_iv", null, null, false);
+                        }
+                    }
+                    LaunchActivity launchActivity = LaunchActivity.N1;
+                    if (launchActivity == null || launchActivity.P() == null || LaunchActivity.N1.P().k(xa7Var2) == null) {
+                        yv1Var.createArticleViewer(false).L(xa7Var2, null, null, null);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                yv1 yv1Var2 = this.b;
+                yv1Var2.getClass();
+                yv1Var2.Eb(xa7Var.j1(), 0, true, 0, true, 0, null, null, new qo1(yv1Var2, (byte) 1));
+                if (yv1Var2.E6.isEmpty()) {
+                    yv1Var2.Cc(false);
+                    return;
+                }
+                return;
+            case 2:
+                yv1Var.getMessagesController().S3(yv1Var.e, yv1Var.f, xa7Var.j1(), true, false, false);
+                yv1Var.T3 = null;
+                return;
+            case 3:
+                if (xa7.Y4(xa7Var.k)) {
+                    yv1Var.Ha(null, xa7Var);
+                    return;
+                } else {
+                    MediaController.x().Q(xa7Var);
+                    return;
+                }
+            case 4:
+                int S1 = xa7Var.S1();
+                TLRPC.Message message = xa7Var.k;
+                int i5 = message.id;
+                long E0 = xa7.E0(message);
+                yv1 yv1Var3 = this.b;
+                if (E0 == yv1Var3.i7) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                yv1Var3.Eb(S1, i5, true, i, false, 0, null, ((qdc) xa7Var.k.action).answer.option, null);
+                return;
+            case 5:
+                int S12 = xa7Var.S1();
+                TLRPC.Message message2 = xa7Var.k;
+                int i6 = message2.id;
+                long E02 = xa7.E0(message2);
+                yv1 yv1Var4 = this.b;
+                if (E02 == yv1Var4.i7) {
+                    i2 = 1;
+                } else {
+                    i2 = 0;
+                }
+                yv1Var4.Eb(S12, i6, true, i2, false, 0, null, null, null);
+                return;
+            case 6:
+                int S13 = xa7Var.S1();
+                TLRPC.Message message3 = xa7Var.k;
+                int i7 = message3.id;
+                long E03 = xa7.E0(message3);
+                yv1 yv1Var5 = this.b;
+                if (E03 == yv1Var5.i7) {
+                    i3 = 1;
+                } else {
+                    i3 = 0;
+                }
+                yv1Var5.l(S13, i7, true, i3, false, 0);
+                return;
+            case 7:
+                TLRPC.Message message4 = xa7Var.k;
+                int i8 = message4.ttl;
+                if (i8 != Integer.MAX_VALUE) {
+                    i4 = i8;
+                    z = true;
+                } else {
+                    i4 = 0;
+                    z = false;
+                }
+                message4.destroyTime = yv1Var.getConnectionsManager().getCurrentTime() + i4;
+                xa7Var.k.destroyTimeMillis = yv1Var.getConnectionsManager().getCurrentTimeMillis() + (i4 * 1000);
+                if (yv1Var.h != null) {
+                    yv1Var.getMessagesController().C3(yv1Var.q6, i4, xa7Var.k.random_id);
+                    return;
+                } else {
+                    yv1Var.getMessagesController().D3(yv1Var.q6, xa7Var.j1(), null, i4, 0L, z);
+                    return;
+                }
+            default:
+                u41.b0(yv1Var).c(ki6.M0(2131754481, null)).j();
+                yv1Var.lb(xa7Var);
+                yv1Var.nb(xa7Var);
+                return;
         }
-        if (this.f) {
-            j2 += 604800000;
-        }
-        if (j2 - j >= 86400000) {
-            format = qo6.D0().B0().format(new Date(j)) + " — " + qo6.D0().B0().format(new Date(j2));
-        } else {
-            format = qo6.D0().B0().format(new Date(j));
-        }
-        textView.setText(format);
-        textView.setVisibility(0);
-    }
-
-    public final void c(boolean z) {
-        this.e = z;
-        TextView textView = this.a;
-        if (!z) {
-            this.c.setVisibility(8);
-            this.b.setVisibility(8);
-            textView.setLayoutParams(tzg.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
-            textView.requestLayout();
-            return;
-        }
-        textView.setLayoutParams(tzg.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
-    }
-
-    public final void d(long j, boolean z) {
-        b(j, j);
-        TextView textView = this.d;
-        textView.setVisibility(0);
-        TextView textView2 = this.a;
-        if (z) {
-            textView.setAlpha(0.0f);
-            textView.setScaleX(0.3f);
-            textView.setScaleY(0.3f);
-            textView.setPivotX(0.0f);
-            textView.setPivotY(an.M(40.0f));
-            textView.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).start();
-            textView2.setAlpha(1.0f);
-            textView2.setTranslationX(0.0f);
-            textView2.setTranslationY(0.0f);
-            textView2.setScaleX(1.0f);
-            textView2.setScaleY(1.0f);
-            textView2.setPivotX(0.0f);
-            textView2.setPivotY(0.0f);
-            textView2.animate().alpha(0.0f).scaleY(0.3f).scaleX(0.3f).setDuration(200L).start();
-            return;
-        }
-        textView.setAlpha(1.0f);
-        textView.setTranslationX(0.0f);
-        textView.setTranslationY(0.0f);
-        textView.setScaleX(1.0f);
-        textView.setScaleY(1.0f);
-        textView2.setAlpha(0.0f);
-    }
-
-    public void setTitle(String str) {
-        this.a.setText(str);
-    }
-
-    public void setUseWeekInterval(boolean z) {
-        this.f = z;
     }
 }

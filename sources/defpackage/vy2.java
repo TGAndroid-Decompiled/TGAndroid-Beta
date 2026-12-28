@@ -1,59 +1,67 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
-public final class vy2 implements Runnable {
-    public final byte a;
-    public final ContactsActivity b;
+import sun.misc.Unsafe;
+public abstract class vy2 extends oh0 {
+    private final hz2 _context;
+    private transient uy2 intercepted;
 
-    public vy2(ContactsActivity contactsActivity, byte b) {
-        this.a = b;
-        this.b = contactsActivity;
+    public vy2(defpackage.uy2 r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vy2.<init>(uy2):void");
     }
 
     @Override
-    public final void run() {
-        float f;
-        int i;
-        byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
-        switch (b) {
-            case 0:
-                contactsActivity.i0 = null;
-                return;
-            default:
-                bg4 bg4Var = contactsActivity.a;
-                if (contactsActivity.r) {
-                    f = 0.0f;
-                } else {
-                    f = 1.0f;
-                }
-                bg4Var.c(f);
-                zy2 zy2Var = contactsActivity.b;
-                float f2 = bg4Var.f;
-                ArrayList arrayList = zy2Var.R;
-                zy2Var.P = f2;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((qf6) arrayList.get(i2)).setLetterProgress(f2);
-                }
-                zy2 zy2Var2 = contactsActivity.b;
-                if (contactsActivity.r) {
-                    i = 1;
-                } else {
-                    i = 2;
-                }
-                zy2Var2.Y(i, false);
-                contactsActivity.d.B0(0);
-                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(d93.h).withEndAction(new vy2(contactsActivity, (byte) 0));
-                contactsActivity.i0 = withEndAction;
-                withEndAction.start();
-                if (contactsActivity.r) {
-                    bg4Var.e = (byte) 80;
-                    bg4Var.a(1.0f);
-                    return;
-                }
-                return;
+    public hz2 getContext() {
+        hz2 hz2Var = this._context;
+        hz2Var.getClass();
+        return hz2Var;
+    }
+
+    public final uy2 intercepted() {
+        uy2 uy2Var;
+        uy2 uy2Var2 = this.intercepted;
+        if (uy2Var2 == null) {
+            kz2 kz2Var = (kz2) getContext().get(dm5.b);
+            if (kz2Var != null) {
+                uy2Var = new ns3(kz2Var, this);
+            } else {
+                uy2Var = this;
+            }
+            this.intercepted = uy2Var;
+            return uy2Var;
         }
+        return uy2Var2;
+    }
+
+    @Override
+    public void releaseIntercepted() {
+        Unsafe unsafe;
+        long j;
+        lc1 lc1Var;
+        uy2 uy2Var = this.intercepted;
+        if (uy2Var != null && uy2Var != this) {
+            fz2 fz2Var = getContext().get(dm5.b);
+            fz2Var.getClass();
+            kz2 kz2Var = (kz2) fz2Var;
+            ns3 ns3Var = (ns3) uy2Var;
+            do {
+                unsafe = ny.a;
+                j = ns3.n;
+            } while (unsafe.getObjectVolatile(ns3Var, j) == l1g.b);
+            Object objectVolatile = unsafe.getObjectVolatile(ns3Var, j);
+            if (objectVolatile instanceof lc1) {
+                lc1Var = (lc1) objectVolatile;
+            } else {
+                lc1Var = null;
+            }
+            if (lc1Var != null) {
+                lc1Var.n();
+            }
+        }
+        this.intercepted = tr2.b;
+    }
+
+    public vy2(uy2 uy2Var, hz2 hz2Var) {
+        super(uy2Var);
+        this._context = hz2Var;
     }
 }

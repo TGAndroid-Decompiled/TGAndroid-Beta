@@ -1,36 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class vdc extends x9c {
-    private int flags;
-    public TLRPC.Peer peer;
-    public boolean pinned;
-    public int topic_id;
+import org.telegram.tgnet.Vector;
+public final class vdc extends ibc {
+    public ArrayList<rnc> types;
 
     @Override
     public final String getName() {
-        return "updatePinnedForumTopic";
+        return "messageActionSecureValuesSent";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.pinned = TLObject.hasFlag(readInt32, 1);
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.topic_id = inputSerializedData.readInt32(z);
+        this.types = Vector.deserializeEnum(inputSerializedData, new dpb((byte) 18), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1748708434);
-        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.topic_id);
+        outputSerializedData.writeInt32(-648257196);
+        Vector.serializeEnum(outputSerializedData, this.types);
     }
 }

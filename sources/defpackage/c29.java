@@ -1,33 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-public final class c29 implements Runnable {
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class c29 implements View.OnClickListener {
     public final byte a;
-    public final j29 b;
+    public final boolean b;
+    public final int c;
+    public final FrameLayout d;
 
-    public c29(j29 j29Var, byte b) {
+    public c29(FrameLayout frameLayout, boolean z, int i, byte b) {
         this.a = b;
-        this.b = j29Var;
+        this.d = frameLayout;
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        j29 j29Var = this.b;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.d;
         switch (b) {
             case 0:
-                Context context = j29Var.getContext();
-                g31.u(context, "https://" + kq7.w1(j29Var.S1).S2 + "/nft/" + j29Var.x2.slug);
-                return;
-            case 1:
-                try {
-                    j29Var.c.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
+                loa loaVar = (loa) frameLayout;
+                if (loaVar.e.h() && loaVar.h.getCurrentPosition() != 0) {
+                    loaVar.a();
+                    return;
                 }
-                j29Var.i2.c(j29Var.E2);
+                int i = this.c;
+                if (z) {
+                    w45 w45Var = new w45(loaVar.getContext(), i, loaVar.c, null, null);
+                    w45Var.W0(ml0.a(i).c(loaVar.c));
+                    w45Var.show();
+                    return;
+                }
+                z35.c1(false, ml0.a(i).b());
                 return;
             default:
-                j29Var.I2[0].setVisibility(8);
+                uqa uqaVar = (uqa) frameLayout;
+                e eVar = uqaVar.k1;
+                if (z) {
+                    uqaVar.b1(this.c, uqaVar.c1, eVar);
+                    return;
+                }
+                eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
+                xjb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
                 return;
         }
     }

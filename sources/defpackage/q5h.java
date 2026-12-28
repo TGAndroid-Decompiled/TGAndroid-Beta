@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class q5h {
-    public static final ov9 a(Throwable th) {
-        th.getClass();
-        return new ov9(th);
+public final class q5h implements mz7 {
+    public static final q5h a = new Object();
+
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
     }
 
-    public static final void b(Object obj) {
-        if (!(obj instanceof ov9)) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        throw ((ov9) obj).a;
+        throw new ClassCastException();
     }
 }

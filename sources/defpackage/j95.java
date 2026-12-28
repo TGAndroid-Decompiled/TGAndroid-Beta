@@ -1,15 +1,23 @@
 package defpackage;
+
+import java.lang.ref.WeakReference;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
 public final class j95 {
     public final int a;
-    public final int b;
-    public int e;
-    public boolean f;
-    public final float[] c = new float[16];
-    public final int[] d = new int[4];
-    public int g = 9729;
+    public final long c;
+    public final int d;
+    public final WeakReference f;
+    public String g;
+    public boolean h;
+    public final long e = System.currentTimeMillis();
+    public final String b = Long.toHexString(Utilities.b.nextLong());
 
-    public j95(String str, int i, int i2) {
+    public j95(int i, long j, e eVar) {
         this.a = i;
-        this.b = i2;
+        this.c = j;
+        this.d = ConnectionsManager.getInstance(i).getCurrentTime();
+        this.f = new WeakReference(eVar);
     }
 }

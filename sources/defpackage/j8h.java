@@ -1,28 +1,33 @@
 package defpackage;
-public final class j8h {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final drh e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
 
-    public j8h(j4h j4hVar) {
-        this.a = j4hVar.a;
-        this.b = j4hVar.b;
-        this.c = j4hVar.c;
-        this.d = j4hVar.d;
-        this.e = (drh) j4hVar.k;
-        this.f = j4hVar.e;
-        this.g = j4hVar.f;
-        this.h = j4hVar.g;
-        this.i = j4hVar.h;
-        this.j = j4hVar.i;
-        this.k = j4hVar.j;
+import android.content.Context;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class j8h {
+    public static final el6 i = new el6("ClientCastAnalytics", null);
+    public static final boolean j = true;
+    public final hia a;
+    public final dgg b;
+    public final y8g c;
+    public Long e;
+    public o0f g;
+    public byte h = 1;
+    public final String d = UUID.randomUUID().toString();
+    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
+
+    public j8h(Context context, hf4 hf4Var, hia hiaVar, dgg dggVar, y8g y8gVar) {
+        this.a = hiaVar;
+        this.b = dggVar;
+        this.c = y8gVar;
+    }
+
+    public final void a(final b6i b6iVar, final int i2) {
+        this.f.execute(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.b1h.run():void");
+            }
+        });
     }
 }

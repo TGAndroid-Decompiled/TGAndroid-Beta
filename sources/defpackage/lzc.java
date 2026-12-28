@@ -1,28 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class lzc extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public e7c tab;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
-
+public final class lzc extends ezc {
     @Override
     public final String getName() {
-        return "channels.setMainProfileTab";
+        return "updatesTooLong";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(897842353);
-        this.channel.serializeToStream(outputSerializedData);
-        this.tab.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-484987010);
     }
 }

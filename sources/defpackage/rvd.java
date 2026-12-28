@@ -1,8 +1,31 @@
 package defpackage;
-public final class rvd {
-    public static final rvd a = new Object();
 
-    public static nvd a() {
-        return new nvd(System.currentTimeMillis());
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class rvd extends TLMethod {
+    public String import_head;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1578088377 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (icd) TLObject.TLdeserialize("messages.historyImportParsed", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.checkHistoryImport";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1140726259);
+        outputSerializedData.writeString(this.import_head);
     }
 }

@@ -1,56 +1,42 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.ListIterator;
-public final class fl6 extends z6e implements ListIterator {
-    public final byte b;
-    public final AbstractList c;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class fl6 implements Runnable {
+    public final byte a;
+    public final po6 b;
 
-    public fl6(AbstractList abstractList, ListIterator listIterator, byte b) {
-        super(listIterator);
-        this.b = b;
-        this.c = abstractList;
+    public fl6(po6 po6Var, byte b) {
+        this.a = b;
+        this.b = po6Var;
     }
 
     @Override
-    public final Object a(Object obj) {
-        byte b = this.b;
-        AbstractList abstractList = this.c;
+    public final void run() {
+        byte b = this.a;
+        po6 po6Var = this.b;
         switch (b) {
             case 0:
-                return ((gl6) abstractList).b.apply(obj);
+                po6Var.g0 = false;
+                return;
+            case 1:
+                po6Var.E0 = false;
+                po6Var.e2(true, true);
+                return;
+            case 2:
+                if (po6Var.getParentActivity() != null && !po6Var.getParentActivity().isFinishing() && po6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(po6Var.getParentActivity());
+                    String M0 = ki6.M0(2131745632, null);
+                    ze zeVar = alertDialog$Builder.a;
+                    zeVar.V = M0;
+                    zeVar.X = ki6.M0(2131745511, null);
+                    alertDialog$Builder.j(ki6.M0(2131747396, null), new jl6(po6Var, (byte) 1));
+                    alertDialog$Builder.o();
+                    return;
+                }
+                return;
             default:
-                return ((hl6) abstractList).b.apply(obj);
+                po6Var.finishFragment();
+                return;
         }
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        return ((ListIterator) this.a).hasPrevious();
-    }
-
-    @Override
-    public final int nextIndex() {
-        return ((ListIterator) this.a).nextIndex();
-    }
-
-    @Override
-    public final Object previous() {
-        return a(((ListIterator) this.a).previous());
-    }
-
-    @Override
-    public final int previousIndex() {
-        return ((ListIterator) this.a).previousIndex();
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

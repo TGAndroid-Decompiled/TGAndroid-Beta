@@ -1,249 +1,319 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.Base64;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Bundle;
 import android.util.LongSparseArray;
+import com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import org.telegram.messenger.AppStartReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
+import org.telegram.messenger.b;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-public abstract class sd {
-    public static final LongSparseArray a = new LongSparseArray();
-    public static final LongSparseArray b = new LongSparseArray();
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.utils.twidget.z;
+public final class sd implements Runnable {
+    public final byte a;
 
-    public static TL_aicompose.AiComposeTone a(int i, TL_aicompose.InputAiComposeTone inputAiComposeTone) {
-        if (inputAiComposeTone != null) {
-            ArrayList arrayList = kq7.w1(i).U1().b;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneID) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.inputAiComposeToneID) inputAiComposeTone).id == ((TL_aicompose.TL_aiComposeTone) aiComposeTone).id) {
-                    return aiComposeTone;
-                }
-                if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSlug) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && TextUtils.equals(((TL_aicompose.inputAiComposeToneSlug) inputAiComposeTone).slug, ((TL_aicompose.TL_aiComposeTone) aiComposeTone).slug)) {
-                    return aiComposeTone;
-                }
-                if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeToneDefault) && TextUtils.equals(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone, ((TL_aicompose.TL_aiComposeToneDefault) aiComposeTone).tone)) {
-                    return aiComposeTone;
-                }
-            }
-            return null;
-        }
-        return null;
+    public sd(byte b) {
+        this.a = b;
     }
 
-    public static rd b(int i, long j) {
-        String str;
-        rd rdVar;
-        rd rdVar2;
-        String str2;
-        String str3;
-        if (j == 0) {
-            return null;
-        }
-        int i2 = 0;
-        if (!dm3.B(j)) {
-            q57 e0 = q57.e0(i);
-            e0.l();
-            q3c q3cVar = (q3c) e0.u1.f(j);
-            if (q3cVar != null) {
-                ?? obj = new Object();
-                if (TextUtils.isEmpty(q3cVar.to_lang)) {
-                    str2 = null;
-                } else {
-                    str2 = q3cVar.to_lang;
+    @Override
+    public final void run() {
+        xp3[] k0;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                int i2 = AlarmManagerSchedulerBroadcastReceiver.a;
+                return;
+            case 1:
+                e T = LaunchActivity.T();
+                if (T != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    T.showAsSheet(new PremiumPreviewFragment(0, "schedule_repeat"), obj);
+                    return;
                 }
-                obj.c = str2;
-                TL_aicompose.InputAiComposeTone d = d(q3cVar.tone);
-                obj.d = d;
-                obj.b = q3cVar.emojify;
-                if (obj.c == null) {
-                    i2 = 1;
-                }
-                obj.f = i2;
-                TL_aicompose.AiComposeTone a2 = a(i, d);
-                if (a2 != null && !TextUtils.isEmpty(a2.title)) {
-                    str3 = a2.title;
-                } else {
-                    str3 = null;
-                }
-                String str4 = obj.c;
-                if (str4 != null) {
-                    String B0 = a8e.B0(a8e.G0(str4, null, null));
-                    if (str3 != null) {
-                        B0 = qz6.n(str3, " ", B0);
-                    }
-                    obj.e = B0;
-                } else {
-                    if (str3 == null) {
-                        str3 = qo6.M0(2131754960, null);
-                    }
-                    obj.e = str3;
-                }
-                if (obj.b) {
-                    obj.e = w50.k(new StringBuilder(), obj.e, " + Emoji");
-                }
-                return obj;
-            }
-        }
-        LongSparseArray longSparseArray = a;
-        long j2 = (j << 3) + i;
-        LongSparseArray longSparseArray2 = b;
-        if (longSparseArray2.get(j2) != null) {
-            rdVar2 = (rd) longSparseArray.get(j2);
-        } else {
-            String string = a.b.getSharedPreferences("anim_ai_always", 0).getString(c(i, j), null);
-            if (string != null) {
+                return;
+            case 2:
+                nm.r(cn.w);
                 try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 2));
-                    ?? obj2 = new Object();
-                    serializedData.readInt32(false);
-                    obj2.f = serializedData.readInt32(false);
-                    obj2.a = serializedData.readBool(false);
-                    obj2.b = serializedData.readBool(false);
-                    if (serializedData.readBool(false)) {
-                        str = serializedData.readString(false);
-                    } else {
-                        str = null;
+                    if (cn.r != null) {
+                        for (int i3 = 0; i3 < cn.r.size(); i3++) {
+                            LongSparseArray longSparseArray = (LongSparseArray) cn.r.valueAt(i3);
+                            int i4 = 0;
+                            while (i4 < longSparseArray.size()) {
+                                if (!((cn) longSparseArray.valueAt(i4)).a) {
+                                    longSparseArray.removeAt(i4);
+                                    i4--;
+                                }
+                                i4++;
+                            }
+                        }
+                        return;
                     }
-                    obj2.c = str;
-                    obj2.e = serializedData.readString(false);
-                    if (serializedData.readBool(false)) {
-                        obj2.d = TL_aicompose.InputAiComposeTone.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                    }
-                    serializedData.cleanup();
-                    rdVar = obj2;
-                } catch (Throwable unused) {
+                    return;
+                } catch (Exception unused) {
+                    boolean z = y21.a;
+                    return;
                 }
-                longSparseArray.put(j2, rdVar);
-                longSparseArray2.put(j2, Boolean.TRUE);
-                rdVar2 = rdVar;
+            case 3:
+                int i5 = AppStartReceiver.a;
+                fna.s();
+                if (fna.q.length() > 0) {
+                    fna.v = true;
+                    fna.z();
+                }
+                a.w();
+                return;
+            case 4:
+                Utilities.e.b(new sd((byte) 7));
+                return;
+            case 5:
+                boolean z2 = tg4.j;
+                StringBuilder sb = new StringBuilder();
+                for (Map.Entry<Thread, StackTraceElement[]> entry : Thread.getAllStackTraces().entrySet()) {
+                    StackTraceElement[] value = entry.getValue();
+                    sb.append("Thread: ");
+                    sb.append(entry.getKey().getName());
+                    sb.append("\n");
+                    for (StackTraceElement stackTraceElement : value) {
+                        sb.append("\tat ");
+                        sb.append(stackTraceElement);
+                        sb.append("\n");
+                    }
+                    sb.append("\n\n");
+                }
+                tg4.d("ANR thread dump\n".concat(sb.toString()));
+                tg4.j();
+                tg4.c(false);
+                return;
+            case 6:
+                a.w();
+                return;
+            case 7:
+                z.d(a.b);
+                Context context = a.b;
+                ExecutorService executorService = DictationLid.a;
+                if (context != null) {
+                    for (xp3 xp3Var : DictationAsr.k0()) {
+                        if (DictationAsr.N(xp3Var) && DictationAsr.V(xp3Var)) {
+                            DictationLid.a(context, true, false);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 8:
+                if (((b) a.k()).hasServices()) {
+                    ((b) a.k()).onRequestPushToken();
+                    return;
+                }
+                if (y21.a) {
+                    a.k();
+                    tg4.b("No valid Google Play Services APK found.");
+                }
+                fna.g = "__NO_GOOGLE_PLAY_SERVICES__";
+                a.k();
+                PushListenerController.sendRegistrationToServer(2, null);
+                return;
+            case 9:
+                wq wqVar = fm0.B;
+                if (wqVar != null) {
+                    ArrayList arrayList = null;
+                    while (i < fm0.y) {
+                        if (((Bitmap[]) wqVar.d)[i] != null) {
+                            if (arrayList == null) {
+                                arrayList = new ArrayList();
+                            }
+                            arrayList.add(((Bitmap[]) wqVar.d)[i]);
+                        }
+                        ((Bitmap[]) wqVar.d)[i] = null;
+                        ((vu5[]) wqVar.c)[i] = null;
+                        i++;
+                    }
+                    if (arrayList != null) {
+                        Utilities.e.b(new kg(arrayList, (byte) 3));
+                    }
+                    fm0.B = null;
+                    return;
+                }
+                return;
+            case 10:
+                return;
+            case 11:
+                Utilities.e.b(new sd((byte) 13));
+                return;
+            case 12:
+                ArrayList arrayList2 = new ArrayList();
+                LongSparseArray longSparseArray2 = new LongSparseArray();
+                try {
+                    File file = new File(og4.B(4), "webhistory.dat");
+                    if (file.exists()) {
+                        SerializedData serializedData = new SerializedData(file);
+                        long readInt64 = serializedData.readInt64(true);
+                        for (long j = 0; j < readInt64; j++) {
+                            ?? tLObject = new TLObject();
+                            tLObject.readParams(serializedData, true);
+                            arrayList2.add(tLObject);
+                            longSparseArray2.put(tLObject.a, tLObject);
+                        }
+                    }
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                }
+                nm.h3(new z11(arrayList2, longSparseArray2, (byte) 1));
+                return;
+            case 13:
+                try {
+                    File file2 = new File(og4.B(4), "webhistory.dat");
+                    if (!file2.exists()) {
+                        file2.createNewFile();
+                    }
+                    long size = vsg.c.size();
+                    SerializedData serializedData2 = new SerializedData(true);
+                    serializedData2.writeInt64(size);
+                    ArrayList arrayList3 = vsg.c;
+                    int size2 = arrayList3.size();
+                    int i6 = 0;
+                    while (i6 < size2) {
+                        Object obj2 = arrayList3.get(i6);
+                        i6++;
+                        ((f21) obj2).serializeToStream(serializedData2);
+                    }
+                    SerializedData serializedData3 = new SerializedData(serializedData2.length());
+                    serializedData3.writeInt64(size);
+                    ArrayList arrayList4 = vsg.c;
+                    int size3 = arrayList4.size();
+                    while (i < size3) {
+                        Object obj3 = arrayList4.get(i);
+                        i++;
+                        ((f21) obj3).serializeToStream(serializedData3);
+                    }
+                    try {
+                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                        fileOutputStream.write(serializedData3.toByteArray());
+                        fileOutputStream.close();
+                        return;
+                    } catch (Exception e2) {
+                        tg4.g(e2, true);
+                        return;
+                    }
+                } catch (Exception e3) {
+                    tg4.g(e3, true);
+                    return;
+                }
+            case 14:
+                LaunchActivity launchActivity = LaunchActivity.N1;
+                if (launchActivity != null && !launchActivity.isFinishing()) {
+                    Intent intent = new Intent("android.intent.action.VIEW_DOWNLOADS");
+                    intent.setFlags(268468224);
+                    LaunchActivity.N1.startActivity(intent);
+                    return;
+                }
+                return;
+            case 15:
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", b6f.h(R.getCurrentAccount()).e());
+                    R.presentFragment(new yv1(bundle));
+                    return;
+                }
+                return;
+            case 16:
+                e R2 = LaunchActivity.R();
+                if (R2 != null) {
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putLong("user_id", b6f.h(R2.getCurrentAccount()).e());
+                    bundle2.putInt("chatMode", 1);
+                    R2.presentFragment(new yv1(bundle2));
+                    return;
+                }
+                return;
+            case 17:
+                ed9.b(true);
+                return;
+            case 18:
+                yv7 e4 = yv7.e();
+                Boolean bool = Boolean.TRUE;
+                e4.k(274, Boolean.FALSE, bool, bool);
+                return;
+            case 19:
+                float f = ChatActivityEnterView.s9;
+                return;
+            case 20:
+                MediaController.x().A0(0, 0, false, false);
+                return;
+            case 21:
+                MediaController.x().A0(0, 0, false, false);
+                return;
+            case 22:
+                yv7.e().k(102, 512);
+                return;
+            case 23:
+                PhotoViewer.s0().A(false, false);
+                return;
+            case 24:
+                PhotoViewer.s0().A(false, false);
+                return;
+            case 25:
+                break;
+            case 26:
+                return;
+            case 27:
+                gab.z0();
+                return;
+            case 28:
+                return;
+            default:
+                xp3[] xp3VarArr = DictationAsr.a;
+                ArrayList arrayList5 = new ArrayList(DictationAsr.h);
+                int size4 = arrayList5.size();
+                while (i < size4) {
+                    Object obj4 = arrayList5.get(i);
+                    i++;
+                    ((Runnable) obj4).run();
+                }
+                return;
+        }
+        while (i < 4) {
+            if (b6f.h(i).o()) {
+                ConnectionsManager.getInstance(i).resumeNetworkMaybe();
+                Utilities.e.b(new mw2(hx2.r(i), (byte) 3));
             }
-            rdVar = null;
-            longSparseArray.put(j2, rdVar);
-            longSparseArray2.put(j2, Boolean.TRUE);
-            rdVar2 = rdVar;
+            i++;
         }
-        if (rdVar2 == null) {
-            return null;
-        }
-        if (!rdVar2.a && !dm3.B(j)) {
-            return null;
-        }
-        return rdVar2;
     }
 
-    public static String c(int i, long j) {
-        return i + "_" + j;
+    public sd(Object obj, byte b) {
+        this.a = b;
     }
 
-    public static TL_aicompose.InputAiComposeTone d(TL_aicompose.InputAiComposeTone inputAiComposeTone) {
-        if (((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && TextUtils.isEmpty(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone)) || (inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSingleUse)) {
-            return null;
-        }
-        return inputAiComposeTone;
+    private final void a() {
     }
 
-    public static void e(int i, long j, rd rdVar) {
-        boolean z;
-        rd rdVar2;
-        boolean z2;
-        q3c q3cVar;
-        q3c q3cVar2;
-        String str;
-        if (j != 0) {
-            boolean z3 = true;
-            if (rdVar != null && (rdVar.a || dm3.B(j))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                rdVar2 = rdVar;
-            } else {
-                rdVar2 = null;
-            }
-            LongSparseArray longSparseArray = a;
-            LongSparseArray longSparseArray2 = b;
-            long j2 = (j << 3) + i;
-            if (rdVar2 != null || longSparseArray2.get(j2) == null || longSparseArray.get(j2) != null) {
-                longSparseArray.put(j2, rdVar2);
-                longSparseArray2.put(j2, Boolean.TRUE);
-                if (rdVar2 == null) {
-                    a.b.getSharedPreferences("anim_ai_always", 0).edit().remove(c(i, j)).apply();
-                } else {
-                    SerializedData serializedData = new SerializedData();
-                    serializedData.writeInt32(1);
-                    serializedData.writeInt32(rdVar2.f);
-                    serializedData.writeBool(rdVar2.a);
-                    serializedData.writeBool(rdVar2.b);
-                    if (rdVar2.c != null) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    serializedData.writeBool(z2);
-                    String str2 = rdVar2.c;
-                    if (str2 != null) {
-                        serializedData.writeString(str2);
-                    }
-                    String str3 = rdVar2.e;
-                    if (str3 == null) {
-                        str3 = "";
-                    }
-                    serializedData.writeString(str3);
-                    TL_aicompose.InputAiComposeTone d = d(rdVar2.d);
-                    if (d == null) {
-                        z3 = false;
-                    }
-                    serializedData.writeBool(z3);
-                    if (d != null) {
-                        d.serializeToStream(serializedData);
-                    }
-                    a.b.getSharedPreferences("anim_ai_always", 0).edit().putString(c(i, j), Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
-                    serializedData.cleanup();
-                }
-            }
-            if (!dm3.B(j)) {
-                q57 e0 = q57.e0(i);
-                if (rdVar != null && !z) {
-                    ?? tLObject = new TLObject();
-                    tLObject.tone = d(rdVar.d);
-                    if (TextUtils.isEmpty(rdVar.c)) {
-                        str = null;
-                    } else {
-                        str = rdVar.c;
-                    }
-                    tLObject.to_lang = str;
-                    tLObject.emojify = rdVar.b;
-                    q3cVar = tLObject;
-                } else {
-                    q3cVar = null;
-                }
-                if (!dm3.B(j)) {
-                    TLRPC.InputPeer n1 = e0.getMessagesController().n1(j);
-                    e0.l();
-                    q3c q3cVar3 = (q3c) e0.u1.f(j);
-                    if (q57.B0(q3cVar)) {
-                        q3cVar2 = null;
-                    } else {
-                        q3cVar2 = q3cVar;
-                    }
-                    if (!q57.k(q3cVar3, q3cVar2)) {
-                        e0.H1(j, q3cVar2);
-                        ?? tLMethod = new TLMethod();
-                        tLMethod.peer = n1;
-                        tLMethod.style = q3cVar2;
-                        e0.getConnectionsManager().sendRequestTyped(tLMethod, new oc((byte) 0), new fs3(e0, j, q3cVar2, q3cVar3));
-                    }
-                }
-            }
-        }
+    private final void b() {
+    }
+
+    private final void c() {
     }
 }

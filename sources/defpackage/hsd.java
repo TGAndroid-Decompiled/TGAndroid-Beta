@@ -1,33 +1,52 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class hsd implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final jsd b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class hsd extends TLMethod {
+    public v2c chatlist;
+    public int flags;
+    public ArrayList<p5c> peers = new ArrayList<>();
+    public boolean revoked;
+    public String slug;
+    public String title;
 
-    public hsd(jsd jsdVar, byte b) {
-        this.a = b;
-        this.b = jsdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jsd jsdVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jsdVar.a.setStyleMorphProgress(floatValue);
-                jsdVar.x = floatValue;
-                jsdVar.requestLayout();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jsdVar.s = floatValue2;
-                jsdVar.x = floatValue2;
-                jsdVar.requestLayout();
-                jsdVar.invalidate();
-                return;
+    public final String getName() {
+        return "chatlists.editExportedInvite";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1698543165);
+        int i = this.flags;
+        if (this.title != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 1, this.revoked);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.slug);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.peers);
         }
     }
 }

@@ -1,105 +1,167 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-public final class due implements qhe {
-    public final byte a;
-    public final lue b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.Build;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class due extends zua {
+    public boolean a0;
+    public final Paint b0;
+    public final uue c0;
 
-    public due(lue lueVar, byte b) {
-        this.a = b;
-        this.b = lueVar;
+    public due(uue uueVar, Context context) {
+        super(context, null);
+        this.c0 = uueVar;
+        setWillNotDraw(false);
+        this.b0 = new Paint();
     }
 
     @Override
-    public final void a(Object obj) {
-        oue oueVar;
-        String str;
-        int M0;
-        byte b = this.a;
-        lue lueVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj;
-                if (lueVar.c == 3 && (oueVar = lueVar.h) != null) {
-                    oueVar.setBusy(false);
-                    if (str2 != null && !str2.trim().isEmpty()) {
-                        lueVar.n = str2;
-                        lueVar.h.r(str2);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (!lueVar.n.trim().isEmpty()) {
-                    c cVar = lueVar.b;
-                    String trim = lueVar.n.trim();
-                    if (!trim.isEmpty() && lueVar.h != null) {
-                        an.r(lueVar.s0);
-                        an.r(lueVar.r0);
-                        Drawable drawable = null;
-                        if (zah.a == lueVar) {
-                            zah.a = null;
-                        }
-                        ru3 ru3Var = lueVar.f;
-                        if (ru3Var != null) {
-                            ru3Var.c();
-                            lueVar.f = null;
-                        }
-                        et3 et3Var = lueVar.d;
-                        if (et3Var != null) {
-                            et3Var.d();
-                            lueVar.d = null;
-                        }
-                        lueVar.e = null;
-                        lueVar.c = (byte) 3;
-                        mk4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
-                        lueVar.h.setListening(false);
-                        cVar.e();
-                        if (lueVar.N == null) {
-                            lueVar.N = trim;
-                        }
-                        oue oueVar2 = lueVar.h;
-                        boolean z = obj instanceof hs3;
-                        if (z) {
-                            str = ((hs3) obj).a();
-                        } else {
-                            str = null;
-                        }
-                        oueVar2.setStyleLabel(str);
-                        oue oueVar3 = lueVar.h;
-                        ChatActivityEnterView chatActivityEnterView = cVar.a;
-                        if (z) {
-                            hs3 hs3Var = (hs3) obj;
-                            long j = hs3Var.b;
-                            if (j != 0) {
-                                drawable = pn.m(chatActivityEnterView.U, j, null, 2);
-                            } else if (hs3Var.d) {
-                                drawable = new ud(chatActivityEnterView.getContext());
-                                if (ord.I.o()) {
-                                    M0 = -1;
-                                } else {
-                                    int i = ord.A6;
-                                    float f = ChatActivityEnterView.s9;
-                                    M0 = chatActivityEnterView.M0(i);
-                                }
-                                drawable.setColorFilter(new PorterDuffColorFilter(M0, PorterDuff.Mode.SRC_IN));
-                            }
-                        }
-                        oueVar3.setStyleIcon(drawable);
-                        lueVar.h.setReview(true);
-                        lueVar.h.setBusy(true);
-                        cVar.f(obj, lueVar.N, new due(lueVar, (byte) 0));
-                        an.i3(lueVar.O, 400L);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int measuredWidth;
+        int measuredHeight;
+        uue uueVar = this.c0;
+        d75 d75Var = uueVar.n1;
+        d75 d75Var2 = uueVar.m1;
+        iu3 iu3Var = uueVar.l1;
+        if (Build.VERSION.SDK_INT >= 31 && iu3Var != null) {
+            uueVar.G0();
+            zm3 zm3Var = uueVar.Q0;
+            if (zm3Var != null) {
+                measuredWidth = zm3Var.fragmentView.getMeasuredWidth();
+            } else {
+                measuredWidth = getMeasuredWidth();
+            }
+            zm3 zm3Var2 = uueVar.Q0;
+            if (zm3Var2 != null) {
+                measuredHeight = zm3Var2.fragmentView.getMeasuredHeight();
+            } else {
+                measuredHeight = getMeasuredHeight();
+            }
+            if (d75Var2 != null && !d75Var2.r && d75Var2.k(measuredWidth, measuredHeight)) {
+                iu3Var.b(d75Var2.i(measuredWidth, measuredHeight), -3);
+                d75Var2.j();
+            }
+            if (d75Var != null && !d75Var.r && d75Var.k(measuredWidth, measuredHeight)) {
+                iu3Var.b(d75Var.i(measuredWidth, measuredHeight), -2);
+                d75Var.j();
+            }
         }
+        super.dispatchDraw(canvas);
+        if (uueVar.isInPreviewMode()) {
+            int themedColor = uueVar.getThemedColor(aje.X5);
+            Paint paint = this.b0;
+            paint.setColor(themedColor);
+            paint.setAlpha((int) (uueVar.a0 * 255.0f));
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getWidth(), nm.m, paint);
+            canvas2.drawLine(0.0f, 0.0f, 0.0f, getHeight(), aje.h0);
+        } else {
+            canvas2 = canvas;
+        }
+        if (uueVar.Q0 == null) {
+            nm.P(canvas2, this, uueVar.getThemedColor(aje.X5), uueVar.k1, 1.0f);
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        float f;
+        uue uueVar = this.c0;
+        aVar = ((e) uueVar).actionBar;
+        if (view == aVar && !uueVar.isInPreviewMode()) {
+            aVar2 = ((e) uueVar).actionBar;
+            float y = aVar2.getY();
+            aVar3 = ((e) uueVar).actionBar;
+            float height = aVar3.getHeight();
+            sff sffVar = uueVar.e1;
+            if (sffVar != null && sffVar.getVisibility() != 8) {
+                f = uueVar.e1.getMeasuredHeight();
+            } else {
+                f = 0.0f;
+            }
+            int i = (int) (y + ((int) ((f * uueVar.a0) + height)));
+            ((ActionBarLayout) uueVar.getParentLayout()).o(canvas, (int) ((1.0f - uueVar.a0) * 255.0f), i);
+            float f2 = uueVar.a0;
+            if (f2 > 0.0f) {
+                if (f2 < 1.0f) {
+                    int alpha = aje.h0.getAlpha();
+                    aje.h0.setAlpha((int) (alpha * uueVar.a0));
+                    float f3 = i;
+                    canvas.drawLine(0.0f, f3, getMeasuredWidth(), f3, aje.h0);
+                    aje.h0.setAlpha(alpha);
+                } else {
+                    float f4 = i;
+                    canvas.drawLine(0.0f, f4, getMeasuredWidth(), f4, aje.h0);
+                }
+            }
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onLayout(boolean r10, int r11, int r12, int r13, int r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.due.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        uue uueVar = this.c0;
+        am8 am8Var = uueVar.s0;
+        if (am8Var != null) {
+            this.a0 = true;
+            ViewGroup.LayoutParams layoutParams = am8Var.getLayoutParams();
+            int M = nm.M(51.0f);
+            int i4 = uueVar.k1;
+            layoutParams.height = M + i4;
+            uueVar.s0.setPadding(0, 0, 0, i4);
+            this.a0 = false;
+        }
+        int i5 = 0;
+        for (int i6 = 0; i6 < getChildCount(); i6++) {
+            View childAt = getChildAt(i6);
+            if (childAt instanceof a) {
+                childAt.measure(i, 0);
+                i5 = childAt.getMeasuredHeight();
+            }
+        }
+        int i7 = 0;
+        while (i7 < getChildCount()) {
+            View childAt2 = getChildAt(i7);
+            if (!(childAt2 instanceof a)) {
+                if (childAt2.getFitsSystemWindows()) {
+                    measureChildWithMargins(childAt2, i, 0, i2, 0);
+                } else {
+                    i3 = i5;
+                    measureChildWithMargins(childAt2, i, 0, i2, i3);
+                    i7++;
+                    i5 = i3;
+                }
+            }
+            i3 = i5;
+            i7++;
+            i5 = i3;
+        }
+        setMeasuredDimension(size, size2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.a0) {
+            return;
+        }
+        super.requestLayout();
     }
 }

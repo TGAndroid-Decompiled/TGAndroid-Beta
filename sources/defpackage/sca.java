@@ -1,22 +1,15 @@
 package defpackage;
-public final class sca {
-    public static final sca a;
-    public static final sca b;
-    public static final sca[] c;
+public final class sca implements w7f {
+    public final byte a;
+    public final dda b;
 
-    static {
-        ?? r0 = new Enum("LINE", 0);
-        a = r0;
-        ?? r1 = new Enum("TAB", 1);
-        b = r1;
-        c = new sca[]{r0, r1};
+    public sca(dda ddaVar, byte b) {
+        this.a = b;
+        this.b = ddaVar;
     }
 
-    public static sca valueOf(String str) {
-        return (sca) Enum.valueOf(sca.class, str);
-    }
-
-    public static sca[] values() {
-        return (sca[]) c.clone();
+    @Override
+    public final void a(java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sca.a(java.lang.Object, java.lang.Object):void");
     }
 }

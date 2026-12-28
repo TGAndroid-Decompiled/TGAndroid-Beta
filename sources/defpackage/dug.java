@@ -1,69 +1,17 @@
 package defpackage;
+public final class dug implements mz7 {
+    public static final dug a = new Object();
 
-import android.app.KeyguardManager;
-import android.graphics.Typeface;
-import android.security.keystore.KeyPermanentlyInvalidatedException;
-import java.security.KeyPairGenerator;
-import java.security.KeyStore;
-import java.security.KeyStoreException;
-import javax.crypto.Cipher;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public abstract class dug {
-    public static KeyStore a;
-    public static KeyPairGenerator b;
-    public static Boolean c;
-
-    public static boolean a() {
-        Boolean bool = c;
-        if (bool != null) {
-            return bool.booleanValue();
-        }
-        try {
-            Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").init(2, a.getKey("tmessages_passcode", null));
-            c = Boolean.FALSE;
-            return false;
-        } catch (KeyPermanentlyInvalidatedException unused) {
-            c = Boolean.TRUE;
-            return true;
-        } catch (Exception e) {
-            mk4.g(e, true);
-            c = Boolean.FALSE;
-            return false;
-        }
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
     }
 
-    public static void b(boolean z) {
-        if (!d()) {
-            Typeface typeface = an.a;
-            if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && tq4.b(a.b) && tq4.a(a.b)) {
-                Utilities.e.b(new js3((byte) 1, z));
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-    }
-
-    public static KeyStore c() {
-        KeyStore keyStore = a;
-        if (keyStore != null) {
-            return keyStore;
-        }
-        try {
-            KeyStore keyStore2 = KeyStore.getInstance("AndroidKeyStore");
-            a = keyStore2;
-            keyStore2.load(null);
-            return a;
-        } catch (Exception e) {
-            mk4.g(e, true);
-            return null;
-        }
-    }
-
-    public static boolean d() {
-        try {
-            return c().containsAlias("tmessages_passcode");
-        } catch (KeyStoreException e) {
-            mk4.g(e, true);
-            return false;
-        }
+        throw new ClassCastException();
     }
 }

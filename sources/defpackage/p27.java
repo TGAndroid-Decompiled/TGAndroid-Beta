@@ -1,15 +1,29 @@
 package defpackage;
-public final class p27 implements Runnable {
-    public final byte a;
-    public final q57 b;
 
-    public p27(q57 q57Var, byte b) {
-        this.a = b;
-        this.b = q57Var;
+import android.media.MediaRoute2Info;
+import java.util.Set;
+public abstract class p27 {
+    public static void a(MediaRoute2Info.Builder builder, j17 j17Var) {
+        if (j17Var.a.getBoolean("isVisibilityPublic", true)) {
+            builder.setVisibilityPublic();
+        } else {
+            builder.setVisibilityRestricted(j17Var.a());
+        }
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p27.run():void");
+    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getDeduplicationIds();
+    }
+
+    public static int c(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getType();
+    }
+
+    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
+        builder.setDeduplicationIds(set);
+    }
+
+    public static void e(MediaRoute2Info.Builder builder, int i) {
+        builder.setType(i);
     }
 }

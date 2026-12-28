@@ -1,151 +1,250 @@
 package defpackage;
 
-import android.app.IntentService;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.content.Intent;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.util.Log;
-public abstract class eda extends IntentService {
-    public final boolean a;
-    public final short b;
-    public final Intent c;
-    public final Intent d;
-    public dda e;
-    public dda f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class eda extends FrameLayout implements tie {
+    public final uaa H;
+    public final sn I;
+    public final sn J;
+    public final sn K;
+    public final uo L;
+    public final wu9 a;
+    public final int b;
+    public int c;
+    public final int d;
+    public final hua e;
+    public final hua f;
+    public final ImageView h;
+    public long n;
+    public final RectF r;
+    public final boolean s;
+    public final boolean w;
+    public final wie x;
+    public boolean y;
 
-    public eda() {
-        super("SearchActionVerificationClientService");
-        this.c = new Intent("com.google.android.googlequicksearchbox.SEARCH_ACTION_VERIFICATION_SERVICE").setPackage("com.google.android.googlequicksearchbox");
-        this.d = new Intent("com.google.android.apps.assistant.go.verification.VERIFICATION_SERVICE").setPackage("com.google.android.apps.assistant");
-        this.a = !"user".equals(Build.TYPE);
-        this.b = (short) 1000;
+    public eda(defpackage.wie r22, android.content.Context r23, boolean r24, boolean r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eda.<init>(wie, android.content.Context, boolean, boolean):void");
     }
 
-    public final boolean a(String str) {
-        ApplicationInfo applicationInfo;
-        try {
-            PackageInfo packageInfo = getPackageManager().getPackageInfo(str, 0);
-            if (packageInfo != null && (applicationInfo = packageInfo.applicationInfo) != null) {
-                if (applicationInfo.enabled) {
-                    return true;
+    private ImageView getImageView() {
+        return this.h;
+    }
+
+    public final void a() {
+        long j;
+        dk6 h = ek6.f(this.d).h(this.n);
+        if (h != null) {
+            if (this.w) {
+                String M0 = ki6.M0(2131744291, null);
+                TLRPC.Message message = h.h.k;
+                int i = message.edit_date;
+                if (i != 0) {
+                    j = i;
+                } else {
+                    j = message.date;
                 }
-            }
-            return false;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.w("SAVerificationClientS", "Couldn't find package name ".concat(str), e);
-            return false;
-        }
-    }
-
-    public final boolean b(java.lang.String r11, android.content.Intent r12, defpackage.dda r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eda.b(java.lang.String, android.content.Intent, dda):boolean");
-    }
-
-    @Override
-    public final void onCreate() {
-        if (this.a) {
-            Log.d("SAVerificationClientS", "onCreate");
-        }
-        super.onCreate();
-        this.e = new dda(this);
-        if (a("com.google.android.googlequicksearchbox") && (!"user".equals(Build.TYPE) || n6h.a(this, "com.google.android.googlequicksearchbox"))) {
-            bindService(this.c, this.e, 1);
-        }
-        this.f = new dda(this);
-        if (a("com.google.android.apps.assistant") && (!"user".equals(Build.TYPE) || n6h.a(this, "com.google.android.apps.assistant"))) {
-            bindService(this.d, this.f, 1);
-        }
-        if (Build.VERSION.SDK_INT >= 26) {
-            zl.g();
-            NotificationChannel notificationChannel = new NotificationChannel("Assistant_verifier", getApplicationContext().getResources().getString(2131230720), 2);
-            notificationChannel.enableVibration(false);
-            notificationChannel.enableLights(false);
-            notificationChannel.setShowBadge(false);
-            ((NotificationManager) getApplicationContext().getSystemService(NotificationManager.class)).createNotificationChannel(notificationChannel);
-            r38 r38Var = new r38(getApplicationContext(), "Assistant_verifier");
-            r38Var.q = "Assistant_verifier";
-            r38Var.e = r38.c(getApplicationContext().getResources().getString(2131230721));
-            r38Var.F.icon = 17301545;
-            r38Var.j = -2;
-            r38Var.x = 1;
-            startForeground(10000, r38Var.b());
-        }
-    }
-
-    @Override
-    public final void onDestroy() {
-        if (this.a) {
-            Log.d("SAVerificationClientS", "onDestroy");
-        }
-        super.onDestroy();
-        if (this.e.a()) {
-            unbindService(this.e);
-        }
-        if (this.f.a()) {
-            unbindService(this.f);
-        }
-        if (Build.VERSION.SDK_INT >= 26) {
-            stopForeground(true);
-        }
-    }
-
-    @Override
-    public final void onHandleIntent(Intent intent) {
-        boolean z;
-        boolean z2 = this.a;
-        if (intent == null) {
-            if (z2) {
-                Log.d("SAVerificationClientS", "Unable to verify null intent");
+                b(M0, ki6.D(j));
                 return;
             }
+            b(ki6.M0(2131744950, null), ki6.M0(2131744949, null));
             return;
         }
-        long nanoTime = System.nanoTime();
-        while (true) {
-            boolean a = a("com.google.android.googlequicksearchbox");
-            boolean z3 = true;
-            if (a && !this.e.a()) {
-                z = false;
+        b(ki6.M0(2131745174, null), ki6.M0(2131745169, null));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        int i = this.b;
+        if (i >= 0) {
+            hashSet.add(Integer.valueOf(i));
+        }
+    }
+
+    public final void b(String str, String str2) {
+        this.f.l(str, false);
+        this.e.l(str2, false);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.r != null) {
+            uaa uaaVar = this.H;
+            nm.r(uaaVar);
+            nm.i3(uaaVar, 1000L);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        nm.r(this.H);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        int i;
+        Paint V0;
+        float M;
+        int i2;
+        boolean z = this.y;
+        wie wieVar = this.x;
+        if (z && (V0 = aje.V0(wieVar)) != null) {
+            if (ki6.a0) {
+                M = 0.0f;
             } else {
-                z = true;
+                M = nm.M(73.0f);
             }
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ki6.a0) {
+                i2 = nm.M(73.0f);
+            } else {
+                i2 = 0;
+            }
+            float f3 = M;
+            canvas2 = canvas;
+            canvas2.drawRect(f3, measuredHeight, measuredWidth - i2, getMeasuredHeight(), V0);
+        } else {
+            canvas2 = canvas;
+        }
+        if (!this.w) {
+            int i3 = this.d;
+            dk6 h = ek6.f(i3).h(this.n);
+            sn snVar = this.I;
+            float f4 = snVar.c;
+            int currentTime = ConnectionsManager.getInstance(i3).getCurrentTime();
+            sn snVar2 = this.J;
+            if (h != null && (i = h.c) >= currentTime && h.d != Integer.MAX_VALUE) {
+                f4 = Math.abs(i - currentTime) / h.d;
+                f = snVar2.e(true);
+            } else {
+                snVar2.getClass();
+                f = snVar2.f(false, 0.0f);
+            }
+            float f5 = f;
+            float f6 = f4;
+            if (f5 <= 0.0f) {
+                return;
+            }
+            boolean z2 = ki6.a0;
+            RectF rectF = this.r;
             if (z2) {
-                Log.d("SAVerificationClientS", "GSA app com.google.android.googlequicksearchbox installed: " + a + " connected " + this.e.a());
+                rectF.set(nm.M(13.0f), (getMeasuredHeight() / 2.0f) - nm.M(15.0f), nm.M(43.0f), (getMeasuredHeight() / 2.0f) + nm.M(15.0f));
+            } else {
+                rectF.set(getMeasuredWidth() - nm.M(43.0f), (getMeasuredHeight() / 2.0f) - nm.M(15.0f), getMeasuredWidth() - nm.M(13.0f), (getMeasuredHeight() / 2.0f) + nm.M(15.0f));
             }
-            boolean a2 = a("com.google.android.apps.assistant");
-            if (a2 && !this.f.a()) {
-                z3 = false;
+            canvas2.save();
+            float V1 = nm.V1(0.6f, 1.0f, f5);
+            canvas2.scale(V1, V1, rectF.centerX(), rectF.centerY());
+            int u0 = aje.u0(aje.bj, wieVar);
+            aje.f2.setColor(u0);
+            int alpha = aje.f2.getAlpha();
+            float f7 = alpha;
+            aje.f2.setAlpha((int) (0.2f * f7 * f5));
+            canvas2.drawArc(this.r, -90.0f, 360.0f, false, aje.f2);
+            aje.f2.setAlpha((int) (f7 * f5));
+            canvas.drawArc(this.r, -90.0f, snVar.f(false, f6) * (-360.0f), false, aje.f2);
+            aje.f2.setAlpha(alpha);
+            uo uoVar = this.L;
+            if (h != null) {
+                uoVar.t(ki6.C(Math.abs(h.c - currentTime)), true, true);
             }
-            if (z2) {
-                Log.d("SAVerificationClientS", "AssistantGo app com.google.android.apps.assistant installed: " + a2 + " connected " + this.f.a());
+            int length = uoVar.i.length();
+            if (length > 4) {
+                f2 = 0.75f;
+            } else if (length > 3) {
+                f2 = 0.85f;
+            } else {
+                f2 = 1.0f;
             }
-            if ((!z || !z3) && System.nanoTime() - nanoTime < this.b * 1000000) {
-                try {
-                    Thread.sleep(50L);
-                } catch (InterruptedException e) {
-                    if (z2) {
-                        String valueOf = String.valueOf(e);
-                        StringBuilder sb = new StringBuilder(valueOf.length() + 33);
-                        sb.append("Unexpected InterruptedException: ");
-                        sb.append(valueOf);
-                        Log.d("SAVerificationClientS", sb.toString());
+            float f8 = this.K.f(false, f2);
+            canvas.scale(f8, f8, rectF.centerX(), rectF.centerY());
+            uoVar.u(u0);
+            uoVar.C = (int) (f5 * 255.0f);
+            uoVar.setBounds((int) rectF.left, (int) (rectF.centerY() - nm.M(13.0f)), (int) rectF.right, (int) (rectF.centerY() + nm.M(12.0f)));
+            uoVar.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(60.0f), 1073741824));
+    }
+
+    public void setDialogId(long j) {
+        this.n = j;
+        if (this.s) {
+            a();
+        }
+    }
+
+    public void setHasLocation(boolean z) {
+        float f;
+        float f2;
+        if (ek6.f(this.d).h(this.n) == null) {
+            float f3 = 0.5f;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.5f;
+            }
+            this.f.setAlpha(f);
+            if (z) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.5f;
+            }
+            this.e.setAlpha(f2);
+            if (z) {
+                f3 = 1.0f;
+            }
+            this.h.setAlpha(f3);
+        }
+        if (this.s) {
+            a();
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        int u0;
+        wu9 wu9Var = this.a;
+        if (wu9Var != null) {
+            try {
+                int i = this.b;
+                if (i >= 0 && (u0 = aje.u0(i, this.x)) != this.c) {
+                    this.c = u0;
+                    aje.G1(wu9Var, u0, false);
+                    aje.G1(wu9Var, u0, true);
+                    ImageView imageView = this.h;
+                    if (imageView != null) {
+                        imageView.invalidate();
                     }
                 }
+            } catch (Exception e) {
+                tg4.g(e, true);
             }
         }
-        if (b("com.google.android.googlequicksearchbox", intent, this.e)) {
-            Log.i("SAVerificationClientS", "Verified the intent with GSA.");
-            return;
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.L && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        Log.i("SAVerificationClientS", "Unable to verify the intent with GSA.");
-        if (b("com.google.android.apps.assistant", intent, this.f)) {
-            Log.i("SAVerificationClientS", "Verified the intent with Assistant Go.");
-        } else {
-            Log.i("SAVerificationClientS", "Unable to verify the intent with Assistant Go.");
-        }
+        return true;
     }
 }

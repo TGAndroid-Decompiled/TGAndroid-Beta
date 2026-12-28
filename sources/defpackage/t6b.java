@@ -1,97 +1,30 @@
 package defpackage;
 
-import java.util.Map;
-public final class t6b implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final s6b c;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class t6b extends ClickableSpan {
+    public final dz0[] a;
+    public final long b;
 
-    public t6b(s6b s6bVar, Comparable comparable, Object obj) {
-        this.c = s6bVar;
-        this.a = comparable;
-        this.b = obj;
+    public t6b(dz0[] dz0VarArr, long j) {
+        this.a = dz0VarArr;
+        this.b = j;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((t6b) obj).a);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        boolean equals2;
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null) {
-                    if (key == null) {
-                        equals = true;
-                    } else {
-                        equals = false;
-                    }
-                } else {
-                    equals = comparable.equals(key);
-                }
-                if (equals) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null) {
-                        if (value == null) {
-                            equals2 = true;
-                        } else {
-                            equals2 = false;
-                        }
-                    } else {
-                        equals2 = obj2.equals(value);
-                    }
-                    if (equals2) {
-                    }
-                }
-            }
-            return false;
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e T = LaunchActivity.T();
+        if (T != null) {
+            T.presentFragment(yv1.ra(this.b));
         }
-        return true;
     }
 
     @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Comparable comparable = this.a;
-        if (comparable == null) {
-            hashCode = 0;
-        } else {
-            hashCode = comparable.hashCode();
-        }
-        Object obj = this.b;
-        if (obj != null) {
-            i = obj.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

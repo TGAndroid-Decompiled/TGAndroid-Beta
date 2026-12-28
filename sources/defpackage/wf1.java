@@ -1,43 +1,24 @@
 package defpackage;
+public final class wf1 implements paf {
+    public final byte a;
+    public final l55 b;
 
-import androidx.car.app.model.CarIconSpan;
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ClickableSpan;
-import androidx.car.app.model.DistanceSpan;
-import androidx.car.app.model.DurationSpan;
-import androidx.car.app.model.ForegroundCarColorSpan;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-public final class wf1 {
-    public static final wf1 b;
-    public final HashSet a;
-
-    static {
-        new wf1(Collections.EMPTY_LIST);
-        new wf1(Arrays.asList(CarIconSpan.class, ClickableSpan.class, DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
-        new wf1(Arrays.asList(ClickableSpan.class, DistanceSpan.class, DurationSpan.class));
-        new wf1(Arrays.asList(ForegroundCarColorSpan.class));
-        b = new wf1(Arrays.asList(DistanceSpan.class, DurationSpan.class));
-        new wf1(Arrays.asList(DistanceSpan.class, DurationSpan.class, CarIconSpan.class));
-        new wf1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
-        new wf1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class, CarIconSpan.class));
+    public wf1(l55 l55Var, byte b) {
+        this.a = b;
+        this.b = l55Var;
     }
 
-    public wf1(List list) {
-        this.a = new HashSet(list);
-    }
-
-    public final void a(List list) {
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
-            if (!this.a.contains(cls)) {
-                po6.j("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        l55 l55Var = this.b;
+        switch (b) {
+            case 0:
+                l55Var.flush();
                 return;
-            }
+            default:
+                l55Var.b();
+                return;
         }
     }
 }

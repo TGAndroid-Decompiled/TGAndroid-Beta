@@ -1,72 +1,89 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.TextUtils;
-public final class am0 {
-    public String a = null;
-    public String b = null;
-    public String c = null;
-    public byte d = 0;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.widget.TextView;
+import java.io.RandomAccessFile;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ExternalActionActivity;
+public final class am0 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public final am0 a() {
-        String str;
-        boolean z;
-        if (!TextUtils.isEmpty(this.a)) {
-            if (b0g.c(this.d)) {
-                byte b = this.d;
-                if (b != 0) {
-                    z = b0g.b(b);
-                } else {
-                    z = false;
-                }
-                if (TextUtils.isEmpty(this.c) && !z) {
-                    po6.j("Negative text must be set and non-empty.");
-                    return null;
-                } else if (!TextUtils.isEmpty(this.c) && z) {
-                    po6.j("Negative text must not be set if device credential authentication is allowed.");
-                    return null;
-                } else {
-                    String str2 = this.a;
-                    String str3 = this.b;
-                    String str4 = this.c;
-                    byte b2 = this.d;
-                    ?? obj = new Object();
-                    obj.a = str2;
-                    obj.b = str3;
-                    obj.c = str4;
-                    obj.d = b2;
-                    return obj;
-                }
-            }
-            StringBuilder sb = new StringBuilder("Authenticator combination is unsupported on API ");
-            sb.append(Build.VERSION.SDK_INT);
-            sb.append(": ");
-            byte b3 = this.d;
-            if (b3 != 15) {
-                if (b3 != 255) {
-                    if (b3 != 32768) {
-                        if (b3 != 32783) {
-                            if (b3 != 33023) {
-                                str = String.valueOf((int) b3);
-                            } else {
-                                str = "BIOMETRIC_WEAK | DEVICE_CREDENTIAL";
-                            }
-                        } else {
-                            str = "BIOMETRIC_STRONG | DEVICE_CREDENTIAL";
-                        }
-                    } else {
-                        str = "DEVICE_CREDENTIAL";
-                    }
-                } else {
-                    str = "BIOMETRIC_WEAK";
-                }
-            } else {
-                str = "BIOMETRIC_STRONG";
-            }
-            sb.append(str);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        po6.j("Title must be set and non-empty.");
-        return null;
+    public am0(fm0 fm0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, vu5 vu5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
+        this.a = (byte) 0;
+        this.c = fm0Var;
+        this.d = atomicBoolean;
+        this.e = bitmap;
+        this.f = vu5Var;
+        this.b = i;
+        this.h = randomAccessFile;
+        this.n = arrayList;
+        this.r = countDownLatch;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.am0.run():void");
+    }
+
+    public am0(int i, Object obj, Serializable serializable, Dialog dialog, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = serializable;
+        this.e = dialog;
+        this.f = obj2;
+        this.h = obj3;
+        this.n = obj4;
+        this.r = obj5;
+    }
+
+    public am0(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, int i, Object obj6, Object obj7, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = obj5;
+        this.b = i;
+        this.n = obj6;
+        this.r = obj7;
+    }
+
+    public am0(ExternalActionActivity externalActionActivity, ze zeVar, TLObject tLObject, int i, x2d x2dVar, lkd lkdVar, String str, String str2) {
+        this.a = (byte) 1;
+        this.c = externalActionActivity;
+        this.d = zeVar;
+        this.e = tLObject;
+        this.b = i;
+        this.f = x2dVar;
+        this.h = lkdVar;
+        this.n = str;
+        this.r = str2;
+    }
+
+    public am0(Runnable[] runnableArr, TextView[] textViewArr, int i, wie wieVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
+        this.a = (byte) 6;
+        this.c = runnableArr;
+        this.d = textViewArr;
+        this.b = i;
+        this.e = wieVar;
+        this.f = wallettransaction;
+        this.h = strArr;
+        this.n = zArr;
+        this.r = bArr;
     }
 }

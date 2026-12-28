@@ -1,48 +1,93 @@
 package defpackage;
 
-import android.view.View;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import java.util.WeakHashMap;
-public final class y8f extends npe {
-    public final byte a;
-    public final a9f b;
+import android.graphics.Paint;
+public final class y8f extends b9f {
+    public wq d;
+    public float e;
+    public wq f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public Paint.Cap l;
+    public Paint.Join m;
+    public float n;
 
-    public y8f(a9f a9fVar, byte b) {
-        this.a = b;
-        this.b = a9fVar;
+    @Override
+    public final boolean a() {
+        if (!this.f.n() && !this.d.n()) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final void c() {
-        View view;
-        byte b = this.a;
-        a9f a9fVar = this.b;
-        switch (b) {
-            case 0:
-                if (a9fVar.o && (view = a9fVar.g) != null) {
-                    view.setTranslationY(0.0f);
-                    a9fVar.d.setTranslationY(0.0f);
-                }
-                a9fVar.d.setVisibility(8);
-                a9fVar.d.setTransitioning(false);
-                a9fVar.s = null;
-                sa7 sa7Var = a9fVar.k;
-                if (sa7Var != null) {
-                    sa7Var.t(a9fVar.j);
-                    a9fVar.j = null;
-                    a9fVar.k = null;
-                }
-                ActionBarOverlayLayout actionBarOverlayLayout = a9fVar.c;
-                if (actionBarOverlayLayout != null) {
-                    WeakHashMap weakHashMap = sne.a;
-                    ine.c(actionBarOverlayLayout);
-                    return;
-                }
-                return;
-            default:
-                a9fVar.s = null;
-                a9fVar.d.requestLayout();
-                return;
-        }
+    public final boolean b(int[] r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y8f.b(int[]):boolean");
+    }
+
+    public float getFillAlpha() {
+        return this.h;
+    }
+
+    public int getFillColor() {
+        return this.f.b;
+    }
+
+    public float getStrokeAlpha() {
+        return this.g;
+    }
+
+    public int getStrokeColor() {
+        return this.d.b;
+    }
+
+    public float getStrokeWidth() {
+        return this.e;
+    }
+
+    public float getTrimPathEnd() {
+        return this.j;
+    }
+
+    public float getTrimPathOffset() {
+        return this.k;
+    }
+
+    public float getTrimPathStart() {
+        return this.i;
+    }
+
+    public void setFillAlpha(float f) {
+        this.h = f;
+    }
+
+    public void setFillColor(int i) {
+        this.f.b = i;
+    }
+
+    public void setStrokeAlpha(float f) {
+        this.g = f;
+    }
+
+    public void setStrokeColor(int i) {
+        this.d.b = i;
+    }
+
+    public void setStrokeWidth(float f) {
+        this.e = f;
+    }
+
+    public void setTrimPathEnd(float f) {
+        this.j = f;
+    }
+
+    public void setTrimPathOffset(float f) {
+        this.k = f;
+    }
+
+    public void setTrimPathStart(float f) {
+        this.i = f;
     }
 }

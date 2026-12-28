@@ -1,45 +1,25 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
-public final class zs8 extends AnimatorListenerAdapter {
+public final class zs8 implements Runnable {
     public final byte a;
-    public final byte b;
-    public final PhotoViewer c;
+    public final ct8 b;
 
-    public zs8(PhotoViewer photoViewer, int i, byte b) {
+    public zs8(ct8 ct8Var, byte b) {
         this.a = b;
-        this.c = photoViewer;
-        this.b = i;
+        this.b = ct8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        byte b2 = this.b;
-        PhotoViewer photoViewer = this.c;
+        ct8 ct8Var = this.b;
         switch (b) {
             case 0:
-                at8 at8Var = photoViewer.R1;
-                at8Var.e.setVisibility(0);
-                FrameLayout frameLayout = at8Var.r;
-                frameLayout.setVisibility(0);
-                frameLayout.setTranslationY(an.M(18.0f));
-                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
-                d93 d93Var = d93.h;
-                g19.u(translationY, d93Var, 320L);
-                at8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(d93Var).setDuration(320L).start();
-                photoViewer.w4 = b2;
-                photoViewer.s6 = null;
-                photoViewer.q6 = -1;
+                ct8Var.invalidate();
                 return;
             default:
-                photoViewer.w4 = b2;
-                photoViewer.s6 = null;
-                photoViewer.q6 = -1;
+                sa9 sa9Var = ct8Var.L;
+                sa9Var.getAnimatedDrawable().J(0, true, false);
+                sa9Var.d();
                 return;
         }
     }

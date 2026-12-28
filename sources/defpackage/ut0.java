@@ -1,35 +1,30 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class ut0 extends it4 {
-    public final Paint b0;
-    public final yt0 c0;
+public final class ut0 implements d8f {
+    public final ze a;
+    public final Context b;
+    public final int c;
+    public final long d;
+    public final xcd e;
+    public final wie f;
+    public final sv0 g;
+    public final p h;
 
-    public ut0(yt0 yt0Var, Context context) {
-        super(context, null);
-        this.c0 = yt0Var;
-        this.b0 = new Paint();
+    public ut0(ze zeVar, Context context, int i, long j, xcd xcdVar, wie wieVar, sv0 sv0Var, p pVar) {
+        this.a = zeVar;
+        this.b = context;
+        this.c = i;
+        this.d = j;
+        this.e = xcdVar;
+        this.f = wieVar;
+        this.g = sv0Var;
+        this.h = pVar;
     }
 
     @Override
-    public final int getColumnsCount() {
-        return this.c0.b;
-    }
-
-    @Override
-    public final int getViewType() {
-        setIsSingleCell(false);
-        return 27;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int u0 = ord.u0(ord.X5, this.c0.J.c);
-        Paint paint = this.b0;
-        paint.setColor(u0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    public final void a(Object obj) {
+        this.a.dismiss();
+        new du0(this.b, this.c, this.d, this.e, null, (j2d) obj, this.f, this.g, this.h).show();
     }
 }

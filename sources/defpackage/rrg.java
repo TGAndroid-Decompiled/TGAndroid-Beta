@@ -1,6 +1,12 @@
 package defpackage;
-public final class rrg extends IllegalArgumentException {
-    public rrg(int i, int i2) {
-        super(w50.h(i, i2, "Unpaired surrogate at index ", " of "));
+public final class rrg {
+    public final frg a;
+    public final Integer b;
+    public final urh c;
+
+    public rrg(y7g y7gVar) {
+        this.a = (frg) y7gVar.b;
+        this.b = (Integer) y7gVar.c;
+        this.c = (urh) y7gVar.d;
     }
 }

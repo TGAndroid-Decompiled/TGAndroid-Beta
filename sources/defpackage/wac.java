@@ -2,31 +2,37 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class wac extends x9c {
-    public long chat_id;
-    public boolean is_admin;
-    public long user_id;
-    public int version;
-
+import org.telegram.tgnet.TLObject;
+public class wac extends vac {
     @Override
     public final String getName() {
-        return "updateChatParticipantAdmin";
+        return "mediaAreaCoordinates";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt64(z);
-        this.user_id = inputSerializedData.readInt64(z);
-        this.is_admin = inputSerializedData.readBool(z);
-        this.version = inputSerializedData.readInt32(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.x = inputSerializedData.readDouble(z);
+        this.y = inputSerializedData.readDouble(z);
+        this.w = inputSerializedData.readDouble(z);
+        this.h = inputSerializedData.readDouble(z);
+        this.rotation = inputSerializedData.readDouble(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.radius = inputSerializedData.readDouble(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-674602590);
-        outputSerializedData.writeInt64(this.chat_id);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeBool(this.is_admin);
-        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(-808853502);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeDouble(this.x);
+        outputSerializedData.writeDouble(this.y);
+        outputSerializedData.writeDouble(this.w);
+        outputSerializedData.writeDouble(this.h);
+        outputSerializedData.writeDouble(this.rotation);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeDouble(this.radius);
+        }
     }
 }

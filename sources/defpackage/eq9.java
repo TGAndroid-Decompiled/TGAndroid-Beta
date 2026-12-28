@@ -1,19 +1,8 @@
 package defpackage;
+public final class eq9 implements en9 {
+    public final mq9 a;
 
-import java.io.Serializable;
-import java.util.regex.Pattern;
-public final class eq9 implements Serializable {
-    public final Pattern a;
-
-    public eq9(String str) {
-        Pattern compile = Pattern.compile(str);
-        compile.getClass();
-        this.a = compile;
-    }
-
-    public final String toString() {
-        String pattern = this.a.toString();
-        pattern.getClass();
-        return pattern;
+    public eq9(mq9 mq9Var) {
+        this.a = mq9Var;
     }
 }

@@ -1,24 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class j6c extends TLObject {
-    public int date;
+public final class j6c extends h6c {
+    public final byte b;
 
     @Override
     public final String getName() {
-        return "outboxReadDate";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.date = inputSerializedData.readInt32(z);
+        switch (this.b) {
+            case 0:
+                return "inputPrivacyValueAllowBots";
+            case 1:
+                return "inputPrivacyValueAllowPremium";
+            case 2:
+                return "inputPrivacyValueDisallowAll";
+            case 3:
+                return "inputPrivacyValueDisallowBots";
+            default:
+                return "inputPrivacyValueDisallowContacts";
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1001931436);
-        outputSerializedData.writeInt32(this.date);
+        switch (this.b) {
+            case 0:
+                outputSerializedData.writeInt32(1515179237);
+                return;
+            case 1:
+                outputSerializedData.writeInt32(2009975281);
+                return;
+            case 2:
+                outputSerializedData.writeInt32(-697604407);
+                return;
+            case 3:
+                outputSerializedData.writeInt32(-991594219);
+                return;
+            default:
+                outputSerializedData.writeInt32(195371015);
+                return;
+        }
     }
 }

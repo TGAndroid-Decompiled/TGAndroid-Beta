@@ -1,17 +1,17 @@
 package defpackage;
+public final class q7h implements mz7 {
+    public static final q7h a = new Object();
 
-import java.io.Serializable;
-public abstract class q7h {
-    public static ozb a(ozb ozbVar) {
-        if (!(ozbVar instanceof qzb)) {
-            if (ozbVar instanceof pzb) {
-                return ozbVar;
-            }
-            if (ozbVar instanceof Serializable) {
-                return new pzb(ozbVar);
-            }
-            return new qzb(ozbVar);
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return ozbVar;
+        throw new ClassCastException();
     }
 }

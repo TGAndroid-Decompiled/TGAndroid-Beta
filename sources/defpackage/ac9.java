@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class ac9 extends ki0 {
+
+import java.util.ArrayList;
+public interface ac9 {
+    void d(ArrayList arrayList);
 }

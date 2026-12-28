@@ -1,43 +1,44 @@
 package defpackage;
-public class a67 {
-    public static final a67 i = new a67(new z57());
-    public static final String j = "0";
-    public static final String k = "1";
-    public static final String l = "2";
-    public static final String m = "3";
-    public static final String n = "4";
-    public static final String o = "5";
-    public static final String p = "6";
-    public static final String q = "7";
-    public final long a;
-    public final long b;
-    public final long c;
+public final class a67 {
+    public final Object a;
+    public final int b;
+    public final int c;
     public final long d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
+    public final int e;
 
-    public a67(z57 z57Var) {
-        this.a = ghe.n0(z57Var.a);
-        this.c = ghe.n0(z57Var.b);
-        this.b = z57Var.a;
-        this.d = z57Var.b;
-        this.e = z57Var.c;
-        this.f = z57Var.d;
-        this.g = z57Var.e;
-        this.h = z57Var.f;
+    public a67(Object obj, int i, int i2, long j, int i3) {
+        this.a = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
     }
 
-    public final z57 a() {
-        ?? obj = new Object();
-        obj.a = this.b;
-        obj.b = this.d;
-        obj.c = this.e;
-        obj.d = this.f;
-        obj.e = this.g;
-        obj.f = this.h;
-        return obj;
+    public final a67 a(Object obj) {
+        if (this.a.equals(obj)) {
+            return this;
+        }
+        return new a67(obj, this.b, this.c, this.d, this.e);
+    }
+
+    public final boolean b(a67 a67Var) {
+        if (a67Var == null) {
+            return false;
+        }
+        if (this == a67Var) {
+            return true;
+        }
+        if (!this.a.equals(a67Var.a) || this.b != a67Var.b || this.c != a67Var.c || this.d != a67Var.d) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean c() {
+        if (this.b != -1) {
+            return true;
+        }
+        return false;
     }
 
     public final boolean equals(Object obj) {
@@ -48,15 +49,25 @@ public class a67 {
             return false;
         }
         a67 a67Var = (a67) obj;
-        if (this.b == a67Var.b && this.d == a67Var.d && this.e == a67Var.e && this.f == a67Var.f && this.g == a67Var.g && this.h == a67Var.h) {
+        if (b(a67Var) && this.e == a67Var.e) {
             return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        long j2 = this.b;
-        long j3 = this.d;
-        return (((((((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
+        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
+    }
+
+    public a67(long j, Object obj) {
+        this(obj, -1, -1, j, -1);
+    }
+
+    public a67(Object obj, long j, int i) {
+        this(obj, -1, -1, j, i);
+    }
+
+    public a67(Object obj) {
+        this(-1L, obj);
     }
 }

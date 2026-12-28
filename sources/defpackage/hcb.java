@@ -1,33 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.TextView;
-public final class hcb extends TextView {
-    public final float a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class hcb extends rma {
+    public final tcb T2;
 
-    public hcb(Context context, float f) {
-        super(context);
-        this.a = f;
+    public hcb(tcb tcbVar, Context context, String str, String str2, wie wieVar) {
+        super(context, null, str, false, str2, false, wieVar);
+        this.T2 = tcbVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float measureText;
-        float f;
-        if (View.MeasureSpec.getMode(i) != 0) {
-            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-            TextPaint textPaint = new TextPaint(getPaint());
-            float f2 = this.a;
-            textPaint.setTextSize(f2);
-            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
-                f2 = (float) Math.floor((f2 * f) / measureText);
-            }
-            if (getTextSize() != f2) {
-                setTextSize(0, f2);
+    public final void C() {
+        super.C();
+        e eVar = this.T2.E1;
+        if (eVar instanceof yv1) {
+            nm.a3(eVar.getParentActivity(), eVar.getClassGuid());
+            if (((yv1) eVar).e0.getVisibility() == 0) {
+                eVar.getFragmentView().requestLayout();
             }
         }
-        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        nm.i3(new wz8(this, xo6Var, i, (byte) 23), 100L);
     }
 }

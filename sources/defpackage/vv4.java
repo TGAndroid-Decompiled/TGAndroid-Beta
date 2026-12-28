@@ -1,27 +1,26 @@
 package defpackage;
-public final class vv4 extends u2 {
-    public final byte d = 1;
-    public final Iterable e;
 
-    public vv4(t06 t06Var, int i) {
-        super(t06Var.size(), i);
-        this.e = t06Var;
+import android.app.Activity;
+public final class vv4 implements Runnable {
+    public final byte a;
+    public final Activity b;
+    public final j8d c;
+
+    public vv4(Activity activity, j8d j8dVar, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = j8dVar;
     }
 
     @Override
-    public final Object a(int i) {
-        byte b = this.d;
-        Iterable iterable = this.e;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                return ((wv4) iterable).a[i].iterator();
+                e21.u(this.b, this.c.url);
+                return;
             default:
-                return ((t06) iterable).get(i);
+                e21.u(this.b, this.c.url);
+                return;
         }
-    }
-
-    public vv4(wv4 wv4Var, int i) {
-        super(i, 0);
-        this.e = wv4Var;
     }
 }

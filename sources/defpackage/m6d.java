@@ -1,30 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class m6d extends TLMethod {
-    public ArrayList<Integer> msg_id;
-    public TLRPC.InputPeer peer;
-
+public final class m6d extends l6d {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 17));
+    public final String getName() {
+        return "channels.channelParticipants";
     }
 
     @Override
-    public final String getName() {
-        return "messages.getFactCheck";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.participants = Vector.deserialize(inputSerializedData, new vsc((byte) 27), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1177696786);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.msg_id);
+        outputSerializedData.writeInt32(-1699676497);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.participants);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

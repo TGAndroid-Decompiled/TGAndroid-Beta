@@ -1,128 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class yj9 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
-    public byte d;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class yj9 {
+    public final double a;
+    public final double b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final o0f h;
+    public final dy3 i;
+    public int j;
+    public long k;
 
-    public yj9(Context context, krd krdVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        this.d = (byte) 50;
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(an.M(20.0f));
-        qsd.O(radioButton, ord.x5, ord.y5, krdVar);
-        boolean z = qo6.a0;
-        if (z) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        int i9 = i | 48;
-        if (z) {
-            i2 = 0;
-        } else {
-            i2 = 18;
-        }
-        addView(radioButton, tzg.d(22, 22.0f, i9, i2, 14.0f, z ? 18 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        qsd.X(textView, ord.d5, krdVar);
-        g19.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (qo6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView.setGravity(i3 | 16);
-        boolean z2 = qo6.a0;
-        if (z2) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i10 = i4 | 48;
-        if (z2) {
-            i5 = 21;
-        } else {
-            i5 = 51;
-        }
-        float f = i5;
-        if (z2) {
-            i6 = 51;
-        } else {
-            i6 = 21;
-        }
-        addView(textView, tzg.d(-2, -2.0f, i10, f, 13.0f, i6, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        qsd.X(textView2, ord.s6, krdVar);
-        textView2.setTextSize(1, 14.0f);
-        if (qo6.a0) {
-            i7 = 5;
-        } else {
-            i7 = 3;
-        }
-        textView2.setGravity(i7 | 16);
-        textView2.setVisibility(8);
-        boolean z3 = qo6.a0;
-        int i11 = (z3 ? 5 : 3) | 48;
-        if (z3) {
-            i8 = 21;
-        } else {
-            i8 = 51;
-        }
-        addView(textView2, tzg.d(-2, -2.0f, i11, i8, 37.0f, z3 ? 51 : 21, 0.0f));
+    public yj9(o0f o0fVar, nja njaVar, dy3 dy3Var) {
+        double d = njaVar.d;
+        double d2 = njaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = njaVar.f * 1000;
+        this.h = o0fVar;
+        this.i = dy3Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
     }
 
-    public final void a(int i, int i2) {
-        this.c.b(i, i2);
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        this.a.setText(charSequence);
-        this.b.setVisibility(8);
-        this.c.a(z, false);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        TextView textView = this.b;
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - an.M(72.0f), 1073741824), i2);
+    public final int a() {
+        int max;
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        int M = an.M(this.d);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + an.M(4.0f);
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        if (size == this.e) {
+            max = Math.min(100, i + currentTimeMillis);
         } else {
-            i3 = 0;
+            max = Math.max(0, i - currentTimeMillis);
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, 1073741824));
+        if (this.j != max) {
+            this.j = max;
+            this.k = System.currentTimeMillis();
+        }
+        return max;
+    }
+
+    public final void b(fa0 fa0Var, TaskCompletionSource taskCompletionSource) {
+        boolean z;
+        String str = "Sending report through Google DataTransport: " + fa0Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+        if (SystemClock.elapsedRealtime() - this.d < 2000) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.h.a(new rb0(null, fa0Var.a, dv8.c, null), new rh(this, taskCompletionSource, z, fa0Var, (byte) 6));
     }
 }

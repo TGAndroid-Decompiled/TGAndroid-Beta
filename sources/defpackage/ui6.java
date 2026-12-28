@@ -1,50 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class ui6 extends q04 {
-    public boolean I;
-    public final wi6 J;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+public final class ui6 implements Runnable {
+    public final byte a = 1;
+    public final pj6 b;
+    public final qj6 c;
+    public final ze d;
 
-    public ui6(wi6 wi6Var, Context context, String str, krd krdVar) {
-        super(context, str, false, false, -1, krdVar);
-        this.J = wi6Var;
+    public ui6(pj6 pj6Var, ze zeVar, qj6 qj6Var) {
+        this.b = pj6Var;
+        this.d = zeVar;
+        this.c = qj6Var;
     }
 
     @Override
-    public final void b(Editable editable) {
-        int i;
-        int i2;
-        if (this.I) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        ze zeVar = this.d;
+        qj6 qj6Var = this.c;
+        pj6 pj6Var = this.b;
+        switch (b) {
+            case 0:
+                zeVar.dismiss();
+                pj6Var.presentFragment(qj6Var);
+                return;
+            default:
+                try {
+                    List<Address> fromLocationName = new Geocoder(pj6Var.getParentActivity(), ki6.D0().y).getFromLocationName(pj6Var.y, 1);
+                    if (!fromLocationName.isEmpty()) {
+                        Address address = fromLocationName.get(0);
+                        ?? tLObject = new TLObject();
+                        tLObject.address = pj6Var.y;
+                        ?? tLObject2 = new TLObject();
+                        tLObject.geo_point = tLObject2;
+                        tLObject2.lat = address.getLatitude();
+                        tLObject.geo_point._long = address.getLongitude();
+                        qj6Var.L0 = tLObject;
+                    }
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                }
+                nm.h3(new ui6(pj6Var, zeVar, qj6Var));
+                return;
         }
-        if (TextUtils.isEmpty(editable)) {
-            this.J.s.setText("");
-            return;
-        }
-        try {
-            long parseLong = Long.parseLong(editable.toString());
-            if (parseLong > this.J.getMessagesController().r4.Q2.f()) {
-                this.I = true;
-                parseLong = this.J.getMessagesController().r4.Q2.f();
-                setText(Long.toString(parseLong));
-                this.I = false;
-            }
-            wi6 wi6Var = this.J;
-            TextView textView = wi6Var.s;
-            if (wi6Var.getConnectionsManager().isTestBackend()) {
-                i = 2131745714;
-            } else {
-                i = 2131745717;
-            }
-            vk0 h = vk0.h();
-            i2 = ((e) this.J).currentAccount;
-            textView.setText(qo6.a0(null, null, i, h.e((long) ((parseLong / 1000.0d) * kq7.w1(i2).r4.J3.i), "USD")));
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
+    }
+
+    public ui6(pj6 pj6Var, qj6 qj6Var, ze zeVar) {
+        this.b = pj6Var;
+        this.c = qj6Var;
+        this.d = zeVar;
     }
 }

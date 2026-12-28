@@ -1,94 +1,147 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.graphics.Rect;
 import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 public final class en {
-    public final View a;
-    public final Runnable b;
-    public int c;
-    public int d;
-    public boolean e;
-    public final short f;
-    public final d93 g;
-    public boolean h;
-    public long i;
-    public int j;
+    public static int m;
+    public cn a;
+    public Rect b;
+    public ArrayList c;
+    public View d;
+    public long e;
+    public boolean f;
+    public boolean g;
+    public int h;
+    public boolean i;
+    public ImageReceiver j;
+    public int k;
+    public long l;
 
-    public en(View view, long j, d93 d93Var) {
-        this.f = (short) 200;
-        d93 d93Var2 = d93.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = d93Var;
-        this.e = true;
+    public static en a(cn cnVar, boolean z, boolean z2) {
+        int i = b6f.w0;
+        ?? obj = new Object();
+        obj.b = new Rect();
+        obj.c = new ArrayList();
+        obj.g = true;
+        obj.k = -1;
+        obj.a = cnVar;
+        obj.f = z;
+        obj.h = i;
+        obj.i = z2;
+        obj.e = System.currentTimeMillis();
+        if (z2 && crh.e(4112)) {
+            ImageReceiver imageReceiver = new ImageReceiver(null);
+            obj.j = imageReceiver;
+            if (z) {
+                imageReceiver.b = true;
+            }
+        }
+        return obj;
     }
 
-    public final int a(int i, boolean z) {
-        long j = this.f;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!z && j > 0 && !this.e) {
-            if (this.d != i) {
-                this.h = true;
-                this.d = i;
-                this.j = this.c;
-                this.i = elapsedRealtime;
-            }
-        } else {
-            this.d = i;
-            this.c = i;
-            this.h = false;
-            this.e = false;
+    public final void b(android.graphics.Canvas r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.en.b(android.graphics.Canvas):void");
+    }
+
+    public final boolean c() {
+        if (System.currentTimeMillis() - this.e > 2500) {
+            return true;
         }
-        if (this.h) {
-            float a = x0h.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
-            if (elapsedRealtime - this.i >= 0) {
-                int i2 = this.j;
-                int i3 = this.d;
-                d93 d93Var = this.g;
-                if (d93Var == null) {
-                    this.c = gr2.f(a, i2, i3);
+        return false;
+    }
+
+    public final void d(View view) {
+        this.a.o(view);
+        ImageReceiver imageReceiver = this.j;
+        if (imageReceiver != null) {
+            imageReceiver.J();
+            imageReceiver.f();
+        }
+    }
+
+    public final void e(int i, int i2, int i3, int i4) {
+        Rect rect = this.b;
+        rect.set(i, i2, i3, i4);
+        ImageReceiver imageReceiver = this.j;
+        if (imageReceiver != null) {
+            imageReceiver.h0(rect);
+        }
+    }
+
+    public final void f(View view) {
+        boolean z;
+        boolean z2;
+        dqb dqbVar;
+        TLRPC.Document document;
+        boolean z3 = this.f;
+        int i = this.h;
+        cn cnVar = this.a;
+        cnVar.b(view);
+        this.d = view;
+        ImageReceiver imageReceiver = this.j;
+        if (imageReceiver != null && this.i) {
+            imageReceiver.H();
+            TLRPC.Document document2 = cnVar.e;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = null;
+            String W = xa7.W(document2, null, null);
+            if (W != null && (dqbVar = (dqb) sy6.e0(i).r.get(W)) != null && (document = dqbVar.around_animation) != null) {
+                if (z3) {
+                    StringBuilder sb = new StringBuilder();
+                    int i2 = m;
+                    m = i2 + 1;
+                    imageReceiver.y1 = emb.k(sb, i2, " ");
+                    int f = rz3.f();
+                    TLRPC.Document document3 = dqbVar.around_animation;
+                    z = true;
+                    imageReceiver.b0(yt5.b(dqbVar.around_animation), f + "_" + f + "_pcache_compress", null, null, document3, 0);
                 } else {
-                    this.c = gr2.f(d93Var.getInterpolation(a), i2, i3);
+                    yt5 b = yt5.b(document);
+                    String a = ed9.a();
+                    TLRPC.Document document4 = dqbVar.around_animation;
+                    z = true;
+                    imageReceiver.b0(b, a, null, null, document4, 0);
                 }
-            }
-            if (a >= 1.0f) {
-                this.h = false;
+                z2 = z;
             } else {
-                View view = this.a;
-                if (view != null) {
-                    view.invalidate();
+                z = true;
+                z2 = false;
+            }
+            if (!z2) {
+                String str = b6f.h(i).h0;
+                if (str != null && (tL_messages_stickerSet = sy6.e0(i).r0(str)) == null) {
+                    tL_messages_stickerSet = sy6.e0(i).p0(str);
                 }
-                Runnable runnable = this.b;
-                if (runnable != null) {
-                    runnable.run();
+                if (tL_messages_stickerSet != null) {
+                    int i3 = this.k;
+                    if (i3 < 0) {
+                        i3 = Math.abs(((int) Utilities.c.nextLong()) % tL_messages_stickerSet.documents.size());
+                        this.k = i3;
+                    }
+                    if (z3) {
+                        StringBuilder sb2 = new StringBuilder();
+                        int i4 = m;
+                        m = i4 + 1;
+                        imageReceiver.y1 = emb.k(sb2, i4, " ");
+                        int f2 = rz3.f();
+                        imageReceiver.b0(yt5.b(tL_messages_stickerSet.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
+                    } else {
+                        imageReceiver.b0(yt5.b(tL_messages_stickerSet.documents.get(i3)), "60_60", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
+                    }
+                    z2 = z;
                 }
             }
+            if (z2) {
+                if (imageReceiver.x() != null) {
+                    imageReceiver.x().J(0, false, z);
+                }
+                imageReceiver.L(0);
+                return;
+            }
+            imageReceiver.e0(new pa9(2131623995, nm.M(60.0f), nm.M(60.0f), false, null));
         }
-        return this.c;
-    }
-
-    public en(View view) {
-        this.f = (short) 200;
-        this.g = d93.f;
-        this.a = view;
-        this.e = true;
-    }
-
-    public en(View view, long j, d93 d93Var, int i) {
-        this.f = (short) 200;
-        d93 d93Var2 = d93.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = d93Var;
-        this.e = true;
-    }
-
-    public en(Runnable runnable, long j, d93 d93Var) {
-        this.f = (short) 200;
-        d93 d93Var2 = d93.f;
-        this.b = runnable;
-        this.f = (int) j;
-        this.g = d93Var;
-        this.e = true;
     }
 }

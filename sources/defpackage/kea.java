@@ -1,63 +1,89 @@
 package defpackage;
 
-import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class kea extends hm9 {
-    public final lea g0;
+import org.telegram.tgnet.tl.TL_stories;
+public final class kea implements Runnable {
+    public final fda H;
+    public final long I;
+    public final long J;
+    public final long K;
+    public final hd7 L;
+    public final boolean M;
+    public final Object N;
+    public final Object O;
+    public final Object P;
+    public final Object Q;
+    public final Object R;
+    public final byte a = 1;
+    public final String b;
+    public final long c;
+    public final int d;
+    public final j5 e;
+    public final xa7 f;
+    public final boolean h;
+    public final xa7 n;
+    public final xa7 r;
+    public final boolean s;
+    public final int w;
+    public final TL_stories.StoryItem x;
+    public final pv1 y;
 
-    public kea(lea leaVar, int i, View view, TLRPC.TL_reactionCount tL_reactionCount, krd krdVar) {
-        super(null, i, view, tL_reactionCount, true, krdVar);
-        this.g0 = leaVar;
+    public kea(int i, int i2, long j, long j2, long j3, long j4, j5 j5Var, pv1 pv1Var, xa7 xa7Var, xa7 xa7Var2, xa7 xa7Var3, hd7 hd7Var, fda fdaVar, daf dafVar, CharSequence charSequence, String str, String str2, ArrayList arrayList, TLRPC.Photo photo, TL_stories.StoryItem storyItem, boolean z, boolean z2, boolean z3) {
+        this.N = dafVar;
+        this.b = str;
+        this.c = j;
+        this.d = i;
+        this.e = j5Var;
+        this.O = str2;
+        this.P = photo;
+        this.Q = charSequence;
+        this.f = xa7Var;
+        this.h = z;
+        this.n = xa7Var2;
+        this.r = xa7Var3;
+        this.R = arrayList;
+        this.s = z2;
+        this.w = i2;
+        this.x = storyItem;
+        this.y = pv1Var;
+        this.H = fdaVar;
+        this.I = j2;
+        this.J = j3;
+        this.K = j4;
+        this.L = hd7Var;
+        this.M = z3;
     }
 
     @Override
-    public final boolean e() {
-        if (this.v <= 0 && !this.t && this.E.k == 1.0f) {
-            return false;
-        }
-        return true;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kea.run():void");
     }
 
-    @Override
-    public final boolean h() {
-        return !e();
-    }
-
-    @Override
-    public final int i() {
-        return 18;
-    }
-
-    @Override
-    public final void s(float f) {
-        int i;
-        int i2;
-        int u0;
-        int i3 = this.h;
-        lea leaVar = this.g0;
-        boolean z = leaVar.e;
-        mea meaVar = leaVar.s;
-        if (z) {
-            i = ord.ok;
-        } else {
-            i = ord.gb;
-        }
-        this.M = gr2.f(f, i3, ord.u0(i, meaVar.c));
-        int i4 = this.f;
-        if (leaVar.e) {
-            i2 = ord.u0(ord.lk, meaVar.c);
-        } else {
-            i2 = 0;
-        }
-        int f2 = gr2.f(f, i4, i2);
-        this.N = f2;
-        this.M = ord.s(f2, this.M);
-        int i5 = this.g;
-        if (leaVar.e) {
-            u0 = 1526726655;
-        } else {
-            u0 = ord.u0(ord.hb, meaVar.c);
-        }
-        this.O = gr2.f(f, i5, u0);
+    public kea(xa7 xa7Var, TLRPC.TL_inputPollAnswer tL_inputPollAnswer, j5 j5Var, TLRPC.TL_document tL_document, String str, HashMap hashMap, ufa ufaVar, long j, xa7 xa7Var2, xa7 xa7Var3, boolean z, int i, int i2, TL_stories.StoryItem storyItem, pv1 pv1Var, fda fdaVar, boolean z2, long j2, boolean z3, long j3, long j4, hd7 hd7Var, wq8 wq8Var) {
+        this.f = xa7Var;
+        this.N = tL_inputPollAnswer;
+        this.e = j5Var;
+        this.O = tL_document;
+        this.b = str;
+        this.P = hashMap;
+        this.Q = ufaVar;
+        this.c = j;
+        this.n = xa7Var2;
+        this.r = xa7Var3;
+        this.h = z;
+        this.d = i;
+        this.w = i2;
+        this.x = storyItem;
+        this.y = pv1Var;
+        this.H = fdaVar;
+        this.s = z2;
+        this.I = j2;
+        this.M = z3;
+        this.J = j3;
+        this.K = j4;
+        this.L = hd7Var;
+        this.R = wq8Var;
     }
 }

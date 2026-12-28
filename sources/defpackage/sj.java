@@ -1,18 +1,7 @@
 package defpackage;
-
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class sj extends pce {
-    public final AlertDialog$Builder e;
-
-    public sj(String str, AlertDialog$Builder alertDialog$Builder) {
-        super(str, (gqd) null);
-        this.e = alertDialog$Builder;
-    }
-
+public final class sj extends wy7 {
     @Override
-    public final void onClick(View view) {
-        this.e.a.M0.run();
-        super.onClick(view);
+    public final CharSequence d(int i) {
+        return ki6.G(i, "Minutes", new Object[0]);
     }
 }

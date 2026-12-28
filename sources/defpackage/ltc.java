@@ -1,29 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-public final class ltc extends TLMethod {
-    public ArrayList<TL_account.inputSimBindDiagnosticEvent> events;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class ltc extends zsc {
+    public long channel_id;
 
     @Override
     public final String getName() {
-        return "account.reportSimBindDiagnostics";
+        return "updateChannel";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(19231714);
-        Vector.serialize(outputSerializedData, this.events);
+        outputSerializedData.writeInt32(1666927625);
+        outputSerializedData.writeInt64(this.channel_id);
     }
 }

@@ -1,17 +1,14 @@
 package defpackage;
-public final class zgg implements t68 {
-    public static final zgg a = new Object();
+public abstract class zgg {
+    public static final Class a;
 
     static {
-        ayb.w(ayb.o(ijf.class, new hif(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
+        } catch (ClassNotFoundException unused) {
+            cls = null;
         }
-        throw new ClassCastException();
+        a = cls;
     }
 }

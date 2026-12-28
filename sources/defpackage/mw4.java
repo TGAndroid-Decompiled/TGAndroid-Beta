@@ -1,49 +1,31 @@
 package defpackage;
-
-import android.util.Base64;
-import java.util.List;
-public final class mw4 {
-    public final String a;
+public enum mw4 {
+    UNKNOWN_DELAY_DURATION(0, "unknown delay"),
+    INPUT_HANDLING_DURATION(1, "input"),
+    ANIMATION_DURATION(2, "animation"),
+    LAYOUT_MEASURE_DURATION(3, "layout"),
+    DRAW_DURATION(4, "draw"),
+    SYNC_DURATION(5, "sync"),
+    COMMAND_ISSUE_DURATION(6, "cmd issue"),
+    SWAP_BUFFERS_DURATION(7, "swap buffers"),
+    EF96(31, "GPU_DURATION", "gpu"),
+    TOTAL_DURATION(8, "total");
+    
+    public final byte a;
     public final String b;
-    public final String c;
-    public final List d;
-    public final String e;
+    public final byte c;
+    public long d;
+    public double e;
 
-    public mw4(String str, String str2, String str3, List list) {
-        str.getClass();
-        this.a = str;
-        str2.getClass();
+    mw4(int i, String str, String str2) {
+        this.d = Long.MIN_VALUE;
+        this.e = 0.0d;
+        this.a = r4;
         this.b = str2;
-        this.c = str3;
-        list.getClass();
-        this.d = list;
-        this.e = w50.j(str, "-", str2, "-", str3);
+        this.c = i;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FontRequest {mProviderAuthority: ");
-        sb.append(this.a);
-        sb.append(", mProviderPackage: ");
-        sb.append(this.b);
-        sb.append(", mQuery: ");
-        StringBuilder sb2 = new StringBuilder(w50.k(sb, this.c, ", mCertificates:"));
-        int i = 0;
-        while (true) {
-            List list = this.d;
-            if (i < list.size()) {
-                sb2.append(" [");
-                List list2 = (List) list.get(i);
-                for (int i2 = 0; i2 < list2.size(); i2++) {
-                    sb2.append(" \"");
-                    sb2.append(Base64.encodeToString((byte[]) list2.get(i2), 0));
-                    sb2.append("\"");
-                }
-                sb2.append(" ]");
-                i++;
-            } else {
-                sb2.append("}mCertificatesArray: 0");
-                return sb2.toString();
-            }
-        }
+    mw4(int i, String str) {
+        this(24, r7, str);
     }
 }

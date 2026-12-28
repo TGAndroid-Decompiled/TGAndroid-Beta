@@ -1,108 +1,73 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-public final class tk1 implements krd {
-    public final uk1 a;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
+public final class tk1 extends lff {
+    public final Activity a;
+    public final int b;
+    public final int c;
+    public final wie d;
+    public final ArrayList e = new ArrayList();
+    public final uk1 f;
 
-    public tk1(uk1 uk1Var) {
-        this.a = uk1Var;
+    public tk1(uk1 uk1Var, Activity activity, int i, long j, int i2, wie wieVar) {
+        this.f = uk1Var;
+        this.a = activity;
+        this.b = i;
+        this.c = i2;
+        this.d = wieVar;
+        i();
     }
 
     @Override
-    public final boolean a() {
-        return this.a.N;
+    public final void b(View view, int i, int i2) {
+        this.f.b.L(view);
     }
 
     @Override
-    public final ColorFilter b() {
-        return ord.p3;
+    public final View d(int i) {
+        return new sk1(this.f, this.a, i, this.b, this.c, new xe(this, i, (byte) 14), this.d);
     }
 
     @Override
-    public final Paint c(String str) {
-        if (str.equals("paintDivider")) {
-            return this.a.C0;
-        }
-        return ord.W0(str);
+    public final int e() {
+        return this.e.size();
     }
 
     @Override
-    public final era d() {
-        return ord.X;
-    }
-
-    @Override
-    public final boolean e() {
-        return pxa.B0;
-    }
-
-    @Override
-    public final int f(int i) {
-        return h(i);
-    }
-
-    @Override
-    public final boolean g() {
-        return false;
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        uk1 uk1Var = this.a;
-        Drawable drawable = uk1Var.B0;
-        Drawable drawable2 = uk1Var.A0;
-        if (str.equals("drawableMsgIn")) {
-            return uk1Var.w0;
-        }
-        if (str.equals("drawableMsgInSelected")) {
-            return uk1Var.x0;
-        }
-        if (str.equals("drawableMsgOut")) {
-            return uk1Var.y0;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            return uk1Var.z0;
-        }
-        if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(h(ord.wb), PorterDuff.Mode.MULTIPLY);
-            return drawable2;
-        } else if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(h(ord.wb), PorterDuff.Mode.MULTIPLY);
-            return drawable;
-        } else {
-            krd krdVar = uk1Var.u0;
-            if (krdVar != null) {
-                return krdVar.getDrawable(str);
+    public final CharSequence g(int i) {
+        int h = h(i);
+        if (h != 0) {
+            if (h != 1) {
+                return "";
             }
-            return ord.R0(str);
+            return ki6.M0(2131747986, null);
         }
+        return ki6.M0(2131747987, null);
     }
 
     @Override
     public final int h(int i) {
-        uk1 uk1Var = this.a;
-        SparseIntArray sparseIntArray = uk1Var.v0;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
+        if (i >= 0) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                return ((d3f) arrayList.get(i)).A;
+            }
+            return 1;
         }
-        krd krdVar = uk1Var.u0;
-        if (krdVar != null) {
-            return krdVar.h(i);
-        }
-        return ord.v0(null, i, false);
+        return 1;
     }
 
-    @Override
-    public final int j(int i) {
-        return h(i);
-    }
-
-    @Override
-    public final void i(int i, int i2) {
+    public final void i() {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        uk1 uk1Var = this.f;
+        if (!uk1Var.r.isEmpty()) {
+            arrayList.add(d3f.F(1));
+        }
+        if (!uk1Var.s.isEmpty()) {
+            arrayList.add(d3f.F(0));
+        }
     }
 }

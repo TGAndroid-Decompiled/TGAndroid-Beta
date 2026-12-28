@@ -1,44 +1,240 @@
 package defpackage;
-public final class i59 {
-    public static final h59 Companion = new Object();
-    public final int a;
-    public final String b;
 
-    public i59(int i, int i2, String str) {
-        if (3 == (i & 3)) {
-            this.a = i2;
-            this.b = str;
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+public final class i59 implements nz7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final kf4 f = new kf4("key", h50.o(h50.n(e59.class, new hz(1))));
+    public static final kf4 g = new kf4("value", h50.o(h50.n(e59.class, new hz(2))));
+    public static final o36 h = new o36((byte) 1);
+    public OutputStream a;
+    public final HashMap b;
+    public final HashMap c;
+    public final k59 d = new k59(this, (byte) 0);
+
+    public i59(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
+    }
+
+    public static int k(kf4 kf4Var) {
+        e59 e59Var = (e59) kf4Var.b(e59.class);
+        if (e59Var != null) {
+            return e59Var.tag();
+        }
+        throw new RuntimeException("Field has no @Protobuf config");
+    }
+
+    @Override
+    public final nz7 a(kf4 kf4Var, Object obj) {
+        i(kf4Var, obj, true);
+        return this;
+    }
+
+    public final void b(kf4 kf4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
             return;
         }
-        e4h.a(i, 3, g59.a.d());
-        throw null;
+        l((k(kf4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void c(kf4 kf4Var, int i, boolean z) {
+        if (!z || i != 0) {
+            e59 e59Var = (e59) kf4Var.b(e59.class);
+            if (e59Var != null) {
+                int ordinal = e59Var.intEncoding().ordinal();
+                if (ordinal != 0) {
+                    if (ordinal != 1) {
+                        if (ordinal != 2) {
+                            return;
+                        }
+                        l((e59Var.tag() << 3) | 5);
+                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+                        return;
+                    }
+                    l(e59Var.tag() << 3);
+                    l((i << 1) ^ (i >> 31));
+                    return;
+                }
+                l(e59Var.tag() << 3);
+                l(i);
+                return;
+            }
+            throw new RuntimeException("Field has no @Protobuf config");
         }
-        if (!(obj instanceof i59)) {
-            return false;
+    }
+
+    @Override
+    public final nz7 d(kf4 kf4Var, boolean z) {
+        c(kf4Var, z ? 1 : 0, true);
+        return this;
+    }
+
+    @Override
+    public final nz7 e(kf4 kf4Var, int i) {
+        c(kf4Var, i, true);
+        return this;
+    }
+
+    @Override
+    public final nz7 f(kf4 kf4Var, double d) {
+        b(kf4Var, d, true);
+        return this;
+    }
+
+    @Override
+    public final nz7 g(kf4 kf4Var, long j) {
+        h(kf4Var, j, true);
+        return this;
+    }
+
+    public final void h(kf4 kf4Var, long j, boolean z) {
+        if (!z || j != 0) {
+            e59 e59Var = (e59) kf4Var.b(e59.class);
+            if (e59Var != null) {
+                int ordinal = e59Var.intEncoding().ordinal();
+                if (ordinal != 0) {
+                    if (ordinal != 1) {
+                        if (ordinal != 2) {
+                            return;
+                        }
+                        l((e59Var.tag() << 3) | 1);
+                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+                        return;
+                    }
+                    l(e59Var.tag() << 3);
+                    m((j << 1) ^ (j >> 63));
+                    return;
+                }
+                l(e59Var.tag() << 3);
+                m(j);
+                return;
+            }
+            throw new RuntimeException("Field has no @Protobuf config");
         }
-        i59 i59Var = (i59) obj;
-        if (this.a == i59Var.a && i46.a(this.b, i59Var.b)) {
-            return true;
+    }
+
+    public final void i(kf4 kf4Var, Object obj, boolean z) {
+        if (obj != null) {
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (!z || charSequence.length() != 0) {
+                    l((k(kf4Var) << 3) | 2);
+                    byte[] bytes = charSequence.toString().getBytes(e);
+                    l(bytes.length);
+                    this.a.write(bytes);
+                }
+            } else if (obj instanceof Collection) {
+                for (Object obj2 : (Collection) obj) {
+                    i(kf4Var, obj2, false);
+                }
+            } else if (obj instanceof Map) {
+                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                    j(h, kf4Var, entry, false);
+                }
+            } else if (obj instanceof Double) {
+                b(kf4Var, ((Double) obj).doubleValue(), z);
+            } else if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (!z || floatValue != 0.0f) {
+                    l((k(kf4Var) << 3) | 5);
+                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
+                }
+            } else if (obj instanceof Number) {
+                h(kf4Var, ((Number) obj).longValue(), z);
+            } else if (obj instanceof Boolean) {
+                c(kf4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+            } else if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
+                    return;
+                }
+                l((k(kf4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+            } else {
+                mz7 mz7Var = (mz7) this.b.get(obj.getClass());
+                if (mz7Var != null) {
+                    j(mz7Var, kf4Var, obj, z);
+                    return;
+                }
+                m8f m8fVar = (m8f) this.c.get(obj.getClass());
+                if (m8fVar != null) {
+                    k59 k59Var = this.d;
+                    k59Var.b = false;
+                    k59Var.d = kf4Var;
+                    k59Var.c = z;
+                    m8fVar.a(obj, k59Var);
+                } else if (obj instanceof c59) {
+                    c(kf4Var, ((c59) obj).a(), true);
+                } else if (obj instanceof Enum) {
+                    c(kf4Var, ((Enum) obj).ordinal(), true);
+                } else {
+                    j(cfg.a, kf4Var, obj, z);
+                }
+            }
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a * 31);
+    public final void j(mz7 mz7Var, kf4 kf4Var, Object obj, boolean z) {
+        m96 m96Var = new m96((byte) 0);
+        m96Var.b = 0L;
+        try {
+            OutputStream outputStream = this.a;
+            this.a = m96Var;
+            mz7Var.a(obj, this);
+            this.a = outputStream;
+            long j = m96Var.b;
+            m96Var.close();
+            if (z && j == 0) {
+                return;
+            }
+            l((k(kf4Var) << 3) | 2);
+            m(j);
+            mz7Var.a(obj, this);
+        } catch (Throwable th) {
+            try {
+                m96Var.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
     }
 
-    public final String toString() {
-        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    public final void l(int i) {
+        while (true) {
+            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
+            OutputStream outputStream = this.a;
+            if (i2 != 0) {
+                outputStream.write((i & 127) | 128);
+                i >>>= 7;
+            } else {
+                outputStream.write(i & 127);
+                return;
+            }
+        }
     }
 
-    public i59(int i, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
+    public final void m(long j) {
+        while (true) {
+            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
+            OutputStream outputStream = this.a;
+            if (i != 0) {
+                outputStream.write((((int) j) & 127) | 128);
+                j >>>= 7;
+            } else {
+                outputStream.write(((int) j) & 127);
+                return;
+            }
+        }
     }
 }

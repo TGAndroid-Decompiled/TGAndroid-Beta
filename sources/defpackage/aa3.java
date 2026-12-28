@@ -1,54 +1,49 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.EditText;
-public final class aa3 implements Runnable {
+import java.io.File;
+public final class aa3 extends dob implements kx4 {
     public final byte a;
-    public final da3 b;
+    public byte b;
+    public Object c;
+    public Object d;
+    public final Object e;
 
-    public aa3(da3 da3Var, byte b) {
+    public aa3(Object obj, uy2 uy2Var, byte b) {
+        super(2, uy2Var);
         this.a = b;
-        this.b = da3Var;
+        this.e = obj;
     }
 
     @Override
-    public final void run() {
-        View view;
+    public final uy2 create(Object obj, uy2 uy2Var) {
         byte b = this.a;
-        da3 da3Var = this.b;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                if (da3Var.b == null && (view = da3Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        da3Var.b = (EditText) findFocus;
-                    }
-                }
-                EditText editText = da3Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || da3Var.e) {
-                        try {
-                            da3Var.performHapticFeedback(3, 2);
-                            da3Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        da3Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        da3Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (da3Var.f) {
-                            da3Var.postDelayed(da3Var.h, 50L);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+                aa3 aa3Var = new aa3((oa3) obj2, uy2Var, (byte) 0);
+                aa3Var.c = obj;
+                return aa3Var;
             default:
-                da3Var.n = false;
-                da3Var.f = true;
-                da3Var.h.run();
-                return;
+                aa3 aa3Var2 = new aa3((File) obj2, uy2Var, (byte) 1);
+                aa3Var2.c = obj;
+                return aa3Var2;
         }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        j4f j4fVar = j4f.a;
+        switch (b) {
+            case 0:
+                return ((aa3) create((fr4) obj, (uy2) obj2)).invokeSuspend(j4fVar);
+            default:
+                return ((aa3) create((ex8) obj, (uy2) obj2)).invokeSuspend(j4fVar);
+        }
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aa3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

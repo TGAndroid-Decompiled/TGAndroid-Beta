@@ -2,25 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class lrc extends TLMethod {
-    public TLRPC.InputUser bot_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class lrc extends TLObject {
+    public static final int a = 0;
+    public int invitations;
+    public long user_id;
 
     @Override
     public final String getName() {
-        return "account.confirmBotConnection";
+        return "statsGroupTopInviter";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.invitations = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1743593320);
-        this.bot_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1398765469);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.invitations);
     }
 }

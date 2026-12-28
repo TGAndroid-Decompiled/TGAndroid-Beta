@@ -1,55 +1,88 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class aif extends c4 {
-    public static final Parcelable.Creator<aif> CREATOR = new zgf((byte) 12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.transition.TransitionSet;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class aif extends LinearLayout {
+    public HashMap a;
+    public ArrayList b;
+    public ArrayList c;
+    public TransitionSet d;
+    public boolean e;
+    public boolean f;
+    public Runnable h;
+    public jgf n;
+    public TextPaint r;
 
-    public aif(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof aif) {
-            aif aifVar = (aif) obj;
-            if (this.a == aifVar.a && this.b == aifVar.b && this.c == aifVar.c && this.d == aifVar.d) {
-                return true;
+    public final void a(int i, String str, String str2) {
+        HashMap hashMap = this.a;
+        if (hashMap.get(str2) != null) {
+            return;
+        }
+        zhf zhfVar = new zhf(getContext(), this.n, i);
+        zhfVar.a = str2;
+        int M = nm.q.x - nm.M(120.0f);
+        TextView textView = zhfVar.c;
+        StaticLayout c = t8b.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
+        if (c != null) {
+            M = 0;
+            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
+                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
             }
         }
-        return false;
+        textView.setMaxWidth(M);
+        textView.setText(str);
+        zhfVar.b.setImageResource(i);
+        hashMap.put(str2, zhfVar);
+        if (this.e) {
+            this.b.add(zhfVar);
+            return;
+        }
+        this.f = true;
+        addView(zhfVar, nqh.t(-2, -2, 1, 4, 0, 0, 4));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+    public final CharSequence b(String str) {
+        if (str == null) {
+            return "";
+        }
+        return TextUtils.ellipsize(str, this.r, nm.M(300.0f), TextUtils.TruncateAt.END);
     }
 
-    public final String toString() {
-        StringBuilder p = sw2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        p.append(this.d);
-        p.append(" system time ms: ");
-        p.append(this.c);
-        return p.toString();
+    public final void c(String str) {
+        zhf zhfVar = (zhf) this.a.remove(str);
+        this.n.m.remove(zhfVar);
+        if (zhfVar != null) {
+            if (this.e) {
+                if (!this.b.remove(zhfVar)) {
+                    this.c.add(zhfVar);
+                    return;
+                }
+                return;
+            }
+            this.f = true;
+            removeView(zhfVar);
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        g6h.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        g6h.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        g6h.s(parcel, r);
+    public int getChildsHight() {
+        int i;
+        int childCount = getChildCount();
+        if (childCount > 0) {
+            i = nm.M(16.0f);
+        } else {
+            i = 0;
+        }
+        return g59.x(32.0f, childCount, i);
+    }
+
+    public void setOnViewsUpdated(Runnable runnable) {
+        this.h = runnable;
     }
 }

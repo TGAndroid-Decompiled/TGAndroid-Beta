@@ -1,310 +1,363 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.drawable.ColorDrawable;
-import android.os.Build;
-import android.util.LongSparseArray;
-import android.widget.FrameLayout;
-import j$.util.Comparator$CC;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class dl9 extends FrameLayout {
-    public bl9 H;
-    public cl9 I;
-    public cl9 J;
-    public al9 K;
-    public final ArrayList L;
-    public final ArrayList M;
-    public rg7 N;
-    public final krd O;
-    public int a;
-    public final int b;
-    public final vh7 c;
-    public final TLRPC.Reaction d;
-    public final vk9 e;
-    public final wk9 f;
-    public final yk9 h;
-    public final ArrayList n;
-    public final LongSparseArray r;
+import org.telegram.tgnet.tl.TL_stars;
+public final class dl9 implements g5b {
+    public static final jo4[] F = new jo4[4];
+    public static final boolean[] G = new boolean[4];
+    public boolean A;
+    public int B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public final int a;
+    public final ArrayList b;
+    public String c;
+    public final d8f d;
+    public final ArrayList e;
+    public int f;
+    public int g;
+    public final ArrayList h;
+    public final ArrayList i;
+    public final ArrayList j;
+    public long k;
+    public final HashSet l;
+    public final HashSet m;
+    public final HashSet n;
+    public final HashMap o;
+    public final HashMap p;
+    public final HashMap q;
+    public cl9 r;
     public String s;
-    public boolean w;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public int w;
     public boolean x;
     public boolean y;
+    public boolean z;
 
-    public dl9(Context context, krd krdVar, int i, vh7 vh7Var, TLRPC.ReactionCount reactionCount, boolean z) {
-        super(context);
-        TLRPC.Reaction reaction;
-        int i2;
-        int i3;
-        this.n = new ArrayList();
-        this.r = new LongSparseArray();
-        this.y = true;
+    public dl9(int i, long j, d8f d8fVar) {
         ArrayList arrayList = new ArrayList();
-        this.L = arrayList;
-        this.M = new ArrayList();
-        this.b = i;
-        this.c = vh7Var;
-        if (reactionCount == null) {
-            reaction = null;
-        } else {
-            reaction = reactionCount.reaction;
+        this.b = arrayList;
+        this.e = new ArrayList();
+        this.h = new ArrayList();
+        this.i = new ArrayList();
+        this.j = new ArrayList();
+        this.l = new HashSet();
+        this.m = new HashSet();
+        this.n = new HashSet();
+        this.o = new HashMap();
+        this.p = new HashMap();
+        this.q = new HashMap();
+        this.r = cl9.b;
+        this.A = false;
+        this.B = -1;
+        this.a = i;
+        arrayList.add(Long.valueOf(j));
+        this.d = d8fVar;
+        j();
+        for (int size = ol9.V.size() - 1; size >= 0; size--) {
+            ArrayList arrayList2 = ol9.V;
+            if (((WeakReference) arrayList2.get(size)).get() == null) {
+                arrayList2.remove(size);
+            }
         }
-        this.d = reaction;
-        this.O = krdVar;
-        if (reactionCount == null) {
-            i2 = 6;
-        } else {
-            i2 = reactionCount.count;
-        }
-        this.a = i2;
-        vk9 vk9Var = new vk9(this, context, krdVar);
-        this.e = vk9Var;
-        xh6 xh6Var = new xh6();
-        vk9Var.setLayoutManager(xh6Var);
-        if (Build.VERSION.SDK_INT >= 29) {
-            vk9Var.setVerticalScrollbarThumbDrawable(new ColorDrawable(ord.v0(null, ord.c6, false)));
-        }
-        wk9 wk9Var = new wk9(this, i, context, krdVar, z);
-        this.f = wk9Var;
-        vk9Var.setAdapter(wk9Var);
-        vk9Var.setOnItemClickListener(new ig9(this, (byte) 1));
-        vk9Var.setOnItemLongClickListener(new ui9(this, (byte) 2));
-        vk9Var.l(new xk9(this, xh6Var));
-        vk9Var.setVerticalScrollBarEnabled(true);
-        vk9Var.setAlpha(0.0f);
-        addView(vk9Var, tzg.c(-1.0f, -1));
-        yk9 yk9Var = new yk9(this, context, krdVar);
-        this.h = yk9Var;
-        yk9Var.e(ord.A8, ord.c6, -1);
-        yk9Var.setIsSingleCell(true);
-        yk9Var.setItemsCount(this.a);
-        addView(yk9Var, tzg.c(-1.0f, -1));
-        if (reaction != null && (reaction instanceof TLRPC.TL_reactionCustomEmoji) && !kq7.w1(i).T3()) {
-            arrayList.clear();
-            arrayList.add(jm9.d(reaction));
-            e();
-        }
-        if (arrayList.isEmpty()) {
-            i3 = 16;
-        } else {
-            i3 = 23;
-        }
-        yk9Var.setViewType(i3);
+        ol9.V.add(new WeakReference(this));
     }
 
-    public int getLoadCount() {
-        if (this.d == null) {
-            return 100;
-        }
-        return 50;
+    @Override
+    public final void a() {
+        q(false);
     }
 
-    public final void b(TLObject tLObject) {
+    @Override
+    public final int b(int i) {
+        return -1;
+    }
+
+    @Override
+    public final int c() {
+        return this.f;
+    }
+
+    @Override
+    public final int e() {
+        return this.e.size();
+    }
+
+    public final boolean f() {
+        if (!this.y && !n() && gj7.w1(this.a).r4.s.f && gj7.w1(this.a).r4.C0.f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean g() {
+        return !"hidden".equals(ss.c(gj7.w1(this.a).r4.u));
+    }
+
+    @Override
+    public final Object get(int i) {
+        return this.e.get(i);
+    }
+
+    public final boolean h() {
+        return !"hidden".equals(ss.c(gj7.w1(this.a).r4.v));
+    }
+
+    public final void i() {
+        this.C++;
+        if (this.B >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.B, true);
+            this.B = -1;
+        }
+        this.z = false;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        return this.e.indexOf(obj);
+    }
+
+    public final void j() {
+        boolean z;
+        ss ssVar = gj7.w1(this.a).r4;
+        this.t = "default".equals(ss.c(ssVar.u));
+        if ("default".equals(ss.c(ssVar.v)) && h()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.u = z;
+        boolean f = f();
+        this.v = f;
+        if (!this.t && !this.u && !f) {
+            this.t = g();
+            this.u = h();
+        }
+    }
+
+    public final boolean k(long j) {
+        return this.b.contains(Long.valueOf(j));
+    }
+
+    public final void l(ArrayList arrayList, boolean z) {
+        int i = 0;
+        if (z) {
+            HashSet hashSet = this.l;
+            if (!hashSet.isEmpty()) {
+                ArrayList arrayList2 = this.h;
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    tpc tpcVar = (tpc) obj;
+                    if (!hashSet.contains(Long.valueOf(tpcVar.document.id))) {
+                        ?? tLObject = new TLObject();
+                        tLObject.document_id = tpcVar.document.id;
+                        arrayList.add(tLObject);
+                    }
+                }
+            }
+        }
+        HashSet hashSet2 = this.m;
+        if (!hashSet2.isEmpty()) {
+            ArrayList arrayList3 = this.i;
+            int size2 = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList3.get(i3);
+                i3++;
+                rpc rpcVar = (rpc) obj2;
+                if (!hashSet2.contains(Integer.valueOf(rpcVar.backdrop_id))) {
+                    ?? tLObject2 = new TLObject();
+                    tLObject2.backdrop_id = rpcVar.backdrop_id;
+                    arrayList.add(tLObject2);
+                }
+            }
+        }
+        HashSet hashSet3 = this.n;
+        if (!hashSet3.isEmpty()) {
+            ArrayList arrayList4 = this.j;
+            int size3 = arrayList4.size();
+            while (i < size3) {
+                Object obj3 = arrayList4.get(i);
+                i++;
+                xpc xpcVar = (xpc) obj3;
+                if (!hashSet3.contains(Long.valueOf(xpcVar.document.id))) {
+                    ?? tLObject3 = new TLObject();
+                    tLObject3.document_id = xpcVar.document.id;
+                    arrayList.add(tLObject3);
+                }
+            }
+        }
+    }
+
+    public final boolean m() {
+        if (this.b.size() != 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean n() {
+        if (!m() && TextUtils.isEmpty(this.c) && this.r != cl9.c) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean o() {
+        if (this.t) {
+            if (!this.u || !h()) {
+                if (!this.v || !f()) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void p() {
+        if (n()) {
+            if (!this.t || !g()) {
+                if (!this.u || !h()) {
+                    this.t = g();
+                    this.u = h();
+                }
+            }
+        }
+    }
+
+    public final void q(boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dl9.q(boolean):void");
+    }
+
+    public final void r() {
+        boolean z = this.D;
+        this.E = z;
+        if (!z) {
+            i();
+            this.s = null;
+            this.e.clear();
+            q(true);
+            d8f d8fVar = this.d;
+            if (d8fVar != null) {
+                d8fVar.a(Boolean.TRUE);
+            }
+        }
+    }
+
+    public final void s(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
         ArrayList arrayList;
-        if (tLObject instanceof TLRPC.TL_messages_messageReactionsList) {
-            TLRPC.TL_messages_messageReactionsList tL_messages_messageReactionsList = (TLRPC.TL_messages_messageReactionsList) tLObject;
-            int i = this.b;
-            kq7.w1(i).q4(tL_messages_messageReactionsList.users, false);
-            kq7.w1(i).j4(tL_messages_messageReactionsList.chats, false);
-            HashSet hashSet = new HashSet();
-            int i2 = 0;
+        String str;
+        if (tL_starGiftUnique != null) {
+            int i = 0;
             while (true) {
-                int size = tL_messages_messageReactionsList.reactions.size();
-                arrayList = this.n;
-                if (i2 >= size) {
-                    break;
-                }
-                arrayList.add(tL_messages_messageReactionsList.reactions.get(i2));
-                long F1 = vh7.F1(tL_messages_messageReactionsList.reactions.get(i2).peer_id);
-                LongSparseArray longSparseArray = this.r;
-                ArrayList arrayList2 = (ArrayList) longSparseArray.get(F1);
-                if (arrayList2 == null) {
-                    arrayList2 = new ArrayList();
-                }
-                int i3 = 0;
-                while (i3 < arrayList2.size()) {
-                    if (((TLRPC.MessagePeerReaction) arrayList2.get(i3)).reaction == null) {
-                        arrayList2.remove(i3);
-                        i3--;
+                arrayList = this.e;
+                if (i < arrayList.size()) {
+                    TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList.get(i);
+                    if (tL_starGiftUnique2 == tL_starGiftUnique || ((str = tL_starGiftUnique2.slug) != null && str.equals(tL_starGiftUnique.slug))) {
+                        break;
                     }
-                    i3++;
+                    i++;
+                } else {
+                    return;
                 }
-                jm9 d = jm9.d(tL_messages_messageReactionsList.reactions.get(i2).reaction);
-                if (d.g != 0) {
-                    hashSet.add(d);
-                }
-                arrayList2.add(tL_messages_messageReactionsList.reactions.get(i2));
-                longSparseArray.put(F1, arrayList2);
-                i2++;
             }
-            if (this.d == null) {
-                ArrayList arrayList3 = this.L;
-                arrayList3.clear();
-                arrayList3.addAll(hashSet);
-                e();
+            arrayList.remove(i);
+            int i2 = this.f;
+            if (i2 > 0) {
+                this.f = i2 - 1;
             }
-            Collections.sort(arrayList, Comparator$CC.comparingInt(new ho((byte) 12)));
-            this.f.f();
-            if (!this.x) {
-                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-                duration.setInterpolator(d93.f);
-                duration.addUpdateListener(new d79(this, (byte) 10));
-                duration.addListener(new e59(this, (byte) 6));
-                duration.start();
-                f();
-                this.x = true;
+            d8f d8fVar = this.d;
+            if (d8fVar != null) {
+                d8fVar.a(Boolean.FALSE);
             }
-            String str = tL_messages_messageReactionsList.next_offset;
-            this.s = str;
-            if (str == null) {
-                this.y = false;
-            }
-            this.w = false;
+        }
+    }
+
+    public final void t(ArrayList arrayList) {
+        ArrayList arrayList2 = this.b;
+        if (arrayList.equals(arrayList2)) {
             return;
         }
-        this.w = false;
+        arrayList2.clear();
+        arrayList2.addAll(arrayList);
+        this.h.clear();
+        this.i.clear();
+        this.j.clear();
+        this.l.clear();
+        this.m.clear();
+        this.n.clear();
+        this.k = 0L;
+        p();
+        r();
     }
 
-    public final void c() {
-        this.w = true;
-        int i = this.b;
-        kq7 w1 = kq7.w1(i);
-        ?? tLMethod = new TLMethod();
-        vh7 vh7Var = this.c;
-        tLMethod.peer = w1.n1(vh7.E0(vh7Var.k));
-        tLMethod.id = vh7Var.i1();
-        tLMethod.limit = getLoadCount();
-        tLMethod.reaction = this.d;
-        tLMethod.offset = this.s;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new lk5(this, (byte) 24), 64);
+    public final void u(boolean z, boolean z2, boolean z3) {
+        boolean z4;
+        boolean z5 = false;
+        if (z && g()) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        if (z2 && h()) {
+            z5 = true;
+        }
+        if (z4 || z5 || (z3 && f())) {
+            if (!f()) {
+                z3 = this.v;
+            }
+            if (this.t == z4 && this.u == z5 && this.v == z3) {
+                return;
+            }
+            this.t = z4;
+            this.u = z5;
+            this.v = z3;
+            r();
+        }
     }
 
-    public final void d(List list) {
-        ArrayList arrayList = this.n;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                qk9 qk9Var = (qk9) it.next();
-                TLObject tLObject = qk9Var.a;
-                if (qk9Var.c > 0) {
-                    int i = 0;
-                    while (true) {
-                        if (i < arrayList.size()) {
-                            TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) arrayList.get(i);
-                            if (messagePeerReaction != null && messagePeerReaction.date <= 0 && vh7.F1(messagePeerReaction.peer_id) == qk9Var.b) {
-                                messagePeerReaction.date = qk9Var.c;
-                                messagePeerReaction.dateIsSeen = true;
-                                break;
-                            }
-                            i++;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            }
+    public final void v(String str) {
+        String trim;
+        String str2 = null;
+        if (str == null) {
+            trim = null;
+        } else {
+            trim = str.trim();
         }
-        ArrayList arrayList2 = new ArrayList(list.size());
-        Iterator it2 = list.iterator();
-        while (it2.hasNext()) {
-            qk9 qk9Var2 = (qk9) it2.next();
-            long j = qk9Var2.b;
-            TLObject tLObject2 = qk9Var2.a;
-            LongSparseArray longSparseArray = this.r;
-            if (((ArrayList) longSparseArray.get(j)) == null) {
-                TLRPC.TL_messagePeerReaction tL_messagePeerReaction = new TLRPC.TL_messagePeerReaction();
-                tL_messagePeerReaction.reaction = null;
-                if (tLObject2 instanceof TLRPC.User) {
-                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                    tL_messagePeerReaction.peer_id = tL_peerUser;
-                    tL_peerUser.user_id = ((TLRPC.User) tLObject2).id;
-                } else if (tLObject2 instanceof TLRPC.Chat) {
-                    TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
-                    tL_messagePeerReaction.peer_id = tL_peerChat;
-                    tL_peerChat.chat_id = ((TLRPC.Chat) tLObject2).id;
-                }
-                tL_messagePeerReaction.date = qk9Var2.c;
-                tL_messagePeerReaction.dateIsSeen = true;
-                ArrayList arrayList3 = new ArrayList();
-                arrayList3.add(tL_messagePeerReaction);
-                longSparseArray.put(vh7.F1(tL_messagePeerReaction.peer_id), arrayList3);
-                arrayList2.add(tL_messagePeerReaction);
-            }
+        if (!TextUtils.isEmpty(trim)) {
+            str2 = trim;
         }
-        arrayList.isEmpty();
-        arrayList.addAll(arrayList2);
-        Collections.sort(arrayList, Comparator$CC.comparingInt(new ho((byte) 11)));
-        this.f.f();
-        f();
-    }
-
-    public final void e() {
-        int i;
-        ArrayList arrayList = this.M;
-        arrayList.clear();
-        ArrayList arrayList2 = new ArrayList();
-        HashSet hashSet = new HashSet();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList3 = this.L;
-            int size = arrayList3.size();
-            i = this.b;
-            if (i2 >= size) {
-                break;
-            }
-            TLRPC.InputStickerSet m1 = vh7.m1(pn.e(i, ((jm9) arrayList3.get(i2)).g));
-            if (m1 != null && !hashSet.contains(Long.valueOf(m1.id))) {
-                arrayList2.add(m1);
-                hashSet.add(Long.valueOf(m1.id));
-            }
-            i2++;
-        }
-        if (kq7.w1(i).T3()) {
+        if (TextUtils.equals(this.c, str2)) {
             return;
         }
-        arrayList.addAll(arrayList2);
-        rg7 rg7Var = new rg7(this.b, 1, this.O, getContext(), arrayList2);
-        this.N = rg7Var;
-        rg7Var.O = false;
+        this.c = str2;
+        p();
+        r();
     }
 
-    public final void f() {
-        if (this.H != null) {
-            int size = this.n.size();
-            if (size == 0) {
-                size = this.a;
-            }
-            int M = an.M(size * 50);
-            rg7 rg7Var = this.N;
-            if (rg7Var != null) {
-                M = de9.v(8.0f, rg7Var.getMeasuredHeight(), M);
-            }
-            vk9 vk9Var = this.e;
-            if (vk9Var.getMeasuredHeight() != 0) {
-                M = Math.min(vk9Var.getMeasuredHeight(), M);
-            }
-            this.H.i(this, M);
+    public final void w(cl9 cl9Var) {
+        if (this.r != cl9Var) {
+            this.r = cl9Var;
+            p();
+            r();
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (!this.x && !this.w) {
-            c();
-        }
-    }
-
-    public void setPredictiveCount(int i) {
-        this.a = i;
-        this.h.setItemsCount(i);
+    public final void d() {
     }
 }

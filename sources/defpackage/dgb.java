@@ -1,76 +1,73 @@
 package defpackage;
 
-import android.content.Context;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class dgb implements qhe {
-    public final sgb a;
-    public final long b;
-    public final boolean[] c;
-    public final qhe d;
-    public final Context e;
-    public final krd f;
-    public final boolean g;
-    public final String h;
-    public final vh7 i;
-    public final TLRPC.InputInvoice j;
-    public final TLRPC.TL_payments_paymentFormStars k;
-    public final int l;
-    public final long m;
+import org.telegram.tgnet.tl.TL_stories;
+public final class dgb extends TLObject {
+    public final TL_stories.StoryItem a;
+    public int b;
 
-    public dgb(sgb sgbVar, long j, boolean[] zArr, qhe qheVar, Context context, krd krdVar, boolean z, String str, vh7 vh7Var, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars, int i, long j2) {
-        this.a = sgbVar;
-        this.b = j;
-        this.c = zArr;
-        this.d = qheVar;
-        this.e = context;
-        this.f = krdVar;
-        this.g = z;
-        this.h = str;
-        this.i = vh7Var;
-        this.j = inputInvoice;
-        this.k = tL_payments_paymentFormStars;
-        this.l = i;
-        this.m = j2;
+    public dgb(TL_stories.StoryItem storyItem) {
+        int i;
+        int i2;
+        this.b = 0;
+        this.a = storyItem;
+        boolean z = storyItem.translated;
+        this.b = z ? 1 : 0;
+        if (storyItem.detectedLng != null) {
+            i = 2;
+        } else {
+            i = 0;
+        }
+        int i3 = (z ? 1 : 0) + i;
+        this.b = i3;
+        if (storyItem.translatedText != null) {
+            i2 = 4;
+        } else {
+            i2 = 0;
+        }
+        int i4 = i3 + i2;
+        this.b = i4;
+        this.b = i4 + (storyItem.translatedLng != null ? 8 : 0);
     }
 
     @Override
-    public final void a(Object obj) {
-        qhe qheVar = (qhe) obj;
-        sgb sgbVar = this.a;
-        long j = sgbVar.f.amount;
-        long j2 = this.b;
-        int i = (j > j2 ? 1 : (j == j2 ? 0 : -1));
-        boolean[] zArr = this.c;
-        qhe qheVar2 = this.d;
-        vh7 vh7Var = this.i;
-        TLRPC.InputInvoice inputInvoice = this.j;
-        TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars = this.k;
-        int i2 = this.l;
-        if (i < 0) {
-            boolean p5 = kq7.w1(sgbVar.a).p5();
-            Context context = this.e;
-            krd krdVar = this.f;
-            int i3 = 0;
-            if (!p5) {
-                if (qheVar != null) {
-                    qheVar.a(Boolean.FALSE);
-                }
-                if (!zArr[0] && qheVar2 != null) {
-                    qheVar2.a("cancelled");
-                    zArr[0] = true;
-                }
-                sgb.d0(context, krdVar);
-                return;
-            }
-            boolean[] zArr2 = {false};
-            if (this.g) {
-                i3 = 9;
-            }
-            lib libVar = new lib(context, krdVar, j2, i3, this.h, new z02(sgbVar, zArr2, vh7Var, inputInvoice, tL_payments_paymentFormStars, zArr, i2, qheVar2, qheVar), this.m);
-            libVar.setOnDismissListener(new dx0(sgbVar, qheVar, zArr2, zArr, qheVar2, (byte) 3));
-            libVar.show();
-            return;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2 = true;
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        if ((readInt32 & 1) == 0) {
+            z2 = false;
         }
-        sgbVar.Y(vh7Var, inputInvoice, tL_payments_paymentFormStars, new bfb(sgbVar, i2, qheVar, zArr, qheVar2));
+        TL_stories.StoryItem storyItem = this.a;
+        storyItem.translated = z2;
+        if ((readInt32 & 2) != 0) {
+            storyItem.detectedLng = inputSerializedData.readString(z);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.b & 8) != 0) {
+            storyItem.translatedLng = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        outputSerializedData.writeInt32(this.b);
+        int i = this.b & 2;
+        TL_stories.StoryItem storyItem = this.a;
+        if (i != 0) {
+            outputSerializedData.writeString(storyItem.detectedLng);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(storyItem.translatedLng);
+        }
     }
 }

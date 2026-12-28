@@ -1,64 +1,89 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class tq3 extends wde {
-    public final int T;
-    public final int U;
-    public final ArrayList V;
-    public final ArrayList W;
-    public final ArrayList X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a0;
-    public final ArrayList b0;
-    public boolean c0;
-    public boolean d0;
-    public boolean e0;
-    public int f0;
-    public int g0;
-    public String h0;
-    public final bg3 i0;
+import android.content.SharedPreferences;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+public final class tq3 implements Runnable {
+    public final byte a;
+    public final File b;
 
-    public tq3(oo9 oo9Var, Activity activity, int i, int i2) {
-        super(oo9Var, activity, i, 0, false, null, null);
-        this.V = new ArrayList();
-        this.W = new ArrayList();
-        this.X = new ArrayList();
-        this.Y = new ArrayList();
-        this.b0 = new ArrayList();
-        ffa ffaVar = (ffa) this;
-        this.i0 = new bg3(ffaVar, (byte) 16);
-        this.w = new hc2(ffaVar, (byte) 20);
-        this.T = i;
-        this.U = i2;
-        O(false);
+    public tq3(File file, byte b) {
+        this.a = b;
+        this.b = file;
     }
 
-    public final void W(boolean r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tq3.W(boolean):void");
-    }
-
-    public final void X() {
-        ArrayList arrayList = new ArrayList();
-        int i = this.T;
-        ArrayList arrayList2 = kq7.w1(i).y;
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            TLRPC.Chat O0 = kq7.w1(i).O0(Long.valueOf(-((TLRPC.Dialog) obj).id));
-            if (O0 != null && yg2.V(O0) && yg2.t0(O0) && !yg2.r0(O0)) {
-                arrayList.add(O0);
-                if (arrayList.size() >= 100) {
-                    break;
+    @Override
+    public final void run() {
+        int c;
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 0:
+                ExecutorService executorService = DictationLid.a;
+                SharedPreferences g1 = gj7.g1();
+                boolean z = true;
+                long[] jArr = {0};
+                try {
+                    CountDownLatch e = cr3.e();
+                    if (e != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
+                        }
+                    }
+                    xsc f = cr3.f(cr3.a(), "tinylid");
+                    if (f == null && !file.exists()) {
+                        tg4.b("Dictation: tinylid: not on the server");
+                    }
+                    if (cr3.i(f, file)) {
+                        tg4.b("Dictation: tinylid: a newer model on the server, updating");
+                    }
+                    c = cr3.c(f, file, true, new zn2(jArr, (byte) 29));
+                    if (c >= 0) {
+                        g1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    z = false;
                 }
-            }
+                if (c > 0) {
+                    DictationLid.e = true;
+                    DictationLid.g = true;
+                    try {
+                        DictationLid.a.execute(new tq3(file, (byte) 2));
+                    } catch (Throwable th2) {
+                        th = th2;
+                        try {
+                            tg4.e("Dictation: tinylid: download failed", th);
+                            break;
+                        } finally {
+                            if (!z) {
+                                DictationLid.h = false;
+                            }
+                            DictationLid.f = false;
+                            DictationLid.h();
+                            DictationAsr.g0("tinylid.bin");
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                DictationLid.g(file);
+                return;
+            case 2:
+                DictationLid.g(file);
+                DictationLid.h = false;
+                DictationLid.h();
+                return;
+            default:
+                OpusDred.lambda$loadDocument$10(file);
+                return;
         }
-        ArrayList arrayList3 = this.b0;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
     }
 }

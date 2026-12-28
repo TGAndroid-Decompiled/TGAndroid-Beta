@@ -1,117 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-public final class ek7 extends no9 {
-    public final Context c;
-    public final gk7 d;
+import org.telegram.messenger.Utilities;
+public final class ek7 implements Runnable {
+    public final int H;
+    public final boolean I;
+    public final boolean J;
+    public final xl7 a;
+    public final vne b;
+    public final wne c;
+    public final long d;
+    public final long e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final long y;
 
-    public ek7(gk7 gk7Var, Context context) {
-        this.d = gk7Var;
-        this.c = context;
+    public ek7(xl7 xl7Var, vne vneVar, wne wneVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
+        this.a = xl7Var;
+        this.b = vneVar;
+        this.c = wneVar;
+        this.d = j;
+        this.e = j2;
+        this.f = i;
+        this.h = i2;
+        this.n = i3;
+        this.r = i4;
+        this.s = i5;
+        this.w = i6;
+        this.x = i7;
+        this.y = j3;
+        this.H = i8;
+        this.I = z;
+        this.J = z2;
     }
 
     @Override
-    public final void A(pp9 pp9Var) {
-        View view = pp9Var.a;
-        if (view instanceof sw6) {
-            ((sw6) view).a();
-        }
-    }
-
-    @Override
-    public final boolean D(pp9 pp9Var) {
-        if (pp9Var.f == 0) {
-            return ((sw6) pp9Var.a).getCurrentObject() instanceof TLObject;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.U;
-    }
-
-    @Override
-    public final int d(int i) {
-        gk7 gk7Var = this.d;
-        if (gk7Var.V.contains(Integer.valueOf(i))) {
-            return 1;
-        }
-        if (i != gk7Var.L && i != gk7Var.S) {
-            if (i == gk7Var.O) {
-                return 3;
-            }
-            if (i == gk7Var.P) {
-                return 4;
-            }
-            if (i == gk7Var.R) {
-                return 5;
-            }
-            if (i == gk7Var.T) {
-                return 6;
-            }
-            if (i == gk7Var.Q) {
-                return 7;
-            }
-            return 0;
-        }
-        return 2;
-    }
-
-    @Override
-    public final void t(defpackage.pp9 r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ek7.t(pp9, int):void");
-    }
-
-    @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        View view;
-        int i2;
-        gk7 gk7Var = this.d;
-        if (i != 0) {
-            Context context = this.c;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            if (i != 6) {
-                                if (i != 7) {
-                                    view = new vn6(context, an.M(40.0f), an.M(120.0f));
-                                }
-                            } else {
-                                view = new o94(context, 16);
-                                view.setLayoutParams(new bp9(-1, 16));
-                            }
-                        } else {
-                            view = new fk7(gk7Var, context);
-                            view.setLayoutParams(new bp9(-1, -2));
-                        }
-                    }
-                    if (i == 4) {
-                        i2 = 1;
-                    } else {
-                        i2 = 2;
-                    }
-                    fi0 fi0Var = new fi0(gk7Var.getResourceProvider());
-                    gk7Var.g0 = fi0Var;
-                    view = new dk7(this, this.c, i2, fi0Var, gk7Var.getResourceProvider());
-                } else {
-                    or5 or5Var = new or5(this.c, ord.A6, 16, 11, false, gk7Var.getResourceProvider());
-                    or5Var.setHeight(43);
-                    view = or5Var;
-                }
-            } else {
-                gk7Var.getResourceProvider();
-                view = new iva(context, (de9) null);
-            }
-        } else {
-            sw6 sw6Var = new sw6(6, 2, gk7Var.getResourceProvider(), this.c, false);
-            sw6Var.setDividerColor(ord.X6);
-            view = sw6Var;
-        }
-        return new pp9(view);
+    public final void run() {
+        xl7 xl7Var = this.a;
+        vne vneVar = this.b;
+        wne wneVar = this.c;
+        long j = this.d;
+        long j2 = this.e;
+        int i = this.f;
+        int i2 = this.h;
+        int i3 = this.n;
+        int i4 = this.r;
+        int i5 = this.s;
+        int i6 = this.w;
+        int i7 = this.x;
+        long j3 = this.y;
+        int i8 = this.H;
+        boolean z = this.I;
+        boolean z2 = this.J;
+        wne.a(vneVar);
+        vne d = wne.d(wneVar, "MessagesStorage.getMessages");
+        zk7 g0 = xl7Var.g0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, wneVar);
+        wne.a(d);
+        Utilities.d.b(new yj7(wne.d(wneVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), g0, (byte) 6));
     }
 }

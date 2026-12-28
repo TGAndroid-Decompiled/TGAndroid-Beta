@@ -1,19 +1,31 @@
 package defpackage;
+public final class c67 implements nv2 {
+    public final byte a;
+    public final wq b;
+    public final eh6 c;
+    public final rz6 d;
 
-import android.net.Uri;
-import java.util.UUID;
-public final class c67 {
-    public UUID a;
-    public Uri b;
-    public boolean d;
-    public boolean f;
-    public t06 g;
-    public byte[] h;
-    public x06 c = yq9.h;
-    public boolean e = true;
+    public c67(wq wqVar, eh6 eh6Var, rz6 rz6Var, byte b) {
+        this.a = b;
+        this.b = wqVar;
+        this.c = eh6Var;
+        this.d = rz6Var;
+    }
 
-    public c67() {
-        vv4 vv4Var = t06.b;
-        this.g = tq9.e;
+    @Override
+    public final void accept(Object obj) {
+        byte b = this.a;
+        rz6 rz6Var = this.d;
+        eh6 eh6Var = this.c;
+        wq wqVar = this.b;
+        e67 e67Var = (e67) obj;
+        switch (b) {
+            case 0:
+                e67Var.u(wqVar.b, (a67) wqVar.c, eh6Var, rz6Var);
+                return;
+            default:
+                e67Var.s(wqVar.b, (a67) wqVar.c, eh6Var, rz6Var);
+                return;
+        }
     }
 }

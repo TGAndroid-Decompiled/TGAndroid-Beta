@@ -1,232 +1,302 @@
 package defpackage;
 
+import android.content.SharedPreferences;
+import android.graphics.RectF;
+import android.media.MediaMetadataRetriever;
 import android.os.Bundle;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class ss6 implements RequestDelegate {
-    public final byte a;
-    public final ys6 b;
-    public final xwc c;
-
-    public ss6(ys6 ys6Var, xwc xwcVar, byte b) {
-        this.a = b;
-        this.b = ys6Var;
-        this.c = xwcVar;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.ExecutorService;
+public abstract class ss6 {
+    public static int A(float f, int i, int i2) {
+        return (i - nm.M(f)) - i2;
     }
 
-    @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final ys6 ys6Var = this.b;
-                final xwc xwcVar = this.c;
-                an.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        byte b = r5;
-                        xwc xwcVar2 = xwcVar;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ys6 ys6Var2 = ys6Var;
-                        switch (b) {
-                            case 0:
-                                byte b2 = ys6Var2.a;
-                                n7 n7Var = ys6Var2.c;
-                                xu6 xu6Var = ys6Var2.e0;
-                                xu6Var.O1(false, true);
-                                if (tL_error2 == null) {
-                                    ys6Var2.V = false;
-                                    xu6Var.b2(false, true);
-                                    ys6Var2.q();
-                                    if (tLObject2 instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-                                        TLRPC.TL_auth_authorizationSignUpRequired tL_auth_authorizationSignUpRequired = (TLRPC.TL_auth_authorizationSignUpRequired) tLObject2;
-                                        xu6Var.v0 = tL_auth_authorizationSignUpRequired.sim_check_required;
-                                        TLRPC.TL_help_termsOfService tL_help_termsOfService = tL_auth_authorizationSignUpRequired.terms_of_service;
-                                        if (tL_help_termsOfService != null) {
-                                            xu6Var.y0 = tL_help_termsOfService;
-                                        }
-                                        Bundle bundle = new Bundle();
-                                        bundle.putString("phoneFormated", ys6Var2.K);
-                                        bundle.putString("phoneHash", ys6Var2.L);
-                                        bundle.putString("code", xwcVar2.phone_code);
-                                        xu6Var.a2(5, true, bundle, false);
-                                    } else {
-                                        xu6Var.S1((TLRPC.TL_auth_authorization) tLObject2, false);
-                                    }
-                                } else if (tL_error2.text.contains("SESSION_PASSWORD_NEEDED")) {
-                                    TLMethod<?> tLMethod = new TLMethod<>();
-                                    i = ((e) xu6Var).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ss6(ys6Var2, xwcVar2, (byte) 1), 10);
-                                    ys6Var2.q();
-                                } else {
-                                    ys6Var2.V = false;
-                                    if (b2 != 3) {
-                                        if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
-                                            xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131748821, "InvalidPhoneNumber"));
-                                        } else if (!tL_error2.text.contains("PHONE_CODE_EMPTY") && !tL_error2.text.contains("PHONE_CODE_INVALID")) {
-                                            if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
-                                                ys6Var2.c(true);
-                                                xu6Var.a2(0, true, null, true);
-                                                xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131751944, "CodeExpired"));
-                                            } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                                xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131750605, "FloodWait"));
-                                            } else {
-                                                String M0 = qo6.M0(2131745632, null);
-                                                xu6Var.P1(M0, qo6.M0(2131751028, "ErrorOccurred") + "\n" + tL_error2.text);
-                                            }
-                                        } else {
-                                            ys6Var2.r(false);
-                                            n7Var.post(new vs6(ys6Var2, (byte) 0));
-                                            return;
-                                        }
-                                        n7Var.setText("");
-                                        n7Var.requestFocus();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                if (b2 == 3) {
-                                    an.U();
-                                    an.C3(false);
-                                    return;
-                                }
-                                return;
-                            default:
-                                ys6Var2.V = false;
-                                xu6 xu6Var2 = ys6Var2.e0;
-                                xu6Var2.b2(false, true);
-                                if (tL_error2 == null) {
-                                    TL_account.Password password = (TL_account.Password) tLObject2;
-                                    if (!TwoStepVerificationActivity.j0(password, true)) {
-                                        dl.u0(xu6Var2.getParentActivity(), qo6.M0(2131743269, "UpdateAppAlert"), true);
-                                        return;
-                                    }
-                                    Bundle bundle2 = new Bundle();
-                                    SerializedData serializedData = new SerializedData(password.getObjectSize());
-                                    password.serializeToStream(serializedData);
-                                    bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
-                                    bundle2.putString("phoneFormated", ys6Var2.K);
-                                    bundle2.putString("phoneHash", ys6Var2.L);
-                                    bundle2.putString("code", xwcVar2.phone_code);
-                                    xu6Var2.a2(6, true, bundle2, false);
-                                    return;
-                                }
-                                xu6Var2.P1(qo6.M0(2131745632, null), tL_error2.text);
-                                return;
-                        }
+    public static float B(float f, float f2, float f3, float f4) {
+        return Math.min(f4, (f / f2) + f3);
+    }
+
+    public static String C(int i) {
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i == 4) {
+                        return "FAILED";
                     }
-                });
-                return;
-            default:
-                final ys6 ys6Var2 = this.b;
-                final xwc xwcVar2 = this.c;
-                an.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        byte b = r5;
-                        xwc xwcVar22 = xwcVar2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ys6 ys6Var22 = ys6Var2;
-                        switch (b) {
-                            case 0:
-                                byte b2 = ys6Var22.a;
-                                n7 n7Var = ys6Var22.c;
-                                xu6 xu6Var = ys6Var22.e0;
-                                xu6Var.O1(false, true);
-                                if (tL_error2 == null) {
-                                    ys6Var22.V = false;
-                                    xu6Var.b2(false, true);
-                                    ys6Var22.q();
-                                    if (tLObject2 instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-                                        TLRPC.TL_auth_authorizationSignUpRequired tL_auth_authorizationSignUpRequired = (TLRPC.TL_auth_authorizationSignUpRequired) tLObject2;
-                                        xu6Var.v0 = tL_auth_authorizationSignUpRequired.sim_check_required;
-                                        TLRPC.TL_help_termsOfService tL_help_termsOfService = tL_auth_authorizationSignUpRequired.terms_of_service;
-                                        if (tL_help_termsOfService != null) {
-                                            xu6Var.y0 = tL_help_termsOfService;
-                                        }
-                                        Bundle bundle = new Bundle();
-                                        bundle.putString("phoneFormated", ys6Var22.K);
-                                        bundle.putString("phoneHash", ys6Var22.L);
-                                        bundle.putString("code", xwcVar22.phone_code);
-                                        xu6Var.a2(5, true, bundle, false);
-                                    } else {
-                                        xu6Var.S1((TLRPC.TL_auth_authorization) tLObject2, false);
-                                    }
-                                } else if (tL_error2.text.contains("SESSION_PASSWORD_NEEDED")) {
-                                    TLMethod<?> tLMethod = new TLMethod<>();
-                                    i = ((e) xu6Var).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ss6(ys6Var22, xwcVar22, (byte) 1), 10);
-                                    ys6Var22.q();
-                                } else {
-                                    ys6Var22.V = false;
-                                    if (b2 != 3) {
-                                        if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
-                                            xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131748821, "InvalidPhoneNumber"));
-                                        } else if (!tL_error2.text.contains("PHONE_CODE_EMPTY") && !tL_error2.text.contains("PHONE_CODE_INVALID")) {
-                                            if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
-                                                ys6Var22.c(true);
-                                                xu6Var.a2(0, true, null, true);
-                                                xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131751944, "CodeExpired"));
-                                            } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                                xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131750605, "FloodWait"));
-                                            } else {
-                                                String M0 = qo6.M0(2131745632, null);
-                                                xu6Var.P1(M0, qo6.M0(2131751028, "ErrorOccurred") + "\n" + tL_error2.text);
-                                            }
-                                        } else {
-                                            ys6Var22.r(false);
-                                            n7Var.post(new vs6(ys6Var22, (byte) 0));
-                                            return;
-                                        }
-                                        n7Var.setText("");
-                                        n7Var.requestFocus();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                if (b2 == 3) {
-                                    an.U();
-                                    an.C3(false);
-                                    return;
-                                }
-                                return;
-                            default:
-                                ys6Var22.V = false;
-                                xu6 xu6Var2 = ys6Var22.e0;
-                                xu6Var2.b2(false, true);
-                                if (tL_error2 == null) {
-                                    TL_account.Password password = (TL_account.Password) tLObject2;
-                                    if (!TwoStepVerificationActivity.j0(password, true)) {
-                                        dl.u0(xu6Var2.getParentActivity(), qo6.M0(2131743269, "UpdateAppAlert"), true);
-                                        return;
-                                    }
-                                    Bundle bundle2 = new Bundle();
-                                    SerializedData serializedData = new SerializedData(password.getObjectSize());
-                                    password.serializeToStream(serializedData);
-                                    bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
-                                    bundle2.putString("phoneFormated", ys6Var22.K);
-                                    bundle2.putString("phoneHash", ys6Var22.L);
-                                    bundle2.putString("code", xwcVar22.phone_code);
-                                    xu6Var2.a2(6, true, bundle2, false);
-                                    return;
-                                }
-                                xu6Var2.P1(qo6.M0(2131745632, null), tL_error2.text);
-                                return;
-                        }
-                    }
-                });
-                return;
+                    throw null;
+                }
+                return "PENDING";
+            }
+            return "CANCELLED";
         }
+        return "PAID";
+    }
+
+    public static int D(String str) {
+        if (str != null) {
+            if (str.equals("GET")) {
+                return 1;
+            }
+            if (str.equals("PUT")) {
+                return 2;
+            }
+            if (str.equals("POST")) {
+                return 3;
+            }
+            if (str.equals("DELETE")) {
+                return 4;
+            }
+            if (str.equals("HEAD")) {
+                return 5;
+            }
+            if (str.equals("OPTIONS")) {
+                return 6;
+            }
+            if (str.equals("TRACE")) {
+                return 7;
+            }
+            if (str.equals("CONNECT")) {
+                return 8;
+            }
+            if (str.equals("PATCH")) {
+                return 9;
+            }
+            if (str.equals("PROPFIND")) {
+                return 10;
+            }
+            if (str.equals("PROPPATCH")) {
+                return 11;
+            }
+            if (str.equals("MKCOL")) {
+                return 12;
+            }
+            if (str.equals("MOVE")) {
+                return 13;
+            }
+            if (str.equals("COPY")) {
+                return 14;
+            }
+            if (str.equals("LOCK")) {
+                return 15;
+            }
+            if (str.equals("UNLOCK")) {
+                return 16;
+            }
+            ji6.l("No enum constant fi.iki.elonen.NanoHTTPD.Method.".concat(str));
+            return 0;
+        }
+        i1g.h("Name is null");
+        return 0;
+    }
+
+    public static void a(s87 s87Var, RectF rectF) {
+        View menuLiftedView = s87Var.getMenuLiftedView();
+        rectF.set(0.0f, 0.0f, menuLiftedView.getWidth(), menuLiftedView.getHeight());
+    }
+
+    public static int b(String str) {
+        if (str == null) {
+            return 0;
+        }
+        try {
+            return D(str);
+        } catch (IllegalArgumentException unused) {
+            return 0;
+        }
+    }
+
+    public static String c(int i) {
+        switch (i) {
+            case 1:
+                return "Switching Protocols";
+            case 2:
+                return "OK";
+            case 3:
+                return "Created";
+            case 4:
+                return "Accepted";
+            case 5:
+                return "No Content";
+            case 6:
+                return "Partial Content";
+            case 7:
+                return "Multi-Status";
+            case 8:
+                return "Moved Permanently";
+            case 9:
+                return "Found";
+            case 10:
+                return "See Other";
+            case 11:
+                return "Not Modified";
+            case 12:
+                return "Temporary Redirect";
+            case 13:
+                return "Bad Request";
+            case 14:
+                return "Unauthorized";
+            case 15:
+                return "Forbidden";
+            case 16:
+                return "Not Found";
+            case 17:
+                return "Method Not Allowed";
+            case 18:
+                return "Not Acceptable";
+            case 19:
+                return "Request Timeout";
+            case 20:
+                return "Conflict";
+            case 21:
+                return "Gone";
+            case 22:
+                return "Length Required";
+            case 23:
+                return "Precondition Failed";
+            case 24:
+                return "Payload Too Large";
+            case 25:
+                return "Unsupported Media Type";
+            case 26:
+                return "Requested Range Not Satisfiable";
+            case 27:
+                return "Expectation Failed";
+            case 28:
+                return "Too Many Requests";
+            case 29:
+                return "Internal Server Error";
+            case 30:
+                return "Not Implemented";
+            case 31:
+                return "Service Unavailable";
+            case 32:
+                return "HTTP Version Not Supported";
+            default:
+                throw null;
+        }
+    }
+
+    public static float d(float f, float f2, float f3, float f4) {
+        return ((f * f2) / f3) + f4;
+    }
+
+    public static int e(float f, int i, int i2) {
+        return Math.max(i2, nm.M(f) + i);
+    }
+
+    public static int f(int i, int i2, int i3, int i4) {
+        return rm2.h(i) + i2 + i3 + i4;
+    }
+
+    public static int g(int i, int i2, int i3, ArrayList arrayList) {
+        arrayList.add(Integer.valueOf(i));
+        return i2 + i3;
+    }
+
+    public static int h(String str, String str2, SharedPreferences sharedPreferences, int i) {
+        return sharedPreferences.getInt(str + str2, i);
+    }
+
+    public static ue9 i(View view, View view2, int i, int i2) {
+        view.setLayoutParams(new wf9(i, i2));
+        return new kg9(view2);
+    }
+
+    public static SharedPreferences.Editor j(SharedPreferences.Editor editor, String str, String str2, String str3, String str4) {
+        return editor.remove(str).remove(str2).remove(str3).remove(str4);
+    }
+
+    public static Bundle k(long j, String str) {
+        Bundle bundle = new Bundle();
+        bundle.putLong(str, j);
+        return bundle;
+    }
+
+    public static ClassCastException l(Iterator it) {
+        it.next().getClass();
+        return new ClassCastException();
+    }
+
+    public static String m(long j, char c, StringBuilder sb) {
+        sb.append(ki6.E(j, c));
+        return sb.toString();
+    }
+
+    public static String n(long j, String str) {
+        return str + j;
+    }
+
+    public static String o(String str, String str2, String str3) {
+        return str + str2 + str3;
+    }
+
+    public static String p(String str, String str2, String str3, String str4) {
+        return str + str2 + str3 + str4;
+    }
+
+    public static String q(String str, String str2, String str3, StringBuilder sb) {
+        sb.append(str);
+        sb.append(str2);
+        sb.append(str3);
+        return sb.toString();
+    }
+
+    public static String r(StringBuilder sb, long j, String str) {
+        sb.append(j);
+        sb.append(str);
+        return sb.toString();
+    }
+
+    public static ArrayList s(xo6 xo6Var, long j) {
+        ArrayList arrayList = new ArrayList();
+        xo6Var.k(j, arrayList);
+        return arrayList;
+    }
+
+    public static ArrayList t(xa7 xa7Var) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(xa7Var);
+        return arrayList;
+    }
+
+    public static void u(MediaMetadataRetriever mediaMetadataRetriever) {
+        if (mediaMetadataRetriever instanceof AutoCloseable) {
+            mediaMetadataRetriever.close();
+        } else if (!(mediaMetadataRetriever instanceof ExecutorService)) {
+            if (vs8.B(mediaMetadataRetriever)) {
+                mediaMetadataRetriever.release();
+            } else {
+                q78.d();
+            }
+        } else {
+            throw null;
+        }
+    }
+
+    public static void v(String str, String str2, int i, Object[] objArr, SpannableStringBuilder spannableStringBuilder) {
+        spannableStringBuilder.append((CharSequence) nm.X2(ki6.a0(str, str2, i, objArr)));
+    }
+
+    public static void w(StringBuilder sb, char c, char c2, int i) {
+        sb.append(c);
+        sb.append(c2);
+        sb.append(ki6.M0(i, null));
+    }
+
+    public static void x(StringBuilder sb, String str, String str2, String str3, String str4) {
+        sb.append(str);
+        sb.append(str2);
+        sb.append(str3);
+        sb.append(str4);
+    }
+
+    public static boolean y(String str, long j, SharedPreferences sharedPreferences, boolean z) {
+        return sharedPreferences.getBoolean(str + j, z);
+    }
+
+    public static float z(float f, float f2, float f3, float f4) {
+        return Math.max(f4, Math.min(f3, f / f2));
     }
 }

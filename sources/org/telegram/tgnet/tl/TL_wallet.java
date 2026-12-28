@@ -7,73 +7,10 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Wallet.WalletEngine2;
 public class TL_wallet {
-
-    public static class InputWalletReplacement extends TLObject {
-        public static InputWalletReplacement TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TLObject inputwalletnew;
-            if (i != 1671708892) {
-                if (i != 1722182203) {
-                    inputwalletnew = null;
-                } else {
-                    inputwalletnew = new inputWalletImported();
-                }
-            } else {
-                inputwalletnew = new inputWalletNew();
-            }
-            return (InputWalletReplacement) TLObject.TLdeserialize(InputWalletReplacement.class, inputwalletnew, inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_walletState extends WalletState {
-        public static final int constructor = -1782238101;
-        public String address;
-        public boolean backup_enabled;
-        public long balance;
-        public boolean can_enable_backup;
-        public boolean can_export_phrase;
-        public byte[] public_key;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.backup_enabled = TLObject.hasFlag(readInt32, 1);
-            this.can_export_phrase = TLObject.hasFlag(readInt32, 2);
-            this.can_enable_backup = TLObject.hasFlag(readInt32, 4);
-            this.address = inputSerializedData.readString(z);
-            this.public_key = inputSerializedData.readByteArray(z);
-            this.balance = inputSerializedData.readInt64(z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1782238101);
-            outputSerializedData.writeInt32(TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(0, 1, this.backup_enabled), 2, this.can_export_phrase), 4, this.can_enable_backup));
-            outputSerializedData.writeString(this.address);
-            outputSerializedData.writeByteArray(this.public_key);
-            outputSerializedData.writeInt64(this.balance);
-        }
-    }
-
-    public static class TL_walletStateEmpty extends WalletState {
-        public static final int constructor = -1665551636;
-        public boolean creating;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.creating = TLObject.hasFlag(inputSerializedData.readInt32(z), 1);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1665551636);
-            outputSerializedData.writeInt32(TLObject.setFlag(0, 1, this.creating));
-        }
-    }
 
     public static class WalletOnchainGiftAction extends TLObject {
         public static WalletOnchainGiftAction TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -119,22 +56,6 @@ public class TL_wallet {
 
         public int hashCode() {
             return getClass().hashCode();
-        }
-    }
-
-    public static class WalletState extends TLObject {
-        public static WalletState TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TLObject tL_walletState;
-            if (i != -1782238101) {
-                if (i != -1665551636) {
-                    tL_walletState = null;
-                } else {
-                    tL_walletState = new TL_walletStateEmpty();
-                }
-            } else {
-                tL_walletState = new TL_walletState();
-            }
-            return (WalletState) TLObject.TLdeserialize(WalletState.class, tL_walletState, inputSerializedData, i, z);
         }
     }
 
@@ -239,7 +160,7 @@ public class TL_wallet {
         public int flags;
         public long monthly_profit;
         public long staked_balance;
-        public ArrayList<qqc> stickers = new ArrayList<>();
+        public ArrayList<zid> stickers = new ArrayList<>();
 
         public static card TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             TLObject card_layer239Var;
@@ -268,7 +189,7 @@ public class TL_wallet {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new dld((byte) 24), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new vce((byte) 23), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.bg_nft_item = nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -288,7 +209,7 @@ public class TL_wallet {
             boolean z;
             outputSerializedData.writeInt32(545746145);
             int i = this.flags;
-            ArrayList<qqc> arrayList = this.stickers;
+            ArrayList<zid> arrayList = this.stickers;
             boolean z2 = false;
             if (arrayList != null && !arrayList.isEmpty()) {
                 z = true;
@@ -353,7 +274,7 @@ public class TL_wallet {
             int readInt32 = inputSerializedData.readInt32(z) & (-13);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new dld((byte) 24), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new vce((byte) 23), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.bg_nft_item = nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -367,7 +288,7 @@ public class TL_wallet {
             boolean z;
             outputSerializedData.writeInt32(-1898953807);
             int i = this.flags;
-            ArrayList<qqc> arrayList = this.stickers;
+            ArrayList<zid> arrayList = this.stickers;
             boolean z2 = false;
             if (arrayList != null && !arrayList.isEmpty()) {
                 z = true;
@@ -390,95 +311,6 @@ public class TL_wallet {
             }
             outputSerializedData.writeString(this.address);
             outputSerializedData.writeInt64(this.balance);
-        }
-    }
-
-    public static class currencyRate extends TLObject {
-        public static final int constructor = 819557436;
-        public String currency;
-        public String decimalSeparator;
-        public boolean dropZeros;
-        public int exp;
-        public double rate;
-        public boolean spaceBetween;
-        public String symbol;
-        public boolean symbolLeft;
-        public String thousandsSeparator;
-        public String title;
-        public String translatedTitle;
-
-        public static currencyRate TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            currencyRate currencyrate;
-            if (819557436 != i) {
-                currencyrate = null;
-            } else {
-                currencyrate = new currencyRate();
-            }
-            return (currencyRate) TLObject.TLdeserialize(currencyRate.class, currencyrate, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.currency = inputSerializedData.readString(z);
-            this.rate = inputSerializedData.readDouble(z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(819557436);
-            outputSerializedData.writeString(this.currency);
-            outputSerializedData.writeDouble(this.rate);
-        }
-    }
-
-    public static class inputWalletImported extends InputWalletReplacement {
-        public static final int constructor = 1722182203;
-        public byte[] anchor_public_key;
-        public ogc proof;
-        public byte[] public_key;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            TLObject tLObject;
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.public_key = inputSerializedData.readByteArray(z);
-            if (TLObject.hasFlag(readInt32, 1)) {
-                this.anchor_public_key = inputSerializedData.readByteArray(z);
-            }
-            int readInt322 = inputSerializedData.readInt32(z);
-            if (1622985485 != readInt322) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-            this.proof = (ogc) TLObject.TLdeserialize("walletOwnershipProof", tLObject, inputSerializedData, readInt322, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1722182203);
-            if (this.anchor_public_key != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 1, z);
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeByteArray(this.public_key);
-            if (TLObject.hasFlag(flag, 1)) {
-                outputSerializedData.writeByteArray(this.anchor_public_key);
-            }
-            this.proof.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class inputWalletNew extends InputWalletReplacement {
-        public static final int constructor = 1671708892;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1671708892);
         }
     }
 
@@ -511,16 +343,16 @@ public class TL_wallet {
     public static class nftItem extends TLObject {
         public static final int constructor = 389937907;
         public String address;
-        public ArrayList<uqc> attributes = new ArrayList<>();
+        public ArrayList<djd> attributes = new ArrayList<>();
         public String collection_address;
-        public TLRPC.WebDocument content_url;
+        public f2d content_url;
         public String description;
-        public l2c extra;
+        public vxb extra;
         public TL_stars.StarGift gift;
-        public TLRPC.WebDocument image;
-        public TLRPC.WebDocument image_small;
+        public f2d image;
+        public f2d image_small;
         public String index;
-        public TLRPC.WebDocument lottie;
+        public f2d lottie;
         public String name;
         public String owner_address;
 
@@ -537,10 +369,10 @@ public class TL_wallet {
         public boolean isGift() {
             String str;
             String str2;
-            TLRPC.WebDocument webDocument = this.content_url;
-            if (webDocument == null || (str2 = webDocument.url) == null || !str2.startsWith("https://nft.fragment.com/gift/")) {
-                TLRPC.WebDocument webDocument2 = this.image;
-                if (webDocument2 != null && (str = webDocument2.url) != null && str.startsWith("https://nft.fragment.com/gift/")) {
+            f2d f2dVar = this.content_url;
+            if (f2dVar == null || (str2 = f2dVar.url) == null || !str2.startsWith("https://nft.fragment.com/gift/")) {
+                f2d f2dVar2 = this.image;
+                if (f2dVar2 != null && (str = f2dVar2.url) != null && str.startsWith("https://nft.fragment.com/gift/")) {
                     return true;
                 }
                 return false;
@@ -551,10 +383,10 @@ public class TL_wallet {
         public boolean isPhoneNumber() {
             String str;
             String str2;
-            TLRPC.WebDocument webDocument = this.content_url;
-            if (webDocument == null || (str2 = webDocument.url) == null || !str2.startsWith("https://nft.fragment.com/number/")) {
-                TLRPC.WebDocument webDocument2 = this.image;
-                if (webDocument2 != null && (str = webDocument2.url) != null && str.startsWith("https://nft.fragment.com/number/")) {
+            f2d f2dVar = this.content_url;
+            if (f2dVar == null || (str2 = f2dVar.url) == null || !str2.startsWith("https://nft.fragment.com/number/")) {
+                f2d f2dVar2 = this.image;
+                if (f2dVar2 != null && (str = f2dVar2.url) != null && str.startsWith("https://nft.fragment.com/number/")) {
                     return true;
                 }
                 return false;
@@ -565,10 +397,10 @@ public class TL_wallet {
         public boolean isUsername() {
             String str;
             String str2;
-            TLRPC.WebDocument webDocument = this.content_url;
-            if (webDocument == null || (str2 = webDocument.url) == null || !str2.startsWith("https://nft.fragment.com/username/")) {
-                TLRPC.WebDocument webDocument2 = this.image;
-                if (webDocument2 != null && (str = webDocument2.url) != null && str.startsWith("https://nft.fragment.com/username/")) {
+            f2d f2dVar = this.content_url;
+            if (f2dVar == null || (str2 = f2dVar.url) == null || !str2.startsWith("https://nft.fragment.com/username/")) {
+                f2d f2dVar2 = this.image;
+                if (f2dVar2 != null && (str = f2dVar2.url) != null && str.startsWith("https://nft.fragment.com/username/")) {
                     return true;
                 }
                 return false;
@@ -592,22 +424,22 @@ public class TL_wallet {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(readInt32, 8)) {
-                this.image = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.image = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 16)) {
-                this.image_small = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.image_small = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 32)) {
-                this.content_url = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.content_url = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 64)) {
-                this.lottie = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.lottie = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 128)) {
-                this.attributes = Vector.deserialize(inputSerializedData, new dld((byte) 25), z);
+                this.attributes = Vector.deserialize(inputSerializedData, new vce((byte) 24), z);
             }
             if (TLObject.hasFlag(readInt32, 256)) {
-                this.extra = l2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.extra = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 512)) {
                 this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -669,7 +501,7 @@ public class TL_wallet {
                 z7 = false;
             }
             int flag7 = TLObject.setFlag(flag6, 64, z7);
-            ArrayList<uqc> arrayList = this.attributes;
+            ArrayList<djd> arrayList = this.attributes;
             if (arrayList != null && !arrayList.isEmpty()) {
                 z8 = true;
             } else {
@@ -720,198 +552,6 @@ public class TL_wallet {
             if (TLObject.hasFlag(flag10, 512)) {
                 this.gift.serializeToStream(outputSerializedData);
             }
-        }
-    }
-
-    public static class tonConnectManifest extends TLObject {
-        public static final int constructor = 304255588;
-        public TLRPC.WebDocument icon;
-        public String name;
-        public String url;
-
-        public static tonConnectManifest TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            tonConnectManifest tonconnectmanifest;
-            if (304255588 != i) {
-                tonconnectmanifest = null;
-            } else {
-                tonconnectmanifest = new tonConnectManifest();
-            }
-            return (tonConnectManifest) TLObject.TLdeserialize(tonConnectManifest.class, tonconnectmanifest, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.url = inputSerializedData.readString(z);
-            this.name = inputSerializedData.readString(z);
-            if (TLObject.hasFlag(readInt32, 1)) {
-                this.icon = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(304255588);
-            if (this.icon != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 1, z);
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeString(this.url);
-            outputSerializedData.writeString(this.name);
-            if (TLObject.hasFlag(flag, 1)) {
-                this.icon.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class tonConnectRequest extends TLObject {
-        public static final int constructor = -1587575533;
-        public byte[] body;
-        public int expires;
-        public int msg_id;
-        public long session_id;
-        public String topic;
-        public String trace_id;
-
-        public static tonConnectRequest TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            tonConnectRequest tonconnectrequest;
-            if (-1587575533 != i) {
-                tonconnectrequest = null;
-            } else {
-                tonconnectrequest = new tonConnectRequest();
-            }
-            return (tonConnectRequest) TLObject.TLdeserialize(tonConnectRequest.class, tonconnectrequest, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.session_id = inputSerializedData.readInt64(z);
-            this.msg_id = inputSerializedData.readInt32(z);
-            this.body = inputSerializedData.readByteArray(z);
-            this.expires = inputSerializedData.readInt32(z);
-            if (TLObject.hasFlag(readInt32, 1)) {
-                this.topic = inputSerializedData.readString(z);
-            }
-            if (TLObject.hasFlag(readInt32, 2)) {
-                this.trace_id = inputSerializedData.readString(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-1587575533);
-            boolean z2 = false;
-            if (this.topic != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 1, z);
-            if (this.trace_id != null) {
-                z2 = true;
-            }
-            int flag2 = TLObject.setFlag(flag, 2, z2);
-            outputSerializedData.writeInt32(flag2);
-            outputSerializedData.writeInt64(this.session_id);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeByteArray(this.body);
-            outputSerializedData.writeInt32(this.expires);
-            if (TLObject.hasFlag(flag2, 1)) {
-                outputSerializedData.writeString(this.topic);
-            }
-            if (TLObject.hasFlag(flag2, 2)) {
-                outputSerializedData.writeString(this.trace_id);
-            }
-        }
-    }
-
-    public static class tonConnectSession extends TLObject {
-        public static final int constructor = 308631238;
-        public String client_id;
-        public boolean closed;
-        public boolean closing;
-        public String dapp_client_id;
-        public int date;
-        public long id;
-        public tonConnectManifest manifest;
-        public Integer manifest_error;
-        public byte[] nonce;
-        public boolean pending;
-
-        public static tonConnectSession TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            tonConnectSession tonconnectsession;
-            if (308631238 != i) {
-                tonconnectsession = null;
-            } else {
-                tonconnectsession = new tonConnectSession();
-            }
-            return (tonConnectSession) TLObject.TLdeserialize(tonConnectSession.class, tonconnectsession, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.pending = TLObject.hasFlag(readInt32, 1);
-            this.closing = TLObject.hasFlag(readInt32, 2);
-            this.closed = TLObject.hasFlag(readInt32, 4);
-            this.id = inputSerializedData.readInt64(z);
-            this.dapp_client_id = inputSerializedData.readString(z);
-            if (TLObject.hasFlag(readInt32, 8)) {
-                this.client_id = inputSerializedData.readString(z);
-            }
-            this.nonce = inputSerializedData.readByteArray(z);
-            if (TLObject.hasFlag(readInt32, 16)) {
-                this.manifest = tonConnectManifest.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(readInt32, 32)) {
-                this.manifest_error = Integer.valueOf(inputSerializedData.readInt32(z));
-            }
-            this.date = inputSerializedData.readInt32(z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            boolean z2;
-            outputSerializedData.writeInt32(308631238);
-            boolean z3 = false;
-            int flag = TLObject.setFlag(TLObject.setFlag(TLObject.setFlag(0, 1, this.pending), 2, this.closing), 4, this.closed);
-            if (this.client_id != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 8, z);
-            if (this.manifest != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            int flag3 = TLObject.setFlag(flag2, 16, z2);
-            if (this.manifest_error != null) {
-                z3 = true;
-            }
-            int flag4 = TLObject.setFlag(flag3, 32, z3);
-            outputSerializedData.writeInt32(flag4);
-            outputSerializedData.writeInt64(this.id);
-            outputSerializedData.writeString(this.dapp_client_id);
-            if (TLObject.hasFlag(flag4, 8)) {
-                outputSerializedData.writeString(this.client_id);
-            }
-            outputSerializedData.writeByteArray(this.nonce);
-            if (TLObject.hasFlag(flag4, 16)) {
-                this.manifest.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(flag4, 32)) {
-                outputSerializedData.writeInt32(this.manifest_error.intValue());
-            }
-            outputSerializedData.writeInt32(this.date);
         }
     }
 
@@ -1637,7 +1277,7 @@ public class TL_wallet {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             WalletOnchainGiftAction TLdeserialize = WalletOnchainGiftAction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.action = TLdeserialize;
-            this.address = v98.a(TLdeserialize);
+            this.address = e28.a(TLdeserialize);
         }
 
         @Override
@@ -1682,29 +1322,29 @@ public class TL_wallet {
 
     public static class walletTransactionPeerStaking extends WalletTransactionPeer {
         public static final int constructor = -1619557385;
-        public pgc action;
+        public z1d action;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            pgc pgcVar;
+            z1d z1dVar;
             int readInt32 = inputSerializedData.readInt32(z);
             if (readInt32 != 253279603) {
                 if (readInt32 != 887385256) {
                     if (readInt32 != 1438248251) {
-                        pgcVar = null;
+                        z1dVar = null;
                     } else {
-                        pgcVar = pgc.walletStakingActionDeposit;
+                        z1dVar = z1d.walletStakingActionDeposit;
                     }
                 } else {
-                    pgcVar = pgc.walletStakingActionWithdrawPending;
+                    z1dVar = z1d.walletStakingActionWithdrawPending;
                 }
             } else {
-                pgcVar = pgc.walletStakingActionWithdraw;
+                z1dVar = z1d.walletStakingActionWithdraw;
             }
-            if (pgcVar == null) {
+            if (z1dVar == null) {
                 TLParseException.doThrowOrLog(inputSerializedData, "WalletStakingAction", readInt32, z);
             }
-            this.action = pgcVar;
+            this.action = z1dVar;
         }
 
         @Override
@@ -1759,50 +1399,6 @@ public class TL_wallet {
             if (TLObject.hasFlag(flag, 1)) {
                 outputSerializedData.writeString(this.domain);
             }
-        }
-    }
-
-    public static class walletUserAddress extends TLObject {
-        public static final int constructor = -25628980;
-        public String address;
-        public byte[] public_key;
-        public long user_id;
-
-        public static walletUserAddress TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            walletUserAddress walletuseraddress;
-            if (-25628980 != i) {
-                walletuseraddress = null;
-            } else {
-                walletuseraddress = new walletUserAddress();
-            }
-            return (walletUserAddress) TLObject.TLdeserialize(walletUserAddress.class, walletuseraddress, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            if (TLObject.hasFlag(inputSerializedData.readInt32(z), 1)) {
-                this.user_id = inputSerializedData.readInt64(z);
-            }
-            this.address = inputSerializedData.readString(z);
-            this.public_key = inputSerializedData.readByteArray(z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-25628980);
-            if (this.user_id != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 1, z);
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(flag, 1)) {
-                outputSerializedData.writeInt64(this.user_id);
-            }
-            outputSerializedData.writeString(this.address);
-            outputSerializedData.writeByteArray(this.public_key);
         }
     }
 

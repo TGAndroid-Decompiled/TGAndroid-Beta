@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class hkh {
+public final class hkh extends i7g {
+    @Override
+    public final void U() {
+    }
 }

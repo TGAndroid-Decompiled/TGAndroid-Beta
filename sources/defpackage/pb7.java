@@ -1,60 +1,37 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class pb7 implements y97 {
-    public final tb7 a;
+import android.content.Context;
+public final class pb7 extends od2 {
+    public final vs Ke;
 
-    public pb7(tb7 tb7Var) {
-        this.a = tb7Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && obj.getClass() == pb7.class) {
-            return Objects.equals(this.a, ((pb7) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
+    public pb7(vs vsVar, Context context, int i, w37 w37Var, wie wieVar) {
+        super(context, i, false, w37Var, wieVar);
+        this.Ke = vsVar;
     }
 
     @Override
-    public final void e() {
+    public final void N3(xa7 xa7Var, ra7 ra7Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        super.N3(xa7Var, ra7Var, z, z2, z3, z4);
+        int i = qb7.h0;
+        ((qb7) this.Ke.d).h(this);
     }
 
     @Override
-    public final void b(int i) {
+    public final void invalidate() {
+        super.invalidate();
+        ((qb7) this.Ke.d).f.invalidate();
     }
 
     @Override
-    public final void a(int i, vra vraVar) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = qb7.h0;
+        ((qb7) this.Ke.d).h(this);
     }
 
     @Override
-    public final void d(int i, rf6 rf6Var) {
-    }
-
-    @Override
-    public final void f(int i, vw8 vw8Var) {
-    }
-
-    @Override
-    public final void h(int i, usa usaVar) {
-    }
-
-    @Override
-    public final void c(int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void i(int i, gx8 gx8Var, vw8 vw8Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void j(int i, rsa rsaVar, boolean z, boolean z2, int i2) {
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        ((qb7) this.Ke.d).f.invalidate();
     }
 }

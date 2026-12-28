@@ -1,263 +1,48 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
-import java.util.Map;
-import org.json.JSONObject;
-import org.telegram.utils.twidget.z;
-public final class i8f implements Runnable {
-    public final byte a;
-    public final z b;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
+public abstract class i8f {
+    public static final ExecutorService a;
 
-    public i8f(z zVar, byte b) {
-        this.a = b;
-        this.b = zVar;
+    static {
+        qf3 qf3Var = new qf3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), qf3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new x84(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
     }
 
-    private final void a() {
-        k8f k8fVar;
-        JSONObject jSONObject;
-        b8f b8fVar;
-        b8f b8fVar2;
-        g8f g8fVar;
-        z zVar;
-        boolean z;
-        String str;
-        r7f g;
-        int i;
-        double d;
-        int i2;
-        int i3;
-        z zVar2 = this.b;
-        synchronized (zVar2.s) {
-            k8fVar = zVar2.O;
-            zVar2.O = null;
-            jSONObject = zVar2.P;
-            zVar2.P = null;
-            zVar2.Q = false;
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new uce(countDownLatch, (byte) 20));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
+        } else {
+            countDownLatch.await(4000L, timeUnit);
         }
-        if (zVar2.A) {
-            if (k8fVar != null) {
-                k8fVar.a.b();
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else if (!task.isCanceled()) {
+            if (task.isComplete()) {
+                t6a.q(task.getException());
                 return;
             }
-            return;
-        }
-        if (k8fVar != null && (i3 = zVar2.M) != 0 && Math.abs(k8fVar.d - i3) > 1) {
-            k8fVar.a.b();
-            zVar2.K = false;
-            k8fVar = null;
-        }
-        if (k8fVar != null) {
-            zVar2.N = k8fVar;
-            zVar2.K = false;
-            b8f b8fVar3 = zVar2.R;
-            if (b8fVar3 != null) {
-                b8fVar3.h(zVar2);
-            }
-        }
-        if (jSONObject != null && (b8fVar = zVar2.R) != null) {
-            String str2 = b8fVar.a;
-            if (b8fVar.d != null) {
-                r7f g2 = v7f.g(b8fVar);
-                if (a41.a && g2 != null) {
-                    int optInt = jSONObject.optInt("throttled");
-                    double optDouble = jSONObject.optDouble("jsMs", 0.0d);
-                    double optDouble2 = jSONObject.optDouble("validatorMs", 0.0d);
-                    z = true;
-                    str = str2;
-                    double optDouble3 = jSONObject.optDouble("queryMs", 0.0d);
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    int i4 = g2.F;
-                    int i5 = b8fVar.p;
-                    if (i4 == i5 && optInt >= (i2 = g2.G)) {
-                        d = optDouble3;
-                        i = i2;
-                        b8fVar2 = b8fVar;
-                    } else {
-                        g2.F = i5;
-                        i = 0;
-                        g2.G = 0;
-                        b8fVar2 = b8fVar;
-                        d = optDouble3;
-                        g2.J = 0.0d;
-                        g2.I = 0.0d;
-                        g2.H = 0.0d;
-                        g2.K = elapsedRealtime;
-                    }
-                    if (optInt > i) {
-                        if (elapsedRealtime - g2.K >= 5000) {
-                            StringBuilder p = g19.p("widget ", str, " held by the CPU quota: ");
-                            p.append(optInt - g2.G);
-                            p.append(" tasks deferred in ");
-                            p.append(elapsedRealtime - g2.K);
-                            p.append(" ms (JavaScript ");
-                            p.append(Math.round(optDouble - g2.H));
-                            p.append(" ms, validator ");
-                            p.append(Math.round(optDouble2 - g2.I));
-                            p.append(" ms, layout queries ");
-                            p.append(Math.round(d - g2.J));
-                            p.append(" ms; ");
-                            p.append(optInt);
-                            p.append(" deferred in all); last: ");
-                            p.append(jSONObject.optString("throttle"));
-                            mk4.b(p.toString());
-                            g2.G = optInt;
-                        }
-                    }
-                    g2.H = optDouble;
-                    g2.I = optDouble2;
-                    g2.J = d;
-                    g2.K = elapsedRealtime;
-                } else {
-                    b8fVar2 = b8fVar;
-                    z = true;
-                    str = str2;
-                }
-                String optString = jSONObject.optString("dead");
-                if (!TextUtils.isEmpty(optString) && (g = v7f.g(b8fVar2)) != null) {
-                    int i6 = g.E;
-                    int i7 = b8fVar2.p;
-                    if (i6 != i7) {
-                        g.E = i7;
-                        g.D++;
-                        g.L = z;
-                        StringBuilder p2 = g19.p("widget ", str, " stopped (");
-                        p2.append(g.D);
-                        p2.append("): ");
-                        p2.append(optString);
-                        mk4.b(p2.toString());
-                        v7f.s(g);
-                        v7f.b();
-                    }
-                }
-            } else {
-                b8fVar2 = b8fVar;
-            }
-            if (jSONObject.optBoolean("loaded") && b8fVar2.f != null && (zVar = b8fVar2.e) != null) {
-                b8fVar2.h(zVar);
-            } else if (b8fVar2.f() && (g8fVar = b8fVar2.g) != null) {
-                f8f f8fVar = g8fVar.a;
-                f8fVar.k();
-                f8fVar.h();
-            }
-        }
-    }
-
-    @Override
-    public final void run() {
-        HashMap hashMap;
-        r7f g;
-        String str;
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            case 1:
-                this.b.e();
-                return;
-            case 2:
-                z zVar = this.b;
-                zVar.r.set(true);
-                zVar.e();
-                return;
-            case 3:
-                z zVar2 = this.b;
-                zVar2.a0 = false;
-                long j = zVar2.v;
-                if (!zVar2.A && j != 0 && zVar2.o.get()) {
-                    if (zVar2.L && SystemClock.uptimeMillis() - zVar2.Z > 15000) {
-                        zVar2.c.f(j);
-                        return;
-                    }
-                    zVar2.a0 = true;
-                    zVar2.a.postDelayed(zVar2.b0, 5000L);
-                    return;
-                }
-                return;
-            case 4:
-                z zVar3 = this.b;
-                long j2 = zVar3.v;
-                long nanoTime = System.nanoTime();
-                long max = (long) (1.0E9d / Math.max(30.0f, an.r));
-                if (!zVar3.A && j2 != 0 && zVar3.L && zVar3.p.get() && nanoTime - zVar3.c0 >= (max * 9) / 10 && zVar3.o.compareAndSet(false, true)) {
-                    zVar3.p.set(false);
-                    zVar3.c0 = nanoTime;
-                    zVar3.Z = SystemClock.uptimeMillis();
-                    if (!zVar3.a0) {
-                        zVar3.a0 = true;
-                        zVar3.a.postDelayed(zVar3.b0, 5000L);
-                    }
-                    zVar3.c.j(j2, ((float) (nanoTime - zVar3.m)) / 1000000.0f, true, false, false);
-                    return;
-                }
-                zVar3.e();
-                return;
-            case 5:
-                z zVar4 = this.b;
-                zVar4.y.set(false);
-                float f = zVar4.x;
-                if (!zVar4.A) {
-                    zVar4.a.removeCallbacks(zVar4.X);
-                    int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                    if (i > 0) {
-                        zVar4.a.postDelayed(zVar4.X, (long) Math.ceil(Math.min(f, 3600000.0f)));
-                        return;
-                    } else if (i == 0) {
-                        zVar4.e();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            default:
-                z zVar5 = this.b;
-                synchronized (zVar5.w) {
-                    hashMap = new HashMap(zVar5.w);
-                    zVar5.w.clear();
-                }
-                if (zVar5.T != null) {
-                    for (Map.Entry entry : hashMap.entrySet()) {
-                        b8f b8fVar = zVar5.T;
-                        String str2 = (String) entry.getKey();
-                        JSONObject jSONObject = (JSONObject) entry.getValue();
-                        if (b8fVar.d != null && (g = v7f.g(b8fVar)) != null) {
-                            String a = g.a();
-                            JSONObject jSONObject2 = (JSONObject) v7f.c.get(a);
-                            if (jSONObject2 == null) {
-                                jSONObject2 = new JSONObject();
-                            }
-                            try {
-                                jSONObject2.put(str2, jSONObject);
-                            } catch (Exception unused) {
-                            }
-                            v7f.c.put(a, jSONObject2);
-                            for (r7f r7fVar : v7f.a.values()) {
-                                if (r7fVar.v != null && a.equals(r7fVar.a())) {
-                                    b8f b8fVar2 = r7fVar.v;
-                                    try {
-                                        str = qo6.D0().y.toLanguageTag();
-                                    } catch (Exception unused2) {
-                                        str = null;
-                                    }
-                                    String jSONObject3 = jSONObject2.toString();
-                                    b8fVar2.s = str;
-                                    b8fVar2.t = jSONObject3;
-                                }
-                            }
-                            if ("local".equals(str2)) {
-                                v7f.d.put(a, g);
-                                wbb wbbVar = v7f.e;
-                                an.r(wbbVar);
-                                an.i3(wbbVar, 1000L);
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
+            throw new TimeoutException();
+        } else {
+            throw new CancellationException("Task is already canceled");
         }
     }
 }

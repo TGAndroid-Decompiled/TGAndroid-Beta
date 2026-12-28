@@ -1,33 +1,25 @@
 package defpackage;
-public final class t16 extends t06 {
-    public final c16 c;
+public final class t16 extends b5f {
+    public final Object b;
+    public boolean c;
 
-    public t16(c16 c16Var) {
-        this.c = c16Var;
+    public t16(Object obj) {
+        super((byte) 0);
+        this.b = obj;
     }
 
     @Override
-    public final Object get(int i) {
-        c16 c16Var = this.c;
-        switch (c16Var.d) {
-            case 0:
-                q68 q68Var = ((zq9) c16Var.e).e;
-                i4h.j(i, q68Var.c);
-                return new p68(q68Var, i);
-            default:
-                q68 q68Var2 = ((zq9) c16Var.e).e;
-                i4h.j(i, q68Var2.c);
-                return q68Var2.a[i];
+    public final boolean hasNext() {
+        return !this.c;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.c) {
+            this.c = true;
+            return this.b;
         }
-    }
-
-    @Override
-    public final boolean m() {
-        return this.c.m();
-    }
-
-    @Override
-    public final int size() {
-        return this.c.size();
+        ua5.n();
+        return null;
     }
 }

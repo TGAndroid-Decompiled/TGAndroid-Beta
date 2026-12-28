@@ -1,8 +1,8 @@
 package defpackage;
-public final class qz9 implements j0a {
-    public final uz9 a;
 
-    public qz9(uz9 uz9Var) {
-        this.a = uz9Var;
-    }
+import java.util.ArrayList;
+public interface qz9 {
+    void onRejoinRequested();
+
+    void onStreamChannels(ArrayList arrayList);
 }

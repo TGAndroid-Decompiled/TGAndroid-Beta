@@ -1,5 +1,8 @@
 package defpackage;
-public final class xc2 implements Runnable {
+
+import android.view.View;
+import java.util.Iterator;
+public final class xc2 implements kn {
     public final byte a;
     public final Object b;
 
@@ -9,7 +12,26 @@ public final class xc2 implements Runnable {
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xc2.run():void");
+    public final void invalidate() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((od2) obj).z2();
+                return;
+            case 1:
+                Iterator it = ((bg5) obj).i.iterator();
+                while (it.hasNext()) {
+                    ((View) it.next()).invalidate();
+                }
+                return;
+            default:
+                f9a f9aVar = (f9a) obj;
+                if (!ep5.b && f9aVar.getParent() != null) {
+                    ((View) f9aVar.getParent()).invalidate();
+                    return;
+                }
+                return;
+        }
     }
 }

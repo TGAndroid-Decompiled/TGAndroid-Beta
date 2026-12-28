@@ -1,24 +1,16 @@
 package defpackage;
-public enum d2h implements xvf {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
+public final class d2h extends h6i {
     public final byte a;
 
-    d2h(int i) {
-        this.a = i;
-    }
-
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Exception exc) {
+        switch (this.a) {
+            case 0:
+                exc.printStackTrace();
+                return;
+            default:
+                exc.printStackTrace();
+                return;
+        }
     }
 }

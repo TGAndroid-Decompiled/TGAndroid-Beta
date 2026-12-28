@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class uug {
-    public static final java.io.Serializable a(defpackage.cv4 r4, defpackage.dv4 r5, defpackage.p13 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uug.a(cv4, dv4, p13):java.io.Serializable");
+public final class uug implements mz7 {
+    public static final uug a = new Object();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

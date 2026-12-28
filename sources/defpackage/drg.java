@@ -1,12 +1,17 @@
 package defpackage;
-public final class drg {
-    public final Long a;
-    public final vsg b;
-    public final Boolean c;
+public final class drg implements mz7 {
+    public static final drg a = new Object();
 
-    public drg(nof nofVar) {
-        this.a = (Long) nofVar.b;
-        this.b = (vsg) nofVar.c;
-        this.c = (Boolean) nofVar.d;
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

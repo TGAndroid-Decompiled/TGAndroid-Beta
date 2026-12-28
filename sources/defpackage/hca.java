@@ -1,95 +1,87 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-public final class hca extends Drawable {
-    public int a = 255;
-    public final fj6 b;
-    public final int[] c;
-    public final wf2 d;
-    public final int[] e;
-    public final Bitmap f;
-    public final RectF g;
-    public final Paint h;
-    public final Paint i;
-    public final StaticLayout j;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class hca extends FrameLayout implements xr7 {
+    public final b99 a;
+    public final jca b;
 
-    public hca(fj6 fj6Var, int[] iArr, wf2 wf2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
-        this.b = fj6Var;
-        this.c = iArr;
-        this.d = wf2Var;
-        this.e = iArr2;
-        this.f = bitmap;
-        this.g = rectF;
-        this.h = paint;
-        this.i = paint2;
-        this.j = staticLayout;
+    public hca(jca jcaVar, Context context) {
+        super(context);
+        this.b = jcaVar;
+        this.a = new b99((byte) 3);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.a <= 0) {
-            return;
-        }
-        RectF rectF = an.P;
-        rectF.set(getBounds());
-        float f = rectF.left;
-        CornerPathEffect cornerPathEffect = fj6.w;
-        rectF.left = f - (an.M(5.0f) / 2.0f);
-        canvas.save();
-        canvas.saveLayerAlpha(rectF, this.a, 31);
-        int[] iArr = this.c;
-        canvas.translate(iArr[0], iArr[1]);
-        fj6 fj6Var = this.b;
-        wf2 wf2Var = this.d;
-        if (wf2Var != null && wf2Var.M0()) {
-            vg7 vg7Var = wf2Var.T6;
-            if (vg7Var != null && vg7Var.c != null) {
-                canvas.save();
-                wf2Var.setBackgroundTopY(true);
-                canvas.translate(0.0f, -wf2Var.T6.r);
-                canvas.drawPaint(wf2Var.T6.c);
-                canvas.restore();
-            } else {
-                canvas.translate(-iArr[0], -iArr[1]);
-                int[] iArr2 = this.e;
-                canvas.translate(iArr2[0], wf2Var.getPaddingTop() + iArr2[1]);
-                wf2Var.N0(canvas, true, false);
-                canvas.translate(-iArr2[0], (-iArr2[1]) - wf2Var.getPaddingTop());
-                canvas.translate(iArr[0], iArr[1]);
+    public final void k(int i, View view) {
+        this.a.b = 0;
+    }
+
+    @Override
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        jca jcaVar = this.b;
+        qkb qkbVar = jcaVar.r;
+        if (jcaVar.y <= 0 && i4 != 0 && i2 == 0) {
+            float f = qkbVar.i0;
+            float f2 = i4 + f;
+            if (f2 <= f) {
+                f = f2;
             }
-            Bitmap bitmap = this.f;
-            if (bitmap != null) {
-                canvas.save();
-                RectF rectF2 = this.g;
-                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
-                canvas.restore();
+            jcaVar.setOffset(f);
+            qkbVar.i0 = f;
+            bf8 currentPeerView = qkbVar.r0.getCurrentPeerView();
+            if (currentPeerView != null) {
+                currentPeerView.invalidate();
             }
-        } else {
-            canvas.drawPath(fj6Var, this.i);
+            fkb fkbVar = qkbVar.w;
+            if (fkbVar != null) {
+                fkbVar.invalidate();
+            }
         }
-        canvas.clipPath(fj6Var);
-        this.j.draw(canvas);
-        canvas.restore();
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean n(View view, View view2, int i, int i2) {
+        if (this.b.y <= 0 && i == 2) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a = i;
+    public final void q(View view, View view2, int i, int i2) {
+        this.a.b = i;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        jca jcaVar = this.b;
+        qkb qkbVar = jcaVar.r;
+        if (jcaVar.y <= 0) {
+            float f = qkbVar.i0;
+            float f2 = jcaVar.c;
+            if (f < f2 && i2 > 0) {
+                float f3 = f + i2;
+                iArr[1] = i2;
+                if (f3 <= f2) {
+                    f2 = f3;
+                }
+                jcaVar.setOffset(f2);
+                qkbVar.i0 = f2;
+                bf8 currentPeerView = qkbVar.r0.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                }
+                fkb fkbVar = qkbVar.w;
+                if (fkbVar != null) {
+                    fkbVar.invalidate();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

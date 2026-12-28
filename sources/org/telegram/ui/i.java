@@ -2,29 +2,37 @@ package org.telegram.ui;
 
 import android.app.Activity;
 import android.view.MotionEvent;
-import android.webkit.WebView;
-import org.telegram.tgnet.tl.TL_iv;
-public final class i extends WebView {
-    public final j a;
+public final class i extends dff {
+    public final yw A0;
 
-    public i(j jVar, Activity activity) {
+    public i(yw ywVar, Activity activity) {
         super(activity);
-        this.a = jVar;
-        setFocusable(false);
+        this.A0 = ywVar;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        l lVar = this.A0.H;
+        if (motionEvent.getActionMasked() == 0) {
+            lVar.j0.requestDisallowInterceptTouchEvent(true);
+        } else if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            lVar.j0.requestDisallowInterceptTouchEvent(false);
+        }
+        lVar.h();
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        j jVar = this.a;
-        jVar.s = true;
-        TL_iv.pageBlockEmbed pageblockembed = jVar.w;
-        if (pageblockembed != null) {
-            if (pageblockembed.allow_scrolling) {
-                requestDisallowInterceptTouchEvent(true);
-            } else {
-                jVar.y.j0.requestDisallowInterceptTouchEvent(true);
-            }
+        l lVar = this.A0.H;
+        if (motionEvent.getActionMasked() == 0) {
+            lVar.j0.requestDisallowInterceptTouchEvent(true);
         }
-        return super.onTouchEvent(motionEvent);
+        boolean onTouchEvent = super.onTouchEvent(motionEvent);
+        if (motionEvent.getActionMasked() != 1 && motionEvent.getActionMasked() != 3) {
+            return onTouchEvent;
+        }
+        lVar.j0.requestDisallowInterceptTouchEvent(false);
+        return onTouchEvent;
     }
 }

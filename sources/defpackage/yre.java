@@ -1,29 +1,26 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-public final class yre implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class yre extends AnimatorListenerAdapter {
     public final byte a;
-    public final VoIPService b;
-    public final TLRPC.GroupCallParticipant c;
+    public final zre b;
 
-    public yre(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
+    public yre(zre zreVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = groupCallParticipant;
+        this.b = zreVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
-        VoIPService voIPService = this.b;
+        zre zreVar = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$29(groupCallParticipant);
+                zreVar.b.s.setVisibility(8);
                 return;
             default:
-                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
+                zreVar.b.a.setVisibility(8);
                 return;
         }
     }

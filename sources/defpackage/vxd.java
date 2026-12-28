@@ -1,21 +1,27 @@
 package defpackage;
-public final class vxd extends b76 {
-    public final StringBuilder e;
-    public final StringBuilder f;
-    public final StringBuilder g;
 
-    public vxd() {
-        super(1, (byte) 2);
-        this.e = new StringBuilder();
-        this.f = new StringBuilder();
-        this.g = new StringBuilder();
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class vxd extends TLMethod {
+    public ArrayList<Long> document_id = new ArrayList<>();
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new wbe((byte) 11));
     }
 
     @Override
-    public final b76 s() {
-        b76.t(this.e);
-        b76.t(this.f);
-        b76.t(this.g);
-        return this;
+    public final String getName() {
+        return "messages.getCustomEmojiDocuments";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-643100844);
+        Vector.serializeLong(outputSerializedData, this.document_id);
     }
 }

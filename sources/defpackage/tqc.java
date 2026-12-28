@@ -1,28 +1,21 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class tqc extends TLObject {
-    public static final int a = 0;
-    public int dc;
-    public byte[] public_key;
-
-    @Override
-    public final String getName() {
-        return "wallet.holderDc";
-    }
-
+public final class tqc extends sqc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.dc = inputSerializedData.readInt32(z);
-        this.public_key = inputSerializedData.readByteArray(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-103410961);
-        outputSerializedData.writeInt32(this.dc);
-        outputSerializedData.writeByteArray(this.public_key);
+        int readInt32 = inputSerializedData.readInt32(z) & (-241);
+        this.flags = readInt32;
+        this.canceled = TLObject.hasFlag(readInt32, 1);
+        this.can_refulfill = TLObject.hasFlag(this.flags, 2);
+        this.missing_balance = TLObject.hasFlag(this.flags, 4);
+        this.id = inputSerializedData.readString(z);
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.until_date = inputSerializedData.readInt32(z);
+        this.pricing = rqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.chat_invite_hash = inputSerializedData.readString(z);
+        }
     }
 }

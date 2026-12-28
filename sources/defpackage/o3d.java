@@ -1,26 +1,26 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class o3d extends TLMethod {
-    public String hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.ChatInvite.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class o3d extends TLObject {
+    public ArrayList<uhc> passkeys;
 
     @Override
     public final String getName() {
-        return "messages.checkChatInvite";
+        return "account.passkeys";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.passkeys = Vector.deserialize(inputSerializedData, new vsc((byte) 16), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1051570619);
-        outputSerializedData.writeString(this.hash);
+        outputSerializedData.writeInt32(-119494116);
+        Vector.serialize(outputSerializedData, this.passkeys);
     }
 }

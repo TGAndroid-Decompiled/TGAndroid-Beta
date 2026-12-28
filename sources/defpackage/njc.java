@@ -1,32 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class njc extends mjc {
-    public ArrayList<v9c> categories;
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<TLRPC.User> users;
+import org.telegram.tgnet.TLObject;
+public final class njc extends ljc {
+    private int flags;
 
     @Override
     public final String getName() {
-        return "contacts.topPeers";
+        return "phoneConnectionWebrtc";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.categories = Vector.deserialize(inputSerializedData, new fjc((byte) 2), z);
-        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.turn = TLObject.hasFlag(readInt32, 1);
+        this.stun = TLObject.hasFlag(this.flags, 2);
+        this.id = inputSerializedData.readInt64(z);
+        this.ip = inputSerializedData.readString(z);
+        this.ipv6 = inputSerializedData.readString(z);
+        this.port = inputSerializedData.readInt32(z);
+        this.username = inputSerializedData.readString(z);
+        this.password = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1891070632);
-        Vector.serialize(outputSerializedData, this.categories);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(1667228533);
+        int flag = TLObject.setFlag(this.flags, 1, this.turn);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.stun);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeString(this.ip);
+        outputSerializedData.writeString(this.ipv6);
+        outputSerializedData.writeInt32(this.port);
+        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeString(this.password);
     }
 }

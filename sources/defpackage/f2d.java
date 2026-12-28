@@ -1,28 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class f2d extends TLMethod {
-    public int msg_id;
-    public TLRPC.InputPeer peer;
+public abstract class f2d extends TLObject {
+    public long access_hash;
+    public ArrayList<TLRPC.DocumentAttribute> attributes = new ArrayList<>();
+    public String mime_type;
+    public int size;
+    public String url;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "feed.likePost";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(457925246);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+    public static f2d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_webDocument_layer81;
+        if (i != -971322408) {
+            if (i != -104284986) {
+                if (i != 475467473) {
+                    tL_webDocument_layer81 = null;
+                } else {
+                    tL_webDocument_layer81 = new f2d();
+                }
+            } else {
+                tL_webDocument_layer81 = new f2d();
+            }
+        } else {
+            tL_webDocument_layer81 = new TLRPC.TL_webDocument_layer81();
+        }
+        return (f2d) TLObject.TLdeserialize("WebDocument", tL_webDocument_layer81, inputSerializedData, i, z);
     }
 }

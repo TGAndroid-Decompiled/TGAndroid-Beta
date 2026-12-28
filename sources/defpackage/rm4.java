@@ -1,36 +1,10 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class rm4 implements DialogInterface.OnShowListener {
-    public final byte a;
-    public final EditTextBoldCursor b;
-
-    public rm4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-    }
-
+import java.io.Serializable;
+import java.util.Comparator;
+public final class rm4 implements Comparator, Serializable {
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new k(editTextBoldCursor, (byte) 1));
-                return;
-            case 1:
-                editTextBoldCursor.requestFocus();
-                an.J3(editTextBoldCursor);
-                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                return;
-            case 2:
-                editTextBoldCursor.requestFocus();
-                an.J3(editTextBoldCursor);
-                return;
-            default:
-                an.h3(new k(editTextBoldCursor, (byte) 7));
-                return;
-        }
+    public final int compare(Object obj, Object obj2) {
+        return Float.compare(((qm4) obj).c, ((qm4) obj2).c);
     }
 }

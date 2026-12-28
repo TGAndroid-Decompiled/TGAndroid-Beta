@@ -1,40 +1,29 @@
 package defpackage;
 
-import java.util.concurrent.Future;
-public abstract class kvg {
-    public static Object a(Future future) {
-        Object obj;
-        i4h.s(future.isDone(), "Future was expected to be done: %s", future);
-        boolean z = false;
-        while (true) {
-            try {
-                obj = future.get();
-                break;
-            } catch (InterruptedException unused) {
-                z = true;
-            } catch (Throwable th) {
-                if (z) {
-                    Thread.currentThread().interrupt();
-                }
-                throw th;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class kvg extends o1g implements c8h {
+    public final hpg Z(oz7 oz7Var, roh rohVar) {
+        hpg o1gVar;
+        Parcel R = R();
+        int i = bjg.a;
+        R.writeStrongBinder(oz7Var);
+        R.writeInt(1);
+        rohVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            o1gVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
+            if (queryLocalInterface instanceof hpg) {
+                o1gVar = (hpg) queryLocalInterface;
+            } else {
+                o1gVar = new o1g(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
             }
         }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-        return obj;
-    }
-
-    public static h06 b(Exception exc) {
-        ?? obj = new Object();
-        obj.m(exc);
-        return obj;
-    }
-
-    public static i06 c(Object obj) {
-        if (obj == null) {
-            return i06.b;
-        }
-        return new i06(obj);
+        T.recycle();
+        return o1gVar;
     }
 }

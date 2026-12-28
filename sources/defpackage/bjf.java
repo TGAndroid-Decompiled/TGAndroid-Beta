@@ -1,62 +1,29 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.ContentProviderClient;
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.RemoteException;
-import android.util.Log;
-public abstract class bjf {
-    public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+public final class bjf implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
+    public final VoIPService a;
+    public final int b;
 
-    public static Intent a(Context context, reh rehVar) {
-        Bundle bundle;
-        ContentProviderClient acquireUnstableContentProviderClient;
-        String str = rehVar.a;
-        Intent intent = null;
-        if (str == null) {
-            return new Intent().setComponent(null);
-        }
-        if (rehVar.c) {
-            Bundle bundle2 = new Bundle();
-            bundle2.putString("serviceActionBundleKey", str);
-            try {
-                acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(a);
-            } catch (RemoteException | IllegalArgumentException e) {
-                Log.w("ServiceBindIntentUtils", "Dynamic intent resolution failed: ".concat(e.toString()));
-                bundle = null;
-            }
-            if (acquireUnstableContentProviderClient != null) {
-                bundle = acquireUnstableContentProviderClient.call("serviceIntentCall", null, bundle2);
-                acquireUnstableContentProviderClient.release();
-                if (bundle != null) {
-                    Intent intent2 = (Intent) bundle.getParcelable("serviceResponseIntentKey");
-                    if (intent2 != null) {
-                        intent = intent2;
-                    } else {
-                        PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("serviceMissingResolutionIntentKey");
-                        if (pendingIntent != null) {
-                            StringBuilder sb = new StringBuilder(str.length() + 72);
-                            sb.append("Dynamic lookup for intent failed for action ");
-                            sb.append(str);
-                            sb.append(" but has possible resolution");
-                            Log.w("ServiceBindIntentUtils", sb.toString());
-                            throw new qif(new nx2(25, pendingIntent, null));
-                        }
-                    }
-                }
-                if (intent == null) {
-                    Log.w("ServiceBindIntentUtils", "Dynamic lookup for intent failed for action: ".concat(str));
-                }
-            } else {
-                throw new RemoteException("Failed to acquire ContentProviderClient");
-            }
-        }
-        if (intent == null) {
-            return new Intent(str).setPackage(rehVar.b);
-        }
-        return intent;
+    public bjf(VoIPService voIPService, int i) {
+        this.a = voIPService;
+        this.b = i;
+    }
+
+    @Override
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.lambda$createGroupInstance$75(this.b, i, z);
+    }
+
+    @Override
+    public final void run(long j, int[] iArr) {
+        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
+    }
+
+    @Override
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
     }
 }

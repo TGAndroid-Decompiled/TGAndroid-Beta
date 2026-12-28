@@ -1,33 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ye7 extends xq {
-    public final df7 c;
+import java.util.Comparator;
+public final class ye7 implements Comparator {
+    public final byte a;
+    public final gj7 b;
 
-    public ye7(df7 df7Var) {
-        this.c = df7Var;
+    public ye7(gj7 gj7Var, byte b) {
+        this.a = b;
+        this.b = gj7Var;
     }
 
     @Override
-    public final int i(int i) {
-        df7 df7Var = this.c;
-        ue7 ue7Var = df7Var.f;
-        if (i != 0) {
-            int i2 = i - 1;
-            Object J = ue7Var.J(i2);
-            if (J instanceof n3c) {
-                return 100;
-            }
-            if (J instanceof TLRPC.Document) {
-                return 20;
-            }
-            if (ue7Var.I() != null || ue7Var.Y != null) {
-                i = i2;
-            }
-            xe7 xe7Var = df7Var.d;
-            xe7Var.z1();
-            return xe7Var.R.get(i);
-        }
-        return 100;
+    public final int compare(java.lang.Object r12, java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ye7.compare(java.lang.Object, java.lang.Object):int");
     }
 }

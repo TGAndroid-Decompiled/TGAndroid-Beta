@@ -1,38 +1,47 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import java.io.Serializable;
-public final class qk2 implements ve, ohe {
-    public final byte a;
-    public final uk2 b;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class qk2 extends FrameLayout {
+    public final View a;
+    public final TextView b;
 
-    public qk2(uk2 uk2Var, byte b) {
-        this.a = b;
-        this.b = uk2Var;
+    public qk2(Activity activity) {
+        super(activity);
+        View view = new View(activity);
+        this.a = view;
+        int M = nm.M(4.0f);
+        int i = aje.xi;
+        int v0 = aje.v0(null, i, false);
+        int i2 = aje.zi;
+        int v02 = aje.v0(null, i2, false);
+        Drawable h0 = aje.h0(M, M, M, M, v0, v02, v02);
+        yje M2 = cke.M(i);
+        yje M3 = cke.M(i2);
+        view.setBackground(h0);
+        cke.j(view, h0, M2, M3, null);
+        addView(view, nqh.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        TextView textView = new TextView(activity);
+        this.b = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(17);
+        rh4.w(textView, aje.Bi, null, 1, 14.0f);
+        addView(textView, nqh.e(-2, -2, 17));
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.b.m0((lce) obj, (View) obj2);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(80.0f), 1073741824));
     }
 
-    @Override
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        uk2 uk2Var = this.b;
-        switch (b) {
-            case 0:
-                uk2Var.n0();
-                return;
-            case 1:
-                uk2Var.finishFragment();
-                return;
-            default:
-                uk2Var.n0();
-                return;
-        }
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

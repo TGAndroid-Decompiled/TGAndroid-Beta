@@ -1,242 +1,615 @@
 package defpackage;
-public final class xeg {
-    public static final xeg b = new xeg((byte) 0);
-    public static final xeg c = new xeg((byte) 1);
-    public static final xeg d = new xeg((byte) 2);
-    public static final xeg e = new xeg((byte) 3);
-    public static final xeg f = new xeg((byte) 4);
-    public static final xeg g = new xeg((byte) 5);
-    public static final xeg h = new xeg((byte) 6);
-    public static final xeg i = new xeg((byte) 7);
-    public final byte a;
 
-    public xeg(byte b2) {
-        this.a = b2;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.FileInputStream;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.BitSet;
+import java.util.Map;
+import java.util.TreeMap;
+public abstract class xeg {
+    public static final byte[] a = {112, 114, 111, 0};
+    public static final byte[] b = {112, 114, 109, 0};
+
+    public static byte[] a(ji3[] ji3VarArr, byte[] bArr) {
+        int i = 0;
+        for (ji3 ji3Var : ji3VarArr) {
+            i += ((((ji3Var.g << 1) + 7) & (-8)) / 8) + b(bArr, ji3Var.a, ji3Var.b).getBytes(StandardCharsets.UTF_8).length + 16 + (ji3Var.e << 1) + ji3Var.f;
+        }
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(i);
+        if (Arrays.equals(bArr, yeg.c)) {
+            for (ji3 ji3Var2 : ji3VarArr) {
+                j(byteArrayOutputStream, ji3Var2, b(bArr, ji3Var2.a, ji3Var2.b));
+                l(byteArrayOutputStream, ji3Var2);
+                int[] iArr = ji3Var2.h;
+                int length = iArr.length;
+                int i2 = 0;
+                int i3 = 0;
+                while (i2 < length) {
+                    int i4 = iArr[i2];
+                    hjh.f(byteArrayOutputStream, i4 - i3);
+                    i2++;
+                    i3 = i4;
+                }
+                k(byteArrayOutputStream, ji3Var2);
+            }
+        } else {
+            for (ji3 ji3Var3 : ji3VarArr) {
+                j(byteArrayOutputStream, ji3Var3, b(bArr, ji3Var3.a, ji3Var3.b));
+            }
+            for (ji3 ji3Var4 : ji3VarArr) {
+                l(byteArrayOutputStream, ji3Var4);
+                int[] iArr2 = ji3Var4.h;
+                int length2 = iArr2.length;
+                int i5 = 0;
+                int i6 = 0;
+                while (i5 < length2) {
+                    int i7 = iArr2[i5];
+                    hjh.f(byteArrayOutputStream, i7 - i6);
+                    i5++;
+                    i6 = i7;
+                }
+                k(byteArrayOutputStream, ji3Var4);
+            }
+        }
+        if (byteArrayOutputStream.size() == i) {
+            return byteArrayOutputStream.toByteArray();
+        }
+        throw new IllegalStateException("The bytes saved do not match expectation. actual=" + byteArrayOutputStream.size() + " expected=" + i);
     }
 
-    public final boolean a(int i2) {
-        vzg vzgVar = null;
-        switch (this.a) {
-            case 0:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 == 3) {
-                                vzgVar = zcg.REASON_INVALID;
+    public static String b(byte[] bArr, String str, String str2) {
+        Object obj;
+        byte[] bArr2 = yeg.e;
+        boolean equals = Arrays.equals(bArr, bArr2);
+        byte[] bArr3 = yeg.d;
+        String str3 = "!";
+        if (!equals && !Arrays.equals(bArr, bArr3)) {
+            obj = "!";
+        } else {
+            obj = ":";
+        }
+        if (str.length() <= 0) {
+            if ("!".equals(obj)) {
+                return str2.replace(":", "!");
+            }
+            if (":".equals(obj)) {
+                return str2.replace("!", ":");
+            }
+        } else if (str2.equals("classes.dex")) {
+            return str;
+        } else {
+            if (!str2.contains("!") && !str2.contains(":")) {
+                if (!str2.endsWith(".apk")) {
+                    return h50.k(new StringBuilder(str), (Arrays.equals(bArr, bArr2) || Arrays.equals(bArr, bArr3)) ? ":" : ":", str2);
+                }
+            } else if ("!".equals(obj)) {
+                return str2.replace(":", "!");
+            } else {
+                if (":".equals(obj)) {
+                    return str2.replace("!", ":");
+                }
+            }
+        }
+        return str2;
+    }
+
+    public static int[] c(ByteArrayInputStream byteArrayInputStream, int i) {
+        int[] iArr = new int[i];
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += (int) hjh.d(2, byteArrayInputStream);
+            iArr[i3] = i2;
+        }
+        return iArr;
+    }
+
+    public static ji3[] d(FileInputStream fileInputStream, byte[] bArr, byte[] bArr2, ji3[] ji3VarArr) {
+        byte[] bArr3 = yeg.f;
+        if (Arrays.equals(bArr, bArr3)) {
+            if (!Arrays.equals(yeg.a, bArr2)) {
+                if (Arrays.equals(bArr, bArr3)) {
+                    int d = (int) hjh.d(1, fileInputStream);
+                    byte[] c = hjh.c(fileInputStream, (int) hjh.d(4, fileInputStream), (int) hjh.d(4, fileInputStream));
+                    if (fileInputStream.read() <= 0) {
+                        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(c);
+                        try {
+                            ji3[] e = e(byteArrayInputStream, d, ji3VarArr);
+                            byteArrayInputStream.close();
+                            return e;
+                        } catch (Throwable th) {
+                            try {
+                                byteArrayInputStream.close();
+                            } catch (Throwable th2) {
+                                th.addSuppressed(th2);
                             }
-                        } else {
-                            vzgVar = zcg.REASON_UPGRADE;
+                            throw th;
                         }
+                    }
+                    vce.b("Content found after the end of file");
+                    return null;
+                }
+                vce.b("Unsupported meta version");
+                return null;
+            }
+            vce.b("Requires new Baseline Profile Metadata. Please rebuild the APK with Android Gradle Plugin 7.2 Canary 7 or higher");
+            return null;
+        } else if (Arrays.equals(bArr, yeg.g)) {
+            int d2 = (int) hjh.d(2, fileInputStream);
+            byte[] c2 = hjh.c(fileInputStream, (int) hjh.d(4, fileInputStream), (int) hjh.d(4, fileInputStream));
+            if (fileInputStream.read() <= 0) {
+                ByteArrayInputStream byteArrayInputStream2 = new ByteArrayInputStream(c2);
+                try {
+                    ji3[] f = f(byteArrayInputStream2, bArr2, d2, ji3VarArr);
+                    byteArrayInputStream2.close();
+                    return f;
+                } catch (Throwable th3) {
+                    try {
+                        byteArrayInputStream2.close();
+                    } catch (Throwable th4) {
+                        th3.addSuppressed(th4);
+                    }
+                    throw th3;
+                }
+            }
+            vce.b("Content found after the end of file");
+            return null;
+        } else {
+            vce.b("Unsupported meta version");
+            return null;
+        }
+    }
+
+    public static ji3[] e(ByteArrayInputStream byteArrayInputStream, int i, ji3[] ji3VarArr) {
+        if (byteArrayInputStream.available() == 0) {
+            return new ji3[0];
+        }
+        if (i == ji3VarArr.length) {
+            String[] strArr = new String[i];
+            int[] iArr = new int[i];
+            for (int i2 = 0; i2 < i; i2++) {
+                iArr[i2] = (int) hjh.d(2, byteArrayInputStream);
+                strArr[i2] = new String(hjh.b((int) hjh.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8);
+            }
+            for (int i3 = 0; i3 < i; i3++) {
+                ji3 ji3Var = ji3VarArr[i3];
+                if (ji3Var.b.equals(strArr[i3])) {
+                    int i4 = iArr[i3];
+                    ji3Var.e = i4;
+                    ji3Var.h = c(byteArrayInputStream, i4);
+                } else {
+                    vce.b("Order of dexfiles in metadata did not match baseline");
+                    return null;
+                }
+            }
+            return ji3VarArr;
+        }
+        vce.b("Mismatched number of dex files found in metadata");
+        return null;
+    }
+
+    public static ji3[] f(ByteArrayInputStream byteArrayInputStream, byte[] bArr, int i, ji3[] ji3VarArr) {
+        ji3 ji3Var;
+        String str;
+        if (byteArrayInputStream.available() == 0) {
+            return new ji3[0];
+        }
+        if (i == ji3VarArr.length) {
+            for (int i2 = 0; i2 < i; i2++) {
+                hjh.d(2, byteArrayInputStream);
+                String str2 = new String(hjh.b((int) hjh.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8);
+                long d = hjh.d(4, byteArrayInputStream);
+                int d2 = (int) hjh.d(2, byteArrayInputStream);
+                if (ji3VarArr.length > 0) {
+                    int indexOf = str2.indexOf("!");
+                    if (indexOf < 0) {
+                        indexOf = str2.indexOf(":");
+                    }
+                    if (indexOf > 0) {
+                        str = str2.substring(indexOf + 1);
                     } else {
-                        vzgVar = zcg.REASON_MISSING;
+                        str = str2;
+                    }
+                    for (int i3 = 0; i3 < ji3VarArr.length; i3++) {
+                        if (ji3VarArr[i3].b.equals(str)) {
+                            ji3Var = ji3VarArr[i3];
+                            break;
+                        }
+                    }
+                }
+                ji3Var = null;
+                if (ji3Var != null) {
+                    ji3Var.d = d;
+                    int[] c = c(byteArrayInputStream, d2);
+                    if (Arrays.equals(bArr, yeg.e)) {
+                        ji3Var.e = d2;
+                        ji3Var.h = c;
                     }
                 } else {
-                    vzgVar = zcg.REASON_UNKNOWN;
+                    vce.b("Missing profile key: ".concat(str2));
+                    return null;
                 }
-                if (vzgVar == null) {
-                    return false;
+            }
+            return ji3VarArr;
+        }
+        vce.b("Mismatched number of dex files found in metadata");
+        return null;
+    }
+
+    public static ji3[] g(FileInputStream fileInputStream, byte[] bArr, String str) {
+        if (Arrays.equals(bArr, yeg.b)) {
+            int d = (int) hjh.d(1, fileInputStream);
+            byte[] c = hjh.c(fileInputStream, (int) hjh.d(4, fileInputStream), (int) hjh.d(4, fileInputStream));
+            if (fileInputStream.read() <= 0) {
+                ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(c);
+                try {
+                    ji3[] h = h(byteArrayInputStream, str, d);
+                    byteArrayInputStream.close();
+                    return h;
+                } catch (Throwable th) {
+                    try {
+                        byteArrayInputStream.close();
+                    } catch (Throwable th2) {
+                        th.addSuppressed(th2);
+                    }
+                    throw th;
                 }
-                return true;
-            case 1:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 == 3) {
-                                vzgVar = bdg.RESULT_SKIPPED;
+            }
+            vce.b("Content found after the end of file");
+            return null;
+        }
+        vce.b("Unsupported version");
+        return null;
+    }
+
+    public static ji3[] h(ByteArrayInputStream byteArrayInputStream, String str, int i) {
+        int i2;
+        int i3 = 0;
+        if (byteArrayInputStream.available() == 0) {
+            return new ji3[0];
+        }
+        ji3[] ji3VarArr = new ji3[i];
+        for (int i4 = 0; i4 < i; i4++) {
+            int d = (int) hjh.d(2, byteArrayInputStream);
+            ji3VarArr[i4] = new ji3(str, new String(hjh.b((int) hjh.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8), hjh.d(4, byteArrayInputStream), d, (int) hjh.d(4, byteArrayInputStream), (int) hjh.d(4, byteArrayInputStream), new int[d], new TreeMap());
+        }
+        int i5 = 0;
+        while (i5 < i) {
+            ji3 ji3Var = ji3VarArr[i5];
+            int available = byteArrayInputStream.available();
+            int i6 = ji3Var.f;
+            int i7 = ji3Var.g;
+            TreeMap treeMap = ji3Var.i;
+            int i8 = available - i6;
+            int i9 = i3;
+            while (byteArrayInputStream.available() > i8) {
+                i9 += (int) hjh.d(2, byteArrayInputStream);
+                treeMap.put(Integer.valueOf(i9), 1);
+                int d2 = (int) hjh.d(2, byteArrayInputStream);
+                while (d2 > 0) {
+                    hjh.d(2, byteArrayInputStream);
+                    int d3 = (int) hjh.d(1, byteArrayInputStream);
+                    if (d3 != 6 && d3 != 7) {
+                        while (d3 > 0) {
+                            hjh.d(1, byteArrayInputStream);
+                            int i10 = i3;
+                            int i11 = i5;
+                            for (int d4 = (int) hjh.d(1, byteArrayInputStream); d4 > 0; d4--) {
+                                hjh.d(2, byteArrayInputStream);
                             }
-                        } else {
-                            vzgVar = bdg.RESULT_FAIL;
+                            d3--;
+                            i3 = i10;
+                            i5 = i11;
                         }
-                    } else {
-                        vzgVar = bdg.RESULT_SUCCESS;
                     }
-                } else {
-                    vzgVar = bdg.RESULT_UNKNOWN;
+                    d2--;
+                    i3 = i3;
+                    i5 = i5;
                 }
-                if (vzgVar == null) {
-                    return false;
-                }
-                return true;
-            case 2:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 == 2) {
-                            vzgVar = edg.CLASSIFICATION_ALL;
+            }
+            int i12 = i3;
+            int i13 = i5;
+            if (byteArrayInputStream.available() == i8) {
+                ji3Var.h = c(byteArrayInputStream, ji3Var.e);
+                BitSet valueOf = BitSet.valueOf(hjh.b((((i7 << 1) + 7) & (-8)) / 8, byteArrayInputStream));
+                for (int i14 = i12; i14 < i7; i14++) {
+                    if (valueOf.get(i14)) {
+                        i2 = 2;
+                    } else {
+                        i2 = i12;
+                    }
+                    if (valueOf.get(i14 + i7)) {
+                        i2 |= 4;
+                    }
+                    if (i2 != 0) {
+                        Integer num = (Integer) treeMap.get(Integer.valueOf(i14));
+                        if (num == null) {
+                            num = Integer.valueOf(i12);
                         }
-                    } else {
-                        vzgVar = edg.CLASSIFICATION_NONE;
+                        treeMap.put(Integer.valueOf(i14), Integer.valueOf(num.intValue() | i2));
                     }
-                } else {
-                    vzgVar = edg.CLASSIFICATION_UNKNOWN;
                 }
-                if (vzgVar == null) {
-                    return false;
+                i5 = i13 + 1;
+                i3 = i12;
+            } else {
+                vce.b("Read too much data during profile line parse");
+                return null;
+            }
+        }
+        return ji3VarArr;
+    }
+
+    public static boolean i(ByteArrayOutputStream byteArrayOutputStream, byte[] bArr, ji3[] ji3VarArr) {
+        int i;
+        ArrayList arrayList;
+        int length;
+        byte[] bArr2 = yeg.a;
+        int i2 = 0;
+        if (Arrays.equals(bArr, bArr2)) {
+            ArrayList arrayList2 = new ArrayList(3);
+            ArrayList arrayList3 = new ArrayList(3);
+            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+            try {
+                hjh.f(byteArrayOutputStream2, ji3VarArr.length);
+                int i3 = 2;
+                for (ji3 ji3Var : ji3VarArr) {
+                    hjh.e(byteArrayOutputStream2, ji3Var.c, 4);
+                    hjh.e(byteArrayOutputStream2, ji3Var.d, 4);
+                    hjh.e(byteArrayOutputStream2, ji3Var.g, 4);
+                    String b2 = b(bArr2, ji3Var.a, ji3Var.b);
+                    Charset charset = StandardCharsets.UTF_8;
+                    int length2 = b2.getBytes(charset).length;
+                    hjh.f(byteArrayOutputStream2, length2);
+                    i3 = i3 + 14 + length2;
+                    byteArrayOutputStream2.write(b2.getBytes(charset));
                 }
-                return true;
-            case 3:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 == 3) {
-                                vzgVar = fdg.LANDMARK_CONTOUR;
+                byte[] byteArray = byteArrayOutputStream2.toByteArray();
+                if (i3 == byteArray.length) {
+                    c1g c1gVar = new c1g(1, false, byteArray);
+                    byteArrayOutputStream2.close();
+                    arrayList2.add(c1gVar);
+                    ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream();
+                    int i4 = 0;
+                    int i5 = 0;
+                    while (i4 < ji3VarArr.length) {
+                        try {
+                            ji3 ji3Var2 = ji3VarArr[i4];
+                            hjh.f(byteArrayOutputStream3, i4);
+                            hjh.f(byteArrayOutputStream3, ji3Var2.e);
+                            i5 = i5 + 4 + (ji3Var2.e << 1);
+                            int[] iArr = ji3Var2.h;
+                            int length3 = iArr.length;
+                            int i6 = i2;
+                            while (i2 < length3) {
+                                int i7 = iArr[i2];
+                                hjh.f(byteArrayOutputStream3, i7 - i6);
+                                i2++;
+                                i6 = i7;
                             }
-                        } else {
-                            vzgVar = fdg.LANDMARK_ALL;
+                            i4++;
+                            i2 = 0;
+                        } finally {
                         }
-                    } else {
-                        vzgVar = fdg.LANDMARK_NONE;
                     }
-                } else {
-                    vzgVar = fdg.LANDMARK_UNKNOWN;
-                }
-                if (vzgVar == null) {
-                    return false;
-                }
-                return true;
-            case 4:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 == 3) {
-                                vzgVar = gdg.MODE_SELFIE;
+                    int i8 = 2;
+                    byte[] byteArray2 = byteArrayOutputStream3.toByteArray();
+                    if (i5 == byteArray2.length) {
+                        c1g c1gVar2 = new c1g(3, true, byteArray2);
+                        byteArrayOutputStream3.close();
+                        arrayList2.add(c1gVar2);
+                        byteArrayOutputStream2 = new ByteArrayOutputStream();
+                        int i9 = 0;
+                        int i10 = 0;
+                        while (i9 < ji3VarArr.length) {
+                            try {
+                                ji3 ji3Var3 = ji3VarArr[i9];
+                                int i11 = 0;
+                                for (Map.Entry entry : ji3Var3.i.entrySet()) {
+                                    i11 |= ((Integer) entry.getValue()).intValue();
+                                }
+                                ByteArrayOutputStream byteArrayOutputStream4 = new ByteArrayOutputStream();
+                                k(byteArrayOutputStream4, ji3Var3);
+                                byte[] byteArray3 = byteArrayOutputStream4.toByteArray();
+                                byteArrayOutputStream4.close();
+                                ByteArrayOutputStream byteArrayOutputStream5 = new ByteArrayOutputStream();
+                                l(byteArrayOutputStream5, ji3Var3);
+                                byte[] byteArray4 = byteArrayOutputStream5.toByteArray();
+                                byteArrayOutputStream5.close();
+                                hjh.f(byteArrayOutputStream2, i9);
+                                int length4 = byteArray3.length + 2 + byteArray4.length;
+                                int i12 = i10 + 6;
+                                ArrayList arrayList4 = arrayList3;
+                                hjh.e(byteArrayOutputStream2, length4, 4);
+                                hjh.f(byteArrayOutputStream2, i11);
+                                byteArrayOutputStream2.write(byteArray3);
+                                byteArrayOutputStream2.write(byteArray4);
+                                i10 = i12 + length4;
+                                i9++;
+                                arrayList3 = arrayList4;
+                            } finally {
                             }
-                        } else {
-                            vzgVar = gdg.MODE_FAST;
                         }
-                    } else {
-                        vzgVar = gdg.MODE_ACCURATE;
-                    }
-                } else {
-                    vzgVar = gdg.MODE_UNKNOWN;
-                }
-                if (vzgVar == null) {
-                    return false;
-                }
-                return true;
-            case 5:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 == 3) {
-                                vzgVar = ldg.FORMAT_MONOCHROME;
+                        ArrayList arrayList5 = arrayList3;
+                        byte[] byteArray5 = byteArrayOutputStream2.toByteArray();
+                        if (i10 == byteArray5.length) {
+                            c1g c1gVar3 = new c1g(4, true, byteArray5);
+                            byteArrayOutputStream2.close();
+                            arrayList2.add(c1gVar3);
+                            long size = 12 + (arrayList2.size() << 4);
+                            hjh.e(byteArrayOutputStream, arrayList2.size(), 4);
+                            int i13 = 0;
+                            while (i13 < arrayList2.size()) {
+                                c1g c1gVar4 = (c1g) arrayList2.get(i13);
+                                int i14 = c1gVar4.a;
+                                byte[] bArr3 = c1gVar4.b;
+                                if (i14 != 1) {
+                                    if (i14 != i8) {
+                                        if (i14 != 3) {
+                                            if (i14 != 4) {
+                                                if (i14 == 5) {
+                                                    i = 4;
+                                                } else {
+                                                    throw null;
+                                                }
+                                            } else {
+                                                i = 3;
+                                            }
+                                        } else {
+                                            i = 2;
+                                        }
+                                    } else {
+                                        i = 1;
+                                    }
+                                } else {
+                                    i = 0;
+                                }
+                                hjh.e(byteArrayOutputStream, i, 4);
+                                hjh.e(byteArrayOutputStream, size, 4);
+                                if (c1gVar4.c) {
+                                    long length5 = bArr3.length;
+                                    byte[] a2 = hjh.a(bArr3);
+                                    arrayList = arrayList5;
+                                    arrayList.add(a2);
+                                    hjh.e(byteArrayOutputStream, a2.length, 4);
+                                    hjh.e(byteArrayOutputStream, length5, 4);
+                                    length = a2.length;
+                                } else {
+                                    arrayList = arrayList5;
+                                    arrayList.add(bArr3);
+                                    hjh.e(byteArrayOutputStream, bArr3.length, 4);
+                                    hjh.e(byteArrayOutputStream, 0L, 4);
+                                    length = bArr3.length;
+                                }
+                                size += length;
+                                i13++;
+                                arrayList5 = arrayList;
+                                i8 = 2;
                             }
-                        } else {
-                            vzgVar = ldg.FORMAT_RGB8;
+                            ArrayList arrayList6 = arrayList5;
+                            for (int i15 = 0; i15 < arrayList6.size(); i15++) {
+                                byteArrayOutputStream.write((byte[]) arrayList6.get(i15));
+                            }
+                            return true;
                         }
-                    } else {
-                        vzgVar = ldg.FORMAT_LUMINANCE;
+                        throw new IllegalStateException("Expected size " + i10 + ", does not match actual size " + byteArray5.length);
                     }
-                } else {
-                    vzgVar = ldg.FORMAT_UNKNOWN;
+                    throw new IllegalStateException("Expected size " + i5 + ", does not match actual size " + byteArray2.length);
                 }
-                if (vzgVar == null) {
-                    return false;
+                throw new IllegalStateException("Expected size " + i3 + ", does not match actual size " + byteArray.length);
+            } finally {
+                try {
+                    byteArrayOutputStream2.close();
+                } catch (Throwable th) {
+                    th.addSuppressed(th);
                 }
-                return true;
-            case 6:
-                switch (i2) {
-                    case 0:
-                        vzgVar = ung.UNRECOGNIZED;
-                        break;
-                    case 1:
-                        vzgVar = ung.CODE_128;
-                        break;
-                    case 2:
-                        vzgVar = ung.CODE_39;
-                        break;
-                    case 3:
-                        vzgVar = ung.CODE_93;
-                        break;
-                    case 4:
-                        vzgVar = ung.CODABAR;
-                        break;
-                    case 5:
-                        vzgVar = ung.DATA_MATRIX;
-                        break;
-                    case 6:
-                        vzgVar = ung.EAN_13;
-                        break;
-                    case 7:
-                        vzgVar = ung.EAN_8;
-                        break;
-                    case 8:
-                        vzgVar = ung.ITF;
-                        break;
-                    case 9:
-                        vzgVar = ung.QR_CODE;
-                        break;
-                    case 10:
-                        vzgVar = ung.UPC_A;
-                        break;
-                    case 11:
-                        vzgVar = ung.UPC_E;
-                        break;
-                    case 12:
-                        vzgVar = ung.PDF417;
-                        break;
-                    case 13:
-                        vzgVar = ung.AZTEC;
-                        break;
-                    case 14:
-                        vzgVar = ung.DATABAR;
-                        break;
-                    case 16:
-                        vzgVar = ung.TEZ_CODE;
-                        break;
+            }
+        }
+        byte[] bArr4 = yeg.b;
+        if (Arrays.equals(bArr, bArr4)) {
+            byte[] a3 = a(ji3VarArr, bArr4);
+            hjh.e(byteArrayOutputStream, ji3VarArr.length, 1);
+            hjh.e(byteArrayOutputStream, a3.length, 4);
+            byte[] a4 = hjh.a(a3);
+            hjh.e(byteArrayOutputStream, a4.length, 4);
+            byteArrayOutputStream.write(a4);
+            return true;
+        }
+        byte[] bArr5 = yeg.d;
+        if (Arrays.equals(bArr, bArr5)) {
+            hjh.e(byteArrayOutputStream, ji3VarArr.length, 1);
+            for (ji3 ji3Var4 : ji3VarArr) {
+                String b3 = b(bArr5, ji3Var4.a, ji3Var4.b);
+                Charset charset2 = StandardCharsets.UTF_8;
+                hjh.f(byteArrayOutputStream, b3.getBytes(charset2).length);
+                hjh.f(byteArrayOutputStream, ji3Var4.h.length);
+                hjh.e(byteArrayOutputStream, ji3Var4.i.size() << 2, 4);
+                hjh.e(byteArrayOutputStream, ji3Var4.c, 4);
+                byteArrayOutputStream.write(b3.getBytes(charset2));
+                for (Integer num : ji3Var4.i.keySet()) {
+                    hjh.f(byteArrayOutputStream, num.intValue());
+                    hjh.f(byteArrayOutputStream, 0);
                 }
-                if (vzgVar == null) {
-                    return false;
+                for (int i16 : ji3Var4.h) {
+                    hjh.f(byteArrayOutputStream, i16);
                 }
-                return true;
-            default:
-                switch (i2) {
-                    case 0:
-                        vzgVar = log.UNKNOWN_FORMAT;
-                        break;
-                    case 1:
-                        vzgVar = log.CONTACT_INFO;
-                        break;
-                    case 2:
-                        vzgVar = log.EMAIL;
-                        break;
-                    case 3:
-                        vzgVar = log.ISBN;
-                        break;
-                    case 4:
-                        vzgVar = log.PHONE;
-                        break;
-                    case 5:
-                        vzgVar = log.PRODUCT;
-                        break;
-                    case 6:
-                        vzgVar = log.SMS;
-                        break;
-                    case 7:
-                        vzgVar = log.TEXT;
-                        break;
-                    case 8:
-                        vzgVar = log.URL;
-                        break;
-                    case 9:
-                        vzgVar = log.WIFI;
-                        break;
-                    case 10:
-                        vzgVar = log.GEO;
-                        break;
-                    case 11:
-                        vzgVar = log.CALENDAR_EVENT;
-                        break;
-                    case 12:
-                        vzgVar = log.DRIVER_LICENSE;
-                        break;
-                    case 13:
-                        vzgVar = log.BOARDING_PASS;
-                        break;
+            }
+            return true;
+        }
+        byte[] bArr6 = yeg.c;
+        if (Arrays.equals(bArr, bArr6)) {
+            byte[] a5 = a(ji3VarArr, bArr6);
+            hjh.e(byteArrayOutputStream, ji3VarArr.length, 1);
+            hjh.e(byteArrayOutputStream, a5.length, 4);
+            byte[] a6 = hjh.a(a5);
+            hjh.e(byteArrayOutputStream, a6.length, 4);
+            byteArrayOutputStream.write(a6);
+            return true;
+        }
+        byte[] bArr7 = yeg.e;
+        if (Arrays.equals(bArr, bArr7)) {
+            hjh.f(byteArrayOutputStream, ji3VarArr.length);
+            for (ji3 ji3Var5 : ji3VarArr) {
+                String str = ji3Var5.a;
+                TreeMap treeMap = ji3Var5.i;
+                String b4 = b(bArr7, str, ji3Var5.b);
+                Charset charset3 = StandardCharsets.UTF_8;
+                hjh.f(byteArrayOutputStream, b4.getBytes(charset3).length);
+                hjh.f(byteArrayOutputStream, treeMap.size());
+                hjh.f(byteArrayOutputStream, ji3Var5.h.length);
+                hjh.e(byteArrayOutputStream, ji3Var5.c, 4);
+                byteArrayOutputStream.write(b4.getBytes(charset3));
+                for (Integer num2 : treeMap.keySet()) {
+                    hjh.f(byteArrayOutputStream, num2.intValue());
                 }
-                if (vzgVar == null) {
-                    return false;
+                for (int i17 : ji3Var5.h) {
+                    hjh.f(byteArrayOutputStream, i17);
                 }
-                return true;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public static void j(ByteArrayOutputStream byteArrayOutputStream, ji3 ji3Var, String str) {
+        Charset charset = StandardCharsets.UTF_8;
+        hjh.f(byteArrayOutputStream, str.getBytes(charset).length);
+        hjh.f(byteArrayOutputStream, ji3Var.e);
+        hjh.e(byteArrayOutputStream, ji3Var.f, 4);
+        hjh.e(byteArrayOutputStream, ji3Var.c, 4);
+        hjh.e(byteArrayOutputStream, ji3Var.g, 4);
+        byteArrayOutputStream.write(str.getBytes(charset));
+    }
+
+    public static void k(ByteArrayOutputStream byteArrayOutputStream, ji3 ji3Var) {
+        byte[] bArr = new byte[(((ji3Var.g << 1) + 7) & (-8)) / 8];
+        for (Map.Entry entry : ji3Var.i.entrySet()) {
+            int intValue = ((Integer) entry.getKey()).intValue();
+            int intValue2 = ((Integer) entry.getValue()).intValue();
+            if ((intValue2 & 2) != 0) {
+                int i = intValue / 8;
+                bArr[i] = (byte) (bArr[i] | (1 << (intValue % 8)));
+            }
+            if ((intValue2 & 4) != 0) {
+                int i2 = intValue + ji3Var.g;
+                int i3 = i2 / 8;
+                bArr[i3] = (byte) (bArr[i3] | (1 << (i2 % 8)));
+            }
+        }
+        byteArrayOutputStream.write(bArr);
+    }
+
+    public static void l(ByteArrayOutputStream byteArrayOutputStream, ji3 ji3Var) {
+        int i = 0;
+        for (Map.Entry entry : ji3Var.i.entrySet()) {
+            int intValue = ((Integer) entry.getKey()).intValue();
+            if ((((Integer) entry.getValue()).intValue() & 1) != 0) {
+                hjh.f(byteArrayOutputStream, intValue - i);
+                hjh.f(byteArrayOutputStream, 0);
+                i = intValue;
+            }
         }
     }
 }

@@ -1,98 +1,40 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-public final class o31 extends p31 {
-    public static final List c = Arrays.asList(new o31((byte) 2), new o31((byte) 3), new o31((byte) 4), new o31((byte) 1), new o31((byte) 0));
-    public final byte b;
+import android.animation.ObjectAnimator;
+public final class o31 implements r31 {
+    public long a;
 
-    public o31(byte b) {
-        this.b = b;
-    }
-
-    public static o31 o(int i) {
-        List list = c;
-        if (i >= 0 && i <= list.size()) {
-            return (o31) list.get(i);
-        }
-        ye5.l("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
-        return null;
+    public o31(xa7 xa7Var) {
+        this.a = xa7.E0(xa7Var.k);
+        xa7Var.j1();
     }
 
     @Override
-    public final float a() {
-        return 1.0f;
+    public final void I(s31 s31Var, c31 c31Var, d31 d31Var, px pxVar) {
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(s31Var, s31.IN_OUT_OFFSET_Y2, s31Var.getHeight());
+        ofFloat.setDuration(175L);
+        ofFloat.setInterpolator(sw3.c);
+        ofFloat.addListener(new u5((Runnable) c31Var, (Runnable) d31Var, (byte) 7));
+        ofFloat.addUpdateListener(new rl(pxVar, s31Var, (byte) 4));
+        ofFloat.start();
+    }
+
+    public final boolean a(up6 up6Var) {
+        if (up6Var.b == this.a && pp5.c(up6Var)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int d() {
-        switch (this.b) {
-            case 0:
-                return 2131232550;
-            case 1:
-                return 2131232268;
-            case 2:
-                return 2131232551;
-            case 3:
-                return 2131232556;
-            default:
-                return 2131232558;
-        }
-    }
-
-    @Override
-    public final String h(int i) {
-        if (i != 0 && i != 1) {
-            if (i != 2) {
-                return null;
-            }
-            return "brush";
-        }
-        return "shape";
-    }
-
-    public final int l() {
-        switch (this.b) {
-            case 0:
-                return 2131232550;
-            case 1:
-                return 2131232269;
-            case 2:
-                return 2131232552;
-            case 3:
-                return 2131232557;
-            default:
-                return 2131232559;
-        }
-    }
-
-    public final String m() {
-        switch (this.b) {
-            case 0:
-                return qo6.M0(2131747241, null);
-            case 1:
-                return qo6.M0(2131747239, null);
-            case 2:
-                return qo6.M0(2131747238, null);
-            case 3:
-                return qo6.M0(2131747227, null);
-            default:
-                return qo6.M0(2131747226, null);
-        }
-    }
-
-    public final int n() {
-        switch (this.b) {
-            case 0:
-                return 4;
-            case 1:
-                return 3;
-            case 2:
-                return 0;
-            case 3:
-                return 1;
-            default:
-                return 2;
-        }
+    public final void d(s31 s31Var, c31 c31Var, nt0 nt0Var, h62 h62Var) {
+        s31Var.setInOutOffset(s31Var.getMeasuredHeight());
+        h62Var.accept(Float.valueOf(s31Var.getTranslationY()));
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(s31Var, s31.IN_OUT_OFFSET_Y2, 0.0f);
+        ofFloat.setDuration(this.a);
+        ofFloat.setInterpolator(sw3.d);
+        ofFloat.addListener(new u5((Runnable) c31Var, (Runnable) nt0Var, (byte) 6));
+        ofFloat.addUpdateListener(new rl(h62Var, s31Var, (byte) 5));
+        ofFloat.start();
     }
 }

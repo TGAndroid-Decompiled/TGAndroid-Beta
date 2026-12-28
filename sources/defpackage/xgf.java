@@ -1,168 +1,138 @@
 package defpackage;
 
-import android.location.Location;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
-public final class xgf extends dbf {
-    public final byte b = 1;
-    public final Object c;
+import android.animation.ValueAnimator;
+import android.content.SharedPreferences;
+import android.view.animation.LinearInterpolator;
+public final class xgf implements Runnable {
+    public final byte a;
+    public final lhf b;
 
-    public xgf(t55 t55Var) {
-        super("com.google.android.gms.maps.internal.IOnMarkerClickListener", (byte) 9);
-        this.c = t55Var;
+    public xgf(lhf lhfVar, byte b) {
+        this.a = b;
+        this.b = lhfVar;
     }
 
     @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        byte b = this.b;
-        nhf nhfVar = null;
-        whg whgVar = null;
-        int i2 = 2;
-        Object obj = this.c;
+    public final void run() {
+        byte b = this.a;
+        boolean z = true;
+        lhf lhfVar = this.b;
         switch (b) {
             case 0:
-                if (i != 1) {
-                    return false;
-                }
-                IBinder readStrongBinder = parcel.readStrongBinder();
-                if (readStrongBinder != null) {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
-                    if (queryLocalInterface instanceof nhf) {
-                        nhfVar = (nhf) queryLocalInterface;
-                    } else {
-                        nhfVar = new ebf(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
-                    }
-                }
-                qsf.a(parcel);
-                vy6 vy6Var = new vy6(nhfVar);
-                HashMap hashMap = ((mc5) ((t55) obj).b).b;
-                if (((lc5) hashMap.get(vy6Var)) == null) {
-                    hashMap.put(vy6Var, new lc5(vy6Var));
-                }
-                parcel2.writeNoException();
-                parcel2.writeInt(1);
-                return true;
+                lhfVar.x0.b();
+                return;
             case 1:
-                kc5 kc5Var = (kc5) obj;
-                if (i != 1) {
-                    if (i != 2) {
-                        return false;
-                    }
-                    ((sl2) kc5Var.b).Q();
-                } else {
-                    ((sl2) kc5Var.b).Q();
-                }
-                parcel2.writeNoException();
-                return true;
+                lhfVar.x0.b();
+                return;
             case 2:
-                if (i != 1) {
-                    return false;
-                }
-                IBinder readStrongBinder2 = parcel.readStrongBinder();
-                if (readStrongBinder2 != null) {
-                    IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.maps.internal.IGoogleMapDelegate");
-                    if (queryLocalInterface2 instanceof whg) {
-                        whgVar = (whg) queryLocalInterface2;
-                    } else {
-                        whgVar = new ebf(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
-                    }
-                }
-                qsf.a(parcel);
-                oc5 oc5Var = (oc5) obj;
-                us4 us4Var = new us4(whgVar);
-                jq2 jq2Var = oc5Var.a;
-                ?? r6 = oc5Var.b;
-                ?? obj2 = new Object();
-                obj2.b = new HashMap();
-                obj2.c = new HashMap();
-                obj2.a = us4Var;
-                r6.accept(obj2);
-                jq2Var.j((pga) jq2Var.b);
-                parcel2.writeNoException();
-                return true;
+                lhfVar.x0.b();
+                return;
             case 3:
-                if (i != 1) {
-                    return false;
-                }
-                cx5 T = v68.T(parcel.readStrongBinder());
-                qsf.a(parcel);
-                ((u72) ((t55) obj).b).accept((Location) v68.U(T));
-                parcel2.writeNoException();
-                return true;
+                ugf ugfVar = lhfVar.d0;
+                ugfVar.g0 = false;
+                ugfVar.invalidate();
+                return;
             case 4:
-                if (i != 1) {
-                    return false;
-                }
-                ((o72) ((t55) obj).b).run();
-                parcel2.writeNoException();
-                return true;
+                lhfVar.x0.b();
+                return;
             case 5:
-                if (i != 1) {
-                    return false;
-                }
-                int readInt = parcel.readInt();
-                qsf.a(parcel);
-                dw5 dw5Var = (dw5) ((t55) obj).b;
-                if (readInt != 2) {
-                    i2 = 3;
-                    if (readInt != 3) {
-                        i2 = 1;
-                    }
-                }
-                dw5Var.c(i2);
-                parcel2.writeNoException();
-                return true;
+                lhfVar.t0 = lhfVar.s0;
+                lhfVar.y();
+                return;
             case 6:
-                if (i != 1) {
-                    return false;
+                lhfVar.s();
+                return;
+            case 7:
+                int[] iArr = new int[2];
+                lhfVar.i0.getLocationOnScreen(iArr);
+                int i = iArr[0];
+                int i2 = iArr[1];
+                lhfVar.e.getLocationOnScreen(iArr);
+                lhfVar.e.setTranslationX(nm.M(42.0f) + (i - iArr[0]));
+                lhfVar.e.setTranslationY(nm.M(44.0f) + (i2 - iArr[1]));
+                lhfVar.h.getLocationOnScreen(iArr);
+                lhfVar.h.setTranslationX(nm.M(42.0f) + (i - iArr[0]));
+                lhfVar.h.setTranslationY(nm.M(44.0f) + (i2 - iArr[1]));
+                lhfVar.f.getLocationOnScreen(iArr);
+                lhfVar.f.setTranslationX(nm.M(42.0f) + (i - iArr[0]));
+                lhfVar.f.setTranslationY(nm.M(44.0f) + (i2 - iArr[1]));
+                lhfVar.n.getLocationOnScreen(iArr);
+                lhfVar.n.setTranslationX((((lhfVar.i0.getWidth() + i) - iArr[0]) - nm.M(49.0f)) - nm.M(60.0f));
+                lhfVar.n.setTranslationY(nm.M(44.0f) + (i2 - iArr[1]));
+                lhfVar.n.setAlpha(1.0f);
+                lhfVar.e.setAlpha(1.0f);
+                lhfVar.h.setAlpha(1.0f);
+                lhfVar.f.setAlpha(1.0f);
+                lhfVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                lhfVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                lhfVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                lhfVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                return;
+            case 8:
+                lhfVar.x0.b();
+                return;
+            case 9:
+                int i3 = fna.b1;
+                if (i3 < 2) {
+                    fna.b1 = i3 + 1;
+                    SharedPreferences.Editor edit = gj7.g1().edit();
+                    edit.putInt("callEncryptionHintDisplayedCount", fna.b1);
+                    edit.apply();
+                    lhfVar.R0.setTranslationY(lhfVar.R.getY() + nm.M(36.0f));
+                    lhfVar.R0.y();
+                    return;
                 }
-                ((gp6) ((t55) obj).b).run();
-                parcel2.writeNoException();
-                return true;
+                return;
+            case 10:
+                lhfVar.x0.b();
+                return;
+            case 11:
+                lhfVar.x0.setAlpha(1.0f);
+                lhfVar.x0.invalidate();
+                ValueAnimator a = lhfVar.a(true);
+                lhfVar.L.setAlpha(0.0f);
+                lhfVar.M.setAlpha(0.0f);
+                lhfVar.R.setAlpha(0.0f);
+                lhfVar.b0.setAlpha(0.0f);
+                lhfVar.m0.setAlpha(0.0f);
+                lhfVar.k0.setAlpha(0.0f);
+                lhfVar.l0.setAlpha(0.0f);
+                lhfVar.O.setAlpha(0.0f);
+                lhfVar.P0.setAlpha(0.0f);
+                lhfVar.c0.f0 = true;
+                nm.i3(new g7f(lhfVar, a, (byte) 25), 32L);
+                return;
+            case 12:
+                lhfVar.U0 = false;
+                zjf zjfVar = lhfVar.Q0;
+                if (zjfVar == null || !zjfVar.c0) {
+                    z = false;
+                }
+                if (lhfVar.C0 && lhfVar.A0 && !lhfVar.F0 && !z) {
+                    lhfVar.N0 = System.currentTimeMillis();
+                    lhfVar.r(false);
+                    lhfVar.t0 = lhfVar.s0;
+                    lhfVar.y();
+                    return;
+                }
+                return;
+            case 13:
+                if (lhfVar.s0 == 3) {
+                    lhfVar.H.b(true, false);
+                    yjf yjfVar = lhfVar.w;
+                    if (!yjfVar.V) {
+                        yjfVar.V = true;
+                        return;
+                    }
+                    return;
+                }
+                return;
             default:
-                if (i != 1) {
-                    return false;
+                if (!lhfVar.J0 && !lhfVar.H0) {
+                    lhfVar.g();
+                    return;
                 }
-                ((o72) ((t55) obj).b).run();
-                parcel2.writeNoException();
-                return true;
+                return;
         }
-    }
-
-    public xgf(t55 t55Var, byte b) {
-        super("com.google.android.gms.maps.internal.IOnMyLocationChangeListener", (byte) 9);
-        this.c = t55Var;
-    }
-
-    public xgf(t55 t55Var, byte b, boolean z) {
-        super("com.google.android.gms.maps.internal.IOnCameraIdleListener", (byte) 9);
-        this.c = t55Var;
-    }
-
-    public xgf(t55 t55Var, char c) {
-        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback", (byte) 9);
-        this.c = t55Var;
-    }
-
-    public xgf(t55 t55Var, int i) {
-        super("com.google.android.gms.maps.internal.IOnCameraMoveStartedListener", (byte) 9);
-        this.c = t55Var;
-    }
-
-    public xgf(t55 t55Var, short s) {
-        super("com.google.android.gms.maps.internal.IOnCameraMoveListener", (byte) 9);
-        this.c = t55Var;
-    }
-
-    public xgf(kc5 kc5Var) {
-        super("com.google.android.gms.maps.internal.ICancelableCallback", (byte) 9);
-        this.c = kc5Var;
-    }
-
-    public xgf(oc5 oc5Var) {
-        super("com.google.android.gms.maps.internal.IOnMapReadyCallback", (byte) 9);
-        this.c = oc5Var;
     }
 }

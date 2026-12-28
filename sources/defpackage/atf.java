@@ -1,18 +1,43 @@
 package defpackage;
+public final class atf implements Runnable {
+    public final byte a = 1;
+    public final ctf b;
+    public final btf c;
+    public final qsf d;
 
-import android.os.Build;
-import android.util.Log;
-import j$.util.Objects;
-public final class atf extends ClassLoader {
+    public atf(ctf ctfVar, qsf qsfVar, btf btfVar) {
+        this.b = ctfVar;
+        this.d = qsfVar;
+        this.c = btfVar;
+    }
+
     @Override
-    public final Class loadClass(String str, boolean z) {
-        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
-            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
-                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
-                return fzf.class;
-            }
-            return fzf.class;
+    public final void run() {
+        byte b = this.a;
+        qsf qsfVar = this.d;
+        btf btfVar = this.c;
+        ctf ctfVar = this.b;
+        switch (b) {
+            case 0:
+                if (qsfVar != null) {
+                    ctfVar.a(btfVar, qsfVar);
+                    return;
+                } else if (btfVar.e != null) {
+                    ctfVar.c(btfVar);
+                    return;
+                } else {
+                    ctfVar.e(btfVar);
+                    return;
+                }
+            default:
+                ctfVar.a(btfVar, qsfVar);
+                return;
         }
-        return super.loadClass(str, z);
+    }
+
+    public atf(ctf ctfVar, btf btfVar, qsf qsfVar) {
+        this.b = ctfVar;
+        this.c = btfVar;
+        this.d = qsfVar;
     }
 }

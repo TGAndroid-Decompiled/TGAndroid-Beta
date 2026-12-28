@@ -1,53 +1,43 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class t89 extends ClickableSpan {
-    public final cgc a;
-    public final String b;
-    public final b99 c;
-
-    public t89(b99 b99Var, cgc cgcVar, String str) {
-        this.c = b99Var;
-        this.a = cgcVar;
-        this.b = str;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        cgc cgcVar = this.a;
-        boolean z = cgcVar.editable;
-        ProfileActivity profileActivity = this.c.e;
-        if (!z) {
-            if (profileActivity.x5 != this) {
-                profileActivity.T3(this);
-                ?? tLMethod = new TLMethod();
-                ?? tLObject = new TLObject();
-                tLObject.username = cgcVar.username;
-                tLMethod.collectible = tLObject;
-                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tLMethod, new pk7(this, cgcVar, (byte) 18)), profileActivity.getClassGuid());
-                return;
-            }
-            return;
-        }
-        profileActivity.T3(null);
-        String str = profileActivity.getMessagesController().S2 + "/" + this.b;
-        TLRPC.Chat chat = profileActivity.I2;
-        if (chat != null && chat.noforwards) {
-            return;
-        }
-        an.g(str);
-        profileActivity.P.j(56, 0L, null);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(textPaint.linkColor);
-    }
+import org.telegram.tgnet.tl.TL_stars;
+public final class t89 {
+    public TLRPC.Document A;
+    public TL_stars.TL_starGiftUnique B;
+    public long C;
+    public Bitmap D;
+    public long E;
+    public t79 F;
+    public boolean G;
+    public byte a;
+    public Drawable[] b;
+    public cn c;
+    public cn d;
+    public Bitmap e;
+    public Bitmap f;
+    public long g;
+    public boolean h;
+    public int j;
+    public Bitmap k;
+    public Bitmap l;
+    public Bitmap m;
+    public Bitmap n;
+    public int o;
+    public int p;
+    public int r;
+    public PorterDuffColorFilter u;
+    public long[] w;
+    public boolean[] x;
+    public long[] y;
+    public TLRPC.Document z;
+    public final Paint i = new Paint(2);
+    public int q = -1;
+    public int s = -1;
+    public int t = -1;
+    public final Paint v = new Paint(2);
 }

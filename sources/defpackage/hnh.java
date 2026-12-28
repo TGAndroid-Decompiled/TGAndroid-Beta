@@ -1,19 +1,12 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class hnh {
-    public static final hnh d = new hnh();
-    public final Runnable a;
-    public final Executor b;
-    public hnh c;
-
-    public hnh() {
-        this.a = null;
-        this.b = null;
-    }
-
-    public hnh(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+import android.content.SharedPreferences;
+public abstract class hnh {
+    public static void a() {
+        SharedPreferences.Editor edit = gj7.g1().edit();
+        for (an5 an5Var : an5.values()) {
+            edit.remove(an5Var.a);
+        }
+        edit.apply();
     }
 }

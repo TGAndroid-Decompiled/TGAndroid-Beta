@@ -1,17 +1,30 @@
 package defpackage;
-public final class vtg implements t68 {
-    public static final vtg a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)));
-    }
+import java.io.IOException;
+public abstract class vtg {
+    protected int zza;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final byte[] a() {
+        try {
+            g4h g4hVar = (g4h) this;
+            int e = g4hVar.e();
+            byte[] bArr = new byte[e];
+            gyg gygVar = new gyg(e, bArr);
+            cdh a = kch.c.a(g4hVar.getClass());
+            vrf vrfVar = gygVar.a;
+            if (vrfVar == null) {
+                vrfVar = new vrf(gygVar);
+            }
+            a.a(g4hVar, vrfVar);
+            if (e - gygVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            wte.i(ss6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
         }
-        throw new ClassCastException();
     }
+
+    public abstract int b(cdh cdhVar);
 }

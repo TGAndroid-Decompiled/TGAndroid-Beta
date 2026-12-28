@@ -1,16 +1,13 @@
 package defpackage;
 
-import android.widget.EditText;
-import java.lang.ref.WeakReference;
-public final class x54 extends c44 {
-    public final WeakReference a;
-
-    public x54(EditText editText) {
-        this.a = new WeakReference(editText);
-    }
-
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public abstract class x54 extends e {
     @Override
-    public final void a() {
-        y54.a((EditText) this.a.get(), 1);
+    public final View createView(Context context) {
+        zua zuaVar = new zua(context, null);
+        this.fragmentView = zuaVar;
+        return zuaVar;
     }
 }

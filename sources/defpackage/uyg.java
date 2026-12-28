@@ -1,22 +1,23 @@
 package defpackage;
 
 import android.os.Parcel;
-public abstract class uyg extends dbf implements a4h {
-    public uyg() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+import android.os.Parcelable;
+public final class uyg extends c4 {
+    public static final Parcelable.Creator<uyg> CREATOR = new urg((byte) 27);
+    public final int a;
+    public final cbh b;
+
+    public uyg(int i, cbh cbhVar) {
+        this.a = i;
+        this.b = cbhVar;
     }
 
     @Override
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
-        }
-        psf.b(parcel);
-        t((shg) psf.a(parcel, shg.CREATOR));
-        return true;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.k(parcel, 3, this.b, i);
+        wwh.s(parcel, r);
     }
 }

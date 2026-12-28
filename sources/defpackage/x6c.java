@@ -1,34 +1,27 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class x6c extends TLObject {
-    public TLRPC.TL_textWithEntities description;
-    public String suggestion;
-    public TLRPC.TL_textWithEntities title;
-    public String url;
-
-    @Override
-    public final String getName() {
-        return "pendingSuggestion";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class x6c extends v6c {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.suggestion = inputSerializedData.readString(z);
-        this.title = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.description = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.url = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-404214254);
-        outputSerializedData.writeString(this.suggestion);
-        this.title.serializeToStream(outputSerializedData);
-        this.description.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.url);
+        this.flags = inputSerializedData.readInt32(z) & (-481);
+        this.reply_to_msg_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.reply_to_peer_id = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.quote_text = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.quote_entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.quote_offset = inputSerializedData.readInt32(z);
+        }
     }
 }

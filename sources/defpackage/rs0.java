@@ -1,101 +1,117 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class rs0 extends Drawable {
-    public final long a;
-    public final Drawable b;
-    public final Paint c;
-    private final Path d;
-    public boolean e;
-    public final go f;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class rs0 implements Runnable {
+    public final byte a;
+    public final v22 b;
 
-    public rs0(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Path path = new Path();
-        this.d = path;
-        this.e = false;
-        this.f = new go(new f00(this, (byte) 26), 420L, d93.h, 0);
-        this.a = System.currentTimeMillis();
-        this.b = w50.e(context, 2131231253);
-        paint.setPathEffect(new CornerPathEffect(an.M(1.0f)));
-        path.rewind();
-        path.moveTo(-an.O(1.33f), an.O(0.16f));
-        path.lineTo(-an.O(1.33f), -an.O(3.5f));
-        path.lineTo(an.O(1.33f), -an.O(3.5f));
-        path.lineTo(an.O(1.33f), an.O(0.16f));
-        path.lineTo(an.O(3.5f), an.O(0.16f));
-        path.lineTo(0.0f, an.O(3.5f));
-        path.lineTo(-an.O(3.5f), an.O(0.16f));
-        path.close();
+    public rs0(v22 v22Var, byte b) {
+        this.a = b;
+        this.b = v22Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.b;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float e = this.f.e(this.e);
-        if (e > 0.0f) {
-            canvas.save();
-            canvas.translate(getBounds().centerX(), getBounds().centerY());
-            canvas.translate(-an.O(8.166f), an.O(5.0f));
-            float f = (e * 0.5f) + 0.5f;
-            canvas.scale(f, f);
-            int q1 = ord.q1(0.4f, -1);
-            Paint paint = this.c;
-            paint.setColor(q1);
-            canvas.drawPath(this.d, paint);
-            float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.a) % 450)) / 450.0f;
-            float f2 = 0.5f + currentTimeMillis;
-            canvas.save();
-            canvas.clipRect(-an.M(5.0f), an.V1(-an.O(3.5f), an.O(3.5f), currentTimeMillis), an.M(5.0f), an.V1(-an.O(3.5f), an.O(3.5f), f2));
-            paint.setColor(ord.q1(1.0f, -1));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
-            if (f2 > 1.0f) {
-                canvas.save();
-                canvas.clipRect(-an.M(5.0f), an.V1(-an.O(3.5f), an.O(3.5f), 0.0f), an.M(5.0f), an.V1(-an.O(3.5f), an.O(3.5f), f2 - 1.0f));
-                paint.setColor(ord.q1(1.0f, -1));
-                canvas.drawPath(this.d, paint);
-                canvas.restore();
-            }
-            canvas.restore();
-            invalidateSelf();
+    public final void run() {
+        zx3 zx3Var;
+        long j;
+        j22 j22Var;
+        o72 o72Var;
+        byte b = this.a;
+        boolean z = true;
+        boolean z2 = false;
+        v22 v22Var = this.b;
+        switch (b) {
+            case 0:
+                v22Var.hide();
+                return;
+            case 1:
+                if (v22Var.k1) {
+                    zx3Var = v22Var.b2;
+                } else {
+                    zx3Var = v22Var.Q1;
+                }
+                if (zx3Var.getEditText().getLineCount() <= 2 || TextUtils.isEmpty(zx3Var.getText().toString().trim())) {
+                    z = false;
+                }
+                v22Var.Z0(z);
+                return;
+            case 2:
+                v22Var.s1(false);
+                return;
+            case 3:
+                v22Var.s1(true);
+                return;
+            case 4:
+                v22Var.v3 = false;
+                v22Var.i1();
+                return;
+            case 5:
+                v22Var.y = null;
+                v22Var.H = (byte) 0;
+                v22Var.d();
+                return;
+            case 6:
+                v22 v22Var2 = this.b;
+                ry1 ry1Var = v22Var2.p1;
+                if (ry1Var != null) {
+                    j = ry1Var.i();
+                } else {
+                    j = 0;
+                }
+                long j2 = j;
+                z12 z12Var = v22Var2.U1;
+                v22Var2.Z1 = j2;
+                z12Var.setEffect(j2);
+                j22 j22Var2 = v22Var2.K1;
+                if (j22Var2 != v22Var2.s1 && j22Var2 != v22Var2.z1) {
+                    if (!j22Var2.W(false, 0, 0, j2, v22Var2.w0())) {
+                        v22Var2.dismiss();
+                    }
+                } else {
+                    z2 = v22Var2.R0(false, 0, 0, j2, v22Var2.w0());
+                }
+                ry1 ry1Var2 = v22Var2.p1;
+                if (ry1Var2 != null) {
+                    ry1Var2.f(!z2);
+                    v22Var2.p1 = null;
+                    return;
+                }
+                return;
+            case 7:
+                v22Var.C2 = null;
+                j22 j22Var3 = v22Var.K1;
+                if (j22Var3 != v22Var.s1 && (j22Var = v22Var.L1) != (o72Var = v22Var.z1) && j22Var3 != j22Var && j22Var3 != o72Var) {
+                    v22Var.d.removeView(j22Var3);
+                }
+                v22Var.K1.setVisibility(8);
+                v22Var.K1.B();
+                v22Var.L1.U();
+                j22 j22Var4 = v22Var.L1;
+                v22Var.K1 = j22Var4;
+                v22Var.L1 = null;
+                int[] iArr = v22Var.i3.b;
+                iArr[0] = iArr[1];
+                if (v22Var.D3 == null && v22Var.C3 != v22.j1(j22Var4)) {
+                    v22Var.A(v22Var.K1);
+                }
+                v22Var.M0();
+                v22Var.p1(v22Var.K1);
+                v22Var.T0(v22Var.k1, false);
+                v22Var.D(true);
+                v22Var.U();
+                v22Var.b4 = Integer.MAX_VALUE;
+                v22Var.q1(v22Var.K1, 0);
+                return;
+            default:
+                v22Var.V(true);
+                e eVar = v22Var.n1;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.b.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.b.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
     }
 }

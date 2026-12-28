@@ -1,27 +1,34 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.tl.TL_fragment;
-public final class vz4 implements Runnable {
-    public final byte a;
-    public final Activity b;
-    public final TL_fragment.TL_collectibleInfo c;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class vz4 {
+    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
+    public int a = -1;
+    public int b = -1;
 
-    public vz4(Activity activity, TL_fragment.TL_collectibleInfo tL_collectibleInfo, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = tL_collectibleInfo;
+    public final boolean a(String str) {
+        Matcher matcher = c.matcher(str);
+        if (matcher.find()) {
+            try {
+                String group = matcher.group(1);
+                String str2 = t7f.a;
+                int parseInt = Integer.parseInt(group, 16);
+                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
+                if (parseInt > 0 || parseInt2 > 0) {
+                    this.a = parseInt;
+                    this.b = parseInt2;
+                    return true;
+                }
+                return false;
+            } catch (NumberFormatException unused) {
+                return false;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                g31.u(this.b, this.c.url);
-                return;
-            default:
-                g31.u(this.b, this.c.url);
-                return;
-        }
+    public final void b(defpackage.jm7 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz4.b(jm7):void");
     }
 }

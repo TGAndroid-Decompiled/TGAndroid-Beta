@@ -1,42 +1,71 @@
 package defpackage;
 
-import android.os.Handler;
-import j$.util.Objects;
-public final class m4a implements Runnable {
-    public final byte a;
-    public final w4a b;
-    public final r6a c;
-    public final long d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class m4a extends EditTextBoldCursor {
+    public final rm Q1;
+    public int R1;
+    public final uo S1;
+    public final wie T1;
 
-    public m4a(w4a w4aVar, r6a r6aVar, long j, byte b) {
-        this.a = b;
-        this.b = w4aVar;
-        this.c = r6aVar;
-        this.d = j;
+    public m4a(Context context, wie wieVar) {
+        super(context);
+        this.T1 = wieVar;
+        this.Q1 = new rm(this);
+        uo uoVar = new uo(false, true, true);
+        this.S1 = uoVar;
+        uoVar.n(0.2f, 160L, h63.h);
+        uoVar.w(nm.M(15.33f));
+        uoVar.setCallback(this);
+        uoVar.b = 5;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                w4a w4aVar = this.b;
-                w4aVar.c.post(new m4a(w4aVar, this.c, this.d, (byte) 1));
-                return;
-            default:
-                w4a w4aVar2 = this.b;
-                r6a r6aVar = this.c;
-                long j = this.d;
-                if (w4aVar2.V && w4aVar2.F == r6aVar) {
-                    z4a z4aVar = w4aVar2.j;
-                    z4aVar.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + w4a.y(j));
-                    y6a y6aVar = (y6a) w4aVar2.k.b;
-                    Handler handler = y6aVar.i;
-                    hk3 hk3Var = y6aVar.d;
-                    Objects.requireNonNull(hk3Var);
-                    handler.post(new o6a(hk3Var, (byte) 0));
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.R1 < 0) {
+            i = aje.j7;
+        } else {
+            i = aje.J5;
         }
+        int a = this.Q1.a(aje.u0(i, this.T1), false);
+        uo uoVar = this.S1;
+        uoVar.u(a);
+        uoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        uoVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(36.0f), 1073741824));
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String valueOf;
+        super.onTextChanged(charSequence, i, i2, i3);
+        uo uoVar = this.S1;
+        if (uoVar != null) {
+            this.R1 = 12 - charSequence.length();
+            uoVar.a();
+            if (this.R1 > 4) {
+                valueOf = "";
+            } else {
+                valueOf = String.valueOf(this.R1);
+            }
+            uoVar.t(valueOf, true, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.S1 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

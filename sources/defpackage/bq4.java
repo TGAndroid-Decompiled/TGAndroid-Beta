@@ -1,59 +1,62 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class bq4 extends uqg {
-    public final gq4 a;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.Locale;
+public final class bq4 extends FrameLayout {
+    public a7a a;
+    public float b;
+    public float c;
+    public float d;
+    public ep e;
+    public String f;
+    public TextPaint h;
+    public int n;
 
-    public bq4(gq4 gq4Var) {
-        this.a = gq4Var;
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        gq4 gq4Var = this.a;
-        eq4 eq4Var = (eq4) gq4Var.j3.get(i);
-        eq4 eq4Var2 = (eq4) gq4Var.i3.get(i2);
-        if (eq4Var.b(eq4Var2)) {
-            byte b = eq4Var.d;
-            if (b == 4) {
-                TLObject tLObject = eq4Var.f;
-                if (tLObject instanceof TLRPC.User) {
-                    TLObject tLObject2 = eq4Var2.f;
-                    if (tLObject2 instanceof TLRPC.User) {
-                        if (((TLRPC.User) tLObject).id == ((TLRPC.User) tLObject2).id) {
-                            return true;
-                        }
-                        return false;
-                    }
-                }
-                if (tLObject instanceof TLRPC.Chat) {
-                    TLObject tLObject3 = eq4Var2.f;
-                    if ((tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            } else if (b == 6) {
-                return eq4Var.c.equals(eq4Var2.c);
-            } else {
-                if (b == 7) {
-                    return true;
-                }
-                return false;
-            }
+    public final void onDraw(Canvas canvas) {
+        TextPaint textPaint = this.h;
+        textPaint.setColor(aje.v0(null, aje.A6, false));
+        canvas.drawText(this.f, nm.M(24.0f), nm.M(24.0f), textPaint);
+        textPaint.setColor(aje.v0(null, aje.C6, false));
+        String format = String.format(Locale.ROOT, "%.2f", Float.valueOf(this.d));
+        canvas.drawText(format, (getMeasuredWidth() - nm.M(8.0f)) - textPaint.measureText(format), this.a.getY() + nm.M(23.0f), textPaint);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.n != size) {
+            a7a a7aVar = this.a;
+            float floatValue = ((Float) this.e.get(null)).floatValue();
+            float f = this.b;
+            a7aVar.setProgress((floatValue - f) / (this.c - f));
+            this.n = size;
         }
-        return false;
     }
 
     @Override
-    public final int c() {
-        return this.a.i3.size();
-    }
-
-    @Override
-    public final int d() {
-        return this.a.j3.size();
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        if (!super.performAccessibilityAction(i, bundle) && !this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
+            return false;
+        }
+        return true;
     }
 }

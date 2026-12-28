@@ -1,17 +1,50 @@
 package defpackage;
-public abstract class rph {
-    public static rah a;
+public final class rph implements fwh {
+    public static final rph b = new rph((byte) 0);
+    public final byte a;
 
-    public static synchronized zoh a(coh cohVar) {
-        zoh zohVar;
-        synchronized (rph.class) {
-            rah rahVar = a;
-            if (rahVar == null) {
-                rahVar = new rah((byte) 3);
-                a = rahVar;
-            }
-            zohVar = (zoh) rahVar.c(cohVar);
+    public rph(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return oph.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        return zohVar;
+    }
+
+    @Override
+    public final tyh zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!oph.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (tyh) oph.f(cls.asSubclass(oph.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

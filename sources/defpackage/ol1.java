@@ -1,73 +1,50 @@
 package defpackage;
+public final class ol1 extends ql1 {
+    public static final ol1 c = new ol1("CharMatcher.any()", (byte) 0);
+    public static final ol1 d = new ol1("CharMatcher.ascii()", (byte) 1);
+    public static final ol1 e = new ol1("CharMatcher.javaIsoControl()", (byte) 2);
+    public static final ol1 f = new ol1("CharMatcher.none()", (byte) 3);
+    public final String a;
+    public final byte b;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-public final class ol1 implements Runnable {
-    public final byte a;
-    public final jm1 b;
-
-    public ol1(jm1 jm1Var, byte b) {
-        this.a = b;
-        this.b = jm1Var;
+    public ol1(String str, byte b) {
+        this.b = b;
+        this.a = str;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        boolean z2 = false;
-        jm1 jm1Var = this.b;
-        switch (b) {
+    public final boolean b(char c2) {
+        switch (this.b) {
             case 0:
-                g31.u(jm1Var.getContext(), qo6.M0(2131748038, null));
-                return;
+                return true;
             case 1:
-                g31.u(jm1Var.getContext(), qo6.M0(2131748004, null));
-                return;
+                if (c2 <= 127) {
+                    return true;
+                }
+                return false;
             case 2:
-                cee ceeVar = jm1Var.a1;
-                if (ceeVar != null) {
-                    boolean z3 = jm1Var.i0;
-                    if (jm1Var.U0 != -1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    wde wdeVar = ceeVar.j3;
-                    if (z == jm1Var.d1.a()) {
-                        z2 = true;
-                    }
-                    wdeVar.O(z2);
-                    if (z3 && jm1Var.U0 != -1) {
-                        jm1Var.a();
-                        return;
-                    }
-                    return;
+                if (c2 > 31 && (c2 < 127 || c2 > 159)) {
+                    return false;
                 }
-                return;
-            case 3:
-                jm1Var.n1 = jm1Var.m1;
-                return;
-            case 4:
-                jm1Var.M0.setLoading(false);
-                return;
-            case 5:
-                jm1Var.b1.setVisibility(8);
-                return;
-            case 6:
-                jm1Var.b1.setVisibility(8);
-                return;
+                return true;
             default:
-                int i = jm1Var.r0;
-                an.r(jm1Var.v1);
-                if (jm1Var.m1 != jm1Var.n1) {
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.channel = kq7.w1(i).j1(-jm1Var.s0);
-                    tLMethod.restricted = jm1Var.m1;
-                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new sl1(jm1Var, (byte) 0));
-                    return;
-                }
-                return;
+                return false;
         }
+    }
+
+    @Override
+    public final ul1 c() {
+        switch (this.b) {
+            case 0:
+                return f;
+            case 3:
+                return c;
+            default:
+                return super.c();
+        }
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

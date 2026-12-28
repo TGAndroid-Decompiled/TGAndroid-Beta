@@ -1,16 +1,20 @@
 package defpackage;
+public enum x74 {
+    L(1),
+    M(0),
+    Q(3),
+    H(2);
+    
+    public static final x74[] e;
+    public final byte a;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class x74 {
-    public Long a;
-    public TLRPC.StickerSet b;
-    public ArrayList c = new ArrayList();
-    public TLRPC.TL_inputStickerSetID d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public int j;
+    static {
+        x74 x74Var;
+        x74 x74Var2 = L;
+        e = new x74[]{M, x74Var2, H, x74Var};
+    }
+
+    x74(int i) {
+        this.a = i;
+    }
 }

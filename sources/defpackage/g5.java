@@ -3,55 +3,55 @@ package defpackage;
 import android.view.View;
 public final class g5 implements View.OnClickListener {
     public final byte a;
-    public final d01[] b;
+    public final dz0[] b;
 
-    public g5(d01[] d01VarArr, byte b) {
+    public g5(dz0[] dz0VarArr, byte b) {
         this.a = b;
-        this.b = d01VarArr;
+        this.b = dz0VarArr;
     }
 
     @Override
     public final void onClick(View view) {
         byte b = this.a;
-        d01[] d01VarArr = this.b;
+        dz0[] dz0VarArr = this.b;
         switch (b) {
             case 0:
-                d01VarArr[0].dismiss();
+                dz0VarArr[0].dismiss();
                 return;
             case 1:
-                d01VarArr[0].dismiss();
+                dz0VarArr[0].dismiss();
                 return;
             case 2:
-                d01VarArr[0].dismiss();
+                dz0VarArr[0].dismiss();
                 return;
             case 3:
-                d01 d01Var = d01VarArr[0];
-                if (d01Var != null) {
-                    d01Var.dismiss();
+                dz0 dz0Var = dz0VarArr[0];
+                if (dz0Var != null) {
+                    dz0Var.dismiss();
                     return;
                 }
                 return;
             case 4:
-                d01VarArr[0].dismiss();
+                dz0VarArr[0].dismiss();
                 return;
             case 5:
-                d01 d01Var2 = d01VarArr[0];
-                if (d01Var2 != null) {
-                    d01Var2.dismiss();
+                dz0 dz0Var2 = dz0VarArr[0];
+                if (dz0Var2 != null) {
+                    dz0Var2.dismiss();
                     return;
                 }
                 return;
             case 6:
-                d01VarArr[0].dismiss();
+                dz0VarArr[0].dismiss();
                 return;
             case 7:
-                d01VarArr[0].dismiss();
+                dz0VarArr[0].dismiss();
                 return;
             case 8:
-                d01VarArr[0].dismiss();
+                dz0VarArr[0].dismiss();
                 return;
             default:
-                d01VarArr[0].dismiss();
+                dz0VarArr[0].dismiss();
                 return;
         }
     }

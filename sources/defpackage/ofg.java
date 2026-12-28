@@ -1,17 +1,31 @@
 package defpackage;
-public final class ofg implements t68 {
-    public static final ofg a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)), 5)));
+import android.util.Log;
+public final class ofg implements Runnable {
+    public final byte a;
+    public final dgg b;
+
+    public ofg(dgg dggVar, byte b) {
+        this.a = b;
+        this.b = dggVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        dgg dggVar = this.b;
+        switch (b) {
+            case 0:
+                el6 el6Var = dgg.i;
+                Log.i(el6Var.a, el6Var.d("transfer with type = %d has timed out", Integer.valueOf(dggVar.e)));
+                dggVar.b(101);
+                return;
+            default:
+                zfg zfgVar = new zfg(dggVar);
+                hia hiaVar = dggVar.f;
+                dvh.h(hiaVar);
+                hiaVar.a(zfgVar);
+                return;
         }
-        throw new ClassCastException();
     }
 }

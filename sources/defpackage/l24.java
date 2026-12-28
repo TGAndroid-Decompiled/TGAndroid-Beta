@@ -1,11 +1,18 @@
 package defpackage;
+public final class l24 extends qt8 {
+    @Override
+    public final void invalidate() {
+        if (ep5.b(this)) {
+            return;
+        }
+        super.invalidate();
+    }
 
-import android.graphics.drawable.Drawable;
-public abstract class l24 extends Drawable {
-    public boolean a = false;
-    public int b = 268435456;
-
-    public abstract boolean a();
-
-    public abstract void b();
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (ep5.b(this)) {
+            return;
+        }
+        super.invalidate(i, i2, i3, i4);
+    }
 }

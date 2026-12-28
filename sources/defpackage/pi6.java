@@ -1,29 +1,43 @@
 package defpackage;
-public final class pi6 implements Runnable {
-    public final byte a;
-    public final wi6 b;
 
-    public pi6(wi6 wi6Var, byte b) {
-        this.a = b;
-        this.b = wi6Var;
+import android.os.LocaleList;
+import java.util.Locale;
+public final class pi6 implements oi6 {
+    public final LocaleList a;
+
+    public pi6(Object obj) {
+        this.a = (LocaleList) obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wi6 wi6Var = this.b;
-        switch (b) {
-            case 0:
-                g31.u(wi6Var.getParentActivity(), qo6.M0(2131745718, null));
-                return;
-            case 1:
-                wi6Var.r.d.requestFocus();
-                an.J3(wi6Var.r.d);
-                return;
-            default:
-                wi6Var.r.d.clearFocus();
-                an.x1(wi6Var.r.d);
-                return;
-        }
+    public final String a() {
+        return this.a.toLanguageTags();
+    }
+
+    @Override
+    public final Object b() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        return this.a.equals(((oi6) obj).b());
+    }
+
+    @Override
+    public final Locale get(int i) {
+        return this.a.get(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

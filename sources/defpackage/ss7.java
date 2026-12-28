@@ -1,12 +1,15 @@
 package defpackage;
-public final class ss7 {
-    public int a;
-    public int b;
-    public final int c;
+public final class ss7 implements Runnable {
+    public final byte a;
+    public final st7 b;
 
-    public ss7(int i, int i2, int i3) {
-        this.c = i;
-        this.a = i2;
-        this.b = i3;
+    public ss7(st7 st7Var, byte b) {
+        this.a = b;
+        this.b = st7Var;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ss7.run():void");
     }
 }

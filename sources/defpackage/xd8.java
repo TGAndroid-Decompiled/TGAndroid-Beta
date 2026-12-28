@@ -1,76 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xd8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ce8 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+public final class xd8 extends f87 {
+    public final bf8 c0;
 
-    public xd8(ce8 ce8Var, byte b) {
-        this.a = b;
-        this.b = ce8Var;
+    public xd8(bf8 bf8Var, Context context, long j, e eVar, x73 x73Var) {
+        super(context, j, 0L, eVar, x73Var);
+        this.c0 = bf8Var;
     }
 
     @Override
-    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
-        byte b = this.a;
-        final ce8 ce8Var = this.b;
-        switch (b) {
-            case 0:
-                ce8Var.f.f(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        ce8 ce8Var2 = ce8Var;
-                        switch (b2) {
-                            case 0:
-                                ce8Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                c89 c89Var = ce8Var2.a;
-                                if (c89Var != null) {
-                                    c89Var.n2();
-                                    return;
-                                }
-                                return;
-                            default:
-                                ce8Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                c89 c89Var2 = ce8Var2.a;
-                                if (c89Var2 != null) {
-                                    c89Var2.n2();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                ce8Var.f.f(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        ce8 ce8Var2 = ce8Var;
-                        switch (b2) {
-                            case 0:
-                                ce8Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                c89 c89Var = ce8Var2.a;
-                                if (c89Var != null) {
-                                    c89Var.n2();
-                                    return;
-                                }
-                                return;
-                            default:
-                                ce8Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                c89 c89Var2 = ce8Var2.a;
-                                if (c89Var2 != null) {
-                                    c89Var2.n2();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final void f(Canvas canvas, Rect rect, float f) {
+        bf8 bf8Var = this.c0;
+        qq qqVar = bf8Var.t1;
+        qqVar.l(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = nm.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) qqVar.a);
+        canvas.drawRoundRect(rectF, f, f, bf8Var.R1);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, bf8Var.f0.c("paintDivider"));
         }
     }
 }

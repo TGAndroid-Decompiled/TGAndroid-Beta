@@ -1,17 +1,18 @@
 package defpackage;
-public final class hmg implements t68 {
-    public static final hmg a = new Object();
 
-    static {
-        ayb.w(kuf.i(jwf.class, new bvf(1)));
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class hmg extends tr5 {
+    public final Boolean b;
+    public final TaskCompletionSource c;
+
+    public hmg(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void T(Status status) {
+        wzh.a(status, this.b, this.c);
     }
 }

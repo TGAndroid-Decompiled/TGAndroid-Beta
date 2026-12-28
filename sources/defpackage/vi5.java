@@ -1,17 +1,22 @@
 package defpackage;
-public final class vi5 extends lh3 {
-    public final pl5 F;
 
-    public vi5(pl5 pl5Var) {
-        this.F = pl5Var;
+import android.app.Activity;
+public final class vi5 extends gb6 {
+    public final wi5 R2;
+
+    public vi5(wi5 wi5Var, wi5 wi5Var2, Activity activity, int i, int i2, wie wieVar) {
+        super(i, i2, wieVar, activity, wi5Var2);
+        this.R2 = wi5Var;
     }
 
     @Override
-    public final void P(pp9 pp9Var) {
-        pl5 pl5Var = this.F;
-        pl5Var.I1.invalidate();
-        pl5Var.S3.invalidate();
-        pl5Var.b.invalidate();
-        pl5Var.B1();
+    public final void dismiss() {
+        super.dismiss();
+        this.R2.F0 = false;
+    }
+
+    @Override
+    public final void j0() {
+        this.R2.F0 = false;
     }
 }

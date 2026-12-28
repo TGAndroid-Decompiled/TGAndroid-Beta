@@ -1,56 +1,33 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-public abstract class qpf {
-    public static final Object a = new Object();
-    public static ive b;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class qpf implements Runnable {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final w7f c;
 
-    public static void a(Context context) {
-        if (b == null) {
-            ive iveVar = new ive(context);
-            b = iveVar;
-            synchronized (iveVar.a) {
-                iveVar.g = true;
-            }
-        }
+    public qpf(AtomicBoolean atomicBoolean, w7f w7fVar, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = w7fVar;
     }
 
-    public static void b(Intent intent) {
-        synchronized (a) {
-            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
-                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-                b.c();
-            }
-        }
-    }
-
-    public static void c(Context context, naf nafVar, Intent intent) {
-        synchronized (a) {
-            a(context);
-            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
-            if (!booleanExtra) {
-                b.a();
-            }
-            nafVar.b(intent).addOnCompleteListener(new ryb(intent, (byte) 29));
-        }
-    }
-
-    public static ComponentName d(Context context, Intent intent) {
-        synchronized (a) {
-            a(context);
-            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
-            ComponentName startService = context.startService(intent);
-            if (startService == null) {
-                return null;
-            }
-            if (!booleanExtra) {
-                b.a();
-            }
-            return startService;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        w7f w7fVar = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$20(atomicBoolean, w7fVar);
+                return;
+            case 1:
+                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, w7fVar);
+                return;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, w7fVar);
+                return;
         }
     }
 }

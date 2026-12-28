@@ -1,19 +1,17 @@
 package defpackage;
+public final class t6h implements mz7 {
+    public static final t6h a = new Object();
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class t6h {
-    public static void a(iw5 iw5Var) {
-        if (iw5Var != null) {
-            try {
-                hw5 hw5Var = (hw5) iw5Var;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(0);
-                hw5Var.a.transact(3006, obtain, null, 1);
-                obtain.recycle();
-            } catch (RemoteException unused) {
-            }
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

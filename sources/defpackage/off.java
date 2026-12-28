@@ -1,21 +1,13 @@
 package defpackage;
+public final class off extends qe3 {
+    public final sff F;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.Objects;
-import java.util.Map;
-public final class off implements in8 {
-    public final BasePendingResult a;
-    public final l8b b;
-
-    public off(l8b l8bVar, BasePendingResult basePendingResult) {
-        this.a = basePendingResult;
-        Objects.requireNonNull(l8bVar);
-        this.b = l8bVar;
+    public off(sff sffVar) {
+        this.F = sffVar;
     }
 
     @Override
-    public final void a(Status status) {
-        ((Map) this.b.b).remove(this.a);
+    public final void P(kg9 kg9Var) {
+        this.F.invalidate();
     }
 }

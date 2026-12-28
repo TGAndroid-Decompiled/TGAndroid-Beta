@@ -1,35 +1,74 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public final class yo6 {
-    public final Uri a;
-    public final String b;
+import android.content.SharedPreferences;
+import java.util.function.LongSupplier;
+public abstract class yo6 extends au2 {
+    public final LongSupplier d;
+    public final long e;
+    public final long f;
+    public final int g;
+    public volatile boolean h;
+    public volatile long i;
 
-    public yo6(Uri uri) {
-        this(uri, uri.toString());
+    public yo6(String str, LongSupplier longSupplier, long j, long j2, int i) {
+        super(str);
+        this.d = longSupplier;
+        this.e = j;
+        this.f = j2;
+        this.g = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof yo6)) {
+    @Override
+    public final boolean b(SharedPreferences.Editor editor, y9c y9cVar) {
+        if (y9cVar instanceof cac) {
+            double d = ((cac) y9cVar).value;
+            if (d == Math.rint(d) && d >= -9.223372036854776E18d && d < 9.223372036854776E18d) {
+                long max = Math.max(this.e, Math.min(this.f, (long) d));
+                if (max != f()) {
+                    this.i = max;
+                    this.h = true;
+                    editor.putLong(e(), max);
+                    return true;
+                }
+                return false;
+            }
             return false;
-        }
-        yo6 yo6Var = (yo6) obj;
-        if (Objects.equals(this.a, yo6Var.a) && Objects.equals(this.b, yo6Var.b)) {
-            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.g == 2 && this.h) {
+            long j = this.i;
+            this.h = false;
+            editor.remove(e());
+            if (j != f()) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public yo6(Uri uri, String str) {
-        this.a = uri;
-        this.b = str;
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (sharedPreferences.contains(e())) {
+                this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
+                this.h = true;
+                return;
+            }
+            this.h = false;
+        } catch (ClassCastException e) {
+            tg4.g(e, true);
+            this.h = false;
+        }
+    }
+
+    public final long f() {
+        if (this.h) {
+            return this.i;
+        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

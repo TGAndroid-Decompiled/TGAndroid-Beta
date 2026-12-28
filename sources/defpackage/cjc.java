@@ -1,28 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class cjc extends ajc {
-    @Override
-    public final String getName() {
-        return "contacts.blockedSlice";
-    }
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_phone;
+public abstract class cjc extends TLObject {
+    public int flags;
+    public ArrayList<String> library_versions = new ArrayList<>();
+    public int max_layer;
+    public int min_layer;
+    public boolean udp_p2p;
+    public boolean udp_reflector;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.blocked = Vector.deserialize(inputSerializedData, new b1c((byte) 28), z);
-        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-513392236);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.blocked);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+    public static cjc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_phoneCallProtocol_layer110;
+        if (i != -1564789301) {
+            if (i != -58224696) {
+                tL_phoneCallProtocol_layer110 = null;
+            } else {
+                tL_phoneCallProtocol_layer110 = new cjc();
+            }
+        } else {
+            tL_phoneCallProtocol_layer110 = new TL_phone.TL_phoneCallProtocol_layer110();
+        }
+        return (cjc) TLObject.TLdeserialize("PhoneCallProtocol", tL_phoneCallProtocol_layer110, inputSerializedData, i, z);
     }
 }

@@ -1,15 +1,25 @@
 package defpackage;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.tl.TL_iv;
-public interface omd {
-    hmd c(TL_iv.pageTableCell pagetablecell, int i);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class omd extends TLMethod {
+    public x0c settings;
 
-    Paint getHeaderPaint();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return x0c.a(inputSerializedData, i, z);
+    }
 
-    Paint getLinePaint();
+    @Override
+    public final String getName() {
+        return "account.setGlobalPrivacySettings";
+    }
 
-    Paint getStripPaint();
-
-    void j(hmd hmdVar, int i);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(517647042);
+        this.settings.serializeToStream(outputSerializedData);
+    }
 }

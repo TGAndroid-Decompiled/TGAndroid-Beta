@@ -1,16 +1,24 @@
 package defpackage;
-public final class vp1 implements ihe {
-    public vp1(rx1 rx1Var) {
+public final class vp1 implements Runnable {
+    public final byte a;
+    public final m8 b;
+
+    public vp1(m8 m8Var, byte b) {
+        this.a = b;
+        this.b = m8Var;
     }
 
     @Override
-    public final Object run() {
-        boolean z;
-        if (xqd.c() && il6.e(65536)) {
-            z = true;
-        } else {
-            z = false;
+    public final void run() {
+        byte b = this.a;
+        m8 m8Var = this.b;
+        switch (b) {
+            case 0:
+                m8Var.d(true);
+                return;
+            default:
+                m8Var.d(true);
+                return;
         }
-        return Boolean.valueOf(z);
     }
 }

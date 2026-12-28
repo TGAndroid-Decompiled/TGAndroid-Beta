@@ -1,33 +1,23 @@
 package defpackage;
+public final class c87 extends hl8 {
+    public final f87 a;
 
-import android.widget.SeekBar;
-public final class c87 implements SeekBar.OnSeekBarChangeListener {
-    public final u04 a = new u04(this, (byte) 28);
-    public final e87 b;
-
-    public c87(e87 e87Var) {
-        this.b = e87Var;
+    public c87(f87 f87Var) {
+        this.a = f87Var;
     }
 
     @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            short s = e87.J0;
-            ((l97) seekBar.getTag()).j(i);
+    public final void L(int i, daf dafVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            f87 f87Var = this.a;
+            if (i < f87Var.U.size()) {
+                f87Var.y.r0((frb) f87Var.U.get(i), z, i2);
+            }
         }
     }
 
     @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        e87 e87Var = this.b;
-        if (e87Var.g0 != null) {
-            e87Var.e0.removeCallbacks(this.a);
-        }
-        e87Var.g0 = (l97) seekBar.getTag();
-    }
-
-    @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.e0.postDelayed(this.a, 500L);
+    public final defpackage.ol8 M(defpackage.xa7 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c87.M(xa7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):ol8");
     }
 }

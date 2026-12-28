@@ -1,20 +1,17 @@
 package defpackage;
-public interface vmg {
-    void a(Object obj, byte[] bArr, int i, int i2, hz6 hz6Var);
+public final class vmg implements mz7 {
+    public static final vmg a = new Object();
 
-    void b(Object obj, g9a g9aVar);
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)));
+    }
 
-    boolean c(ydg ydgVar, ydg ydgVar2);
-
-    int d(ydg ydgVar);
-
-    boolean e(Object obj);
-
-    int f(ydg ydgVar);
-
-    ydg zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

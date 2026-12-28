@@ -1,52 +1,26 @@
 package defpackage;
-public final class ib0 {
-    public int a;
-    public String b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
-    public int g;
-    public String h;
-    public String i;
-    public byte j;
+public final class ib0 extends p13 {
+    public final String a;
 
-    public final jb0 a() {
-        String str;
-        String str2;
-        String str3;
-        if (this.j == 63 && (str = this.b) != null && (str2 = this.h) != null && (str3 = this.i) != null) {
-            return new jb0(this.a, str, this.c, this.d, this.e, this.f, this.g, str2, str3);
+    public ib0(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.j & 1) == 0) {
-            sb.append(" arch");
+        if (obj instanceof p13) {
+            return this.a.equals(((ib0) ((p13) obj)).a);
         }
-        if (this.b == null) {
-            sb.append(" model");
-        }
-        if ((this.j & 2) == 0) {
-            sb.append(" cores");
-        }
-        if ((this.j & 4) == 0) {
-            sb.append(" ram");
-        }
-        if ((this.j & 8) == 0) {
-            sb.append(" diskSpace");
-        }
-        if ((this.j & 16) == 0) {
-            sb.append(" simulator");
-        }
-        if ((this.j & 32) == 0) {
-            sb.append(" state");
-        }
-        if (this.h == null) {
-            sb.append(" manufacturer");
-        }
-        if (this.i == null) {
-            sb.append(" modelClass");
-        }
-        dld.b(sw2.o("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return h50.k(new StringBuilder("Log{content="), this.a, "}");
     }
 }

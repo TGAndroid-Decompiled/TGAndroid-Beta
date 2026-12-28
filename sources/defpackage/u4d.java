@@ -1,30 +1,23 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class u4d extends TLMethod {
-    public TLRPC.InputPeer participant;
-    public TLRPC.InputPeer peer;
-    public String rank;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.editChatParticipantRank";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1609616720);
-        this.peer.serializeToStream(outputSerializedData);
-        this.participant.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.rank);
+public abstract class u4d extends TLObject {
+    public static u4d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1021538482) {
+            if (i != 2045480115) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.external_exceptions = new ArrayList<>();
+                tLObject2.inapp_exceptions = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (u4d) TLObject.TLdeserialize("account.WebBrowserSettings", tLObject, inputSerializedData, i, z);
     }
 }

@@ -1,25 +1,129 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
-import java.util.regex.Pattern;
-public final class d54 extends pce {
-    public final e54 e;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
+public final class d54 extends ImageView {
+    public int a;
+    public boolean b;
+    public nn c;
+    public cn d;
+    public i44 e;
+    public float f;
+    public ValueAnimator h;
 
-    public d54(e54 e54Var, String str) {
-        super(str, (gqd) null);
-        this.e = e54Var;
+    public d54(Context context) {
+        super(context);
+        setScaleType(ImageView.ScaleType.CENTER);
+        int i = aje.c6;
+        wu9 W = aje.W(aje.v0(null, i, false), nm.M(2.0f), nm.M(2.0f));
+        yje M = cke.M(i);
+        setBackground(W);
+        cke.j(this, W, null, M, null);
+    }
+
+    public final void a(jz3 jz3Var, boolean z) {
+        setImageDrawable(jz3Var);
+        this.b = z;
+    }
+
+    public final void b(nn nnVar, int i) {
+        this.c = nnVar;
+        cn cnVar = null;
+        if (nnVar != null) {
+            if (nnVar.standard) {
+                i = 8;
+            } else {
+                int i2 = nnVar.cacheType;
+                if (i2 >= 0) {
+                    i = i2;
+                }
+            }
+            TLRPC.Document document = nnVar.document;
+            int i3 = b6f.w0;
+            if (document != null) {
+                cnVar = cn.l(i3, i, document);
+            } else {
+                cnVar = cn.m(i3, nnVar.documentId, null, i);
+            }
+        }
+        cn cnVar2 = this.d;
+        if (cnVar2 == cnVar) {
+            return;
+        }
+        if (cnVar2 != null && isAttachedToWindow()) {
+            this.d.o(this);
+        }
+        this.d = cnVar;
+        if (cnVar != null && isAttachedToWindow()) {
+            this.d.b(this);
+        }
+        invalidate();
+    }
+
+    public nn getSpan() {
+        return this.c;
     }
 
     @Override
-    public final void onClick(View view) {
-        e54 e54Var = this.e;
-        i54 i54Var = e54Var.y;
-        Pattern pattern = i54.O1;
-        kq7 w1 = kq7.w1(i54Var.a);
-        String url = getURL();
-        i54 i54Var2 = e54Var.y;
-        w1.O3(url, i54Var2.l1, 1, null);
-        i54Var2.C0();
-        i54Var2.dismiss();
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        cn cnVar = this.d;
+        if (cnVar != null) {
+            cnVar.b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        cn cnVar = this.d;
+        if (cnVar != null) {
+            cnVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d54.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.view.View");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.h) != null) {
+                valueAnimator.removeAllListeners();
+                this.h.cancel();
+            }
+            if (!z) {
+                float f = this.f;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.h = ofFloat;
+                    ofFloat.addUpdateListener(new ht1(this, (byte) 28));
+                    this.h.addListener(new ch2(this, (byte) 22));
+                    h50.p(5.0f, this.h);
+                    this.h.setDuration(350L);
+                    this.h.start();
+                }
+            }
+        }
     }
 }

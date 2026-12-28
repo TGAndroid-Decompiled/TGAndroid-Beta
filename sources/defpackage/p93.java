@@ -1,27 +1,19 @@
 package defpackage;
+public final class p93 extends vy2 {
+    public ewf a;
+    public Object b;
+    public final ewf c;
+    public int d;
 
-import android.database.Cursor;
-import android.widget.Filter;
-public final class p93 extends Filter {
-    public o93 a;
-
-    @Override
-    public final CharSequence convertResultToString(Object obj) {
-        return this.a.c((Cursor) obj);
+    public p93(ewf ewfVar, vy2 vy2Var) {
+        super(vy2Var);
+        this.c = ewfVar;
     }
 
     @Override
-    public final android.widget.Filter.FilterResults performFiltering(java.lang.CharSequence r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p93.performFiltering(java.lang.CharSequence):android.widget.Filter$FilterResults");
-    }
-
-    @Override
-    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
-        o93 o93Var = this.a;
-        Cursor cursor = o93Var.c;
-        Object obj = filterResults.values;
-        if (obj != null && obj != cursor) {
-            o93Var.b((Cursor) obj);
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.f(this);
     }
 }

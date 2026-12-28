@@ -1,152 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.InputFilter;
-import android.util.AttributeSet;
-import android.widget.ToggleButton;
-public final class zs extends ToggleButton implements exd {
-    public final t35 a;
-    public final os b;
-    public hr c;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class zs extends LinearLayout implements tie {
+    public static final int h = 0;
+    public Paint a;
+    public Paint b;
+    public ys c;
+    public TextView d;
+    public float e;
+    public boolean f;
 
-    public zs(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 16842827);
-        yud.a(getContext(), this);
-        t35 t35Var = new t35(this);
-        this.a = t35Var;
-        t35Var.h(attributeSet, 16842827);
-        os osVar = new os(this);
-        this.b = osVar;
-        osVar.f(attributeSet, 16842827);
-        getEmojiTextViewHelper().a(attributeSet, 16842827);
+    public final void a(float f) {
+        this.e = f;
+        this.f = true;
+        TextView textView = this.d;
+        int v0 = aje.v0(null, aje.A6, false);
+        int i = aje.C6;
+        textView.setTextColor(ro2.f(f, v0, aje.v0(null, i, false)));
+        Paint paint = this.a;
+        paint.setColor(ro2.f(f, ro2.p(aje.v0(null, aje.G6, false), 63), aje.v0(null, i, false)));
+        paint.setStrokeWidth(Math.max(2, nm.M(nm.V1(0.5f, 2.0f, f))));
+        invalidate();
     }
 
-    private hr getEmojiTextViewHelper() {
-        hr hrVar = this.c;
-        if (hrVar == null) {
-            hr hrVar2 = new hr(this);
-            this.c = hrVar2;
-            return hrVar2;
+    public final void b(boolean z, boolean z2) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        return hrVar;
+        float f2 = this.e;
+        if (f == f2 && z2) {
+            return;
+        }
+        if (z2) {
+            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
+            duration.setInterpolator(sw3.e);
+            duration.addUpdateListener(new f0(this, (byte) 8));
+            duration.start();
+            return;
+        }
+        a(f);
     }
 
     @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.b();
-        }
-        os osVar = this.b;
-        if (osVar != null) {
-            osVar.b();
-        }
-    }
-
-    public ColorStateList getSupportBackgroundTintList() {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            return t35Var.f();
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            return t35Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.b.d();
-    }
-
-    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.b.e();
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = nm.P;
+        ys ysVar = this.c;
+        rectF.set(ysVar.getLeft() + strokeWidth, ysVar.getTop() + strokeWidth, ysVar.getRight() - strokeWidth, ysVar.getBottom() - strokeWidth);
+        canvas.drawRoundRect(rectF, nm.M(18.0f), nm.M(18.0f), this.b);
+        super.draw(canvas);
+        canvas.drawRoundRect(rectF, nm.M(18.0f), nm.M(18.0f), paint);
     }
 
     @Override
-    public void setAllCaps(boolean z) {
-        super.setAllCaps(z);
-        getEmojiTextViewHelper().b(z);
-    }
-
-    @Override
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.i();
+    public final void updateColors() {
+        try {
+            if (this.f && this.d != null) {
+                a(this.e);
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
     @Override
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.j(i);
-        }
-    }
-
-    @Override
-    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        os osVar = this.b;
-        if (osVar != null) {
-            osVar.b();
-        }
-    }
-
-    @Override
-    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        os osVar = this.b;
-        if (osVar != null) {
-            osVar.b();
-        }
-    }
-
-    public void setEmojiCompatEnabled(boolean z) {
-        getEmojiTextViewHelper().c(z);
-    }
-
-    @Override
-    public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((csg) getEmojiTextViewHelper().b.b).a(inputFilterArr));
-    }
-
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.p(colorStateList);
-        }
-    }
-
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        t35 t35Var = this.a;
-        if (t35Var != null) {
-            t35Var.q(mode);
-        }
-    }
-
-    @Override
-    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        os osVar = this.b;
-        osVar.l(colorStateList);
-        osVar.b();
-    }
-
-    @Override
-    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        os osVar = this.b;
-        osVar.m(mode);
-        osVar.b();
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

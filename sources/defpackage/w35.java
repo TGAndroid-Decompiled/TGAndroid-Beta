@@ -1,34 +1,51 @@
 package defpackage;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class w35 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+import android.content.Context;
+import android.view.View;
+public final class w35 extends c3f {
+    public static final int b = 0;
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (matcher.find()) {
-            try {
-                String group = matcher.group(1);
-                String str2 = ghe.a;
-                int parseInt = Integer.parseInt(group, 16);
-                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-                if (parseInt > 0 || parseInt2 > 0) {
-                    this.a = parseInt;
-                    this.b = parseInt2;
-                    return true;
-                }
-                return false;
-            } catch (NumberFormatException unused) {
-                return false;
-            }
-        }
-        return false;
+    static {
+        c3f.h(new c3f());
     }
 
-    public final void b(defpackage.mt7 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w35.b(mt7):void");
+    @Override
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        int i;
+        hba hbaVar = (hba) view;
+        vo2 vo2Var = d3fVar.l;
+        CharSequence charSequence = d3fVar.m;
+        CharSequence charSequence2 = d3fVar.n;
+        hbaVar.x.setVisibility(8);
+        hbaVar.L = null;
+        hbaVar.M = null;
+        cg0 cg0Var = hbaVar.c;
+        cg0Var.setRoundRadius(nm.M(20.0f));
+        cg0Var.setImageDrawable(vo2Var);
+        eh0 eh0Var = hbaVar.d;
+        eh0Var.k(charSequence);
+        boolean[] zArr = hbaVar.s;
+        zArr[0] = false;
+        hbaVar.setSubtitle(charSequence2);
+        hua huaVar = hbaVar.e;
+        if (zArr[0]) {
+            i = aje.h5;
+        } else {
+            i = aje.l5;
+        }
+        cke.W(huaVar, i, hbaVar.a);
+        ji2 ji2Var = hbaVar.w;
+        if (ji2Var != null) {
+            ji2Var.setAlpha(1.0f);
+        }
+        eh0Var.i(null);
+        hbaVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        hba hbaVar = new hba(context, false, false, wieVar, false);
+        hbaVar.setCellBackgroundVisible(false);
+        return hbaVar;
     }
 }

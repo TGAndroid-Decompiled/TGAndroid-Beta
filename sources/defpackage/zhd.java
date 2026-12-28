@@ -2,27 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class zhd extends TLMethod {
-    public TLRPC.TL_inputStickerSetItem new_sticker;
-    public TLRPC.InputDocument sticker;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class zhd extends TLObject {
+    public vxb response;
 
     @Override
     public final String getName() {
-        return "stickers.replaceSticker";
+        return "toncenter.apiResponse";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.response = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1184253338);
-        this.sticker.serializeToStream(outputSerializedData);
-        this.new_sticker.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1399980519);
+        this.response.serializeToStream(outputSerializedData);
     }
 }

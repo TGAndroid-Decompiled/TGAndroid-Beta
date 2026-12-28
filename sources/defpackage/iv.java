@@ -1,27 +1,7 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import org.telegram.ui.o;
-public final class iv implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final o b;
-
-    public iv(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
-    }
-
+public final class iv extends tva {
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                oVar.o0 = null;
-                return;
-            default:
-                oVar.c.e(true);
-                return;
-        }
+    public final int p() {
+        return -1;
     }
 }

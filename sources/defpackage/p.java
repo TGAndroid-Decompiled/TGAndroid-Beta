@@ -1,40 +1,36 @@
 package defpackage;
 
-import android.view.View;
-public final class p implements View.OnClickListener {
+import android.app.Activity;
+import org.telegram.ui.Wallet.c;
+public final class p implements w7f {
     public final byte a;
-    public final y66 b;
-    public final boolean c;
-    public final Runnable d;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public p(y66 y66Var, boolean z, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = y66Var;
-        this.c = z;
-        this.d = runnable;
+    public p(gu7 gu7Var, String str, jg7 jg7Var, Activity activity) {
+        this.a = (byte) 23;
+        this.b = gu7Var;
+        this.c = str;
+        this.d = jg7Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.d;
-        boolean z = this.c;
-        y66 y66Var = this.b;
-        switch (b) {
-            case 0:
-                y66Var.v();
-                if (!z && runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            default:
-                y66Var.v();
-                if (!z && runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-        }
+    public final void a(java.lang.Object r26, java.lang.Object r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public p(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+    }
+
+    public p(c cVar, ew0 ew0Var, String str, String str2) {
+        this.a = (byte) 16;
+        this.b = ew0Var;
+        this.c = str;
+        this.d = str2;
     }
 }

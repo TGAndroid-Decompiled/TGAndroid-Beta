@@ -1,197 +1,101 @@
 package defpackage;
 
-import android.util.SparseIntArray;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
-public final class skb extends uqg {
-    public int a;
-    public final kkb b;
-    public final xh6 c;
-    public final SparseIntArray d = new SparseIntArray();
-    public int e = -1;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public int j = -1;
-    public int k = -1;
-    public int l = -1;
-    public int m = -1;
-    public int n = -1;
-    public int o = -1;
-    public int p = -1;
-    public int q = -1;
-    public int r = -1;
-    public int s = -1;
-    public int t = -1;
-    public int u = -1;
-    public int v = -1;
-    public int w = -1;
-    public int x = -1;
+import org.telegram.messenger.ImageReceiver;
+public final class skb extends rkb {
+    public final eib a;
+    public final ebc b;
+    public final ec9 c;
+    public final vkb d;
 
-    public skb(kkb kkbVar, xh6 xh6Var) {
-        this.b = kkbVar;
-        this.c = xh6Var;
+    public skb(vkb vkbVar, ebc ebcVar) {
+        this.d = vkbVar;
+        eib eibVar = new eib(null);
+        this.a = eibVar;
+        ec9 ec9Var = new ec9(null);
+        this.c = ec9Var;
+        this.b = ebcVar;
+        if (ebcVar.flipped) {
+            eibVar.b(true, false);
+        }
+        if (ebcVar.dark) {
+            eibVar.a();
+        }
+        ec9Var.i = true;
+        ec9Var.e(id9.e(ebcVar.reaction));
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        if (this.d.get(i) == this.b.d(i2)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        SparseIntArray sparseIntArray = this.d;
-        int i3 = sparseIntArray.get(i);
-        kkb kkbVar = this.b;
-        if (i3 == 13 && kkbVar.d(i2) == 13) {
-            return true;
-        }
-        if (sparseIntArray.get(i) == 10 && kkbVar.d(i2) == 10) {
-            return true;
-        }
-        int i4 = this.w;
-        if (i >= i4 && i <= this.x) {
-            if (i - i4 == i2 - kkbVar.M) {
-                return true;
-            }
-            return false;
-        } else if (i == this.e && i2 == kkbVar.e) {
-            return true;
-        } else {
-            if (i == this.f && i2 == kkbVar.h) {
-                return true;
-            }
-            if (i == this.g && i2 == kkbVar.r) {
-                return true;
-            }
-            if (i == this.h && i2 == kkbVar.s) {
-                return true;
-            }
-            if (i == this.i && i2 == kkbVar.w) {
-                return true;
-            }
-            if (i == this.j && i2 == kkbVar.x) {
-                return true;
-            }
-            if (i == this.k && i2 == kkbVar.y) {
-                return true;
-            }
-            if (i == this.l && i2 == kkbVar.n) {
-                return true;
-            }
-            if (i == this.m && i2 == kkbVar.H) {
-                return true;
-            }
-            if (i == this.q && i2 == kkbVar.O) {
-                return true;
-            }
-            if (i == this.r && i2 == kkbVar.P) {
-                return true;
-            }
-            if (i == this.s && i2 == kkbVar.Q) {
-                return true;
-            }
-            if (i == this.t && i2 == kkbVar.R) {
-                return true;
-            }
-            if (i == this.u && i2 == kkbVar.S) {
-                return true;
-            }
-            if (i == this.v && i2 == kkbVar.T) {
-                return true;
-            }
-            if (i == this.n && i2 == kkbVar.I) {
-                return true;
-            }
-            if (i == this.o && i2 == kkbVar.J) {
-                return true;
-            }
-            if (i == this.p && i2 == kkbVar.K) {
-                return true;
-            }
-            return false;
-        }
-    }
-
-    @Override
-    public final int c() {
-        return this.b.g0;
-    }
-
-    @Override
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e() {
+    public final void a(Canvas canvas, float f) {
+        ImageReceiver imageReceiver;
         int i;
-        long j;
-        View m;
-        SparseIntArray sparseIntArray = this.d;
-        sparseIntArray.clear();
-        kkb kkbVar = this.b;
-        this.a = kkbVar.g0;
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.a; i3++) {
-            sparseIntArray.put(i3, kkbVar.d(i3));
+        ec9 ec9Var = this.c;
+        cn cnVar = ec9Var.b;
+        if (cnVar != null) {
+            imageReceiver = cnVar.k;
+        } else {
+            imageReceiver = ec9Var.a;
         }
-        this.e = kkbVar.e;
-        this.f = kkbVar.h;
-        this.g = kkbVar.r;
-        this.h = kkbVar.s;
-        this.i = kkbVar.w;
-        this.j = kkbVar.x;
-        this.k = kkbVar.y;
-        this.l = kkbVar.n;
-        this.m = kkbVar.H;
-        this.w = kkbVar.M;
-        this.x = kkbVar.N;
-        this.n = kkbVar.I;
-        this.o = kkbVar.J;
-        this.p = kkbVar.K;
-        this.q = kkbVar.O;
-        this.r = kkbVar.P;
-        this.s = kkbVar.Q;
-        this.t = kkbVar.R;
-        this.u = kkbVar.S;
-        this.v = kkbVar.T;
-        kkbVar.E();
-        xh6 xh6Var = this.c;
-        int K0 = xh6Var.K0();
-        int M0 = xh6Var.M0();
-        while (true) {
-            if (K0 <= M0) {
-                if (kkbVar.c(K0) != -1 && (m = xh6Var.m(K0)) != null) {
-                    j = kkbVar.c(K0);
-                    i = m.getTop();
-                    break;
-                }
-                K0++;
+        if (imageReceiver != null && imageReceiver.C() && imageReceiver.B()) {
+            pa9 x = imageReceiver.x();
+            if (x != null && x.u()) {
+                return;
+            }
+            vkb vkbVar = this.d;
+            double d = vkbVar.d;
+            ebc ebcVar = this.b;
+            vac vacVar = ebcVar.coordinates;
+            float f2 = (float) (((vacVar.x * d) / 100.0d) + vkbVar.b);
+            double d2 = vkbVar.c;
+            double d3 = vkbVar.e;
+            float f3 = (float) (((vacVar.y * d3) / 100.0d) + d2);
+            float f4 = ((float) ((d * vacVar.w) / 100.0d)) / 2.0f;
+            float f5 = ((float) ((d3 * vacVar.h) / 100.0d)) / 2.0f;
+            eib eibVar = this.a;
+            eibVar.setBounds((int) (f2 - f4), (int) (f3 - f5), (int) (f4 + f2), (int) (f5 + f3));
+            eibVar.e = (int) (255.0f * f);
+            canvas.save();
+            double d4 = ebcVar.coordinates.rotation;
+            if (d4 != 0.0d) {
+                canvas.rotate((float) d4, f2, f3);
+            }
+            Rect rect = nm.Q;
+            float height = (eibVar.getBounds().height() * 0.61f) / 2.0f;
+            rect.set((int) (eibVar.getBounds().centerX() - height), (int) (eibVar.getBounds().centerY() - height), (int) (eibVar.getBounds().centerX() + height), (int) (eibVar.getBounds().centerY() + height));
+            eibVar.c(1.0f);
+            eibVar.draw(canvas);
+            ec9Var.c(rect);
+            ec9Var.h = f;
+            if (eibVar.a == 1) {
+                i = -1;
             } else {
-                i = 0;
-                j = -1;
-                break;
+                i = -16777216;
             }
+            ec9Var.d(i);
+            ec9Var.a(canvas);
+            canvas.restore();
         }
-        re8.a(this, true).c(kkbVar);
-        if (j != -1) {
-            while (true) {
-                if (i2 < kkbVar.g0) {
-                    if (kkbVar.c(i2) == j) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    i2 = -1;
-                    break;
-                }
-            }
-            if (i2 > 0) {
-                xh6Var.g1(i2, i);
-            }
+    }
+
+    @Override
+    public final void b(boolean z) {
+        this.c.b(z);
+    }
+
+    @Override
+    public final void c(View view) {
+        ec9 ec9Var = this.c;
+        if (ec9Var.f == view) {
+            return;
         }
+        if (ec9Var.g) {
+            ec9Var.b(false);
+            ec9Var.f = view;
+            ec9Var.b(true);
+            return;
+        }
+        ec9Var.f = view;
     }
 }

@@ -1,80 +1,114 @@
 package defpackage;
 
 import android.app.Activity;
-import android.content.Context;
-import android.os.Build;
-public final class id8 extends y34 {
-    public final int C1;
-    public final sd8 D1;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class id8 implements Runnable {
+    public final byte a;
+    public final bf8 b;
 
-    public id8(sd8 sd8Var, Context context, ww5 ww5Var, int i) {
-        super(ww5Var, context, false, false);
-        this.D1 = sd8Var;
-        this.C1 = i;
+    public id8(bf8 bf8Var, byte b) {
+        this.a = b;
+        this.b = bf8Var;
     }
 
     @Override
-    public final boolean A0(java.lang.Integer r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.id8.A0(java.lang.Integer):boolean");
-    }
-
-    @Override
-    public final boolean B0(Runnable runnable) {
-        lvb lvbVar = ((qub) this.D1).k2;
-        Activity activity = lvbVar.b;
-        if (activity != null) {
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") != 0) {
-                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, 115);
-                    lvbVar.C2 = (f53) runnable;
-                    return false;
+    public final void run() {
+        float f;
+        byte b = this.a;
+        boolean z = false;
+        bf8 bf8Var = this.b;
+        switch (b) {
+            case 0:
+                bf8Var.b0(true);
+                return;
+            case 1:
+                bf8Var.R0(false);
+                gj7.g1().edit().putInt("taptostorysoundhint", gj7.g1().getInt("taptostorysoundhint", 0) + 1).apply();
+                return;
+            case 2:
+                bf8Var.N1.setVisibility(8);
+                return;
+            case 3:
+                if (!bf8Var.n0.K0) {
+                    bf8Var.d3 = null;
+                    if (bf8Var.l0 == null) {
+                        ym5 ym5Var = new ym5(bf8Var.getContext(), 3);
+                        ym5Var.p(1.0f, -22.0f);
+                        bf8Var.l0 = ym5Var;
+                        ym5Var.i(ro2.p(ro2.f(0.13f, -16777216, -1), 240));
+                        ym5 ym5Var2 = bf8Var.l0;
+                        ym5Var2.b0 = false;
+                        ym5Var2.v(ki6.M0(2131745963, null));
+                        bf8Var.l0.setPadding(nm.M(8.0f), 0, nm.M(8.0f), nm.M(1.0f));
+                        ie8 ie8Var = bf8Var.G0;
+                        ym5 ym5Var3 = bf8Var.l0;
+                        if (bf8Var.b2) {
+                            f = 0.0f;
+                        } else {
+                            f = 56.0f;
+                        }
+                        ie8Var.addView(ym5Var3, nqh.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, f));
+                    }
+                    bf8Var.l0.y();
+                    fna.I(true);
+                    return;
                 }
-                return true;
-            } else if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0) {
-                activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 115);
-                lvbVar.C2 = (f53) runnable;
-                return false;
-            } else {
-                return true;
-            }
+                return;
+            case 4:
+                bf8Var.E0();
+                return;
+            case 5:
+                ((hkb) bf8Var.u1).b(true);
+                return;
+            case 6:
+                bf8Var.B0();
+                return;
+            case 7:
+                bf8Var.o3 = 0L;
+                vd8 vd8Var = bf8Var.F1;
+                if (vd8Var != null) {
+                    vd8Var.Q(true);
+                    bf8Var.F1.Q2();
+                    bf8Var.b0(true);
+                    return;
+                }
+                return;
+            case 8:
+                Activity X = nm.X(bf8Var.getContext());
+                if (X != null) {
+                    nd8 nd8Var = new nd8(bf8Var, X, (byte) 1);
+                    qkb qkbVar = ((hkb) bf8Var.u1).d;
+                    pkb pkbVar = qkbVar.D0;
+                    if (pkbVar != null) {
+                        z = pkbVar.release(nd8Var);
+                        qkbVar.D0 = null;
+                    }
+                    if (!z) {
+                        nm.i3(nd8Var, 80L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 9:
+                qkb qkbVar2 = ((hkb) bf8Var.u1).d;
+                qkbVar2.l1 = false;
+                qkbVar2.U();
+                return;
+            case 10:
+                bf8Var.y0(null);
+                return;
+            case 11:
+                qkb qkbVar3 = bf8Var.n0;
+                if (qkbVar3 != null) {
+                    qkbVar3.L(new PremiumPreviewFragment(0, "noncontacts"));
+                    return;
+                }
+                return;
+            default:
+                bf8Var.x3 = true;
+                bf8Var.setActive(false);
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final void h0() {
-        this.D1.L0(this.C1);
-    }
-
-    @Override
-    public final boolean z0(Integer num) {
-        od8 od8Var = this.D1.v0;
-        if (num.intValue() == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < od8Var.getChildCount(); i2++) {
-                if (od8Var.getChildAt(i2) instanceof hl9) {
-                    i++;
-                }
-            }
-            int f = kq7.w1(this.a).r4.O1.f();
-            uz0 uz0Var = this.c;
-            if (i >= f && !mfe.h(this.a).p()) {
-                String G = qo6.G(kq7.w1(this.a).r4.P1.f(), "StoryPremiumWidgets2", new Object[0]);
-                try {
-                    uz0Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-                new x51(uz0Var, this.K0).I(2131624228, qo6.M0(2131748841, null), an.S2(G, ord.Rc, 0, new g24(this, (byte) 2), this.K0)).k(true);
-                return false;
-            } else if (i >= kq7.w1(this.a).r4.P1.f()) {
-                try {
-                    uz0Var.performHapticFeedback(3);
-                } catch (Exception unused2) {
-                }
-                new x51(uz0Var, this.K0).I(2131623982, qo6.M0(2131748617, "LimitReached"), qo6.G(kq7.w1(this.a).r4.P1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
-                return false;
-            }
-        }
-        return true;
     }
 }

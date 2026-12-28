@@ -1,17 +1,13 @@
 package defpackage;
-public final class e6g implements t68 {
-    public static final e6g a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, new djf(1)));
-    }
+import android.util.Base64;
+import java.security.SecureRandom;
+public abstract class e6g {
+    public static final SecureRandom a = new SecureRandom();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static String a() {
+        byte[] bArr = new byte[16];
+        a.nextBytes(bArr);
+        return Base64.encodeToString(bArr, 11);
     }
 }

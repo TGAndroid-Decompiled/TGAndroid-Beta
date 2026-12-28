@@ -1,10 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class dyb {
-    public final ArrayList a;
+import org.telegram.tgnet.OutputSerializedData;
+public final class dyb extends zxb {
+    @Override
+    public final String getName() {
+        return "dialogFilterDefault";
+    }
 
-    public dyb(ArrayList arrayList) {
-        this.a = arrayList;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(909284270);
     }
 }

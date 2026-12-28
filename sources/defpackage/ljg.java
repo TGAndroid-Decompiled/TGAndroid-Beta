@@ -1,129 +1,83 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class ljg extends LinkedHashMap {
-    public static final ljg b;
-    public boolean a = true;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ljg extends c4 {
+    public static final Parcelable.Creator<ljg> CREATOR = new oig((byte) 24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final tdg e;
+    public final String f;
+    public final Bundle h;
 
-    static {
-        ljg ljgVar = new ljg();
-        b = ljgVar;
-        ljgVar.a = false;
-    }
-
-    public static int b(Object obj) {
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            int length = bArr.length;
-            Charset charset = dfg.a;
-            int i = length;
-            for (byte b2 : bArr) {
-                i = (i * 31) + b2;
-            }
-            if (i == 0) {
-                return 1;
-            }
-            return i;
-        } else if (!(obj instanceof xvg)) {
-            return obj.hashCode();
+    public ljg(String str, String str2, String str3, String str4, tdg tdgVar, String str5, Bundle bundle) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = tdgVar;
+        this.f = str5;
+        if (bundle != null) {
+            this.h = bundle;
         } else {
-            yaf.a();
-            return 0;
+            bundle = Bundle.EMPTY;
+            this.h = bundle;
         }
-    }
-
-    public final void c() {
-        if (this.a) {
+        ClassLoader classLoader = ljg.class.getClassLoader();
+        if (classLoader != null) {
+            bundle.setClassLoader(classLoader);
             return;
         }
-        yaf.a();
+        StringBuilder sb = new StringBuilder(29);
+        sb.append((CharSequence) "expected a non-null reference", 0, 29);
+        throw new RuntimeException(sb.toString());
     }
 
-    @Override
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ActionImpl { { actionType: '");
+        sb.append(this.a);
+        sb.append("' } { objectName: '");
+        sb.append(this.b);
+        sb.append("' } { objectUrl: '");
+        sb.append(this.c);
+        sb.append("' } ");
+        String str = this.d;
+        if (str != null) {
+            vs8.A("{ objectSameAs: '", str, "' } ", sb);
         }
-        return super.entrySet();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return true;
+        tdg tdgVar = this.e;
+        if (tdgVar != null) {
+            sb.append("{ metadata: '");
+            sb.append(tdgVar.toString());
+            sb.append("' } ");
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
+        String str2 = this.f;
+        if (str2 != null) {
+            vs8.A("{ actionStatus: '", str2, "' } ", sb);
         }
-        return i;
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = dfg.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = dfg.a;
-            obj.getClass();
-            map.get(obj).getClass();
+        Bundle bundle = this.h;
+        if (!bundle.isEmpty()) {
+            sb.append("{ ");
+            sb.append(bundle);
+            sb.append(" } ");
         }
-        super.putAll(map);
+        sb.append("}");
+        return sb.toString();
     }
 
     @Override
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 1, this.a);
+        wwh.l(parcel, 2, this.b);
+        wwh.l(parcel, 3, this.c);
+        wwh.l(parcel, 4, this.d);
+        wwh.k(parcel, 5, this.e, i);
+        wwh.l(parcel, 6, this.f);
+        wwh.b(parcel, 7, this.h);
+        wwh.s(parcel, r);
     }
 }

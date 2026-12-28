@@ -1,25 +1,13 @@
 package defpackage;
 
-import java.io.FileInputStream;
-import java.nio.channels.FileLock;
-public final class qw7 extends q13 {
-    public sx7 a;
-    public FileInputStream b;
-    public FileLock c;
-    public boolean d;
-    public Object e;
-    public final rw7 f;
-    public int h;
-
-    public qw7(rw7 rw7Var, p13 p13Var) {
-        super(p13Var);
-        this.f = rw7Var;
+import android.app.Notification;
+import android.net.Uri;
+public abstract class qw7 {
+    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
+        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= Integer.MIN_VALUE;
-        return this.f.e(null, this);
+    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
+        return message.setData(str, uri);
     }
 }

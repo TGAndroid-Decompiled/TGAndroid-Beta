@@ -1,30 +1,31 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class b58 {
-    public final long a;
-    public String b;
-    public final HashMap c;
-    public boolean d;
-    public long e;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+public final class b58 implements k8, z7f {
+    public final y58 a;
 
-    public b58(String str, long j, int i, long j2, long j3) {
-        HashMap hashMap = new HashMap();
-        this.c = hashMap;
-        this.a = j;
-        this.b = str;
-        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
-        this.e = j2;
+    public b58(y58 y58Var) {
+        this.a = y58Var;
     }
 
-    public final long a() {
-        long j = -1;
-        for (Pair pair : this.c.values()) {
-            if (j == -1 || j > ((Long) pair.first).longValue()) {
-                j = ((Long) pair.first).longValue();
-            }
+    @Override
+    public final void i(Object obj, TLRPC.Document document, Boolean bool) {
+        y58 y58Var = this.a;
+        y58Var.V1 = true;
+        r58 e0 = y58Var.e0(obj, document);
+        if (bool.booleanValue()) {
+            e0.setScale(1.5f);
         }
-        return j;
+        y58Var.U(e0);
+    }
+
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        y58 y58Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (y58Var = this.a).n1) != null && m8Var.isShowing()) {
+            y58Var.n1.d(true);
+        }
     }
 }

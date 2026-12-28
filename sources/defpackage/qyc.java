@@ -2,38 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qyc extends TLMethod {
-    public TLRPC.InputChannel channel;
-    private int flags;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return glc.a(inputSerializedData, i, z);
-    }
+public final class qyc extends zsc {
+    public long user_id;
 
     @Override
     public final String getName() {
-        return "channels.getChannelRecommendations";
+        return "updateUser";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(631707458);
-        int i = this.flags;
-        if (this.channel != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.channel.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(542282808);
+        outputSerializedData.writeInt64(this.user_id);
     }
 }

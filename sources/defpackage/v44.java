@@ -1,11 +1,60 @@
 package defpackage;
 
+import android.view.View;
 import java.util.ArrayList;
-public final class v44 extends g54 {
-    public final i54 h;
+import org.telegram.tgnet.TLRPC;
+public interface v44 {
+    boolean A();
 
-    public v44(i54 i54Var, int i, ArrayList arrayList) {
-        super(i54Var, i, arrayList);
-        this.h = i54Var;
-    }
+    long a();
+
+    boolean b();
+
+    void c(Object obj, Object obj2);
+
+    int d();
+
+    boolean e();
+
+    void f(g1f g1fVar);
+
+    boolean g();
+
+    void h(int i);
+
+    boolean i();
+
+    boolean j();
+
+    void k(String str);
+
+    void l(TLRPC.StickerSet stickerSet, x7c x7cVar, boolean z);
+
+    void m(rrc rrcVar);
+
+    void n();
+
+    float o();
+
+    void p();
+
+    void q(int i);
+
+    void r(ArrayList arrayList);
+
+    void s();
+
+    void t(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
+
+    void u();
+
+    void v(long j, TLRPC.Document document, String str, boolean z);
+
+    void w(View view, TLRPC.Document document, String str, Object obj, sa7 sa7Var, boolean z, int i);
+
+    void x(long j);
+
+    boolean y();
+
+    void z(rrc rrcVar);
 }

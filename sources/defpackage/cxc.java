@@ -1,30 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cxc extends TLMethod {
-    public TLRPC.InputUser bot;
-    public String file_name;
-    public String url;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class cxc extends zsc {
+    public ArrayList<blc> quick_replies;
 
     @Override
     public final String getName() {
-        return "bots.checkDownloadFileParams";
+        return "updateQuickReplies";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.quick_replies = Vector.deserialize(inputSerializedData, new vsc((byte) 5), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1342666121);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.file_name);
-        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(-112784718);
+        Vector.serialize(outputSerializedData, this.quick_replies);
     }
 }

@@ -1,57 +1,33 @@
 package defpackage;
 
-import android.view.View;
-public final class dm implements fz3 {
-    public final byte a = 0;
-    public final float b;
-    public final Object c;
-    public final Object d;
+import android.view.animation.Interpolator;
+public final class dm implements Interpolator {
+    public final double a;
+    public final double b;
+    public final double c;
+    public final double d;
 
-    public dm(float f, View view, Runnable runnable) {
-        this.c = runnable;
-        this.d = view;
-        this.b = f;
+    public dm(double d, double d2, double d3, double d4) {
+        this.a = d;
+        this.b = d2;
+        this.c = d3;
+        this.d = d4;
     }
 
     @Override
-    public final void a(z8b z8bVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        Object obj = this.d;
-        float f3 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                Runnable runnable = (Runnable) obj2;
-                View view = (View) obj;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                view.setTranslationX(f3);
-                view.setTag(2131296665, null);
-                view.setTag(2131296666, null);
-                return;
-            default:
-                l35 l35Var = (l35) obj2;
-                i35 i35Var = (i35) obj;
-                k35 k35Var = l35Var.k1;
-                if (!z) {
-                    k35Var.setTranslationY(f3);
-                    k35Var.O = false;
-                    l35Var.m1 = null;
-                    l35Var.n1 = null;
-                    if (i35Var != null) {
-                        i35Var.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final float getInterpolation(float f) {
+        double exp;
+        double d = this.a;
+        int i = (d > 1.0d ? 1 : (d == 1.0d ? 0 : -1));
+        double d2 = this.d;
+        double d3 = this.b;
+        if (i < 0) {
+            double exp2 = Math.exp((-f) * d * d3);
+            double d4 = this.c * f;
+            exp = ((Math.sin(d4) * d2) + (Math.cos(d4) * 1.0d)) * exp2;
+        } else {
+            exp = Math.exp((-f) * d3) * ((d2 * f) + 1.0d);
         }
-    }
-
-    public dm(l35 l35Var, float f, i35 i35Var) {
-        this.c = l35Var;
-        this.b = f;
-        this.d = i35Var;
+        return (float) (1.0d - exp);
     }
 }

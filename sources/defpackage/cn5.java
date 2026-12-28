@@ -1,33 +1,38 @@
 package defpackage;
-public final class cn5 implements Runnable {
-    public final byte a;
-    public final dn5 b;
 
-    public cn5(dn5 dn5Var, byte b) {
-        this.a = b;
-        this.b = dn5Var;
+import java.util.Arrays;
+public final class cn5 extends lj2 {
+    public byte[] s;
+    public volatile boolean w;
+    public byte[] x;
+
+    @Override
+    public final void a() {
+        try {
+            this.r.open(this.b);
+            int i = 0;
+            int i2 = 0;
+            while (i != -1 && !this.w) {
+                byte[] bArr = this.s;
+                if (bArr.length < i2 + 16384) {
+                    bArr = Arrays.copyOf(bArr, bArr.length + 16384);
+                    this.s = bArr;
+                }
+                i = this.r.read(bArr, i2, 16384);
+                if (i != -1) {
+                    i2 += i;
+                }
+            }
+            if (!this.w) {
+                this.x = Arrays.copyOf(this.s, i2);
+            }
+        } finally {
+            ggh.a(this.r);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dn5 dn5Var = this.b;
-        switch (b) {
-            case 0:
-                int width = dn5Var.getWidth();
-                int height = dn5Var.getHeight();
-                if (dn5Var.w && !dn5Var.y && width > 0 && height > 0 && !dn5Var.a.isEmpty() && dn5Var.I > 0.0f && dn5Var.b() && Math.abs(Math.log((width / height) / dn5Var.I)) > 0.06d) {
-                    dn5Var.f(true);
-                    return;
-                }
-                return;
-            default:
-                if (dn5Var.y) {
-                    dn5Var.g();
-                    dn5Var.post(new cn5(dn5Var, (byte) 0));
-                    return;
-                }
-                return;
-        }
+    public final void e() {
+        this.w = true;
     }
 }

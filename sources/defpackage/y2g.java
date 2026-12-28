@@ -1,17 +1,22 @@
 package defpackage;
-public final class y2g implements t68 {
-    public static final y2g a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
+public final class y2g extends c4 {
+    public static final Parcelable.Creator<y2g> CREATOR = new r37((byte) 26);
+    public final List a;
+
+    public y2g(List list) {
+        list.getClass();
+        this.a = list;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = wwh.r(parcel, 20293);
+        wwh.h(parcel, 1, this.a);
+        wwh.s(parcel, r);
     }
 }

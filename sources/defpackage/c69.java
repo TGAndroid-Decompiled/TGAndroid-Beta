@@ -1,93 +1,90 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Intent;
-import android.graphics.RectF;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class c69 implements Runnable {
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class c69 implements TextWatcher {
     public final byte a;
-    public final ProfileActivity b;
-    public final TLRPC.User c;
+    public final d69 b;
 
-    public c69(ProfileActivity profileActivity, TLRPC.User user, byte b) {
+    public c69(d69 d69Var, byte b) {
         this.a = b;
-        this.b = profileActivity;
-        this.c = user;
+        this.b = d69Var;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        d69 d69Var = this.b;
+        switch (b) {
             case 0:
-                ProfileActivity profileActivity = this.b;
-                TLRPC.User user = this.c;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.presentFragment(rx1.ra(user.id));
+                d69Var.h0(true);
                 return;
             case 1:
-                ProfileActivity profileActivity2 = this.b;
-                TLRPC.User user2 = this.c;
-                RectF rectF2 = ProfileActivity.o7;
-                if (profileActivity2.getParentActivity() != null) {
-                    TLRPC.UserFull userFull = profileActivity2.z2;
-                    if (userFull != null && userFull.video_calls_available) {
-                        z = true;
-                    } else {
-                        z = false;
+                if (!d69Var.O) {
+                    EditTextBoldCursor editTextBoldCursor = d69Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
                     }
-                    lre.m(user2, false, z, profileActivity2.getParentActivity(), profileActivity2.z2, profileActivity2.getAccountInstance());
+                    d69Var.O = true;
+                    int intValue = Utilities.A(sb.toString()).intValue();
+                    if (intValue >= 0 && intValue <= 65535 && obj.equals(sb.toString())) {
+                        if (selectionStart >= 0) {
+                            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                        }
+                    } else if (intValue < 0) {
+                        editTextBoldCursor.setText("0");
+                    } else if (intValue > 65535) {
+                        editTextBoldCursor.setText("65535");
+                    } else {
+                        editTextBoldCursor.setText(sb.toString());
+                    }
+                    d69Var.O = false;
+                    d69Var.h0(true);
                     return;
                 }
                 return;
-            case 2:
-                ProfileActivity profileActivity3 = this.b;
-                TLRPC.User user3 = this.c;
-                RectF rectF3 = ProfileActivity.o7;
-                if (profileActivity3.getParentActivity() != null) {
-                    TLRPC.UserFull userFull2 = profileActivity3.z2;
-                    if (userFull2 != null && userFull2.video_calls_available) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    lre.m(user3, true, z2, profileActivity3.getParentActivity(), profileActivity3.z2, profileActivity3.getAccountInstance());
-                    return;
-                }
-                return;
-            case 3:
-                ProfileActivity profileActivity4 = this.b;
-                TLRPC.User user4 = this.c;
-                RectF rectF4 = ProfileActivity.o7;
-                try {
-                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
-                    intent.addFlags(268435456);
-                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
             default:
-                ProfileActivity profileActivity5 = this.b;
-                TLRPC.User user5 = this.c;
-                RectF rectF5 = ProfileActivity.o7;
-                try {
-                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
-                    if (an.H3()) {
-                        x51.b0(profileActivity5).i(qo6.M0(2131746860, null)).j();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                    return;
-                }
+                d69Var.h0(true);
+                return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

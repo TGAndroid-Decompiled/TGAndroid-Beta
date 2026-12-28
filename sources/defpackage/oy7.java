@@ -1,16 +1,48 @@
 package defpackage;
 
-import java.io.IOException;
-public final class oy7 extends Exception {
-    public final int a;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class oy7 extends FrameLayout {
+    public TextView a;
+    public RadioButton b;
+    public ji2 c;
+    public boolean d;
+    public ny7 e;
 
-    public oy7(String str) {
-        super(str);
-        this.a = 13;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.d) {
+            float f2 = 60.0f;
+            if (ki6.a0) {
+                f = 0.0f;
+            } else {
+                f = 60.0f;
+            }
+            float M = nm.M(f);
+            float height = getHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (!ki6.a0) {
+                f2 = 0.0f;
+            }
+            canvas.drawLine(M, height, measuredWidth - nm.M(f2), getHeight() - 1, aje.h0);
+        }
     }
 
-    public oy7(String str, IOException iOException) {
-        super(str, iOException);
-        this.a = 29;
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), 1073741824));
     }
 }

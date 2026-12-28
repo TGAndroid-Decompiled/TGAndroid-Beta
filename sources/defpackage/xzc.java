@@ -1,28 +1,68 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class xzc extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public boolean enabled;
-
+import org.telegram.tgnet.Vector;
+public final class xzc extends szc {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "channels.toggleViewForumAsMessages";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1757889771);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-2113929217);
+        this.flags = readInt32;
+        this.blocked = TLObject.hasFlag(readInt32, 1);
+        this.phone_calls_available = TLObject.hasFlag(this.flags, 16);
+        this.phone_calls_private = TLObject.hasFlag(this.flags, 32);
+        this.can_pin_message = TLObject.hasFlag(this.flags, 128);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 4096);
+        this.video_calls_available = TLObject.hasFlag(this.flags, 8192);
+        this.voice_messages_forbidden = TLObject.hasFlag(this.flags, 1048576);
+        this.translations_disabled = TLObject.hasFlag(this.flags, 8388608);
+        this.id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.about = inputSerializedData.readString(z);
+        }
+        this.settings = kic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2097152)) {
+            this.personal_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.profile_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4194304)) {
+            this.fallback_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.bot_info = oqb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        this.common_chats_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16384)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.theme = lzh.a(inputSerializedData.readString(z));
+        }
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            this.private_forward_name = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.bot_group_admin_rights = TLRPC.TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.bot_broadcast_admin_rights = TLRPC.TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 524288)) {
+            Vector.deserialize(inputSerializedData, new vce((byte) 0), z);
+            this.flags &= -524289;
+        }
+        if (TLObject.hasFlag(this.flags, 16777216)) {
+            this.wallpaper = s1d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

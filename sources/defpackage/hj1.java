@@ -1,160 +1,160 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
+import android.app.Activity;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-public final class hj1 extends kce {
-    public static final int b = 0;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+public final class hj1 extends FrameLayout implements tie {
+    public final int a;
+    public final wie b;
+    public final ArrayList c;
+    public final qje d;
+    public final kp4 e;
+    public boolean f;
+    public final fj1 h;
+    public boolean n;
+    public d8f r;
+    public String s;
+    public s1d w;
+    public final HashMap x;
+    public final HashMap y;
 
-    static {
-        kce.h(new kce());
+    public hj1(int i, wie wieVar, Activity activity) {
+        super(activity);
+        this.c = new ArrayList();
+        this.x = new HashMap();
+        this.y = new HashMap();
+        this.a = i;
+        this.b = wieVar;
+        kp4 kp4Var = new kp4(getContext(), wieVar);
+        this.e = kp4Var;
+        kp4Var.setViewType(14);
+        kp4Var.setVisibility(0);
+        addView(kp4Var, nqh.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
+        qje qjeVar = new qje(activity, wieVar, (byte) 2);
+        this.d = qjeVar;
+        qjeVar.setClipToPadding(false);
+        qjeVar.setPadding(nm.M(16.0f), nm.M(13.0f), nm.M(16.0f), nm.M(6.0f));
+        getContext();
+        tb6 tb6Var = new tb6();
+        tb6Var.i1(0);
+        qjeVar.setLayoutManager(tb6Var);
+        qjeVar.setAlpha(0.0f);
+        fj1 fj1Var = new fj1(this, i, wieVar);
+        this.h = fj1Var;
+        qjeVar.setAdapter(fj1Var);
+        addView(qjeVar, nqh.c(130.0f, -1));
+        qjeVar.setOnItemClickListener(new t(this, (byte) 9));
+        sg2 e = sg2.e(i);
+        e.k(true);
+        e.k(false);
+        e.j(true);
+        e.j(false);
+        e.o(new gj1(this, i), true);
+        if (!this.n) {
+            nm.Y3(kp4Var, true, 1.0f, true, false);
+        } else {
+            nm.Y3(kp4Var, false, 1.0f, true, false);
+        }
     }
 
-    @Override
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        float f;
-        Object obj = lceVar.H;
-        int i5 = 0;
-        if (obj instanceof j2c) {
-            ij1 ij1Var = (ij1) view;
-            j2c j2cVar = (j2c) obj;
-            boolean z2 = lceVar.s;
-            krd krdVar = ij1Var.b;
-            View view2 = ij1Var.e;
-            ImageView imageView = ij1Var.f;
-            TLRPC.User b2 = kq7.w1(ij1Var.a).b2(Long.valueOf(j2cVar.bot_id));
-            je0 je0Var = new je0((krd) null);
-            je0Var.q(b2);
-            ij1Var.c.g(b2, je0Var);
-            TextView textView = ij1Var.h;
-            textView.setText(p24.m(zfe.r(b2), textView.getPaint().getFontMetricsInt(), false, null, 0));
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            if (j2cVar.commission_permille > 0) {
-                spannableStringBuilder.append((CharSequence) " d");
-                xn4 xn4Var = new xn4();
-                int i6 = ord.dk;
-                xn4Var.f = ord.u0(i6, null);
-                xn4Var.r = i6;
-                xn4Var.s = null;
-                xn4Var.n = true;
-                xn4Var.w = fc.R0(j2cVar.commission_permille);
-                if (xn4Var.c != null) {
-                    xn4Var.c = null;
-                    xn4Var.a();
-                }
-                spannableStringBuilder.setSpan(xn4Var, 1, 2, 33);
+    public final void a(String str, boolean z) {
+        ArrayList arrayList;
+        int U;
+        this.s = str;
+        int i = -1;
+        int i2 = 0;
+        while (true) {
+            arrayList = this.c;
+            boolean z2 = true;
+            if (i2 >= arrayList.size()) {
+                break;
             }
-            int i7 = j2cVar.duration_months;
-            if (i7 == 0) {
-                spannableStringBuilder.append((CharSequence) qo6.M0(2131748625, null));
-            } else if (i7 >= 12 && i7 % 12 == 0) {
-                spannableStringBuilder.append((CharSequence) qo6.G(i7 / 12, "Years", new Object[0]));
-            } else {
-                spannableStringBuilder.append((CharSequence) qo6.G(i7, "Months", new Object[0]));
+            gg2 gg2Var = (gg2) arrayList.get(i2);
+            if (!TextUtils.equals(this.s, gg2Var.a()) && (!TextUtils.isEmpty(str) || !gg2Var.a.a)) {
+                z2 = false;
             }
-            ij1Var.n.setText(spannableStringBuilder);
-            ImageView imageView2 = ij1Var.r;
+            gg2Var.d = z2;
             if (z2) {
-                i = 0;
-            } else {
-                i = 8;
+                i = i2;
             }
-            imageView2.setVisibility(i);
-            ij1Var.d.setVisibility(0);
-            imageView.setVisibility(0);
-            view2.setVisibility(0);
-            int M = an.M(9.665f);
-            if (j2cVar.revoked) {
-                i2 = ord.fk;
-            } else {
-                i2 = ord.dk;
+            i2++;
+        }
+        qje qjeVar = this.d;
+        if (i >= 0 && !z && (qjeVar.getLayoutManager() instanceof tb6)) {
+            ((tb6) qjeVar.getLayoutManager()).g1(i, (nm.q.x - nm.M(83.0f)) / 2);
+        }
+        for (int i3 = 0; i3 < qjeVar.getChildCount(); i3++) {
+            View childAt = qjeVar.getChildAt(i3);
+            if ((childAt instanceof bme) && (U = RecyclerView.U(childAt)) >= 0 && U < arrayList.size()) {
+                ((bme) childAt).h(((gg2) arrayList.get(U)).d, true);
             }
-            ShapeDrawable I = ord.I(M, ord.u0(i2, krdVar));
-            if (j2cVar.revoked) {
-                i3 = ord.fk;
-            } else {
-                i3 = ord.dk;
-            }
-            msd M2 = qsd.M(i3);
-            view2.setBackground(I);
-            qsd.j(view2, I, M2, null, krdVar);
-            if (j2cVar.revoked) {
-                i4 = 2131232221;
-            } else {
-                i4 = 2131232215;
-            }
-            imageView.setImageResource(i4);
-            float f2 = 0.6f;
-            if (j2cVar.revoked) {
-                f = 0.8f;
-            } else {
-                f = 0.6f;
-            }
-            imageView.setScaleX(f);
-            if (j2cVar.revoked) {
-                f2 = 0.8f;
-            }
-            imageView.setScaleY(f2);
-            ij1Var.s = z;
-            ij1Var.setWillNotDraw(!z);
-        } else if (obj instanceof TL_payments.starRefProgram) {
-            ij1 ij1Var2 = (ij1) view;
-            TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj;
-            boolean z3 = lceVar.s;
-            TLRPC.User b22 = kq7.w1(ij1Var2.a).b2(Long.valueOf(starrefprogram.bot_id));
-            je0 je0Var2 = new je0((krd) null);
-            je0Var2.q(b22);
-            ij1Var2.c.g(b22, je0Var2);
-            ij1Var2.h.setText(zfe.r(b22));
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-            if (starrefprogram.commission_permille > 0) {
-                spannableStringBuilder2.append((CharSequence) " d");
-                xn4 xn4Var2 = new xn4();
-                int i8 = ord.dk;
-                xn4Var2.f = ord.u0(i8, null);
-                xn4Var2.r = i8;
-                xn4Var2.s = null;
-                xn4Var2.n = true;
-                xn4Var2.w = fc.R0(starrefprogram.commission_permille);
-                if (xn4Var2.c != null) {
-                    xn4Var2.c = null;
-                    xn4Var2.a();
-                }
-                spannableStringBuilder2.setSpan(xn4Var2, 1, 2, 33);
-            }
-            int i9 = starrefprogram.duration_months;
-            if (i9 == 0) {
-                spannableStringBuilder2.append((CharSequence) qo6.M0(2131748625, null));
-            } else if (i9 >= 12 && i9 % 12 == 0) {
-                spannableStringBuilder2.append((CharSequence) qo6.G(i9 / 12, "Years", new Object[0]));
-            } else {
-                spannableStringBuilder2.append((CharSequence) qo6.G(i9, "Months", new Object[0]));
-            }
-            ij1Var2.n.setText(spannableStringBuilder2);
-            ImageView imageView3 = ij1Var2.r;
-            if (!z3) {
-                i5 = 8;
-            }
-            imageView3.setVisibility(i5);
-            ij1Var2.d.setVisibility(8);
-            ij1Var2.f.setVisibility(8);
-            ij1Var2.e.setVisibility(8);
-            ij1Var2.s = z;
-            ij1Var2.setWillNotDraw(!z);
         }
     }
 
     @Override
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new ij1(i, krdVar, context);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setGalleryWallpaper(s1d s1dVar) {
+        this.w = s1dVar;
+        nm.e0(this.d, new dj1(this, (byte) 1));
+        if (this.w != null) {
+            ArrayList arrayList = this.c;
+            if ((arrayList.isEmpty() || ((gg2) arrayList.get(0)).a.a) && this.f) {
+                arrayList.add(0, new gg2(x24.a(this.a)));
+                this.h.f();
+            }
+        }
+    }
+
+    public void setOnEmoticonSelected(d8f d8fVar) {
+        this.r = d8fVar;
+    }
+
+    public void setWithRemovedStub(boolean z) {
+        this.f = z;
+    }
+
+    @Override
+    public final void updateColors() {
+        ?? r0;
+        fj1 fj1Var;
+        wie wieVar = this.b;
+        if (wieVar != null) {
+            r0 = wieVar.a();
+        } else {
+            r0 = aje.I.o();
+        }
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            gg2 gg2Var = (gg2) arrayList.get(i);
+            if (gg2Var.c != r0) {
+                gg2Var.c = r0;
+                z = true;
+            }
+            i++;
+        }
+        qje qjeVar = this.d;
+        if (qjeVar != null) {
+            nm.e0(qjeVar, new dj1(this, (byte) 0));
+            if (z && (fj1Var = this.h) != null) {
+                fj1Var.f();
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

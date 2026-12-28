@@ -1,47 +1,47 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.DataSettingsActivity;
-public final class ac3 implements DialogInterface.OnClickListener {
-    public final DataSettingsActivity a;
-    public final SharedPreferences b;
-    public final int c;
+import android.text.TextUtils;
+public final class ac3 {
+    public final String a;
+    public final dt4 b;
+    public final dt4 c;
+    public final byte d;
+    public final int e;
 
-    public ac3(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
-        this.a = dataSettingsActivity;
-        this.b = sharedPreferences;
-        this.c = i;
+    public ac3(String str, dt4 dt4Var, dt4 dt4Var2, int i, int i2) {
+        boolean z;
+        if (i != 0 && i2 != 0) {
+            z = false;
+        } else {
+            z = true;
+        }
+        evh.f(z);
+        evh.f(!TextUtils.isEmpty(str));
+        this.a = str;
+        dt4Var.getClass();
+        this.b = dt4Var;
+        dt4Var2.getClass();
+        this.c = dt4Var2;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        int i2;
-        DataSettingsActivity dataSettingsActivity = this.a;
-        dataSettingsActivity.getClass();
-        if (i != 0) {
-            i2 = 3;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        i2 = -1;
-                    } else {
-                        i2 = 2;
-                    }
-                } else {
-                    i2 = 1;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ac3.class == obj.getClass()) {
+                ac3 ac3Var = (ac3) obj;
+                if (this.d == ac3Var.d && this.e == ac3Var.e && this.a.equals(ac3Var.a) && this.b.equals(ac3Var.b) && this.c.equals(ac3Var.c)) {
+                    return true;
                 }
+                return false;
             }
-        } else {
-            i2 = 0;
+            return false;
         }
-        if (i2 != -1) {
-            this.b.edit().putInt("VoipDataSaving", i2).commit();
-            dataSettingsActivity.Y = true;
-        }
-        ma2 ma2Var = dataSettingsActivity.a;
-        if (ma2Var != null) {
-            ma2Var.g(this.c);
-        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int k = du2.k((((527 + this.d) * 31) + this.e) * 31, 31, this.a);
+        return this.c.hashCode() + ((this.b.hashCode() + k) * 31);
     }
 }

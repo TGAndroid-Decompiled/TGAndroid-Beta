@@ -1,58 +1,29 @@
 package defpackage;
+public final class ow5 implements Runnable {
+    public final byte a;
+    public final rw5 b;
 
-import android.os.IBinder;
-import android.os.Parcel;
-import android.support.v4.media.session.PlaybackStateCompat;
-public final class ow5 implements qw5 {
-    public IBinder a;
-
-    @Override
-    public final void C(mw5 mw5Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            obtain.writeStrongInterface(mw5Var);
-            this.a.transact(4, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    public ow5(rw5 rw5Var, byte b) {
+        this.a = b;
+        this.b = rw5Var;
     }
 
     @Override
-    public final void F(mw5 mw5Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            obtain.writeStrongInterface(mw5Var);
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
-
-    @Override
-    public final PlaybackStateCompat h() {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            this.a.transact(28, obtain, obtain2, 0);
-            obtain2.readException();
-            return (PlaybackStateCompat) bxg.a(obtain2, PlaybackStateCompat.CREATOR);
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public final void run() {
+        byte b = this.a;
+        rw5 rw5Var = this.b;
+        switch (b) {
+            case 0:
+                n21 n21Var = rw5Var.A;
+                if (n21Var != null) {
+                    rw5Var.a.g(n21Var);
+                    rw5Var.A = null;
+                    return;
+                }
+                return;
+            default:
+                rw5Var.a(null, true, null);
+                return;
         }
     }
 }

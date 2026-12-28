@@ -1,23 +1,24 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class w6c extends u6c {
-    public int expires;
-
-    @Override
-    public final String getName() {
-        return "peerSelfLocated";
-    }
-
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class w6c extends v6c {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.expires = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-118740917);
-        outputSerializedData.writeInt32(this.expires);
+        this.flags = inputSerializedData.readInt32(z) & (-497);
+        this.reply_to_msg_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.reply_to_peer_id = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.quote_text = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.quote_entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
+        }
     }
 }

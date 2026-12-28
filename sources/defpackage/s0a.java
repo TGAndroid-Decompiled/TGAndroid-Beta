@@ -1,40 +1,63 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public abstract class s0a {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+import android.os.Process;
+import java.util.ArrayDeque;
+import java.util.Deque;
+public final class s0a implements Runnable {
+    public final byte a;
+    public final Runnable b;
 
-    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
-        synchronized (s0a.class) {
-            a.clear();
-            b.clear();
-            int i = 0;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    TLRPC.Photo photo = (TLRPC.Photo) obj;
-                    if (photo != null) {
-                        a.put(Long.valueOf(photo.id), photo);
-                    }
+    public s0a(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    runnable.run();
+                    return;
+                } catch (Exception e) {
+                    drh.b("Executor", "Background execution failure.", e);
+                    return;
                 }
-            }
-            if (arrayList2 != null) {
-                int size2 = arrayList2.size();
-                while (i < size2) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    TLRPC.Document document = (TLRPC.Document) obj2;
-                    if (document != null) {
-                        b.put(Long.valueOf(document.id), document);
-                    }
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                Process.setThreadPriority(0);
+                runnable.run();
+                return;
+            case 3:
+                Deque deque = (Deque) an7.b.get();
+                dvh.h(deque);
+                deque.add(runnable);
+                if (deque.size() <= 1) {
+                    do {
+                        runnable.run();
+                        deque.removeFirst();
+                        runnable = (Runnable) deque.peekFirst();
+                    } while (runnable != null);
+                    return;
                 }
-            }
+                return;
+            default:
+                an7.b.set(new ArrayDeque());
+                runnable.run();
+                return;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b.toString();
+            default:
+                return super.toString();
         }
     }
 }

@@ -1,40 +1,35 @@
 package defpackage;
+public final class xf0 implements Runnable {
+    public final byte a;
+    public final sz4 b;
+    public final Object c;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class xf0 {
-    public static void a(rx1 rx1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
-        yw5 parentLayout;
-        if ((chat != null || user != null) && (parentLayout = rx1Var.getParentLayout()) != null) {
-            if (parentLayout.getPulledDialogs() == null) {
-                parentLayout.setPulledDialogs(new ArrayList());
-            }
-            for (wf0 wf0Var : parentLayout.getPulledDialogs()) {
-                if (tL_forumTopic == null) {
-                    if (wf0Var.f == j) {
-                        return;
-                    }
-                } else {
-                    TLRPC.TL_forumTopic tL_forumTopic2 = wf0Var.e;
-                    if (tL_forumTopic2 != null && tL_forumTopic2.id == tL_forumTopic.id) {
-                        return;
-                    }
-                }
-            }
-            ?? obj = new Object();
-            obj.a = rx1.class;
-            obj.b = i;
-            obj.f = j;
-            obj.h = i3;
-            obj.g = i2;
-            obj.c = chat;
-            obj.d = user;
-            obj.e = tL_forumTopic;
-            parentLayout.getPulledDialogs().add(obj);
-        }
+    public xf0(sz4 sz4Var, Object obj, byte b) {
+        this.a = b;
+        this.b = sz4Var;
+        this.c = obj;
     }
 
-    public static defpackage.o8 b(org.telegram.ui.ActionBar.e r35, android.view.View r36, long r37, long r39, defpackage.krd r41) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xf0.b(org.telegram.ui.ActionBar.e, android.view.View, long, long, krd):o8");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        sz4 sz4Var = this.b;
+        switch (b) {
+            case 0:
+                if (sz4Var.a == 0) {
+                    sz4Var.t(obj);
+                    return;
+                }
+                return;
+            default:
+                int i = sz4Var.a - 1;
+                sz4Var.a = i;
+                if (i == 0) {
+                    sz4Var.t(obj);
+                    return;
+                }
+                return;
+        }
     }
 }

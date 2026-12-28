@@ -8,11 +8,11 @@ public class PopupReplyReceiver extends BroadcastReceiver {
     public final void onReceive(Context context, Intent intent) {
         if (intent != null) {
             a.v();
-            int intExtra = intent.getIntExtra("currentAccount", mfe.w0);
-            if (!mfe.q(intExtra)) {
+            int intExtra = intent.getIntExtra("currentAccount", b6f.w0);
+            if (!b6f.q(intExtra)) {
                 return;
             }
-            c58.o0.b(new q48(c58.n(intExtra), (byte) 0));
+            xx7.o0.b(new lx7(xx7.n(intExtra), (byte) 0));
         }
     }
 }

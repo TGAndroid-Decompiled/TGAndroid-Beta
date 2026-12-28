@@ -1,23 +1,30 @@
 package defpackage;
 
-import android.media.VolumeProvider;
-public final class zue extends VolumeProvider {
-    public final l54 a;
+import org.telegram.tgnet.TLRPC;
+public final class zue extends la {
+    public final TLRPC.TL_forumTopic c;
 
-    public zue(l54 l54Var, int i, int i2, int i3, String str) {
-        super(i, i2, i3, str);
-        this.a = l54Var;
+    public zue(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final void onAdjustVolume(int i) {
-        l54 l54Var = this.a;
-        ((pb5) ((t63) l54Var.f).d).a.post(new nb5(l54Var, i, (byte) 1));
-    }
-
-    @Override
-    public final void onSetVolumeTo(int i) {
-        l54 l54Var = this.a;
-        ((pb5) ((t63) l54Var.f).d).a.post(new nb5(l54Var, i, (byte) 0));
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || zue.class != obj.getClass()) {
+            return false;
+        }
+        zue zueVar = (zue) obj;
+        if (this.a != zueVar.a) {
+            return false;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        if (tL_forumTopic2 == null || (tL_forumTopic = zueVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,45 +1,38 @@
 package defpackage;
-
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class yz4 extends CharacterStyle {
+public final class yz4 implements ja7 {
+    public static final yz4 b = new yz4((byte) 0);
     public final byte a;
 
-    public yz4(rg7 rg7Var) {
-        this.a = (byte) 1;
+    public yz4(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
+    public final kb9 a(Class cls) {
         switch (this.a) {
             case 0:
-                textPaint.baselineShift = Math.round(textPaint.getTextSize() * 0.0375f) + textPaint.baselineShift;
-                return;
-            case 1:
-                textPaint.setTypeface(an.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(ord.v0(null, ord.h6, false));
-                textPaint.setAlpha(alpha);
-                return;
-            case 2:
-                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
-                textPaint.setColor(ord.N2.getColor());
-                return;
-            case 3:
-                textPaint.setColor(ord.i2.linkColor);
-                return;
-            case 4:
-                return;
+                if (b05.class.isAssignableFrom(cls)) {
+                    try {
+                        return (kb9) b05.d(cls.asSubclass(b05.class)).c(3);
+                    } catch (Exception e) {
+                        wte.i("Unable to get message info for ".concat(cls.getName()), e);
+                        return null;
+                    }
+                }
+                ji6.l("Unsupported message type: ".concat(cls.getName()));
+                return null;
             default:
-                textPaint.setAlpha(128);
-                return;
+                throw new IllegalStateException("This should never be called.");
         }
     }
 
-    public yz4(byte b) {
-        this.a = b;
-    }
-
-    private final void a(TextPaint textPaint) {
+    @Override
+    public final boolean b(Class cls) {
+        switch (this.a) {
+            case 0:
+                return b05.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
     }
 }

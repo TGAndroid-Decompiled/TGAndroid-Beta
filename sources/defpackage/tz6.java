@@ -1,37 +1,70 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.SharedPreferences;
-public final class tz6 implements Runnable {
-    public final byte a;
-    public final xz6 b;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class tz6 {
+    public CharSequence A;
+    public CharSequence B;
+    public CharSequence C;
+    public Integer D;
+    public Integer E;
+    public CharSequence F;
+    public CharSequence G;
+    public CharSequence H;
+    public Integer I;
+    public Bundle J;
+    public dv5 K;
+    public CharSequence a;
+    public CharSequence b;
+    public CharSequence c;
+    public CharSequence d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public Long h;
+    public hb9 i;
+    public hb9 j;
+    public byte[] k;
+    public c51 l;
+    public Integer m;
+    public Uri n;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Boolean r;
+    public Boolean s;
+    public Integer t;
+    public Integer u;
+    public Integer v;
+    public Integer w;
+    public Integer x;
+    public Integer y;
+    public CharSequence z;
 
-    public tz6(xz6 xz6Var, byte b) {
-        this.a = b;
-        this.b = xz6Var;
+    public tz6() {
+        xr4 xr4Var = dv5.b;
+        this.K = oh9.e;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        xz6 xz6Var = this.b;
-        switch (b) {
-            case 0:
-                xz6Var.j0();
-                return;
-            default:
-                Activity parentActivity = xz6Var.getParentActivity();
-                Activity parentActivity2 = xz6Var.getParentActivity();
-                kv3 kv3Var = ova.m;
-                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
-                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
-                if (z) {
-                    edit.clear();
-                } else {
-                    edit.putBoolean("learning", true);
-                }
-                edit.apply();
-                return;
+    public final void a(int i, byte[] bArr) {
+        if (this.k != null && i != 3 && Objects.equals(this.m, 3)) {
+            return;
         }
+        this.k = (byte[]) bArr.clone();
+        this.l = null;
+        this.m = Integer.valueOf(i);
+    }
+
+    public final void b(byte[] bArr, Integer num) {
+        byte[] bArr2;
+        if (bArr == null) {
+            bArr2 = null;
+        } else {
+            bArr2 = (byte[]) bArr.clone();
+        }
+        this.k = bArr2;
+        this.l = null;
+        this.m = num;
     }
 }

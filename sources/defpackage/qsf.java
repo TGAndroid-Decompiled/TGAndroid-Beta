@@ -1,38 +1,13 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class qsf {
-    public static final int a = 0;
+import android.graphics.Bitmap;
+import java.util.List;
+public final class qsf {
+    public final Bitmap a;
+    public final List b;
 
-    static {
-        qsf.class.getClassLoader();
-    }
-
-    public static void a(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(ayb.i(dataAvail, "Parcel data not fully consumed, unread size: "));
-    }
-
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
-    }
-
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+    public qsf(Bitmap bitmap, int i, List list) {
+        this.b = list;
+        this.a = bitmap;
     }
 }

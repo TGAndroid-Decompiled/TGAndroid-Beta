@@ -1,38 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class kxc extends TLMethod {
-    public TLRPC.InputUser bot;
-    public String lang_code;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (212278628 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.media = new ArrayList<>();
-            tLObject2.lang_codes = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (mic) TLObject.TLdeserialize("bots.previewInfo", tLObject, inputSerializedData, i, z);
-    }
+public final class kxc extends zsc {
+    public int filter_id;
+    private int flags;
+    public l0c max_position;
+    public int unread_count;
+    public int unread_muted_count;
 
     @Override
     public final String getName() {
-        return "bots.getPreviewInfo";
+        return "updateReadFeed";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.filter_id = inputSerializedData.readInt32(z);
+        this.max_position = l0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.unread_count = inputSerializedData.readInt32(z);
+            this.unread_muted_count = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1111143341);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(1951948721);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.filter_id);
+        this.max_position.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.unread_count);
+            outputSerializedData.writeInt32(this.unread_muted_count);
+        }
     }
 }

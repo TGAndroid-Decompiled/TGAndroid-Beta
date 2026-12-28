@@ -1,50 +1,70 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class b4e implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final n4e b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class b4e extends TLMethod {
+    public int flags;
+    public p5c peer;
+    public String ref;
+    public String to_lang;
+    public String tone;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<d7c> text = new ArrayList<>();
 
-    public b4e(n4e n4eVar, byte b) {
-        this.a = b;
-        this.b = n4eVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1107532175 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.result = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (hed) TLObject.TLdeserialize("messages.translatedRichMessage", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        n4e n4eVar = this.b;
-        switch (b) {
-            case 0:
-                n4eVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n4eVar.d0 = floatValue;
-                esd esdVar = n4eVar.V;
-                if (floatValue > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                esdVar.setVisibility(i);
-                esdVar.setAlpha(floatValue);
-                esdVar.setTranslationY((1.0f - floatValue) * (-an.M(8.0f)));
-                n4eVar.b(floatValue);
-                int M = an.M(100.0f) + an.m + ((int) (an.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) n4eVar.r.getLayoutParams()).topMargin = M;
-                View view = n4eVar.I;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                n4eVar.h.requestLayout();
-                return;
-            default:
-                n4eVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+    public final String getName() {
+        return "messages.translateRichMessage";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(262611257);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.tone != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 4, z);
+        this.flags = flag;
+        if (this.ref != null) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 8, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+            Vector.serializeInt(outputSerializedData, this.id);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.text);
+        }
+        outputSerializedData.writeString(this.to_lang);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.tone);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.ref);
         }
     }
 }

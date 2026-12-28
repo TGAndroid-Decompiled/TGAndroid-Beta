@@ -1,41 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class wq3 extends AnimatorListenerAdapter {
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class wq3 implements Runnable {
     public final byte a;
-    public final xq3 b;
 
-    public wq3(xq3 xq3Var, byte b) {
+    public wq3(byte b) {
         this.a = b;
-        this.b = xq3Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xq3 xq3Var = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = xq3Var.b;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (animator == xq3Var.e) {
-                    xq3Var.e = null;
-                    return;
-                }
-                return;
-            default:
-                Runnable runnable2 = xq3Var.b;
-                if (runnable2 != null) {
-                    runnable2.run();
-                }
-                if (animator == xq3Var.e) {
-                    xq3Var.e = null;
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wq3.run():void");
+    }
+
+    public wq3(View view, ld6 ld6Var, ClickableSpan clickableSpan, byte b) {
+        this.a = b;
+    }
+
+    public wq3(Object obj, byte b) {
+        this.a = b;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

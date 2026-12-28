@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class td9 implements tf1 {
+public interface td9 {
 }

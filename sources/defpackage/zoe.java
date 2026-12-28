@@ -1,16 +1,24 @@
 package defpackage;
-
-import android.content.Context;
-public final class zoe extends yh6 {
-    public final uj2 r;
-
-    public zoe(uj2 uj2Var, Context context) {
-        super(context);
-        this.r = uj2Var;
+public final class zoe extends ape {
+    @Override
+    public final ape B() {
+        super.s();
+        this.m = new f00();
+        return this;
     }
 
     @Override
-    public final void g(android.view.View r6, defpackage.kp9 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zoe.g(android.view.View, kp9):void");
+    public final j16 s() {
+        B();
+        return this;
+    }
+
+    @Override
+    public final String toString() {
+        f00 f00Var = this.m;
+        if (f00Var != null && f00Var.a > 0) {
+            return "<" + z() + " " + this.m.toString() + ">";
+        }
+        return "<" + z() + ">";
     }
 }

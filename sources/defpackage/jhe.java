@@ -1,4 +1,12 @@
 package defpackage;
 public interface jhe {
-    void a(Object obj, Object obj2);
+    int getBottom();
+
+    int getTop();
+
+    float getX();
+
+    float getY();
+
+    void invalidate();
 }

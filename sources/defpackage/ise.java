@@ -1,33 +1,18 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-public final class ise implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final TLRPC.Updates c;
-    public final long d;
+import android.view.ViewGroup;
+public final class ise extends ViewGroup.MarginLayoutParams {
+    public int a;
+    public byte b;
 
-    public ise(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = updates;
-        this.d = j;
+    public ise(ise iseVar) {
+        super((ViewGroup.MarginLayoutParams) iseVar);
+        this.a = 0;
+        this.a = iseVar.a;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TLRPC.Updates updates = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$49(updates, j);
-                return;
-            default:
-                voIPService.lambda$startConferenceGroupCall$41(updates, j);
-                return;
-        }
+    public ise(ViewGroup.LayoutParams layoutParams) {
+        super(layoutParams);
+        this.a = 0;
     }
 }

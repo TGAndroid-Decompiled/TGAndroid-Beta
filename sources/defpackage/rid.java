@@ -1,39 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class rid extends TLMethod {
-    public ArrayList<Integer> id;
-    public TLRPC.InputPeer peer;
+public final class rid extends TLObject {
+    public NativeByteBuffer bytes;
+    public khd file_type;
+    public String mime_type;
+    public int mtime;
+    public int size;
 
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-560009955 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.views = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
+            nativeByteBuffer.reuse();
+            this.bytes = null;
         }
-        return (bqc) TLObject.TLdeserialize("stories.storyViews", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "stories.getStoriesViews";
+        return "upload.webFile";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.size = inputSerializedData.readInt32(z);
+        this.mime_type = inputSerializedData.readString(z);
+        this.file_type = khd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.mtime = inputSerializedData.readInt32(z);
+        this.bytes = inputSerializedData.readByteBuffer(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(685862088);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(568808380);
+        outputSerializedData.writeInt32(this.size);
+        outputSerializedData.writeString(this.mime_type);
+        this.file_type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.mtime);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

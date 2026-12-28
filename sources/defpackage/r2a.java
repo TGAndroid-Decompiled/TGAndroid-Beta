@@ -1,108 +1,84 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-public final class r2a implements aqd {
-    public final byte a;
-    public final Object b;
-    public final int c;
-    public final int d;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+public final class r2a extends z33 {
+    public long b;
+    public long[] c;
+    public long[] d;
 
-    public r2a(Object obj, int i, int i2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override
-    public final Layout a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return (Layout) obj;
-            case 1:
-                return (Layout) obj;
-            case 2:
-                return (Layout) obj;
-            default:
-                return ((aqd) obj).a();
+    public static Serializable h(int i, z68 z68Var) {
+        if (i != 0) {
+            boolean z = false;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 8) {
+                            if (i != 10) {
+                                if (i != 11) {
+                                    return null;
+                                }
+                                Date date = new Date((long) Double.longBitsToDouble(z68Var.u()));
+                                z68Var.O(2);
+                                return date;
+                            }
+                            int E = z68Var.E();
+                            ArrayList arrayList = new ArrayList(E);
+                            for (int i2 = 0; i2 < E; i2++) {
+                                Serializable h = h(z68Var.A(), z68Var);
+                                if (h != null) {
+                                    arrayList.add(h);
+                                }
+                            }
+                            return arrayList;
+                        }
+                        return i(z68Var);
+                    }
+                    HashMap hashMap = new HashMap();
+                    while (true) {
+                        String j = j(z68Var);
+                        int A = z68Var.A();
+                        if (A == 9) {
+                            return hashMap;
+                        }
+                        Serializable h2 = h(A, z68Var);
+                        if (h2 != null) {
+                            hashMap.put(j, h2);
+                        }
+                    }
+                } else {
+                    return j(z68Var);
+                }
+            } else {
+                if (z68Var.A() == 1) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            }
+        } else {
+            return Double.valueOf(Double.longBitsToDouble(z68Var.u()));
         }
     }
 
-    @Override
-    public final Rect c() {
-        byte b = this.a;
-        return null;
+    public static HashMap i(z68 z68Var) {
+        int E = z68Var.E();
+        HashMap hashMap = new HashMap(E);
+        for (int i = 0; i < E; i++) {
+            String j = j(z68Var);
+            Serializable h = h(z68Var.A(), z68Var);
+            if (h != null) {
+                hashMap.put(j, h);
+            }
+        }
+        return hashMap;
     }
 
-    @Override
-    public final CharSequence getPrefix() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-                return null;
-            default:
-                return ((aqd) this.b).getPrefix();
-        }
-    }
-
-    @Override
-    public final int getRow() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return 0;
-            case 2:
-                return 1;
-            default:
-                return ((aqd) this.b).getRow();
-        }
-    }
-
-    @Override
-    public final CharSequence getText() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((Layout) obj).getText();
-            case 1:
-                return ((Layout) obj).getText();
-            case 2:
-                return ((Layout) obj).getText();
-            default:
-                return ((aqd) obj).getText();
-        }
-    }
-
-    @Override
-    public final int getX() {
-        switch (this.a) {
-            case 0:
-                return this.c;
-            case 1:
-                return this.c;
-            case 2:
-                return this.c;
-            default:
-                return ((aqd) this.b).getX() + this.c;
-        }
-    }
-
-    @Override
-    public final int getY() {
-        switch (this.a) {
-            case 0:
-                return this.d;
-            case 1:
-                return this.d;
-            case 2:
-                return this.d;
-            default:
-                return ((aqd) this.b).getY() + this.d;
-        }
+    public static String j(z68 z68Var) {
+        int H = z68Var.H();
+        int i = z68Var.b;
+        z68Var.O(H);
+        return new String(z68Var.a, i, H);
     }
 }

@@ -1,27 +1,24 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class j92 implements ValueAnimator.AnimatorUpdateListener {
+public final class j92 {
     public final byte a;
-    public final n92 b;
+    public final int b;
+    public final xa7 c;
+    public final long d;
 
-    public j92(n92 n92Var, byte b) {
+    public j92(int i, xa7 xa7Var, long j, byte b) {
         this.a = b;
-        this.b = n92Var;
+        this.b = i;
+        this.c = xa7Var;
+        this.d = j;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        n92 n92Var = this.b;
-        switch (b) {
+    public final void a(String str) {
+        switch (this.a) {
             case 0:
-                n92Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n92Var.invalidate();
+                ecf.e(this.b, this.c, this.d, str);
                 return;
             default:
-                n92Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n92Var.invalidate();
+                ecf.e(this.b, this.c, this.d, str);
                 return;
         }
     }

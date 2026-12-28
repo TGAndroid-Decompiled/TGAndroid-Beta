@@ -1,39 +1,58 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class ek5 extends yu8 {
-    public final pl5 T;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class ek5 implements Runnable {
+    public final byte a;
+    public final fk5 b;
+    public final String c;
+    public final int d;
 
-    public ek5(pl5 pl5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = pl5Var;
+    public ek5(fk5 fk5Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = fk5Var;
+        this.c = str;
+        this.d = i;
     }
 
     @Override
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        pl5 pl5Var = this.T;
-        mj5 mj5Var = pl5Var.k1;
-        oj5 oj5Var = pl5Var.r4;
-        if (f > 0.0f) {
-            float x = pl5Var.b.getX() + oj5Var.getX();
-            float y = pl5Var.b.getY() + oj5Var.getY();
-            RectF rectF = an.P;
-            rectF.set(x, y, mj5Var.getMeasuredWidth() + x, mj5Var.getMeasuredHeight() + y);
-            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-            canvas.translate(x, y);
-            oj5Var.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void f() {
-        mj5 mj5Var = this.T.k1;
-        super.f();
-        for (int i = 0; i < mj5Var.getChildCount(); i++) {
-            mj5Var.getChildAt(i).invalidate();
+    public final void run() {
+        long j;
+        ArrayList arrayList = null;
+        switch (this.a) {
+            case 0:
+                fk5 fk5Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                if (fk5Var.e != null) {
+                    fk5Var.e = null;
+                    nm.h3(new ek5(fk5Var, str, i, (byte) 1));
+                    return;
+                }
+                return;
+            default:
+                fk5 fk5Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                fk5Var2.e = null;
+                if (!pe2.T(fk5Var2.x.O1) && fk5Var2.x.P1 != null) {
+                    arrayList = new ArrayList(fk5Var2.x.P1.participants.participants);
+                }
+                ArrayList arrayList2 = arrayList;
+                if (arrayList2 != null) {
+                    Utilities.g.b(new qv6(fk5Var2, str2, i2, arrayList2, (byte) 27));
+                } else {
+                    fk5Var2.h = false;
+                }
+                v3a v3aVar = fk5Var2.d;
+                boolean w = pe2.w(3, fk5Var2.x.O1);
+                if (pe2.T(fk5Var2.x.O1)) {
+                    j = fk5Var2.x.O1.id;
+                } else {
+                    j = 0;
+                }
+                v3aVar.g(str2, w, false, true, false, j, false, 2, i2);
+                return;
         }
     }
 }

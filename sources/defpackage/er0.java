@@ -1,56 +1,65 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
-public final class er0 extends na {
-    public final String c;
-    public final TL_stories.Boost d;
-    public TL_stories.PrepaidGiveaway e;
-    public boolean f;
-    public final int g;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class er0 extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    private final Path d;
+    public boolean e;
+    public int f;
+    public final sn g;
+    public final sn h;
 
-    public er0(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
+    public er0(int i) {
+        Path path = new Path();
+        this.d = path;
+        qz qzVar = new qz(this, (byte) 22);
+        h63 h63Var = h63.h;
+        this.g = new sn(qzVar, 320L, h63Var, 0);
+        this.h = new sn(new qz(this, (byte) 22), 320L, h63Var, 0);
+        this.c = i;
+        path.moveTo(-nm.M(6.5f), 0.0f);
+        path.lineTo(nm.M(6.5f), 0.0f);
+        path.lineTo(0.0f, -nm.M(6.16f));
+        path.close();
     }
 
-    public final boolean equals(Object obj) {
-        TL_stories.PrepaidGiveaway prepaidGiveaway;
-        boolean z = this.f;
-        if (this != obj) {
-            if (obj != null && er0.class == obj.getClass()) {
-                er0 er0Var = (er0) obj;
-                TL_stories.Boost boost = er0Var.d;
-                boolean z2 = er0Var.f;
-                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
-                if (prepaidGiveaway2 != null && (prepaidGiveaway = er0Var.e) != null) {
-                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
-                        return true;
-                    }
-                    return false;
-                }
-                TL_stories.Boost boost2 = this.d;
-                if (boost2 != null && boost != null) {
-                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == er0Var.g) {
-                        return true;
-                    }
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        rectF.inset(nm.M(8.0f), nm.M(8.0f));
+        float f = this.c;
+        Paint paint = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        float e = this.g.e(this.e);
+        float M = (rectF.right + nm.M(8.0f)) - this.h.f(false, this.f);
+        if (e > 0.0f) {
+            canvas.save();
+            canvas.translate(M, rh4.z(1.0f, e, nm.M(6.16f), nm.M(8.0f)));
+            canvas.drawPath(this.d, paint);
+            canvas.restore();
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public er0(int i, String str) {
-        super(i, false);
-        this.c = str;
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

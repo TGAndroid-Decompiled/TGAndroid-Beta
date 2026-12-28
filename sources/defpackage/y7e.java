@@ -1,52 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class y7e extends View {
-    public final byte a;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class y7e extends TLMethod {
+    public h4c call;
+    public int limit;
 
-    public y7e(Context context, byte b) {
-        super(context);
-        this.a = b;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1636664659 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.participants = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (ogd) TLObject.TLdeserialize("phone.groupCall", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        switch (this.a) {
-            case 1:
-                if (qo6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = an.M(20.0f);
-                }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (qo6.a0) {
-                    i = an.M(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public final String getName() {
+        return "phone.getGroupCall";
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (an.q.y * 0.4f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(68699611);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

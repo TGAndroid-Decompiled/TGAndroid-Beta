@@ -1,197 +1,146 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.Random;
+import j$.util.Comparator$CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public abstract class g19 {
-    public static final int[] a = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138};
+public final class g19 {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public int e;
+    public long f;
+    public int g;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public static void A(String str, String str2, String str3, StringBuilder sb) {
-        sb.append(str);
-        sb.append(str2);
-        sb.append(str3);
+    public g19(int i) {
+        this.a = i;
     }
 
-    public static boolean B(Object obj) {
-        if (obj != null) {
-            return true;
+    public final void a() {
+        int i = 0;
+        this.b = false;
+        this.c = true;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
-        return false;
+        arrayList.clear();
     }
 
-    public static int C(float f, int i, int i2) {
-        return i2 - (an.M(f) + i);
-    }
-
-    public static int D(zu5 zu5Var, float f, int i) {
-        zu5Var.getClass();
-        return an.M(f) + i;
-    }
-
-    public static int E(float f, int i, int i2) {
-        return (i - an.M(f)) / i2;
-    }
-
-    public static int F(int i) {
-        if (i != 0) {
-            return i - 1;
-        }
-        throw null;
-    }
-
-    public static int[] G(int i) {
-        int[] iArr = new int[i];
-        System.arraycopy(a, 0, iArr, 0, i);
-        return iArr;
-    }
-
-    public static int a(ay ayVar) {
-        int boundLeft = ayVar.getBoundLeft();
-        int boundRight = ayVar.getBoundRight();
-        if (boundLeft >= 0 && boundRight >= 0 && boundRight >= boundLeft) {
-            return boundRight - boundLeft;
-        }
-        return -1;
-    }
-
-    public static Integer b(int i) {
-        if (i == 0) {
-            return null;
-        }
-        return Integer.valueOf(i - 1);
-    }
-
-    public static boolean c(int i, int i2) {
-        if (i != 0) {
-            if (i == i2) {
-                return true;
+    public final void b(rzc rzcVar) {
+        ArrayList arrayList = this.d;
+        if (rzcVar != null && (rzcVar.flags2 & 64) != 0) {
+            long j = rzcVar.personal_channel_id;
+            int i = rzcVar.personal_channel_message;
+            if (this.c || this.b) {
+                if (this.f == j && this.g == i) {
+                    return;
+                }
+                this.c = false;
+                arrayList.clear();
             }
-            return false;
+            int i2 = this.e + 1;
+            this.e = i2;
+            this.b = true;
+            this.f = j;
+            this.g = i;
+            int i3 = this.a;
+            long e = b6f.h(i3).e();
+            xl7 b0 = xl7.b0(i3);
+            b0.a.b(new ag7(this, i, b0, j, e, i2));
+            return;
         }
-        throw null;
+        this.e++;
+        this.c = true;
+        arrayList.clear();
+        a();
     }
 
-    public static double d(double d, double d2, double d3) {
-        return (Math.cos(d) * d2) + d3;
+    public final void c(TLObject tLObject, xl7 xl7Var, long j, int i, ArrayList arrayList) {
+        if (tLObject instanceof pcd) {
+            pcd pcdVar = (pcd) tLObject;
+            int i2 = this.a;
+            gj7.w1(i2).q4(pcdVar.users, false);
+            gj7.w1(i2).j4(pcdVar.chats, false);
+            xl7Var.r1(pcdVar.users, pcdVar.chats, true, true);
+            xl7Var.m1(3, 0, 0, -j, 0L, pcdVar, false);
+            if (i == this.e && !pcdVar.messages.isEmpty()) {
+                ArrayList arrayList2 = this.d;
+                arrayList2.clear();
+                Collections.sort(arrayList, Comparator$CC.comparingInt(new tn((byte) 10)));
+                TLRPC.Message message = (TLRPC.Message) h50.g(1, pcdVar.messages);
+                long j2 = message.grouped_id;
+                if (j2 != 0) {
+                    ArrayList<TLRPC.Message> arrayList3 = pcdVar.messages;
+                    int size = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        TLRPC.Message message2 = arrayList3.get(i3);
+                        i3++;
+                        TLRPC.Message message3 = message2;
+                        if (message3.grouped_id == j2) {
+                            arrayList2.add(new xa7(i2, message3, false, true));
+                        }
+                    }
+                } else {
+                    arrayList2.add(new xa7(i2, message, false, true));
+                }
+                if (!arrayList2.isEmpty()) {
+                    a();
+                }
+            }
+        } else if (i != this.e) {
+        } else {
+            a();
+        }
     }
 
-    public static float e(TextView textView, TextPaint textPaint) {
-        return textPaint.measureText(textView.getText().toString());
-    }
-
-    public static float f(Random random, float f, float f2) {
-        return (random.nextFloat() * f) + f2;
-    }
-
-    public static int g(float f, int i, int i2) {
-        return View.MeasureSpec.makeMeasureSpec(i - an.M(f), i2);
-    }
-
-    public static int h(int i, int i2, int i3, int i4) {
-        return ((i - i2) / i3) + i4;
-    }
-
-    public static int i(zu5 zu5Var, float f, int i) {
-        zu5Var.getClass();
-        return i - an.M(f);
-    }
-
-    public static d01 j(Activity activity, boolean z, int i, krd krdVar) {
-        d01 d01Var = new d01(i, krdVar, activity, z);
-        d01Var.D();
-        return d01Var;
-    }
-
-    public static uw2 k(String str, int i, int i2, int i3, ax2 ax2Var) {
-        tw2 b = sw2.b();
-        b.b = str;
-        b.w(i);
-        b.x(i2, i3);
-        return b.v(ax2Var);
-    }
-
-    public static uw2 l(String str, String str2, int i, ax2 ax2Var) {
-        tw2 b = sw2.b();
-        b.b = str;
-        b.c = str2;
-        b.w(i);
-        return b.v(ax2Var);
-    }
-
-    public static TextView m(FrameLayout frameLayout, TextView textView, FrameLayout.LayoutParams layoutParams, Context context) {
-        frameLayout.addView(textView, layoutParams);
-        return new TextView(context);
-    }
-
-    public static String n(long j, String str, String str2) {
-        return str + j + str2;
-    }
-
-    public static StringBuilder o(long j, String str, String str2) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(j);
-        sb.append(str2);
-        return sb;
-    }
-
-    public static StringBuilder p(String str, String str2, String str3) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(str2);
-        sb.append(str3);
-        return sb;
-    }
-
-    public static void q(int i, String str, String str2) {
-        rmf.g(str2, str + i);
-    }
-
-    public static void r(long j, StringBuilder sb) {
-        sb.append(j);
-        mk4.b(sb.toString());
-    }
-
-    public static void s(eo0 eo0Var, float f, float f2) {
-        eo0Var.s(f);
-        eo0Var.r(an.M(f2));
-    }
-
-    public static void t(ViewPropertyAnimator viewPropertyAnimator, float f, long j) {
-        viewPropertyAnimator.alpha(f).setDuration(j).start();
-    }
-
-    public static void u(ViewPropertyAnimator viewPropertyAnimator, d93 d93Var, long j) {
-        viewPropertyAnimator.setInterpolator(d93Var).setDuration(j).start();
-    }
-
-    public static void v(FrameLayout frameLayout, krd krdVar, TLRPC.TL_error tL_error, boolean z) {
-        new x51(frameLayout, krdVar).g0(tL_error, z);
-    }
-
-    public static void w(TextView textView, int i, float f) {
-        textView.setTypeface(an.o());
-        textView.setTextSize(i, f);
-    }
-
-    public static void x(TextView textView, int i, float f, int i2, int i3) {
-        textView.setTextSize(i, f);
-        textView.setLines(i2);
-        textView.setMaxLines(i3);
-    }
-
-    public static void y(TextView textView, int i, krd krdVar, String str, int i2) {
-        qsd.X(textView, i, krdVar);
-        textView.setText(qo6.M0(i2, str));
-    }
-
-    public static void z(String str, int i, AlertDialog$Builder alertDialog$Builder, ve veVar) {
-        alertDialog$Builder.g(qo6.M0(i, str), veVar);
-        alertDialog$Builder.o();
+    public final void d(int i, int i2, long j, xl7 xl7Var, ArrayList arrayList) {
+        if (i != this.e) {
+            return;
+        }
+        boolean isEmpty = arrayList.isEmpty();
+        int i3 = this.a;
+        if (!isEmpty) {
+            ArrayList arrayList2 = this.d;
+            arrayList2.clear();
+            Collections.sort(arrayList, Comparator$CC.comparingInt(new tn((byte) 9)));
+            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
+            long j2 = message.grouped_id;
+            if (j2 != 0) {
+                int size = arrayList.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj = arrayList.get(i4);
+                    i4++;
+                    TLRPC.Message message2 = (TLRPC.Message) obj;
+                    if (message2.grouped_id == j2) {
+                        arrayList2.add(new xa7(i3, message2, false, true));
+                    }
+                }
+            } else {
+                arrayList2.add(new xa7(i3, message, false, true));
+            }
+            if (!arrayList2.isEmpty()) {
+                a();
+                return;
+            }
+        }
+        xqd xqdVar = new xqd();
+        xqdVar.channel = gj7.w1(i3).j1(j);
+        for (int i5 = 10; i5 >= 0; i5--) {
+            int i6 = i2 - i5;
+            if (i6 >= 0) {
+                xqdVar.id.add(gj7.l1(i6));
+            }
+        }
+        ConnectionsManager.getInstance(i3).sendRequest(xqdVar, new sf7(this, xl7Var, j, i, arrayList));
     }
 }

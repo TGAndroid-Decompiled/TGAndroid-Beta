@@ -1,24 +1,13 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-public final class ah9 implements ve {
-    public final hh9 a;
-
-    public ah9(hh9 hh9Var) {
-        this.a = hh9Var;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ah9 extends c4 {
+    public static final Parcelable.Creator<ah9> CREATOR = new r37((byte) 14);
 
     @Override
-    public final void o(df dfVar, int i) {
-        hh9 hh9Var = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            hh9Var.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        wwh.s(parcel, wwh.r(parcel, 20293));
     }
 }

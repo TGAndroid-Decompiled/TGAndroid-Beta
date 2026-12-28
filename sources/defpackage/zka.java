@@ -1,21 +1,33 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class zka extends ReplacementSpan {
-    public final byte a;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class zka {
+    public final de a;
+    public final long b;
+    public final float c;
+    public final float d;
+    public final float e;
 
-    public zka(int i) {
-        this.a = i;
+    public zka(View view) {
+        de deVar = new de(view, (byte) 5);
+        this.b = System.currentTimeMillis();
+        this.a = deVar;
+        h1g h1gVar = Utilities.c;
+        this.c = nm.V1(5.0f, 9.0f, Utilities.l(h1gVar.nextFloat()));
+        this.d = nm.V1(2.5f, 5.0f, Utilities.l(h1gVar.nextFloat()));
+        this.e = nm.V1(2.5f, 5.2f, Utilities.l(h1gVar.nextFloat()));
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return an.M(this.a);
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final void a(Canvas canvas, float f) {
+        float currentTimeMillis = ((float) (System.currentTimeMillis() - this.b)) / 1000.0f;
+        canvas.translate(0.0f, 0.0f);
+        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
+        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * nm.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * nm.M(0.5f) * f);
+        canvas.translate(-0.0f, -0.0f);
+        if (f > 0.0f) {
+            this.a.run();
+        }
     }
 }

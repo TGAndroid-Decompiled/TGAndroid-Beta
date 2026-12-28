@@ -1,57 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-public class v6b extends yh6 {
-    public final d93 r;
-    public int s;
-    public float t;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+public final class v6b extends ReplacementSpan {
+    public final Paint a;
+    public final qfe b;
+    public final int c;
 
-    public v6b(Context context) {
-        super(context);
-        this.r = d93.f;
-        this.t = 1.0f;
+    public v6b(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(aje.q1(0.1f, i));
+        this.b = new qfe(str, 13.0f, nm.o());
     }
 
     @Override
-    public final void g(View view, kp9 kp9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            kp9Var.b(-j, -k, m, this.r);
-        }
-        an.i3(new w07(this, (byte) 28), Math.max(0, m));
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = nm.P;
+        int i6 = i3 + i5;
+        rectF.set(f, (i6 - nm.M(20.0f)) / 2.0f, nm.M(12.0f) + f + this.b.c, (nm.M(20.0f) + i6) / 2.0f);
+        canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), this.a);
+        int i7 = this.c;
+        this.b.c(f + nm.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
     }
 
     @Override
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), 150) * this.t);
-    }
-
-    @Override
-    public final void q(kp9 kp9Var) {
-        PointF a = a(this.a);
-        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-            lp9.b(a);
-            this.k = a;
-            this.o = (int) (a.x * 10000.0f);
-            this.p = (int) (a.y * 10000.0f);
-            kp9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
-            return;
-        }
-        kp9Var.d = this.a;
-        h();
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (nm.M(12.0f) + this.b.c);
     }
 }

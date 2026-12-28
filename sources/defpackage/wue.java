@@ -1,44 +1,24 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class wue implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final yue b;
+import org.telegram.tgnet.TLRPC;
+public final class wue implements q39 {
+    public final TLRPC.TL_forumTopic a;
+    public final xue b;
 
-    public wue(yue yueVar, byte b) {
-        this.a = b;
-        this.b = yueVar;
+    public wue(xue xueVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = xueVar;
+        this.a = tL_forumTopic;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        yue yueVar = this.b;
-        switch (b) {
-            case 0:
-                yueVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yueVar.k.invalidate();
-                if (yueVar.n > 1.0f && yueVar.r == null) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(an.M(12.0f), 0);
-                    yueVar.r = ofInt;
-                    ofInt.addUpdateListener(new wue(yueVar, (byte) 2));
-                    yueVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
-                    yueVar.r.start();
-                    return;
-                }
-                return;
-            case 1:
-                yueVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                yueVar.k.invalidate();
-                return;
-            default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                if (yueVar.i <= yueVar.o / 2) {
-                    intValue = -intValue;
-                }
-                yueVar.p = intValue;
-                yueVar.k.invalidate();
-                return;
-        }
+    public final void k() {
+        ave aveVar = this.b.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        aveVar.h0(tL_forumTopic.id);
+        nm.i3(new joe(this, tL_forumTopic, (byte) 5), 300L);
+    }
+
+    @Override
+    public final void i(ky7 ky7Var) {
     }
 }

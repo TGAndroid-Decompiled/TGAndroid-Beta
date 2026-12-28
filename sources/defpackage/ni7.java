@@ -1,56 +1,69 @@
 package defpackage;
-public final class ni7 extends ye2 {
-    public int W;
-    public Runnable X;
-    public final ri7 Y;
 
-    public ni7(ri7 ri7Var, cw cwVar, krd krdVar) {
-        super(null, cwVar, krdVar);
-        this.Y = ri7Var;
-        this.W = -1;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class ni7 {
+    public static int q = 10;
+    public int a;
+    public String b;
+    public int d;
+    public volatile int e;
+    public int f;
+    public int g;
+    public int m;
+    public boolean n;
+    public final int o;
+    public boolean p;
+    public ArrayList c = new ArrayList();
+    public ArrayList h = new ArrayList();
+    public ArrayList i = new ArrayList();
+    public final LongSparseIntArray j = new LongSparseIntArray();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList l = new ArrayList();
+
+    public ni7() {
+        int i = q;
+        q = i + 1;
+        this.o = i;
     }
 
-    @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            an.r(runnable);
+    public final boolean a(j5 j5Var, long j) {
+        yxb yxbVar = (yxb) gj7.w1(j5Var.a).W.f(j);
+        if (yxbVar == null) {
+            return false;
         }
-        mi7 mi7Var = new mi7(this, (byte) 0);
-        this.X = mi7Var;
-        an.h3(mi7Var);
-        ri7 ri7Var = this.Y;
-        if (ri7Var.c0) {
-            ri7Var.c0 = false;
-            an.h3(new mi7(this, (byte) 1));
-        }
+        return b(j5Var, j, yxbVar, false);
     }
 
-    @Override
-    public final void W() {
-        xi7 xi7Var = this.Y.g0;
-        an.r(xi7Var.H);
-        xi7Var.H.run();
-        if (this.W == -1) {
-            this.W = e38.f(xi7Var.x).p(null, this.W, false);
-        }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            an.r(runnable);
-            this.X = null;
-        }
+    public final boolean b(defpackage.j5 r10, long r11, defpackage.yxb r13, boolean r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ni7.b(j5, long, yxb, boolean):boolean");
     }
 
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            an.r(runnable);
+    public final boolean c() {
+        int i = this.g;
+        int i2 = gj7.A5;
+        if ((i & 512) > 0) {
+            return true;
         }
-        mi7 mi7Var = new mi7(this, (byte) 2);
-        this.X = mi7Var;
-        an.h3(mi7Var);
+        return false;
+    }
+
+    public final boolean d() {
+        if (this.a == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean e() {
+        if (c()) {
+            int i = this.g;
+            int i2 = gj7.A5;
+            if ((i & 1024) > 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

@@ -29,9 +29,9 @@ public final class c {
     public final boolean b(float[] fArr) {
         float f;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        jn9 jn9Var = chatActivityEnterView.l1;
+        fe9 fe9Var = chatActivityEnterView.l1;
         boolean z = false;
-        if (jn9Var != null && chatActivityEnterView.T3 != null && jn9Var.getVisibility() == 0) {
+        if (fe9Var != null && chatActivityEnterView.T3 != null && fe9Var.getVisibility() == 0) {
             fArr[0] = chatActivityEnterView.l1.getAudioLeft();
             z = true;
             fArr[1] = chatActivityEnterView.l1.getAudioRight();
@@ -58,8 +58,8 @@ public final class c {
         ChatActivityEnterView chatActivityEnterView = this.a;
         if (chatActivityEnterView.x3 && !chatActivityEnterView.Q2 && !chatActivityEnterView.b3) {
             if ((!chatActivityEnterView.W2 || !chatActivityEnterView.g1) && chatActivityEnterView.C0 && !chatActivityEnterView.o1 && chatActivityEnterView.H3 != null && chatActivityEnterView.I0 != null && !MediaController.x().J()) {
-                nt3 nt3Var = chatActivityEnterView.m1;
-                if ((nt3Var == null || !nt3Var.q()) && !chatActivityEnterView.W1) {
+                mq3 mq3Var = chatActivityEnterView.m1;
+                if ((mq3Var == null || !mq3Var.o()) && !chatActivityEnterView.W1) {
                     return true;
                 }
                 return false;
@@ -77,7 +77,7 @@ public final class c {
                 chatActivityEnterView.A4 = true;
             }
             MediaController.x().B0(chatActivityEnterView.S);
-            chatActivityEnterView.R3.m0(0);
+            chatActivityEnterView.R3.a0(0);
             ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.c2;
             if (slideTextView != null) {
                 slideTextView.setEnabled(false);
@@ -85,16 +85,16 @@ public final class c {
         }
     }
 
-    public final void f(Object obj, String str, qhe qheVar) {
-        if (!(obj instanceof hs3)) {
-            qheVar.a(null);
+    public final void f(Object obj, String str, d8f d8fVar) {
+        if (!(obj instanceof gp3)) {
+            d8fVar.a(null);
             return;
         }
         float f = ChatActivityEnterView.s9;
-        nt3 F0 = this.a.F0();
-        F0.n();
+        mq3 F0 = this.a.F0();
+        F0.j();
         long uptimeMillis = SystemClock.uptimeMillis();
-        F0.K.a((hs3) obj, str, new e32(F0, uptimeMillis, qheVar));
+        F0.K.a((gp3) obj, str, new j12(F0, uptimeMillis, d8fVar));
     }
 
     public final void g(float f, float f2) {
@@ -105,18 +105,18 @@ public final class c {
         int[] iArr2;
         float f6 = ChatActivityEnterView.s9;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        b6b b6bVar = chatActivityEnterView.e2;
+        zua zuaVar = chatActivityEnterView.e2;
         RectF rectF = chatActivityEnterView.J4;
         if (chatActivityEnterView.G2 != null) {
             boolean z = true;
-            if (!Float.isNaN(f) && !rectF.isEmpty() && b6bVar != null) {
+            if (!Float.isNaN(f) && !rectF.isEmpty() && zuaVar != null) {
                 chatActivityEnterView.G2.getLocationInWindow(new int[2]);
-                b6bVar.getLocationInWindow(new int[2]);
+                zuaVar.getLocationInWindow(new int[2]);
                 f3 = Math.min(0.0f, f - (rectF.centerY() + (((iArr[1] - iArr2[1]) - chatActivityEnterView.G2.getTranslationY()) + chatActivityEnterView.f6)));
                 float i = Utilities.i(f2, 1.0f, 0.0f);
                 if (f3 > -1.0f) {
                     f3 = 0.0f;
-                } else if (f3 > (-an.M(90.0f))) {
+                } else if (f3 > (-nm.M(90.0f))) {
                     f3 *= (3.0f - (i * 2.0f)) * i * i;
                 } else {
                     if (i < 0.42f) {
@@ -128,7 +128,7 @@ public final class c {
                     } else {
                         float f9 = (i - 0.42f) / 0.58000004f;
                         float f10 = 1.0f - f9;
-                        float f11 = (xr1.f(f10, f10, f10, 1.0f) * 0.25f) + 0.75f;
+                        float f11 = (mq1.f(f10, f10, f10, 1.0f) * 0.25f) + 0.75f;
                         f5 = Math.min(1.0f, f9 * 1.4f);
                         f4 = f11;
                     }

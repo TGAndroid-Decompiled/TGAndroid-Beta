@@ -1,30 +1,73 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class agc extends x9c {
-    public int pts;
-    public int pts_count;
-    public TLRPC.WebPage webpage;
-
-    @Override
-    public final String getName() {
-        return "updateWebPage";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.webpage = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2139689491);
-        this.webpage.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+public abstract class agc extends TLObject {
+    public static agc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -2134272152:
+                tLObject = new TLObject();
+                break;
+            case -1777752804:
+                tLObject = new TLObject();
+                break;
+            case -1629621880:
+                tLObject = new TLObject();
+                break;
+            case -1614803355:
+                tLObject = new TLObject();
+                break;
+            case -1253451181:
+                tLObject = new bgc((byte) 6);
+                break;
+            case -1040652646:
+                tLObject = new bgc((byte) 4);
+                break;
+            case -648121413:
+                tLObject = new TLRPC.TL_inputMessagesFilterPhotoVideoDocuments();
+                break;
+            case -530392189:
+                tLObject = new bgc((byte) 1);
+                break;
+            case -419271411:
+                tLObject = new bgc((byte) 3);
+                break;
+            case -97793782:
+                tLObject = new TLObject();
+                break;
+            case -3644025:
+                tLObject = new TLObject();
+                break;
+            case 464520273:
+                tLObject = new bgc((byte) 5);
+                break;
+            case 928101534:
+                tLObject = new TLObject();
+                break;
+            case 975236280:
+                tLObject = new bgc((byte) 0);
+                break;
+            case 1358283666:
+                tLObject = new bgc((byte) 7);
+                break;
+            case 1458172132:
+                tLObject = new TLObject();
+                break;
+            case 1474492012:
+                tLObject = new bgc((byte) 2);
+                break;
+            case 2054952868:
+                tLObject = new TLObject();
+                break;
+            case 2129714567:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        return (agc) TLObject.TLdeserialize("MessagesFilter", tLObject, inputSerializedData, i, z);
     }
 }

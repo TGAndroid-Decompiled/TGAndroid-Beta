@@ -1,23 +1,30 @@
 package defpackage;
+public final class c06 implements Runnable {
+    public final byte a;
+    public final l7 b;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class c06 {
-    public final TLObject a;
-    public TLRPC.User b;
-    public final byte c;
-    public final boolean d;
-    public boolean e;
+    public c06(l7 l7Var, byte b) {
+        this.a = b;
+        this.b = l7Var;
+    }
 
-    public c06(int i, TLObject tLObject) {
-        boolean z;
-        this.a = tLObject;
-        this.c = i;
-        if ((tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        l7 l7Var = this.b;
+        switch (b) {
+            case 0:
+                nm.J3(l7Var);
+                return;
+            case 1:
+                nm.J3(l7Var);
+                return;
+            case 2:
+                nm.J3(l7Var);
+                return;
+            default:
+                nm.J3(l7Var);
+                return;
         }
-        this.d = z;
     }
 }

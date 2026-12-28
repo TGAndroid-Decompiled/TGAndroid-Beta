@@ -1,30 +1,30 @@
 package defpackage;
+public abstract class jfh {
+    public static mra a;
 
-import java.util.Arrays;
-public final class jfh {
-    public final gfh a;
-    public final Integer b;
-
-    public jfh(l8b l8bVar) {
-        this.a = (gfh) l8bVar.b;
-        this.b = (Integer) l8bVar.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static final void a() {
+        try {
+            mra mraVar = a;
+            if (mraVar == null) {
+                mraVar = (mra) ((t73) ((do4) dn4.c().b(do4.class))).o.mo6get();
+                mraVar.getClass();
+                a = mraVar;
+            }
+            if (mraVar != null) {
+                if (mraVar.i) {
+                    if (mraVar != null) {
+                        mraVar.a();
+                        return;
+                    } else {
+                        uy5.f("sharedSessionRepository");
+                        throw null;
+                    }
+                }
+                return;
+            }
+            uy5.f("sharedSessionRepository");
+            throw null;
+        } catch (Exception unused) {
         }
-        if (!(obj instanceof jfh)) {
-            return false;
-        }
-        jfh jfhVar = (jfh) obj;
-        if (a3h.a(this.a, jfhVar.a) && a3h.a(this.b, jfhVar.b) && a3h.a(null, null) && a3h.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

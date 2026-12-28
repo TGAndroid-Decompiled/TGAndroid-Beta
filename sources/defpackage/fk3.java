@@ -1,31 +1,32 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import org.telegram.ui.Dictation.DictationLid;
-public final class fk3 implements Callable {
+import org.telegram.ui.LaunchActivity;
+public final class fk3 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final zm3 b;
+    public final ppb c;
+    public final LaunchActivity d;
 
-    public fk3(Object obj, Object obj2, Object obj3, byte b) {
+    public fk3(zm3 zm3Var, ppb ppbVar, LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = zm3Var;
+        this.c = ppbVar;
+        this.d = launchActivity;
     }
 
     @Override
-    public final Object call() {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        LaunchActivity launchActivity = this.d;
+        ppb ppbVar = this.c;
+        zm3 zm3Var = this.b;
         switch (b) {
             case 0:
-                return ((gk3) obj3).a.submit(new uj3((Callable) obj2, (hk3) obj, (byte) 1));
+                zm3Var.l4(ppbVar, launchActivity);
+                return;
             default:
-                return DictationLid.e((byte[]) obj3, (int[]) obj2, (String) obj);
+                zm3Var.j4(ppbVar, launchActivity);
+                return;
         }
     }
 }

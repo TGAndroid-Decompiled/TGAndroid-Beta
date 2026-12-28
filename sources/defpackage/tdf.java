@@ -1,15 +1,20 @@
 package defpackage;
-public final class tdf implements gg0 {
-    public final bc5 a;
+public final class tdf {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final byte e;
 
-    public tdf(bc5 bc5Var) {
-        this.a = bc5Var;
+    public tdf(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
     }
 
-    @Override
-    public final void a(boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        lq9 lq9Var = this.a.y;
-        lq9Var.sendMessage(lq9Var.obtainMessage(1, valueOf));
+    public final void a(android.view.View r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tdf.a(android.view.View, java.lang.Object):void");
     }
 }

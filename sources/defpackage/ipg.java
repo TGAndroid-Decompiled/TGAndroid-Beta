@@ -1,17 +1,20 @@
 package defpackage;
-public final class ipg implements t68 {
-    public static final ipg a = new Object();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class ipg {
+    public static final int a = 0;
 
     static {
-        ayb.w(kuf.i(jwf.class, new bvf(1)));
+        ipg.class.getClassLoader();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

@@ -1,133 +1,168 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
-import java.util.WeakHashMap;
-import org.telegram.messenger.a;
-public final class qs0 extends ii0 {
-    public static volatile qs0[] f = new qs0[4];
-    public final g4a a;
-    public final g4a b;
-    public final Set c;
-    public final LongSparseArray d;
-    public final SharedPreferences e;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class qs0 extends tff {
+    public final byte c0;
+    public Object d0;
+    public final FrameLayout e0;
 
-    public qs0(int i) {
-        super(i);
-        this.a = new g4a((byte) 12);
-        this.b = new g4a((byte) 12);
-        this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
-        this.d = new LongSparseArray();
-        Context context = a.b;
-        this.e = context.getSharedPreferences("bot_drafts" + i, 0);
+    public qs0(FrameLayout frameLayout, Context context, wie wieVar, Object obj, byte b) {
+        super(context, wieVar);
+        this.c0 = b;
+        this.e0 = frameLayout;
+        this.d0 = obj;
     }
 
-    public static qs0 b(int i) {
-        qs0 qs0Var;
-        qs0 qs0Var2 = f[i];
-        if (qs0Var2 == null) {
-            synchronized (qs0.class) {
-                qs0Var = f[i];
-                if (qs0Var == null) {
-                    qs0[] qs0VarArr = f;
-                    qs0 qs0Var3 = new qs0(i);
-                    qs0VarArr[i] = qs0Var3;
-                    qs0Var = qs0Var3;
+    @Override
+    public final void A(int i) {
+        byte b = this.c0;
+        FrameLayout frameLayout = this.e0;
+        switch (b) {
+            case 0:
+                koa koaVar = (koa) frameLayout;
+                String currentLang = koaVar.getCurrentLang();
+                if (!TextUtils.equals((String) this.d0, currentLang)) {
+                    this.d0 = currentLang;
+                    koaVar.L.Z0();
+                    return;
                 }
-            }
-            return qs0Var;
-        }
-        return qs0Var2;
-    }
-
-    public static boolean d(int i, long j) {
-        if (j > 0) {
-            return zfe.w(kq7.w1(i).b2(Long.valueOf(j)));
-        }
-        kq7.w1(i).O0(Long.valueOf(-j));
-        return false;
-    }
-
-    public final boolean a(final org.telegram.tgnet.TLMethod r21, java.util.List r22, final java.lang.Runnable r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qs0.a(org.telegram.tgnet.TLMethod, java.util.List, java.lang.Runnable):boolean");
-    }
-
-    public final boolean c(int i, long j) {
-        LongSparseArray B = this.a.B(j, i);
-        if (B != null && B.size() > 0) {
-            int size = B.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                if (!((ls0) B.valueAt(i2)).e) {
-                    return true;
+                return;
+            case 1:
+                ((loa) frameLayout).o();
+                e eVar = (e) this.d0;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).d0();
+                    return;
                 }
-            }
-        }
-        return false;
-    }
-
-    public final boolean e(long j, long j2) {
-        return this.e.getBoolean(j + "_" + j2, false);
-    }
-
-    public final void f(long j, int i, long j2) {
-        long j3 = i;
-        ls0 ls0Var = (ls0) this.a.S(j, j3, j2);
-        if (ls0Var == null) {
-            return;
-        }
-        getNotificationCenter().k(e38.U5, new ms0(j, ls0Var.b, j3));
-    }
-
-    public final void g(int i, long j) {
-        LongSparseArray longSparseArray = this.d;
-        List<ts7> list = (List) longSparseArray.get(j);
-        if (list != null) {
-            longSparseArray.remove(j);
-            for (ts7 ts7Var : list) {
-                ts7Var.a(i);
-            }
+                return;
+            default:
+                ((noa) frameLayout).b.f0.get(i, -1);
+                ((uqa) ((ewf) this.d0).e).W0(1.0f);
+                return;
         }
     }
 
-    public final void h(int i, long j) {
-        long j2;
-        g4a g4aVar;
-        long j3 = i;
-        g4a g4aVar2 = this.a;
-        long j4 = j;
-        LongSparseArray B = g4aVar2.B(j4, j3);
-        if (B != null) {
-            int size = B.size();
-            int i2 = 0;
-            while (i2 < size) {
-                ls0 ls0Var = (ls0) B.valueAt(i2);
-                if (ls0Var.e) {
-                    long j5 = j3;
-                    getNotificationCenter().k(e38.U5, new ms0(j4, ls0Var.b, j5));
-                    g4aVar = g4aVar2;
-                    g4aVar.S(j, j5, ls0Var.a);
-                    j2 = j5;
-                    i2--;
-                    size--;
+    @Override
+    public final void c() {
+        switch (this.c0) {
+            case 1:
+                loa loaVar = (loa) this.e0;
+                sff sffVar = loaVar.n;
+                if (loaVar.b() && sffVar != null) {
+                    SpannableStringBuilder spannableStringBuilder = loaVar.O;
+                    if (spannableStringBuilder == null) {
+                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(ki6.M0(2131749976, null)));
+                        so2 so2Var = new so2(2131232591, 0);
+                        so2Var.K = 0.8f;
+                        spannableStringBuilder.setSpan(so2Var, 0, 1, 33);
+                        loaVar.O = spannableStringBuilder;
+                    }
+                    sffVar.a(-1, spannableStringBuilder);
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final boolean d(MotionEvent motionEvent) {
+        boolean z;
+        byte b = this.c0;
+        FrameLayout frameLayout = this.e0;
+        switch (b) {
+            case 0:
+                z = ((koa) frameLayout).L.r1;
+                break;
+            case 1:
+                z = ((loa) frameLayout).h();
+                break;
+            default:
+                return super.d(motionEvent);
+        }
+        return !z;
+    }
+
+    @Override
+    public final void w(boolean z) {
+        byte b = this.c0;
+        FrameLayout frameLayout = this.e0;
+        switch (b) {
+            case 0:
+                koa koaVar = (koa) frameLayout;
+                String currentLang = koaVar.getCurrentLang();
+                if (!TextUtils.equals((String) this.d0, currentLang)) {
+                    this.d0 = currentLang;
+                    koaVar.L.Z0();
+                    return;
+                }
+                return;
+            case 1:
+                loa loaVar = (loa) frameLayout;
+                loaVar.o();
+                e eVar = (e) this.d0;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).d0();
+                    View fragmentView = eVar.getFragmentView();
+                    if (fragmentView != null) {
+                        fragmentView.invalidate();
+                    }
+                }
+                loaVar.s();
+                return;
+            default:
+                ((uqa) ((ewf) this.d0).e).W0(((noa) frameLayout).b.getAnimatingIndicatorProgress());
+                return;
+        }
+    }
+
+    @Override
+    public final void y(int i) {
+        switch (this.c0) {
+            case 0:
+                koa koaVar = (koa) this.e0;
+                String currentLang = koaVar.getCurrentLang();
+                if (!TextUtils.equals((String) this.d0, currentLang)) {
+                    this.d0 = currentLang;
+                    koaVar.L.Z0();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void z(int i, boolean z) {
+        switch (this.c0) {
+            case 2:
+                int i2 = ((noa) this.e0).b.f0.get(i, -1);
+                uqa uqaVar = (uqa) ((ewf) this.d0).e;
+                if (i2 <= 0) {
+                    uqaVar.e1(8, z);
+                    return;
                 } else {
-                    j2 = j3;
-                    g4aVar = g4aVar2;
+                    uqaVar.e1(uqaVar.A1(i2).a, z);
+                    return;
                 }
-                i2++;
-                j4 = j;
-                g4aVar2 = g4aVar;
-                j3 = j2;
-            }
+            default:
+                super.z(i, z);
+                return;
         }
     }
 
-    public final void i(long j, long j2, boolean z) {
-        SharedPreferences.Editor edit = this.e.edit();
-        edit.putBoolean(j + "_" + j2, z).apply();
+    public qs0(koa koaVar, Context context) {
+        super(context, null);
+        this.c0 = (byte) 0;
+        this.e0 = koaVar;
     }
 }

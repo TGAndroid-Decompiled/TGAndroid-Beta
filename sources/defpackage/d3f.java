@@ -1,196 +1,411 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Typeface;
-import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
-public final class d3f implements ve, tp3 {
-    public final e3f a;
+import android.view.View;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
+public final class d3f extends la {
+    public static int K = 10000;
+    public static LongSparseArray L;
+    public static HashMap M;
+    public int A;
+    public float B;
+    public long C;
+    public d8f D;
+    public View.OnClickListener E;
+    public View.OnClickListener F;
+    public d8f G;
+    public Object H;
+    public Object I;
+    public boolean J;
+    public View c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public boolean j;
+    public int k;
+    public vo2 l;
+    public CharSequence m;
+    public CharSequence n;
+    public CharSequence o;
+    public CharSequence p;
+    public String[] q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public int v;
+    public int w;
+    public boolean x;
+    public long y;
+    public int z;
 
-    public d3f(e3f e3fVar) {
-        this.a = e3fVar;
+    public d3f(int i) {
+        super(i, false);
+        this.g = true;
+        this.v = -1;
+        this.J = true;
     }
 
-    @Override
-    public final boolean I() {
+    public static d3f A(int i, CharSequence charSequence) {
+        d3f d3fVar = new d3f(35);
+        d3fVar.d = i;
+        d3fVar.m = charSequence;
+        return d3fVar;
+    }
+
+    public static d3f B(String str, CharSequence charSequence, int i) {
+        d3f d3fVar = new d3f(41);
+        d3fVar.d = i;
+        d3fVar.m = charSequence;
+        d3fVar.p = str;
+        return d3fVar;
+    }
+
+    public static d3f C(int i, int i2, String str, String str2) {
+        d3f d3fVar = new d3f(43);
+        d3fVar.d = i;
+        d3fVar.k = i2;
+        d3fVar.m = str;
+        d3fVar.n = str2;
+        return d3fVar;
+    }
+
+    public static d3f D(int i, CharSequence charSequence) {
+        d3f d3fVar = new d3f(7);
+        d3fVar.d = i;
+        d3fVar.m = charSequence;
+        return d3fVar;
+    }
+
+    public static d3f E(CharSequence charSequence) {
+        d3f d3fVar = new d3f(7);
+        d3fVar.m = charSequence;
+        return d3fVar;
+    }
+
+    public static d3f F(int i) {
+        d3f d3fVar = new d3f(28);
+        d3fVar.A = i;
+        return d3fVar;
+    }
+
+    public static d3f G(int i, int i2) {
+        d3f d3fVar = new d3f(28);
+        d3fVar.d = i;
+        d3fVar.A = i2;
+        return d3fVar;
+    }
+
+    public static d3f H(int i, String str) {
+        d3f d3fVar = new d3f(39);
+        d3fVar.d = i;
+        d3fVar.m = str;
+        d3fVar.A = 1;
+        return d3fVar;
+    }
+
+    public static c3f I(int i) {
+        LongSparseArray longSparseArray = L;
+        if (longSparseArray == null) {
+            return null;
+        }
+        return (c3f) longSparseArray.get(i);
+    }
+
+    public static d3f M(Class cls) {
+        if (M == null) {
+            M = new HashMap();
+        }
+        if (L == null) {
+            L = new LongSparseArray();
+        }
+        c3f c3fVar = (c3f) M.get(cls);
+        if (c3fVar != null) {
+            return new d3f(c3fVar.a);
+        }
+        wte.h(cls, "UItemFactory was not setuped: ");
+        return null;
+    }
+
+    public static d3f b(String str) {
+        d3f d3fVar = new d3f(1);
+        d3fVar.m = str;
+        return d3fVar;
+    }
+
+    public static d3f c(int i, int i2, String str) {
+        d3f d3fVar = new d3f(3);
+        d3fVar.d = i;
+        d3fVar.k = i2;
+        d3fVar.m = str;
+        return d3fVar;
+    }
+
+    public static d3f d(int i, int i2, String str, String str2) {
+        d3f d3fVar = new d3f(3);
+        d3fVar.d = i;
+        d3fVar.k = i2;
+        d3fVar.m = str;
+        d3fVar.o = str2;
+        return d3fVar;
+    }
+
+    public static d3f e(int i, String str) {
+        d3f d3fVar = new d3f(3);
+        d3fVar.d = i;
+        d3fVar.m = str;
+        return d3fVar;
+    }
+
+    public static d3f f(String str, CharSequence charSequence, int i) {
+        d3f d3fVar = new d3f(3);
+        d3fVar.d = i;
+        d3fVar.m = str;
+        d3fVar.o = charSequence;
+        return d3fVar;
+    }
+
+    public static d3f g(CharSequence charSequence) {
+        d3f d3fVar = new d3f(7);
+        d3fVar.m = charSequence;
+        d3fVar.r = true;
+        return d3fVar;
+    }
+
+    public static d3f h(int i, int i2, m9b m9bVar) {
+        d3f d3fVar = new d3f(i + 18);
+        d3fVar.A = i2;
+        d3fVar.H = m9bVar;
+        return d3fVar;
+    }
+
+    public static d3f i(int i, CharSequence charSequence) {
+        d3f d3fVar = new d3f(4);
+        d3fVar.d = i;
+        d3fVar.m = charSequence;
+        return d3fVar;
+    }
+
+    public static d3f j(int i, View view) {
+        d3f d3fVar = new d3f(-1);
+        d3fVar.d = i;
+        d3fVar.c = view;
+        d3fVar.A = -1;
+        return d3fVar;
+    }
+
+    public static d3f k(View view) {
+        d3f d3fVar = new d3f(-1);
+        d3fVar.c = view;
+        d3fVar.A = -1;
+        return d3fVar;
+    }
+
+    public static d3f l(int i, View view) {
+        d3f d3fVar = new d3f(-4);
+        d3fVar.d = i;
+        d3fVar.c = view;
+        d3fVar.A = -1;
+        return d3fVar;
+    }
+
+    public static d3f m(View view) {
+        d3f d3fVar = new d3f(-4);
+        d3fVar.c = view;
+        d3fVar.A = -1;
+        return d3fVar;
+    }
+
+    public static d3f n(View view, int i) {
+        d3f d3fVar = new d3f(-4);
+        d3fVar.c = view;
+        d3fVar.A = i;
+        return d3fVar;
+    }
+
+    public static d3f o(int i, String str, String str2) {
+        d3f d3fVar = new d3f(40);
+        d3fVar.d = i;
+        d3fVar.m = str;
+        d3fVar.p = str2;
+        return d3fVar;
+    }
+
+    public static d3f p(int i) {
+        d3f d3fVar = new d3f(34);
+        d3fVar.A = i;
+        return d3fVar;
+    }
+
+    public static d3f q(int i, int i2) {
+        d3f d3fVar = new d3f(34);
+        d3fVar.d = i;
+        d3fVar.A = i2;
+        return d3fVar;
+    }
+
+    public static d3f r(View view, boolean z) {
+        d3f d3fVar = new d3f(-3);
+        d3fVar.c = view;
+        d3fVar.A = 0;
+        d3fVar.z = z ? 1 : 0;
+        return d3fVar;
+    }
+
+    public static d3f s(String str) {
+        d3f d3fVar = new d3f(31);
+        d3fVar.m = str;
+        return d3fVar;
+    }
+
+    public static d3f t(String str, String str2, View.OnClickListener onClickListener) {
+        d3f d3fVar = new d3f(31);
+        d3fVar.m = str;
+        d3fVar.n = str2;
+        d3fVar.E = onClickListener;
+        return d3fVar;
+    }
+
+    public static d3f u(int i, String str) {
+        d3f d3fVar = new d3f(0);
+        d3fVar.d = i;
+        d3fVar.m = str;
+        return d3fVar;
+    }
+
+    public static d3f v(String str) {
+        d3f d3fVar = new d3f(0);
+        d3fVar.m = str;
+        return d3fVar;
+    }
+
+    public static d3f w(vk1 vk1Var) {
+        d3f d3fVar = new d3f(24);
+        d3fVar.H = vk1Var;
+        return d3fVar;
+    }
+
+    public static d3f x(TLObject tLObject) {
+        d3f d3fVar = new d3f(32);
+        d3fVar.H = tLObject;
+        return d3fVar;
+    }
+
+    public static d3f y(int i, CharSequence charSequence) {
+        d3f d3fVar = new d3f(10);
+        d3fVar.d = i;
+        d3fVar.m = charSequence;
+        return d3fVar;
+    }
+
+    public static d3f z(int i, String str, String str2) {
+        d3f d3fVar = new d3f(44);
+        d3fVar.d = i;
+        d3fVar.m = str;
+        d3fVar.o = str2;
+        return d3fVar;
+    }
+
+    public final boolean J(Class cls) {
+        HashMap hashMap;
+        c3f c3fVar;
+        if (this.a >= 10000 && (hashMap = M) != null && (c3fVar = (c3f) hashMap.get(cls)) != null && c3fVar.a == this.a) {
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public final void o(df dfVar, int i) {
-        n4b n4bVar;
-        n4b n4bVar2;
-        int i2;
-        String str;
-        e3f e3fVar = this.a;
-        WallpapersListActivity wallpapersListActivity = e3fVar.a;
-        Activity parentActivity = wallpapersListActivity.getParentActivity();
-        LongSparseArray longSparseArray = wallpapersListActivity.i0;
-        df dfVar2 = new df(3, null, parentActivity);
-        wallpapersListActivity.P = dfVar2;
-        dfVar2.m0 = false;
-        dfVar2.show();
-        int[] iArr = {0};
-        for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
-            Object valueAt = longSparseArray.valueAt(i3);
-            if (valueAt instanceof g3f) {
-                g3f g3fVar = (g3f) valueAt;
-                TLRPC.WallPaper wallPaper = g3fVar.k;
-                if (wallPaper != null && wallPaper.id < 0) {
-                    at7 messagesStorage = wallpapersListActivity.getMessagesStorage();
-                    messagesStorage.a.b(new bs7(messagesStorage, g3fVar.k.id, (byte) 3));
-                    wallpapersListActivity.f0.remove(g3fVar);
-                    wallpapersListActivity.d0.remove(g3fVar.a());
-                } else {
-                    valueAt = wallPaper;
-                }
-            }
-            if (valueAt instanceof TLRPC.WallPaper) {
-                iArr[0] = iArr[0] + 1;
-                TLRPC.WallPaper wallPaper2 = (TLRPC.WallPaper) valueAt;
-                ?? tLMethod = new TLMethod();
-                tLMethod.settings = new TLRPC.TL_wallPaperSettings();
-                tLMethod.unsave = true;
-                if (valueAt instanceof TLRPC.TL_wallPaperNoFile) {
-                    TLRPC.TL_inputWallPaperNoFile tL_inputWallPaperNoFile = new TLRPC.TL_inputWallPaperNoFile();
-                    tL_inputWallPaperNoFile.id = wallPaper2.id;
-                    tLMethod.wallpaper = tL_inputWallPaperNoFile;
-                } else {
-                    TLRPC.TL_inputWallPaper tL_inputWallPaper = new TLRPC.TL_inputWallPaper();
-                    tL_inputWallPaper.id = wallPaper2.id;
-                    tL_inputWallPaper.access_hash = wallPaper2.access_hash;
-                    tLMethod.wallpaper = tL_inputWallPaper;
-                }
-                String str2 = wallPaper2.slug;
-                if (str2 != null && str2.equals(wallpapersListActivity.S)) {
-                    if (ord.f1()) {
-                        str = "t";
-                    } else {
-                        str = "d";
-                    }
-                    wallpapersListActivity.S = str;
-                    ord.I.v(null);
-                    ord.t1(true);
-                }
-                i2 = ((e) wallpapersListActivity).currentAccount;
-                ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new ase(e3fVar, iArr, (byte) 4));
-            }
+    public final boolean K(defpackage.d3f r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d3f.K(d3f):boolean");
+    }
+
+    public final boolean L(d3f d3fVar) {
+        if (this.d == d3fVar.d && this.i == d3fVar.i && this.y == d3fVar.y && this.k == d3fVar.k && this.j == d3fVar.j && this.t == d3fVar.t && this.s == d3fVar.s && this.u == d3fVar.u && this.r == d3fVar.r && this.c == d3fVar.c && TextUtils.equals(this.m, d3fVar.m) && TextUtils.equals(this.n, d3fVar.n) && TextUtils.equals(this.o, d3fVar.o) && this.c == d3fVar.c && this.A == d3fVar.A && Math.abs(this.B - d3fVar.B) < 0.01f && this.C == d3fVar.C && this.l == d3fVar.l && Objects.equals(this.H, d3fVar.H) && Objects.equals(this.I, d3fVar.I)) {
+            return true;
         }
-        if (iArr[0] == 0) {
-            wallpapersListActivity.M0(true);
+        return false;
+    }
+
+    public final void N(boolean z) {
+        this.e = z;
+        if (this.a == 11) {
+            this.a = 12;
         }
-        longSparseArray.clear();
-        n4bVar = ((e) wallpapersListActivity).simpleActionBar;
-        n4bVar.L();
-        n4bVar2 = ((e) wallpapersListActivity).simpleActionBar;
-        n4bVar2.y(true);
     }
 
     @Override
-    public final boolean s(zp3 zp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u3e u3eVar) {
-        n4b n4bVar;
-        n4b n4bVar2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        String b;
-        WallpapersListActivity wallpapersListActivity = this.a.a;
-        LongSparseArray longSparseArray = wallpapersListActivity.i0;
-        StringBuilder sb = new StringBuilder();
-        for (int i9 = 0; i9 < longSparseArray.size(); i9++) {
-            Object valueAt = longSparseArray.valueAt(i9);
-            if (valueAt instanceof TLRPC.TL_wallPaper) {
-                Typeface typeface = an.a;
-                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) valueAt;
-                b = "https://" + kq7.w1(mfe.w0).S2 + "/bg/" + tL_wallPaper.slug;
-                StringBuilder sb2 = new StringBuilder();
-                TLRPC.WallPaperSettings wallPaperSettings = tL_wallPaper.settings;
-                if (wallPaperSettings != null) {
-                    if (wallPaperSettings.blur) {
-                        sb2.append("blur");
-                    }
-                    if (tL_wallPaper.settings.motion) {
-                        if (sb2.length() > 0) {
-                            sb2.append("+");
+    public final boolean a(la laVar) {
+        c3f I;
+        if (this != laVar) {
+            if (d3f.class == laVar.getClass()) {
+                d3f d3fVar = (d3f) laVar;
+                int i = this.a;
+                if (i == d3fVar.a) {
+                    if (i == 31) {
+                        if (TextUtils.equals(this.m, d3fVar.m) && TextUtils.equals(this.n, d3fVar.n)) {
+                            return true;
                         }
-                        sb2.append("motion");
-                    }
-                }
-                if (sb2.length() > 0) {
-                    StringBuilder l = w50.l(b, "?mode=");
-                    l.append(sb2.toString());
-                    b = l.toString();
-                }
-            } else if (valueAt instanceof g3f) {
-                b = ((g3f) valueAt).b();
-            }
-            if (!TextUtils.isEmpty(b)) {
-                if (sb.length() > 0) {
-                    sb.append('\n');
-                }
-                sb.append(b);
-            }
-        }
-        longSparseArray.clear();
-        n4bVar = ((e) wallpapersListActivity).simpleActionBar;
-        n4bVar.L();
-        n4bVar2 = ((e) wallpapersListActivity).simpleActionBar;
-        n4bVar2.y(true);
-        if (arrayList.size() <= 1) {
-            long j = ((zs7) arrayList.get(0)).a;
-            i5 = ((e) wallpapersListActivity).currentAccount;
-            if (j != mfe.h(i5).e() && charSequence == null) {
-                long j2 = ((zs7) arrayList.get(0)).a;
-                Bundle m = sw2.m("scrollToTopOnResume", true);
-                if (dm3.B(j2)) {
-                    m.putInt("enc_id", (int) (4294967295L & j2));
-                } else {
-                    if (dm3.D(j2)) {
-                        m.putLong("user_id", j2);
-                    } else if (dm3.y(j2)) {
-                        m.putLong("chat_id", -j2);
-                    }
-                    i6 = ((e) wallpapersListActivity).currentAccount;
-                    if (!kq7.w1(i6).C(m, zp3Var, null, null)) {
+                        return false;
+                    } else if (i == 28) {
+                        if (this.A == d3fVar.A) {
+                            return true;
+                        }
+                        return false;
+                    } else if (i != 35 && i != 37) {
+                        if (i >= 10000 && (I = I(i)) != null) {
+                            return I.c(this, d3fVar);
+                        }
+                        return K(d3fVar);
+                    } else if (this.d == d3fVar.d && TextUtils.equals(this.m, d3fVar.m) && this.e == d3fVar.e) {
                         return true;
+                    } else {
+                        return false;
                     }
                 }
-                i7 = ((e) wallpapersListActivity).currentAccount;
-                e38.f(i7).k(e38.s, new Object[0]);
-                wallpapersListActivity.presentFragment(new rx1(m), true);
-                i8 = ((e) wallpapersListActivity).currentAccount;
-                wpa.B(i8).q0(upa.b(sb.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
-                return true;
+                return false;
             }
+            return false;
         }
-        wallpapersListActivity.Q0();
-        for (int i10 = 0; i10 < arrayList.size(); i10++) {
-            long j3 = ((zs7) arrayList.get(i10)).a;
-            if (charSequence != null) {
-                i4 = ((e) wallpapersListActivity).currentAccount;
-                wpa.B(i4).q0(upa.b(charSequence.toString(), j3, null, null, null, true, null, null, null, true, 0, 0, null, false));
-            }
-            if (!TextUtils.isEmpty(sb)) {
-                i3 = ((e) wallpapersListActivity).currentAccount;
-                wpa.B(i3).q0(upa.b(sb.toString(), j3, null, null, null, true, null, null, null, true, 0, 0, null, false));
-            }
-        }
-        zp3Var.finishFragment();
         return true;
     }
 
-    @Override
-    public final boolean w(zp3 zp3Var) {
-        return false;
+    public final boolean equals(Object obj) {
+        c3f I;
+        if (this != obj) {
+            if (obj != null && d3f.class == obj.getClass()) {
+                d3f d3fVar = (d3f) obj;
+                int i = this.a;
+                if (i == d3fVar.a) {
+                    if (i != 36 && i != 35) {
+                        if (i == 28) {
+                            if (this.d == d3fVar.d) {
+                                return true;
+                            }
+                            return false;
+                        } else if (i == 31) {
+                            return TextUtils.equals(this.m, d3fVar.m);
+                        } else {
+                            if (i >= 10000 && (I = I(i)) != null) {
+                                return I.e(this, d3fVar);
+                            }
+                            return L(d3fVar);
+                        }
+                    } else if (this.d == d3fVar.d) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 }

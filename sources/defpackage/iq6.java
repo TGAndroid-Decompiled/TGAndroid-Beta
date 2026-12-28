@@ -1,46 +1,36 @@
 package defpackage;
 
-import android.location.Location;
-import java.io.Serializable;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-public final class iq6 implements Runnable {
-    public final byte a;
-    public final byte b;
-    public final Object c;
-    public final Serializable d;
-    public final Object e;
-    public final Object f;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stories;
+public final class iq6 extends cg0 {
+    public final wie K;
+    public final kq6 L;
 
-    public iq6(at7 at7Var, String str, int i, Object[] objArr, CountDownLatch countDownLatch) {
-        this.a = (byte) 2;
-        this.c = at7Var;
-        this.d = str;
-        this.b = i;
-        this.e = objArr;
-        this.f = countDownLatch;
+    public iq6(kq6 kq6Var, Context context, wie wieVar) {
+        super(context);
+        this.L = kq6Var;
+        this.K = wieVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iq6.run():void");
-    }
-
-    public iq6(ii0 ii0Var, Serializable serializable, Object obj, int i, Serializable serializable2, byte b) {
-        this.a = b;
-        this.c = ii0Var;
-        this.d = serializable;
-        this.e = obj;
-        this.b = i;
-        this.f = serializable2;
-    }
-
-    public iq6(Locale locale, Location location, int i, Locale locale2, yp6 yp6Var) {
-        this.a = (byte) 0;
-        this.c = locale;
-        this.e = location;
-        this.b = i;
-        this.d = locale2;
-        this.f = yp6Var;
+    public final void onDraw(Canvas canvas) {
+        int M;
+        kq6 kq6Var = this.L;
+        qeb qebVar = kq6Var.R;
+        if (kq6Var.r != null) {
+            float M2 = nm.M(1.0f);
+            qebVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
+            qebVar.a = false;
+            qebVar.b = false;
+            qebVar.v = true;
+            qebVar.o = false;
+            qebVar.J = this.K;
+            TL_stories.StoryItem storyItem = kq6Var.r;
+            qebVar.d = storyItem;
+            teb.h(storyItem.dialogId, canvas, this.a, qebVar);
+            return;
+        }
+        super.onDraw(canvas);
     }
 }

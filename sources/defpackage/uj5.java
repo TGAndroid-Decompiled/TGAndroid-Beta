@@ -1,73 +1,156 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class uj5 extends b14 {
-    public final pl5 g0;
+import android.graphics.Path;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
+public final class uj5 implements yt3 {
+    public final boolean H;
+    public boolean I;
+    public efc J;
+    public String K;
+    public final RadialProgress2 L;
+    public int M;
+    public final int N;
+    public final int O;
+    public int P;
+    public qfe Q;
+    public boolean R;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public final od2 e;
+    public final ImageReceiver f;
+    public boolean h;
+    public final int n;
+    public final int r;
+    public final float[] s = new float[8];
+    public final Path w = new Path();
+    public String x;
+    public final boolean y;
 
-    public uj5(pl5 pl5Var, LaunchActivity launchActivity, wk5 wk5Var, e eVar, krd krdVar) {
-        super(launchActivity, wk5Var, eVar, 5, true, krdVar);
-        this.g0 = pl5Var;
-    }
-
-    @Override
-    public final void C() {
-        this.g0.b.requestApplyInsets();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == getEditText()) {
-            canvas.save();
-            pl5 pl5Var = this.g0;
-            pl5Var.z1.getEditText().setTranslationY(view.getMeasuredHeight() - pl5Var.p5.f);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        j94 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.g0.b.getPaddingBottom());
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        bg4 bg4Var = this.g0.p5;
-        if (bg4Var.f == 0.0f) {
-            bg4Var.c(getMeasuredHeight());
+    public uj5(od2 od2Var, xa7 xa7Var, efc efcVar, boolean z, int i, int i2) {
+        int i3;
+        boolean z2;
+        this.M = 4;
+        this.O = 0;
+        this.P = 0;
+        this.e = od2Var;
+        this.y = z;
+        this.H = false;
+        if (efcVar instanceof ffc) {
+            TLRPC.MessageMedia messageMedia = ((ffc) efcVar).media;
+            if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && xa7.X4(messageMedia.document)) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            this.H = z2;
+            i3 = (int) Math.max(1L, Math.round(xa7.K0(messageMedia.document)));
+            this.O = i3;
+        } else if (efcVar instanceof gfc) {
+            gfc gfcVar = (gfc) efcVar;
+            if ((gfcVar.flags & 4) != 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            this.H = z2;
+            i3 = gfcVar.video_duration;
+            this.O = i3;
         } else {
-            bg4Var.a(getMeasuredHeight());
+            i3 = 0;
+            z2 = false;
+        }
+        if (z2) {
+            this.P = i3;
+            this.Q = new qfe(nm.h0(i3, true, false), 12.0f, null);
+        }
+        ImageReceiver imageReceiver = new ImageReceiver(od2Var);
+        this.f = imageReceiver;
+        imageReceiver.r1 = null;
+        this.n = i;
+        this.r = i2;
+        this.N = au3.q(od2Var.g6).k();
+        c(efcVar, xa7Var);
+        RadialProgress2 radialProgress2 = new RadialProgress2(od2Var, od2Var.getResourcesProvider());
+        this.L = radialProgress2;
+        int a = a();
+        this.M = a;
+        radialProgress2.setIcon(a, false, false);
+    }
+
+    public final int a() {
+        if (this.H && !this.I) {
+            return 0;
+        }
+        return 4;
+    }
+
+    public final void b(int i) {
+        if (i != this.M) {
+            this.M = i;
+            this.L.setIcon(i, true, true);
         }
     }
 
+    public final void c(defpackage.efc r14, defpackage.xa7 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uj5.c(efc, xa7):void");
+    }
+
     @Override
-    public final void r() {
-        int i;
-        if (this.e) {
-            i = Math.max(0, getEmojiPadding());
-        } else if (this.Q) {
-            i = Math.max(0, getKeyboardHeight());
+    public final int getObserverTag() {
+        return this.N;
+    }
+
+    @Override
+    public final void j(long j, long j2) {
+        float min;
+        int a;
+        if (j2 == 0) {
+            min = 0.0f;
         } else {
-            i = 0;
+            min = Math.min(1.0f, ((float) j) / ((float) j2));
         }
-        eaf eafVar = this.g0.v3;
-        if (i > 0) {
-            eafVar.g(i);
+        this.J.downloadProgress = min;
+        this.L.n(true, min);
+        if (min < 1.0f) {
+            a = 3;
         } else {
-            eafVar.i(false);
+            a = a();
         }
+        b(a);
+        this.e.invalidate();
+    }
+
+    @Override
+    public final void n(long j, long j2) {
+        float min;
+        int a;
+        if (j2 == 0) {
+            min = 0.0f;
+        } else {
+            min = Math.min(1.0f, ((float) j) / ((float) j2));
+        }
+        this.J.uploadProgress = min;
+        this.L.n(true, min);
+        if (min < 1.0f) {
+            a = 3;
+        } else if (this.y) {
+            a = 6;
+        } else {
+            a = a();
+        }
+        b(a);
+        this.e.invalidate();
+    }
+
+    @Override
+    public final void H(boolean z) {
+    }
+
+    @Override
+    public final void T(String str) {
     }
 }

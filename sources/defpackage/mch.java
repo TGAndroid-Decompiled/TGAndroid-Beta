@@ -1,19 +1,8 @@
 package defpackage;
 public abstract class mch {
-    public static String a(int i) {
-        if (i != 100) {
-            if (i != 102) {
-                if (i != 104) {
-                    if (i == 105) {
-                        return "PASSIVE";
-                    }
-                    lf8.d();
-                    return null;
-                }
-                return "LOW_POWER";
-            }
-            return "BALANCED_POWER_ACCURACY";
-        }
-        return "HIGH_ACCURACY";
+    public static rr2 a() {
+        ?? v26Var = new v26(true);
+        v26Var.y(null);
+        return v26Var;
     }
 }

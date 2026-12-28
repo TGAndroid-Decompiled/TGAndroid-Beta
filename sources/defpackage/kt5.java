@@ -1,24 +1,41 @@
 package defpackage;
 
 import android.net.Uri;
-public final class kt5 {
-    public final Uri a;
-    public final cx4 b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
+import android.os.AsyncTask;
+import java.net.HttpURLConnection;
+public final class kt5 extends AsyncTask {
+    public final lt5 a;
+    public boolean b = true;
+    public HttpURLConnection c;
+    public final boolean d;
+    public final xt5 e;
 
-    public kt5(Uri uri, cx4 cx4Var, String str, String str2, String str3, String str4, String str5, String str6) {
-        this.a = uri;
-        this.b = cx4Var;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
-        this.g = str5;
-        this.h = str6;
+    public kt5(xt5 xt5Var, lt5 lt5Var) {
+        this.e = xt5Var;
+        this.a = lt5Var;
+        this.d = Uri.parse(lt5Var.i.g).getQueryParameter("s") != null;
+    }
+
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kt5.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onCancelled() {
+        this.e.s.b(new jt5(this, (byte) 0));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        xt5 xt5Var = this.e;
+        is3 is3Var = xt5Var.s;
+        if (str != null) {
+            is3Var.b(new va5(this, str, (byte) 19));
+        } else if (this.b) {
+            is3Var.b(new ct5(xt5Var, this.a.e, (byte) 1));
+        }
+        is3Var.b(new jt5(this, (byte) 1));
     }
 }

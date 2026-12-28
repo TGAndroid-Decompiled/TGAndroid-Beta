@@ -1,247 +1,128 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class z5a extends FrameLayout {
-    public float H;
-    public final Paint a;
-    public final m79 b;
-    public final RectF c;
-    public float d;
-    public float e;
-    public float f;
-    public final Paint h;
-    public float n;
-    public boolean r;
-    public float[] s;
-    private final Path w;
-    public final PathMeasure x;
-    private final Path y;
+import android.view.WindowManager;
+import java.util.Arrays;
+import java.util.Locale;
+import org.telegram.ui.SecretMediaViewer;
+public final class z5a implements Runnable {
+    public final byte a;
+    public final SecretMediaViewer b;
 
-    public z5a(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        m79 m79Var = new m79(this, (byte) 1);
-        this.b = m79Var;
-        this.c = new RectF();
-        this.f = 1.0f;
-        Paint paint2 = new Paint(1);
-        this.h = paint2;
-        this.w = new Path();
-        this.x = new PathMeasure();
-        this.y = new Path();
-        this.H = 1.0f;
-        a(paint, 0.2f);
-        a(m79Var, 1.0f);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(an.O(1.5f) + an.M(4.0f));
-        setWillNotDraw(false);
-    }
-
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(an.M(4.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-    }
-
-    public final void b(Canvas canvas) {
-        int round;
-        float f;
-        float f2;
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float min = (Math.min(getWidth(), getHeight()) / 2.0f) - this.e;
-        float M = an.M(20.0f) + min + an.M(2.0f);
-        float degrees = (float) Math.toDegrees(an.M(120.0f) / M);
-        float max = Math.max(0.0f, Math.min(1.0f, this.f)) * degrees;
-        if (max > 0.01f) {
-            float[] fArr = this.s;
-            m79 m79Var = this.b;
-            Paint paint = this.a;
-            Paint paint2 = this.h;
-            if (fArr != null) {
-                float M2 = an.M(2.0f) + an.M(20.0f);
-                float f3 = degrees / 2.0f;
-                float f4 = f3 + 90.0f;
-                float f5 = 90.0f - f3;
-                this.w.rewind();
-                int i = 0;
-                while (i <= 48) {
-                    float f6 = width;
-                    float c = qz6.c(f5 - f4, i, 48.0f, f4);
-                    float f7 = height;
-                    float f8 = min;
-                    double radians = Math.toRadians(c);
-                    int length = fArr.length;
-                    float f9 = length * ((((c % 360.0f) + 360.0f) % 360.0f) / 360.0f);
-                    int i2 = (int) f9;
-                    int i3 = i2 % length;
-                    int i4 = (i3 + 1) % length;
-                    float f10 = fArr[i3];
-                    float f11 = ((((fArr[i4] - f10) * (f9 - i2)) + f10) * f8) + M2;
-                    float cos = (((float) Math.cos(radians)) * f11) + f6;
-                    float sin = (((float) Math.sin(radians)) * f11) + f7;
-                    Path path = this.w;
-                    if (i == 0) {
-                        path.moveTo(cos, sin);
-                    } else {
-                        path.lineTo(cos, sin);
-                    }
-                    i++;
-                    height = f7;
-                    min = f8;
-                    width = f6;
-                }
-                Path path2 = this.w;
-                PathMeasure pathMeasure = this.x;
-                int i5 = 0;
-                pathMeasure.setPath(path2, false);
-                float length2 = pathMeasure.getLength();
-                float f12 = (max * 0.5f) / degrees;
-                float f13 = 0.5f - f12;
-                float f14 = f12 + 0.5f;
-                int alpha = m79Var.getAlpha();
-                this.y.rewind();
-                float f15 = length2 * f13;
-                pathMeasure.getSegment(f15, length2 * f14, this.y, true);
-                paint2.setColor(-16777216);
-                if (!this.r) {
-                    i5 = Math.round(alpha * 0.06f);
-                }
-                paint2.setAlpha(i5);
-                canvas.drawPath(this.y, paint2);
-                float f16 = alpha;
-                if (this.r) {
-                    f2 = 0.3f;
-                } else {
-                    f2 = 0.25f;
-                }
-                paint.setAlpha(Math.round((f2 - (this.n * 0.1f)) * f16));
-                canvas.drawPath(this.y, paint);
-                float min2 = Math.min(f14, Math.max(f13, this.d));
-                if (min2 > f13) {
-                    this.y.rewind();
-                    pathMeasure.getSegment(f15, length2 * min2, this.y, true);
-                    canvas.drawPath(this.y, m79Var);
-                    return;
-                }
-                return;
-            }
-            RectF rectF = this.c;
-            rectF.set(width - M, height - M, width + M, height + M);
-            int alpha2 = m79Var.getAlpha();
-            paint2.setColor(-16777216);
-            if (this.r) {
-                round = 0;
-            } else {
-                round = Math.round(alpha2 * 0.06f);
-            }
-            paint2.setAlpha(round);
-            float f17 = max / 2.0f;
-            float f18 = f17 + 90.0f;
-            float f19 = -max;
-            canvas.drawArc(rectF, f18, f19, false, paint2);
-            float f20 = alpha2;
-            if (this.r) {
-                f = 0.3f;
-            } else {
-                f = 0.25f;
-            }
-            paint.setAlpha(Math.round((f - (this.n * 0.1f)) * f20));
-            canvas.drawArc(rectF, f18, f19, false, paint);
-            float f21 = this.d * degrees;
-            float f22 = (degrees / 2.0f) + 90.0f;
-            float min3 = Math.min(f18, f22);
-            float max2 = min3 - Math.max(90.0f - f17, f22 - f21);
-            if (max2 > 0.01f) {
-                canvas.drawArc(rectF, min3, -max2, false, m79Var);
-            }
-        }
+    public z5a(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.H;
-        if (f <= 0.004f) {
-            return;
+    public final void run() {
+        Locale locale;
+        String format;
+        String format2;
+        byte b = this.a;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
+            case 0:
+                secretMediaViewer.M0 = null;
+                secretMediaViewer.o0 = (byte) 0;
+                secretMediaViewer.e.setLayerType(0, null);
+                secretMediaViewer.e.setVisibility(4);
+                secretMediaViewer.s = false;
+                secretMediaViewer.P = null;
+                secretMediaViewer.O = false;
+                secretMediaViewer.j();
+                nm.i3(new z5a(secretMediaViewer, (byte) 4), 50L);
+                return;
+            case 1:
+                u6a u6aVar = secretMediaViewer.e;
+                if (u6aVar != null) {
+                    u6aVar.setLayerType(0, null);
+                    secretMediaViewer.e.setVisibility(4);
+                    secretMediaViewer.o0 = (byte) 0;
+                    secretMediaViewer.s = false;
+                    secretMediaViewer.P = null;
+                    secretMediaViewer.O = false;
+                    secretMediaViewer.j();
+                    nm.i3(new z5a(secretMediaViewer, (byte) 4), 50L);
+                    secretMediaViewer.e.setScaleX(1.0f);
+                    secretMediaViewer.e.setScaleY(1.0f);
+                    return;
+                }
+                return;
+            case 2:
+                kk8 kk8Var = secretMediaViewer.H;
+                if (kk8Var != null) {
+                    long S = kk8Var.S();
+                    long U = secretMediaViewer.H.U();
+                    if (U == -9223372036854775807L) {
+                        S = 0;
+                        U = 0;
+                    }
+                    if (U > 0) {
+                        lcf lcfVar = secretMediaViewer.S;
+                        if (!lcfVar.f) {
+                            lcfVar.h(false, ((float) S) / ((float) U));
+                            secretMediaViewer.T.invalidate();
+                        }
+                    }
+                    int[] iArr = secretMediaViewer.l1;
+                    Arrays.fill(iArr, 0);
+                    int[] iArr2 = secretMediaViewer.m1;
+                    Arrays.fill(iArr2, 0);
+                    kk8 kk8Var2 = secretMediaViewer.H;
+                    if (kk8Var2 != null) {
+                        long max = Math.max(0L, kk8Var2.S()) / 1000;
+                        long max2 = Math.max(0L, secretMediaViewer.H.U()) / 1000;
+                        iArr[0] = (int) (max / 60);
+                        iArr[1] = (int) (max % 60);
+                        iArr2[0] = (int) (max2 / 60);
+                        iArr2[1] = (int) (max2 % 60);
+                    }
+                    int i = iArr[0];
+                    if (i >= 60) {
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i / 60), Integer.valueOf(iArr[0] % 60), Integer.valueOf(iArr[1]));
+                    } else {
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d", Integer.valueOf(i), Integer.valueOf(iArr[1]));
+                    }
+                    int i2 = iArr2[0];
+                    if (i2 >= 60) {
+                        format2 = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i2 / 60), Integer.valueOf(iArr2[0] % 60), Integer.valueOf(iArr2[1]));
+                    } else {
+                        format2 = String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(iArr2[1]));
+                    }
+                    secretMediaViewer.U.l(format + " / " + format2, false);
+                    if (secretMediaViewer.H.c0()) {
+                        nm.i3(secretMediaViewer.k1, 17L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 3:
+                secretMediaViewer.n(false, true);
+                return;
+            default:
+                au5 au5Var = secretMediaViewer.k0;
+                if (au5Var != null) {
+                    au5Var.a();
+                    secretMediaViewer.k0 = null;
+                }
+                secretMediaViewer.h.e0(null);
+                try {
+                    if (secretMediaViewer.d.getParent() != null) {
+                        ((WindowManager) secretMediaViewer.b.getSystemService("window")).removeView(secretMediaViewer.d);
+                    }
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                }
+                secretMediaViewer.l0 = false;
+                return;
         }
-        if (f < 1.0f) {
-            int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, getHeight() / 2.0f, getWidth(), getHeight(), Math.round(this.H * 255.0f));
-            b(canvas);
-            canvas.restoreToCount(saveLayerAlpha);
-            return;
-        }
-        b(canvas);
     }
 
-    public Paint getPaint() {
-        return this.b;
-    }
-
-    public void setArcFade(float f) {
-        if (this.H == f) {
-            return;
-        }
-        this.H = f;
-        invalidate();
-    }
-
-    public void setArcInset(float f) {
-        this.e = f;
-        invalidate();
-    }
-
-    public void setArcReveal(float f) {
-        if (this.f == f) {
-            return;
-        }
-        this.f = f;
-        invalidate();
-    }
-
-    public void setDayTheme(boolean z) {
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        invalidate();
-    }
-
-    public void setFlashK(float f) {
-        if (this.n == f) {
-            return;
-        }
-        this.n = f;
-        int f2 = gr2.f(f, -1, -16777216);
-        m79 m79Var = this.b;
-        m79Var.setColor(Color.argb(m79Var.getAlpha(), Color.red(f2), Color.green(f2), Color.blue(f2)));
-        Paint paint = this.a;
-        paint.setColor(Color.argb(paint.getAlpha(), Color.red(f2), Color.green(f2), Color.blue(f2)));
-        invalidate();
-    }
-
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.d == max) {
-            return;
-        }
-        this.d = max;
-        invalidate();
-    }
-
-    public void setShapeRadii(float[] fArr) {
-        this.s = fArr;
-        invalidate();
+    public z5a(SecretMediaViewer secretMediaViewer, ol8 ol8Var, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 }

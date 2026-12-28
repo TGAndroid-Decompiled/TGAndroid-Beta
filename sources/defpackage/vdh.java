@@ -1,40 +1,20 @@
 package defpackage;
-public abstract class vdh {
-    public void a(rbh rbhVar, rbh rbhVar2) {
-        rbhVar.b = rbhVar2;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vdh extends c4 {
+    public static final Parcelable.Creator<vdh> CREATOR = new u0h((byte) 18);
+    public final int a;
+
+    public vdh(int i) {
+        this.a = i;
     }
 
-    public void b(rbh rbhVar, Thread thread) {
-        rbhVar.a = thread;
-    }
-
-    public boolean c(sgh sghVar, aog aogVar, aog aogVar2) {
-        synchronized (sghVar) {
-            if (sghVar.b == aogVar) {
-                sghVar.b = aogVar2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public boolean d(sgh sghVar, Object obj, Object obj2) {
-        synchronized (sghVar) {
-            if (sghVar.a == obj) {
-                sghVar.a = obj2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public boolean e(sgh sghVar, rbh rbhVar, rbh rbhVar2) {
-        synchronized (sghVar) {
-            if (sghVar.c == rbhVar) {
-                sghVar.c = rbhVar2;
-                return true;
-            }
-            return false;
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.s(parcel, r);
     }
 }

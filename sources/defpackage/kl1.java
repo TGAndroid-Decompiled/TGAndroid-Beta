@@ -1,11 +1,6 @@
 package defpackage;
-
-import android.graphics.RectF;
-import android.view.View;
-public interface kl1 {
-    View B0();
-
-    void d0(boolean z);
-
-    void g0(RectF rectF);
+public final class kl1 {
+    public static final kl1 c = new kl1();
+    public final vt a = new vt();
+    public int b;
 }

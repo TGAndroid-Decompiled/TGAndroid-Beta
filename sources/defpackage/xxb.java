@@ -1,30 +1,24 @@
 package defpackage;
-public final class xxb extends zxb {
-    public final zxb c;
-    public final zxb d;
-    public final double[] e;
-    public final zxb[] f;
 
-    public xxb(zxb zxbVar, zxb zxbVar2, double[] dArr, zxb[] zxbVarArr) {
-        this.c = zxbVar;
-        this.d = zxbVar2;
-        this.e = dArr;
-        this.f = zxbVarArr;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class xxb extends TLObject {
+    public int period;
+
+    @Override
+    public final String getName() {
+        return "defaultHistoryTTL";
     }
 
     @Override
-    public final Object c(m65 m65Var) {
-        float f = zxb.f(this.c.c(m65Var), 0.0f);
-        zxb zxbVar = this.d;
-        int i = 0;
-        while (true) {
-            double[] dArr = this.e;
-            if (i >= dArr.length || f < dArr[i]) {
-                break;
-            }
-            zxbVar = this.f[i];
-            i++;
-        }
-        return zxbVar.c(m65Var);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.period = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1135897376);
+        outputSerializedData.writeInt32(this.period);
     }
 }

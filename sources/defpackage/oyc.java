@@ -3,63 +3,54 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class oyc extends TLMethod {
-    public ArrayList<TLRPC.InputUser> admins = new ArrayList<>();
-    public TLRPC.InputChannel channel;
-    public z1c events_filter;
-    public int flags;
-    public int limit;
-    public long max_id;
-    public long min_id;
-    public String q;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-309659827 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.events = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (nic) TLObject.TLdeserialize("channels.adminLogResults", tLObject, inputSerializedData, i, z);
-    }
+public final class oyc extends zsc {
+    private int flags;
+    public int msg_id;
+    public cic peer;
+    public boolean pending;
+    public String text;
+    public ArrayList<ysc> timestamps;
+    public long transcription_id;
 
     @Override
     public final String getName() {
-        return "channels.getAdminLog";
+        return "updateTranscribedAudio";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pending = TLObject.hasFlag(readInt32, 1);
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
+        this.transcription_id = inputSerializedData.readInt64(z);
+        this.text = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.timestamps = Vector.deserialize(inputSerializedData, new wbe((byte) 17), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(870184064);
-        int i = this.flags;
-        if (this.events_filter != null) {
-            z = true;
-        } else {
+        outputSerializedData.writeInt32(-272964338);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.pending);
+        this.flags = flag;
+        if (this.timestamps == null) {
             z = false;
         }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.q);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.events_filter.serializeToStream(outputSerializedData);
-        }
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt64(this.transcription_id);
+        outputSerializedData.writeString(this.text);
         if (TLObject.hasFlag(this.flags, 2)) {
-            Vector.serialize(outputSerializedData, this.admins);
+            Vector.serialize(outputSerializedData, this.timestamps);
         }
-        outputSerializedData.writeInt64(this.max_id);
-        outputSerializedData.writeInt64(this.min_id);
-        outputSerializedData.writeInt32(this.limit);
     }
 }

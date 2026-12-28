@@ -1,55 +1,33 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class xr5 extends ik9 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+import android.os.IBinder;
+import android.os.IInterface;
+public interface xr5 extends IInterface {
+    void A(long j, boolean z);
 
-    static {
-        String str = ghe.a;
-        d = "1";
-        e = "2";
-    }
+    void D(long j, float f);
 
-    public xr5() {
-        this.b = false;
-        this.c = false;
-    }
+    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, zr5 zr5Var);
 
-    @Override
-    public final boolean b() {
-        return this.b;
-    }
+    void H(long j);
 
-    @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(ik9.a, 0);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
+    void K(long j, int i, float f, float f2, int i2);
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof xr5) {
-            xr5 xr5Var = (xr5) obj;
-            if (this.c == xr5Var.c && this.b == xr5Var.b) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
+    void L();
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
+    void M(long j, byte[] bArr);
 
-    public xr5(boolean z) {
-        this.b = true;
-        this.c = z;
-    }
+    void k(long j, float f, boolean z, boolean z2, boolean z3);
+
+    void l(long j, long j2, int i, byte[] bArr);
+
+    void r(long j);
+
+    void s(long j, byte[] bArr);
+
+    void u(long j, byte[] bArr);
+
+    void v(IBinder iBinder);
+
+    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
 }

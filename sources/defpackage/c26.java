@@ -1,51 +1,35 @@
 package defpackage;
+public final class c26 extends dob implements kx4 {
+    public Object a;
+    public final ms8 b;
+    public final Long c;
 
-import java.util.regex.Pattern;
-public abstract class c26 {
-    public yy6 a;
-    public ew6 b;
-    public String c;
-    public int d;
-
-    public final String a(Pattern pattern) {
-        yy6 yy6Var = this.a;
-        yy6Var.g = this.d;
-        String c = yy6Var.c(pattern);
-        this.d = this.a.g;
-        return c;
+    public c26(ms8 ms8Var, Long l, uy2 uy2Var) {
+        super(2, uy2Var);
+        this.b = ms8Var;
+        this.c = l;
     }
 
-    public ew6 b() {
-        String a = a(md0.e);
-        if (a != null) {
-            String n = sw2.n(1, 1, a);
-            gy5 gy5Var = new gy5("mailto:".concat(n), null, (byte) 1);
-            gy5Var.b(new fod(n));
-            return gy5Var;
-        }
-        String a2 = a(md0.f);
-        if (a2 == null) {
-            return null;
-        }
-        String n2 = sw2.n(1, 1, a2);
-        gy5 gy5Var2 = new gy5(n2, null, (byte) 1);
-        gy5Var2.b(new fod(n2));
-        return gy5Var2;
+    @Override
+    public final uy2 create(Object obj, uy2 uy2Var) {
+        c26 c26Var = new c26(this.b, this.c, uy2Var);
+        c26Var.a = obj;
+        return c26Var;
     }
 
-    public char c() {
-        return '<';
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        j4f j4fVar = j4f.a;
+        ((c26) create((iq7) obj, (uy2) obj2)).invokeSuspend(j4fVar);
+        return j4fVar;
     }
 
-    public final void d() {
-        yy6 yy6Var = this.a;
-        yy6Var.g = this.d;
-        yy6Var.c(yy6.k);
-        this.d = this.a.g;
-    }
-
-    public final fod e(String str) {
-        this.a.getClass();
-        return new fod(str);
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        gwh.b(obj);
+        iq7 iq7Var = (iq7) this.a;
+        iq7Var.getClass();
+        iq7Var.d(this.b, this.c);
+        return j4f.a;
     }
 }

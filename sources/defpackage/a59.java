@@ -1,42 +1,18 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class a59 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final f59 b;
+import java.util.HashMap;
+public abstract class a59 {
+    public static final j59 a;
 
-    public a59(f59 f59Var, byte b) {
-        this.a = b;
-        this.b = f59Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        f59 f59Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (f59Var.getParent() != null) {
-                    ((ViewGroup) f59Var.getParent()).removeView(f59Var);
-                    return;
-                }
-                return;
-            case 1:
-                if (f59Var.getParent() != null) {
-                    ((ViewGroup) f59Var.getParent()).removeView(f59Var);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                if (f59Var.getParent() != null) {
-                    ((ViewGroup) f59Var.getParent()).removeView(f59Var);
-                    return;
-                }
-                return;
-        }
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(a59.class, l90.a);
+        hashMap2.remove(a59.class);
+        hashMap.put(dm7.class, k90.a);
+        hashMap2.remove(dm7.class);
+        hashMap.put(cm7.class, j90.a);
+        hashMap2.remove(cm7.class);
+        a = new j59(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

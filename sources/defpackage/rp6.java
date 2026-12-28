@@ -1,17 +1,28 @@
 package defpackage;
+public final class rp6 {
+    public short a;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class rp6 extends o8 {
-    public final xp6 p;
-
-    public rp6(xp6 xp6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = xp6Var;
-    }
-
-    @Override
-    public final void dismiss() {
-        d(true);
-        this.p.S0 = null;
+    public final void a(byte b) {
+        boolean z;
+        int i = 128;
+        do {
+            short s = this.a;
+            boolean z2 = false;
+            if ((32768 & s) == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if ((b & i) == 0) {
+                z2 = true;
+            }
+            short s2 = (short) (s << 1);
+            if (z ^ z2) {
+                this.a = (short) (s2 ^ 32773);
+            } else {
+                this.a = s2;
+            }
+            i >>>= 1;
+        } while (i != 0);
     }
 }

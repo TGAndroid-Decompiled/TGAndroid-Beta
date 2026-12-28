@@ -1,138 +1,169 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-public final class roe extends fpe {
-    public boolean c0;
-    private final Path d0;
-    public final soe e0;
+import java.util.concurrent.atomic.AtomicBoolean;
+public class roe extends View implements hp4 {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public boolean d;
+    public final sn e;
+    public Drawable f;
+    public Bitmap h;
+    public int n;
+    public ValueAnimator r;
 
-    public roe(soe soeVar, Context context) {
-        super(context, null);
-        this.e0 = soeVar;
-        this.d0 = new Path();
+    public roe(Activity activity) {
+        super(activity);
+        this.a = new Path();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(3);
+        this.c = paint2;
+        this.e = new sn(this, 0L, 380L, h63.h);
+        paint.setColor(-1);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.c0) {
-            this.d0.rewind();
-            float O = an.O(24.0f);
-            RectF rectF = an.P;
-            rectF.set(0.0f, an.m, getWidth(), getHeight());
-            this.d0.addRoundRect(rectF, O, O, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.d0);
-        }
-        super.dispatchDraw(canvas);
-        if (this.c0) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean g(MotionEvent motionEvent) {
-        e k0 = ((lw6) this.e0).k0();
-        if (!(k0 instanceof kw6)) {
-            return false;
-        }
-        return ((kw6) k0).d0(motionEvent, false);
-    }
-
-    @Override
-    public float getAvailableTranslationX() {
-        return getMeasuredWidth();
-    }
-
-    @Override
-    public long getManualScrollDuration() {
-        return 320L;
-    }
-
-    @Override
-    public final boolean h(MotionEvent motionEvent) {
-        e k0 = ((lw6) this.e0).k0();
-        if (k0 instanceof kw6) {
-            return ((kw6) k0).d0(motionEvent, true);
-        }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void s(View view, View view2, int i, int i2) {
-        this.e0.h0();
-    }
-
-    @Override
-    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        super.setLayoutParams(layoutParams);
-    }
-
-    public void setTabletLayout(boolean z) {
-        if (this.c0 == z) {
+    public final void a(vm2 vm2Var, boolean z) {
+        if (this.f == vm2Var) {
             return;
         }
-        this.c0 = z;
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r = null;
+        }
+        if (z) {
+            this.r = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
+            this.r.addUpdateListener(new tl(this, new AtomicBoolean(), vm2Var, (byte) 7));
+            this.r.start();
+            return;
+        }
+        setDrawable(vm2Var);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        float f;
+        this.d = z;
+        if (!z2) {
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.e.f(true, f);
+        }
         invalidate();
     }
 
     @Override
-    public final void t() {
-        zp3 zp3Var;
-        soe soeVar = this.e0;
-        lw6 lw6Var = (lw6) soeVar;
-        if (lw6Var.M != null) {
-            lw6Var.C0(lw6Var.c.getCurrentPosition(), true);
-            lw6Var.D0(false, 0.0f);
-        }
-        lw6Var.l0();
-        roe roeVar = lw6Var.c;
-        if (roeVar != null) {
-            int currentPosition = roeVar.getCurrentPosition();
-            lw6Var.q0(true);
-            if (currentPosition != 3) {
-                lw6Var.j0(3);
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.f != null) {
+            float e = this.e.e(this.d);
+            int intrinsicWidth = this.f.getIntrinsicWidth();
+            int intrinsicHeight = this.f.getIntrinsicHeight();
+            Rect rect = nm.Q;
+            rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
+            if (e <= 0.0f) {
+                this.f.setBounds(rect);
+                this.f.draw(canvas);
+            } else if (e < 1.0f) {
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, nm.M(16.0f) * e, Path.Direction.CW);
+                canvas.clipPath(this.a, Region.Op.DIFFERENCE);
+                this.f.setBounds(rect);
+                this.f.draw(canvas);
+                canvas.restore();
             }
-            Integer num = lw6Var.P;
-            if (num != null && currentPosition == lw6Var.w && (zp3Var = lw6Var.Q) != null) {
-                zp3Var.Y4(num.intValue());
-                lw6Var.P = null;
+            if (e > 0.0f) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+                canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, nm.M(16.0f) * e, this.b);
+                canvas.save();
+                Bitmap bitmap = this.h;
+                if (bitmap != null) {
+                    canvas.drawBitmap(bitmap, (Rect) null, rect, this.c);
+                }
+                canvas.restore();
+                canvas.restore();
             }
         }
-        if (lw6Var.y) {
-            lw6Var.y = false;
-            an.h3(new gw6(lw6Var, (byte) 7));
-        }
-        soeVar.h0();
     }
 
     @Override
-    public final void v(boolean z) {
-        soe soeVar = this.e0;
-        lw6 lw6Var = (lw6) soeVar;
-        boolean z2 = !z;
-        if (lw6Var.M != null) {
-            float positionAnimated = lw6Var.c.getPositionAnimated();
-            lw6Var.D0(z2, positionAnimated);
-            if (!z) {
-                lw6Var.C0(Math.round(positionAnimated), true);
-            }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.h == null && this.n != 0) {
+            this.h = BitmapFactory.decodeResource(getResources(), this.n);
         }
-        lw6Var.r0();
-        lw6Var.l0();
-        lw6Var.b.invalidate();
-        soeVar.h0();
-        soeVar.checkSystemBarColors();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
+        }
+    }
+
+    public void setDrawable(Drawable drawable) {
+        this.f = drawable;
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
+        }
+        if (this.h == null && drawable != null && drawable.getIntrinsicWidth() > 0 && drawable.getIntrinsicHeight() > 0) {
+            Bitmap createBitmap = Bitmap.createBitmap(drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), Bitmap.Config.ARGB_8888);
+            this.h = createBitmap;
+            drawable.setBounds(0, 0, createBitmap.getWidth(), this.h.getHeight());
+            drawable.draw(new Canvas(this.h));
+        }
+        invalidate();
+    }
+
+    @Override
+    public void setInvert(float f) {
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            drawable.setColorFilter(new PorterDuffColorFilter(ro2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        }
+        this.b.setColor(ro2.f(f, -1, -16777216));
+        invalidate();
+    }
+
+    @Override
+    public void setSelected(boolean z) {
+        this.d = z;
+        invalidate();
+    }
+
+    public void setDrawable(int i) {
+        this.f = getContext().getResources().getDrawable(i).mutate();
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
+        }
+        if (this.h == null && i != 0) {
+            this.h = BitmapFactory.decodeResource(getResources(), i);
+        }
+        invalidate();
     }
 }

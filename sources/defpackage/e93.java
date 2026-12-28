@@ -1,27 +1,48 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.text.Layout;
-public final class e93 {
-    public CharSequence a = null;
-    public Bitmap b = null;
-    public Layout.Alignment c = null;
-    public Layout.Alignment d = null;
-    public float e = -3.4028235E38f;
-    public int f = Integer.MIN_VALUE;
-    public int g = Integer.MIN_VALUE;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public int j = Integer.MIN_VALUE;
-    public float k = -3.4028235E38f;
-    public float l = -3.4028235E38f;
-    public final float m = -3.4028235E38f;
-    public final boolean n = false;
-    public final int o = -16777216;
-    public int p = Integer.MIN_VALUE;
-    public float q;
+import android.view.View;
+import java.util.ArrayList;
+public final class e93 implements View.OnClickListener {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public final f93 a() {
-        return new f93(this.a, this.c, this.d, this.b, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, 0);
+    public e93(g16 g16Var, boolean z, mu7 mu7Var, String str) {
+        this.a = (byte) 1;
+        this.d = g16Var;
+        this.b = z;
+        this.e = mu7Var;
+        this.c = str;
+    }
+
+    @Override
+    public final void onClick(android.view.View r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e93.onClick(android.view.View):void");
+    }
+
+    public e93(u98 u98Var, cnc cncVar, ArrayList arrayList, boolean z) {
+        this.a = (byte) 2;
+        this.d = u98Var;
+        this.c = arrayList;
+        this.e = cncVar;
+        this.b = z;
+    }
+
+    public e93(gab gabVar, qzc qzcVar, int i, wie wieVar) {
+        this.a = (byte) 7;
+        this.d = gabVar;
+        this.c = qzcVar;
+        this.b = i;
+        this.e = wieVar;
+    }
+
+    public e93(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

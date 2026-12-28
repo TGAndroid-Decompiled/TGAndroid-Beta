@@ -1,90 +1,112 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.LinkedHashMap;
-public abstract class xof {
-    public static final sr5 a = new Object();
-    public static final ju7 b = new Object();
-    public static final zn2 c = new zn2((byte) 26);
+import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
+public final class xof extends Drawable {
+    public static float[] k;
+    public static Bitmap l;
+    public static Bitmap m;
+    public final int b;
+    public final int c;
+    public final Drawable d;
+    public float f;
+    public float g;
+    public static final float[] j = {0.2126f, 0.7152f, 0.0722f};
+    public static final int[] n = new int[2];
+    public static final int[] o = new int[2];
+    public final Paint a = new Paint(3);
+    public float e = -1.0f;
+    public int h = 255;
+    public float i = 1.0f;
 
-    public static final jba a(x63 x63Var) {
-        lba lbaVar;
-        Bundle bundle;
-        x63Var.getClass();
-        qba qbaVar = (qba) x63Var.b(a);
-        if (qbaVar != null) {
-            doe doeVar = (doe) x63Var.b(b);
-            if (doeVar != null) {
-                Bundle bundle2 = (Bundle) x63Var.b(c);
-                String str = (String) x63Var.b(ihh.e);
-                if (str != null) {
-                    pba d = qbaVar.g().d();
-                    if (d instanceof lba) {
-                        lbaVar = (lba) d;
-                    } else {
-                        lbaVar = null;
-                    }
-                    if (lbaVar != null) {
-                        LinkedHashMap linkedHashMap = c(doeVar).b;
-                        jba jbaVar = (jba) linkedHashMap.get(str);
-                        if (jbaVar == null) {
-                            Class[] clsArr = jba.f;
-                            lbaVar.a();
-                            Bundle bundle3 = lbaVar.c;
-                            if (bundle3 != null) {
-                                bundle = bundle3.getBundle(str);
-                            } else {
-                                bundle = null;
-                            }
-                            Bundle bundle4 = lbaVar.c;
-                            if (bundle4 != null) {
-                                bundle4.remove(str);
-                            }
-                            Bundle bundle5 = lbaVar.c;
-                            if (bundle5 != null && bundle5.isEmpty()) {
-                                lbaVar.c = null;
-                            }
-                            jba a2 = j6h.a(bundle, bundle2);
-                            linkedHashMap.put(str, a2);
-                            return a2;
-                        }
-                        return jbaVar;
-                    }
-                    dld.b("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
-                    return null;
-                }
-                po6.j("CreationExtras must have a value by `VIEW_MODEL_KEY`");
-                return null;
+    public xof(int i, int i2) {
+        this.b = i;
+        this.c = i2;
+        Drawable e = h50.e(a.b, 2131232849);
+        this.d = e;
+        if (l != null) {
+            return;
+        }
+        Bitmap createBitmap = Bitmap.createBitmap(84, 84, Bitmap.Config.ARGB_8888);
+        e.setBounds(0, 0, 84, 84);
+        e.draw(new Canvas(createBitmap));
+        Paint paint = new Paint();
+        BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
+        paint.setMaskFilter(new BlurMaskFilter(15.0f, blur));
+        l = createBitmap.extractAlpha(paint, n);
+        paint.setMaskFilter(new BlurMaskFilter(4.5f, blur));
+        m = createBitmap.extractAlpha(paint, o);
+        createBitmap.recycle();
+    }
+
+    public static float[] a(float f, float f2, float f3) {
+        float max = Math.max(f, Math.max(f2, f3));
+        float min = max - Math.min(f, Math.min(f2, f3));
+        float f4 = 0.55f * max;
+        if (min > f4) {
+            float f5 = f4 / min;
+            f = rh4.z(f, max, f5, max);
+            f2 = rh4.z(f2, max, f5, max);
+            f3 = rh4.z(f3, max, f5, max);
+        }
+        return new float[]{f, f2, f3};
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.h > 0 && this.e >= 0.0f) {
+            Rect bounds = getBounds();
+            if (this.i > 0.0f) {
+                float width = bounds.width() / 84.0f;
+                canvas.save();
+                canvas.translate(bounds.left, bounds.top);
+                canvas.scale(width, bounds.height() / 84.0f);
+                Paint paint = this.a;
+                paint.setColor(-16777216);
+                paint.setAlpha((int) (this.h * 0.35f * this.i));
+                Bitmap bitmap = l;
+                int[] iArr = n;
+                canvas.drawBitmap(bitmap, iArr[0], (nm.M(1.0f) / width) + iArr[1], paint);
+                paint.setAlpha((int) (this.h * 0.55f * this.i));
+                Bitmap bitmap2 = m;
+                int[] iArr2 = o;
+                canvas.drawBitmap(bitmap2, iArr2[0], iArr2[1], paint);
+                canvas.restore();
             }
-            po6.j("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
-            return null;
-        }
-        po6.j("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
-        return null;
-    }
-
-    public static final void b(qba qbaVar) {
-        wf6 wf6Var = qbaVar.m().b;
-        if (wf6Var != wf6.b && wf6Var != wf6.c) {
-            po6.j("Failed requirement.");
-        } else if (qbaVar.g().d() == null) {
-            lba lbaVar = new lba(qbaVar.g(), (doe) qbaVar);
-            qbaVar.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", lbaVar);
-            qbaVar.m().a(new ln9(lbaVar, (byte) 2));
+            Drawable drawable = this.d;
+            drawable.setBounds(bounds);
+            drawable.setAlpha(this.h);
+            drawable.draw(canvas);
         }
     }
 
-    public static final mba c(doe doeVar) {
-        x63 x63Var;
-        ?? obj = new Object();
-        coe f = doeVar.f();
-        if (doeVar instanceof rq5) {
-            x63Var = ((rq5) doeVar).d();
-        } else {
-            x63Var = v63.b;
-        }
-        f.getClass();
-        x63Var.getClass();
-        return (mba) new sh8(f, (aoe) obj, x63Var).P(cq9.a(mba.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.c;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.h = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

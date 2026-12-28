@@ -1,26 +1,107 @@
 package defpackage;
-public final class fy0 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
 
-    public fy0(rx1 rx1Var, y66 y66Var, String str) {
-        this.a = (byte) 29;
-        this.b = rx1Var;
-        this.d = y66Var;
-        this.c = str;
+import android.content.Context;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+public final class fy0 extends hx0 {
+    public final byte X0;
+    public final Object Y0;
+
+    public fy0(Object obj, Context context, wie wieVar, int i, byte b) {
+        super(i, wieVar, context, true);
+        this.X0 = b;
+        this.Y0 = obj;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fy0.run():void");
+    public final void B(boolean z, String str) {
+        String r;
+        boolean z2;
+        switch (this.X0) {
+            case 0:
+                ny0 ny0Var = (ny0) this.Y0;
+                Paint paint = ny0Var.U;
+                if (z) {
+                    ny0Var.i();
+                    lx lxVar = ny0Var.c1;
+                    if (ny0Var.o()) {
+                        r = ny0Var.A0.e;
+                    } else {
+                        r = n6f.r(gj7.w1(ny0Var.L).b2(Long.valueOf(ny0Var.M)));
+                    }
+                    lxVar.a(r, str);
+                    lx lxVar2 = ny0Var.c1;
+                    if (nm.B(paint.getColor()) <= 0.721f) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    lxVar2.b(z2, false);
+                    ny0Var.c1.setBackgroundColor(paint.getColor());
+                    ny0Var.b1 = str;
+                }
+                lx lxVar3 = ny0Var.c1;
+                ny0Var.a1 = z;
+                nm.Y3(lxVar3, z, 1.0f, true, false);
+                invalidate();
+                return;
+            default:
+                return;
+        }
     }
 
-    public fy0(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    @Override
+    public final void H(cx0 cx0Var) {
+        byte b = this.X0;
+        Object obj = this.Y0;
+        switch (b) {
+            case 0:
+                ny0 ny0Var = (ny0) obj;
+                ny0Var.x.setWebView(cx0Var);
+                qt0 qt0Var = ny0Var.G0;
+                if (qt0Var != null) {
+                    qt0Var.k = cx0Var;
+                }
+                ny0Var.r0.setWebView(cx0Var);
+                ny0Var.K();
+                return;
+            default:
+                ((p32) obj).a0.setWebView(cx0Var);
+                return;
+        }
+    }
+
+    @Override
+    public final void I(cx0 cx0Var) {
+        switch (this.X0) {
+            case 0:
+                ny0 ny0Var = (ny0) this.Y0;
+                qt0 qt0Var = ny0Var.G0;
+                if (qt0Var != null && qt0Var.k == cx0Var) {
+                    qt0Var.k = null;
+                    qt0Var.b();
+                }
+                ny0Var.r0.setWebView(null);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.X0) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    p32 p32Var = (p32) this.Y0;
+                    if (!p32Var.f0) {
+                        p32Var.f0 = true;
+                        p32Var.M.O();
+                    }
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
     }
 }

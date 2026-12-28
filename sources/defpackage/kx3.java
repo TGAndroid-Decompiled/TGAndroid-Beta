@@ -1,293 +1,230 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import java.util.ArrayList;
-public final class kx3 {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final byte d;
-    public boolean e;
-    public final RenderNode[] f;
-    public long g;
-    public final RectF h = new RectF();
-    public final tyb i = new Object();
-    public final ArrayList j = new ArrayList();
-    public int k;
-    public int l;
-    public Rect m;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import org.telegram.messenger.a;
+import org.telegram.ui.l;
+public final class kx3 implements ActionMode.Callback {
+    public final byte a;
+    public Object b;
+    public final Object c;
 
-    public kx3(boolean z) {
-        byte b;
-        boolean e = il6.e(262144);
-        this.a = e;
-        this.c = true;
-        if (!e && !z) {
-            b = 8;
-        } else {
-            b = 1;
-        }
-        this.d = b;
-        this.b = z;
-        this.f = new RenderNode[e ? 2 : 1];
-        int i = 0;
-        while (true) {
-            RenderNode[] renderNodeArr = this.f;
-            if (i < renderNodeArr.length) {
-                renderNodeArr[i] = tx1.k();
-                i++;
-            } else {
-                return;
-            }
-        }
+    public kx3(ohe oheVar) {
+        this.a = (byte) 1;
+        this.c = oheVar;
+        this.b = null;
     }
 
-    public static float a(float f, float f2) {
-        float f3;
-        float f4 = 0.0f;
-        if (f > 0.0f) {
-            f3 = (f * 0.57735f) + 0.5f;
-        } else {
-            f3 = 0.0f;
-        }
-        float f5 = f3 / f2;
-        if (f5 > 0.5f) {
-            f4 = (f5 - 0.5f) / 0.57735f;
-        }
-        return Math.max(1.0f, f4);
-    }
-
-    public final void b(Canvas canvas, int i) {
-        if (canvas.isHardwareAccelerated()) {
-            boolean z = this.a;
-            if (!z && this.c) {
-                canvas.drawRenderNode(this.f[0]);
-                return;
-            } else if (i == -2) {
-                canvas.drawRenderNode(this.f[!z ? 1 : 0]);
-                return;
-            } else if (i == -4) {
-                canvas.drawRenderNode(this.f[0]);
-                return;
-            } else if (i == -3) {
-                canvas.drawRenderNode(this.f[1]);
-                return;
-            } else {
-                return;
-            }
-        }
-        dld.a();
-    }
-
-    public final void c(Canvas canvas, int i) {
-        int i2;
-        boolean z = this.a;
-        if (!z && this.c) {
-            i2 = 0;
-        } else if (i == -2) {
-            i2 = !z ? 1 : 0;
-        } else if (i == -4) {
-            i2 = 3;
-        } else if (i == -3) {
-            i2 = 1;
-        } else {
+    public final void b(Menu menu) {
+        boolean z;
+        ki6.D0().y.getLanguage();
+        MenuItem findItem = menu.findItem(3);
+        if (findItem == null) {
             return;
         }
-        for (int i3 = 0; i3 < this.k; i3++) {
-            jx3 jx3Var = (jx3) this.j.get(i3);
-            Rect rect = jx3Var.d;
-            if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom)) {
-                canvas.save();
-                Rect rect2 = jx3Var.d;
-                canvas.translate(rect2.left, rect2.top);
-                RenderNode d = d(i2, i3);
-                if (!d.hasDisplayList()) {
-                    this.e = true;
-                }
-                canvas.drawRenderNode(d);
-                canvas.restore();
-            }
+        if (((ohe) this.c).k0 != null && ((String) this.b) != null && !gm9.k0().contains((String) this.b)) {
+            z = true;
+        } else {
+            z = false;
         }
+        findItem.setVisible(z);
     }
 
-    public final RenderNode d(int i, int i2) {
-        ix3 ix3Var;
-        jx3 jx3Var = (jx3) this.j.get(i2);
-        if (this.a && (ix3Var = jx3Var.c) != null) {
-            if (i == 3) {
-                return ix3Var.c[0];
-            }
-            if (i == 0) {
-                RenderNode[] renderNodeArr = ix3Var.c;
-                return renderNodeArr[renderNodeArr.length - 1];
-            }
-            return jx3Var.b.c[0];
-        }
-        RenderNode[] renderNodeArr2 = jx3Var.b.c;
-        return renderNodeArr2[Math.min(i, renderNodeArr2.length - 1)];
-    }
-
-    public final void e(av5 av5Var, int i, int i2) {
-        long j;
-        int i3 = 0;
-        int i4 = 0;
-        while (true) {
-            int i5 = this.k;
-            ArrayList arrayList = this.j;
-            if (i3 < i5) {
-                jx3 jx3Var = (jx3) arrayList.get(i3);
-                Rect rect = jx3Var.d;
-                RectF rectF = this.h;
-                rectF.set(rect);
-                tyb tybVar = this.i;
-                tybVar.a = 0L;
-                tybVar.b = false;
-                av5Var.a(tybVar, rectF);
-                boolean z = tybVar.b;
-                if (z) {
-                    j = -1;
-                } else {
-                    j = tybVar.a;
+    @Override
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        xa7 xa7Var;
+        CharSequence r;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                if (((nx3) obj).I(menuItem.getItemId())) {
+                    actionMode.finish();
+                    return true;
                 }
-                if (z || jx3Var.e != j || !jx3Var.a.hasDisplayList()) {
-                    jx3Var.e = j;
-                    if (this.m == null) {
-                        jx3 jx3Var2 = (jx3) arrayList.get(i3);
-                        Rect rect2 = jx3Var2.d;
-                        this.m = rect2;
-                        this.l = i3;
-                        int width = rect2.width();
-                        byte b = this.d;
-                        int i6 = width / b;
-                        int height = rect2.height() / b;
-                        jx3Var2.a.setPosition(0, 0, i6, height);
-                        RecordingCanvas beginRecording = jx3Var2.a.beginRecording(i6, height);
-                        float f = 1.0f / b;
-                        beginRecording.scale(f, f);
-                        beginRecording.save();
-                        beginRecording.translate(-rect.left, -rect.top);
-                        av5Var.e(beginRecording, rectF);
-                        beginRecording.restore();
-                        if (this.m != null) {
-                            jx3 jx3Var3 = (jx3) arrayList.get(this.l);
-                            jx3Var3.a.endRecording();
-                            ix3 ix3Var = jx3Var3.b;
-                            ix3 ix3Var2 = jx3Var3.c;
-                            RenderNode renderNode = jx3Var3.a;
-                            if (ix3Var2 != null) {
-                                ix3Var2.a(renderNode);
-                                ix3Var.a(ix3Var2.c[0]);
+                try {
+                    return ((ActionMode.Callback) this.b).onActionItemClicked(actionMode, menuItem);
+                } catch (Exception unused) {
+                    return true;
+                }
+            default:
+                ohe oheVar = (ohe) obj;
+                ghb ghbVar = oheVar.m0;
+                if (oheVar.w()) {
+                    int itemId = menuItem.getItemId();
+                    if (itemId == 16908321) {
+                        if (oheVar.w() && oheVar.a()) {
+                            if (!oheVar.B()) {
+                                CharSequence q = oheVar.q();
+                                if (q != null) {
+                                    nm.g(q);
+                                }
+                            }
+                            oheVar.t();
+                            oheVar.e(true);
+                            d0i d0iVar = oheVar.D;
+                            if (d0iVar != null) {
+                                d0iVar.b();
+                            }
+                        }
+                    } else if (itemId == 16908319) {
+                        if (!oheVar.I() && (r = oheVar.r(oheVar.W, false)) != null) {
+                            oheVar.u = 0;
+                            oheVar.v = r.length();
+                            oheVar.t();
+                            oheVar.v();
+                            nm.r(ghbVar);
+                            nm.h3(ghbVar);
+                        }
+                    } else if (itemId == 3) {
+                        if (oheVar.k0 != null) {
+                            String language = ki6.D0().y.getLanguage();
+                            iu iuVar = oheVar.k0;
+                            CharSequence q2 = oheVar.q();
+                            ghb ghbVar2 = new ghb(this, (byte) 16);
+                            l lVar = iuVar.a;
+                            yye.N0(lVar.P, lVar.Q, (String) this.b, language, q2, null, ghbVar2);
+                        }
+                        oheVar.t();
+                    } else if (itemId == 2131296504) {
+                        if (oheVar.w()) {
+                            jhe jheVar = oheVar.W;
+                            if (jheVar instanceof od2) {
+                                xa7Var = ((od2) jheVar).getMessageObject();
                             } else {
-                                ix3Var.a(renderNode);
+                                xa7Var = null;
                             }
-                            this.m = null;
-                            i4++;
-                        } else {
-                            dld.a();
-                            return;
+                            if (xa7Var != null && oheVar.q() != null) {
+                                oheVar.H(oheVar.u, oheVar.v, xa7Var);
+                                oheVar.e(true);
+                            }
                         }
+                        oheVar.t();
+                    } else if (itemId == 16908320) {
+                        oheVar.C();
+                        oheVar.t();
+                    } else if (itemId == 16908322) {
+                        oheVar.G();
+                        oheVar.t();
                     } else {
-                        dld.a();
-                        return;
+                        oheVar.e(false);
                     }
                 }
-                i3++;
-            } else if (i4 > 0) {
-                long s = q57.s(q57.s(0L, i), i2);
-                int i7 = 0;
-                boolean z2 = false;
-                while (true) {
-                    RenderNode[] renderNodeArr = this.f;
-                    if (i7 >= renderNodeArr.length) {
-                        break;
-                    }
-                    RenderNode renderNode2 = renderNodeArr[i7];
-                    s = q57.s(s, renderNode2.getUniqueId());
-                    for (int i8 = 0; i8 < this.k; i8++) {
-                        RenderNode d = d(i7, i8);
-                        Rect rect3 = ((jx3) arrayList.get(i8)).d;
-                        s = q57.s(q57.s(q57.s(q57.s(q57.s(s, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
-                    }
-                    if (!renderNode2.hasDisplayList()) {
-                        z2 = true;
-                    }
-                    i7++;
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                ((nx3) this.c).G();
+                return ((ActionMode.Callback) this.b).onCreateActionMode(actionMode, menu);
+            default:
+                menu.add(0, 16908321, 0, 17039361);
+                menu.add(0, 2131296504, 1, ki6.M0(2131746004, null));
+                menu.add(0, 3, 2, ki6.M0(2131743405, null));
+                menu.add(0, 16908320, 3, 17039363);
+                menu.add(0, 16908322, 4, 17039371);
+                menu.add(0, 16908319, 5, 17039373);
+                return true;
+        }
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        switch (this.a) {
+            case 0:
+                ((nx3) this.c).F();
+                ((ActionMode.Callback) this.b).onDestroyActionMode(actionMode);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        Context context;
+        ClipboardManager clipboardManager;
+        boolean z;
+        ohe oheVar;
+        jhe jheVar;
+        switch (this.a) {
+            case 0:
+                return ((ActionMode.Callback) this.b).onPrepareActionMode(actionMode, menu);
+            default:
+                MenuItem findItem = menu.findItem(2131296504);
+                if (findItem != null) {
+                    findItem.setVisible(((ohe) this.c).d());
                 }
-                if (s != this.g || z2) {
-                    this.g = s;
-                    int i9 = 0;
-                    while (true) {
-                        RenderNode[] renderNodeArr2 = this.f;
-                        if (i9 < renderNodeArr2.length) {
-                            RenderNode renderNode3 = renderNodeArr2[i9];
-                            renderNode3.setPosition(0, 0, i, i2);
-                            RecordingCanvas beginRecording2 = renderNode3.beginRecording(i, i2);
-                            for (int i10 = 0; i10 < this.k; i10++) {
-                                beginRecording2.save();
-                                Rect rect4 = ((jx3) arrayList.get(i10)).d;
-                                beginRecording2.translate(rect4.left, rect4.top);
-                                beginRecording2.drawRenderNode(d(i9, i10));
-                                beginRecording2.restore();
-                            }
-                            renderNode3.endRecording();
-                            i9++;
+                MenuItem findItem2 = menu.findItem(16908321);
+                if (findItem2 != null) {
+                    findItem2.setVisible(((ohe) this.c).a());
+                }
+                MenuItem findItem3 = menu.findItem(16908319);
+                if (findItem3 != null && (jheVar = (oheVar = (ohe) this.c).W) != null) {
+                    CharSequence r = oheVar.r(jheVar, false);
+                    if (!((ohe) this.c).a()) {
+                        findItem3.setVisible(false);
+                    } else if (((ohe) this.c).i()) {
+                        findItem3.setVisible(true);
+                    } else {
+                        ohe oheVar2 = (ohe) this.c;
+                        if (!oheVar2.Z && (oheVar2.u > 0 || oheVar2.v < r.length() - 1)) {
+                            findItem3.setVisible(true);
                         } else {
-                            return;
+                            findItem3.setVisible(false);
                         }
                     }
-                } else {
-                    return;
                 }
-            } else {
-                return;
-            }
+                MenuItem findItem4 = menu.findItem(16908320);
+                if (findItem4 != null) {
+                    findItem4.setVisible(((ohe) this.c) instanceof aq9);
+                }
+                MenuItem findItem5 = menu.findItem(16908322);
+                if (findItem5 != null) {
+                    ohe oheVar3 = (ohe) this.c;
+                    if (oheVar3 instanceof aq9) {
+                        try {
+                            nhe nheVar = oheVar3.C;
+                            if (nheVar != null) {
+                                context = nheVar.getContext();
+                            } else {
+                                context = a.b;
+                            }
+                        } catch (Exception unused) {
+                        }
+                        if (context != null && (clipboardManager = (ClipboardManager) context.getSystemService("clipboard")) != null) {
+                            if (clipboardManager.hasPrimaryClip()) {
+                                z = true;
+                                findItem5.setVisible(z);
+                            }
+                        }
+                    }
+                    z = false;
+                    findItem5.setVisible(z);
+                }
+                ohe oheVar4 = (ohe) this.c;
+                if (oheVar4.k0 != null && oheVar4.q() != null) {
+                    eqh.b(((ohe) this.c).q().toString(), new ahe(this, menu), new ahe(this, menu), false);
+                } else {
+                    this.b = null;
+                    b(menu);
+                }
+                return true;
         }
     }
 
-    public final void f(float f, float f2) {
-        for (int i = 0; i < this.k; i++) {
-            jx3 jx3Var = (jx3) this.j.get(i);
-            jx3Var.b.b(f, f2);
-            ix3 ix3Var = jx3Var.c;
-            if (ix3Var != null) {
-                ix3Var.b(f, f2);
-            }
-        }
+    public kx3(nx3 nx3Var, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = nx3Var;
+        this.b = callback;
     }
 
-    public final void g(int i, ArrayList arrayList) {
-        ArrayList arrayList2;
-        this.k = i;
-        while (true) {
-            int i2 = this.k;
-            arrayList2 = this.j;
-            if (i2 <= arrayList2.size()) {
-                break;
-            }
-            arrayList2.add(new jx3(this));
-        }
-        for (int i3 = 0; i3 < this.k; i3++) {
-            ((jx3) arrayList2.get(i3)).a((RectF) arrayList.get(i3));
-        }
-    }
-
-    public final void h(oa5 oa5Var) {
-        ArrayList arrayList;
-        this.k = oa5Var.b;
-        while (true) {
-            int i = this.k;
-            arrayList = this.j;
-            if (i <= arrayList.size()) {
-                break;
-            }
-            arrayList.add(new jx3(this));
-        }
-        for (int i2 = 0; i2 < this.k; i2++) {
-            ((jx3) arrayList.get(i2)).a(oa5Var.c(i2));
-        }
+    private final void a(ActionMode actionMode) {
     }
 }

@@ -1,42 +1,38 @@
 package defpackage;
-public enum xzd extends u0e {
-    public xzd() {
-        super("CommentEndBang", 49);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class xzd extends TLMethod {
+    public long hash;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -2069878259) {
+            if (i != -402498398) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.gifs = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (ldd) TLObject.TLdeserialize("messages.SavedGifs", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        uxd uxdVar = eydVar.n;
-        char d = in1Var.d();
-        tzd tzdVar = u0e.n0;
-        if (d != 0) {
-            if (d != '-') {
-                pyd pydVar = u0e.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        StringBuilder sb = uxdVar.e;
-                        sb.append("--!");
-                        sb.append(d);
-                        eydVar.c = tzdVar;
-                        return;
-                    }
-                    eydVar.l(this);
-                    eydVar.i();
-                    eydVar.c = pydVar;
-                    return;
-                }
-                eydVar.i();
-                eydVar.c = pydVar;
-                return;
-            }
-            uxdVar.e.append("--!");
-            eydVar.c = u0e.o0;
-            return;
-        }
-        eydVar.m(this);
-        StringBuilder sb2 = uxdVar.e;
-        sb2.append("--!");
-        sb2.append((char) 65533);
-        eydVar.c = tzdVar;
+    public final String getName() {
+        return "messages.getSavedGifs";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1559270965);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

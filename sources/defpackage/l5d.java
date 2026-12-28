@@ -1,26 +1,19 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class l5d extends TLMethod {
-    public e5c media;
-
+public final class l5d extends j5d {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new fjc((byte) 7));
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.getAttachedStickers";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-866424884);
-        this.media.serializeToStream(outputSerializedData);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-5);
+        this.flags = readInt32;
+        this.setup_password_required = TLObject.hasFlag(readInt32, 2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.otherwise_relogin_days = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.tmp_sessions = inputSerializedData.readInt32(z);
+        }
+        this.user = qzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 }

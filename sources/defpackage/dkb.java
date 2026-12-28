@@ -1,83 +1,56 @@
 package defpackage;
+public final class dkb implements k31 {
+    public final float[] a = new float[2];
+    public final ekb b;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-public final class dkb extends fpe {
-    public boolean c0;
-    public final elb d0;
-
-    public dkb(elb elbVar, Activity activity) {
-        super(activity, null);
-        this.d0 = elbVar;
+    public dkb(ekb ekbVar) {
+        this.b = ekbVar;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            elb elbVar = this.d0;
-            if (elbVar.n0 != null) {
-                View currentView = getCurrentView();
-                jm1 jm1Var = elbVar.n0;
-                if (currentView == jm1Var) {
-                    boolean H = jm1Var.H(motionEvent.getX() - elbVar.n0.getX(), motionEvent.getY() - elbVar.n0.getY());
-                    jm1Var.T0 = H;
-                    if (H && jm1Var.d1.b.canScrollHorizontally(-1)) {
-                        z = true;
-                        this.c0 = z;
-                    }
-                }
-            }
-            z = false;
-            this.c0 = z;
-        }
-        try {
-            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-            if (actionMasked != 1 && actionMasked != 3) {
-                return dispatchTouchEvent;
-            }
-            this.c0 = false;
-            return dispatchTouchEvent;
-        } catch (Throwable th) {
-            if (actionMasked == 1 || actionMasked == 3) {
-                this.c0 = false;
-            }
-            throw th;
-        }
+    public final boolean a() {
+        return true;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!this.c0 && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final int e(int i) {
+        ekb ekbVar = this.b;
+        qkb qkbVar = ekbVar.m0;
+        bf8 x = qkbVar.x();
+        if (x == null) {
+            return 0;
         }
+        ie8 ie8Var = x.G0;
+        ekb ekbVar2 = qkbVar.s;
+        float[] fArr = this.a;
+        nm.t1(ie8Var, ekbVar2, fArr);
+        return (int) (ekbVar.getMeasuredHeight() - (fArr[1] + ie8Var.getMeasuredHeight()));
+    }
+
+    @Override
+    public final boolean f(int i) {
         return false;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.c0 && B(motionEvent)) {
-            return true;
-        }
-        return false;
+    public final int h(int i) {
+        return 0;
     }
 
     @Override
-    public final void t() {
-        elb elbVar = this.d0;
-        elbVar.x0(elbVar.l0.getCurrentPosition(), true);
-        elbVar.y0(false, 0.0f);
+    public final void b(float f) {
     }
 
     @Override
-    public final void v(boolean z) {
-        elb elbVar = this.d0;
-        float positionAnimated = elbVar.l0.getPositionAnimated();
-        elbVar.y0(!z, positionAnimated);
-        if (!z) {
-            elbVar.x0(Math.round(positionAnimated), true);
-        }
+    public final void c(n41 n41Var) {
+    }
+
+    @Override
+    public final void g(n41 n41Var) {
     }
 }

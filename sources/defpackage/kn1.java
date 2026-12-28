@@ -1,17 +1,18 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-public abstract class kn1 {
-    public static final Charset a;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.function.Supplier;
+public final class kn1 implements Supplier {
+    public final byte a;
 
-    static {
-        Charset forName = Charset.forName("UTF-8");
-        forName.getClass();
-        a = forName;
-        Charset.forName("UTF-16").getClass();
-        Charset.forName("UTF-16BE").getClass();
-        Charset.forName("UTF-16LE").getClass();
-        Charset.forName("US-ASCII").getClass();
-        Charset.forName("ISO-8859-1").getClass();
+    @Override
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return new ArrayList();
+            default:
+                return new HashSet();
+        }
     }
 }

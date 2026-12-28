@@ -1,20 +1,8 @@
 package defpackage;
+public final class dee {
+    public int a;
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-public final class dee extends ki0 {
-    public ByteBuffer d;
-
-    static {
-        Logger.getLogger(dee.class.getName());
-    }
-
-    @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
-    }
-
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    public dee(int i) {
+        this.a = i;
     }
 }

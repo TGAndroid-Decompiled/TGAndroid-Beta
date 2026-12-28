@@ -1,32 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class n3d extends TLMethod {
-    public ArrayList<q9c> list;
-    public int msg_id;
-    public TLRPC.InputPeer peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class n3d extends TLObject {
+    public vxb options;
 
     @Override
     public final String getName() {
-        return "messages.appendTodoList";
+        return "account.passkeyRegistrationOptions";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.options = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(564531287);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        Vector.serialize(outputSerializedData, this.list);
+        outputSerializedData.writeInt32(-513057567);
+        this.options.serializeToStream(outputSerializedData);
     }
 }

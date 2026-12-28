@@ -1,15 +1,27 @@
 package defpackage;
 
-import org.telegram.ui.ThemeActivity;
-public final class yrd extends d6 {
-    public final ThemeActivity a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class yrd extends TLMethod {
+    public h2c channel;
+    public int seconds;
 
-    public yrd(ThemeActivity themeActivity) {
-        this.a = themeActivity;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void b(int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yrd.b(int):void");
+    public final String getName() {
+        return "channels.toggleSlowMode";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-304832784);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.seconds);
     }
 }

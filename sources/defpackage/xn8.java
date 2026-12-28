@@ -1,65 +1,71 @@
 package defpackage;
-public final class xn8 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public String e;
 
-    public final String a(String str, String str2, String str3) {
-        StringBuilder sb = new StringBuilder(20);
-        boolean z = false;
-        int i = 0;
-        boolean z2 = false;
-        boolean z3 = false;
-        for (int i2 = 0; i2 < this.e.length(); i2++) {
-            char charAt = this.e.charAt(i2);
-            if (charAt != '#') {
-                if (charAt != '(') {
-                    if (charAt != 'c') {
-                        if (charAt == 'n') {
-                            if (str3 != null) {
-                                sb.append(str3);
-                            }
-                            z2 = true;
-                        }
-                    } else {
-                        if (str2 != null) {
-                            sb.append(str2);
-                        }
-                        z = true;
-                    }
-                } else if (i < str.length()) {
-                    z3 = true;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
+public final class xn8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = 255;
+    public float h = 300.0f;
+
+    public xn8(int i) {
+        this.b = nm.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        float f;
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
                 }
-                if (charAt == ' ' && i2 > 0) {
-                    int i3 = i2 - 1;
-                    if (this.e.charAt(i3) == 'n') {
-                        if (str3 == null) {
-                        }
-                    }
-                    if (this.e.charAt(i3) == 'c' && str2 == null) {
-                    }
-                }
-                if (i < str.length() || (z3 && charAt == ')')) {
-                    sb.append(this.e.substring(i2, i2 + 1));
-                    if (charAt == ')') {
-                        z3 = false;
-                    }
-                }
-            } else if (i < str.length()) {
-                int i4 = i + 1;
-                sb.append(str.substring(i, i4));
-                i = i4;
-            } else if (z3) {
-                sb.append(" ");
+                this.d = f;
             }
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
         }
-        if (str2 != null && !z) {
-            sb.insert(0, str2.concat(" "));
-        } else if (str3 != null && !z2) {
-            sb.insert(0, str3);
-        }
-        return sb.toString();
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn8.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.b;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,4 +1,7 @@
 package defpackage;
-public final class cbf extends vb5 {
-    public static final ek0 l = new ek0("fpnvsdk", "InternalFpnvClient");
+
+import android.content.Context;
+import java.util.concurrent.Executor;
+public interface cbf {
+    ebf a(Context context, wn2 wn2Var, dbf dbfVar, Executor executor, long j, boolean z);
 }

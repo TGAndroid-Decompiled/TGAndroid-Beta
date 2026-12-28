@@ -1,28 +1,17 @@
 package defpackage;
+public final class jdh implements mz7 {
+    public static final jdh a = new Object();
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public abstract class jdh {
-    public static boolean a(vta vtaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof lpf) {
-            collection = ((lpf) collection).zza();
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        boolean z = false;
-        if ((collection instanceof Set) && collection.size() > vtaVar.size()) {
-            Iterator<E> it = vtaVar.iterator();
-            while (it.hasNext()) {
-                if (collection.contains(it.next())) {
-                    it.remove();
-                    z = true;
-                }
-            }
-            return z;
-        }
-        for (Object obj : collection) {
-            z |= vtaVar.remove(obj);
-        }
-        return z;
+        throw new ClassCastException();
     }
 }

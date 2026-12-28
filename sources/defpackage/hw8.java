@@ -1,71 +1,44 @@
 package defpackage;
+public final class hw8 extends dxa {
+    public final byte a;
+    public final long b;
+    public final long c;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.AnimationUtils;
-public final class hw8 extends Drawable {
-    public final Paint a;
-    public final int b;
-    public boolean c;
-    public float d;
-    public long e;
-    public View f;
-    public int g = 255;
-    public float h = 300.0f;
-
-    public hw8(int i) {
-        this.b = an.M(i);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        float f;
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                this.d = f;
-            }
-            this.e = AnimationUtils.currentAnimationTimeMillis();
-            invalidateSelf();
+    public hw8(long j, long j2, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = j;
+                this.c = j2;
+                return;
+            default:
+                this.b = j2;
+                this.c = j;
+                return;
         }
     }
 
-    @Override
-    public final void draw(android.graphics.Canvas r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hw8.draw(android.graphics.Canvas):void");
+    public static long d(long j, z68 z68Var) {
+        long A = z68Var.A();
+        if ((128 & A) != 0) {
+            return ((((A & 1) << 32) | z68Var.C()) + j) & 8589934591L;
+        }
+        return -9223372036854775807L;
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return this.b;
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.b;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.g = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
+                sb.append(this.b);
+                sb.append(", identifier= ");
+                return ss6.r(sb, this.c, " }");
+            default:
+                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
+                sb2.append(this.b);
+                sb2.append(", playbackPositionUs= ");
+                return ss6.r(sb2, this.c, " }");
+        }
     }
 }

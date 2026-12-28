@@ -1,35 +1,41 @@
 package defpackage;
-public enum m0e extends u0e {
-    public m0e() {
-        super("DoctypeSystemIdentifier_singleQuoted", 63);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class m0e extends TLMethod {
+    public int add_offset;
+    public int flags;
+    public int limit;
+    public int max_id;
+    public int min_id;
+    public int offset_id;
+    public p5c peer;
+    public int top_msg_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return pcd.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        vxd vxdVar = eydVar.m;
-        char d = in1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                pyd pydVar = u0e.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        vxdVar.g.append(d);
-                        return;
-                    }
-                    eydVar.l(this);
-                    eydVar.j();
-                    eydVar.c = pydVar;
-                    return;
-                }
-                eydVar.m(this);
-                eydVar.j();
-                eydVar.c = pydVar;
-                return;
-            }
-            eydVar.c = u0e.F0;
-            return;
+    public final String getName() {
+        return "messages.getUnreadMentions";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-251140208);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
-        eydVar.m(this);
-        vxdVar.g.append((char) 65533);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.min_id);
     }
 }

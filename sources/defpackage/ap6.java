@@ -1,57 +1,63 @@
 package defpackage;
+public final class ap6 extends qt4 {
+    public final byte f;
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ap6 implements Runnable {
-    public final byte a = 0;
-    public final wp6 b;
-    public final xp6 c;
-    public final df d;
-
-    public ap6(wp6 wp6Var, df dfVar, xp6 xp6Var) {
-        this.b = wp6Var;
-        this.d = dfVar;
-        this.c = xp6Var;
+    public ap6(cne cneVar, byte b) {
+        super(cneVar);
+        this.f = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        df dfVar = this.d;
-        xp6 xp6Var = this.c;
-        wp6 wp6Var = this.b;
-        switch (b) {
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
             case 0:
-                dfVar.dismiss();
-                wp6Var.presentFragment(xp6Var);
-                return;
-            default:
-                try {
-                    List<Address> fromLocationName = new Geocoder(wp6Var.getParentActivity(), qo6.D0().y).getFromLocationName(wp6Var.y, 1);
-                    if (!fromLocationName.isEmpty()) {
-                        Address address = fromLocationName.get(0);
-                        ?? tLObject = new TLObject();
-                        tLObject.address = wp6Var.y;
-                        TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
-                        tLObject.geo_point = tL_geoPoint;
-                        tL_geoPoint.lat = address.getLatitude();
-                        tLObject.geo_point._long = address.getLongitude();
-                        xp6Var.L0 = tLObject;
-                    }
-                } catch (Exception e) {
-                    mk4.g(e, true);
+                cne cneVar = this.e;
+                int e = cneVar.e(i, i2, z);
+                if (e == -1) {
+                    return cneVar.a(z);
                 }
-                an.h3(new ap6(wp6Var, dfVar, xp6Var));
-                return;
+                return e;
+            default:
+                return super.e(i, i2, z);
         }
     }
 
-    public ap6(wp6 wp6Var, xp6 xp6Var, df dfVar) {
-        this.b = wp6Var;
-        this.c = xp6Var;
-        this.d = dfVar;
+    @Override
+    public final zme f(int i, zme zmeVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, zmeVar, z);
+                zmeVar.f = true;
+                return zmeVar;
+            default:
+                return super.f(i, zmeVar, z);
+        }
+    }
+
+    @Override
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                cne cneVar = this.e;
+                int k = cneVar.k(i, i2, z);
+                if (k == -1) {
+                    return cneVar.c(z);
+                }
+                return k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override
+    public final bne m(int i, bne bneVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, bneVar, j);
+                bneVar.j = true;
+                return bneVar;
+            default:
+                return super.m(i, bneVar, j);
+        }
     }
 }

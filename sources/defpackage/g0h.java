@@ -1,20 +1,17 @@
 package defpackage;
+public final class g0h implements mz7 {
+    public static final g0h a = new Object();
 
-import android.content.Context;
-public abstract class g0h {
-    public static qu2 a(String str, String str2) {
-        sc0 sc0Var = new sc0(str, str2);
-        pu2 b = qu2.b(sc0.class);
-        b.e = true;
-        b.f = new ou2(sc0Var, (byte) 1);
-        return b.b();
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static qu2 b(String str, ar4 ar4Var) {
-        pu2 b = qu2.b(sc0.class);
-        b.e = true;
-        b.a(xk3.b(Context.class));
-        b.f = new j04(str, ar4Var, (byte) 20);
-        return b.b();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

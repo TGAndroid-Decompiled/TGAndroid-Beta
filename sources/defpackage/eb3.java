@@ -1,51 +1,90 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import j$.util.DesugarTimeZone;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class eb3 implements xe8 {
-    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Date;
+public final class eb3 extends FrameLayout {
+    public final hua a;
+    public long b;
+
+    public eb3(Context context, wie wieVar) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        hua huaVar = new hua(context);
+        huaVar.setTextSize(16);
+        cke.W(huaVar, aje.d5, wieVar);
+        if (ki6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        huaVar.setGravity(i);
+        addView(huaVar);
+        hua huaVar2 = new hua(context);
+        this.a = huaVar2;
+        huaVar2.setTextSize(16);
+        cke.W(huaVar2, aje.F6, wieVar);
+        if (ki6.a0) {
+            i2 = 3;
+        } else {
+            i2 = 5;
+        }
+        huaVar2.setGravity(i2);
+        addView(huaVar2);
+        huaVar.l(ki6.a0("BoostingDateAndTime", null, 2131753494, new Object[0]), false);
+        boolean z = ki6.a0;
+        if (z) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        int i4 = i3 | 16;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 21.0f;
+        }
+        if (z) {
+            f2 = 21.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        huaVar.setLayoutParams(nqh.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        boolean z2 = ki6.a0;
+        int i5 = (z2 ? 3 : 5) | 16;
+        if (z2) {
+            f3 = 21.0f;
+        } else {
+            f3 = 0.0f;
+        }
+        if (z2) {
+            f4 = 0.0f;
+        } else {
+            f4 = 21.0f;
+        }
+        huaVar2.setLayoutParams(nqh.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+        cke.h(aje.b5, wieVar, this);
+    }
+
+    public long getSelectedTime() {
+        return this.b;
+    }
 
     @Override
-    public final Object Y0(Uri uri, ic3 ic3Var) {
-        long j;
-        long parseLong;
-        String readLine = new BufferedReader(new InputStreamReader(ic3Var, StandardCharsets.UTF_8)).readLine();
-        try {
-            Matcher matcher = a.matcher(readLine);
-            if (matcher.matches()) {
-                String group = matcher.group(1);
-                SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
-                simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-                long time = simpleDateFormat.parse(group).getTime();
-                if (!"Z".equals(matcher.group(2))) {
-                    if ("+".equals(matcher.group(4))) {
-                        j = 1;
-                    } else {
-                        j = -1;
-                    }
-                    long parseLong2 = Long.parseLong(matcher.group(5));
-                    String group2 = matcher.group(7);
-                    if (TextUtils.isEmpty(group2)) {
-                        parseLong = 0;
-                    } else {
-                        parseLong = Long.parseLong(group2);
-                    }
-                    time -= (((parseLong2 * 60) + parseLong) * 60000) * j;
-                }
-                return Long.valueOf(time);
-            }
-            throw we8.b("Couldn't parse timestamp: " + readLine, null);
-        } catch (ParseException e) {
-            throw we8.b(null, e);
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), 1073741824));
+    }
+
+    public void setDate(long j) {
+        this.b = j;
+        Date date = new Date(j);
+        this.a.l(ki6.a0("formatDateAtTime", null, 2131742129, ki6.D0().p0().format(date), ki6.D0().o0().format(date)), false);
     }
 }

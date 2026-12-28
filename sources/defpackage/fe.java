@@ -1,104 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.os.Message;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.ViewStub;
-import android.view.Window;
-import android.widget.Button;
-import android.widget.ImageView;
-import android.widget.ListAdapter;
-import android.widget.TextView;
-import androidx.appcompat.app.AlertController$RecycleListView;
-import androidx.core.widget.NestedScrollView;
-import java.lang.ref.WeakReference;
-public final class fe {
-    public final Context a;
-    public final ef b;
-    public final Window c;
-    public CharSequence d;
-    public AlertController$RecycleListView e;
-    public View f;
-    public Button h;
-    public Button i;
-    public CharSequence j;
-    public Message k;
-    public Button l;
-    public NestedScrollView m;
-    public Drawable n;
-    public ImageView o;
-    public TextView p;
-    public TextView q;
-    public View r;
-    public ListAdapter s;
-    public final int u;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final boolean y;
-    public final de z;
-    public boolean g = false;
-    public int t = -1;
-    public final h6 A = new h6(this, (byte) 1);
+import android.content.DialogInterface;
+public final class fe implements mn0, re {
+    public final ze a;
 
-    public fe(Context context, ef efVar, Window window) {
-        this.a = context;
-        this.b = efVar;
-        this.c = window;
-        de deVar = new de();
-        deVar.b = new WeakReference(efVar);
-        this.z = deVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, lj9.e, 2130968614, 0);
-        this.u = obtainStyledAttributes.getResourceId(0, 0);
-        obtainStyledAttributes.getResourceId(2, 0);
-        this.v = obtainStyledAttributes.getResourceId(4, 0);
-        obtainStyledAttributes.getResourceId(5, 0);
-        this.w = obtainStyledAttributes.getResourceId(7, 0);
-        this.x = obtainStyledAttributes.getResourceId(3, 0);
-        this.y = obtainStyledAttributes.getBoolean(6, true);
-        obtainStyledAttributes.getDimensionPixelSize(1, 0);
-        obtainStyledAttributes.recycle();
-        efVar.c().c(1);
+    public fe(ze zeVar) {
+        this.a = zeVar;
     }
 
-    public static boolean a(View view) {
-        if (view.onCheckIsTextEditor()) {
-            return true;
+    @Override
+    public final int e(wie wieVar, boolean z) {
+        float f;
+        ze zeVar = this.a;
+        ye yeVar = zeVar.j1;
+        if (yeVar != null) {
+            f = yeVar.h();
+        } else {
+            f = zeVar.R0;
         }
-        if (!(view instanceof ViewGroup)) {
-            return false;
-        }
-        ViewGroup viewGroup = (ViewGroup) view;
-        int childCount = viewGroup.getChildCount();
-        while (childCount > 0) {
-            childCount--;
-            if (a(viewGroup.getChildAt(childCount))) {
-                return true;
-            }
-        }
-        return false;
+        return ro2.l(aje.q1(zeVar.E0, zeVar.V0), ro2.p(-16777216, (int) (f * 255.0f)));
     }
 
-    public static ViewGroup b(View view, View view2) {
-        if (view == null) {
-            if (view2 instanceof ViewStub) {
-                view2 = ((ViewStub) view2).inflate();
-            }
-            return (ViewGroup) view2;
+    @Override
+    public final void u(ze zeVar, int i) {
+        ze zeVar2 = this.a;
+        DialogInterface.OnCancelListener onCancelListener = zeVar2.N;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(zeVar2);
         }
-        if (view2 != null) {
-            ViewParent parent = view2.getParent();
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(view2);
-            }
-        }
-        if (view instanceof ViewStub) {
-            view = ((ViewStub) view).inflate();
-        }
-        return (ViewGroup) view;
+        zeVar2.dismiss();
     }
 }

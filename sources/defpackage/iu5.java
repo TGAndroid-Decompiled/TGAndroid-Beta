@@ -1,22 +1,196 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class iu5 extends c26 {
-    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
+import android.graphics.Bitmap;
+import android.os.Trace;
+import java.util.ArrayDeque;
+public final class iu5 extends ui0 {
+    public final sl0 N;
+    public final wb3 O;
+    public final ArrayDeque P;
+    public boolean Q;
+    public boolean R;
+    public hu5 S;
+    public long T;
+    public long U;
+    public byte V;
+    public int W;
+    public dt4 X;
+    public tl0 Y;
+    public wb3 Z;
+    public ha4 a0;
+    public Bitmap b0;
+    public boolean c0;
+    public hf1 d0;
+    public hf1 e0;
+    public int f0;
+    public boolean g0;
 
-    @Override
-    public final ew6 b() {
-        String a = a(e);
-        if (a != null) {
-            go2 go2Var = new go2((byte) 1);
-            go2Var.h = a;
-            return go2Var;
-        }
-        return null;
+    public iu5(sl0 sl0Var) {
+        super(4);
+        this.N = sl0Var;
+        this.O = new wb3(0, 0);
+        this.S = hu5.c;
+        this.P = new ArrayDeque();
+        this.U = -9223372036854775807L;
+        this.T = -9223372036854775807L;
+        this.V = (byte) 0;
+        this.W = 1;
     }
 
     @Override
-    public final char c() {
-        return '<';
+    public final void B(long j, long j2) {
+        if (!this.R) {
+            if (this.X == null) {
+                dy3 dy3Var = this.c;
+                dy3Var.b();
+                wb3 wb3Var = this.O;
+                wb3Var.clear();
+                int A = A(dy3Var, wb3Var, 2);
+                if (A == -5) {
+                    dt4 dt4Var = (dt4) dy3Var.c;
+                    dt4Var.getClass();
+                    this.X = dt4Var;
+                    this.g0 = true;
+                } else if (A == -4) {
+                    evh.q(wb3Var.isEndOfStream());
+                    this.Q = true;
+                    this.R = true;
+                    return;
+                } else {
+                    return;
+                }
+            }
+            if (this.Y == null) {
+                M();
+            }
+            try {
+                Trace.beginSection("drainAndFeedDecoder");
+                do {
+                } while (K(j));
+                do {
+                } while (L(j));
+                Trace.endSection();
+            } catch (vs5 e) {
+                throw e(e, null, false, 4003);
+            }
+        }
+    }
+
+    @Override
+    public final int G(dt4 dt4Var) {
+        return sl0.d(dt4Var);
+    }
+
+    public final boolean K(long r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iu5.K(long):boolean");
+    }
+
+    public final boolean L(long r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iu5.L(long):boolean");
+    }
+
+    public final void M() {
+        if (!this.g0) {
+            return;
+        }
+        dt4 dt4Var = this.X;
+        dt4Var.getClass();
+        int d = sl0.d(dt4Var);
+        if (d != g59.b(4, 0, 0, 0) && d != g59.b(3, 0, 0, 0)) {
+            throw e(new Exception("Provided decoder factory can't create decoder for format."), this.X, false, 4005);
+        }
+        tl0 tl0Var = this.Y;
+        if (tl0Var != null) {
+            tl0Var.release();
+        }
+        this.Y = new tl0(this.N.a);
+        this.g0 = false;
+    }
+
+    public final void N() {
+        this.Z = null;
+        this.V = (byte) 0;
+        this.U = -9223372036854775807L;
+        tl0 tl0Var = this.Y;
+        if (tl0Var != null) {
+            tl0Var.release();
+            this.Y = null;
+        }
+    }
+
+    @Override
+    public final void d(int i, Object obj) {
+        if (i == 15 || i != 23) {
+            return;
+        }
+        this.a0 = (ha4) obj;
+    }
+
+    @Override
+    public final String i() {
+        return "ImageRenderer";
+    }
+
+    @Override
+    public final boolean l() {
+        return this.R;
+    }
+
+    @Override
+    public final boolean m() {
+        int i = this.W;
+        if (i != 3) {
+            if (i != 0 || !this.c0) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void p() {
+        this.X = null;
+        this.S = hu5.c;
+        this.P.clear();
+        N();
+    }
+
+    @Override
+    public final void q(boolean z, boolean z2) {
+        this.W = z2 ? 1 : 0;
+    }
+
+    @Override
+    public final void r(long j, boolean z, boolean z2) {
+        this.W = Math.min(this.W, 1);
+        this.R = false;
+        this.Q = false;
+        this.b0 = null;
+        this.d0 = null;
+        this.e0 = null;
+        this.c0 = false;
+        this.Z = null;
+        tl0 tl0Var = this.Y;
+        if (tl0Var != null) {
+            tl0Var.flush();
+        }
+        this.P.clear();
+    }
+
+    @Override
+    public final void t() {
+        N();
+    }
+
+    @Override
+    public final void v() {
+        N();
+        this.W = Math.min(this.W, 1);
+    }
+
+    @Override
+    public final void y(defpackage.dt4[] r5, long r6, long r8, defpackage.a67 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iu5.y(dt4[], long, long, a67):void");
     }
 }

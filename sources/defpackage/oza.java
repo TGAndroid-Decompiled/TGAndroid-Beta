@@ -1,40 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-public final class oza extends nxa {
-    public final s1b p0;
+import org.telegram.tgnet.TLRPC;
+public final class oza implements d8f {
+    public final byte a;
+    public final c3b b;
 
-    public oza(s1b s1bVar, Context context, krd krdVar) {
-        super(0, krdVar, context);
-        this.p0 = s1bVar;
+    public oza(c3b c3bVar, byte b) {
+        this.a = b;
+        this.b = c3bVar;
     }
 
     @Override
-    public final boolean d(vh7 vh7Var) {
-        ArrayList arrayList;
-        long playlistTopicId;
-        s1b s1bVar = this.p0;
-        h1b[] h1bVarArr = s1bVar.i1;
-        if (!vh7.d5(vh7Var.k) && !vh7Var.s4()) {
-            if (!vh7Var.U3()) {
-                return false;
-            }
-            MediaController x = MediaController.x();
-            ArrayList arrayList2 = h1bVarArr[4].a;
-            long j = s1bVar.V0;
-            playlistTopicId = s1bVar.getPlaylistTopicId();
-            return x.m0(arrayList2, vh7Var, j, true, null, playlistTopicId);
+    public final void a(Object obj) {
+        TLRPC.Message message;
+        byte b = this.a;
+        c3b c3bVar = this.b;
+        switch (b) {
+            case 0:
+                ((Boolean) obj).booleanValue();
+                c3bVar.dismiss();
+                return;
+            case 1:
+                if (((Boolean) obj).booleanValue()) {
+                    c3bVar.P0 = true;
+                }
+                c3bVar.dismiss();
+                return;
+            case 2:
+                yfd yfdVar = (yfd) obj;
+                if (yfdVar == null) {
+                    c3bVar.getClass();
+                    return;
+                }
+                c3bVar.s3 = yfdVar.sample_attributes;
+                c3bVar.t3 = yfdVar.prices;
+                c3bVar.u3 = yfdVar.next_prices;
+                c3bVar.e2();
+                return;
+            default:
+                dmc dmcVar = (dmc) obj;
+                c3bVar.K2 = false;
+                c3bVar.L2 = true;
+                if (dmcVar != null) {
+                    c3bVar.q3 = Boolean.valueOf(dmcVar.unsaved);
+                    xa7 xa7Var = c3bVar.E2;
+                    if (xa7Var != null && (message = xa7Var.k) != null) {
+                        ibc ibcVar = message.action;
+                        if (ibcVar instanceof gec) {
+                            gec gecVar = (gec) ibcVar;
+                            boolean z = gecVar.saved;
+                            boolean z2 = !dmcVar.unsaved;
+                            if (z != z2) {
+                                gecVar.saved = z2;
+                            } else {
+                                return;
+                            }
+                        } else if (ibcVar instanceof cec) {
+                            cec cecVar = (cec) ibcVar;
+                            boolean z3 = cecVar.saved;
+                            boolean z4 = !dmcVar.unsaved;
+                            if (z3 != z4) {
+                                cecVar.saved = z4;
+                            } else {
+                                return;
+                            }
+                        }
+                        c3bVar.l2(xa7Var, null);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        boolean Q = MediaController.x().Q(vh7Var);
-        MediaController x2 = MediaController.x();
-        if (Q) {
-            arrayList = h1bVarArr[4].a;
-        } else {
-            arrayList = null;
-        }
-        x2.q0(arrayList, false);
-        return Q;
     }
 }

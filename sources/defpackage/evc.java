@@ -1,26 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class evc extends TLMethod {
-    public TLRPC.InputChannel channel;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class evc extends zsc {
+    public ArrayList<q0c> folder_peers;
+    public int pts;
+    public int pts_count;
 
     @Override
     public final String getName() {
-        return "account.updatePersonalChannel";
+        return "updateFolderPeers";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.folder_peers = Vector.deserialize(inputSerializedData, new vsc((byte) 1), z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-649919008);
-        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(422972864);
+        Vector.serialize(outputSerializedData, this.folder_peers);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

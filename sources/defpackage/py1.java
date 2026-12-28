@@ -1,57 +1,18 @@
 package defpackage;
 
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class py1 implements Runnable {
-    public final byte a;
-    public final ChatActivityEnterView b;
-    public final boolean c;
+public final class py1 extends m8 {
+    public final ChatActivityEnterView p;
 
-    public py1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = z;
+    public py1(ChatActivityEnterView chatActivityEnterView, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = chatActivityEnterView;
     }
 
     @Override
-    public final void run() {
-        vj7 vj7Var;
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        boolean z = this.c;
-        switch (b) {
-            case 0:
-                float f = ChatActivityEnterView.s9;
-                chatActivityEnterView.k2(z);
-                return;
-            case 1:
-                float f2 = ChatActivityEnterView.s9;
-                if (!z) {
-                    chatActivityEnterView.l2.setVisibility(8);
-                    return;
-                }
-                return;
-            case 2:
-                float f3 = ChatActivityEnterView.s9;
-                if (!z) {
-                    chatActivityEnterView.m2.setVisibility(8);
-                    return;
-                }
-                return;
-            default:
-                float f4 = ChatActivityEnterView.s9;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                fy1 fy1Var = chatActivityEnterView2.r6;
-                chatActivityEnterView2.Q0 = System.currentTimeMillis();
-                boolean L1 = chatActivityEnterView2.L1(false, 0, 0, 0L, true);
-                if (!z && (vj7Var = chatActivityEnterView2.P0) != null) {
-                    vj7Var.f(!L1);
-                    chatActivityEnterView2.P0 = null;
-                    return;
-                }
-                chatActivityEnterView2.q6 = !L1;
-                an.r(fy1Var);
-                an.i3(fy1Var, 500L);
-                return;
-        }
+    public final void dismiss() {
+        d(true);
+        this.p.N0.invalidate();
     }
 }

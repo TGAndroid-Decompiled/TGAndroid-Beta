@@ -1,17 +1,33 @@
 package defpackage;
-public final class moh extends sgh {
-    public final aqh n;
+public final class moh extends g4h {
+    private static final moh zzb;
+    private int zzd;
+    private int zze;
 
-    public moh(aqh aqhVar) {
-        this.n = aqhVar;
+    static {
+        ?? g4hVar = new g4h();
+        zzb = g4hVar;
+        g4h.k(moh.class, g4hVar);
     }
 
     @Override
-    public final String a() {
-        ajh ajhVar = (ajh) this.n.a.get();
-        if (ajhVar == null) {
-            return "Completer object has been garbage collected, future will fail soon";
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new i2h(zzb);
+                }
+                return new g4h();
+            }
+            return new wch(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", btg.g});
         }
-        return qz6.n("tag=[", String.valueOf(ajhVar.a), "]");
+        return (byte) 1;
     }
 }

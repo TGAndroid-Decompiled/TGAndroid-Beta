@@ -1,40 +1,36 @@
 package defpackage;
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-public final class ckf extends iif {
-    public final Object i;
-    public String j;
-    public ang k;
+import android.animation.ValueAnimator;
+public final class ckf implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final fkf b;
 
-    public ckf(sh8 sh8Var, String str, ang angVar) {
-        super(sh8Var, str, angVar);
-        this.i = new Object();
+    public ckf(fkf fkfVar, byte b) {
+        this.a = b;
+        this.b = fkfVar;
     }
 
     @Override
-    public final Object d(String str) {
-        ang angVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    ang g = ang.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                angVar = this.k;
-            }
-            return angVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        fkf fkfVar = this.b;
+        switch (b) {
+            case 0:
+                fkfVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fkfVar.invalidate();
+                return;
+            case 1:
+                fkfVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                fkfVar.invalidate();
+                return;
+            case 2:
+                fkfVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                fkfVar.invalidate();
+                return;
+            default:
+                fkfVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                fkfVar.invalidate();
+                return;
         }
     }
 }

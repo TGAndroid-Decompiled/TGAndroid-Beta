@@ -1,39 +1,33 @@
 package defpackage;
 
-import android.content.Intent;
-import org.telegram.ui.ThemeActivity;
-public final class xrd implements zn9, ve {
-    public final byte a;
-    public final ThemeActivity b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class xrd extends TLMethod {
+    public h2c channel;
+    private int flags;
+    public boolean profiles_enabled;
+    public boolean signatures_enabled;
 
-    public xrd(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 1:
-                dl.T(themeActivity, 0, null, null);
-                return;
-            default:
-                if (themeActivity.getParentActivity() != null) {
-                    try {
-                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                return;
-        }
+    public final String getName() {
+        return "channels.toggleSignatures";
     }
 
     @Override
-    public final int run() {
-        return this.b.I0();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1099781276);
+        int flag = TLObject.setFlag(this.flags, 1, this.signatures_enabled);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.profiles_enabled);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

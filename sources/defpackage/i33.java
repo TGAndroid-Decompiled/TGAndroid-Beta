@@ -1,40 +1,41 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
-public final class i33 implements FilenameFilter {
+public final class i33 implements Runnable {
     public final byte a;
+    public final m33 b;
+    public final s23 c;
 
-    public i33(byte b) {
+    public i33(m33 m33Var, s23 s23Var, byte b) {
         this.a = b;
+        this.b = m33Var;
+        this.c = s23Var;
     }
 
     @Override
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        m33 m33Var = this.b;
+        switch (b) {
             case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
+                c43 c43Var = m33Var.f;
+                if (c43Var != null) {
+                    c43Var.r(obj);
+                    return;
+                } else {
+                    uy5.f("callback");
+                    throw null;
                 }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
             default:
-                if (!str.startsWith("event") || str.endsWith("_")) {
-                    return false;
+                c43 c43Var2 = m33Var.f;
+                if (c43Var2 != null) {
+                    if (obj == null) {
+                        obj = new r23("No provider data returned", (byte) 2);
+                    }
+                    c43Var2.r(obj);
+                    return;
                 }
-                return true;
+                uy5.f("callback");
+                throw null;
         }
     }
 }

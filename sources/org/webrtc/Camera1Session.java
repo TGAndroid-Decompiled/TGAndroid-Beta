@@ -89,7 +89,7 @@ public class Camera1Session implements CameraSession {
         if (Thread.currentThread() == this.cameraThreadHandler.getLooper().getThread()) {
             return;
         }
-        dld.b("Wrong thread");
+        vce.b("Wrong thread");
     }
 
     public static void create(CameraSession.CreateSessionCallback createSessionCallback, CameraSession.Events events, boolean z, Context context, SurfaceTextureHelper surfaceTextureHelper, String str, int i, int i2, int i3) {
@@ -155,7 +155,7 @@ public class Camera1Session implements CameraSession {
     }
 
     public int getFrameOrientation() {
-        int b = w50.b(this.applicationContext);
+        int b = h50.b(this.applicationContext);
         Camera.CameraInfo cameraInfo = this.info;
         if (cameraInfo.facing == 0) {
             b = 360 - b;
@@ -178,7 +178,7 @@ public class Camera1Session implements CameraSession {
         if (this.info.facing != 1) {
             z = false;
         }
-        VideoFrame videoFrame2 = new VideoFrame(w50.a(textureBufferImpl, z, 0), getFrameOrientation(), videoFrame.getTimestampNs());
+        VideoFrame videoFrame2 = new VideoFrame(h50.a(textureBufferImpl, z, 0), getFrameOrientation(), videoFrame.getTimestampNs());
         this.events.onFrameCaptured(this, videoFrame2);
         videoFrame2.release();
     }
@@ -202,19 +202,19 @@ public class Camera1Session implements CameraSession {
 
             @Override
             public void onError(int i, Camera camera) {
-                String i2;
+                String j;
                 if (i == 100) {
-                    i2 = "Camera server died!";
+                    j = "Camera server died!";
                 } else {
-                    i2 = ayb.i(i, "Camera error: ");
+                    j = emb.j(i, "Camera error: ");
                 }
-                Logging.e("Camera1Session", i2);
+                Logging.e("Camera1Session", j);
                 Camera1Session.this.stopInternal();
                 Camera1Session camera1Session = Camera1Session.this;
                 if (i == 2) {
                     camera1Session.events.onCameraDisconnected(Camera1Session.this);
                 } else {
-                    camera1Session.events.onCameraError(Camera1Session.this, i2);
+                    camera1Session.events.onCameraError(Camera1Session.this, j);
                 }
             }
         });

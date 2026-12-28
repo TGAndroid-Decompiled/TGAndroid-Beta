@@ -1,31 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class i3d extends TLMethod {
-    public ArrayList<String> keys = new ArrayList<>();
-    public String lang_code;
-    public String lang_pack;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new b1c((byte) 4));
-    }
+public final class i3d extends g3d {
+    public String email;
+    public r5d sent_code;
 
     @Override
     public final String getName() {
-        return "langpack.getStrings";
+        return "account.emailVerifiedLogin";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.email = inputSerializedData.readString(z);
+        this.sent_code = r5d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-269862909);
-        outputSerializedData.writeString(this.lang_pack);
-        outputSerializedData.writeString(this.lang_code);
-        Vector.serializeString(outputSerializedData, this.keys);
+        outputSerializedData.writeInt32(-507835039);
+        outputSerializedData.writeString(this.email);
+        this.sent_code.serializeToStream(outputSerializedData);
     }
 }

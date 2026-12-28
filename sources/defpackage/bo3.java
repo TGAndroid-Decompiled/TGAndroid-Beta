@@ -1,56 +1,57 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.view.View;
-import java.util.ArrayList;
-public final class bo3 implements zo5, fo9 {
-    public final zp3 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class bo3 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final kg9 b;
+    public final xi3 c;
+    public final al3 d;
 
-    public bo3(zp3 zp3Var) {
-        this.a = zp3Var;
+    public bo3(al3 al3Var, kg9 kg9Var, xi3 xi3Var, byte b) {
+        this.a = b;
+        this.d = al3Var;
+        this.b = kg9Var;
+        this.c = xi3Var;
     }
 
     @Override
-    public final void a(ap5 ap5Var, long j) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(zs7.a(-j, 0L));
-        zp3 zp3Var = this.a;
-        tp3 tp3Var = zp3Var.H2;
-        if (zp3Var.G2) {
-            zp3Var.removeSelfFromStack();
-        }
-        tp3Var.s(zp3Var, arrayList, null, true, zp3Var.O2, zp3Var.P2, zp3Var.Q2, null);
-    }
-
-    @Override
-    public final boolean mo9d(float f, float f2, int i, View view) {
-        boolean z = view instanceof pc9;
-        zp3 zp3Var = this.a;
-        if (z) {
-            pc9 pc9Var = (pc9) view;
-            if (pc9Var.r0) {
-                zp3Var.q5(pc9Var.getDialogId(), view);
-                return true;
-            }
-        }
-        gp3 gp3Var = zp3Var.G0;
-        tda tdaVar = gp3Var.e0;
-        return zp3Var.L4(view, i, f, gp3Var.h0);
-    }
-
-    @Override
-    public final void g() {
-        Point point = an.q;
-        if (point.x > point.y) {
-            this.a.finishPreviewFragment();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        kg9 kg9Var = this.b;
+        al3 al3Var = this.d;
+        xi3 xi3Var = this.c;
+        switch (b) {
+            case 0:
+                animator.removeAllListeners();
+                xi3Var.setClipProgress(0.0f);
+                xi3Var.setElevation(0.0f);
+                al3Var.d(kg9Var);
+                al3Var.x.remove(kg9Var);
+                al3Var.A();
+                return;
+            default:
+                animator.removeAllListeners();
+                xi3Var.setClipProgress(0.0f);
+                xi3Var.setElevation(0.0f);
+                al3Var.d(kg9Var);
+                al3Var.x.remove(kg9Var);
+                al3Var.A();
+                return;
         }
     }
 
     @Override
-    public final void j(float f) {
-        Point point = an.q;
-        if (point.x > point.y) {
-            this.a.movePreviewFragment(f);
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        al3 al3Var = this.d;
+        switch (b) {
+            case 0:
+                al3Var.y();
+                return;
+            default:
+                al3Var.y();
+                return;
         }
     }
 }

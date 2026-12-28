@@ -1,22 +1,46 @@
 package defpackage;
-public final class k28 implements uv3, el2 {
-    public static final k28 a = new Object();
 
-    @Override
-    public final boolean a(Throwable th) {
-        return false;
+import android.view.View;
+import android.view.ViewTreeObserver;
+public final class k28 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public final View a;
+    public ViewTreeObserver b;
+    public final Runnable c;
+
+    public k28(View view, Runnable runnable) {
+        this.a = view;
+        this.b = view.getViewTreeObserver();
+        this.c = runnable;
     }
 
     @Override
-    public final z76 getParent() {
-        return null;
-    }
-
-    public final String toString() {
-        return "NonDisposableHandle";
+    public final boolean onPreDraw() {
+        boolean isAlive = this.b.isAlive();
+        View view = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
+        }
+        view.removeOnAttachStateChangeListener(this);
+        this.c.run();
+        return true;
     }
 
     @Override
-    public final void dispose() {
+    public final void onViewAttachedToWindow(View view) {
+        this.b = view.getViewTreeObserver();
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        boolean isAlive = this.b.isAlive();
+        View view2 = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view2.getViewTreeObserver().removeOnPreDrawListener(this);
+        }
+        view2.removeOnAttachStateChangeListener(this);
     }
 }

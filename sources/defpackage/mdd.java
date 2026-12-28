@@ -3,32 +3,27 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class mdd extends TLMethod {
-    public String number;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1042605427 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.open_urls = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (xnc) TLObject.TLdeserialize("payments.bankCardData", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class mdd extends ldd {
+    public ArrayList<TLRPC.Document> gifs;
+    public long hash;
 
     @Override
     public final String getName() {
-        return "payments.getBankCardData";
+        return "messages.savedGifs";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.gifs = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(779736953);
-        outputSerializedData.writeString(this.number);
+        outputSerializedData.writeInt32(-2069878259);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.gifs);
     }
 }

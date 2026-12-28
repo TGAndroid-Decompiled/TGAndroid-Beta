@@ -1,16 +1,65 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class q02 implements View.OnKeyListener {
-    public final ChatActivityEnterView a;
+public final class q02 extends ie0 {
+    public final byte e;
 
-    public q02(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public q02(byte b, Context context, boolean z) {
+        super(context, z);
+        this.e = b;
     }
 
     @Override
-    public final boolean onKey(android.view.View r5, int r6, android.view.KeyEvent r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q02.onKey(android.view.View, int, android.view.KeyEvent):boolean");
+    public final void invalidate() {
+        switch (this.e) {
+            case 1:
+                if (fp5.c) {
+                    fp5.b.add(this);
+                    return;
+                } else {
+                    super.invalidate();
+                    return;
+                }
+            default:
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        switch (this.e) {
+            case 0:
+                int i4 = this.a.n;
+                if (i4 == 0) {
+                    i3 = 0;
+                } else {
+                    i3 = mq1.i(i4, 1, 20, 24);
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(i3), 1073741824), i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.e) {
+            case 1:
+                if (fp5.c) {
+                    fp5.b.add(this);
+                    return;
+                } else {
+                    super.invalidate(i, i2, i3, i4);
+                    return;
+                }
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
+        }
     }
 }

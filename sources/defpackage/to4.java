@@ -1,6 +1,26 @@
 package defpackage;
+public final class to4 extends ur {
+    public static final to4 e;
 
-import java.util.List;
-public interface to4 {
-    Object a(List list);
+    static {
+        int[] iArr = new int[288];
+        int i = 0;
+        while (i < 144) {
+            iArr[i] = 8;
+            i++;
+        }
+        while (i < 256) {
+            iArr[i] = 9;
+            i++;
+        }
+        while (i < 280) {
+            iArr[i] = 7;
+            i++;
+        }
+        while (i < 288) {
+            iArr[i] = 8;
+            i++;
+        }
+        e = new ur(iArr);
+    }
 }

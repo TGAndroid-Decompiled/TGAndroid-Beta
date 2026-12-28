@@ -1,152 +1,120 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class e99 extends View {
-    public static final int r = 0;
-    public final RectF a;
-    public final TextPaint b;
-    public final Paint c;
-    public final ValueAnimator d;
-    public final float[] e;
-    public final ib8 f;
-    public boolean h;
-    public final ProfileActivity n;
+import java.io.Closeable;
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class e99 implements Closeable {
+    public static final Logger h = Logger.getLogger(e99.class.getName());
+    public final RandomAccessFile a;
+    public final int b;
+    public final int c;
+    public final b99 d;
+    public final b99 e;
+    public final byte[] f = new byte[16];
 
-    public e99(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.n = profileActivity;
-        this.a = new RectF();
-        this.e = new float[]{0.0f, 1.0f};
-        ib8 adapter = profileActivity.r0.getAdapter();
-        this.f = adapter;
-        setVisibility(8);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTypeface(Typeface.SANS_SERIF);
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(an.O(15.0f));
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setColor(637534208);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.d = ofFloat;
-        ofFloat.setInterpolator(d93.j);
-        ofFloat.addUpdateListener(new d79(this, (byte) 2));
-        ofFloat.addListener(new pp4((byte) 24, this, profileActivity.q1));
-        profileActivity.r0.b(new nm2(this, (byte) 1));
-        adapter.a.registerObserver(new n93(this, (byte) 2));
+    public e99(File file) {
+        if (!file.exists()) {
+            File file2 = new File(file.getPath() + ".tmp");
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
+            try {
+                randomAccessFile.setLength(4096L);
+                randomAccessFile.seek(0L);
+                byte[] bArr = new byte[16];
+                int[] iArr = {4096, 0, 0, 0};
+                int i = 0;
+                for (int i2 = 0; i2 < 4; i2++) {
+                    int i3 = iArr[i2];
+                    bArr[i] = (byte) (i3 >> 24);
+                    bArr[i + 1] = (byte) (i3 >> 16);
+                    bArr[i + 2] = (byte) (i3 >> 8);
+                    bArr[i + 3] = (byte) i3;
+                    i += 4;
+                }
+                randomAccessFile.write(bArr);
+                randomAccessFile.close();
+                if (!file2.renameTo(file)) {
+                    as3.d("Rename failed!");
+                    throw null;
+                }
+            } catch (Throwable th) {
+                randomAccessFile.close();
+                throw th;
+            }
+        }
+        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
+        this.a = randomAccessFile2;
+        randomAccessFile2.seek(0L);
+        byte[] bArr2 = this.f;
+        randomAccessFile2.readFully(bArr2);
+        int d = d(0, bArr2);
+        this.b = d;
+        if (d <= randomAccessFile2.length()) {
+            this.c = d(4, bArr2);
+            int d2 = d(8, bArr2);
+            int d3 = d(12, bArr2);
+            this.d = b(d2);
+            this.e = b(d3);
+            return;
+        }
+        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
     }
 
-    public final void a(boolean z) {
-        a aVar;
-        int i;
-        a aVar2;
-        ProfileActivity profileActivity = this.n;
-        if (z) {
-            c99 c99Var = profileActivity.Q;
-            c99Var.N = c99Var.P;
-            c99Var.O = c99Var.Q;
-            c99Var.R = 0.0f;
-            c99Var.S = 1;
-        }
-        profileActivity.Q.invalidate();
-        float measureText = this.b.measureText(((String) this.f.d(profileActivity.r0.getCurrentItem())).toString());
-        float measuredWidth = getMeasuredWidth() - an.M(54.0f);
-        RectF rectF = this.a;
-        rectF.right = measuredWidth;
-        rectF.left = measuredWidth - (an.O(16.0f) + measureText);
-        aVar = ((e) profileActivity).actionBar;
-        if (aVar != null) {
-            aVar2 = ((e) profileActivity).actionBar;
-            if (aVar2.getOccupyStatusBar()) {
-                i = an.m;
-                float M = an.M(15.0f) + i;
-                rectF.top = M;
-                rectF.bottom = M + an.M(26.0f);
-                setPivotX(rectF.centerX());
-                setPivotY(rectF.centerY());
-                invalidate();
-            }
-        }
-        i = 0;
-        float M2 = an.M(15.0f) + i;
-        rectF.top = M2;
-        rectF.bottom = M2 + an.M(26.0f);
-        setPivotX(rectF.centerX());
-        setPivotY(rectF.centerY());
-        invalidate();
+    public static int d(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
     }
 
-    public final void b(float f) {
-        boolean z;
-        ProfileActivity profileActivity = this.n;
-        if (profileActivity.t2 && profileActivity.r0.getRealCount() > 20) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z != this.h) {
-            this.h = z;
-            ValueAnimator valueAnimator = this.d;
-            valueAnimator.cancel();
-            float animatedFraction = valueAnimator.getAnimatedFraction();
-            float[] fArr = this.e;
-            float W1 = an.W1(animatedFraction, fArr);
-            float f2 = 0.0f;
-            if (f <= 0.0f) {
-                valueAnimator.setDuration(0L);
-            } else if (z) {
-                valueAnimator.setDuration(((1.0f - W1) * 250.0f) / f);
-            } else {
-                valueAnimator.setDuration((250.0f * W1) / f);
-            }
-            fArr[0] = W1;
-            if (z) {
-                f2 = 1.0f;
-            }
-            fArr[1] = f2;
-            valueAnimator.start();
+    public final synchronized void a(d99 d99Var) {
+        int i = this.d.b;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            b99 b = b(i);
+            d99Var.b(new c99(this, b), b.c);
+            i = e(b.b + 4 + b.c);
         }
     }
 
-    public final void c() {
-        o79 o79Var;
-        ProfileActivity profileActivity = this.n;
-        if (profileActivity.W0 != null && (o79Var = profileActivity.r0) != null && profileActivity.t2) {
-            int realPosition = o79Var.getRealPosition();
-            u4b u4bVar = profileActivity.W0;
-            if (realPosition == 0) {
-                u4bVar.u(33);
-                profileActivity.W0.S(36);
-                return;
-            }
-            u4bVar.S(33);
-            profileActivity.W0.u(36);
+    public final b99 b(int i) {
+        if (i == 0) {
+            return b99.d;
         }
+        RandomAccessFile randomAccessFile = this.a;
+        randomAccessFile.seek(i);
+        return new b99(i, randomAccessFile.readInt(), (byte) 0);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float O = an.O(12.0f);
-        Paint paint = this.c;
-        RectF rectF = this.a;
-        canvas.drawRoundRect(rectF, O, O, paint);
-        canvas.drawText(((String) this.f.d(this.n.r0.getCurrentItem())).toString(), rectF.centerX(), an.O(18.5f) + rectF.top, this.b);
+    public final synchronized void close() {
+        this.a.close();
     }
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        a(false);
+    public final int e(int i) {
+        int i2 = this.b;
+        if (i < i2) {
+            return i;
+        }
+        return (i + 16) - i2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(e99.class.getSimpleName());
+        sb.append("[fileLength=");
+        sb.append(this.b);
+        sb.append(", size=");
+        sb.append(this.c);
+        sb.append(", first=");
+        sb.append(this.d);
+        sb.append(", last=");
+        sb.append(this.e);
+        sb.append(", element lengths=[");
+        try {
+            a(new e51(sb, (byte) 13));
+        } catch (IOException e) {
+            h.log(Level.WARNING, "read error", (Throwable) e);
+        }
+        sb.append("]]");
+        return sb.toString();
     }
 }

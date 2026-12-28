@@ -1,197 +1,115 @@
 package defpackage;
 
-import android.graphics.Path;
-import java.util.Arrays;
-public final class f6a {
-    final Path a = new Path();
-    public final float[] b = new float[1024];
-    public final float[] c = new float[1024];
-    public final float[] d = new float[1024];
-    public final float[] e = new float[4];
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public boolean j;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SecretMediaViewer;
+public final class f6a extends FrameLayout {
+    public static final int H = 0;
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public final zne d;
+    public boolean e;
+    public long f;
+    public long h;
+    public final pa9 n;
+    public final TextPaint r;
+    public StaticLayout s;
+    public float w;
+    public float x;
+    public final SecretMediaViewer y;
 
-    public final void a(float[] fArr, float f, float f2, float f3, float f4) {
-        boolean z;
-        float[] fArr2;
-        float f5;
-        float min;
-        float f6;
-        float[] fArr3;
-        int i;
-        float f7;
-        float f8;
-        float f9;
-        boolean z2 = this.j;
-        float[] fArr4 = this.e;
-        if (z2 && this.f == f && this.g == f2 && this.h == f3 && this.i == f4 && Arrays.equals(fArr4, fArr)) {
-            return;
-        }
-        float f10 = f3 / 2.0f;
-        float f11 = f + f10;
-        float f12 = f10 + f2;
-        float f13 = 0.0f;
-        int i2 = (f4 > 0.0f ? 1 : (f4 == 0.0f ? 0 : -1));
-        float[] fArr5 = this.b;
-        if (i2 > 0 && f3 > f4 * 2.0f) {
-            float[] fArr6 = this.c;
-            b7a.a(f11, f12, f3, fArr, fArr6);
-            int length = fArr6.length / 2;
-            int i3 = 0;
-            z = true;
-            while (true) {
-                fArr2 = this.d;
-                if (i3 >= length) {
-                    break;
-                }
-                int i4 = i3 + 1;
-                int i5 = (i4 % length) << 1;
-                int i6 = (((i3 + length) - 1) % length) << 1;
-                float f14 = -(fArr6[i5 + 1] - fArr6[i6 + 1]);
-                float f15 = f13;
-                float f16 = fArr6[i5] - fArr6[i6];
-                float hypot = (float) Math.hypot(f14, f16);
-                if (hypot > f15) {
-                    f9 = f14 / hypot;
-                    f16 /= hypot;
+    public f6a(SecretMediaViewer secretMediaViewer, Activity activity) {
+        super(activity);
+        this.y = secretMediaViewer;
+        this.c = new RectF();
+        this.d = new zne();
+        this.r = new TextPaint(1);
+        setWillNotDraw(false);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeWidth(nm.M(1.5f));
+        paint.setColor(-1644826);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = new Paint(1);
+        this.a = paint2;
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setColor(-1644826);
+        paint2.setStrokeWidth(nm.M(2.0f));
+        new Paint(1).setColor(2130706432);
+        pa9 pa9Var = new pa9(2131624021, nm.M(16.0f), nm.M(16.0f));
+        this.n = pa9Var;
+        pa9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        pa9Var.N(this);
+        pa9Var.start();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        SecretMediaViewer secretMediaViewer;
+        float max;
+        xa7 xa7Var = this.y.j0;
+        if (xa7Var != null) {
+            TLRPC.Message message = xa7Var.k;
+            if (message.destroyTime != 0 || message.ttl == Integer.MAX_VALUE) {
+                if (this.f == 0) {
+                    max = 1.0f;
                 } else {
-                    f9 = f14;
+                    max = ((float) Math.max(0L, this.f - (System.currentTimeMillis() + (ConnectionsManager.getInstance(secretMediaViewer.a).getTimeDifference() * 1000)))) / (((float) this.h) * 1000.0f);
                 }
-                int i7 = i3 << 1;
-                float f17 = fArr6[i7];
-                int i8 = i7 + 1;
-                if (kl4.z(f12, fArr6[i8], f16, (f11 - f17) * f9) < f15) {
-                    f9 = -f9;
-                    f16 = -f16;
-                }
-                fArr2[i7] = (f9 * f4) + f17;
-                fArr2[i8] = (f16 * f4) + fArr6[i8];
-                i3 = i4;
-                f13 = f15;
-            }
-            float f18 = f13;
-            int i9 = 0;
-            while (i9 < length) {
-                int i10 = i9 << 1;
-                float f19 = fArr6[i10] - f11;
-                int i11 = i10 + 1;
-                float f20 = fArr6[i11] - f12;
-                int i12 = i9;
-                int i13 = length;
-                float hypot2 = (float) Math.hypot(f19, f20);
-                if (hypot2 <= f4) {
-                    fArr5[i10] = f11;
-                    fArr5[i11] = f12;
-                    fArr3 = fArr6;
+                boolean z = this.e;
+                Paint paint = this.b;
+                Paint paint2 = this.a;
+                RectF rectF = this.c;
+                if (z) {
+                    canvas.save();
+                    g59.m(this.x, 2.0f, rectF.centerY(), rectF.centerX() - (this.w / 2.0f), canvas);
+                    this.s.draw(canvas);
+                    canvas.restore();
+                    canvas.drawArc(rectF, 90.0f, 180.0f, false, paint2);
+                    float f = 19.285715f;
+                    for (int i = 0; i < 5; i++) {
+                        canvas.drawArc(rectF, f + 270.0f, 12.857143f, false, paint2);
+                        f += 32.14286f;
+                    }
+                    this.d.a(0.0f, 1.0f, canvas, paint, rectF);
                 } else {
-                    float f21 = f19 / hypot2;
-                    float f22 = f20 / hypot2;
-                    int i14 = -64;
-                    float f23 = Float.MAX_VALUE;
-                    while (true) {
-                        f5 = 1.0f;
-                        if (i14 >= 64) {
-                            break;
-                        }
-                        int i15 = (((i12 + i14) % i13) + i13) % i13;
-                        int i16 = i15 << 1;
-                        float f24 = fArr2[i16];
-                        float f25 = f24 - f11;
-                        float f26 = fArr2[i16 + 1];
-                        float f27 = f26 - f12;
-                        int i17 = ((i15 + 1) % i13) << 1;
-                        int i18 = i14;
-                        float f28 = fArr2[i17] - f24;
-                        float f29 = fArr2[i17 + 1] - f26;
-                        int i19 = i11;
-                        float f30 = (f21 * f29) - (f22 * f28);
-                        if (Math.abs(f30) < 1.0E-9f) {
-                            f8 = f22;
-                        } else {
-                            f8 = f22;
-                            float c = w50.c(f27, f28, f25 * f29, f30);
-                            float c2 = w50.c(f27, f21, f25 * f8, f30);
-                            if (c > f18 && c2 >= f18 && c2 <= 1.0f && c < f23) {
-                                f23 = c;
-                            }
-                        }
-                        i14 = i18 + 1;
-                        f22 = f8;
-                        i11 = i19;
-                    }
-                    int i20 = i11;
-                    float f31 = f22;
-                    if (f23 == Float.MAX_VALUE) {
-                        min = hypot2 - f4;
-                    } else {
-                        min = Math.min(f23, hypot2 - (0.5f * f4));
-                    }
-                    int i21 = 0;
-                    while (i21 < 4 && min > f18) {
-                        float f32 = (f21 * min) + f11;
-                        float f33 = (f31 * min) + f12;
-                        int length2 = fArr6.length / 2;
-                        f6 = min;
-                        fArr3 = fArr6;
-                        float f34 = Float.MAX_VALUE;
-                        int i22 = -64;
-                        while (i22 < 64) {
-                            int i23 = (((i12 + i22) % length2) + length2) % length2;
-                            int i24 = i23 << 1;
-                            float f35 = fArr3[i24];
-                            float f36 = fArr3[i24 + 1];
-                            int i25 = ((i23 + 1) % length2) << 1;
-                            float f37 = fArr3[i25] - f35;
-                            float f38 = fArr3[i25 + 1] - f36;
-                            float f39 = (f38 * f38) + (f37 * f37);
-                            if (f39 > f18) {
-                                float f40 = (((f33 - f36) * f38) + ((f32 - f35) * f37)) / f39;
-                                i = i22;
-                                f7 = Math.max(f18, Math.min(f5, f40));
-                            } else {
-                                i = i22;
-                                f7 = 0.0f;
-                            }
-                            float f41 = f32 - ((f37 * f7) + f35);
-                            float f42 = f33 - ((f38 * f7) + f36);
-                            f34 = Math.min(f34, (f42 * f42) + (f41 * f41));
-                            i22 = i + 1;
-                            f18 = 0.0f;
-                            f5 = 1.0f;
-                        }
-                        float sqrt = (float) Math.sqrt(f34);
-                        if (sqrt >= 0.99f * f4) {
-                            break;
-                        }
-                        min = Math.max(0.0f, f6 - (f4 - sqrt));
-                        i21++;
-                        fArr6 = fArr3;
-                        f18 = 0.0f;
-                        f5 = 1.0f;
-                    }
-                    f6 = min;
-                    fArr3 = fArr6;
-                    fArr5[i10] = (f21 * f6) + f11;
-                    fArr5[i20] = (f31 * f6) + f12;
+                    float centerX = rectF.centerX();
+                    float centerY = rectF.centerY() - nm.M(1.0f);
+                    float M = nm.M(8.0f);
+                    pa9 pa9Var = this.n;
+                    pa9Var.setBounds((int) (centerX - M), (int) (centerY - M), (int) (centerX + M), (int) (centerY + M));
+                    pa9Var.draw(canvas);
+                    float f2 = max * (-360.0f);
+                    canvas.drawArc(rectF, -90.0f, f2, false, paint2);
+                    this.d.a(f2, 1.0f, canvas, paint, rectF);
                 }
-                i9 = i12 + 1;
-                length = i13;
-                fArr6 = fArr3;
-                f18 = 0.0f;
+                invalidate();
             }
-        } else {
-            z = true;
-            b7a.a(f11, f12, Math.max(0.0f, f3 - (f4 * 2.0f)), fArr, fArr5);
         }
-        g6a.g(fArr5, this.a);
-        System.arraycopy(fArr, 0, fArr4, 0, fArr4.length);
-        this.f = f;
-        this.g = f2;
-        this.h = f3;
-        this.i = f4;
-        this.j = z;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float measuredWidth = getMeasuredWidth() - nm.M(35.0f);
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        float O = nm.O(10.5f);
+        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
+        setPivotX(measuredWidth);
+        setPivotY(measuredHeight);
     }
 }

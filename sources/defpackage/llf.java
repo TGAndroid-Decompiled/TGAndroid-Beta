@@ -1,83 +1,23 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class llf extends jee implements ListIterator {
-    public final int b;
-    public int c;
-    public final bmf d;
+import android.media.VolumeProvider;
+public final class llf extends VolumeProvider {
+    public final h24 a;
 
-    public llf(bmf bmfVar, int i) {
-        super((byte) 7);
-        int size = bmfVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = bmfVar;
-            return;
-        }
-        bv3.d(lgh.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public llf(h24 h24Var, int i, int i2, int i3, String str) {
+        super(i, i2, i3, str);
+        this.a = h24Var;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void onAdjustVolume(int i) {
+        h24 h24Var = this.a;
+        ((m75) ((bl2) h24Var.f).d).a.post(new k75(h24Var, i, (byte) 1));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ye5.p();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ye5.p();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void onSetVolumeTo(int i) {
+        h24 h24Var = this.a;
+        ((m75) ((bl2) h24Var.f).d).a.post(new k75(h24Var, i, (byte) 0));
     }
 }

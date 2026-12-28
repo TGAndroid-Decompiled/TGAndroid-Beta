@@ -1,16 +1,30 @@
 package defpackage;
-public final class jj3 implements k95, dke {
-    public final byte a;
-    public final ike b;
 
-    public jj3(ike ikeVar, byte b) {
-        this.a = b;
-        this.b = ikeVar;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class jj3 extends FrameLayout {
+    public e a;
+    public FrameLayout b;
+    public FrameLayout c;
+    public kf9 d;
+    public sc8 e;
+    public int f;
+    public final kj3 h;
+
+    public jj3(kj3 kj3Var, Context context) {
+        super(context);
+        this.h = kj3Var;
     }
 
     @Override
-    public final void c(ake akeVar) {
-        byte b = this.a;
-        this.b.c(akeVar);
+    public final void setTranslationX(float f) {
+        jj3 jj3Var;
+        super.setTranslationX(f);
+        kj3 kj3Var = this.h;
+        jj3[] jj3VarArr = kj3Var.f;
+        if (kj3Var.n && (jj3Var = jj3VarArr[0]) == this) {
+            kj3Var.e.j(Math.abs(jj3Var.getTranslationX()) / jj3VarArr[0].getMeasuredWidth(), jj3VarArr[1].f);
+        }
     }
 }

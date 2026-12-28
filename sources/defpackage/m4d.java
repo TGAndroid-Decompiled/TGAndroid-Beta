@@ -1,28 +1,22 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class m4d extends TLMethod {
-    public TLRPC.InputUser admin_id;
-    public TLRPC.InputPeer peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.deleteRevokedExportedChatInvites";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1452833749);
-        this.peer.serializeToStream(outputSerializedData);
-        this.admin_id.serializeToStream(outputSerializedData);
+public abstract class m4d extends TLObject {
+    public static m4d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1707242387) {
+            if (i != -199313886) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.themes = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (m4d) TLObject.TLdeserialize("account.Themes", tLObject, inputSerializedData, i, z);
     }
 }

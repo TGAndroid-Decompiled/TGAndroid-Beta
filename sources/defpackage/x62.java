@@ -1,101 +1,130 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-public final class x62 implements ViewTreeObserver.OnPreDrawListener {
+import android.animation.ObjectAnimator;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class x62 extends ag9 {
     public final byte a;
-    public final vh7 b;
-    public final boolean c;
-    public final ViewGroup d;
-    public final no9 e;
+    public boolean b;
+    public final Object c;
 
-    public x62(no9 no9Var, ViewGroup viewGroup, vh7 vh7Var, boolean z, byte b) {
-        this.a = b;
-        this.e = no9Var;
-        this.d = viewGroup;
-        this.b = vh7Var;
-        this.c = z;
+    public x62(xnf xnfVar) {
+        this.a = (byte) 1;
+        this.c = xnfVar;
+        this.b = false;
     }
 
     @Override
-    public final boolean onPreDraw() {
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b;
+        byte b2 = this.a;
+        boolean z = false;
+        Object obj = this.c;
+        switch (b2) {
+            case 0:
+                if (i == 0) {
+                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                    td5 td5Var = chatAttachAlertPhotoLayout.d1;
+                    if (td5Var == null || (td5Var.e == 0 && (b = td5Var.d.e) != 1 && b != 2)) {
+                        chatAttachAlertPhotoLayout.T0();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                if (i == 0 && this.b) {
+                    this.b = false;
+                    ((xnf) obj).g();
+                    return;
+                }
+                return;
+            default:
+                xhb xhbVar = (xhb) obj;
+                kf9 kf9Var = xhbVar.f;
+                if (i == 1) {
+                    cib cibVar = xhbVar.d0;
+                    int i2 = cib.W1;
+                    if (cibVar.d && xhbVar.y != null) {
+                        cibVar.B0();
+                    }
+                }
+                if (i == 0) {
+                    xhbVar.W = !kf9Var.canScrollVertically(-1);
+                    kf9Var.canScrollVertically(1);
+                } else {
+                    z = true;
+                }
+                xhbVar.Q = z;
+                return;
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        no9 no9Var = this.e;
-        ViewGroup viewGroup = this.d;
-        vh7 vh7Var = this.b;
-        boolean z = this.c;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                rxa rxaVar = (rxa) viewGroup;
-                rxaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                y62 y62Var = (y62) no9Var;
-                gp4 gp4Var = y62Var.L;
-                z62 z62Var = y62Var.b0;
-                if (z62Var.d.k2.M()) {
-                    int i1 = vh7Var.i1();
-                    gp4Var.a = vh7.E0(vh7Var.k);
-                    gp4Var.b = i1;
-                    rxaVar.b(z62Var.l0.containsKey(gp4Var), z);
-                } else {
-                    rxaVar.b(false, z);
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                v22 v22Var = chatAttachAlertPhotoLayout.d;
+                q62 q62Var = chatAttachAlertPhotoLayout.T;
+                if (q62Var.getChildCount() > 0 && !chatAttachAlertPhotoLayout.C0()) {
+                    v22Var.q1(chatAttachAlertPhotoLayout, i2);
+                    float f = 0.0f;
+                    if (chatAttachAlertPhotoLayout.V.b() > 30) {
+                        boolean z = this.b;
+                        boolean z2 = v22Var.V0;
+                        if (z != z2) {
+                            this.b = z2;
+                            if (z2) {
+                                f = 1.0f;
+                            }
+                            chatAttachAlertPhotoLayout.g0(f);
+                        }
+                    } else {
+                        ObjectAnimator objectAnimator = chatAttachAlertPhotoLayout.J1;
+                        if (objectAnimator != null) {
+                            objectAnimator.cancel();
+                        }
+                        q62Var.getFastScroll().setAlpha(0.0f);
+                    }
+                    if (i2 != 0) {
+                        chatAttachAlertPhotoLayout.m0();
+                        return;
+                    }
+                    return;
                 }
-                return true;
+                return;
             case 1:
-                vl3 vl3Var = (vl3) viewGroup;
-                vl3Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                op4 op4Var = ((hp4) no9Var).c;
-                if (op4Var.s0.z()) {
-                    gp4 gp4Var2 = op4Var.W;
-                    int i12 = vh7Var.i1();
-                    gp4Var2.a = vh7.E0(vh7Var.k);
-                    gp4Var2.b = i12;
-                    vl3Var.a0(op4Var.s0.b(op4Var.W), z);
-                } else {
-                    vl3Var.a0(false, z);
+                if (i != 0 || i2 != 0) {
+                    this.b = true;
+                    return;
                 }
-                return true;
-            case 2:
-                rxa rxaVar2 = (rxa) viewGroup;
-                rxaVar2.getViewTreeObserver().removeOnPreDrawListener(this);
-                op4 op4Var2 = ((jp4) no9Var).w;
-                if (op4Var2.s0.z()) {
-                    gp4 gp4Var3 = op4Var2.W;
-                    int i13 = vh7Var.i1();
-                    gp4Var3.a = vh7.E0(vh7Var.k);
-                    gp4Var3.b = i13;
-                    rxaVar2.b(op4Var2.s0.b(op4Var2.W), z);
-                } else {
-                    rxaVar2.b(false, z);
-                }
-                return true;
-            case 3:
-                nxa nxaVar = (nxa) viewGroup;
-                nxaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                op4 op4Var3 = ((jp4) no9Var).w;
-                if (op4Var3.s0.z()) {
-                    gp4 gp4Var4 = op4Var3.W;
-                    int i14 = vh7Var.i1();
-                    gp4Var4.a = vh7.E0(vh7Var.k);
-                    gp4Var4.b = i14;
-                    nxaVar.e(op4Var3.s0.b(op4Var3.W), z);
-                } else {
-                    nxaVar.e(false, z);
-                }
-                return true;
+                return;
             default:
-                uxa uxaVar = (uxa) viewGroup;
-                uxaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                op4 op4Var4 = ((lp4) no9Var).w;
-                if (op4Var4.s0.z()) {
-                    gp4 gp4Var5 = op4Var4.W;
-                    int i15 = vh7Var.i1();
-                    gp4Var5.a = vh7.E0(vh7Var.k);
-                    gp4Var5.b = i15;
-                    uxaVar.f(op4Var4.s0.b(op4Var4.W), z);
-                } else {
-                    uxaVar.f(false, z);
+                xhb xhbVar = (xhb) obj;
+                cib cibVar = xhbVar.d0;
+                kf9 kf9Var = xhbVar.f;
+                boolean canScrollVertically = kf9Var.canScrollVertically(1);
+                if (canScrollVertically != this.b) {
+                    xhbVar.r.invalidate();
+                    this.b = canScrollVertically;
                 }
-                return true;
+                xhbVar.e.invalidate();
+                int i3 = cib.W1;
+                cibVar.b.invalidate();
+                if (xhbVar.a == 6 && kf9Var.getChildCount() > 0 && RecyclerView.U(kf9Var.getChildAt(0)) >= gj7.w1(cibVar.a).S1().L.size()) {
+                    gj7.w1(cibVar.a).S1().R();
+                    return;
+                }
+                return;
         }
+    }
+
+    public x62(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.c = frameLayout;
     }
 }

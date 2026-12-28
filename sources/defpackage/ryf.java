@@ -1,23 +1,25 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 public abstract class ryf {
-    public static final tzf a = new Object();
-    public static final uzf b = new Object();
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new z40((byte) 11));
+    public static File b;
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) qbg.l(j, obj);
-        if (list instanceof myf) {
-            unmodifiableList = ((myf) list).j();
-        } else if (tzf.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[16384];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read != -1) {
+                byteArrayOutputStream.write(bArr, 0, read);
+            } else {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
+            }
         }
-        qbg.d(j, obj, unmodifiableList);
     }
-
-    public abstract void b(uuf uufVar, uuf uufVar2, long j);
 }

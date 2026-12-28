@@ -1,4 +1,4 @@
 package defpackage;
-public interface nbg {
-    Object zza();
+public abstract class nbg extends n1g implements wbg {
+    public static final int b = 0;
 }

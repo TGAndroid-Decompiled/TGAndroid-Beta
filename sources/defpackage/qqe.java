@@ -1,20 +1,15 @@
 package defpackage;
-
-import org.webrtc.RendererCommon;
-public final class qqe implements RendererCommon.RendererEvents {
-    public final yqe a;
-
-    public qqe(yqe yqeVar) {
-        this.a = yqeVar;
+public enum qqe extends vre {
+    public qqe() {
+        super("BogusComment", 42);
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        an.h3(new g8e(this, (byte) 27));
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        an.h3(new wbb((byte) 12));
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        xl1Var.q();
+        voe voeVar = new voe();
+        voeVar.e.append(xl1Var.f('>'));
+        fpeVar.g(voeVar);
+        fpeVar.a(vre.a);
     }
 }

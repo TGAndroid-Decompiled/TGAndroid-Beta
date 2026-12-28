@@ -1,28 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class ryc extends TLMethod {
-    public ArrayList<TLRPC.InputChannel> id = new ArrayList<>();
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return glc.a(inputSerializedData, i, z);
-    }
+public final class ryc extends zsc {
+    public TLRPC.EmojiStatus emoji_status;
+    public long user_id;
 
     @Override
     public final String getName() {
-        return "channels.getChannels";
+        return "updateUserEmojiStatus";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.emoji_status = TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(176122811);
-        Vector.serialize(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(674706841);
+        outputSerializedData.writeInt64(this.user_id);
+        this.emoji_status.serializeToStream(outputSerializedData);
     }
 }

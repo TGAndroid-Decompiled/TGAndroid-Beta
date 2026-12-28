@@ -1,13 +1,17 @@
 package defpackage;
+public final class sdh implements mz7 {
+    public static final sdh a = new Object();
 
-import sun.misc.Unsafe;
-public abstract class sdh {
-    public static boolean a(Unsafe unsafe, zvf zvfVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(zvfVar, j, obj, obj2)) {
-            if (unsafe.getObject(zvfVar, j) != obj && unsafe.getObject(zvfVar, j) != obj) {
-                return false;
-            }
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return true;
+        throw new ClassCastException();
     }
 }

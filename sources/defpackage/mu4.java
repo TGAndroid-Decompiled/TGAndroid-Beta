@@ -1,437 +1,201 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.app.Activity;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.SurfaceTexture;
-import android.os.Build;
-import android.provider.Settings;
-import android.view.ScaleGestureDetector;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.ImageView;
-import org.telegram.messenger.a;
-public final class mu4 {
-    public static final f5b X = new f5b(new ar4((byte) 12), new ar4((byte) 13));
-    public static final f5b Y = new f5b(new ar4((byte) 14), new ar4((byte) 15));
-    public boolean A;
-    public int B;
-    public int C;
-    public float F;
-    public float G;
-    public z8b H;
-    public z8b I;
-    public dha K;
-    public boolean L;
-    public float M;
-    public float N;
-    public boolean O;
-    public boolean P;
-    public boolean Q;
-    public AnimatorSet R;
-    public boolean S;
-    public final hv8 a;
-    public final ev8 b;
-    public final Activity c;
-    public final boolean d;
-    public final boolean e;
-    public WindowManager f;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public lu4 k;
-    public eu4 l;
-    public iv8 m;
-    public View n;
-    public ImageView o;
-    public eu4 p;
-    public ImageView q;
-    public dd r;
-    public ku4 s;
-    public ScaleGestureDetector t;
-    public bl3 u;
-    public boolean v;
-    public boolean w;
-    public View x;
-    public boolean y;
-    public ValueAnimator z;
-    public final WindowManager.LayoutParams g = new WindowManager.LayoutParams();
-    public float D = 1.0f;
-    public float E = 1.4f;
-    public final yje J = new yje(false);
-    public final float[] T = new float[2];
-    public final cu4 U = new cu4(this, (byte) 2);
-    public final fu4 V = new fu4(this, (byte) 0);
-    public final fu4 W = new fu4(this, (byte) 1);
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.Components.FragmentContextView;
+public final class mu4 extends sa9 {
+    public boolean r;
+    public boolean s;
+    public final lu4 w;
+    public final lu4 x;
+    public final FragmentContextView y;
 
-    public mu4(hv8 hv8Var, Activity activity) {
-        boolean z;
-        boolean z2 = false;
-        this.a = hv8Var;
-        ev8 ev8Var = hv8Var.a;
-        this.b = ev8Var;
-        this.c = activity;
-        if (ev8Var.N() == 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
-        if (z && ev8Var.y0()) {
-            z2 = true;
-        }
-        this.e = z2;
-    }
+    public mu4(FragmentContextView fragmentContextView, Context context) {
+        super(context);
+        this.y = fragmentContextView;
+        this.w = new Runnable(this) {
+            public final mu4 b;
 
-    public static float e(float f, float f2) {
-        return x0h.a(f, n(), (an.q.y - f2) - n());
-    }
-
-    public static int j(float f) {
-        float f2;
-        Point point = an.q;
-        float min = Math.min(point.x, point.y);
-        if (f >= 1.0f) {
-            f2 = 0.35f;
-        } else {
-            f2 = 0.6f;
-        }
-        return (int) (min * f2);
-    }
-
-    public static void k(RectF rectF, int i, int i2) {
-        float f;
-        float n;
-        float n2;
-        if (i > 0 && i2 > 0) {
-            f = i2 / i;
-        } else {
-            f = 0.5625f;
-        }
-        SharedPreferences sharedPreferences = ju4.c(false).a;
-        float f2 = sharedPreferences.getFloat("scale_factor", 1.0f);
-        float j = j(f) * f2;
-        float j2 = ((int) (j(f) * f)) * f2;
-        float f3 = sharedPreferences.getFloat("x", -1.0f);
-        float f4 = sharedPreferences.getFloat("y", -1.0f);
-        if (f3 != -1.0f) {
-            n = p(f3, j);
-        } else {
-            n = (an.q.x - j) - n();
-        }
-        if (f4 != -1.0f) {
-            n2 = e(f4, j2);
-        } else {
-            n2 = n();
-        }
-        float f5 = n2 + an.m;
-        rectF.set(n, f5, j + n, j2 + f5);
-    }
-
-    public static float n() {
-        return an.M(16.0f);
-    }
-
-    public static float p(float f, float f2) {
-        float f3 = (f2 / 2.0f) + f;
-        int i = an.q.x;
-        if (f3 >= i / 2.0f) {
-            return (i - f2) - n();
-        }
-        return n();
-    }
-
-    public final void a() {
-        boolean z;
-        Context context;
-        int i;
-        if (this.i) {
-            return;
-        }
-        if (!this.d && this.b.y() && Settings.canDrawOverlays(this.c)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h = z;
-        if (z) {
-            context = a.b;
-        } else {
-            context = this.c;
-        }
-        this.f = (WindowManager) context.getSystemService("window");
-        WindowManager.LayoutParams layoutParams = this.g;
-        layoutParams.token = null;
-        layoutParams.gravity = 51;
-        layoutParams.format = -3;
-        if (this.h) {
-            if (Build.VERSION.SDK_INT >= 26) {
-                i = 2038;
-            } else {
-                i = 2002;
+            {
+                this.b = this;
             }
-            layoutParams.type = i;
-        } else {
-            layoutParams.type = 2;
-        }
-        boolean t = this.b.t();
-        this.j = t;
-        WindowManager.LayoutParams layoutParams2 = this.g;
-        layoutParams2.flags = 520;
-        if (t) {
-            layoutParams2.flags = 8712;
-        }
-        layoutParams2.dimAmount = 0.0f;
-        layoutParams2.width = this.B;
-        layoutParams2.height = this.C;
-        layoutParams2.x = (int) this.F;
-        layoutParams2.y = (int) this.G;
-        try {
-            an.x3(this.f, this.k, layoutParams2);
-            this.f.addView(this.k, this.g);
-            this.i = true;
-            rh3.e("floating window added, overlay=" + this.h);
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
+
+            @Override
+            public final void run() {
+                int i;
+                byte b = r2;
+                mu4 mu4Var = this.b;
+                switch (b) {
+                    case 0:
+                        FragmentContextView fragmentContextView2 = mu4Var.y;
+                        if (VoIPService.getSharedInstance() != null) {
+                            VoIPService.getSharedInstance().setMicMute(false, true, false);
+                            pa9 pa9Var = fragmentContextView2.H;
+                            if (fragmentContextView2.S) {
+                                i = 15;
+                            } else {
+                                i = 29;
+                            }
+                            if (pa9Var.L(i)) {
+                                boolean z = fragmentContextView2.S;
+                                pa9 pa9Var2 = fragmentContextView2.H;
+                                if (z) {
+                                    pa9Var2.I(0);
+                                } else {
+                                    pa9Var2.I(14);
+                                }
+                            }
+                            fragmentContextView2.y.d();
+                            aje.E0().c(true);
+                            fragmentContextView2.a.h(true);
+                            return;
+                        }
+                        return;
+                    default:
+                        FragmentContextView fragmentContextView3 = mu4Var.y;
+                        if (mu4Var.r && VoIPService.getSharedInstance() != null) {
+                            mu4Var.r = false;
+                            mu4Var.s = true;
+                            fragmentContextView3.S = false;
+                            nm.i3(mu4Var.w, 90L);
+                            try {
+                                fragmentContextView3.y.performHapticFeedback(3, 2);
+                                return;
+                            } catch (Exception unused) {
+                                return;
+                            }
+                        }
+                        return;
+                }
+            }
+        };
+        this.x = new Runnable(this) {
+            public final mu4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                int i;
+                byte b = r2;
+                mu4 mu4Var = this.b;
+                switch (b) {
+                    case 0:
+                        FragmentContextView fragmentContextView2 = mu4Var.y;
+                        if (VoIPService.getSharedInstance() != null) {
+                            VoIPService.getSharedInstance().setMicMute(false, true, false);
+                            pa9 pa9Var = fragmentContextView2.H;
+                            if (fragmentContextView2.S) {
+                                i = 15;
+                            } else {
+                                i = 29;
+                            }
+                            if (pa9Var.L(i)) {
+                                boolean z = fragmentContextView2.S;
+                                pa9 pa9Var2 = fragmentContextView2.H;
+                                if (z) {
+                                    pa9Var2.I(0);
+                                } else {
+                                    pa9Var2.I(14);
+                                }
+                            }
+                            fragmentContextView2.y.d();
+                            aje.E0().c(true);
+                            fragmentContextView2.a.h(true);
+                            return;
+                        }
+                        return;
+                    default:
+                        FragmentContextView fragmentContextView3 = mu4Var.y;
+                        if (mu4Var.r && VoIPService.getSharedInstance() != null) {
+                            mu4Var.r = false;
+                            mu4Var.s = true;
+                            fragmentContextView3.S = false;
+                            nm.i3(mu4Var.w, 90L);
+                            try {
+                                fragmentContextView3.y.performHapticFeedback(3, 2);
+                                return;
+                            } catch (Exception unused) {
+                                return;
+                            }
+                        }
+                        return;
+                }
+            }
+        };
     }
 
-    public final boolean b() {
-        if (!this.O && !this.L && !this.v && !this.t.isInProgress() && this.S) {
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        int i;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        if (this.y.S) {
+            i = 2131742675;
+        } else {
+            i = 2131742738;
+        }
+        accessibilityNodeInfo.setText(ki6.M0(i, null));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        FragmentContextView fragmentContextView = this.y;
+        int i = fragmentContextView.a0;
+        if (i != 3 && i != 1) {
+            return super.onTouchEvent(motionEvent);
+        }
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        lu4 lu4Var = this.w;
+        lu4 lu4Var2 = this.x;
+        if (sharedInstance == null) {
+            nm.r(lu4Var2);
+            nm.r(lu4Var);
+            this.r = false;
+            this.s = false;
             return true;
         }
-        return false;
-    }
-
-    public final boolean c() {
-        ev8 ev8Var = this.b;
-        if (!ev8Var.F0()) {
-            return false;
-        }
-        long j = ev8Var.j();
-        long duration = ev8Var.getDuration();
-        if (j == -9223372036854775807L || duration < 15000) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void d() {
-        ValueAnimator valueAnimator = this.z;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (this.A) {
-            an.r(this.W);
-            this.A = false;
-        }
-        an.r(this.V);
-        an.r(this.U);
-        ku4 ku4Var = this.s;
-        if (ku4Var != null) {
-            ku4Var.removeCallbacks(ku4Var.c);
-        }
-        this.S = false;
-        this.v = false;
-        this.x = null;
-        this.b.P();
-    }
-
-    public final void f(vp8 vp8Var) {
-        m();
-        iv8 iv8Var = this.m;
-        this.m = null;
-        if (iv8Var != null) {
-            an.F2(iv8Var);
-        }
-        View view = this.n;
-        if (view != null) {
-            an.F2(view);
-            this.n = null;
-        }
-        vp8Var.run();
-        if (iv8Var != null) {
-            SurfaceTexture surfaceTexture = iv8Var.a;
-            iv8Var.a = null;
-            if (surfaceTexture != null) {
-                surfaceTexture.release();
-            }
-        }
-    }
-
-    public final void g(RectF rectF) {
-        lu4 lu4Var = this.k;
-        if (lu4Var != null && lu4Var.isAttachedToWindow()) {
-            int[] iArr = new int[2];
-            this.k.getLocationOnScreen(iArr);
-            int i = iArr[0];
-            int i2 = iArr[1];
-            rectF.set(i, i2, i + this.B, i2 + this.C);
-            return;
-        }
-        float f = this.F;
-        float f2 = this.G + an.m;
-        rectF.set(f, f2, this.B + f, this.C + f2);
-    }
-
-    public final float h() {
-        return Math.max(Math.max(0.0f, -this.F), (this.F + this.B) - an.q.x);
-    }
-
-    public final int i() {
-        float f;
-        ev8 ev8Var = this.b;
-        int R = ev8Var.R();
-        int q0 = ev8Var.q0();
-        if (R > 0 && q0 > 0) {
-            f = q0 / R;
-        } else {
-            f = 0.5625f;
-        }
-        return j(f);
-    }
-
-    public final void l() {
-        if (this.b.g()) {
-            this.L = false;
-        }
-        u();
-        s();
-        t();
-        ku4 ku4Var = this.s;
-        if (ku4Var != null) {
-            ku4Var.invalidate();
-        }
-    }
-
-    public final void m() {
-        if (!this.i) {
-            return;
-        }
-        this.i = false;
-        try {
-            this.f.removeViewImmediate(this.k);
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    public final void o() {
-        this.P = true;
-        d();
-        this.H.d();
-        this.I.d();
-        float f = this.F;
-        int i = this.B;
-        float f2 = an.q.x;
-        if ((i / 2.0f) + f < f2 / 2.0f) {
-            f2 = -i;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, f2);
-        ofFloat.addUpdateListener(new lp1(this, this.k.getAlpha(), (byte) 5));
-        ofFloat.addListener(new gu4(this, (byte) 0));
-        ofFloat.setDuration(150L);
-        ofFloat.setInterpolator(d93.f);
-        ofFloat.start();
-    }
-
-    public final void q(boolean z) {
-        if (this.p == null) {
-            return;
-        }
-        float f = 1.0f;
-        float f2 = 0.0f;
-        if (!z) {
-            f2 = 1.0f;
-            f = 0.0f;
-        }
-        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
-        this.z = duration;
-        duration.setInterpolator(d93.f);
-        this.z.addUpdateListener(new gh4(this, (byte) 11));
-        this.z.addListener(new gu4(this, (byte) 1));
-        this.z.start();
-    }
-
-    public final void r() {
-        ev8 ev8Var = this.b;
-        if (ev8Var.g()) {
-            ev8Var.b();
-        } else {
-            if (this.L) {
-                ev8Var.c(0L);
-                this.L = false;
-            }
-            ev8Var.i();
-        }
-        l();
-        this.a.b.d();
-    }
-
-    public final void s() {
-        if (this.q == null) {
-            return;
-        }
-        fu4 fu4Var = this.V;
-        an.r(fu4Var);
-        if (this.b.g()) {
-            this.q.setImageResource(2131232575);
-            an.i3(fu4Var, 500L);
-            return;
-        }
-        boolean z = this.L;
-        ImageView imageView = this.q;
-        if (z) {
-            imageView.setImageResource(2131232577);
-        } else {
-            imageView.setImageResource(2131232576);
-        }
-    }
-
-    public final void t() {
-        if (this.r != null && !this.L) {
-            ev8 ev8Var = this.b;
-            long duration = ev8Var.getDuration();
-            if (duration > 0) {
-                this.M = ((float) ev8Var.j()) / ((float) duration);
-            }
-            this.N = Math.max(this.N, ev8Var.t0());
-            this.r.invalidate();
-        }
-    }
-
-    public final void u() {
-        if (this.i) {
-            boolean t = this.b.t();
-            boolean z = this.j;
-            if (t != z) {
-                this.j = !z;
-                WindowManager.LayoutParams layoutParams = this.g;
-                if (!z) {
-                    layoutParams.flags |= 8192;
-                } else {
-                    layoutParams.flags &= -8193;
+        if (motionEvent.getAction() == 0 && sharedInstance.isMicMute()) {
+            nm.i3(lu4Var2, 300L);
+            this.r = true;
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            nm.r(lu4Var);
+            if (this.r) {
+                nm.r(lu4Var2);
+                this.r = false;
+            } else if (this.s) {
+                fragmentContextView.S = true;
+                if (fragmentContextView.H.L(15)) {
+                    boolean z = fragmentContextView.S;
+                    pa9 pa9Var = fragmentContextView.H;
+                    if (z) {
+                        pa9Var.I(0);
+                    } else {
+                        pa9Var.I(14);
+                    }
                 }
-                v();
-            }
-        }
-    }
-
-    public final void v() {
-        if (this.i) {
-            try {
-                this.f.updateViewLayout(this.k, this.g);
-            } catch (IllegalArgumentException unused) {
-                z8b z8bVar = this.H;
-                if (z8bVar != null) {
-                    z8bVar.d();
-                    this.I.d();
+                fragmentContextView.y.d();
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(true, true, false);
+                    try {
+                        fragmentContextView.y.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
                 }
+                this.s = false;
+                aje.E0().c(true);
+                fragmentContextView.a.h(true);
+                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                super.onTouchEvent(obtain);
+                obtain.recycle();
+                return true;
             }
         }
+        return super.onTouchEvent(motionEvent);
     }
 }

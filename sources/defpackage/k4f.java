@@ -1,70 +1,47 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-public abstract class k4f extends Drawable {
-    private final Path a = new Path();
-    public final Paint b;
-    public final go c;
-
-    public k4f() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.c = new go(new mre(this, (byte) 24), 350L, d93.h, 0);
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+public final class k4f extends FrameLayout {
+    public int a;
+    public boolean b;
 
     @Override
-    public final void draw(Canvas canvas) {
-        float e = this.c.e(true);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        float f = 0.57f * width;
-        this.a.rewind();
-        float f2 = f / 2.0f;
-        this.a.moveTo(centerX - an.V1(f2, (-f) / 2.0f, e), centerY);
-        float f3 = f2 + centerX;
-        this.a.lineTo(f3, centerY);
-        float f4 = f3 - (0.27f * width);
-        float f5 = (0.54f * width) / 2.0f;
-        this.a.moveTo(f4, centerY - f5);
-        this.a.lineTo(f3, centerY);
-        this.a.lineTo(f4, f5 + centerY);
-        canvas.save();
-        Paint paint = this.b;
-        paint.setStrokeWidth(an.M(2.0f));
-        canvas.translate(0.0f, (-width) * 0.1f * e);
-        canvas.rotate(e * 90.0f, centerX, centerY);
-        canvas.drawPath(this.a, paint);
-        canvas.restore();
+    public final void onMeasure(int i, int i2) {
+        View view;
+        int i3 = this.a;
+        if (getParent() instanceof View) {
+            view = (View) getParent();
+        } else {
+            view = null;
+        }
+        if (this.b && view != null) {
+            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
+        }
+        if (view != null && view.getMeasuredHeight() > 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, 1073741824));
+        } else if (View.MeasureSpec.getMode(i2) != 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, 1073741824));
+        } else {
+            int size = View.MeasureSpec.getSize(i2);
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+            measureChildren(makeMeasureSpec, i2);
+            int i4 = 0;
+            for (int i5 = 0; i5 < getChildCount(); i5++) {
+                i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
+            }
+            if (size > 0) {
+                i4 = Math.min(i4, size - i3);
+            }
+            super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
+        }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return an.M(24.0f);
+    public void setMinusHeight(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return an.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setMinusPadding(boolean z) {
+        this.b = z;
     }
 }

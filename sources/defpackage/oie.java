@@ -1,45 +1,82 @@
 package defpackage;
-public abstract class oie extends nie {
-    public hi8[] a;
-    public String b;
-    public int c;
 
-    public oie(oie oieVar) {
-        this.a = null;
-        this.c = 0;
-        this.b = oieVar.b;
-        this.a = m3h.e(oieVar.a);
+import android.util.SparseIntArray;
+public final class oie extends x97 {
+    public final byte U;
+    public final Object V;
+
+    public oie(boolean z, SparseIntArray sparseIntArray, byte b) {
+        super(2, z, false, null);
+        this.U = b;
+        this.V = sparseIntArray;
     }
 
-    public hi8[] getPathData() {
-        return this.a;
-    }
-
-    public String getPathName() {
-        return this.b;
-    }
-
-    public void setPathData(hi8[] hi8VarArr) {
-        if (!m3h.a(this.a, hi8VarArr)) {
-            this.a = m3h.e(hi8VarArr);
-            return;
-        }
-        hi8[] hi8VarArr2 = this.a;
-        for (int i = 0; i < hi8VarArr.length; i++) {
-            hi8VarArr2[i].a = hi8VarArr[i].a;
-            int i2 = 0;
-            while (true) {
-                float[] fArr = hi8VarArr[i].b;
-                if (i2 < fArr.length) {
-                    hi8VarArr2[i].b[i2] = fArr[i2];
-                    i2++;
+    @Override
+    public final int g(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) obj;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey > 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
                 }
-            }
+                return aje.Zl[i];
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.g(i);
         }
     }
 
-    public oie() {
-        this.a = null;
-        this.c = 0;
+    @Override
+    public final int i(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                return ((SparseIntArray) obj).get(i);
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.i(i);
+        }
+    }
+
+    @Override
+    public final void o(int i, int i2, int i3) {
+        switch (this.U) {
+            case 2:
+                if (!((ple) this.V).i2) {
+                    super.o(i, i2, i3);
+                    return;
+                }
+                return;
+            default:
+                super.o(i, i2, i3);
+                return;
+        }
+    }
+
+    @Override
+    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
+        switch (this.U) {
+            case 2:
+                if (!((ple) this.V).i2) {
+                    super.p(i, i2, i3, i4, i5, i6, z, z2);
+                    return;
+                }
+                return;
+            default:
+                super.p(i, i2, i3, i4, i5, i6, z, z2);
+                return;
+        }
+    }
+
+    public oie(ple pleVar, int i, boolean z) {
+        super(i, true, z, null);
+        this.U = (byte) 2;
+        this.V = pleVar;
     }
 }

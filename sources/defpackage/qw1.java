@@ -1,64 +1,63 @@
 package defpackage;
 
-import android.view.View;
-public final class qw1 implements nhe {
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.l;
+public final class qw1 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final lvb b;
-    public final View c;
-    public final d01 d;
+    public final ChatActivityEnterView b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
 
-    public qw1(d01 d01Var, lvb lvbVar, View view, byte b) {
+    public qw1(ChatActivityEnterView chatActivityEnterView, float f, float f2, float f3, float f4, byte b) {
         this.a = b;
-        this.d = d01Var;
-        this.b = lvbVar;
-        this.c = view;
+        this.b = chatActivityEnterView;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = f4;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        fvb fvbVar = null;
-        View view = this.c;
-        lvb lvbVar = this.b;
-        d01 d01Var = this.d;
+        float f = this.f;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                vw1 vw1Var = (vw1) d01Var;
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Long l2 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    an.h3(new xk1(vw1Var, l2, (byte) 24));
-                    vw1Var.dismiss();
-                    lvbVar.Y(null);
-                } else {
-                    if ((view instanceof exa) && view.isAttachedToWindow()) {
-                        fvbVar = hvb.b((exa) view);
-                    }
-                    lvbVar.Y(fvbVar);
+                float f5 = ChatActivityEnterView.s9;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.I7 = rh4.z(1.0f, f4, floatValue, f4);
+                chatActivityEnterView.J7 = rh4.z(1.0f, f3, floatValue, f3);
+                chatActivityEnterView.K7 = rh4.z(1.0f, f2, floatValue, f2);
+                chatActivityEnterView.L7 = rh4.z(1.0f, f, floatValue, f);
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
+                if (recordCircle != null) {
+                    recordCircle.invalidate();
                 }
-                an.h3(runnable);
+                l lVar = chatActivityEnterView.G2;
+                if (lVar != null) {
+                    lVar.invalidate();
+                }
+                chatActivityEnterView.invalidate();
                 return;
             default:
-                geb gebVar = (geb) d01Var;
-                Long l3 = (Long) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                Long l4 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    an.h3(new jbb(gebVar, l4, (byte) 0));
-                    lvbVar.Y(null);
-                    ecb ecbVar = gebVar.a3;
-                    if (ecbVar != null) {
-                        ecbVar.dismiss();
-                        gebVar.a3 = null;
-                    }
-                } else {
-                    if ((view instanceof exa) && view.isAttachedToWindow()) {
-                        fvbVar = hvb.b((exa) view);
-                    }
-                    lvbVar.Y(fvbVar);
+                float f6 = ChatActivityEnterView.s9;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float z = rh4.z(f3, f4, floatValue2, f4);
+                fga fgaVar = chatActivityEnterView.t0;
+                if (fgaVar != null) {
+                    fgaVar.setAlpha(((f - f2) * floatValue2) + f2);
+                    chatActivityEnterView.t0.setTranslationX(z);
                 }
-                an.h3(runnable2);
+                chatActivityEnterView.U0.setTranslationX(z);
+                chatActivityEnterView.K = z;
+                chatActivityEnterView.I2();
                 return;
         }
     }

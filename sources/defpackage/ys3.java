@@ -1,113 +1,67 @@
 package defpackage;
+public final class ys3 extends x1 {
+    public final byte a;
+    public final im0 b;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class ys3 {
-    public final String a;
-    public final String[] b;
-    public volatile String[] c;
-    public volatile String[] d;
-    public volatile long e;
-    public volatile long f;
-    public long g;
-    public boolean h;
-    public int j;
-    public boolean l;
-    public boolean m;
-    public volatile float n;
-    public final Object i = new Object();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList o = new ArrayList();
-    public final HashSet p = new HashSet();
-
-    public ys3(String str, String[] strArr, String[] strArr2, long j) {
-        this.a = str;
-        this.b = strArr;
-        this.c = strArr2;
-        this.e = j;
-    }
-
-    public final String a(String str) {
-        String[] split;
-        StringBuilder sb = new StringBuilder();
-        for (String str2 : str.split(",")) {
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append(DictationAsr.M0(this, str2));
+    public ys3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new wp6();
+                return;
+            default:
+                this.b = new wp6();
+                return;
         }
-        return sb.toString();
     }
 
-    public final String b() {
-        return w50.k(new StringBuilder(), this.a, ".tzf");
+    @Override
+    public final void a(CharSequence charSequence) {
+        byte b = this.a;
     }
 
-    public final boolean c(String str) {
-        String u = DictationAsr.u(str);
-        for (String str2 : this.b) {
-            if (str2.equals(u)) {
+    @Override
+    public final boolean b(im0 im0Var) {
+        switch (this.a) {
+            case 0:
                 return true;
-            }
+            default:
+                return super.b(im0Var);
         }
-        return false;
     }
 
-    public final String[] d(String str) {
-        String[] strArr;
-        String[] strArr2 = this.c;
-        String[] strArr3 = this.d;
-        ArrayList arrayList = new ArrayList();
-        if (strArr3 != null) {
-            strArr = strArr3;
-        } else {
-            strArr = strArr2;
+    @Override
+    public final im0 e() {
+        byte b = this.a;
+        im0 im0Var = this.b;
+        switch (b) {
+            case 0:
+                return (xs3) im0Var;
+            default:
+                return (kie) im0Var;
         }
-        for (String str2 : strArr) {
-            if (DictationAsr.u(str2).equals(str)) {
-                arrayList.add(str2);
-            }
+    }
+
+    @Override
+    public final boolean f() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.f();
         }
-        if (strArr3 != null) {
-            ArrayList arrayList2 = new ArrayList(arrayList.size());
-            for (String str3 : strArr2) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    String str4 = (String) obj;
-                    if (str4.equalsIgnoreCase(str3) && !arrayList2.contains(str4)) {
-                        arrayList2.add(str4);
-                    }
-                }
-            }
-            if (arrayList2.isEmpty()) {
-                String L0 = DictationAsr.L0(arrayList);
-                if (L0 != null) {
-                    arrayList.remove(L0);
-                    arrayList.add(0, L0);
-                }
-            } else {
-                int size2 = arrayList.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    String str5 = (String) obj2;
-                    if (!arrayList2.contains(str5)) {
-                        arrayList2.add(str5);
-                    }
-                }
-                arrayList = arrayList2;
-            }
+    }
+
+    @Override
+    public final km2 h(bt3 bt3Var) {
+        switch (this.a) {
+            case 0:
+                return km2.a(bt3Var.b);
+            default:
+                return null;
         }
-        String[] strArr4 = DictationAsr.d[0];
-        if (DictationAsr.u(strArr4[0]).equals(str)) {
-            Collections.sort(arrayList, new c21(strArr4, (byte) 3));
-        }
-        return (String[]) arrayList.toArray(new String[0]);
+    }
+
+    private final void i(CharSequence charSequence) {
     }
 }

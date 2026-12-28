@@ -1,15 +1,19 @@
 package defpackage;
 
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class g46 extends dbf implements IInterface {
-    public final byte b;
-    public final TaskCompletionSource c;
+import android.os.Bundle;
+public final class g46 extends v71 {
+    public final zm3 f;
 
-    public g46(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 7, false);
-        this.b = b;
-        this.c = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
+    public g46(Bundle bundle, zm3 zm3Var) {
+        super(bundle);
+        this.f = zm3Var;
+    }
+
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (z && !z2) {
+            this.f.removeSelfFromStack();
+        }
     }
 }

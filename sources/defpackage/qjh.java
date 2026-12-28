@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class qjh {
+
+import android.os.IInterface;
+public interface qjh extends IInterface {
 }

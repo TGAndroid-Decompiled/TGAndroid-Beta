@@ -1,184 +1,132 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.s;
-import org.telegram.ui.LaunchActivity;
-public final class dw1 extends kb {
-    public final ew1 x;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class dw1 extends FrameLayout implements tie {
+    private Path a;
+    public float b;
+    public int c;
+    public final boolean d;
+    public int e;
+    public int f;
+    public final View h;
+    public ar0 n;
 
-    public dw1(ew1 ew1Var, ew1 ew1Var2) {
-        super(ew1Var2);
-        this.x = ew1Var;
+    public dw1(Context context) {
+        super(context);
+        this.a = new Path();
+        this.c = aje.v0(null, aje.xi, false);
+        this.d = true;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        textView.setSingleLine();
+        textView.setAlpha(0.0f);
+        textView.setGravity(17);
+        textView.setTypeface(nm.o());
+        addView(textView, nqh.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(nm.M(18.0f));
+        radialProgressView.setAlpha(0.0f);
+        radialProgressView.setScaleX(0.0f);
+        radialProgressView.setScaleY(0.0f);
+        addView(radialProgressView, nqh.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        View view = new View(context);
+        this.h = view;
+        int i = aje.zi;
+        Drawable d0 = aje.d0(aje.v0(null, i, false), 2, -1);
+        yje M = cke.M(i);
+        view.setBackground(d0);
+        cke.j(view, d0, null, M, null);
+        addView(view, nqh.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        setWillNotDraw(false);
     }
 
     @Override
-    public final boolean b() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        rx1 rx1Var = this.x.s0;
-        yw5 parentLayout = rx1Var.getParentLayout();
-        if (!rx1Var.yb) {
-            z = ((e) rx1Var).inPreviewMode;
-            if (!z) {
-                z2 = ((e) rx1Var).inBubbleMode;
-                if (!z2 && !an.E && parentLayout != null && rx1Var.Ya <= 0 && System.currentTimeMillis() - rx1Var.na >= 250) {
-                    if ((rx1Var != parentLayout.getLastFragment() || !((ActionBarLayout) parentLayout).z()) && !((ActionBarLayout) parentLayout).n) {
-                        z3 = ((e) rx1Var).isPaused;
-                        if (!z3 && rx1Var.k6) {
-                            z61 z61Var = rx1Var.c2;
-                            if (z61Var == null || !z61Var.isShowing()) {
-                                eu1 eu1Var = rx1Var.e0;
-                                if (eu1Var == null || eu1Var.getTrendingStickersAlert() == null || !rx1Var.e0.getTrendingStickersAlert().isShowing()) {
-                                    return true;
-                                }
-                                return false;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.Of));
+        hashSet.add(Integer.valueOf(aje.xi));
     }
 
     @Override
-    public final void e(float f, float f2, boolean z) {
-        a aVar;
-        int i;
-        ns5 ns5Var;
-        ew1 ew1Var = this.x;
-        rx1 rx1Var = ew1Var.s0;
-        if (rx1Var.getParentLayout() == null || !((ActionBarLayout) rx1Var.getParentLayout()).n) {
-            rx1Var.ca = f;
-            z61 z61Var = rx1Var.c2;
-            if (z61Var == null || !z61Var.isShowing()) {
-                aVar = ((e) rx1Var).actionBar;
-                aVar.setTranslationY(f);
-                wu1 wu1Var = rx1Var.fc;
-                if (wu1Var != null) {
-                    float f3 = rx1Var.ca;
-                    pu1 pu1Var = rx1Var.H1;
-                    if (pu1Var != null) {
-                        i = pu1Var.getCurrentHeight();
-                    } else {
-                        i = 0;
-                    }
-                    wu1Var.setTranslationY(f3 + i);
-                }
-                ns5 ns5Var2 = rx1Var.P1;
-                if (ns5Var2 != null) {
-                    ns5Var2.setTranslationY(f);
-                }
-                ns5 ns5Var3 = rx1Var.O1;
-                if (ns5Var3 != null) {
-                    ns5Var3.setTranslationY(f);
-                }
-                FrameLayout frameLayout = rx1Var.j1;
-                if (frameLayout != null) {
-                    frameLayout.setTranslationY(f / 2.0f);
-                }
-                rx1Var.V.setTranslationY(f / 2.0f);
-                int i2 = (int) f;
-                rx1Var.q1.setBackgroundTranslation(i2);
-                s sVar = rx1Var.u3;
-                if (sVar != null) {
-                    sVar.A0 = 0.5f * f;
-                    sVar.f0();
-                }
-                ya1 ya1Var = rx1Var.R2;
-                if (ya1Var != null) {
-                    tn0 tn0Var = (tn0) ya1Var.b;
-                    tn0Var.u = f;
-                    tn0Var.d.invalidate();
-                }
-                rx1Var.setFragmentPanTranslationOffset(i2);
-                rx1Var.W7();
-                rx1Var.Y7();
-            } else {
-                ew1Var.setNonNoveTranslation(f);
-            }
-            rx1Var.E0.invalidate();
-            q51 q51Var = q51.x;
-            if (q51Var != null && rx1Var.nd != null) {
-                q51Var.l();
-            }
-            if (an.S1() && (rx1Var.getParentActivity() instanceof LaunchActivity)) {
-                e lastFragment = ((LaunchActivity) rx1Var.getParentActivity()).O().getLastFragment();
-                if (lastFragment instanceof zp3) {
-                    zp3 zp3Var = (zp3) lastFragment;
-                    zp3Var.A1 = f;
-                    zp3Var.C5();
-                }
-            }
-            ns5 ns5Var4 = rx1Var.L2;
-            if (ns5Var4 != null && ns5Var4.c0) {
-                ns5Var4.A(rx1Var.e0.getAudioVideoButtonContainer(), false);
-            }
-            yt1 yt1Var = rx1Var.q2;
-            if (yt1Var != null && (ns5Var = yt1Var.E0) != null) {
-                ns5Var.B();
-            }
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float height = (getHeight() - nm.M(32.0f)) / 2.0f;
+        float max = Math.max((getWidth() - this.f) - nm.M(4.0f), getHeight()) * this.b;
+        float M = nm.M(16.0f) + max;
+        RectF rectF = nm.P;
+        rectF.set(nm.M(14.0f) - max, (nm.M(4.0f) + height) - max, nm.M(6.0f) + this.f + max, (getHeight() - nm.M(12.0f)) + max);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.clipPath(this.a);
+        canvas.drawColor(this.e);
+        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
+        canvas.translate(nm.M(10.0f), height);
+        ar0 ar0Var = this.n;
+        if (ar0Var != null) {
+            ar0Var.setDrawBackgroundDrawable(false);
+            this.n.draw(canvas);
+            this.n.setDrawBackgroundDrawable(true);
         }
+        canvas.restore();
+        canvas.translate((1.0f - this.b) * (-nm.M(8.0f)), 0.0f);
+        super.draw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void f() {
-        fy1 fy1Var;
-        rx1 rx1Var = this.x.s0;
-        eu1 eu1Var = rx1Var.e0;
-        if (eu1Var != null && (fy1Var = eu1Var.y0) != null) {
-            fy1Var.run();
-            eu1Var.y0 = null;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i2);
+        if (getParent() instanceof View) {
+            i3 = ((View) getParent()).getHeight();
+        } else {
+            i3 = 0;
         }
-        ns5 ns5Var = rx1Var.L2;
-        if (ns5Var != null && ns5Var.c0) {
-            ns5Var.A(rx1Var.e0.getAudioVideoButtonContainer(), false);
+        if (i3 > 0) {
+            size = Math.min(size, i3);
         }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
+    }
+
+    public void setBotMenuButton(ar0 ar0Var) {
+        this.n = ar0Var;
+        invalidate();
+    }
+
+    public void setMeasuredButtonWidth(int i) {
+        this.f = i;
+        invalidate();
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        this.e = ro2.f(f, aje.v0(null, aje.Of, false), this.c);
+        for (int i = 0; i < getChildCount(); i++) {
+            getChildAt(i).setAlpha(f);
+        }
+        invalidate();
     }
 
     @Override
-    public final void g(boolean z) {
-        bz1 bz1Var;
-        rx1 rx1Var = this.x.s0;
-        rx1Var.W4 = true;
-        eu1 eu1Var = rx1Var.e0;
-        if (eu1Var != null) {
-            if (z && (bz1Var = eu1Var.c0) != null) {
-                an.r(bz1Var);
-                eu1Var.c0.run();
+    public final void updateColors() {
+        try {
+            if (this.d) {
+                this.c = aje.v0(null, aje.xi, false);
             }
-            xk1 xk1Var = eu1Var.d0;
-            if (xk1Var != null) {
-                an.r(xk1Var);
-                eu1Var.d0.run();
+            if (this.e != 0) {
+                this.e = ro2.f(this.b, aje.v0(null, aje.Of, false), this.c);
+                invalidate();
             }
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-        ns5 ns5Var = rx1Var.y2;
-        if (ns5Var != null) {
-            ns5Var.f(false);
-        }
-        ns5 ns5Var2 = rx1Var.T1;
-        if (ns5Var2 != null) {
-            ns5Var2.f(true);
-        }
-    }
-
-    @Override
-    public final int i() {
-        ew1 ew1Var = this.x;
-        rx1 rx1Var = ew1Var.s0;
-        if (ew1Var.getKeyboardHeight() <= an.M(20.0f) && rx1Var.e0.Z0()) {
-            return rx1Var.e0.getEmojiPadding();
-        }
-        return 0;
     }
 }

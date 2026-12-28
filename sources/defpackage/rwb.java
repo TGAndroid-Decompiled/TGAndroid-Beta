@@ -1,42 +1,29 @@
 package defpackage;
-public final class rwb {
-    public static final rwb e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
 
-    static {
-        ?? obj = new Object();
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
-        e = obj;
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class rwb extends qwb {
+    public boolean allow_custom;
+    private int flags;
+
+    @Override
+    public final String getName() {
+        return "chatReactionsAll";
     }
 
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
-        }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        } else if (z) {
-            int lastIndexOf = str.lastIndexOf(46);
-            if (lastIndexOf != -1) {
-                str = str.substring(lastIndexOf + 1);
-            }
-            return str.replace('$', '.');
-        } else {
-            return str.replace('$', '.');
-        }
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.allow_custom = TLObject.hasFlag(readInt32, 1);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1385335754);
+        int flag = TLObject.setFlag(this.flags, 1, this.allow_custom);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

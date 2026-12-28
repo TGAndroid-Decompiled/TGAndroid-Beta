@@ -1,12 +1,25 @@
 package defpackage;
-public final class ns0 {
-    public final long a;
-    public final long b;
-    public final vh7 c;
 
-    public ns0(long j, long j2, vh7 vh7Var) {
-        this.a = j;
-        this.b = j2;
-        this.c = vh7Var;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+public final class ns0 implements LocationListener {
+    public final LocationManager a;
+    public final LocationListener[] b;
+    public final d8f c;
+    public final ps0 d;
+
+    public ns0(ps0 ps0Var, LocationManager locationManager, LocationListener[] locationListenerArr, d8f d8fVar) {
+        this.d = ps0Var;
+        this.a = locationManager;
+        this.b = locationListenerArr;
+        this.c = d8fVar;
+    }
+
+    @Override
+    public final void onLocationChanged(Location location) {
+        this.a.removeUpdates(this.b[0]);
+        this.d.getClass();
+        this.c.a(ps0.g(location));
     }
 }

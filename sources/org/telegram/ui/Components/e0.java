@@ -8,12 +8,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class e0 extends no9 {
+public final class e0 extends jf9 {
     public final Context c;
     public int d;
     public ArrayList e = new ArrayList();
     public ArrayList f = new ArrayList();
-    public p89 h;
+    public wz8 h;
     public String n;
     public final ThemeEditorView.EditorAlert r;
 
@@ -60,7 +60,7 @@ public final class e0 extends no9 {
     }
 
     @Override
-    public final boolean D(pp9 pp9Var) {
+    public final boolean D(kg9 kg9Var) {
         return true;
     }
 
@@ -81,39 +81,39 @@ public final class e0 extends no9 {
     }
 
     @Override
-    public final void t(pp9 pp9Var, int i) {
+    public final void t(kg9 kg9Var, int i) {
         int c;
-        if (pp9Var.f == 0) {
+        if (kg9Var.f == 0) {
             boolean z = true;
             int i2 = i - 1;
-            ssd ssdVar = (ssd) ((ArrayList) this.e.get(i2)).get(0);
-            if (ssdVar.e == ord.ye) {
+            eke ekeVar = (eke) ((ArrayList) this.e.get(i2)).get(0);
+            if (ekeVar.e == aje.ye) {
                 c = 0;
             } else {
-                c = ssdVar.c();
+                c = ekeVar.c();
             }
-            ood oodVar = (ood) pp9Var.a;
-            oodVar.a.setText((CharSequence) this.f.get(i2));
-            oodVar.b = c;
+            age ageVar = (age) kg9Var.a;
+            ageVar.a.setText((CharSequence) this.f.get(i2));
+            ageVar.b = c;
             if (c != 0) {
                 z = false;
             }
-            oodVar.setWillNotDraw(z);
-            oodVar.invalidate();
+            ageVar.setWillNotDraw(z);
+            ageVar.invalidate();
         }
     }
 
     @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        View oodVar;
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View ageVar;
         Context context = this.c;
         if (i != 0) {
-            oodVar = new View(context);
-            oodVar.setLayoutParams(new bp9(-1, an.M(56.0f)));
+            ageVar = new View(context);
+            ageVar.setLayoutParams(new wf9(-1, nm.M(56.0f)));
         } else {
-            oodVar = new ood(context);
-            oodVar.setLayoutParams(new bp9(-1, -2));
+            ageVar = new age(context);
+            ageVar.setLayoutParams(new wf9(-1, -2));
         }
-        return new pp9(oodVar);
+        return new kg9(ageVar);
     }
 }

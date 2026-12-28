@@ -1,16 +1,35 @@
 package defpackage;
 
-import android.app.Notification;
-public abstract class t38 {
-    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
-        return messagingStyle.addMessage(message);
+import java.util.ArrayList;
+public final class t38 implements Runnable {
+    public final byte a;
+    public final v38 b;
+
+    public t38(v38 v38Var, byte b) {
+        this.a = b;
+        this.b = v38Var;
     }
 
-    public static Notification.MessagingStyle b(CharSequence charSequence) {
-        return new Notification.MessagingStyle(charSequence);
-    }
-
-    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
-        return messagingStyle.setConversationTitle(charSequence);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        v38 v38Var = this.b;
+        switch (b) {
+            case 0:
+                v38Var.invalidate();
+                v38Var.b();
+                return;
+            default:
+                ArrayList arrayList = v38Var.e;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((pa9) obj).y(true);
+                }
+                arrayList.clear();
+                return;
+        }
     }
 }

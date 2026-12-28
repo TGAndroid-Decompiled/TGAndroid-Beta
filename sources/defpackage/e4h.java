@@ -1,17 +1,17 @@
 package defpackage;
+public final class e4h implements mz7 {
+    public static final e4h a = new Object();
 
-import java.util.ArrayList;
-public abstract class e4h {
-    public static final void a(int i, int i2, xqa xqaVar) {
-        xqaVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(xqaVar.g(i4));
-            }
-            i3 >>>= 1;
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        throw new au7(xqaVar.a(), arrayList);
+        throw new ClassCastException();
     }
 }

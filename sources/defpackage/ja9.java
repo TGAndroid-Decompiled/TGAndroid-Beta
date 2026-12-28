@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.view.View;
-public final class ja9 extends View {
+public abstract class ja9 {
+    public static final int[] a = {16843071, 16843072, 2130968781, 2130968782, 2130968865};
 }

@@ -2,29 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class edc extends x9c {
-    public TLRPC.Message message;
-    public int pts;
-    public int pts_count;
+public final class edc extends ibc {
+    public boolean new_value;
+    public boolean prev_value;
 
     @Override
     public final String getName() {
-        return "updateNewMessage";
+        return "messageActionNoForwardsToggle";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+        this.prev_value = inputSerializedData.readBool(z);
+        this.new_value = inputSerializedData.readBool(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(522914557);
-        this.message.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(-1082301070);
+        outputSerializedData.writeBool(this.prev_value);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

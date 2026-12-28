@@ -1,87 +1,61 @@
 package defpackage;
 
-import android.media.Rating;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kk9 implements Parcelable {
-    public static final Parcelable.Creator<kk9> CREATOR = new oa7((byte) 12);
-    public final int a;
-    public final float b;
-    public Rating c;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class kk9 implements Runnable {
+    public final byte a;
+    public final ol9 b;
+    public final b25 c;
 
-    public kk9(int i, float f) {
-        this.a = i;
-        this.b = f;
+    public kk9(ol9 ol9Var, b25 b25Var, byte b) {
+        this.a = b;
+        this.b = ol9Var;
+        this.c = b25Var;
     }
 
-    public static kk9 c(float f) {
-        if (f >= 0.0f && f <= 100.0f) {
-            return new kk9(6, f);
-        }
-        rmf.d("Rating", "Invalid percentage-based rating value");
-        return null;
-    }
-
-    public static kk9 d(float f, int i) {
-        float f2;
-        if (i != 3) {
-            if (i != 4) {
-                if (i != 5) {
-                    rmf.d("Rating", "Invalid rating style (" + i + ") for a star rating");
-                    return null;
+    @Override
+    public final void run() {
+        int intValue;
+        byte b = this.a;
+        b25 b25Var = this.c;
+        ol9 ol9Var = this.b;
+        switch (b) {
+            case 0:
+                ol9Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                dl9 dl9Var = ol9Var.d;
+                ArrayList arrayList2 = dl9Var.h;
+                int size = arrayList2.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    tpc tpcVar = (tpc) obj;
+                    TLRPC.Document document = tpcVar.document;
+                    if (document != null) {
+                        y15 y15Var = new y15();
+                        long j = document.id;
+                        y15Var.a = j;
+                        y15Var.b = tpcVar.name;
+                        y15Var.e = document;
+                        Integer num = (Integer) dl9Var.o.get(Long.valueOf(j));
+                        if (num == null) {
+                            intValue = -1;
+                        } else {
+                            intValue = num.intValue();
+                        }
+                        y15Var.c = intValue;
+                        Integer[] numArr = new Integer[1];
+                        y15Var.g = c3b.y1(tpcVar.rarity, numArr);
+                        y15Var.h = numArr[0];
+                        arrayList.add(y15Var);
+                    }
                 }
-                f2 = 5.0f;
-            } else {
-                f2 = 4.0f;
-            }
-        } else {
-            f2 = 3.0f;
+                b25Var.D0(arrayList);
+                return;
+            default:
+                b25Var.D0(ol9Var.k0());
+                return;
         }
-        if (f >= 0.0f && f <= f2) {
-            return new kk9(i, f);
-        }
-        rmf.d("Rating", "Trying to set out of range star-based rating");
-        return null;
-    }
-
-    public final float a() {
-        int i = this.a;
-        if ((i == 3 || i == 4 || i == 5) && b()) {
-            return this.b;
-        }
-        return -1.0f;
-    }
-
-    public final boolean b() {
-        if (this.b >= 0.0f) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int describeContents() {
-        return this.a;
-    }
-
-    public final String toString() {
-        String valueOf;
-        StringBuilder sb = new StringBuilder("Rating:style=");
-        sb.append(this.a);
-        sb.append(" rating=");
-        float f = this.b;
-        if (f < 0.0f) {
-            valueOf = "unrated";
-        } else {
-            valueOf = String.valueOf(f);
-        }
-        sb.append(valueOf);
-        return sb.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeFloat(this.b);
     }
 }

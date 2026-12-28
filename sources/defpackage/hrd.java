@@ -1,8 +1,28 @@
 package defpackage;
 
-import java.util.HashSet;
-public interface hrd {
-    void addColorKeys(HashSet hashSet);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class hrd extends TLMethod {
+    public h2c channel;
+    public int msg_id;
 
-    void updateColors();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+    }
+
+    @Override
+    public final String getName() {
+        return "channels.reportAntiSpamFalsePositive";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1471109485);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+    }
 }

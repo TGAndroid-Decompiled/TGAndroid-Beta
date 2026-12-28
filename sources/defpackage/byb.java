@@ -1,121 +1,77 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
-public final class byb extends hf7 implements SubMenu {
-    public final lf7 A;
-    public final hf7 z;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public class byb extends zxb {
+    public static final int constructor = -1438177711;
+    public String emoticon;
 
-    public byb(Context context, hf7 hf7Var, lf7 lf7Var) {
-        super(context);
-        this.z = hf7Var;
-        this.A = lf7Var;
+    @Override
+    public String getName() {
+        return "dialogFilter";
     }
 
     @Override
-    public final boolean d(lf7 lf7Var) {
-        return this.z.d(lf7Var);
-    }
-
-    @Override
-    public final boolean e(hf7 hf7Var, MenuItem menuItem) {
-        if (!super.e(hf7Var, menuItem) && !this.z.e(hf7Var, menuItem)) {
-            return false;
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.contacts = TLObject.hasFlag(readInt32, 1);
+        this.non_contacts = TLObject.hasFlag(this.flags, 2);
+        this.groups = TLObject.hasFlag(this.flags, 4);
+        this.broadcasts = TLObject.hasFlag(this.flags, 8);
+        this.bots = TLObject.hasFlag(this.flags, 16);
+        this.exclude_muted = TLObject.hasFlag(this.flags, 2048);
+        this.exclude_read = TLObject.hasFlag(this.flags, 4096);
+        this.exclude_archived = TLObject.hasFlag(this.flags, 8192);
+        this.title_noanimate = TLObject.hasFlag(this.flags, 268435456);
+        this.id = inputSerializedData.readInt32(z);
+        this.title = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            this.emoticon = inputSerializedData.readString(z);
         }
-        return true;
-    }
-
-    @Override
-    public final boolean f(lf7 lf7Var) {
-        return this.z.f(lf7Var);
-    }
-
-    @Override
-    public final MenuItem getItem() {
-        return this.A;
-    }
-
-    @Override
-    public final String j() {
-        int i = this.A.a;
-        if (i == 0) {
-            return null;
+        if (TLObject.hasFlag(this.flags, 134217728)) {
+            this.color = inputSerializedData.readInt32(z);
         }
-        return ayb.i(i, "android:menu:actionviewstates:");
+        this.pinned_peers = Vector.deserialize(inputSerializedData, new wbe((byte) 9), z);
+        this.include_peers = Vector.deserialize(inputSerializedData, new wbe((byte) 9), z);
+        this.exclude_peers = Vector.deserialize(inputSerializedData, new wbe((byte) 9), z);
     }
 
     @Override
-    public final hf7 k() {
-        return this.z.k();
-    }
-
-    @Override
-    public final boolean m() {
-        return this.z.m();
-    }
-
-    @Override
-    public final boolean n() {
-        return this.z.n();
-    }
-
-    @Override
-    public final boolean o() {
-        return this.z.o();
-    }
-
-    @Override
-    public final void setGroupDividerEnabled(boolean z) {
-        this.z.setGroupDividerEnabled(z);
-    }
-
-    @Override
-    public final SubMenu setHeaderIcon(Drawable drawable) {
-        u(0, null, 0, drawable, null);
-        return this;
-    }
-
-    @Override
-    public final SubMenu setHeaderTitle(CharSequence charSequence) {
-        u(0, charSequence, 0, null, null);
-        return this;
-    }
-
-    @Override
-    public final SubMenu setHeaderView(View view) {
-        u(0, null, 0, null, view);
-        return this;
-    }
-
-    @Override
-    public final SubMenu setIcon(Drawable drawable) {
-        this.A.setIcon(drawable);
-        return this;
-    }
-
-    @Override
-    public final void setQwertyMode(boolean z) {
-        this.z.setQwertyMode(z);
-    }
-
-    @Override
-    public final SubMenu setIcon(int i) {
-        this.A.setIcon(i);
-        return this;
-    }
-
-    @Override
-    public final SubMenu setHeaderIcon(int i) {
-        u(0, null, i, null, null);
-        return this;
-    }
-
-    @Override
-    public final SubMenu setHeaderTitle(int i) {
-        u(i, null, 0, null, null);
-        return this;
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1438177711);
+        int flag = TLObject.setFlag(this.flags, 1, this.contacts);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.non_contacts);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.groups);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.broadcasts);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.bots);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 2048, this.exclude_muted);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 4096, this.exclude_read);
+        this.flags = flag7;
+        int flag8 = TLObject.setFlag(flag7, 8192, this.exclude_archived);
+        this.flags = flag8;
+        int flag9 = TLObject.setFlag(flag8, 268435456, this.title_noanimate);
+        this.flags = flag9;
+        outputSerializedData.writeInt32(flag9);
+        outputSerializedData.writeInt32(this.id);
+        this.title.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            outputSerializedData.writeString(this.emoticon);
+        }
+        if (TLObject.hasFlag(this.flags, 134217728)) {
+            outputSerializedData.writeInt32(this.color);
+        }
+        Vector.serialize(outputSerializedData, this.pinned_peers);
+        Vector.serialize(outputSerializedData, this.include_peers);
+        Vector.serialize(outputSerializedData, this.exclude_peers);
     }
 }

@@ -1,32 +1,22 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class rad extends TLMethod {
-    public boolean exclude_featured;
-    private int flags;
-    public long hash;
-    public String q;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return bmc.a(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.searchEmojiStickerSets";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1833678516);
-        int flag = TLObject.setFlag(this.flags, 1, this.exclude_featured);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.q);
-        outputSerializedData.writeInt64(this.hash);
+public abstract class rad extends TLObject {
+    public static rad a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 1146512295) {
+            if (i != 1640638931) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.users = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (rad) TLObject.TLdeserialize("messages.ChatInviteJoinResult", tLObject, inputSerializedData, i, z);
     }
 }

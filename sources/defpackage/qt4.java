@@ -1,39 +1,58 @@
 package defpackage;
+public abstract class qt4 extends cne {
+    public final cne e;
 
-import android.view.View;
-public final class qt4 {
-    public final bv4 a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e = true;
-    public boolean f;
-    public long g;
-
-    public qt4(bv4 bv4Var) {
-        this.a = bv4Var;
+    public qt4(cne cneVar) {
+        this.e = cneVar;
     }
 
-    public final void a() {
-        if (this.f) {
-            boolean z = this.b;
-            bv4 bv4Var = this.a;
-            if (!z && !this.c && !this.d && this.e) {
-                View view = bv4Var.a;
-                ou4 ou4Var = bv4Var.l;
-                view.removeOnLayoutChangeListener(ou4Var);
-                bv4Var.a.addOnLayoutChangeListener(ou4Var);
-                bv4Var.c();
-                this.g = System.currentTimeMillis();
-                return;
-            }
-            zu4 zu4Var = bv4Var.b;
-            if (!zu4Var.e()) {
-                return;
-            }
-            zu4Var.G = true;
-            zu4Var.x.start();
-            zu4Var.D.setEmpty();
-        }
+    @Override
+    public final int a(boolean z) {
+        return this.e.a(z);
+    }
+
+    @Override
+    public int b(Object obj) {
+        return this.e.b(obj);
+    }
+
+    @Override
+    public final int c(boolean z) {
+        return this.e.c(z);
+    }
+
+    @Override
+    public int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
+    }
+
+    @Override
+    public zme f(int i, zme zmeVar, boolean z) {
+        return this.e.f(i, zmeVar, z);
+    }
+
+    @Override
+    public final int h() {
+        return this.e.h();
+    }
+
+    @Override
+    public int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override
+    public Object l(int i) {
+        return this.e.l(i);
+    }
+
+    @Override
+    public bne m(int i, bne bneVar, long j) {
+        return this.e.m(i, bneVar, j);
+    }
+
+    @Override
+    public final int o() {
+        return this.e.o();
     }
 }

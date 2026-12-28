@@ -1,3 +1,4 @@
 package defpackage;
-public interface z04 {
+public abstract class z04 {
+    public abstract void a();
 }

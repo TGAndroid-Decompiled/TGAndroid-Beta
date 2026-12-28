@@ -1,26 +1,32 @@
 package defpackage;
-public enum t0e extends u0e {
-    public t0e() {
-        super("EndTagOpen", 8);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class t0e extends TLMethod {
+    public boolean approved;
+    private int flags;
+    public p5c peer;
+    public b9c user_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        boolean j = in1Var.j();
-        pyd pydVar = u0e.a;
-        if (j) {
-            eydVar.l(this);
-            eydVar.h("</");
-            eydVar.c = pydVar;
-        } else if (in1Var.o()) {
-            eydVar.d(false);
-            eydVar.c = u0e.r;
-        } else if (in1Var.m('>')) {
-            eydVar.m(this);
-            eydVar.a(pydVar);
-        } else {
-            eydVar.m(this);
-            eydVar.a(u0e.j0);
-        }
+    public final String getName() {
+        return "messages.hideChatJoinRequest";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2145904661);
+        int flag = TLObject.setFlag(this.flags, 1, this.approved);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        this.user_id.serializeToStream(outputSerializedData);
     }
 }

@@ -1,199 +1,115 @@
 package defpackage;
 
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.ResolveInfo;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import java.lang.reflect.Field;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import org.telegram.messenger.NotificationBadge$AdwHomeBadger;
-import org.telegram.messenger.NotificationBadge$ApexHomeBadger;
-import org.telegram.messenger.NotificationBadge$AsusHomeBadger;
-import org.telegram.messenger.NotificationBadge$DefaultBadger;
-import org.telegram.messenger.NotificationBadge$HuaweiHomeBadger;
-import org.telegram.messenger.NotificationBadge$NewHtcHomeBadger;
-import org.telegram.messenger.NotificationBadge$NovaHomeBadger;
-import org.telegram.messenger.NotificationBadge$OPPOHomeBader;
-import org.telegram.messenger.NotificationBadge$SamsungHomeBadger;
-import org.telegram.messenger.NotificationBadge$SonyHomeBadger;
-import org.telegram.messenger.NotificationBadge$VivoHomeBadger;
-import org.telegram.messenger.NotificationBadge$XiaomiHomeBadger;
-import org.telegram.messenger.NotificationBadge$ZukHomeBadger;
-import org.telegram.messenger.a;
+import android.text.TextUtils;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.ArrayList;
 public abstract class u28 {
-    public static final LinkedList a;
-    public static boolean b;
-    public static r28 c;
-    public static ComponentName d;
+    public static final sc4[] a = new sc4[0];
+    public static final sc4 b;
+    public static final sc4 c;
+    public static final dbg d;
 
     static {
-        LinkedList linkedList = new LinkedList();
-        a = linkedList;
-        linkedList.add(NotificationBadge$AdwHomeBadger.class);
-        linkedList.add(NotificationBadge$ApexHomeBadger.class);
-        linkedList.add(NotificationBadge$NewHtcHomeBadger.class);
-        linkedList.add(NotificationBadge$NovaHomeBadger.class);
-        linkedList.add(NotificationBadge$SonyHomeBadger.class);
-        linkedList.add(NotificationBadge$XiaomiHomeBadger.class);
-        linkedList.add(NotificationBadge$AsusHomeBadger.class);
-        linkedList.add(NotificationBadge$HuaweiHomeBadger.class);
-        linkedList.add(NotificationBadge$OPPOHomeBader.class);
-        linkedList.add(NotificationBadge$SamsungHomeBadger.class);
-        linkedList.add(NotificationBadge$ZukHomeBadger.class);
-        linkedList.add(NotificationBadge$VivoHomeBadger.class);
+        sc4 sc4Var = new sc4("vision.barcode", 1L);
+        sc4 sc4Var2 = new sc4("vision.custom.ica", 1L);
+        sc4 sc4Var3 = new sc4("vision.face", 1L);
+        sc4 sc4Var4 = new sc4("vision.ica", 1L);
+        sc4 sc4Var5 = new sc4("vision.ocr", 1L);
+        sc4 sc4Var6 = new sc4("mlkit.langid", 1L);
+        b = sc4Var6;
+        sc4 sc4Var7 = new sc4("mlkit.nlclassifier", 1L);
+        sc4 sc4Var8 = new sc4("tflite_dynamite", 1L);
+        sc4 sc4Var9 = new sc4("mlkit.barcode.ui", 1L);
+        sc4 sc4Var10 = new sc4("mlkit.smartreply", 1L);
+        c = new sc4("mlkit.segmentation.subject", 1L);
+        wq wqVar = new wq((byte) 19);
+        wqVar.C("barcode", sc4Var);
+        wqVar.C("custom_ica", sc4Var2);
+        wqVar.C("face", sc4Var3);
+        wqVar.C("ica", sc4Var4);
+        wqVar.C("ocr", sc4Var5);
+        wqVar.C("langid", sc4Var6);
+        wqVar.C("nlclassifier", sc4Var7);
+        wqVar.C("tflite_dynamite", sc4Var8);
+        wqVar.C("barcode_ui", sc4Var9);
+        wqVar.C("smart_reply", sc4Var10);
+        e9g e9gVar = (e9g) wqVar.d;
+        if (e9gVar == null) {
+            dbg c2 = dbg.c(wqVar.b, (Object[]) wqVar.c, wqVar);
+            e9g e9gVar2 = (e9g) wqVar.d;
+            if (e9gVar2 == null) {
+                d = c2;
+                wq wqVar2 = new wq((byte) 19);
+                wqVar2.C("com.google.android.gms.vision.barcode", sc4Var);
+                wqVar2.C("com.google.android.gms.vision.custom.ica", sc4Var2);
+                wqVar2.C("com.google.android.gms.vision.face", sc4Var3);
+                wqVar2.C("com.google.android.gms.vision.ica", sc4Var4);
+                wqVar2.C("com.google.android.gms.vision.ocr", sc4Var5);
+                wqVar2.C("com.google.android.gms.mlkit.langid", sc4Var6);
+                wqVar2.C("com.google.android.gms.mlkit.nlclassifier", sc4Var7);
+                wqVar2.C("com.google.android.gms.tflite_dynamite", sc4Var8);
+                wqVar2.C("com.google.android.gms.mlkit_smartreply", sc4Var10);
+                e9g e9gVar3 = (e9g) wqVar2.d;
+                if (e9gVar3 == null) {
+                    dbg.c(wqVar2.b, (Object[]) wqVar2.c, wqVar2);
+                    e9g e9gVar4 = (e9g) wqVar2.d;
+                    if (e9gVar4 == null) {
+                        return;
+                    }
+                    throw e9gVar4.a();
+                }
+                throw e9gVar3.a();
+            }
+            throw e9gVar2.a();
+        }
+        throw e9gVar.a();
     }
 
-    public static boolean a(Intent intent) {
-        List<ResolveInfo> queryBroadcastReceivers = a.b.getPackageManager().queryBroadcastReceivers(intent, 0);
-        if (queryBroadcastReceivers == null || queryBroadcastReceivers.size() <= 0) {
-            return false;
+    public static void a(Context context) {
+        m8g m8gVar = a9g.n;
+        Object[] objArr = {"ica"};
+        l3i.a(1, objArr);
+        kag kagVar = new kag(1, objArr);
+        v75.b.getClass();
+        if (o85.a(context) >= 221500000) {
+            int i = kagVar.s;
+            sc4[] sc4VarArr = new sc4[i];
+            for (int i2 = 0; i2 < i; i2++) {
+                sc4 sc4Var = (sc4) d.get(kagVar.get(i2));
+                dvh.h(sc4Var);
+                sc4VarArr[i2] = sc4Var;
+            }
+            b(context, sc4VarArr);
+            return;
         }
-        return true;
+        Intent intent = new Intent();
+        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", TextUtils.join(",", kagVar));
+        intent.putExtra("requester_app_package", context.getApplicationInfo().packageName);
+        context.sendBroadcast(intent);
     }
 
-    public static void b() {
-        r28 r28Var;
-        r28 r28Var2;
-        Context context = a.b;
-        Intent launchIntentForPackage = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
-        if (launchIntentForPackage != null) {
-            d = launchIntentForPackage.getComponent();
-            Intent intent = new Intent("android.intent.action.MAIN");
-            intent.addCategory("android.intent.category.HOME");
-            ResolveInfo resolveActivity = context.getPackageManager().resolveActivity(intent, 65536);
-            if (resolveActivity != null) {
-                String str = resolveActivity.activityInfo.packageName;
-                Iterator it = a.iterator();
-                while (true) {
-                    if (!it.hasNext()) {
-                        break;
-                    }
-                    try {
-                        r28Var2 = (r28) ((Class) it.next()).newInstance();
-                    } catch (Exception unused) {
-                        r28Var2 = null;
-                    }
-                    if (r28Var2 != null && r28Var2.b().contains(str)) {
-                        c = r28Var2;
-                        break;
-                    }
-                }
-                if (c != null) {
-                    return;
-                }
-            }
-            List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 65536);
-            if (queryIntentActivities != null) {
-                for (int i = 0; i < queryIntentActivities.size(); i++) {
-                    String str2 = queryIntentActivities.get(i).activityInfo.packageName;
-                    Iterator it2 = a.iterator();
-                    while (true) {
-                        if (!it2.hasNext()) {
-                            break;
-                        }
-                        try {
-                            r28Var = (r28) ((Class) it2.next()).newInstance();
-                        } catch (Exception unused2) {
-                            r28Var = null;
-                        }
-                        if (r28Var != null && r28Var.b().contains(str2)) {
-                            c = r28Var;
-                            break;
-                        }
-                    }
-                    if (c != null) {
-                        break;
-                    }
-                }
-            }
-            if (c == null) {
-                String str3 = Build.MANUFACTURER;
-                if (str3.equalsIgnoreCase("Xiaomi")) {
-                    c = new r28() {
-                        @Override
-                        public final void a(int i2) {
-                            Integer valueOf;
-                            Object obj = "";
-                            try {
-                                Object newInstance = Class.forName("android.app.MiuiNotification").newInstance();
-                                Field declaredField = newInstance.getClass().getDeclaredField("messageCount");
-                                declaredField.setAccessible(true);
-                                if (i2 == 0) {
-                                    valueOf = "";
-                                } else {
-                                    valueOf = Integer.valueOf(i2);
-                                }
-                                declaredField.set(newInstance, String.valueOf(valueOf));
-                            } catch (Throwable unused3) {
-                                Intent intent2 = new Intent("android.intent.action.APPLICATION_MESSAGE_UPDATE");
-                                intent2.putExtra("android.intent.extra.update_application_component_name", u28.d.getPackageName() + "/" + u28.d.getClassName());
-                                if (i2 != 0) {
-                                    obj = Integer.valueOf(i2);
-                                }
-                                intent2.putExtra("android.intent.extra.update_application_message_text", String.valueOf(obj));
-                                if (u28.a(intent2)) {
-                                    an.h3(new ak7(intent2, (byte) 3));
-                                }
-                            }
-                        }
-
-                        @Override
-                        public final List b() {
-                            return Arrays.asList("com.miui.miuilite", "com.miui.home", "com.miui.miuihome", "com.miui.miuihome2", "com.miui.mihome", "com.miui.mihome2");
-                        }
-                    };
-                } else if (str3.equalsIgnoreCase("ZUK")) {
-                    c = new NotificationBadge$ZukHomeBadger();
-                } else if (str3.equalsIgnoreCase("OPPO")) {
-                    c = new r28() {
-                        public int a = -1;
-
-                        @Override
-                        public final void a(int i2) {
-                            if (this.a != i2) {
-                                this.a = i2;
-                                try {
-                                    Bundle bundle = new Bundle();
-                                    bundle.putInt("app_badge_count", i2);
-                                    a.b.getContentResolver().call(Uri.parse("content://com.android.badge/badge"), "setAppBadgeCount", (String) null, bundle);
-                                } catch (Throwable unused3) {
-                                }
-                            }
-                        }
-
-                        @Override
-                        public final List b() {
-                            return Collections.singletonList("com.oppo.launcher");
-                        }
-                    };
-                } else if (str3.equalsIgnoreCase("VIVO")) {
-                    c = new r28() {
-                        @Override
-                        public final void a(int i2) {
-                            Intent intent2 = new Intent("launcher.action.CHANGE_APPLICATION_NOTIFICATION_NUM");
-                            intent2.setPackage("com.vivo.launcher");
-                            intent2.putExtra("packageName", a.b.getPackageName());
-                            intent2.putExtra("className", u28.d.getClassName());
-                            intent2.putExtra("notificationNum", i2);
-                            a.b.sendBroadcast(intent2);
-                        }
-
-                        @Override
-                        public final List b() {
-                            return Arrays.asList("com.vivo.launcher");
-                        }
-                    };
-                } else {
-                    c = new NotificationBadge$DefaultBadger();
-                }
-            }
+    public static void b(Context context, sc4[] sc4VarArr) {
+        Task e;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new f7i(sc4VarArr, (byte) 0));
+        dvh.a("APIs must not be empty.", !arrayList.isEmpty());
+        t75 t75Var = new t75(context, hf4.p, jp.g, s75.c);
+        rp b2 = rp.b(arrayList, true);
+        if (b2.a.isEmpty()) {
+            e = Tasks.forResult(new ln7(0, false));
+        } else {
+            xee b3 = yee.b();
+            b3.c = new sc4[]{mgg.a};
+            b3.b = true;
+            b3.d = (char) 27304;
+            b3.a = new ck9(t75Var, b2, false, (byte) 18);
+            e = t75Var.e(0, b3.a());
         }
+        e.addOnFailureListener(new pef((byte) 5));
     }
 }

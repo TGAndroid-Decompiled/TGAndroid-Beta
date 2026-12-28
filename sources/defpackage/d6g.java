@@ -1,98 +1,62 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.util.Arrays;
-public final class d6g {
-    public Object A;
-    public final ru5 a;
-    public final Object[] b;
-    public final Class c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final int l;
-    public final int[] m;
-    public int n;
-    public int o;
-    public int p = Integer.MAX_VALUE;
-    public int q = Integer.MIN_VALUE;
-    public int r = 0;
-    public int s;
-    public int t;
-    public int u;
-    public int v;
-    public int w;
-    public Field x;
-    public Object y;
-    public Object z;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class d6g extends p75 {
+    public final Bundle F;
 
-    public d6g(Class cls, String str, Object[] objArr) {
-        this.c = cls;
-        ru5 ru5Var = new ru5(str, (byte) 4);
-        this.a = ru5Var;
-        this.b = objArr;
-        this.d = ru5Var.b();
-        int b = ru5Var.b();
-        this.e = b;
-        if (b == 0) {
-            this.f = 0;
-            this.g = 0;
-            this.h = 0;
-            this.i = 0;
-            this.k = 0;
-            this.j = 0;
-            this.l = 0;
-            this.m = null;
-            return;
-        }
-        int b2 = ru5Var.b();
-        this.f = b2;
-        int b3 = ru5Var.b();
-        this.g = ru5Var.b();
-        this.h = ru5Var.b();
-        this.k = ru5Var.b();
-        this.j = ru5Var.b();
-        this.i = ru5Var.b();
-        this.l = ru5Var.b();
-        int b4 = ru5Var.b();
-        this.m = b4 != 0 ? new int[b4] : null;
-        this.n = (b2 << 1) + b3;
+    public d6g(ai4 ai4Var, w75 w75Var, x75 x75Var, Context context, Looper looper) {
+        super(212, ai4Var, w75Var, x75Var, context, looper);
+        this.F = new Bundle();
     }
 
-    public static Field b(Class cls, String str) {
-        try {
-            return cls.getDeclaredField(str);
-        } catch (NoSuchFieldException unused) {
-            Field[] declaredFields = cls.getDeclaredFields();
-            for (Field field : declaredFields) {
-                if (str.equals(field.getName())) {
-                    return field;
-                }
-            }
-            String name = cls.getName();
-            String arrays = Arrays.toString(declaredFields);
-            StringBuilder sb = new StringBuilder(String.valueOf(arrays).length() + name.length() + String.valueOf(str).length() + 40);
-            sb.append("Field ");
-            sb.append(str);
-            sb.append(" for ");
-            sb.append(name);
-            ar4.i(w50.k(sb, " not found. Known fields are ", arrays));
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
             return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        if (queryLocalInterface instanceof x6g) {
+            return (x6g) queryLocalInterface;
+        }
+        return new o1g(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
     }
 
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d6g.a():boolean");
+    @Override
+    public final sc4[] f() {
+        return ngg.b;
     }
 
-    public final Object c() {
-        int i = this.n;
-        this.n = i + 1;
-        return this.b[i];
+    @Override
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

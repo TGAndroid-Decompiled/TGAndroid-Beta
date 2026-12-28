@@ -1,34 +1,22 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class xid extends TLMethod {
-    public ArrayList<Integer> id = new ArrayList<>();
-    public String message;
-    public byte[] option;
-    public TLRPC.InputPeer peer;
-
+public final class xid extends wid {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return n7c.a(inputSerializedData, i, z);
+    public final String getName() {
+        return "users.users";
     }
 
     @Override
-    public final String getName() {
-        return "stories.report";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(433646405);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
-        outputSerializedData.writeByteArray(this.option);
-        outputSerializedData.writeString(this.message);
+        outputSerializedData.writeInt32(1658259128);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

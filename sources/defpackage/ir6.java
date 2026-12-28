@@ -1,19 +1,15 @@
 package defpackage;
+public final class ir6 implements gx4 {
+    public final bf3 a;
+    public final Object b;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-public final class ir6 {
-    public static final int c = 0;
-    public final String a;
-    public final List b;
-
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
+    public ir6(bf3 bf3Var, Object obj) {
+        this.a = bf3Var;
+        this.b = obj;
     }
 
-    public ir6(String str, List list) {
-        this.a = str;
-        this.b = list;
+    @Override
+    public final Object apply(Object obj) {
+        return ((gx4) this.a.b).apply(obj);
     }
 }

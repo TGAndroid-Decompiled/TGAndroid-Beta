@@ -1,98 +1,44 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class tmd extends FrameLayout {
-    public final wmd a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class tmd extends TLMethod {
+    private int flags;
+    public p5c parent_peer;
+    public boolean refund_charged;
+    public boolean require_payment;
+    public b9c user_id;
 
-    public tmd(wmd wmdVar, View view, boolean z) {
-        super(wmdVar.getContext());
-        this.d = false;
-        this.e = true;
-        this.a = wmdVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(an.M(12.66f), an.M(9.33f), an.M(12.66f), an.M(9.33f));
-        }
-        addView(view, tzg.c(-1.0f, -1));
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        Path path;
-        float f4;
-        Path path2;
-        Path path3;
-        boolean z = this.b;
-        wmd wmdVar = this.a;
-        if (!z && !this.c) {
-            float f5 = wmdVar.h;
-            float f6 = wmdVar.h;
-            canvas2 = canvas;
-            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, wmdVar.e);
-        } else {
-            canvas2 = canvas;
-            float M = an.M(10.0f);
-            float[] fArr = wmdVar.c;
-            float f7 = wmdVar.h;
-            boolean z2 = this.b;
-            if (z2 && this.d) {
-                f = M;
-            } else {
-                f = 0.0f;
-            }
-            fArr[1] = f;
-            fArr[0] = f;
-            if (z2 && this.e) {
-                f2 = M;
-            } else {
-                f2 = 0.0f;
-            }
-            fArr[3] = f2;
-            fArr[2] = f2;
-            boolean z3 = this.c;
-            if (z3 && this.e) {
-                f3 = M;
-            } else {
-                f3 = 0.0f;
-            }
-            fArr[5] = f3;
-            fArr[4] = f3;
-            if (!z3 || !this.d) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = wmdVar.b;
-            path.rewind();
-            RectF rectF = an.P;
-            float width = getWidth() - f7;
-            float height = getHeight();
-            if (this.c) {
-                f4 = -1.0f;
-            } else {
-                f4 = 1.0f;
-            }
-            rectF.set(f7, f7, width, (f4 * f7) + height);
-            if (!this.e) {
-                rectF.right += wmdVar.f;
-            }
-            path2 = wmdVar.b;
-            path2.addRoundRect(rectF, wmdVar.c, Path.Direction.CW);
-            path3 = wmdVar.b;
-            canvas2.drawPath(path3, wmdVar.e);
+    public final String getName() {
+        return "account.toggleNoPaidMessagesException";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-30483850);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.refund_charged);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.require_payment);
+        this.flags = flag2;
+        if (this.parent_peer == null) {
+            z = false;
         }
-        super.onDraw(canvas2);
+        int flag3 = TLObject.setFlag(flag2, 2, z);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
+        }
+        this.user_id.serializeToStream(outputSerializedData);
     }
 }

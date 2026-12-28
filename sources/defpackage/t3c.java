@@ -2,25 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class t3c extends s3c {
-    public long access_hash;
-    public long id;
-
+public final class t3c extends q3c {
     @Override
     public final String getName() {
-        return "inputBotAppID";
+        return "inputFileLocation";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
+        this.volume_id = inputSerializedData.readInt64(z);
+        this.local_id = inputSerializedData.readInt32(z);
+        this.secret = inputSerializedData.readInt64(z);
+        this.file_reference = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1457472134);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt32(-539317279);
+        outputSerializedData.writeInt64(this.volume_id);
+        outputSerializedData.writeInt32(this.local_id);
+        outputSerializedData.writeInt64(this.secret);
+        outputSerializedData.writeByteArray(this.file_reference);
     }
 }

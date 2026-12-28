@@ -1,3 +1,6 @@
 package defpackage;
-public @interface mf6 {
+public final class mf6 implements yp3 {
+    @Override
+    public final void a(boolean z) {
+    }
 }

@@ -2,27 +2,40 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class nad extends TLMethod {
-    public TLRPC.InputDocument id;
-    public boolean unsave;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class nad extends TLObject {
+    private int flags;
+    public String result;
 
     @Override
     public final String getName() {
-        return "messages.saveGif";
+        return "messages.botWidgetQueryAnswer";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.result = inputSerializedData.readString(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(846868683);
-        this.id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.unsave);
+        boolean z;
+        outputSerializedData.writeInt32(-1783156701);
+        int i = this.flags;
+        if (this.result != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.result);
+        }
     }
 }

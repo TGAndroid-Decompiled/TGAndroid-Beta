@@ -2,56 +2,94 @@ package org.telegram.ui;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.view.View;
 public final class r extends AnimatorListenerAdapter {
     public final byte a;
-    public final s b;
+    public final PhotoViewer b;
 
-    public r(s sVar, int i) {
-        this.b = sVar;
+    public r(PhotoViewer photoViewer, int i) {
+        this.b = photoViewer;
         this.a = i;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        if (this.b.b.u8) {
-            PhotoViewer photoViewer = this.b.b;
-            if (photoViewer.v1) {
-                photoViewer.Q2();
-            }
-        }
-        if (this.a == 3) {
-            PhotoViewer photoViewer2 = this.b.b;
-            photoViewer2.Q1(false, true, true, photoViewer2.R4);
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
         int i;
-        PhotoViewer photoViewer = this.b.b;
-        photoViewer.T0.setVisibility(0);
-        if (photoViewer.U2()) {
-            photoViewer.r0.setVisibility(0);
-        } else {
-            photoViewer.W0.setVisibility(0);
+        float min;
+        int i2;
+        PhotoViewer photoViewer = this.b;
+        photoViewer.s6 = null;
+        photoViewer.T0.setVisibility(8);
+        photoViewer.W0.setVisibility(8);
+        photoViewer.r0.setVisibility(8);
+        photoViewer.J.setVisibility(8);
+        photoViewer.i1.setVisibility(8);
+        photoViewer.j1.setVisibility(8);
+        photoViewer.k1.setVisibility(8);
+        sg8 sg8Var = photoViewer.G1;
+        if (sg8Var != null) {
+            sg8Var.setVisibility(4);
         }
-        photoViewer.J.setVisibility(0);
+        photoViewer.s1.setVisibility(8);
+        photoViewer.s1.setAlpha(0.0f);
+        photoViewer.s1.setTranslationY(-nm.M(10.0f));
+        photoViewer.S0.setRotationX(0.0f);
+        photoViewer.s1.setEnabled(false);
+        photoViewer.O = false;
         if (photoViewer.m2) {
-            qt8 qt8Var = photoViewer.U1;
-            if (qt8Var.getTag() != null) {
-                i = 0;
+            photoViewer.U1.setVisibility(4);
+        }
+        int i3 = photoViewer.g2;
+        if (i3 == 0 || i3 == 4 || ((i3 == 2 || i3 == 5) && photoViewer.j7.size() > 1)) {
+            photoViewer.R0.setVisibility(8);
+            photoViewer.S0.setVisibility(8);
+            photoViewer.E2();
+        }
+        Bitmap m = photoViewer.E4.m();
+        if (photoViewer.g2 == 11) {
+            photoViewer.k6 = photoViewer.a6;
+            photoViewer.j6 = photoViewer.Z5;
+            photoViewer.l6 = photoViewer.c6;
+            photoViewer.m6 = photoViewer.d6;
+            photoViewer.h6 = 0.0f;
+        }
+        if (m != null) {
+            float p = photoViewer.E4.p();
+            float n = photoViewer.E4.n();
+            float min2 = Math.min(photoViewer.j0(2) / p, photoViewer.g0(2, false) / n);
+            if (photoViewer.g2 == 1) {
+                photoViewer.f6 = -nm.M(36.0f);
+                min = photoViewer.k0(false);
             } else {
-                i = 4;
+                int i4 = -nm.M(93.0f);
+                if (!photoViewer.s) {
+                    i = nm.m / 2;
+                } else {
+                    i = 0;
+                }
+                photoViewer.f6 = i4 + i;
+                nu6 nu6Var = (nu6) photoViewer.Z4.d;
+                if (nu6Var != null && ((i2 = nu6Var.k) == 90 || i2 == 270)) {
+                    min = Math.min(photoViewer.j0(photoViewer.w4) / n, photoViewer.h0() / p);
+                } else {
+                    min = Math.min(photoViewer.j0(photoViewer.w4) / p, photoViewer.h0() / n);
+                }
             }
-            qt8Var.setVisibility(i);
+            photoViewer.g6 = min2 / min;
+            Rect rect = photoViewer.w2;
+            photoViewer.e6 = (rect.left / 2) - (rect.right / 2);
+            photoViewer.p6 = System.currentTimeMillis();
+            photoViewer.T6 = true;
         }
-        if (!photoViewer.h2 && !photoViewer.i2) {
-            int i2 = photoViewer.g2;
-            if ((i2 == 0 || i2 == 4 || ((i2 == 2 || i2 == 5) && photoViewer.j7.size() > 1)) && !photoViewer.i4) {
-                photoViewer.R0.setVisibility(0);
-                photoViewer.S0.setVisibility(0);
-                photoViewer.E2();
-            }
-        }
+        AnimatorSet animatorSet = new AnimatorSet();
+        photoViewer.r6 = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(photoViewer, fp.g, 0.0f, 1.0f), ObjectAnimator.ofFloat(photoViewer.M1.getToolsView(), View.TRANSLATION_Y, nm.M(186.0f), 0.0f));
+        photoViewer.r6.setDuration(200L);
+        photoViewer.r6.addListener(new gx7(this, (byte) 17));
+        photoViewer.r6.start();
     }
 }

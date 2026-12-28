@@ -1,6 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface gs3 {
-    void d(TLRPC.TL_error tL_error, String str);
+import android.os.Handler;
+import android.os.Message;
+public final class gs3 implements Handler.Callback {
+    @Override
+    public final boolean handleMessage(Message message) {
+        return true;
+    }
 }

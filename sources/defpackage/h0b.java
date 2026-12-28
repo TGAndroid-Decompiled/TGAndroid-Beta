@@ -1,160 +1,144 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLMethod;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class h0b extends no9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public int n;
-    public final s1b r;
+import org.telegram.ui.LaunchActivity;
+public final class h0b implements Runnable {
+    public final byte a = 1;
+    public final c3b b;
+    public final TLObject c;
+    public final long d;
+    public final long e;
+    public final TLRPC.TL_error f;
+    public final long h;
+    public final Object n;
 
-    public h0b(s1b s1bVar, Context context) {
-        this.r = s1bVar;
-        this.c = context;
+    public h0b(c3b c3bVar, ze zeVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
+        this.b = c3bVar;
+        this.n = zeVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.h = j3;
+        this.f = tL_error;
     }
 
     @Override
-    public final boolean D(pp9 pp9Var) {
-        int i = pp9Var.f;
-        if (i != 14 && i != 25) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void E(long j) {
-        e eVar = this.r.k1;
-        if (!this.e) {
-            ?? tLMethod = new TLMethod();
-            TLRPC.InputUser s1 = eVar.getMessagesController().s1(F());
-            tLMethod.user_id = s1;
-            if (s1 instanceof TLRPC.TL_inputUserEmpty) {
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                c3b c3bVar = this.b;
+                TLObject tLObject = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                long j3 = this.h;
+                TLRPC.TL_error tL_error = this.f;
+                c3bVar.getClass();
+                ((ze) this.n).b(400L);
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if (emb.d(hqb.boolTrue, tLObject)) {
+                        c3bVar.dismiss();
+                        o5b.v(c3bVar.a, false).M(j);
+                        if (j >= 0) {
+                            rzc c2 = gj7.w1(c3bVar.a).c2(j2);
+                            if (c2 != null) {
+                                int max = Math.max(0, c2.stargifts_count - 1);
+                                c2.stargifts_count = max;
+                                if (max <= 0) {
+                                    c2.flags2 &= -257;
+                                }
+                            }
+                            o5b.v(c3bVar.a, false).L();
+                            o5b.v(c3bVar.a, false).Q(true);
+                            if (!(T instanceof s7b)) {
+                                s7b s7bVar = new s7b();
+                                s7bVar.whenFullyVisible(new vx9(s7bVar, j3, (byte) 4));
+                                T.presentFragment(s7bVar);
+                                return;
+                            }
+                            u41.b0(T).I(2131624238, ki6.M0(2131750099, null), ki6.H(',', "Gift2Converted", (int) j3)).k(true);
+                            return;
+                        }
+                        Bundle bundle = new Bundle();
+                        bundle.putLong("chat_id", -j);
+                        bundle.putBoolean("start_from_monetization", true);
+                        z9b z9bVar = new z9b(bundle);
+                        bv0.g(c3bVar.a).h(j, true);
+                        bv0.g(c3bVar.a).l(j);
+                        z9bVar.whenFullyVisible(new vx9(z9bVar, j3, (byte) 5));
+                        T.presentFragment(z9bVar);
+                        return;
+                    } else if (tL_error != null) {
+                        c3bVar.i().t(u41.W(tL_error.text), null).k(false);
+                        return;
+                    } else {
+                        c3bVar.i().t(ki6.M0(2131743328, null), null).k(false);
+                        return;
+                    }
+                }
                 return;
-            }
-            tLMethod.limit = 100;
-            tLMethod.max_id = j;
-            this.e = true;
-            f();
-            this.n = eVar.getConnectionsManager().sendRequest(tLMethod, new sja(this, (byte) 1));
-            eVar.getConnectionsManager().bindRequestToGuid(this.n, eVar.getClassGuid());
-        }
-    }
-
-    public final long F() {
-        s1b s1bVar = this.r;
-        long j = s1bVar.c1;
-        if (dm3.B(j)) {
-            return s1bVar.k1.getMessagesController().c1(Integer.valueOf((int) (j & 4294967295L))).user_id;
-        }
-        return j;
-    }
-
-    public final boolean G() {
-        TLRPC.User b2;
-        if (!this.d.isEmpty() && (b2 = this.r.k1.getMessagesController().b2(Long.valueOf(F()))) != null && !b2.bot && !b2.self && !zfe.z(b2)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
-            return 1;
-        }
-        int size = arrayList.size();
-        if (!arrayList.isEmpty()) {
-            if (G()) {
-                size++;
-            }
-            if (!this.h) {
-                return size + 1;
-            }
-            return size;
-        }
-        return size;
-    }
-
-    @Override
-    public final int d(int i) {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
-            return 15;
-        }
-        if (G()) {
-            if (i == 0) {
-                return 25;
-            }
-            i--;
-        }
-        if (i < arrayList.size()) {
-            return 14;
-        }
-        return 16;
-    }
-
-    @Override
-    public final void t(pp9 pp9Var, int i) {
-        int i2 = pp9Var.f;
-        View view = pp9Var.a;
-        boolean z = false;
-        if (i2 == 14) {
-            if (view instanceof pc9) {
-                pc9 pc9Var = (pc9) view;
-                if (G()) {
-                    i--;
-                }
-                ArrayList arrayList = this.d;
-                pc9Var.t((TLRPC.Chat) arrayList.get(i), null, null, null, false, false);
-                if (i != arrayList.size() - 1 || !this.h) {
-                    z = true;
-                }
-                pc9Var.P = z;
-            }
-        } else if (i2 == 25 && (view instanceof ow6)) {
-            ((ow6) view).b(2131232191, 5, qo6.a0(null, null, 2131751668, zfe.k(this.r.k1.getMessagesController().b2(Long.valueOf(F())), true)), true);
-        }
-    }
-
-    @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        pc9 pc9Var;
-        s1b s1bVar = this.r;
-        krd krdVar = s1bVar.u1;
-        Context context = this.c;
-        if (i != 14) {
-            if (i != 15) {
-                if (i != 25) {
-                    it4 it4Var = new it4(context, krdVar);
-                    it4Var.setIsSingleCell(true);
-                    it4Var.x = false;
-                    it4Var.setViewType(1);
-                    pc9Var = it4Var;
+            default:
+                c3b c3bVar2 = this.b;
+                TLObject tLObject2 = this.c;
+                long j4 = this.d;
+                long j5 = this.e;
+                d8f d8fVar = (d8f) this.n;
+                TLRPC.TL_error tL_error2 = this.f;
+                long j6 = this.h;
+                if (tLObject2 instanceof gfd) {
+                    gfd gfdVar = (gfd) tLObject2;
+                    gj7.w1(c3bVar2.a).q4(gfdVar.updates.users, false);
+                    gj7.w1(c3bVar2.a).j4(gfdVar.updates.chats, false);
+                    o5b.v(c3bVar2.a, false).Q(false);
+                    o5b.v(c3bVar2.a, false).M(j4);
+                    o5b.v(c3bVar2.a, false).M(j5);
+                    o5b.v(c3bVar2.a, false).L();
+                    d8fVar.a(null);
+                    e T2 = LaunchActivity.T();
+                    if (T2 != null) {
+                        if (j4 >= 0 && j5 >= 0) {
+                            yv1 ra = yv1.ra(j4);
+                            ra.whenFullyVisible(new q0b(c3bVar2, ra, j4, (byte) 1));
+                            T2.presentFragment(ra);
+                        } else {
+                            n41 I = u41.b0(T2).I(2131624029, ki6.M0(2131749763, null), nm.X2(ki6.a0(null, null, 2131749764, c3bVar2.r1(), fj3.s(j4))));
+                            I.u = true;
+                            I.j();
+                        }
+                    }
+                    Utilities.d.b(new s0b(c3bVar2, gfdVar, (byte) 1));
+                    return;
+                } else if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
+                    if (!gj7.w1(c3bVar2.a).p5()) {
+                        c3bVar2.e2.setLoading(false);
+                        o5b.d0(c3bVar2.getContext(), c3bVar2.K0);
+                        return;
+                    }
+                    o5b v = o5b.v(c3bVar2.a, false);
+                    p50 p50Var = new p50(c3bVar2, j6, j4, d8fVar, (byte) 15);
+                    v.e = false;
+                    v.n(p50Var, false, true);
+                    v.e = true;
+                    return;
                 } else {
-                    ow6 ow6Var = new ow6(context, krdVar);
-                    ow6Var.a(ord.p6, ord.o6);
-                    ow6Var.setTextLeft(an.C);
-                    pc9Var = ow6Var;
+                    d8fVar.a(tL_error2);
+                    c3bVar2.i().g0(tL_error2, false);
+                    return;
                 }
-            } else {
-                wj G = s1b.G(6, s1bVar.c1, krdVar, context);
-                G.setLayoutParams(new bp9(-1, -1));
-                return new pp9(G);
-            }
-        } else {
-            pc9 pc9Var2 = new pc9(context, krdVar);
-            pc9Var2.I0 = true;
-            pc9Var = pc9Var2;
         }
-        return qz6.h(pc9Var, pc9Var, -1, -2);
+    }
+
+    public h0b(c3b c3bVar, TLObject tLObject, long j, long j2, d8f d8fVar, TLRPC.TL_error tL_error, long j3) {
+        this.b = c3bVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.n = d8fVar;
+        this.f = tL_error;
+        this.h = j3;
     }
 }

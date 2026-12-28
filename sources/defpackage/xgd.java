@@ -2,34 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xgd extends TLMethod {
-    public String comment;
-    private int flags;
-    public o4c peer;
-    public int rating;
-    public boolean user_initiative;
-
+import org.telegram.tgnet.Vector;
+public final class xgd extends wgd {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    public final String getName() {
+        return "photos.photos";
     }
 
     @Override
-    public final String getName() {
-        return "phone.setCallRating";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1508562471);
-        int flag = TLObject.setFlag(this.flags, 1, this.user_initiative);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.rating);
-        outputSerializedData.writeString(this.comment);
+        outputSerializedData.writeInt32(-1916114267);
+        Vector.serialize(outputSerializedData, this.photos);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,67 +1,141 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class vab implements qhe {
-    public final geb a;
-    public final g75 b;
-    public final il c;
-    public final TL_stars.TL_starGiftUnique d;
-    public final long e;
-    public final TLRPC.TL_textWithEntities f;
-    public final boolean g;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+public abstract class vab extends v61 {
+    public final xn0 p0;
+    public final RectF q0;
+    public byte r0;
+    public final mbb s0;
+    public final wie t0;
+    public int u0;
+    public boolean v0;
 
-    public vab(geb gebVar, g75 g75Var, il ilVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        this.a = gebVar;
-        this.b = g75Var;
-        this.c = ilVar;
-        this.d = tL_starGiftUnique;
-        this.e = j;
-        this.f = tL_textWithEntities;
-        this.g = z;
+    public vab(mbb mbbVar, ContextThemeWrapper contextThemeWrapper, wie wieVar, tn0 tn0Var) {
+        super(wieVar, contextThemeWrapper, false);
+        this.q0 = new RectF();
+        this.u0 = 8;
+        this.t0 = wieVar;
+        this.s0 = mbbVar;
+        this.p0 = new xn0(tn0Var, this, 0, true);
+        setWillNotDraw(false);
+        setTextColor(-1);
+        setFlickeringLoading(true);
+        this.d.x(nm.o());
+        removeView(this.r);
+        setForeground(aje.W(aje.q1(0.08f, -1), 8, 8));
+        setPadding(nm.M(24.0f), 0, nm.M(24.0f), 0);
     }
 
     @Override
-    public final void a(Object obj) {
-        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
-        final geb gebVar = this.a;
-        gebVar.e2.setLoading(false);
-        final g75 g75Var = this.b;
-        if (g75Var != null) {
-            g75Var.A0(false);
+    public void onDraw(Canvas canvas) {
+        boolean z = this.l0;
+        RectF rectF = this.q0;
+        if (z) {
+            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
+            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
+        } else {
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         }
-        if (tL_payments_paymentFormStarGift == null) {
-            return;
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        if (this.v0) {
+            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), 1073741824);
         }
-        jdb jdbVar = new jdb(this.c, tL_payments_paymentFormStarGift);
-        Context context = gebVar.getContext();
-        krd krdVar = gebVar.K0;
-        int i = gebVar.a;
-        String r1 = gebVar.r1();
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-        final long j = this.e;
-        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
-        final boolean z = this.g;
-        ldb ldbVar = new ldb(context, krdVar, tL_starGiftUnique, jdbVar, i, j, r1, false, new jhe() {
-            @Override
-            public final void a(Object obj2, Object obj3) {
-                jdb jdbVar2 = (jdb) obj2;
-                f31 f31Var = (f31) obj3;
-                f31Var.d();
-                geb gebVar2 = geb.this;
-                sgb u = sgb.u(gebVar2.a, jdbVar2.a);
-                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = jdbVar2.b;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
-                long j2 = j;
-                u.f(tL_payments_paymentFormStarGift2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new zj8(gebVar2, f31Var, tL_starGiftUnique2, j2, g75Var, (byte) 1));
-            }
-        });
-        ldbVar.p = tL_textWithEntities;
-        ldbVar.q = z;
-        if (u98.g(gebVar.a, tL_starGiftUnique, j)) {
-            ldbVar.k = new mv0(gebVar, tL_starGiftUnique, j, tL_textWithEntities, z, g75Var, (byte) 7);
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        jbb[] jbbVarArr;
+        mbb mbbVar = this.s0;
+        super.setAlpha((!mbbVar.H || (jbbVarArr = mbbVar.L) == null || jbbVarArr.length <= 0) ? 0.0f : 0.0f);
+    }
+
+    public void setCancelState(boolean z) {
+        this.r0 = (byte) 2;
+        i(ki6.M0(2131752532, null), z, true);
+    }
+
+    public void setCutOutState(boolean z) {
+        this.r0 = (byte) 0;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        so2 so2Var = new so2(2131231761, 0);
+        so2Var.c(nm.M(22.0f));
+        so2Var.r = nm.M(1.0f);
+        so2Var.s = nm.M(2.0f);
+        so2Var.K = 1.2f;
+        spannableStringBuilder.setSpan(so2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ki6.M0(2131745236, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setEraseState(boolean z) {
+        this.r0 = (byte) 3;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        so2 so2Var = new so2(2131231740, 0);
+        so2Var.c(nm.M(20.0f));
+        so2Var.r = nm.M(-3.0f);
+        spannableStringBuilder.setSpan(so2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ki6.M0(2131745234, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setOutlineState(boolean z) {
+        this.r0 = (byte) 6;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        so2 so2Var = new so2(2131231771, 0);
+        so2Var.c(nm.M(20.0f));
+        so2Var.r = nm.M(-3.0f);
+        spannableStringBuilder.setSpan(so2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ki6.M0(2131745233, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setRad(int i) {
+        this.u0 = i;
+        setForeground(aje.W(aje.u0(aje.c6, this.t0), i, i));
+    }
+
+    public void setRestoreState(boolean z) {
+        this.r0 = (byte) 4;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        so2 so2Var = new so2(2131231741, 0);
+        so2Var.c(nm.M(20.0f));
+        so2Var.r = nm.M(-3.0f);
+        spannableStringBuilder.setSpan(so2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ki6.M0(2131745232, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setUndoCutState(boolean z) {
+        this.r0 = (byte) 1;
+    }
+
+    public void setUndoState(boolean z) {
+        this.r0 = (byte) 5;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        so2 so2Var = new so2(2131232562, 0);
+        so2Var.c(nm.M(20.0f));
+        so2Var.r = nm.M(-3.0f);
+        spannableStringBuilder.setSpan(so2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ki6.M0(2131745230, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        if (Build.VERSION.SDK_INT < 24) {
+            super.setVisibility(8);
+        } else {
+            super.setVisibility(i);
         }
-        ldbVar.b();
     }
 }

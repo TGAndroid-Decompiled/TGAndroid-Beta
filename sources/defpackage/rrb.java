@@ -1,50 +1,23 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-public final class rrb implements srb, s2f {
-    public final byte a;
-    public final File b;
-
-    public rrb(File file, byte b) {
-        this.a = b;
-        this.b = file;
-    }
-
-    @Override
-    public final InputStream a() {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 2:
-                return new FileInputStream(file);
-            case 3:
-                if (!file.exists()) {
-                    return null;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+public abstract class rrb extends TLObject {
+    public static rrb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1007487743) {
+            if (i != -910564679) {
+                if (i != -867328308) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
                 }
-                return new FileInputStream(file);
-            case 4:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            default:
-                return new FileInputStream(file);
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
         }
-    }
-
-    @Override
-    public final Bitmap i(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                return BitmapFactory.decodeFile(file.getPath(), options);
-            default:
-                return BitmapFactory.decodeFile(file.getPath(), options);
-        }
+        return (rrb) TLObject.TLdeserialize("BusinessAwayMessageSchedule", tLObject, inputSerializedData, i, z);
     }
 }

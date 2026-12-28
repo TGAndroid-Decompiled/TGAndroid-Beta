@@ -1,48 +1,32 @@
 package defpackage;
-public final class zrf implements euf {
-    public final short a;
 
-    public zrf(int i) {
-        this.a = i;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class zrf extends AnimatorListenerAdapter {
+    public final v22 a;
+    public final hpf b;
+    public final asf c;
+
+    public zrf(asf asfVar, v22 v22Var, hpf hpfVar) {
+        this.c = asfVar;
+        this.a = v22Var;
+        this.b = hpfVar;
     }
 
     @Override
-    public final Class annotationType() {
-        return euf.class;
+    public final void onAnimationCancel(Animator animator) {
+        this.c.b();
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof euf) {
-                euf eufVar = (euf) obj;
-                if (this.a == eufVar.zza() && ytf.a.equals(eufVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void onAnimationEnd(Animator animator) {
+        this.c.b();
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            nm.x1(this.b);
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (ytf.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ytf.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final ytf zzb() {
-        return ytf.a;
     }
 }

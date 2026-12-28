@@ -1,23 +1,17 @@
 package defpackage;
+public final class l90 implements mz7 {
+    public static final l90 a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Set;
-public abstract class l90 {
-    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
+    static {
+        kf4.c("messagingClientEventExtension");
+    }
 
-    public static void a(File file, ArrayList arrayList) {
-        File[] listFiles;
-        if (file != null && (listFiles = file.listFiles()) != null) {
-            for (File file2 : listFiles) {
-                if (file2.isDirectory()) {
-                    a(file2, arrayList);
-                } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
-                    arrayList.add(new k90(file2));
-                }
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

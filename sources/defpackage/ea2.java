@@ -1,39 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class ea2 extends yh6 {
-    public final v52 r;
+import android.text.SpannableStringBuilder;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+public final class ea2 implements d8f {
+    public final byte a;
+    public final la2 b;
 
-    public ea2(v52 v52Var, Context context) {
-        super(context);
-        this.r = v52Var;
+    public ea2(la2 la2Var, byte b) {
+        this.a = b;
+        this.b = la2Var;
     }
 
     @Override
-    public final int k(int i, View view) {
-        int i2;
-        oa2 oa2Var = (oa2) this.r.V;
-        if (oa2Var.k1) {
-            i = -1;
+    public final void a(Object obj) {
+        nn[] nnVarArr;
+        xfe xfeVar;
+        long j;
+        byte b = this.a;
+        la2 la2Var = this.b;
+        switch (b) {
+            case 0:
+                la2Var.a0 = (ahd) obj;
+                if (!la2Var.L.keySet().equals(la2Var.N.keySet())) {
+                    la2Var.m0(false);
+                    return;
+                }
+                return;
+            case 1:
+                Boolean bool = (Boolean) obj;
+                da2 da2Var = la2Var.e0;
+                if (!la2Var.o0()) {
+                    int editTextSelectionEnd = la2Var.h.getEditTextSelectionEnd();
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(la2Var.h.getText());
+                    for (nn nnVar : (nn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), nn.class)) {
+                        if (spannableStringBuilder.getSpanEnd(nnVar) == editTextSelectionEnd) {
+                            la2Var.L.remove(Long.valueOf(nnVar.documentId));
+                            la2Var.M.remove(Long.valueOf(nnVar.documentId));
+                            la2Var.b.z(Long.valueOf(nnVar.documentId));
+                            if (nnVar.documentId == -1 && (xfeVar = la2Var.r) != null) {
+                                xfeVar.setChecked(false);
+                                la2Var.h.setMaxLength(la2Var.R);
+                            }
+                            if (bool.booleanValue()) {
+                                la2Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
+                                nm.r(da2Var);
+                                nm.i3(da2Var, 350L);
+                                return;
+                            }
+                            nnVar.setRemoved(new ll7(la2Var, nnVar, editTextSelectionEnd, (byte) 17));
+                            la2Var.k0(nnVar);
+                            la2Var.m0(false);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                if (!la2Var.isFinishing()) {
+                    la2Var.s.setLoading(false);
+                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
+                        la2Var.finishFragment();
+                        return;
+                    }
+                    az1 az1Var = new az1(la2Var, tL_error, (byte) 23);
+                    if (la2Var.a0 == null) {
+                        j = 200;
+                    } else {
+                        j = 0;
+                    }
+                    nm.i3(az1Var, j);
+                    return;
+                }
+                return;
+            default:
+                la2Var.Y = ((Integer) obj).intValue();
+                return;
         }
-        int k = super.k(i, view);
-        if (oa2Var.k1) {
-            k += an.M(160.0f);
-        }
-        if (!oa2Var.k1) {
-            k = de9.f(7.0f, oa2Var.g1 - oa2Var.d.W.c, k);
-        }
-        if (oa2Var.k1 && k == 0 && (i2 = oa2Var.l1) >= 0) {
-            oa2Var.z0(i2);
-            oa2Var.l1 = -1;
-        }
-        oa2Var.k1 = false;
-        return k;
-    }
-
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
     }
 }

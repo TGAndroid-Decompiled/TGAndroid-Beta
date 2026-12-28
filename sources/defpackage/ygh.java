@@ -1,42 +1,17 @@
 package defpackage;
+public final class ygh implements mz7 {
+    public static final ygh a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class ygh extends sb5 {
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
-        if (queryLocalInterface instanceof pjf) {
-            return (pjf) queryLocalInterface;
-        }
-        return new ebf(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
-    }
-
-    @Override
-    public final ig4[] f() {
-        return oqf.e;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        throw new ClassCastException();
     }
 }

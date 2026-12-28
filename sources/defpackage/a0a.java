@@ -1,27 +1,18 @@
 package defpackage;
-
-import java.util.ArrayList;
-import java.util.HashMap;
 public final class a0a {
-    public String a;
-    public boolean b;
-    public String c;
-    public HashMap d;
-    public final ArrayList e = new ArrayList();
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
 
-    public final String a(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap == null) {
-            return null;
-        }
-        return (String) hashMap.get(str);
+    static {
+        String str = t7f.a;
+        c = "0";
+        d = "1";
     }
 
-    public final boolean b(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap != null && hashMap.containsKey(str)) {
-            return true;
-        }
-        return false;
+    public a0a(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

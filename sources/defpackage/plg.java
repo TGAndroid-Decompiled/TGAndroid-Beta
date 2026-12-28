@@ -1,17 +1,20 @@
 package defpackage;
-public final class plg implements t68 {
-    public static final plg a = new Object();
+public final class plg implements Runnable {
+    public final wqg a;
+    public final dpg b;
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
+    public plg(wqg wqgVar, dpg dpgVar) {
+        this.a = wqgVar;
+        this.b = dpgVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void run() {
+        if (this.a.a == this) {
+            dpg dpgVar = this.b;
+            if (gmg.h.f(this.a, this, wqg.h(dpgVar))) {
+                wqg.j(this.a);
+            }
         }
-        throw new ClassCastException();
     }
 }

@@ -1,6 +1,6 @@
 package defpackage;
-public final class ym0 {
-    public byte a = 100;
-    public boolean b = false;
-    public boolean c;
+
+import android.graphics.Canvas;
+public interface ym0 {
+    void l(Canvas canvas, int i);
 }

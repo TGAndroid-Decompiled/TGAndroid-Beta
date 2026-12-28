@@ -1,36 +1,24 @@
 package defpackage;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-public final class dsa implements bra {
-    public final nsa a;
-
-    public dsa(nsa nsaVar) {
-        nsaVar.getClass();
-        this.a = nsaVar;
-    }
+import android.media.MediaFormat;
+public final class dsa implements kaf {
+    public final long[] a = new long[8];
+    public final long[] b = new long[8];
+    public int c;
+    public int d;
 
     @Override
-    public final Object c() {
-        return new csa(this.a.a(null), null, null);
-    }
-
-    @Override
-    public final void f(Object obj, yce yceVar) {
-        byte[] bytes = j96.d.b(csa.Companion.serializer(), (csa) obj).getBytes(kn1.a);
-        bytes.getClass();
-        yceVar.a.write(bytes);
-    }
-
-    @Override
-    public final Object g(FileInputStream fileInputStream) {
-        try {
-            j96 j96Var = j96.d;
-            String str = new String(t2g.b(fileInputStream), kn1.a);
-            wph wphVar = j96Var.b;
-            return (csa) j96Var.a(csa.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new IOException("Cannot parse session data", e);
+    public final void a(long j, long j2, dt4 dt4Var, MediaFormat mediaFormat) {
+        if (j2 == -9223372036854775807L) {
+            return;
+        }
+        synchronized (this) {
+            long[] jArr = this.a;
+            int i = this.c;
+            jArr[i] = j2;
+            this.b[i] = j;
+            this.c = (i + 1) % 8;
+            this.d = Math.min(this.d + 1, 8);
         }
     }
 }

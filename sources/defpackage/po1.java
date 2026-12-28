@@ -1,39 +1,19 @@
 package defpackage;
-public final class po1 implements Runnable {
-    public final byte a = 1;
-    public final rx1 b;
-    public final int c;
-    public final vh7 d;
+public final class po1 implements d8f {
+    public final byte a;
+    public final long b;
+    public final long c;
+    public final Object d;
 
-    public po1(rx1 rx1Var, int i, vh7 vh7Var) {
-        this.b = rx1Var;
-        this.c = i;
-        this.d = vh7Var;
+    public po1(Object obj, long j, long j2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = j2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vh7 vh7Var = this.d;
-        int i = this.c;
-        rx1 rx1Var = this.b;
-        switch (b) {
-            case 0:
-                rx1Var.H4 = null;
-                vh7Var.k.replies.read_max_id = i;
-                return;
-            default:
-                x51.b0(rx1Var).c(qo6.M0(2131754481, null)).j();
-                kq7.w1(i).o0(false);
-                rx1Var.lb(vh7Var);
-                rx1Var.nb(vh7Var);
-                return;
-        }
-    }
-
-    public po1(rx1 rx1Var, vh7 vh7Var, int i) {
-        this.b = rx1Var;
-        this.d = vh7Var;
-        this.c = i;
+    public final void a(java.lang.Object r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.po1.a(java.lang.Object):void");
     }
 }

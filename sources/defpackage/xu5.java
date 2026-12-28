@@ -1,9 +1,22 @@
 package defpackage;
-public final class xu5 extends ta7 {
-    public jm0 I;
-
-    @Override
-    public final defpackage.jm0 G() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xu5.G():jm0");
+public abstract class xu5 {
+    public static int b(int i, int i2) {
+        if (i2 >= 0) {
+            if (i2 <= i) {
+                return i;
+            }
+            int i3 = i + (i >> 1) + 1;
+            if (i3 < i2) {
+                i3 = Integer.highestOneBit(i2 - 1) << 1;
+            }
+            if (i3 < 0) {
+                return Integer.MAX_VALUE;
+            }
+            return i3;
+        }
+        ji6.l("cannot store more than MAX_VALUE elements");
+        return 0;
     }
+
+    public abstract xu5 a(Object obj);
 }

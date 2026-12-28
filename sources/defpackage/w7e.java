@@ -1,10 +1,27 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class w7e extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class w7e extends TLMethod {
+    public h4c call;
+    public String title;
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (an.q.y * 0.33f), View.MeasureSpec.getSize(i2)), 1073741824));
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "phone.editGroupCallTitle";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(480685066);
+        this.call.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
     }
 }

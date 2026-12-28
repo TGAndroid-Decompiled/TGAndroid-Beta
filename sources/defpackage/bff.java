@@ -1,16 +1,8 @@
 package defpackage;
+public interface bff {
+    void a(int i);
 
-import android.os.Build;
-public abstract class bff {
-    public static final int a;
+    void b(float f, int i, int i2);
 
-    static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
-        }
-        a = i;
-    }
+    void c(int i);
 }

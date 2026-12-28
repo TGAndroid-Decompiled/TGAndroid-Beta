@@ -1,12 +1,32 @@
 package defpackage;
+public final class te7 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final Object f;
 
-import org.telegram.tgnet.TLRPC;
-public final class te7 {
-    public final TLRPC.Document a;
-    public final Object b;
+    public te7(int i, long j, long j2, int i2, vq2 vq2Var) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = vq2Var;
+    }
 
-    public te7(Object obj, TLRPC.Document document) {
-        this.a = document;
-        this.b = obj;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.te7.run():void");
+    }
+
+    public te7(ph0 ph0Var, long j, long j2, int i, int i2, byte b) {
+        this.a = b;
+        this.f = ph0Var;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.e = i2;
     }
 }

@@ -1,29 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class qnc extends pnc {
-    public long hash;
-    public ArrayList<TLRPC.Document> stickers;
+import org.telegram.tgnet.TLObject;
+public final class qnc extends TLObject {
+    public byte[] hash;
+    public rnc type;
 
     @Override
     public final String getName() {
-        return "messages.stickers";
+        return "secureValueHash";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.stickers = Vector.deserialize(inputSerializedData, new akd((byte) 24), z);
+        this.type = rnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.hash = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(816245886);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.stickers);
+        outputSerializedData.writeInt32(-316748368);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.hash);
     }
 }

@@ -1,70 +1,54 @@
 package defpackage;
 
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class lb1 implements RequestDelegate {
-    public final byte a;
-    public final gc1 b;
-    public final df c;
-    public final HashSet d;
-    public final TLRPC.TL_inputGroupCallInviteMessage e;
-    public final boolean f;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+public final class lb1 implements se6 {
+    public final WeakReference a;
+    public final kb1 b = new kb1(this);
 
-    public lb1(gc1 gc1Var, df dfVar, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, boolean z, byte b) {
-        this.a = b;
-        this.b = gc1Var;
-        this.c = dfVar;
-        this.d = hashSet;
-        this.e = tL_inputGroupCallInviteMessage;
-        this.f = z;
+    public lb1(jb1 jb1Var) {
+        this.a = new WeakReference(jb1Var);
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final gc1 gc1Var = this.b;
-                gc1Var.getClass();
-                final df dfVar = this.c;
-                final HashSet hashSet = this.d;
-                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage = this.e;
-                final boolean z = this.f;
-                an.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        switch (r8) {
-                            case 0:
-                                gc1Var.q0(dfVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
-                                return;
-                            default:
-                                gc1Var.p0(dfVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                final gc1 gc1Var2 = this.b;
-                final df dfVar2 = this.c;
-                final HashSet hashSet2 = this.d;
-                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage2 = this.e;
-                final boolean z2 = this.f;
-                an.h3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        switch (r8) {
-                            case 0:
-                                gc1Var2.q0(dfVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
-                                return;
-                            default:
-                                gc1Var2.p0(dfVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        jb1 jb1Var = (jb1) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && jb1Var != null) {
+            jb1Var.a = null;
+            jb1Var.b = null;
+            jb1Var.c.k(null);
         }
+        return cancel;
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.a instanceof u3;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

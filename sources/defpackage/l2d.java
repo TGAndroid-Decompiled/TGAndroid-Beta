@@ -1,31 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_feed;
-public final class l2d extends TLMethod {
-    public ArrayList<TL_feed.InputFeedPost> posts;
-    public String to_lang;
-
+public class l2d extends j2d {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_messages_translateResult.TLdeserialize(inputSerializedData, i, z);
+    public final String getName() {
+        return "webPageEmpty";
     }
 
     @Override
-    public final String getName() {
-        return "feed.translatePosts";
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.url = inputSerializedData.readString(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-422086306);
-        Vector.serialize(outputSerializedData, this.posts);
-        outputSerializedData.writeString(this.to_lang);
+        outputSerializedData.writeInt32(555358088);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.url);
+        }
     }
 }

@@ -1,28 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class itc extends TLMethod {
-    public ArrayList<String> order;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class itc extends zsc {
+    public String payload;
+    public int qts;
+    public long user_id;
 
     @Override
     public final String getName() {
-        return "account.reorderUsernames";
+        return "updateBotPurchasedPaidMedia";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.payload = inputSerializedData.readString(z);
+        this.qts = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-279966037);
-        Vector.serializeString(outputSerializedData, this.order);
+        outputSerializedData.writeInt32(675009298);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeString(this.payload);
+        outputSerializedData.writeInt32(this.qts);
     }
 }

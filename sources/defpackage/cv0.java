@@ -1,38 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class cv0 extends vh7 {
-    public r7c C3;
-    public final boolean D3;
-    public final TLRPC.BotInlineResult E3;
+import j$.util.function.Predicate$CC;
+import java.util.HashSet;
+import java.util.function.Predicate;
+public final class cv0 implements Predicate {
+    public final byte a;
+    public final HashSet b;
 
-    public cv0(int i, TLRPC.TL_message tL_message, boolean z, TLRPC.BotInlineResult botInlineResult) {
-        super(i, tL_message, true, true);
-        this.D3 = z;
-        this.E3 = botInlineResult;
+    public cv0(HashSet hashSet, byte b) {
+        this.a = b;
+        this.b = hashSet;
+    }
+
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final r7c H0() {
-        if (this.D3) {
-            r7c r7cVar = this.C3;
-            if (r7cVar == null) {
-                r7c n = v7f.n(v7f.w(this.K1, this.E3));
-                this.C3 = n;
-                return n;
-            }
-            return r7cVar;
+    public final boolean test(Object obj) {
+        boolean contains;
+        byte b = this.a;
+        HashSet hashSet = this.b;
+        ev0 ev0Var = (ev0) obj;
+        switch (b) {
+            case 0:
+                contains = hashSet.contains(Long.valueOf(ev0Var.b));
+                break;
+            default:
+                contains = hashSet.contains(Long.valueOf(ev0Var.b));
+                break;
         }
-        return super.H0();
-    }
-
-    @Override
-    public final boolean Z3() {
-        return false;
-    }
-
-    @Override
-    public final boolean a4() {
-        return false;
+        return !contains;
     }
 }

@@ -1,25 +1,19 @@
 package defpackage;
-public final class dl6 {
-    public final Object a;
-    public h61 b = new h61();
-    public boolean c;
-    public boolean d;
 
-    public dl6(Object obj) {
-        this.a = obj;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+import java.util.logging.Logger;
+public abstract class dl6 {
+    public static dl6 a(Class cls) {
+        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
+            String simpleName = cls.getSimpleName();
+            ll llVar = new ll((byte) 0);
+            llVar.b = simpleName;
+            return llVar;
         }
-        if (obj != null && dl6.class == obj.getClass()) {
-            return this.a.equals(((dl6) obj).a);
-        }
-        return false;
+        String simpleName2 = cls.getSimpleName();
+        ll llVar2 = new ll((byte) 1);
+        llVar2.b = Logger.getLogger(simpleName2);
+        return llVar2;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
+    public abstract void b(String str);
 }

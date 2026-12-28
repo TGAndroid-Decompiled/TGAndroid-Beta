@@ -1,10 +1,43 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class o8f {
+    public float a;
+    public float b;
     public float c;
-    public float a = Float.MAX_VALUE;
-    public float b = -3.4028235E38f;
-    public final StringBuilder d = new StringBuilder();
-    public final ArrayList e = new ArrayList();
+
+    public o8f(float f) {
+        d(f);
+    }
+
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float z = rh4.z(this.c, f2, f, f2);
+        if (this.a != z) {
+            this.a = z;
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean b(float f) {
+        if (this.c != f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(boolean z) {
+        if (z) {
+            float f = this.c;
+            this.a = f;
+            this.b = f;
+            return;
+        }
+        this.b = this.a;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
+    }
 }

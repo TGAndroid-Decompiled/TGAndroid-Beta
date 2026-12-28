@@ -1,193 +1,142 @@
 package defpackage;
 
-import android.hardware.camera2.CameraDevice;
-import java.util.ArrayList;
-public final class q4a extends CameraDevice.StateCallback {
-    public final byte a;
-    public final w4a b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+public final class q4a extends View {
+    public p4a a;
+    public final sn b;
+    public final in0 c;
+    public id9 d;
+    public boolean e;
+    private final Path f;
+    public final RectF h;
+    public final RectF n;
+    public boolean r;
+    public final r4a s;
 
-    public q4a(w4a w4aVar, byte b) {
-        this.a = b;
-        this.b = w4aVar;
+    public q4a(r4a r4aVar, Context context) {
+        super(context);
+        this.s = r4aVar;
+        this.b = new sn(this, 0L, 260L, h63.h);
+        this.f = new Path();
+        this.h = new RectF();
+        this.n = new RectF();
+        cxh.a(this);
+        kn0 kn0Var = r4aVar.w;
+        if (kn0Var != null) {
+            in0 c = kn0Var.c(this, null, false);
+            c.q(r4aVar.x);
+            c.v(nm.M(5.0f));
+            c.s = false;
+            gn0 gn0Var = c.k0;
+            if (gn0Var != null) {
+                gn0Var.g(false);
+            }
+            vs8.s(c, nm.M(6.0f), 4.0f);
+            this.c = c;
+        }
     }
 
-    @Override
-    public final void onClosed(CameraDevice cameraDevice) {
-        byte b = this.a;
-        w4a w4aVar = this.b;
-        switch (b) {
-            case 0:
-                w4aVar.J(cameraDevice);
-                return;
-            default:
-                w4aVar.J(cameraDevice);
-                return;
+    public final void a(boolean z, boolean z2) {
+        if (this.e == z) {
+            return;
+        }
+        this.e = z;
+        p4a p4aVar = this.a;
+        if (p4aVar != null) {
+            p4aVar.o = z;
+            sn snVar = this.b;
+            if (z2) {
+                p4aVar.h = p4aVar.M;
+                p4aVar.f = p4aVar.N;
+                p4aVar.g = p4aVar.O;
+                snVar.f(true, 0.0f);
+            } else {
+                snVar.f(true, 1.0f);
+            }
+            invalidate();
         }
     }
 
     @Override
-    public final void onDisconnected(CameraDevice cameraDevice) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                this.b.j.b("camera disconnected: id=" + cameraDevice.getId() + ", closing=" + this.b.w0.contains(cameraDevice));
-                if (this.b.w0.contains(cameraDevice)) {
-                    cameraDevice.close();
-                    return;
-                }
-                w4a w4aVar = this.b;
-                if (cameraDevice == w4aVar.s0) {
-                    w4aVar.C(cameraDevice, "disconnected", null);
-                    return;
-                }
-                if (w4aVar.V && !this.b.Z && !this.b.W) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                w4a w4aVar2 = this.b;
-                if (w4aVar2.y == cameraDevice) {
-                    w4aVar2.k();
-                    w4aVar2 = this.b;
-                    w4aVar2.y = null;
-                }
-                w4aVar2.l(cameraDevice, 1);
-                if (z) {
-                    this.b.Q(new IllegalStateException("Camera device disconnected"));
-                    return;
-                }
-                return;
-            default:
-                w4a w4aVar3 = this.b;
-                z4a z4aVar = w4aVar3.j;
-                StringBuilder sb = new StringBuilder("warm camera disconnected: id=");
-                sb.append(cameraDevice.getId());
-                sb.append(", closing=");
-                ArrayList arrayList = w4aVar3.w0;
-                sb.append(arrayList.contains(cameraDevice));
-                z4aVar.b(sb.toString());
-                if (arrayList.contains(cameraDevice)) {
-                    cameraDevice.close();
-                    return;
-                } else {
-                    w4aVar3.C(cameraDevice, "disconnected", null);
-                    return;
-                }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (!this.r) {
+            p4a p4aVar = this.a;
+            if (p4aVar != null) {
+                p4aVar.a();
+            }
+            this.r = true;
         }
     }
 
     @Override
-    public final void onError(CameraDevice cameraDevice, int i) {
-        byte b = this.a;
-        w4a w4aVar = this.b;
-        switch (b) {
-            case 0:
-                z4a z4aVar = w4aVar.j;
-                StringBuilder sb = new StringBuilder("camera error: id=");
-                sb.append(cameraDevice.getId());
-                sb.append(", error=");
-                sb.append(w4a.e(i));
-                sb.append(" (");
-                sb.append(i);
-                sb.append("), closing=");
-                ArrayList arrayList = w4aVar.w0;
-                sb.append(arrayList.contains(cameraDevice));
-                z4aVar.b(sb.toString());
-                if (arrayList.contains(cameraDevice)) {
-                    cameraDevice.close();
-                    return;
-                } else if (cameraDevice == w4aVar.s0) {
-                    w4aVar.C(cameraDevice, "error=" + w4a.e(i) + " (" + i + ")", null);
-                    return;
-                } else {
-                    if (w4aVar.y == cameraDevice) {
-                        w4aVar.k();
-                        w4aVar.y = null;
-                    }
-                    w4aVar.l(cameraDevice, 1);
-                    w4aVar.Q(new IllegalStateException("Camera device error: " + w4a.e(i) + " (" + i + ")"));
-                    return;
-                }
-            default:
-                z4a z4aVar2 = w4aVar.j;
-                StringBuilder sb2 = new StringBuilder("warm camera error: id=");
-                sb2.append(cameraDevice.getId());
-                sb2.append(", error=");
-                sb2.append(w4a.e(i));
-                sb2.append(" (");
-                sb2.append(i);
-                sb2.append("), closing=");
-                ArrayList arrayList2 = w4aVar.w0;
-                sb2.append(arrayList2.contains(cameraDevice));
-                z4aVar2.b(sb2.toString());
-                if (arrayList2.contains(cameraDevice)) {
-                    cameraDevice.close();
-                    return;
-                }
-                w4aVar.C(cameraDevice, "error=" + w4a.e(i) + " (" + i + ")", new IllegalStateException("Warm camera device error: " + w4a.e(i) + " (" + i + ")"));
-                return;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.r) {
+            p4a p4aVar = this.a;
+            if (p4aVar != null) {
+                p4aVar.b();
+            }
+            this.r = false;
         }
     }
 
     @Override
-    public final void onOpened(CameraDevice cameraDevice) {
-        String str;
-        int i = 1;
-        switch (this.a) {
-            case 0:
-                z4a z4aVar = this.b.j;
-                StringBuilder sb = new StringBuilder("camera opened: id=");
-                sb.append(cameraDevice.getId());
-                sb.append(", elapsedMs=");
-                sb.append(w4a.y(this.b.H0));
-                if (this.b.X) {
-                    str = ", switchElapsedMs=" + w4a.y(this.b.J0);
-                } else {
-                    str = "";
-                }
-                sb.append(str);
-                z4aVar.b(sb.toString());
-                if (this.b.V) {
-                    w4a w4aVar = this.b;
-                    if (!w4aVar.W) {
-                        w4aVar.y = cameraDevice;
-                        boolean z = w4aVar.n0;
-                        w4a w4aVar2 = this.b;
-                        if (z) {
-                            if (w4aVar2.z0 != null || w4aVar2.s0 == null) {
-                                w4aVar2.j.b("active camera opened; waiting for dual peer before sessions");
-                                return;
-                            } else {
-                                w4aVar2.s();
-                                return;
-                            }
-                        }
-                        w4aVar2.r();
-                        return;
-                    }
-                }
-                w4a w4aVar3 = this.b;
-                if (w4aVar3.W) {
-                    i = 2;
-                }
-                w4aVar3.l(cameraDevice, i);
-                return;
-            default:
-                if (this.b.V && !this.b.Z && this.b.n0 && this.b.t0 != null && cameraDevice.getId().equals(this.b.t0.a)) {
-                    w4a w4aVar4 = this.b;
-                    w4aVar4.s0 = cameraDevice;
-                    w4aVar4.j.b("warm camera opened: id=" + cameraDevice.getId() + ", facing=" + this.b.t0.b + ", elapsedMs=" + w4a.y(this.b.C0));
-                    w4a w4aVar5 = this.b;
-                    if (w4aVar5.y != null && w4aVar5.z == null && !w4aVar5.W) {
-                        w4aVar5.j.b("both camera devices opened; configuring dual sessions");
-                        this.b.s();
-                        return;
-                    }
-                    return;
-                }
-                this.b.j.b("stale warm camera open ignored: id=" + cameraDevice.getId());
-                this.b.l(cameraDevice, 1);
-                return;
+    public final void onDraw(Canvas canvas) {
+        int i;
+        r4a r4aVar = this.s;
+        Paint paint = r4aVar.y;
+        int width = (getWidth() - this.a.z) / 2;
+        int height = getHeight();
+        p4a p4aVar = this.a;
+        int i2 = p4aVar.A;
+        int i3 = (height - i2) / 2;
+        in0 in0Var = this.c;
+        if (in0Var != null) {
+            Rect rect = nm.Q;
+            rect.set(width, i3, p4aVar.z + width, i2 + i3);
+            RectF rectF = this.n;
+            rectF.set(rect);
+            RectF rectF2 = this.h;
+            if (!rectF.equals(rectF2)) {
+                rectF2.set(rectF);
+                jd9.h(rectF2, rectF, this.f);
+            }
+            rect.inset(-nm.M(4.0f), -nm.M(4.0f));
+            rect.right = nm.M(1.0f) + rect.right;
+            in0Var.setBounds(rect);
+            canvas.save();
+            canvas.clipPath(this.f);
+            in0Var.draw(canvas);
+            wie wieVar = r4aVar.c;
+            if (wieVar == null ? aje.I.o() : wieVar.a()) {
+                i = 687865855;
+            } else {
+                i = -1;
+            }
+            paint.setColor(i);
+            canvas.drawPath(this.f, paint);
+            canvas.restore();
         }
+        this.a.d(canvas, width, i3, this.b.f(false, 1.0f), 1.0f, false, false, 0.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M;
+        int M2 = nm.M(8.67f);
+        p4a p4aVar = this.a;
+        if (p4aVar != null) {
+            M = p4aVar.z;
+        } else {
+            M = nm.M(44.33f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M2 + M, 1073741824), i2);
     }
 }

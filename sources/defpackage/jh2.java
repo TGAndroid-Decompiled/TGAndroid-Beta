@@ -1,41 +1,36 @@
 package defpackage;
+public final class jh2 extends qe3 {
+    public final cp F = new cp((int[]) null);
+    public final uh2 G;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.messenger.ImageReceiver;
-public final class jh2 extends vg0 {
-    Path K;
-    public final r8b L;
-    public final kh2 M;
-
-    public jh2(kh2 kh2Var, Context context, r8b r8bVar) {
-        super(context);
-        this.M = kh2Var;
-        this.L = r8bVar;
-        this.K = new Path();
+    public jh2(uh2 uh2Var) {
+        this.G = uh2Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.M.h) {
-            this.K.rewind();
-            RectF rectF = an.P;
-            ImageReceiver imageReceiver = this.a;
-            rectF.set(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), this.a.w());
-            this.K.addRoundRect(rectF, an.M(2.0f), an.M(2.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.K);
-            int p = gr2.p(-1, 82);
-            r8b r8bVar = this.L;
-            r8bVar.h(p);
-            ImageReceiver imageReceiver2 = this.a;
-            r8bVar.setBounds((int) imageReceiver2.O0, (int) imageReceiver2.P0, (int) imageReceiver2.v(), (int) this.a.w());
-            r8bVar.draw(canvas);
-            invalidate();
-            canvas.restore();
+    public final void N() {
+        this.F.e();
+    }
+
+    @Override
+    public final void O() {
+        this.G.c.invalidate();
+    }
+
+    @Override
+    public final void P(kg9 kg9Var) {
+        this.G.c.invalidate();
+    }
+
+    @Override
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            this.F.d();
         }
+        super.m();
     }
 }

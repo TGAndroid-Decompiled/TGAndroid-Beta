@@ -1,34 +1,19 @@
 package defpackage;
-public final class rjh extends oqh {
-    private static final rjh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
 
-    static {
-        ?? oqhVar = new oqh();
-        zzb = oqhVar;
-        oqh.e(rjh.class, oqhVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rjh extends c4 {
+    public static final Parcelable.Creator<rjh> CREATOR = new sjh((byte) 6);
+    public final byte[] a;
+
+    public rjh(byte[] bArr) {
+        this.a = bArr;
     }
 
     @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new nqh(zzb);
-                }
-                return new oqh();
-            }
-            return new lsh(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", sr5.n, "zzf"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.c(parcel, 2, this.a);
+        wwh.s(parcel, r);
     }
 }

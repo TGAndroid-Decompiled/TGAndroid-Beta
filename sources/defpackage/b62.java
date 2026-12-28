@@ -1,37 +1,66 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class b62 implements Runnable {
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class b62 implements ov2 {
     public final byte a;
-    public final c62 b;
-    public final String c;
-    public final int d;
 
-    public b62(c62 c62Var, String str, int i, byte b) {
+    public b62(byte b) {
         this.a = b;
-        this.b = c62Var;
-        this.c = str;
-        this.d = i;
     }
 
     @Override
-    public final void run() {
+    public final void accept(Object obj) {
+        boolean z;
+        boolean z2;
+        long j;
+        boolean z3 = true;
         switch (this.a) {
             case 0:
-                c62 c62Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                c62Var.getClass();
-                an.h3(new b62(c62Var, str, i, (byte) 1));
+                View view = (View) obj;
+                boolean z4 = ChatAttachAlertPhotoLayout.T1;
+                if (view instanceof lg8) {
+                    lg8 lg8Var = (lg8) view;
+                    if (lg8Var.getPhotoEntry() != null && lg8Var.getPhotoEntry().M) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    lg8Var.g(z, Float.valueOf(250.0f));
+                    if (lg8Var.getPhotoEntry() != null && lg8Var.getPhotoEntry().c()) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    lg8Var.setHighQuality(z2);
+                    if (lg8Var.getPhotoEntry() != null) {
+                        j = lg8Var.getPhotoEntry().N;
+                    } else {
+                        j = 0;
+                    }
+                    if (ChatAttachAlertPhotoLayout.V1.size() <= 1) {
+                        z3 = false;
+                    }
+                    lg8Var.j(j, z3);
+                    return;
+                }
+                return;
+            case 1:
+                qzc qzcVar = (qzc) obj;
+                return;
+            case 2:
+                View view2 = (View) obj;
+                if (view2 instanceof q4a) {
+                    ((q4a) view2).a(false, true);
+                    return;
+                }
                 return;
             default:
-                c62 c62Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                c62Var2.getClass();
-                int i3 = mfe.w0;
-                Utilities.g.b(new b21(c62Var2, str2, new ArrayList(b03.r(i3).c0.values()), new ArrayList(b03.r(i3).i0), i3, i2));
+                View view3 = (View) obj;
+                if (view3 instanceof q4a) {
+                    ((q4a) view3).a(false, true);
+                    return;
+                }
                 return;
         }
     }

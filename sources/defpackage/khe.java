@@ -1,4 +1,8 @@
 package defpackage;
-public interface khe {
-    Object h(Integer num, Object obj);
+
+import android.text.Layout;
+public interface khe extends jhe {
+    Layout getStaticTextLayout();
+
+    CharSequence getText();
 }

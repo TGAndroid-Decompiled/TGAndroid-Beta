@@ -1,140 +1,95 @@
 package defpackage;
+public final class z37 implements yx4 {
+    public final byte a = 0;
+    public final c37 b;
+    public final boolean c;
+    public final d47 d;
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public final class z37 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final int f;
-    public final boolean h;
-    public final ii0 n;
-    public final Object r;
-
-    public z37(q57 q57Var, int i, ArrayList arrayList, boolean z, long j, int i2, int i3, long j2) {
-        this.n = q57Var;
-        this.b = i;
-        this.r = arrayList;
-        this.h = z;
-        this.c = j;
-        this.e = i2;
-        this.f = i3;
-        this.d = j2;
+    public z37(d47 d47Var, c37 c37Var, boolean z) {
+        this.d = d47Var;
+        this.b = c37Var;
+        this.c = z;
     }
 
     @Override
-    public final void run() {
-        SQLitePreparedStatement executeFast;
-        int i;
-        int i2;
-        int i3;
-        byte b = this.a;
-        Object obj = this.r;
-        ii0 ii0Var = this.n;
-        switch (b) {
+    public final void h(Throwable th) {
+        switch (this.a) {
             case 0:
-                q57 q57Var = (q57) ii0Var;
-                ArrayList arrayList = (ArrayList) obj;
-                int i4 = this.b;
-                boolean z = this.h;
-                long j = this.c;
-                int i5 = this.e;
-                int i6 = this.f;
-                long j2 = this.d;
-                if (i4 == 0) {
-                    try {
-                        if (arrayList.isEmpty() || z) {
-                            q57Var.getMessagesStorage().H(i5, i6, j, j2);
-                            j2 = j2;
-                            i6 = i6;
-                            i5 = i5;
-                            j = j;
-                            if (arrayList.isEmpty()) {
-                                return;
-                            }
-                        }
-                    } catch (Exception e) {
-                        mk4.g(e, true);
-                        return;
-                    }
-                }
-                q57Var.getMessagesStorage().b.beginTransaction();
-                int i7 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-                if (i7 != 0) {
-                    executeFast = q57Var.getMessagesStorage().b.executeFast("REPLACE INTO media_topics VALUES(?, ?, ?, ?, ?, ?)");
-                } else {
-                    executeFast = q57Var.getMessagesStorage().b.executeFast("REPLACE INTO media_v4 VALUES(?, ?, ?, ?, ?)");
-                }
-                int size = arrayList.size();
-                int i8 = 0;
-                while (i8 < size) {
-                    Object obj2 = arrayList.get(i8);
-                    i8++;
-                    TLRPC.Message message = (TLRPC.Message) obj2;
-                    if (q57.u(message)) {
-                        executeFast.requery();
-                        vh7.E5(message);
-                        i2 = i7;
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                        message.serializeToStream(nativeByteBuffer);
-                        i3 = i4;
-                        executeFast.bindInteger(1, message.id);
-                        executeFast.bindLong(2, j);
-                        int i9 = 3;
-                        if (i2 != 0) {
-                            executeFast.bindLong(3, j2);
-                            i9 = 4;
-                        }
-                        executeFast.bindInteger(i9, message.date);
-                        executeFast.bindInteger(i9 + 1, i6);
-                        executeFast.bindByteBuffer(i9 + 2, nativeByteBuffer);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    } else {
-                        i2 = i7;
-                        i3 = i4;
-                    }
-                    i7 = i2;
-                    i4 = i3;
-                }
-                int i10 = i4;
-                executeFast.dispose();
-                if (!z || i5 != 0 || i10 != 0) {
-                    if (z && i10 == 0) {
-                        i = 1;
-                    } else {
-                        i = ((TLRPC.Message) arrayList.get(arrayList.size() - 1)).id;
-                    }
-                    if (i10 != 0) {
-                        q57Var.getMessagesStorage().v(j, i, ((TLRPC.Message) arrayList.get(0)).id, i6, j2);
-                    } else if (i5 != 0) {
-                        q57Var.getMessagesStorage().v(j, i, i5, i6, j2);
-                    } else {
-                        q57Var.getMessagesStorage().v(j, i, Integer.MAX_VALUE, i6, j2);
-                    }
-                }
-                q57Var.getMessagesStorage().b.commitTransaction();
+                cdg.e("MediaSessionImpl", "Failed calling onPlayRequested", th);
                 return;
             default:
-                int i11 = this.f;
-                boolean z2 = this.h;
-                ((at7) ii0Var).H0(this.b, this.e, i11, this.c, this.d, (TLRPC.messages_Messages) obj, z2);
+                if (th instanceof UnsupportedOperationException) {
+                    cdg.h("MediaSessionImpl", "UnsupportedOperationException: Make sure to implement MediaSession.Callback.onPlaybackResumption() if you add a media button receiver to your manifest or if you implement the recent media item contract with your MediaLibraryService.", th);
+                } else {
+                    cdg.e("MediaSessionImpl", "Failure calling MediaSession.Callback.onPlaybackResumption(): " + th.getMessage(), th);
+                }
+                d47 d47Var = this.d;
+                t7f.N(d47Var.t);
+                if (this.c) {
+                    d47Var.n(this.b);
+                    return;
+                }
                 return;
         }
     }
 
-    public z37(at7 at7Var, int i, TLRPC.messages_Messages messages_messages, long j, long j2, int i2, int i3, boolean z) {
-        this.n = at7Var;
-        this.b = i;
-        this.r = messages_messages;
-        this.c = j;
-        this.d = j2;
-        this.e = i2;
-        this.f = i3;
-        this.h = z;
+    @Override
+    public final void onSuccess(Object obj) {
+        boolean z;
+        boolean z2;
+        byte b = this.a;
+        d47 d47Var = this.d;
+        boolean z3 = this.c;
+        c37 c37Var = this.b;
+        switch (b) {
+            case 0:
+                if (((Boolean) obj).booleanValue()) {
+                    if (d47Var.t.m0(16) && d47Var.t.u() != null) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (!d47Var.t.m0(31) && !d47Var.t.m0(20)) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    c37 q = d47Var.q(c37Var);
+                    ko8 ko8Var = new ko8();
+                    ko8Var.a.c(1);
+                    lo8 b2 = ko8Var.b();
+                    if (!z) {
+                        if (!z2) {
+                            cdg.g("MediaSessionImpl", "Play requested without current MediaItem, but playback resumption prevented by missing available commands");
+                        } else {
+                            d47Var.e.getClass();
+                            ru5 b3 = bmh.b(new UnsupportedOperationException());
+                            b3.b(new zx4(b3, new z37(d47Var, q, z3, b2), (byte) 0), new ig2(d47Var, (byte) 2));
+                            return;
+                        }
+                    }
+                    t7f.N(d47Var.t);
+                    if (z3) {
+                        d47Var.n(q);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                dsh.b(d47Var.t, (d37) obj);
+                t7f.N(d47Var.t);
+                if (z3) {
+                    d47Var.n(c37Var);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public z37(d47 d47Var, c37 c37Var, boolean z, lo8 lo8Var) {
+        this.d = d47Var;
+        this.b = c37Var;
+        this.c = z;
     }
 }

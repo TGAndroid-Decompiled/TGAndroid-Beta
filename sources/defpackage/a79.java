@@ -1,181 +1,125 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.RectF;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.PointF;
+import android.text.TextUtils;
 import android.util.SparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class a79 extends s1b {
-    public boolean n2;
-    public final ProfileActivity o2;
+import android.view.TextureView;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.Utilities;
+public final class a79 implements Runnable {
+    public final byte a;
+    public final wd1 b;
 
-    public a79(ProfileActivity profileActivity, Context context, long j, k1b k1bVar, int i, ArrayList arrayList, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i2, int i3, ProfileActivity profileActivity2, ProfileActivity profileActivity3, krd krdVar, go0 go0Var) {
-        super(context, j, k1bVar, i, arrayList, chatFull, userFull, i2, i3, profileActivity2, profileActivity3, 1, krdVar, go0Var);
-        this.o2 = profileActivity;
+    public a79(wd1 wd1Var, byte b) {
+        this.a = b;
+        this.b = wd1Var;
     }
 
     @Override
-    public final void P0(SparseArray sparseArray) {
-        char c;
-        ProfileActivity profileActivity = this.o2;
-        if (profileActivity.v1) {
-            int size = sparseArray.size();
-            int selectedTab = getSelectedTab();
-            if (!s1b.z0(selectedTab) && selectedTab != 8) {
-                if (selectedTab == 9) {
-                    c = 1;
-                } else {
-                    c = 65535;
+    public final void run() {
+        boolean z;
+        zg0 zg0Var;
+        byte b = this.a;
+        b79 b79Var = null;
+        wd1 wd1Var = this.b;
+        switch (b) {
+            case 0:
+                if (((AtomicReference) wd1Var.b).get() != null && ((cjb) wd1Var.f) != null && !((AtomicBoolean) wd1Var.c).get()) {
+                    TextureView textureView = ((cjb) wd1Var.f).getTextureView();
+                    if (textureView != null) {
+                        int width = textureView.getWidth();
+                        int height = textureView.getHeight();
+                        if (width > 720 || height > 720) {
+                            float f = width;
+                            float f2 = height;
+                            float min = Math.min(720.0f / f, 720.0f / f2);
+                            width = (int) (f * min);
+                            height = (int) (f2 * min);
+                        }
+                        boolean z2 = true;
+                        int max = Math.max(1, width);
+                        int max2 = Math.max(1, height);
+                        Bitmap bitmap = (Bitmap) wd1Var.g;
+                        if (bitmap == null || max != bitmap.getWidth() || max2 != ((Bitmap) wd1Var.g).getHeight()) {
+                            wd1Var.g = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
+                        }
+                        textureView.getBitmap((Bitmap) wd1Var.g);
+                        Bitmap bitmap2 = (Bitmap) wd1Var.g;
+                        String str = (String) wd1Var.a;
+                        if (bitmap2 != null && (zg0Var = (zg0) ((AtomicReference) wd1Var.b).get()) != null && zg0Var.b.k()) {
+                            int width2 = bitmap2.getWidth();
+                            int height2 = bitmap2.getHeight();
+                            bl2 bl2Var = new bl2((byte) 12);
+                            int width3 = bitmap2.getWidth();
+                            int height3 = bitmap2.getHeight();
+                            bl2Var.d = bitmap2;
+                            qe0 qe0Var = (qe0) bl2Var.b;
+                            qe0Var.a = width3;
+                            qe0Var.b = height3;
+                            SparseArray h = zg0Var.h(bl2Var);
+                            for (int i = 0; i < h.size(); i++) {
+                                yg0 yg0Var = (yg0) h.valueAt(i);
+                                String str2 = yg0Var.b;
+                                Point[] pointArr = yg0Var.e;
+                                if (str2 != null) {
+                                    String trim = str2.trim();
+                                    if (!trim.startsWith(str)) {
+                                        if (!trim.startsWith("https://" + str)) {
+                                            if (!trim.startsWith("http://" + str)) {
+                                            }
+                                        }
+                                    }
+                                    PointF[] pointFArr = new PointF[pointArr.length];
+                                    for (int i2 = 0; i2 < pointArr.length; i2++) {
+                                        Point point = pointArr[i2];
+                                        pointFArr[i2] = new PointF(point.x / width2, point.y / height2);
+                                    }
+                                    b79Var = new b79(trim, pointFArr);
+                                }
+                            }
+                        }
+                        b79 b79Var2 = (b79) wd1Var.e;
+                        if (b79Var2 != null) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (b79Var == null) {
+                            z2 = false;
+                        }
+                        if (z == z2) {
+                            if (b79Var != null && b79Var2 != null) {
+                                PointF[] pointFArr2 = b79Var.b;
+                                PointF[] pointFArr3 = b79Var2.b;
+                                if (TextUtils.equals(b79Var.a, b79Var2.a)) {
+                                    if (pointFArr2 != pointFArr3) {
+                                        if (pointFArr2.length == pointFArr3.length) {
+                                            for (int i3 = 0; i3 < pointFArr2.length; i3++) {
+                                                if (Math.abs(pointFArr2[i3].x - pointFArr3[i3].x) <= 0.001f && Math.abs(pointFArr2[i3].y - pointFArr3[i3].y) <= 0.001f) {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        wd1Var.e = b79Var;
+                        nm.h3(new fw8(wd1Var, b79Var, (byte) 24));
+                    }
+                    if (!((AtomicBoolean) wd1Var.c).get()) {
+                        Utilities.e.a((a79) wd1Var.h);
+                        Utilities.e.c((a79) wd1Var.h, wd1Var.d());
+                        return;
+                    }
+                    return;
                 }
-            } else {
-                c = 0;
-            }
-            if (c >= 0) {
-                if (c == 0) {
-                    profileActivity.X1(size);
-                }
-                profileActivity.L5[c].c(size, true);
-            }
+                return;
+            default:
+                ((iib) wd1Var.d).a(null);
+                return;
         }
-    }
-
-    @Override
-    public final void Q0() {
-        FrameLayout frameLayout;
-        a79 a79Var;
-        ProfileActivity profileActivity = this.o2;
-        if (profileActivity.v1 && (frameLayout = profileActivity.I5[0]) != null && (a79Var = profileActivity.R) != null) {
-            ProfileActivity.M3(frameLayout, 1.0f - a79Var.getBottomButtonStoriesVisibility());
-        }
-    }
-
-    @Override
-    public final void S1(boolean z) {
-        int i;
-        int i2;
-        super.S1(z);
-        ProfileActivity profileActivity = this.o2;
-        boolean z2 = profileActivity.w1;
-        uya uyaVar = this.O;
-        if (z2 && !profileActivity.z1 && this.z0.e(14)) {
-            if (!this.n2 && (i2 = profileActivity.x1) > 0 && uyaVar != null) {
-                this.n2 = true;
-                uyaVar.U = i2;
-                uyaVar.e();
-            }
-            profileActivity.z1 = true;
-            l1(14);
-        } else if (profileActivity.w1 && profileActivity.z1 && !this.n2 && (i = profileActivity.x1) > 0 && uyaVar != null) {
-            this.n2 = true;
-            uyaVar.U = i;
-            uyaVar.e();
-        }
-    }
-
-    @Override
-    public final boolean U0(TLRPC.ChatParticipant chatParticipant, boolean z, View view) {
-        return this.o2.h(chatParticipant, z, false, view);
-    }
-
-    @Override
-    public final void W0() {
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.o2;
-        boolean z = true;
-        profileActivity.u4(true);
-        a79 a79Var = profileActivity.R;
-        if (a79Var == null || !a79Var.q0()) {
-            z = false;
-        }
-        if (profileActivity.I6 != z) {
-            profileActivity.I6 = z;
-            if (z) {
-                profileActivity.H3(false);
-                an.h3(new zi6(profileActivity, (byte) 4));
-            }
-        }
-    }
-
-    @Override
-    public final void X0(boolean z) {
-        int i;
-        ProfileActivity profileActivity = this.o2;
-        Activity parentActivity = profileActivity.getParentActivity();
-        i = ((e) profileActivity).classGuid;
-        an.C2(parentActivity, i);
-        profileActivity.a.I0();
-        profileActivity.c0.setPivotY((profileActivity.b0.getMeasuredHeight() / 2.0f) + profileActivity.b0.getPivotY());
-        pga pgaVar = profileActivity.c0;
-        pgaVar.setPivotX(pgaVar.getMeasuredWidth() / 2.0f);
-        an.Y3(profileActivity.c0, !z, 0.95f, true, true);
-        profileActivity.F4(false);
-    }
-
-    @Override
-    public final void Y0() {
-        this.o2.c0();
-    }
-
-    @Override
-    public final void Z0(float f) {
-        Q0();
-        ProfileActivity profileActivity = this.o2;
-        a79 a79Var = profileActivity.R;
-        if (a79Var != null && profileActivity.v1) {
-            if (profileActivity.I5[0] != null) {
-                profileActivity.I5[0].setTranslationX(a79Var.b0(8, true));
-            }
-            if (profileActivity.I5[1] != null) {
-                profileActivity.I5[1].setTranslationX(profileActivity.R.b0(9, false));
-            }
-            profileActivity.X1(profileActivity.a7);
-            profileActivity.g4();
-        }
-    }
-
-    @Override
-    public final int getInitialTab() {
-        return 8;
-    }
-
-    @Override
-    public final int i1(int i) {
-        RectF rectF = ProfileActivity.o7;
-        return i;
-    }
-
-    @Override
-    public final boolean k0() {
-        ProfileActivity profileActivity = this.o2;
-        if (profileActivity.l1 == profileActivity.getUserConfig().e() && !profileActivity.k1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        an.h3(new vp8(this, (byte) 26));
-    }
-
-    @Override
-    public final void r1(boolean r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a79.r1(boolean):void");
-    }
-
-    @Override
-    public final boolean x0() {
-        return this.o2.v1;
-    }
-
-    @Override
-    public final boolean y0() {
-        return this.o2.v1;
     }
 }

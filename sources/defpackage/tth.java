@@ -1,19 +1,12 @@
 package defpackage;
-public final class tth extends hjf {
-    public final transient Object[] e;
-
-    public tth(Object[] objArr) {
-        super((byte) 5);
-        this.e = objArr;
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tth.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+public abstract class tth {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
+        }
+        if (obj != null && obj.equals(obj2)) {
+            return true;
+        }
+        return false;
     }
 }

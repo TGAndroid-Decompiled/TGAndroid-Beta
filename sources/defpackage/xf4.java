@@ -1,15 +1,14 @@
 package defpackage;
 public final class xf4 {
-    public final int a;
-    public final long b;
+    public long a;
+    public long b;
 
-    public xf4(long j, int i, long j2) {
-        this.a = i;
+    public xf4(long j, long j2) {
+        this.a = j;
         this.b = j2;
     }
 
-    public final int hashCode() {
-        long j = this.b;
-        return (int) (j ^ (j >>> 32));
+    public final String toString() {
+        return "Range{start=" + this.a + ", end=" + this.b + '}';
     }
 }

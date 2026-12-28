@@ -1,38 +1,19 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class ce6 implements ve {
-    public final byte a;
-    public final LaunchActivity b;
-    public final int c;
-
-    public ce6(LaunchActivity launchActivity, int i, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-        this.c = i;
-    }
-
-    @Override
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        int i2 = this.c;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.I1;
-                ArrayList arrayList = launchActivity.h0;
-                if (!arrayList.isEmpty()) {
-                    kq7.w1(i2).O3("spambot", (e) w50.g(1, arrayList), 1, null);
-                    return;
-                }
-                return;
-            default:
-                String str2 = LaunchActivity.I1;
-                launchActivity.q1 = i2;
-                launchActivity.requestPermissions(new String[]{h4b.c()}, 240);
-                return;
+public final class ce6 {
+    public static oy5 a(long j, Object obj) {
+        int i;
+        oy5 oy5Var = (oy5) j5f.h(j, obj);
+        if (!((t3) oy5Var).a) {
+            int size = oy5Var.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            h59 h = ((h59) oy5Var).h(i);
+            j5f.o(j, obj, h);
+            return h;
         }
+        return oy5Var;
     }
 }

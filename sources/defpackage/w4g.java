@@ -1,18 +1,17 @@
 package defpackage;
 
-import java.io.Closeable;
-public abstract class w4g {
-    public static final void a(Closeable closeable, Throwable th) {
-        if (closeable != null) {
-            if (th == null) {
-                closeable.close();
-                return;
-            }
-            try {
-                closeable.close();
-            } catch (Throwable th2) {
-                qsg.a(th, th2);
-            }
-        }
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public final class w4g extends BasePendingResult {
+    public final Status o;
+
+    public w4g(Status status) {
+        super(null);
+        this.o = status;
+    }
+
+    @Override
+    public final km9 d(Status status) {
+        return this.o;
     }
 }

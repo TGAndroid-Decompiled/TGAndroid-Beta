@@ -1,12 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public interface ub9 {
-    void a(ha8 ha8Var, Canvas canvas);
+import org.telegram.tgnet.TLObject;
+public final class ub9 implements Runnable {
+    public final byte a;
+    public final dc9 b;
+    public final TLObject c;
 
-    void b(float f);
+    public ub9(dc9 dc9Var, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = dc9Var;
+        this.c = tLObject;
+    }
 
-    void c(float f);
-
-    void d(int i, int i2);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.c;
+        dc9 dc9Var = this.b;
+        switch (b) {
+            case 0:
+                yv7.f(dc9Var.b).d(new ub9(dc9Var, tLObject, (byte) 1));
+                return;
+            default:
+                dc9Var.b(tLObject);
+                return;
+        }
+    }
 }

@@ -1,19 +1,17 @@
 package defpackage;
+public final class ktg implements mz7 {
+    public static final ktg a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ktg extends c4 {
-    public static final Parcelable.Creator<ktg> CREATOR = new ltg((byte) 6);
-    public final byte[] a;
-
-    public ktg(byte[] bArr) {
-        this.a = bArr;
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.c(parcel, 2, this.a);
-        g6h.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

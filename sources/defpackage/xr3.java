@@ -1,8 +1,12 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
 public final class xr3 {
-    public TLObject a;
+    public final int a;
     public int b;
-    public long c;
+    public final boolean c;
+
+    public xr3(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+    }
 }

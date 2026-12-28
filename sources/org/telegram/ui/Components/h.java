@@ -22,26 +22,26 @@ public final class h extends AnimatorListenerAdapter {
         chatActivityEnterView.c2.setAlpha(1.0f);
         chatActivityEnterView.c2.setTranslationX(0.0f);
         l lVar = chatActivityEnterView.G2;
-        if (lVar != null && pxa.M < 3) {
+        if (lVar != null && fna.M < 3) {
             ChatActivityEnterView chatActivityEnterView2 = lVar.n1;
             chatActivityEnterView2.V4 = true;
             chatActivityEnterView2.W4 = System.currentTimeMillis();
         }
-        p02 p02Var = chatActivityEnterView.I0;
-        if (p02Var != null) {
+        uy1 uy1Var = chatActivityEnterView.I0;
+        if (uy1Var != null) {
             if (!chatActivityEnterView.m0()) {
                 f = 0.0f;
             }
-            p02Var.setAlpha(f);
+            uy1Var.setAlpha(f);
         }
         if (this.a) {
-            jn9 jn9Var = chatActivityEnterView.l1;
-            if (jn9Var != null) {
-                jn9Var.setVisibility(8);
+            fe9 fe9Var = chatActivityEnterView.l1;
+            if (fe9Var != null) {
+                fe9Var.setVisibility(8);
             }
-            mz1 mz1Var = chatActivityEnterView.i1;
-            if (mz1Var != null) {
-                mz1Var.setVisibility(8);
+            sx1 sx1Var = chatActivityEnterView.i1;
+            if (sx1Var != null) {
+                sx1Var.setVisibility(8);
             }
             chatActivityEnterView.d1();
         }

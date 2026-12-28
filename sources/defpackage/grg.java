@@ -1,17 +1,18 @@
 package defpackage;
-public final class grg implements t68 {
-    public static final grg a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
+import android.util.Base64;
+public abstract class grg {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        return Base64.decode(str, 11);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
         }
-        throw new ClassCastException();
+        return Base64.encodeToString(bArr, 11);
     }
 }

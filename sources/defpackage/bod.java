@@ -1,39 +1,34 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class bod extends FrameLayout {
-    public pj6 a;
-    public aod b;
-    public TLRPC.TL_help_termsOfService c;
-    public ScrollView d;
-    public int e;
+import org.telegram.tgnet.TLObject;
+public final class bod extends TLMethod {
+    public boolean display_author;
+    public long emoji_id;
+    private int flags;
+    public String prompt;
+    public String title;
 
-    public final void a() {
-        aod aodVar = this.b;
-        int i = this.e;
-        oe6 oe6Var = (oe6) aodVar;
-        oe6Var.getClass();
-        mfe.h(i).d0 = null;
-        mfe.h(i).u(false);
-        LaunchActivity launchActivity = oe6Var.a;
-        ArrayList arrayList = launchActivity.h0;
-        if (!arrayList.isEmpty()) {
-            ((e) w50.g(1, arrayList)).onResume();
-        }
-        launchActivity.E0.animate().alpha(0.0f).setDuration(150L).setInterpolator(an.G).withEndAction(new m46(oe6Var, (byte) 6)).start();
-        ?? tLMethod = new TLMethod();
-        tLMethod.id = this.c.id;
-        ConnectionsManager.getInstance(this.e).sendRequest(tLMethod, new cj2((byte) 0));
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return lpb.a(inputSerializedData, i, z);
     }
 
-    public void setDelegate(aod aodVar) {
-        this.b = aodVar;
+    @Override
+    public final String getName() {
+        return "aicompose.createTone";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1252538643);
+        int flag = TLObject.setFlag(this.flags, 1, this.display_author);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.emoji_id);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.prompt);
     }
 }

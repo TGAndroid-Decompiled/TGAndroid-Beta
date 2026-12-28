@@ -3,28 +3,26 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class r6d extends TLMethod {
-    public TLRPC.InputPeer peer;
-    public ArrayList<Integer> topics = new ArrayList<>();
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_messages_forumTopics.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class r6d extends p6d {
+    public ArrayList<cpc> options;
+    public String title;
 
     @Override
     public final String getName() {
-        return "messages.getForumTopicsByID";
+        return "channels.sponsoredMessageReportResultChooseOption";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.title = inputSerializedData.readString(z);
+        this.options = Vector.deserialize(inputSerializedData, new vsc((byte) 29), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1358280184);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.topics);
+        outputSerializedData.writeInt32(-2073059774);
+        outputSerializedData.writeString(this.title);
+        Vector.serialize(outputSerializedData, this.options);
     }
 }

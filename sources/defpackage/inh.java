@@ -1,53 +1,21 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class inh extends jih {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
-
-    public inh(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class inh {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
     }
 
-    @Override
-    public final hnh a(nnh nnhVar) {
-        return (hnh) this.d.getAndSet(nnhVar, hnh.d);
-    }
-
-    @Override
-    public final lnh b(nnh nnhVar) {
-        return (lnh) this.c.getAndSet(nnhVar, lnh.c);
-    }
-
-    @Override
-    public final void c(lnh lnhVar, lnh lnhVar2) {
-        this.b.lazySet(lnhVar, lnhVar2);
-    }
-
-    @Override
-    public final void d(lnh lnhVar, Thread thread) {
-        this.a.lazySet(lnhVar, thread);
-    }
-
-    @Override
-    public final boolean e(nnh nnhVar, hnh hnhVar, hnh hnhVar2) {
-        return lih.a(this.d, nnhVar, hnhVar, hnhVar2);
-    }
-
-    @Override
-    public final boolean f(nnh nnhVar, Object obj, Object obj2) {
-        return lih.a(this.e, nnhVar, obj, obj2);
-    }
-
-    @Override
-    public final boolean g(nnh nnhVar, lnh lnhVar, lnh lnhVar2) {
-        return lih.a(this.c, nnhVar, lnhVar, lnhVar2);
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, i);
+            return;
+        }
+        parcel.writeInt(0);
     }
 }

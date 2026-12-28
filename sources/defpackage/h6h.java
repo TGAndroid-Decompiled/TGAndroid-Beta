@@ -1,15 +1,17 @@
 package defpackage;
+public final class h6h implements mz7 {
+    public static final h6h a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class h6h {
-    public static iaa a(byte[] bArr, Parcelable.Creator creator) {
-        g4h.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        iaa iaaVar = (iaa) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return iaaVar;
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

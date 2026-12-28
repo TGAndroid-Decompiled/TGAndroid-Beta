@@ -3,42 +3,29 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mbc extends x9c {
-    public TLRPC.DialogFilter filter;
-    private int flags;
-    public int id;
+public final class mbc extends ibc {
+    public long community_id;
 
     @Override
     public final String getName() {
-        return "updateDialogFilter";
+        return "messageActionChangeCommunity";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.filter = TLRPC.DialogFilter.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.community_id = inputSerializedData.readInt64(z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(654302845);
-        int i = this.flags;
-        if (this.filter != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(1562426088);
+        outputSerializedData.writeInt32(this.flags);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.filter.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt64(this.community_id);
         }
     }
 }

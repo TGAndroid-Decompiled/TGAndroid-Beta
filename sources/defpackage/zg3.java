@@ -1,367 +1,349 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Handler;
-import android.os.SystemClock;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
-public final class zg3 implements mn6 {
-    public static final ef3 Q = new ef3((byte) 19);
-    public t06 H;
-    public t06 I;
-    public t06 J;
-    public t06 K;
-    public Uri L;
-    public ht5 M;
-    public Uri N;
-    public boolean O;
-    public final xv6 a;
-    public final pt5 b;
-    public final yhg c;
-    public jr f;
-    public ta7 h;
-    public Handler n;
-    public it5 r;
-    public qf3 s;
-    public lt5 w;
-    public we8 x;
-    public ws5 y;
-    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
-    public final HashMap d = new HashMap();
-    public long P = -9223372036854775807L;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.SparseIntArray;
+import android.view.View;
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+import org.webrtc.EglRenderer;
+public final class zg3 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public zg3(xv6 xv6Var, yhg yhgVar, pt5 pt5Var) {
-        this.a = xv6Var;
-        this.b = pt5Var;
-        this.c = yhgVar;
+    public zg3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void G(pn6 pn6Var, long j, long j2) {
-        lt5 lt5Var;
-        ye8 ye8Var = (ye8) pn6Var;
-        mt5 mt5Var = (mt5) ye8Var.f;
-        boolean z = mt5Var instanceof ht5;
-        if (z) {
-            String str = mt5Var.a;
-            lt5 lt5Var2 = lt5.o;
-            Uri parse = Uri.parse(str);
-            bx4 bx4Var = new bx4();
-            bx4Var.a = "0";
-            bx4Var.r = vt7.n("application/x-mpegURL");
-            List singletonList = Collections.singletonList(new kt5(parse, new cx4(bx4Var), null, null, null, null, null, null));
-            List list = Collections.EMPTY_LIST;
-            lt5Var = new lt5("", list, singletonList, list, list, list, list, null, null, false, Collections.EMPTY_MAP, list, null);
-        } else {
-            lt5Var = (lt5) mt5Var;
-        }
-        this.w = lt5Var;
-        wn8 wn8Var = new wn8(lt5Var);
-        try {
-            wn8Var.d();
-            this.H = (t06) wn8Var.f;
-            this.I = wn8Var.c(1);
-            this.J = wn8Var.c(2);
-            this.K = wn8Var.c(3);
-            ti4 ti4Var = this.w.n;
-            if (ti4Var != null) {
-                xv6 xv6Var = this.a;
-                mgf mgfVar = new mgf(this, (byte) 29);
-                qf3 qf3Var = this.s;
-                qf3Var.getClass();
-                ws5 ws5Var = new ws5(xv6Var, this, mgfVar, qf3Var);
-                this.y = ws5Var;
-                Uri uri = (Uri) ti4Var.b;
-                String str2 = (String) ti4Var.c;
-                jr jrVar = this.f;
-                if (str2 != null) {
-                    i4h.q(ws5Var.h.contains(str2));
-                    ws5Var.l = str2;
-                }
-                ws5Var.k = true;
-                ws5Var.c(-9223372036854775807L);
-                s26 s26Var = ws5Var.a;
-                zo4 zo4Var = new zo4(ws5Var, (byte) 8);
-                s26Var.e = uri;
-                s26Var.f = zo4Var;
-                s26Var.g = jrVar;
-                s26Var.i = new a1c(new Handler(ghe.B(), null));
-                s26Var.j = new ta7("SteeringManifestTracker");
-                s26Var.a = true;
-                s26Var.b();
-            }
-            this.L = ((st5) this.H.get(0)).b();
-            this.e.add(new wg3(this));
-            a(this.H, true);
-            a(this.I, false);
-            a(this.J, false);
-            a(this.K, false);
-            jn6 jn6Var = new jn6(ye8Var.a, ye8Var.b, j);
-            jlb jlbVar = ye8Var.d;
-            jn6Var.d = jlbVar.c;
-            jn6Var.e = jlbVar.d;
-            jn6Var.f = j2;
-            jn6Var.g = jlbVar.b;
-            kn6 kn6Var = new kn6(jn6Var);
-            yg3 yg3Var = (yg3) this.d.get(this.L);
-            yg3Var.getClass();
-            if (z) {
-                Uri uri2 = ye8Var.d.c;
-                HashMap hashMap = yg3Var.b;
-                i4h.q(hashMap.containsKey(uri2));
-                xg3 xg3Var = (xg3) hashMap.get(uri2);
-                xg3Var.getClass();
-                xg3Var.d((ht5) mt5Var, kn6Var);
-            } else {
-                yg3Var.e(this.L, false);
-            }
-            this.c.getClass();
-            this.f.q(kn6Var, 4);
-        } catch (we8 e) {
-            this.x = e;
-        }
-    }
-
-    @Override
-    public final nn6 N0(pn6 pn6Var, long j, long j2, IOException iOException, int i) {
+    public final void run() {
+        int i;
         boolean z;
-        long min;
-        ye8 ye8Var = (ye8) pn6Var;
-        jn6 jn6Var = new jn6(ye8Var.a, ye8Var.b, j);
-        jlb jlbVar = ye8Var.d;
-        jn6Var.d = jlbVar.c;
-        jn6Var.e = jlbVar.d;
-        jn6Var.f = j2;
-        jn6Var.g = jlbVar.b;
-        kn6 kn6Var = new kn6(jn6Var);
-        byte b = ye8Var.c;
-        this.c.getClass();
-        Throwable th = iOException;
-        while (true) {
-            z = true;
-            if (th != null) {
-                if ((th instanceof we8) || (th instanceof FileNotFoundException) || (th instanceof mu5) || (th instanceof rn6) || ((th instanceof hc3) && ((hc3) th).a == 2008)) {
-                    break;
-                }
-                th = th.getCause();
-            } else {
-                min = Math.min((i - 1) * 1000, 5000);
-                break;
-            }
-        }
-        min = -9223372036854775807L;
-        if (min != -9223372036854775807L) {
-            z = false;
-        }
-        this.f.t(kn6Var, b, iOException, z);
-        if (z) {
-            return ta7.H;
-        }
-        return new nn6(0, min);
-    }
-
-    public final void a(List list, boolean z) {
-        for (int i = 0; i < list.size(); i++) {
-            st5 st5Var = (st5) list.get(i);
-            yg3 yg3Var = new yg3(this, st5Var, z);
-            jee n = f16.q(st5Var.b.values()).n();
-            while (n.hasNext()) {
-                this.d.put((Uri) n.next(), yg3Var);
-            }
-        }
-    }
-
-    public final ht5 b(Uri uri, boolean z) {
-        HashMap hashMap = this.d;
-        yg3 yg3Var = (yg3) hashMap.get(uri);
-        if (yg3Var == null) {
-            return null;
-        }
-        ht5 b = yg3Var.b(uri);
-        if (b != null && z) {
-            h(uri, false);
-            yg3 yg3Var2 = (yg3) hashMap.get(uri);
-            yg3Var2.getClass();
-            HashMap hashMap2 = yg3Var2.b;
-            i4h.q(hashMap2.containsKey(uri));
-            xg3 xg3Var = (xg3) hashMap2.get(uri);
-            xg3Var.getClass();
-            if (!xg3Var.x) {
-                i4h.q(hashMap2.containsKey(uri));
-                xg3 xg3Var2 = (xg3) hashMap2.get(uri);
-                xg3Var2.getClass();
-                xg3Var2.x = true;
-                ht5 b2 = yg3Var2.b(uri);
-                if (b2 != null && !b2.o) {
-                    yg3Var2.e(uri, true);
-                }
-            }
-        }
-        return b;
-    }
-
-    public final t06 c(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        return null;
-                    }
-                    return this.K;
-                }
-                return this.J;
-            }
-            return this.I;
-        }
-        return this.H;
-    }
-
-    public final Uri d(Uri uri) {
-        dt5 dt5Var;
-        ht5 ht5Var = this.M;
-        if (ht5Var != null && ht5Var.v.e && (dt5Var = (dt5) ht5Var.t.get(uri)) != null) {
-            Uri.Builder buildUpon = uri.buildUpon();
-            buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(dt5Var.b));
-            int i = dt5Var.c;
-            if (i != -1) {
-                buildUpon.appendQueryParameter("_HLS_part", String.valueOf(i));
-            }
-            return buildUpon.build();
-        }
-        return uri;
-    }
-
-    public final boolean e(long j, Uri uri) {
-        yg3 yg3Var = (yg3) this.d.get(uri);
-        if (yg3Var != null) {
-            return yg3Var.c(j, uri);
-        }
-        return false;
-    }
-
-    public final boolean f(st5 st5Var, long j) {
-        boolean z;
-        yg3 yg3Var = (yg3) this.d.get(st5Var.b());
-        if (yg3Var == null) {
-            return false;
-        }
-        Iterator it = yg3Var.b.values().iterator();
-        boolean z2 = true;
-        while (it.hasNext()) {
-            if (j <= ((xg3) it.next()).r) {
-                z = true;
-            } else {
-                z = false;
-            }
-            z2 &= z;
-        }
-        return z2;
-    }
-
-    public final boolean g(Uri uri) {
-        byte b;
-        yg3 yg3Var = (yg3) this.d.get(uri);
-        if (yg3Var != null) {
-            HashMap hashMap = yg3Var.b;
-            i4h.q(hashMap.containsKey(uri));
-            xg3 xg3Var = (xg3) hashMap.get(uri);
-            xg3Var.getClass();
-            if (xg3Var.e != null) {
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                long max = Math.max(30000L, ghe.n0(xg3Var.e.u));
-                ht5 ht5Var = xg3Var.e;
-                if (ht5Var.o || (b = ht5Var.d) == 2 || b == 1 || xg3Var.f + max > elapsedRealtime) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final void h(Uri uri, boolean z) {
+        long j;
         boolean z2;
-        if (!uri.equals(this.L)) {
-            HashMap hashMap = this.d;
-            yg3 yg3Var = (yg3) hashMap.get(uri);
-            boolean z3 = false;
-            if (yg3Var != null) {
-                z2 = yg3Var.c;
-            } else {
-                z2 = false;
-            }
-            if (z2) {
-                ht5 ht5Var = this.M;
-                if (ht5Var == null || !ht5Var.o) {
-                    yg3 yg3Var2 = (yg3) hashMap.get(uri);
-                    yg3Var2.getClass();
-                    ht5 b = yg3Var2.b(uri);
-                    if (b != null && b.o) {
-                        z3 = true;
-                    }
-                    if (!z3 && z) {
-                        yg3Var2.d(uri, d(uri));
-                        this.N = uri;
-                        return;
-                    }
-                    this.L = uri;
-                    if (z3) {
-                        this.M = b;
-                        this.r.v(b);
-                        return;
-                    }
-                    yg3Var2.d(uri, d(uri));
+        Bitmap createBitmap;
+        switch (this.a) {
+            case 0:
+                ((ah3) ((fj2) this.b).c).i.e((edf) this.c);
+                return;
+            case 1:
+                Callable callable = (Callable) this.b;
+                nh3 nh3Var = (nh3) ((ae3) this.c).b;
+                try {
+                    nh3Var.k(callable.call());
+                    return;
+                } catch (Exception e) {
+                    nh3Var.l(e);
+                    return;
                 }
-            }
+            case 2:
+                ((zm3) this.b).m4((ppb) this.c);
+                return;
+            case 3:
+                zm3 zm3Var = (zm3) this.b;
+                dz0[] dz0VarArr = (dz0[]) this.c;
+                dz0 dz0Var = dz0VarArr[0];
+                if (dz0Var != null) {
+                    dz0Var.dismiss();
+                    dz0VarArr[0] = null;
+                }
+                nm.i3(new bk3(zm3Var, (byte) 27), 300L);
+                return;
+            case 4:
+                zm3 zm3Var2 = (zm3) this.b;
+                ArrayList arrayList = (ArrayList) this.c;
+                gj7 messagesController = zm3Var2.getMessagesController();
+                if (zm3Var2.b3 == 0 && zm3Var2.d3 == 0) {
+                    i = 0;
+                } else {
+                    i = 1;
+                }
+                messagesController.c(arrayList, i, -1, null, 0L);
+                return;
+            case 5:
+                CharSequence charSequence = (CharSequence) this.c;
+                zm3 zm3Var3 = ((kl3) this.b).a;
+                zm3Var3.M2 = null;
+                ana anaVar = zm3Var3.L2;
+                if (anaVar != null && anaVar.h) {
+                    anaVar.e(charSequence, false);
+                    return;
+                }
+                return;
+            case 6:
+                e[] eVarArr = (e[]) this.c;
+                ((yl3) this.b).b.removeSelfFromStack();
+                if (eVarArr[1] != null) {
+                    eVarArr[0].removeSelfFromStack();
+                    eVarArr[1].finishFragment();
+                    return;
+                }
+                eVarArr[0].finishFragment();
+                return;
+            case 7:
+                ArrayList arrayList2 = (ArrayList) this.c;
+                zm3 zm3Var4 = ((qm3) this.b).b;
+                if (zm3Var4.Q4(zm3Var4.i0[0]) && !zm3Var4.X1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                zm3Var4.c5(true, true);
+                zm3Var4.P2();
+                if (z && zm3Var4.W1 != null) {
+                    HashSet hashSet = new HashSet();
+                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                        hashSet.add(Long.valueOf(((yxb) arrayList2.get(i2)).id));
+                    }
+                    boolean z3 = false;
+                    for (int size = zm3Var4.W1.size() - 1; size >= 0; size--) {
+                        yxb yxbVar = (yxb) zm3Var4.W1.get(size);
+                        if (!(yxbVar instanceof kyb) && hashSet.contains(Long.valueOf(yxbVar.id)) && zm3Var4.P4(zm3Var4.i0[0], yxbVar)) {
+                            zm3Var4.W1.remove(size);
+                            z3 = true;
+                        }
+                    }
+                    if (z3) {
+                        zm3Var4.i0[0].b(false);
+                    }
+                }
+                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                    long j2 = ((yxb) arrayList2.get(i3)).id;
+                    yxb yxbVar2 = (yxb) arrayList2.get(i3);
+                    if (!zm3Var4.getMessagesController().z2(j2) && !zm3Var4.getMessagesController().G2(j2)) {
+                        j = j2;
+                    } else {
+                        gj7 messagesController2 = zm3Var4.getMessagesController();
+                        xl7 messagesStorage = messagesController2.getMessagesStorage();
+                        j = j2;
+                        messagesStorage.a.b(new ng2(messagesStorage, j, new cg7(messagesController2, j2), (byte) 5));
+                    }
+                    zm3Var4.getMessagesController().B3(j, 0L);
+                    int i4 = yxbVar2.top_message;
+                    zm3Var4.getMessagesController().w3(j, i4, i4, yxbVar2.last_message_date, false, 0L, 0, true, 0);
+                }
+                return;
+            case 8:
+                ((qm3) this.b).b((ni7) this.c);
+                return;
+            case 9:
+                qn3 qn3Var = (qn3) this.b;
+                TLObject tLObject = (TLObject) this.c;
+                nn3 nn3Var = qn3Var.b;
+                ArrayList arrayList3 = qn3Var.h;
+                int i5 = qn3Var.a;
+                if (tLObject instanceof h6d) {
+                    h6d h6dVar = (h6d) tLObject;
+                    gj7.w1(i5).q4(h6dVar.users, false);
+                    xl7.b0(i5).r1(h6dVar.users, null, false, true);
+                    arrayList3.addAll(h6dVar.users);
+                    String str = h6dVar.next_offset;
+                    qn3Var.g = str;
+                    if (str == null) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    qn3Var.e = z2;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    qn3Var.f = currentTimeMillis;
+                    if (!qn3Var.i) {
+                        qn3Var.i = true;
+                        String str2 = qn3Var.g;
+                        if (str2 == null) {
+                            str2 = "";
+                        }
+                        String str3 = str2;
+                        ArrayList arrayList4 = new ArrayList();
+                        for (int i6 = 0; i6 < arrayList3.size(); i6 = fhg.f(i6, 1, ((qzc) arrayList3.get(i6)).id, arrayList4)) {
+                        }
+                        xl7 b0 = xl7.b0(i5);
+                        b0.a.b(new mg7(qn3Var, b0, arrayList4, currentTimeMillis, str3, (byte) 5));
+                    }
+                    qn3Var.c = false;
+                    nn3Var.run();
+                    return;
+                }
+                qn3Var.g = null;
+                qn3Var.e = true;
+                qn3Var.c = false;
+                nn3Var.run();
+                return;
+            case 10:
+                xo3 xo3Var = (xo3) this.b;
+                View view = (View) this.c;
+                xo3Var.q0 = false;
+                xo3Var.s0 = null;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            case 11:
+                i5a i5aVar = (i5a) this.b;
+                TLObject tLObject2 = (TLObject) this.c;
+                int i7 = i5aVar.w0;
+                ArrayList arrayList5 = i5aVar.O;
+                i5aVar.W = 0;
+                if (tLObject2 instanceof o7d) {
+                    if (!arrayList5.isEmpty()) {
+                        arrayList5.clear();
+                        i5aVar.f();
+                        return;
+                    }
+                    return;
+                } else if (tLObject2 instanceof n7d) {
+                    n7d n7dVar = (n7d) tLObject2;
+                    gj7.w1(i7).q4(n7dVar.users, true);
+                    gj7.w1(i7).j4(n7dVar.chats, true);
+                    arrayList5.addAll(n7dVar.peers);
+                    i5aVar.f();
+                    return;
+                } else {
+                    return;
+                }
+            case 12:
+                i5a i5aVar2 = (i5a) this.b;
+                StringBuilder sb = (StringBuilder) this.c;
+                i5aVar2.getClass();
+                try {
+                    sb.insert(0, "DELETE FROM search_recent WHERE ");
+                    xl7.b0(i5aVar2.w0).b.executeFast(sb.toString()).stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    tg4.g(e2, true);
+                    return;
+                }
+            case 13:
+                ((dp3) this.b).b((ArrayList) this.c);
+                return;
+            case 14:
+                ((fp3) this.b).d(null, ((yad) this.c).result_text.text);
+                return;
+            case 15:
+                ifb ifbVar = (ifb) this.c;
+                xp3[] xp3VarArr = DictationAsr.a;
+                if (!((boolean[]) this.b)[0]) {
+                    ifbVar.a(null, null, true);
+                    return;
+                }
+                return;
+            case 16:
+                wp3 wp3Var = (wp3) this.c;
+                xp3[] xp3VarArr2 = DictationAsr.a;
+                if (!((boolean[]) this.b)[0]) {
+                    wp3Var.a(null, null, true);
+                    return;
+                }
+                return;
+            case 17:
+                dq3 dq3Var = (dq3) this.b;
+                lr3 lr3Var = (lr3) this.c;
+                byte[] bArr = new byte[3200];
+                while (!dq3Var.d) {
+                    int read = dq3Var.e.read(bArr, 0, 3200);
+                    if (read <= 0) {
+                        if (read < 0) {
+                            tg4.b("Dictation: audio read " + read);
+                            return;
+                        }
+                        return;
+                    }
+                    dq3Var.a(read, bArr);
+                    int i8 = read / 2;
+                    double d = 0.0d;
+                    for (int i9 = 0; i9 < i8; i9++) {
+                        int i10 = i9 << 1;
+                        double d2 = (short) ((bArr[i10] & 255) | (bArr[i10 + 1] << 8));
+                        d += d2 * d2;
+                    }
+                    lr3Var.a((float) Math.max(0.0d, Math.min(1.0d, ((Math.log10(Math.max(1.0d, Math.sqrt(d / Math.max(1, i8)))) * 20.0d) - 42.0d) / 30.0d)));
+                }
+                return;
+            case 18:
+                ((mq3) this.b).b((gp3) this.c);
+                return;
+            case 19:
+                mq3 mq3Var = (mq3) this.b;
+                qr3 qr3Var = (qr3) this.c;
+                if (mq3Var.J == qr3Var && mq3Var.r == 1) {
+                    qr3Var.o();
+                    return;
+                }
+                return;
+            case 20:
+                ((mg2) this.b).a((gp3) this.c);
+                return;
+            case 21:
+                nm.h3(new k23((d8f) this.c, Math.min(DictationLid.k(DictationLid.c, (byte[]) this.b, false).length, 960000) / 32, (byte) 4));
+                return;
+            case 22:
+                Runnable runnable = (Runnable) this.c;
+                if (!((qr3) this.b).i) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 23:
+                ks3 ks3Var = (ks3) this.b;
+                js3 js3Var = (js3) this.c;
+                ks3Var.g--;
+                SparseIntArray sparseIntArray = ks3Var.b;
+                int i11 = sparseIntArray.get(js3Var.index) - 1;
+                int i12 = js3Var.index;
+                if (i11 == 0) {
+                    sparseIntArray.delete(i12);
+                    ks3Var.c.remove(js3Var);
+                    ks3Var.a.add(js3Var);
+                    return;
+                }
+                sparseIntArray.put(i12, i11);
+                return;
+            case 24:
+                Bitmap decodeFile = BitmapFactory.decodeFile((String) this.c);
+                Canvas canvas = new Canvas(Bitmap.createBitmap(nm.M(26.0f), nm.M(26.0f), Bitmap.Config.ARGB_8888));
+                Paint paint = new Paint(3);
+                canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
+                float max = Math.max(createBitmap.getWidth() / decodeFile.getWidth(), createBitmap.getHeight() / decodeFile.getHeight());
+                canvas.scale(max, max);
+                canvas.drawBitmap(decodeFile, (-decodeFile.getWidth()) / 2.0f, (-decodeFile.getHeight()) / 2.0f, paint);
+                nm.h3(new zg3((zw3) this.b, decodeFile, (byte) 25));
+                return;
+            case 25:
+                ((zw3) this.b).setImage((Bitmap) this.c);
+                return;
+            case 26:
+                Field field = EditTextBoldCursor.I1;
+                ((EditTextBoldCursor) this.b).s0.draw((Canvas) this.c);
+                return;
+            case 27:
+                EglRenderer.a((EglRenderer) this.b, (Runnable) this.c);
+                return;
+            case 28:
+                EglRenderer.d((EglRenderer) this.b, (CountDownLatch) this.c);
+                return;
+            default:
+                rz3 rz3Var = (rz3) this.b;
+                yv1 yv1Var = rz3Var.a;
+                tcb tcbVar = new tcb(yv1Var.getParentActivity(), rz3Var.a, xa7.o1(((xa7) this.c).k), null, yv1Var.e0, yv1Var.getResourceProvider());
+                boolean g8 = yv1Var.g8();
+                tcbVar.j0 = g8;
+                tcbVar.h = g8;
+                yv1Var.showDialog(tcbVar);
+                return;
         }
-    }
-
-    public final void i(Uri uri) {
-        yg3 yg3Var = (yg3) this.d.get(uri);
-        if (yg3Var != null) {
-            HashMap hashMap = yg3Var.b;
-            i4h.q(hashMap.containsKey(uri));
-            xg3 xg3Var = (xg3) hashMap.get(uri);
-            xg3Var.getClass();
-            xg3Var.c.b();
-            IOException iOException = xg3Var.w;
-            if (iOException != null) {
-                throw iOException;
-            }
-        }
-    }
-
-    @Override
-    public final void p(pn6 pn6Var, long j, long j2, boolean z) {
-        ye8 ye8Var = (ye8) pn6Var;
-        jn6 jn6Var = new jn6(ye8Var.a, ye8Var.b, j);
-        jlb jlbVar = ye8Var.d;
-        jn6Var.d = jlbVar.c;
-        jn6Var.e = jlbVar.d;
-        jn6Var.f = j2;
-        jn6Var.g = jlbVar.b;
-        kn6 kn6Var = new kn6(jn6Var);
-        this.c.getClass();
-        this.f.p(kn6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
-    }
-
-    @Override
-    public final void w0(pn6 pn6Var, long j, long j2, int i) {
-        ye8 ye8Var = (ye8) pn6Var;
-        jn6 jn6Var = new jn6(ye8Var.a, ye8Var.b, j);
-        if (i != 0) {
-            jlb jlbVar = ye8Var.d;
-            jn6Var.d = jlbVar.c;
-            jn6Var.e = jlbVar.d;
-            jn6Var.f = j2;
-            jn6Var.g = jlbVar.b;
-        }
-        this.f.v(new kn6(jn6Var), ye8Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
     }
 }

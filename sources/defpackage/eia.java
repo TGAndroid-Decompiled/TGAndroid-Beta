@@ -1,39 +1,27 @@
 package defpackage;
+public final class eia {
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final dn4 a;
+    public final mn4 b;
+    public final hja c;
+    public final d84 d;
+    public final hz2 e;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class eia extends rh5 {
-    public final byte Q;
-    public final pja R;
-
-    public eia(pja pjaVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = pjaVar;
+    public eia(dn4 dn4Var, mn4 mn4Var, hja hjaVar, d84 d84Var, hz2 hz2Var) {
+        dn4Var.getClass();
+        mn4Var.getClass();
+        hjaVar.getClass();
+        d84Var.getClass();
+        hz2Var.getClass();
+        this.a = dn4Var;
+        this.b = mn4Var;
+        this.c = hjaVar;
+        this.d = d84Var;
+        this.e = hz2Var;
     }
 
-    @Override
-    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    a34 a34Var = new a34((byte) 3, recyclerView.getContext(), this);
-                    a34Var.a = i;
-                    v0(a34Var);
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
-            default:
-                try {
-                    a34 a34Var2 = new a34((byte) 5, recyclerView.getContext(), this);
-                    a34Var2.a = i;
-                    v0(a34Var2);
-                    return;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                    return;
-                }
-        }
+    public final java.lang.Object a(defpackage.vy2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eia.a(vy2):java.lang.Object");
     }
 }

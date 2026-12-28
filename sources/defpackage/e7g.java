@@ -1,16 +1,19 @@
 package defpackage;
-public final class e7g implements t68 {
-    public static final e7g a = new Object();
-    public static final cj4 b = new cj4("logEventKey", w50.o(kuf.i(jwf.class, new bvf(1))));
-    public static final cj4 c = new cj4("eventCount", w50.o(kuf.i(jwf.class, new bvf(2))));
-    public static final cj4 d = new cj4("inferenceDurationStats", w50.o(kuf.i(jwf.class, new bvf(3))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class e7g extends c4 {
+    public static final Parcelable.Creator<e7g> CREATOR = new sbg((byte) 13);
+    public final String a;
+
+    public e7g(String str) {
+        this.a = str;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        k1g k1gVar = (k1g) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, k1gVar.a);
-        u68Var.a(c, k1gVar.b);
-        u68Var.a(d, k1gVar.c);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.s(parcel, r);
     }
 }

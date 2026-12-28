@@ -1,10 +1,50 @@
 package defpackage;
-public final class zh9 {
-    public final String a;
-    public final String b;
 
-    public zh9(r53 r53Var) {
-        this.a = r53Var.b;
-        this.b = r53Var.c;
+import com.google.android.gms.cast.MediaError;
+import java.util.ArrayList;
+public abstract class zh9 {
+    public void a() {
+    }
+
+    public void c() {
+    }
+
+    public void d() {
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void o() {
+    }
+
+    public void b(MediaError mediaError) {
+    }
+
+    public void i(int[] iArr) {
+    }
+
+    public void k(l07[] l07VarArr) {
+    }
+
+    public void l(int[] iArr) {
+    }
+
+    public void n(int[] iArr) {
+    }
+
+    public void j(int[] iArr, int i) {
+    }
+
+    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
+    }
+
+    public void h(String str, long j, int i, long j2, long j3) {
     }
 }

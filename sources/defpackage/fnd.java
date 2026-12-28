@@ -1,51 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class fnd extends b6b {
-    public final t63 a0;
-    public final dnd b0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+public final class fnd extends TLMethod {
+    public b9c bot;
+    public boolean deleted;
+    private int flags;
+    public c2c recipients;
+    public TL_account.TL_businessBotRights rights;
 
-    public fnd(Context context, dnd dndVar) {
-        super(context, null);
-        this.b0 = dndVar;
-        this.a0 = new t63((byte) 13);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean H() {
-        return false;
+    public final String getName() {
+        return "account.updateConnectedBot";
     }
 
     @Override
-    public final boolean I() {
-        return false;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.b0) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.save();
-            RectF rectF = an.P;
-            rectF.set(0.0f, 0.0f, an.M(45.0f), getHeight());
-            this.a0.l(canvas, rectF, 0, 1.0f);
-            canvas.restore();
-            canvas.restore();
-            return drawChild;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1721797758);
+        int flag = TLObject.setFlag(this.flags, 2, this.deleted);
+        this.flags = flag;
+        if (this.rights != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(an.q.x, 1073741824);
-        dnd dndVar = this.b0;
-        dndVar.measure(makeMeasureSpec, i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), dndVar.getMeasuredHeight() + an.M(24.0f));
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.rights.serializeToStream(outputSerializedData);
+        }
+        this.bot.serializeToStream(outputSerializedData);
+        this.recipients.serializeToStream(outputSerializedData);
     }
 }

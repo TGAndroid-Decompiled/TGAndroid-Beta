@@ -1,40 +1,78 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-public final class rw3 implements Runnable {
-    public final byte a;
-    public final ww3 b;
-    public final File c;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.media.AudioManager;
+import android.os.PowerManager;
+import org.telegram.messenger.a;
+public final class rw3 implements SensorEventListener {
+    public byte H;
+    public int I;
+    public int J;
+    public long K;
+    public boolean M;
+    public boolean N;
+    public float P;
+    public final SensorManager a;
+    public final AudioManager b;
+    public final Sensor c;
+    public final Sensor d;
+    public final Sensor e;
+    public final Sensor f;
+    public final PowerManager.WakeLock h;
+    public boolean n;
+    public boolean r;
+    public ccf s;
+    public boolean w;
+    public long x;
+    public int y;
+    public long L = 0;
+    public float O = -100.0f;
+    public final float[] Q = new float[3];
+    public final float[] R = new float[3];
+    public final float[] S = new float[3];
 
-    public rw3(ww3 ww3Var, File file, byte b) {
-        this.a = b;
-        this.b = ww3Var;
-        this.c = file;
+    public rw3() {
+        SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = sensorManager.getDefaultSensor(8);
+        Sensor defaultSensor = sensorManager.getDefaultSensor(10);
+        this.e = defaultSensor;
+        Sensor defaultSensor2 = sensorManager.getDefaultSensor(9);
+        this.f = defaultSensor2;
+        if (defaultSensor == null || defaultSensor2 == null) {
+            if (y21.a) {
+                tg4.b("gravity or linear sensor not found");
+            }
+            this.d = sensorManager.getDefaultSensor(1);
+            this.e = null;
+            this.f = null;
+        }
+        this.h = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock2");
+        this.b = (AudioManager) a.b.getSystemService("audio");
+    }
+
+    public final void a() {
+        int i;
+        ccf ccfVar = this.s;
+        if (ccfVar == null) {
+            return;
+        }
+        if (this.r) {
+            i = 0;
+        } else {
+            i = 3;
+        }
+        ccfVar.w0(i);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        File file = this.c;
-        ww3 ww3Var = this.b;
-        switch (b) {
-            case 0:
-                if (ww3Var.c && ww3Var.r != null) {
-                    MediaController.b0(file.getAbsolutePath(), ww3Var.getContext(), 1, null, null, new sw3(ww3Var, (byte) 1));
-                    return;
-                }
-                return;
-            case 1:
-                ww3Var.r.c(file);
-                if (ww3Var.c && ww3Var.r != null) {
-                    an.h3(new rw3(ww3Var, file, (byte) 2));
-                    return;
-                }
-                return;
-            default:
-                MediaController.b0(file.getAbsolutePath(), ww3Var.getContext(), 0, null, null, new sw3(ww3Var, (byte) 2));
-                return;
-        }
+    public final void onSensorChanged(android.hardware.SensorEvent r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rw3.onSensorChanged(android.hardware.SensorEvent):void");
+    }
+
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

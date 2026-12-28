@@ -1,206 +1,95 @@
 package defpackage;
 
-import android.widget.ImageView;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.messenger.ImageReceiver;
-public class tj9 extends ImageView {
-    public HashMap a;
-    public qj9 b;
-    public rj9 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Integer h;
-    public boolean n;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class tj9 extends FrameLayout implements tie {
+    public int a;
+    public r6d b;
+    public qlc c;
+    public plc d;
+    public final FrameLayout e;
+    public final t4f f;
+    public final fq0 h;
+    public yf1 n;
+    public FrameLayout r;
+    public v61 s;
+    public final uj9 w;
 
-    public final void a() {
-        qj9 qj9Var = this.b;
-        if (qj9Var != null) {
-            qj9Var.stop();
+    public tj9(uj9 uj9Var, Context context) {
+        super(context);
+        this.w = uj9Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        frameLayout.setPadding(0, nm.m, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, nqh.e(-1, -1, 119));
+        int i = uj9.u1;
+        fq0 fq0Var = new fq0(context, uj9Var.K0);
+        TextView textView = (TextView) fq0Var.b;
+        this.h = fq0Var;
+        fq0Var.e = new sj9(this, (byte) 0);
+        if (uj9Var.n1) {
+            textView.setText(ki6.M0(2131745796, null));
+        } else if (uj9Var.o1) {
+            textView.setText(ki6.M0(2131745757, null));
+        } else {
+            textView.setText(ki6.M0(2131745805, null));
         }
-        rj9 rj9Var = this.c;
-        if (rj9Var != null) {
-            rj9Var.J();
-            this.c = null;
+        ((ff0) fq0Var.d).a(aje.u0(aje.A6, uj9Var.K0));
+        cke.h(aje.b5, uj9Var.K0, fq0Var);
+        addView(fq0Var, nqh.e(-1, -2, 55));
+        t4f t4fVar = new t4f(context, uj9Var.a, 0, true, new xq8(this, (byte) 9), new tb9(this, (byte) 3), null, uj9Var.K0);
+        this.f = t4fVar;
+        t4fVar.setClipToPadding(false);
+        t4fVar.i3.j1(true);
+        t4fVar.setOnScrollListener(new rc7(this, (byte) 15));
+        frameLayout.addView(t4fVar, nqh.c(-1.0f, -1));
+    }
+
+    public final void a(int i) {
+        boolean z;
+        this.a = i;
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        this.h.a(z);
+        t4f t4fVar = this.f;
+        if (t4fVar != null) {
+            t4fVar.j3.O(true);
+        }
+    }
+
+    public final void b(plc plcVar) {
         this.b = null;
-        setImageDrawable(null);
-    }
-
-    public final boolean b() {
-        qj9 qj9Var = this.b;
-        if (qj9Var != null && qj9Var.m0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d() {
-        qj9 qj9Var = this.b;
-        if (qj9Var != null || this.c != null) {
-            this.f = true;
-            if (this.e) {
-                if (qj9Var != null) {
-                    qj9Var.start();
-                }
-                rj9 rj9Var = this.c;
-                if (rj9Var != null) {
-                    rj9Var.v0(false);
-                }
-            }
-        }
-    }
-
-    public final void e(int i, int i2, int i3) {
-        f(i, i2, i3, null);
-    }
-
-    public final void f(int i, int i2, int i3, int[] iArr) {
-        setAnimation(new qj9(i, an.M(i2), an.M(i3), false, iArr));
-    }
-
-    public final void g(int r19, int r20, org.telegram.tgnet.TLRPC.Document r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tj9.g(int, int, org.telegram.tgnet.TLRPC$Document):void");
-    }
-
-    public qj9 getAnimatedDrawable() {
-        return this.b;
-    }
-
-    public ImageReceiver getImageReceiver() {
-        return this.c;
-    }
-
-    public final void h(int i, String str) {
-        HashMap hashMap = this.a;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            this.a = hashMap;
-        }
-        hashMap.put(str, Integer.valueOf(i));
-        qj9 qj9Var = this.b;
-        if (qj9Var != null) {
-            qj9Var.M(i, str);
-        }
-    }
-
-    public final void i() {
-        qj9 qj9Var = this.b;
-        if (qj9Var != null || this.c != null) {
-            this.f = false;
-            if (this.e) {
-                if (qj9Var != null) {
-                    qj9Var.stop();
-                }
-                rj9 rj9Var = this.c;
-                if (rj9Var != null) {
-                    rj9Var.w0();
-                }
-            }
+        this.c = null;
+        this.d = plcVar;
+        this.f.j3.O(false);
+        if (this.n != null) {
+            nm.i3(new sj9(this, (byte) 1), 120L);
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        rj9 rj9Var = this.c;
-        if (rj9Var != null) {
-            rj9Var.H();
-            if (this.f) {
-                this.c.v0(false);
+    public final void updateColors() {
+        ff0 ff0Var;
+        try {
+            fq0 fq0Var = this.h;
+            if (fq0Var != null && (ff0Var = (ff0) fq0Var.d) != null) {
+                int i = aje.A6;
+                uj9 uj9Var = this.w;
+                int i2 = uj9.u1;
+                ff0Var.a(aje.u0(i, uj9Var.K0));
             }
-        }
-        qj9 qj9Var = this.b;
-        if (qj9Var != null) {
-            qj9Var.setCallback(this);
-            if (this.f) {
-                this.b.start();
-            }
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        qj9 qj9Var = this.b;
-        if (qj9Var != null) {
-            qj9Var.stop();
-        }
-        rj9 rj9Var = this.c;
-        if (rj9Var != null) {
-            rj9Var.J();
-        }
-    }
-
-    public void setAnimation(qj9 qj9Var) {
-        if (this.b == qj9Var) {
-            return;
-        }
-        rj9 rj9Var = this.c;
-        if (rj9Var != null) {
-            rj9Var.J();
-            this.c = null;
-        }
-        this.b = qj9Var;
-        qj9Var.N(this);
-        if (this.d) {
-            this.b.G(1);
-        }
-        HashMap hashMap = this.a;
-        if (hashMap != null) {
-            this.b.d0 = true;
-            for (Map.Entry entry : hashMap.entrySet()) {
-                qj9 qj9Var2 = this.b;
-                Integer num = (Integer) entry.getValue();
-                num.getClass();
-                qj9Var2.s.put((String) entry.getKey(), num);
-                qj9Var2.C();
-            }
-            this.b.j();
-        }
-        this.b.F(true);
-        setImageDrawable(this.b);
-    }
-
-    public void setAutoRepeat(boolean z) {
-        this.d = z;
-    }
-
-    @Override
-    public void setImageResource(int i) {
-        super.setImageResource(i);
-        this.b = null;
-    }
-
-    public void setLayerNum(Integer num) {
-        this.h = num;
-        rj9 rj9Var = this.c;
-        if (rj9Var != null) {
-            rj9Var.l0(num.intValue());
-        }
-    }
-
-    public void setOnAnimationEndListener(Runnable runnable) {
-        qj9 qj9Var = this.b;
-        if (qj9Var != null) {
-            qj9Var.v0 = runnable;
-        }
-    }
-
-    public void setOnlyLastFrame(boolean z) {
-        this.n = z;
-    }
-
-    public void setProgress(float f) {
-        qj9 qj9Var = this.b;
-        if (qj9Var != null) {
-            qj9Var.P(true, f);
-        }
-    }
-
-    public void c() {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

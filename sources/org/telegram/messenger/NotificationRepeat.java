@@ -12,11 +12,11 @@ public class NotificationRepeat extends IntentService {
     @Override
     public final void onHandleIntent(Intent intent) {
         if (intent != null) {
-            int intExtra = intent.getIntExtra("currentAccount", mfe.w0);
-            if (!mfe.q(intExtra)) {
+            int intExtra = intent.getIntExtra("currentAccount", b6f.w0);
+            if (!b6f.q(intExtra)) {
                 return;
             }
-            an.h3(new wy0(intExtra, (byte) 7));
+            nm.h3(new wx0(intExtra, (byte) 7));
         }
     }
 }

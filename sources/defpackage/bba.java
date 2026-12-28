@@ -1,47 +1,38 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-public final class bba extends ip {
-    public boolean s;
-    public final go w;
-    public final SaveToGallerySettingsActivity x;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class bba implements View.OnKeyListener {
+    public boolean a;
+    public final HashSet b;
+    public final Runnable c;
+    public final eba d;
 
-    public bba(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new go(this);
-        getDrawable().K = true;
+    public bba(eba ebaVar, HashSet hashSet, Runnable runnable) {
+        this.d = ebaVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (this.s) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        go goVar = this.w;
-        goVar.f(false, f);
-        int i = ord.s6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(gr2.f(goVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(ord.h6)));
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        float f;
-        if (this.s != z) {
-            this.s = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        eba ebaVar = this.d;
+        ArrayList arrayList = ebaVar.e;
+        if (i == 67) {
+            boolean z = true;
+            if (keyEvent.getAction() == 0) {
+                if (ebaVar.b.length() != 0) {
+                    z = false;
+                }
+                this.a = z;
+                return false;
+            } else if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                ebaVar.a((pj5) h50.g(1, arrayList), this.b, this.c);
+                return true;
             }
-            this.w.f(z2, f);
-            invalidate();
         }
+        return false;
     }
 }

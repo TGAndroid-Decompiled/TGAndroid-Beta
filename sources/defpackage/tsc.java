@@ -2,25 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
-public final class tsc extends TLMethod {
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_account.EmojiStatuses.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class tsc extends TLObject {
+    public static final int a = 0;
+    public cic peer;
+    public double rating;
 
     @Override
     public final String getName() {
-        return "account.getRecentEmojiStatuses";
+        return "topPeer";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.rating = inputSerializedData.readDouble(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(257392901);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-305282981);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeDouble(this.rating);
     }
 }

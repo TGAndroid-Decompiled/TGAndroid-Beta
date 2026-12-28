@@ -1,131 +1,203 @@
 package defpackage;
 
 import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.text.SpannableString;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class cq8 extends FrameLayout {
-    public final byte a = 0;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class cq8 implements v44 {
+    public final iq8 a;
 
-    public cq8(eq8 eq8Var, Context context) {
-        super(context);
-        this.f = eq8Var;
-        View vg0Var = new vg0(context);
-        this.b = vg0Var;
-        addView(vg0Var, tzg.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setBackgroundResource(2131230871);
-        addView(linearLayout, tzg.e(-1, 60, 83));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 13.0f);
-        textView.setTextColor(-1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setMaxLines(1);
-        textView.setGravity(80);
-        TextView l = de9.l(linearLayout, textView, tzg.m(1.0f, 0, -1, 8, 0, 5), context);
-        this.d = l;
-        l.setTextSize(1, 13.0f);
-        l.setTextColor(-1);
-        l.setSingleLine(true);
-        l.setEllipsize(truncateAt);
-        l.setMaxLines(1);
-        l.setGravity(80);
-        linearLayout.addView(l, tzg.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
-        View view = new View(context);
-        this.e = view;
-        view.setBackgroundDrawable(ord.L0(false));
-        addView(view, tzg.c(-1.0f, -1));
+    public cq8(iq8 iq8Var) {
+        this.a = iq8Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                Paint paint = (Paint) this.e;
-                Paint paint2 = (Paint) this.d;
-                RectF rectF = an.P;
-                rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-                float M = an.M(8.0f);
-                Paint paint3 = (Paint) this.c;
-                paint3.setColor(0);
-                float O = an.O(1.0f);
-                float O2 = an.O(0.33f);
-                jud judVar = (jud) this.f;
-                paint3.setShadowLayer(O, 0.0f, O2, gr2.p(-16777216, (int) (judVar.W1.getAlpha() * 27.0f)));
-                canvas.drawRoundRect(rectF, M, M, paint3);
-                ztd ztdVar = judVar.C0;
-                gra graVar = (gra) this.b;
-                ord.H1(this, ztdVar, graVar);
-                canvas.drawRoundRect(rectF, M, M, graVar.b(judVar.W1.getAlpha(), 1));
-                if (judVar.R1) {
-                    float f = judVar.s1;
-                    if (f > 0.0f) {
-                        paint.setColor(gr2.p(-16777216, (int) (f * 255.0f * judVar.t1)));
-                        canvas.drawRoundRect(rectF, M, M, paint);
-                    }
-                }
-                paint2.setColor(520093695);
-                paint2.setAlpha((int) (judVar.W1.getAlpha() * 30.0f));
-                canvas.drawRoundRect(rectF, M, M, paint2);
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final int d() {
+        return 0;
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final boolean g() {
+        return false;
+    }
+
+    @Override
+    public final void h(int i) {
+        boolean z;
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        iq8 iq8Var = this.a;
+        iq8Var.F0 = z;
+        iq8Var.e.requestLayout();
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final boolean j() {
+        EditTextBoldCursor editField = this.a.f0.getEditField();
+        if (editField == null) {
+            return false;
+        }
+        editField.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override
+    public final void k(String str) {
+        EditTextBoldCursor editField = this.a.f0.getEditField();
+        if (editField == null) {
+            return;
+        }
+        int selectionEnd = editField.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = nz3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
+            editField.setText(editField.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editField.setSelection(length, length);
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                Paint paint = ((eq8) this.f).e;
-                vg0 vg0Var = (vg0) this.b;
-                if (!vg0Var.getImageReceiver().D() || vg0Var.getImageReceiver().l1 != 1.0f) {
-                    paint.setColor(ord.v0(null, ord.R9, false));
-                    canvas.drawRect(0.0f, 0.0f, vg0Var.getMeasuredWidth(), vg0Var.getMeasuredHeight(), paint);
-                    return;
-                }
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+    public final void n() {
+        wie wieVar;
+        iq8 iq8Var = this.a;
+        Activity parentActivity = iq8Var.getParentActivity();
+        wieVar = ((e) iq8Var).resourceProvider;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, parentActivity);
+        String M0 = ki6.M0(2131751991, null);
+        ze zeVar = alertDialog$Builder.a;
+        zeVar.V = M0;
+        zeVar.X = ki6.M0(2131751992, null);
+        alertDialog$Builder.j(ki6.M0(2131752022, null), new e58(this, (byte) 14));
+        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void v(long j, TLRPC.Document document, String str, boolean z) {
+        nn nnVar;
+        iq8 iq8Var = this.a;
+        EditTextBoldCursor editField = iq8Var.f0.getEditField();
+        if (editField == null) {
+            return;
+        }
+        int selectionEnd = editField.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            if (document != null) {
+                nnVar = new nn(document, editField.getPaint().getFontMetricsInt());
+            } else {
+                nnVar = new nn(j, editField.getPaint().getFontMetricsInt());
+            }
+            nnVar.cacheType = iq8Var.V.c;
+            spannableString.setSpan(nnVar, 0, spannableString.length(), 33);
+            editField.setText(editField.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editField.setSelection(length, length);
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((View) this.e).drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+    public final boolean y() {
+        return this.a.F0;
     }
 
-    public cq8(jud judVar, Activity activity) {
-        super(activity);
-        this.f = judVar;
-        this.b = new gra(judVar.a);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Paint(1);
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void u() {
+    }
+
+    @Override
+    public final void f(g1f g1fVar) {
+    }
+
+    @Override
+    public final void m(rrc rrcVar) {
+    }
+
+    @Override
+    public final void q(int i) {
+    }
+
+    @Override
+    public final void r(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void x(long j) {
+    }
+
+    @Override
+    public final void z(rrc rrcVar) {
+    }
+
+    @Override
+    public final void c(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void l(TLRPC.StickerSet stickerSet, x7c x7cVar, boolean z) {
+    }
+
+    @Override
+    public final void t(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void w(View view, TLRPC.Document document, String str, Object obj, sa7 sa7Var, boolean z, int i) {
     }
 }

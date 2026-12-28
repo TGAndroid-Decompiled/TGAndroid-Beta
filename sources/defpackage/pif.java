@@ -1,46 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class pif extends sb5 {
-    public final Context F;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class pif implements RequestDelegate {
+    public final byte a;
+    public final VoIPService b;
 
-    public pif(tl4 tl4Var, yb5 yb5Var, zb5 zb5Var, Context context, Looper looper) {
-        super(45, tl4Var, yb5Var, zb5Var, context, looper);
-        this.F = context;
+    public pif(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
+                return;
+            case 1:
+                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
+                return;
+            case 2:
+                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
+                return;
+            case 3:
+                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
+                return;
+            case 4:
+                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
+                return;
+            case 5:
+                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
+                return;
+            case 6:
+                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
+                return;
+            case 7:
+                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                return;
+            default:
+                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        if (queryLocalInterface instanceof bog) {
-            return (bog) queryLocalInterface;
-        }
-        return new bog(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 12200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

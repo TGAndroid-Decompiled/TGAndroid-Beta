@@ -1,83 +1,307 @@
 package defpackage;
 
-import java.util.Map;
-import java.util.function.ToIntFunction;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ho implements ToIntFunction {
-    public final byte a;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.util.StateSet;
+public final class ho extends Drawable.ConstantState {
+    public boolean A;
+    public ColorFilter B;
+    public boolean C;
+    public ColorStateList D;
+    public PorterDuff.Mode E;
+    public boolean F;
+    public boolean G;
+    public int[][] H;
+    public xo6 I;
+    public mwa J;
+    public final ko a;
+    public Resources b;
+    public int c;
+    public int d;
+    public int e;
+    public SparseArray f;
+    public Drawable[] g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public Rect k;
+    public boolean l;
+    public boolean m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+    public boolean r;
+    public int s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public int x;
+    public int y;
+    public int z;
 
-    public ho(byte b) {
-        this.a = b;
+    public ho(ho hoVar, ko koVar, Resources resources) {
+        Resources resources2;
+        int i;
+        this.i = false;
+        this.l = false;
+        this.w = true;
+        this.y = 0;
+        this.z = 0;
+        this.a = koVar;
+        if (resources != null) {
+            resources2 = resources;
+        } else if (hoVar != null) {
+            resources2 = hoVar.b;
+        } else {
+            resources2 = null;
+        }
+        this.b = resources2;
+        if (hoVar != null) {
+            i = hoVar.c;
+        } else {
+            i = 0;
+        }
+        int i2 = ko.N;
+        i = resources != null ? resources.getDisplayMetrics().densityDpi : i;
+        i = i == 0 ? 160 : i;
+        this.c = i;
+        if (hoVar != null) {
+            this.d = hoVar.d;
+            this.e = hoVar.e;
+            this.u = true;
+            this.v = true;
+            this.i = hoVar.i;
+            this.l = hoVar.l;
+            this.w = hoVar.w;
+            this.x = hoVar.x;
+            this.y = hoVar.y;
+            this.z = hoVar.z;
+            this.A = hoVar.A;
+            this.B = hoVar.B;
+            this.C = hoVar.C;
+            this.D = hoVar.D;
+            this.E = hoVar.E;
+            this.F = hoVar.F;
+            this.G = hoVar.G;
+            if (hoVar.c == i) {
+                if (hoVar.j) {
+                    this.k = hoVar.k != null ? new Rect(hoVar.k) : null;
+                    this.j = true;
+                }
+                if (hoVar.m) {
+                    this.n = hoVar.n;
+                    this.o = hoVar.o;
+                    this.p = hoVar.p;
+                    this.q = hoVar.q;
+                    this.m = true;
+                }
+            }
+            if (hoVar.r) {
+                this.s = hoVar.s;
+                this.r = true;
+            }
+            if (hoVar.t) {
+                this.t = true;
+            }
+            Drawable[] drawableArr = hoVar.g;
+            this.g = new Drawable[drawableArr.length];
+            this.h = hoVar.h;
+            SparseArray sparseArray = hoVar.f;
+            if (sparseArray != null) {
+                this.f = sparseArray.clone();
+            } else {
+                this.f = new SparseArray(this.h);
+            }
+            int i3 = this.h;
+            for (int i4 = 0; i4 < i3; i4++) {
+                Drawable drawable = drawableArr[i4];
+                if (drawable != null) {
+                    Drawable.ConstantState constantState = drawable.getConstantState();
+                    if (constantState != null) {
+                        this.f.put(i4, constantState);
+                    } else {
+                        this.g[i4] = drawableArr[i4];
+                    }
+                }
+            }
+        } else {
+            this.g = new Drawable[10];
+            this.h = 0;
+        }
+        if (hoVar != null) {
+            this.H = hoVar.H;
+            this.I = hoVar.I;
+            this.J = hoVar.J;
+            return;
+        }
+        this.H = new int[this.g.length];
+        this.I = new xo6();
+        this.J = new mwa();
+    }
+
+    public final int a(Drawable drawable) {
+        int i = this.h;
+        if (i >= this.g.length) {
+            int i2 = i + 10;
+            Drawable[] drawableArr = new Drawable[i2];
+            Drawable[] drawableArr2 = this.g;
+            if (drawableArr2 != null) {
+                System.arraycopy(drawableArr2, 0, drawableArr, 0, i);
+            }
+            this.g = drawableArr;
+            int[][] iArr = new int[i2];
+            System.arraycopy(this.H, 0, iArr, 0, i);
+            this.H = iArr;
+        }
+        drawable.mutate();
+        drawable.setVisible(false, true);
+        drawable.setCallback(this.a);
+        this.g[i] = drawable;
+        this.h++;
+        this.e |= drawable.getChangingConfigurations();
+        this.r = false;
+        this.t = false;
+        this.k = null;
+        this.j = false;
+        this.m = false;
+        this.u = false;
+        return i;
+    }
+
+    public final void b() {
+        this.m = true;
+        c();
+        int i = this.h;
+        Drawable[] drawableArr = this.g;
+        this.o = -1;
+        this.n = -1;
+        this.q = 0;
+        this.p = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            Drawable drawable = drawableArr[i2];
+            int intrinsicWidth = drawable.getIntrinsicWidth();
+            if (intrinsicWidth > this.n) {
+                this.n = intrinsicWidth;
+            }
+            int intrinsicHeight = drawable.getIntrinsicHeight();
+            if (intrinsicHeight > this.o) {
+                this.o = intrinsicHeight;
+            }
+            int minimumWidth = drawable.getMinimumWidth();
+            if (minimumWidth > this.p) {
+                this.p = minimumWidth;
+            }
+            int minimumHeight = drawable.getMinimumHeight();
+            if (minimumHeight > this.q) {
+                this.q = minimumHeight;
+            }
+        }
+    }
+
+    public final void c() {
+        SparseArray sparseArray = this.f;
+        if (sparseArray != null) {
+            int size = sparseArray.size();
+            for (int i = 0; i < size; i++) {
+                int keyAt = this.f.keyAt(i);
+                Drawable[] drawableArr = this.g;
+                Drawable newDrawable = ((Drawable.ConstantState) this.f.valueAt(i)).newDrawable(this.b);
+                newDrawable.setLayoutDirection(this.x);
+                Drawable mutate = newDrawable.mutate();
+                mutate.setCallback(this.a);
+                drawableArr[keyAt] = mutate;
+            }
+            this.f = null;
+        }
     }
 
     @Override
-    public final int applyAsInt(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((io) obj).d;
-            case 1:
-                return ((io) obj).e;
-            case 2:
-                return ((an0) obj).a;
-            case 3:
-                return ((vh7) obj).i1();
-            case 4:
-                return -((TLRPC.TL_forumTopic) obj).top_message;
-            case 5:
-                return ((d55) obj).e.bid_date;
-            case 6:
-                return ((String) ((Map.Entry) obj).getKey()).hashCode();
-            case 7:
-                lu5 lu5Var = (lu5) obj;
-                return lu5Var.d - lu5Var.b;
-            case 8:
-                return Integer.parseInt((String) obj);
-            case 9:
-                return ((TLRPC.Message) obj).id;
-            case 10:
-                return ((TLRPC.Message) obj).id;
-            case 11:
-                TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) obj;
-                int i = messagePeerReaction.date;
-                if (i <= 0 || messagePeerReaction.reaction != null) {
-                    return Integer.MIN_VALUE;
+    public final boolean canApplyTheme() {
+        int i = this.h;
+        Drawable[] drawableArr = this.g;
+        for (int i2 = 0; i2 < i; i2++) {
+            Drawable drawable = drawableArr[i2];
+            if (drawable != null) {
+                if (drawable.canApplyTheme()) {
+                    return true;
                 }
-                return -i;
-            case 12:
-                TLRPC.MessagePeerReaction messagePeerReaction2 = (TLRPC.MessagePeerReaction) obj;
-                int i2 = messagePeerReaction2.date;
-                if (i2 <= 0 || messagePeerReaction2.reaction != null) {
-                    return Integer.MIN_VALUE;
+            } else {
+                Drawable.ConstantState constantState = (Drawable.ConstantState) this.f.get(i2);
+                if (constantState != null && constantState.canApplyTheme()) {
+                    return true;
                 }
-                return -i2;
-            case 13:
-                return -((TL_stories.StoryView) obj).date;
-            case 14:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 15:
-                if (!((TL_stars.StarGift) obj).birthday) {
-                    return 0;
-                }
-                return -1;
-            case 16:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 17:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 18:
-                if (!((TL_stars.StarGift) obj).birthday) {
-                    return 0;
-                }
-                return -1;
-            case 19:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 20:
-                return ((TL_stories.StoryItem) obj).date;
-            case 21:
-                return -((TL_stories.StoryItem) w50.g(1, ((TL_stories.PeerStories) obj).stories)).date;
-            default:
-                return ((Integer) ((Object[]) obj)[1]).intValue();
+            }
         }
+        return false;
+    }
+
+    public final Drawable d(int i) {
+        int indexOfKey;
+        Drawable drawable = this.g[i];
+        if (drawable != null) {
+            return drawable;
+        }
+        SparseArray sparseArray = this.f;
+        if (sparseArray == null || (indexOfKey = sparseArray.indexOfKey(i)) < 0) {
+            return null;
+        }
+        Drawable newDrawable = ((Drawable.ConstantState) this.f.valueAt(indexOfKey)).newDrawable(this.b);
+        newDrawable.setLayoutDirection(this.x);
+        Drawable mutate = newDrawable.mutate();
+        mutate.setCallback(this.a);
+        this.g[i] = mutate;
+        this.f.removeAt(indexOfKey);
+        if (this.f.size() == 0) {
+            this.f = null;
+        }
+        return mutate;
+    }
+
+    public final int e(int i) {
+        Object obj;
+        if (i < 0) {
+            return 0;
+        }
+        mwa mwaVar = this.J;
+        Integer num = 0;
+        mwaVar.getClass();
+        int b = uy5.b(mwaVar.c, i, mwaVar.a);
+        if (b >= 0 && (obj = mwaVar.b[b]) != tfg.a) {
+            num = obj;
+        }
+        return num.intValue();
+    }
+
+    public final int f(int[] iArr) {
+        int[][] iArr2 = this.H;
+        int i = this.h;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (StateSet.stateSetMatches(iArr2[i2], iArr)) {
+                return i2;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final int getChangingConfigurations() {
+        return this.d | this.e;
+    }
+
+    @Override
+    public final Drawable newDrawable() {
+        return new ko(this, null);
+    }
+
+    @Override
+    public final Drawable newDrawable(Resources resources) {
+        return new ko(this, resources);
     }
 }

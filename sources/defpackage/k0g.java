@@ -1,8 +1,23 @@
 package defpackage;
-public abstract class k0g {
-    public void a() {
+public final class k0g extends j0g {
+    @Override
+    public final boolean b() {
+        if ((this.a.getSystemBarsAppearance() & 16) != 0) {
+            return true;
+        }
+        return false;
     }
 
-    public void b(int i, int i2) {
+    @Override
+    public final boolean c() {
+        if ((this.a.getSystemBarsAppearance() & 8) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        this.a.setSystemBarsBehavior(2);
     }
 }

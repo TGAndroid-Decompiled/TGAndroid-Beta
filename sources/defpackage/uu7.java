@@ -1,44 +1,24 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class uu7 extends ru7 implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class uu7 {
+    public final ArrayList a;
+    public final String[] b;
+    public final HashSet c = new HashSet();
+    public int d;
+    public boolean e;
 
-    public uu7(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
-    }
-
-    @Override
-    public final void close() {
-        a3.g(this);
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        sae saeVar = new sae(Executors.callable(runnable, null));
-        return new su7(saeVar, this.b.schedule(saeVar, j, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        tu7 tu7Var = new tu7(runnable);
-        return new su7(tu7Var, this.b.scheduleAtFixedRate(tu7Var, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        tu7 tu7Var = new tu7(runnable);
-        return new su7(tu7Var, this.b.scheduleWithFixedDelay(tu7Var, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        sae saeVar = new sae(callable);
-        return new su7(saeVar, this.b.schedule(saeVar, j, timeUnit));
+    public uu7(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = new String[arrayList.size()];
+        for (int i = 0; i < arrayList.size(); i++) {
+            HashSet hashSet = this.c;
+            String[] strArr = this.b;
+            String a = zu7.a((TLRPC.Message) arrayList.get(i), str);
+            strArr[i] = a;
+            hashSet.add(a);
+        }
     }
 }

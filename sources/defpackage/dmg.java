@@ -1,12 +1,17 @@
 package defpackage;
+public final class dmg implements mz7 {
+    public static final dmg a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class dmg {
-    public static final dmg c = new dmg();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final kb5 a = new kb5((byte) 2);
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
+    }
 
-    public final defpackage.vmg a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dmg.a(java.lang.Class):vmg");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

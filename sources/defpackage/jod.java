@@ -1,34 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class jod extends AnimatorListenerAdapter {
-    public final byte a;
-    public final int b;
-    public final lod c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class jod extends TLMethod {
+    public byte[] token;
 
-    public jod(lod lodVar, int i, byte b) {
-        this.a = b;
-        this.c = lodVar;
-        this.b = i;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1392388579 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (aqb) TLObject.TLdeserialize("authorization", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        int i = this.b;
-        lod lodVar = this.c;
-        switch (b) {
-            case 0:
-                lodVar.r = 0;
-                lodVar.setBackgroundColor(i);
-                lodVar.invalidate();
-                return;
-            default:
-                lodVar.setBackgroundColor(i);
-                lodVar.r = 0;
-                lodVar.invalidate();
-                return;
-        }
+    public final String getName() {
+        return "auth.acceptLoginToken";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-392909491);
+        outputSerializedData.writeByteArray(this.token);
     }
 }

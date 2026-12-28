@@ -1,29 +1,57 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class wic extends TLObject {
-    public TLRPC.DialogFilter filter;
-    public TL_chatlists.TL_exportedChatlistInvite invite;
+public abstract class wic extends TLObject {
+    public long access_hash;
+    public long admin_id;
+    public boolean conference_supported;
+    public ArrayList<ljc> connections = new ArrayList<>();
+    public vxb custom_parameters;
+    public int date;
+    public byte[] g_a_hash;
+    public byte[] g_a_or_b;
+    public byte[] g_b;
+    public long id;
+    public long key_fingerprint;
+    public boolean need_debug;
+    public boolean need_rating;
+    public boolean p2p_allowed;
+    public long participant_id;
+    public cjc protocol;
+    public xic reason;
+    public int receive_date;
+    public boolean video;
 
-    @Override
-    public final String getName() {
-        return "chatlists.exportedChatlistInvite";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.filter = TLRPC.DialogFilter.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.invite = TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(283567014);
-        this.filter.serializeToStream(outputSerializedData);
-        this.invite.serializeToStream(outputSerializedData);
+    public static wic a(InputSerializedData inputSerializedData, int i, boolean z) {
+        wic wicVar;
+        switch (i) {
+            case -1770029977:
+                wicVar = new wic();
+                break;
+            case -987599081:
+                wicVar = new wic();
+                break;
+            case 347139340:
+                wicVar = new wic();
+                break;
+            case 810769141:
+                wicVar = new wic();
+                break;
+            case 912311057:
+                wicVar = new wic();
+                break;
+            case 1355435489:
+                wicVar = new wic();
+                break;
+            case 1399245077:
+                wicVar = new wic();
+                break;
+            default:
+                wicVar = null;
+                break;
+        }
+        return (wic) TLObject.TLdeserialize("PhoneCall", wicVar, inputSerializedData, i, z);
     }
 }

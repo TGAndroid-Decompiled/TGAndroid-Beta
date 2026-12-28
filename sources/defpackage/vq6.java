@@ -1,105 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-public final class vq6 extends cb4 {
-    public final Paint n;
-    private Path r;
+import org.telegram.tgnet.TLRPC;
+public final class vq6 extends rma {
+    public final wq6 T2;
 
-    public vq6(wq6 wq6Var, Context context) {
-        super(wq6Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public vq6(wq6 wq6Var, Context context, String str, String str2, wie wieVar) {
+        super(context, null, str, false, str2, false, wieVar);
+        this.T2 = wq6Var;
     }
 
     @Override
-    public final int a(float f, float f2) {
-        float M = an.M(19.5f);
-        float M2 = an.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float x = xr1.x(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > x - M && f < M2 + M && f2 < x + M) {
-            return 1;
-        }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > x - M && f < f4 + M && f2 < x + M) {
-            return 2;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
+    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        xq6 xq6Var = this.T2.O;
+        if (!z) {
             return;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        if (xo6Var != null && xo6Var.m() == 1) {
+            long j = ((yxb) xo6Var.n(0)).id;
+            if (j != 0 && j != xq6Var.getUserConfig().e()) {
+                a0 = ki6.a0(null, null, 2131748826, xq6Var.getMessagesController().E1(j, true));
+            } else {
+                a0 = ki6.M0(2131748827, null);
+            }
         } else {
-            canvas2 = canvas;
+            a0 = ki6.a0(null, null, 2131748829, ki6.G(i, "Chats", new Object[0]));
         }
-        float O = an.O(5.66f);
-        float M = an.M(2.0f) + O + an.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = an.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = an.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - an.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - an.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (an.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + an.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        n41 Q = u41.b0(xq6Var).Q(2131624029, 36, nm.X2(a0));
+        Q.s = false;
+        Q.k(true);
     }
 }

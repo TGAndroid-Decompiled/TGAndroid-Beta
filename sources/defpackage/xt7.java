@@ -1,63 +1,78 @@
 package defpackage;
-public final class xt7 {
-    public final hu7 a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final xt7 e;
-    public final int f;
 
-    public xt7(mq4 mq4Var, hu7 hu7Var, int i, int i2, int i3, xt7 xt7Var, bje bjeVar) {
-        int i4;
-        int i5;
-        this.a = hu7Var;
-        this.b = i;
-        hu7 hu7Var2 = hu7.BYTE;
-        if (hu7Var != hu7Var2 && xt7Var != null) {
-            i4 = xt7Var.c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class xt7 extends c3f {
+    public static final int b = 0;
+
+    static {
+        c3f.h(new c3f());
+    }
+
+    @Override
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        String M0;
+        String str;
+        int i;
+        kq6 kq6Var = (kq6) view;
+        long j = d3fVar.y;
+        kq6Var.setDelegate(new j12((w7f) d3fVar.H, j, (byte) 10));
+        tub O0 = gj7.w1(b6f.w0).O0(Long.valueOf(j));
+        if (O0 != null && (i = O0.participants_count) > 0) {
+            M0 = ki6.H(',', "Subscribers", i);
         } else {
-            i4 = i2;
+            M0 = ki6.M0(2131752247, null);
         }
-        this.c = i4;
-        this.d = i3;
-        this.e = xt7Var;
-        boolean z = false;
-        if (xt7Var != null) {
-            i5 = xt7Var.f;
+        if (O0 != null) {
+            str = O0.title;
         } else {
-            i5 = 0;
+            str = "";
         }
-        if ((hu7Var == hu7Var2 && xt7Var == null && i4 != 0) || (xt7Var != null && i4 != xt7Var.c)) {
-            z = true;
+        kq6Var.c(O0, str, M0, z);
+    }
+
+    @Override
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        if (d3fVar.y == d3fVar2.y) {
+            return true;
         }
-        int i6 = 4;
-        i5 = (xt7Var == null || hu7Var != xt7Var.a || z) ? i5 + hu7Var.a(bjeVar) + 4 : i5;
-        int ordinal = hu7Var.ordinal();
-        if (ordinal != 1) {
-            if (ordinal != 2) {
-                if (ordinal != 4) {
-                    if (ordinal == 6) {
-                        i5 += 13;
-                    }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        int i2;
+        kq6 kq6Var = new kq6(6, 2, wieVar, context, true);
+        for (int i3 = 0; i3 < kq6Var.getChildCount(); i3++) {
+            View childAt = kq6Var.getChildAt(i3);
+            if ((childAt instanceof ImageView) && ki6.M0(2131754735, null).contentEquals(String.valueOf(childAt.getContentDescription()))) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                layoutParams.width = nm.M(50.0f);
+                childAt.setLayoutParams(layoutParams);
+                if (ki6.a0) {
+                    i2 = nm.M(2.7f);
                 } else {
-                    i5 += ((String) mq4Var.b).substring(i, i3 + i).getBytes(((nz3) mq4Var.c).a[i2].charset()).length << 3;
-                    if (z) {
-                        i5 += 12;
-                    }
+                    i2 = -nm.M(2.7f);
                 }
-            } else {
-                i5 += i3 != 1 ? 11 : 6;
+                childAt.setTranslationX(i2);
+                childAt.setBackground(aje.d0(aje.u0(aje.c6, wieVar), 1, -1));
             }
-        } else {
-            if (i3 != 1) {
-                if (i3 == 2) {
-                    i6 = 7;
-                } else {
-                    i6 = 10;
-                }
-            }
-            i5 += i6;
         }
-        this.f = i5;
+        return kq6Var;
+    }
+
+    @Override
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        if (d3fVar.y == d3fVar2.y) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
     }
 }

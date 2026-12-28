@@ -1,9 +1,9 @@
 package defpackage;
-public final class b41 extends ck6 {
-    public char g;
-
+public final class b41 implements fw3 {
     @Override
-    public final void a(wxf wxfVar) {
-        wxfVar.b(this);
+    public final void a(xxa xxaVar, float f, float f2) {
+        if (f <= 0.0f) {
+            xxaVar.d();
+        }
     }
 }

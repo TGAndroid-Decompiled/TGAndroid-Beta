@@ -1,30 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
-public final class hta extends UndoView {
-    public final SessionsActivity n0;
+import android.view.View;
+public final class hta implements View.OnClickListener {
+    public final byte a;
+    public final mta b;
 
-    public hta(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.n0 = sessionsActivity;
+    public hta(mta mtaVar, byte b) {
+        this.a = b;
+        this.b = mtaVar;
     }
 
     @Override
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            ?? tLMethod = new TLMethod();
-            tLMethod.hash = tL_authorization.hash;
-            i2 = ((e) this.n0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new pk7(this, tL_authorization, (byte) 24));
+    public final void onClick(View view) {
+        byte b = this.a;
+        mta mtaVar = this.b;
+        switch (b) {
+            case 0:
+                if (!mtaVar.R && mtaVar.Q) {
+                    mtaVar.y(true);
+                    return;
+                }
+                c6 c6Var = mtaVar.n0;
+                if (c6Var != null) {
+                    c6Var.b(-1);
+                    return;
+                }
+                return;
+            case 1:
+                if (mtaVar.s.length() != 0) {
+                    mtaVar.s.setText("");
+                } else if (mtaVar.L()) {
+                    while (mtaVar.L()) {
+                        mtaVar.W();
+                    }
+                } else if (mtaVar.Q()) {
+                    mtaVar.v();
+                }
+                mtaVar.s.requestFocus();
+                nm.J3(mtaVar.s);
+                return;
+            default:
+                if (mtaVar.s.length() != 0) {
+                    mtaVar.s.setText("");
+                    return;
+                } else if (mtaVar.Q()) {
+                    mtaVar.v();
+                    return;
+                } else {
+                    mtaVar.y(true);
+                    return;
+                }
         }
-        super.d(i, z);
     }
 }

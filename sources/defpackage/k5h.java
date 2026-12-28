@@ -1,17 +1,18 @@
 package defpackage;
-public final class k5h implements t68 {
+public final class k5h implements mz7 {
     public static final k5h a = new Object();
-
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
-    }
+    public static final kf4 b = new kf4("errorCode", h50.o(fhg.h(mkg.class, new hig(1))));
+    public static final kf4 c = new kf4("isColdCall", h50.o(fhg.h(mkg.class, new hig(2))));
+    public static final kf4 d = new kf4("imageInfo", h50.o(fhg.h(mkg.class, new hig(3))));
+    public static final kf4 e = new kf4("subjectSegmenterOptions", h50.o(fhg.h(mkg.class, new hig(4))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        mug mugVar = (mug) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, mugVar.a);
+        nz7Var.a(c, mugVar.b);
+        nz7Var.a(d, null);
+        nz7Var.a(e, mugVar.c);
     }
 }

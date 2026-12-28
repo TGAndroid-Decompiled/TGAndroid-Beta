@@ -1,10 +1,7 @@
 package defpackage;
-
-import java.util.LinkedHashMap;
-public final class gf5 {
-    public int a;
-    public boolean b;
-    public boolean c;
-    public long d;
-    public Object e = new LinkedHashMap();
+public final class gf5 extends wy7 {
+    @Override
+    public final CharSequence d(int i) {
+        return ki6.G(i, "Minutes", new Object[0]);
+    }
 }

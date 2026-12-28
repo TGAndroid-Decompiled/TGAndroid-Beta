@@ -1,17 +1,25 @@
 package defpackage;
-public final class trf implements t68 {
-    public static final trf a = new Object();
+public final class trf implements Runnable {
+    public final byte a;
+    public final wrf b;
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)));
+    public trf(wrf wrfVar, byte b) {
+        this.a = b;
+        this.b = wrfVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        wrf wrfVar = this.b;
+        switch (b) {
+            case 0:
+                wrfVar.h0 = null;
+                return;
+            default:
+                wrfVar.getClass();
+                u41.b0(wrfVar).N(ki6.M0(2131745423, null), ki6.M0(2131751028, null)).j();
+                return;
         }
-        throw new ClassCastException();
     }
 }

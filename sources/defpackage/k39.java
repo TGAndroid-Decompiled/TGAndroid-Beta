@@ -1,128 +1,115 @@
 package defpackage;
-
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class k39 extends FrameLayout {
-    public final int a;
+public final class k39 {
+    public final double a;
     public int b;
-    public final za1 c;
-    public final FrameLayout d;
-    public final qqb e;
-    public boolean f;
-    public boolean h;
+    public int i;
+    public boolean j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
+    public float p;
+    public boolean q;
+    public double r;
+    public double s;
+    public int t;
+    public int u;
+    public double v;
+    public int w;
+    public float[] x;
+    public double y;
+    public double[] c = new double[1024];
+    public float[] d = new float[1024];
+    public float[] e = new float[1024];
+    public float[] f = new float[1024];
+    public float[] g = new float[1024];
+    public float[] h = new float[1024];
+    public double z = Double.NEGATIVE_INFINITY;
+    public final double[] A = new double[3];
+    public final float[] B = new float[3];
 
-    public k39(Activity activity, int i, ua3 ua3Var) {
-        super(activity);
-        this.b = 1;
-        this.f = false;
-        this.h = false;
-        this.a = i;
-        TLRPC.User f = mfe.h(i).f();
-        za1 za1Var = new za1(this, getContext());
-        this.c = za1Var;
-        cn8 cn8Var = new cn8(getContext(), null);
-        ee0 ee0Var = cn8Var.a;
-        ee0Var.getAvatarDrawable().q(f);
-        ee0Var.g(f, ee0Var.getAvatarDrawable());
-        String r = zfe.r(f);
-        xh0 xh0Var = cn8Var.b;
-        xh0Var.l(p24.m(r, xh0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
-        cn8Var.b(qo6.M0(2131745559, null), false);
-        za1Var.addView(cn8Var, tzg.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231278).mutate());
-        imageView.setPadding(an.M(8.0f), an.M(8.0f), an.M(8.0f), an.M(8.0f));
-        za1Var.addView(imageView, tzg.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
-        addView(za1Var, tzg.c(-2.0f, -1));
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.d = frameLayout;
-        qqb qqbVar = new qqb(getContext(), ua3Var);
-        this.e = qqbVar;
-        qqbVar.v0 = true;
-        qqbVar.setTranslationY(an.M(8.0f));
-        frameLayout.addView(qqbVar, tzg.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
-        ImageView imageView2 = new ImageView(activity);
-        imageView2.setImageResource(2131232378);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        frameLayout.addView(imageView2, tzg.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        frameLayout2.setBackground(ord.Z(an.M(22.0f), gr2.p(-16777216, 122)));
-        TextView textView = new TextView(activity);
-        textView.setTextSize(1, 18.0f);
-        textView.setTextColor(1694498815);
-        textView.setText(qo6.M0(2131745817, null));
-        frameLayout2.addView(textView, tzg.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
-        ImageView imageView3 = new ImageView(activity);
-        imageView3.setImageResource(2131231504);
-        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        frameLayout2.addView(imageView3, tzg.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
-        frameLayout.addView(frameLayout2, tzg.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
-        addView(frameLayout, tzg.c(-1.0f, -1));
-        za1Var.setAlpha(0.0f);
-        frameLayout.setAlpha(0.0f);
-        setImportantForAccessibility(4);
+    public k39(double d) {
+        this.a = d;
     }
 
-    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
-        View view;
-        float f;
-        if (z) {
-            if (this.f != z2) {
-                this.f = z2;
-                view = this.c;
+    public static float a(float[] fArr, double d) {
+        int i;
+        int floor = (int) Math.floor(d);
+        if (floor >= 0 && (i = floor + 1) < fArr.length) {
+            float f = (float) (d - floor);
+            return (fArr[i] * f) + ((1.0f - f) * fArr[floor]);
+        }
+        return 0.0f;
+    }
+
+    public static double e(double d) {
+        double min = Math.min(d / 0.08d, 1.0d);
+        double d2 = min * min;
+        return Math.exp((-Math.max(d - 0.08d, 0.0d)) / 0.28d) * (3.0d - (min * 2.0d)) * d2;
+    }
+
+    public static float g(float f, float f2, double d, double d2, double d3) {
+        float exp = (float) (1.0d - Math.exp((-1.0d) / (d * d3)));
+        float exp2 = (float) (1.0d - Math.exp((-1.0d) / (d2 * d3)));
+        float f3 = f2 - f;
+        if (f2 <= f) {
+            exp = exp2;
+        }
+        return (f3 * exp) + f;
+    }
+
+    public final int b(double d) {
+        int i = this.b;
+        if (i != 0) {
+            int i2 = 0;
+            if (d >= this.c[0]) {
+                int i3 = i - 1;
+                while (i2 < i3) {
+                    int i4 = ((i2 + i3) + 1) / 2;
+                    if (this.c[i4] <= d) {
+                        i2 = i4;
+                    } else {
+                        i3 = i4 - 1;
+                    }
+                }
+                return i2;
+            }
+            return -1;
+        }
+        return -1;
+    }
+
+    public final int c(double d) {
+        return this.t + ((int) Math.floor(((d - this.s) / this.r) + 1.0E-9d));
+    }
+
+    public final boolean d(double r23, defpackage.j39 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k39.d(double, j39):boolean");
+    }
+
+    public final void f() {
+        if (!this.j) {
+            return;
+        }
+        while (true) {
+            int i = this.i;
+            if (i < this.b) {
+                float f = this.o;
+                float f2 = this.d[i];
+                float f3 = this.k;
+                this.o = g(f, Math.min(Math.max((f2 - f3) / Math.max(this.l - f3, 0.001f), 0.0f), 1.0f), 0.02d, 0.18d, this.a);
+                float f4 = this.p;
+                float f5 = this.e[i];
+                float f6 = this.m;
+                float g = g(f4, Math.min(Math.max((f5 - f6) / Math.max(this.n - f6, 0.001f), 0.0f), 1.0f), 0.05d, 0.4d, this.a);
+                this.p = g;
+                this.g[i] = this.o;
+                this.h[i] = g;
+                this.i++;
             } else {
                 return;
             }
-        } else if (this.h != z2) {
-            this.h = z2;
-            view = this.d;
-        } else {
-            return;
         }
-        view.clearAnimation();
-        ViewPropertyAnimator animate = view.animate();
-        float f2 = 0.0f;
-        if (z2) {
-            if (z) {
-                f = 0.5f;
-            } else {
-                f = 0.2f;
-            }
-        } else {
-            f = 0.0f;
-        }
-        animate.alpha(f).start();
-        if (frameLayout != null) {
-            frameLayout.clearAnimation();
-            ViewPropertyAnimator animate2 = frameLayout.animate();
-            if (!z2) {
-                f2 = 1.0f;
-            }
-            animate2.alpha(f2).start();
-        }
-    }
-
-    public final void b(CharSequence charSequence) {
-        this.e.e0.b(ao.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
     }
 }

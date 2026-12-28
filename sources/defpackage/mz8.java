@@ -1,11 +1,15 @@
 package defpackage;
+public final class mz8 extends qj6 {
+    public final byte a1;
 
-import android.content.Context;
-public final class mz8 extends qz8 {
-    public final nz8 e;
+    public mz8(int i, byte b) {
+        super(i);
+        this.a1 = b;
+    }
 
-    public mz8(nz8 nz8Var, Context context) {
-        super(nz8Var.s, context);
-        this.e = nz8Var;
+    @Override
+    public final boolean r0() {
+        byte b = this.a1;
+        return true;
     }
 }

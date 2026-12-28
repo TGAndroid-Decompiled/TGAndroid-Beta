@@ -1,24 +1,46 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class rjc extends qjc {
-    @Override
-    public final String getName() {
-        return "ephemeral.welcomeMessages";
-    }
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class rjc extends TLObject {
+    public boolean can_view_stats;
+    public int flags;
+    public boolean has_unread_votes;
+    public boolean min;
+    public String solution;
+    public TLRPC.MessageMedia solution_media;
+    public int total_voters;
+    public ArrayList<pjc> results = new ArrayList<>();
+    public ArrayList<cic> recent_voters = new ArrayList<>();
+    public ArrayList<TLRPC.MessageEntity> solution_entities = new ArrayList<>();
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.messages = Vector.deserialize(inputSerializedData, new gc7((byte) 29), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(273664114);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.messages);
+    public static rjc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject rjcVar;
+        switch (i) {
+            case -1166298786:
+                rjcVar = new rjc();
+                break;
+            case -1159937629:
+                rjcVar = new TLRPC.TL_pollResults_layer131();
+                break;
+            case -932174686:
+                rjcVar = new TLRPC.TL_pollResults_layer111();
+                break;
+            case -591909213:
+                rjcVar = new TLRPC.TL_pollResults_layer158();
+                break;
+            case 1465219162:
+                rjcVar = new rjc();
+                break;
+            case 2061444128:
+                rjcVar = new rjc();
+                break;
+            default:
+                rjcVar = null;
+                break;
+        }
+        return (rjc) TLObject.TLdeserialize("PollResults", rjcVar, inputSerializedData, i, z);
     }
 }

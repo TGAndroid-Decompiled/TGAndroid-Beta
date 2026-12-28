@@ -1,23 +1,38 @@
 package defpackage;
-public final class f53 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
 
-    public f53(int i, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class f53 extends y53 {
+    public final byte T;
+    public final FrameLayout U;
+
+    public f53(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.T = b;
+        this.U = frameLayout;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f53.run():void");
+    public final int getCurrentHeight() {
+        byte b = this.T;
+        FrameLayout frameLayout = this.U;
+        switch (b) {
+            case 0:
+                return i53.a((i53) frameLayout);
+            default:
+                return n53.a((n53) frameLayout);
+        }
     }
 
-    public f53(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    @Override
+    public final int getCurrentWidth() {
+        byte b = this.T;
+        FrameLayout frameLayout = this.U;
+        switch (b) {
+            case 0:
+                return i53.b((i53) frameLayout);
+            default:
+                return n53.b((n53) frameLayout);
+        }
     }
 }

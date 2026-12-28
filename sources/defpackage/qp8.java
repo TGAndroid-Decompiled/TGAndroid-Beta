@@ -1,82 +1,109 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class qp8 extends View {
-    public boolean H;
-    public long I;
-    public float J;
-    public float K;
-    public float L;
-    public s28 M;
-    public TextPaint a;
-    public TextPaint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public StaticLayout f;
-    public float h;
-    public float n;
-    public boolean r;
-    public go s;
-    public boolean w;
-    public sp8 x;
-    public utb y;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
+public final class qp8 extends lp8 implements Drawable.Callback, kc4 {
+    public final String b;
+    public final Drawable d;
+    public final xj2 f;
+    public kp8 h;
+    public j2d n;
+    public final fo0 r;
+    public final fo0 s;
+    public final wq c = new wq((byte) 12, false);
+    public final Paint e = new Paint(1);
+
+    public qp8(String str) {
+        xj2 xj2Var = new xj2(-1);
+        this.f = xj2Var;
+        h63 h63Var = h63.h;
+        this.r = new fo0(0, this, h63Var, 320L, false);
+        this.s = new fo0(0, this, h63Var, 320L, false);
+        this.b = str;
+        this.a.o0(nm.M(7.0f));
+        this.d = h50.e(a.b, 2131231758);
+        xj2Var.setCallback(this);
+        xj2Var.b(aje.v0(null, aje.i7, false));
+        xj2Var.a = nm.M(15.0f);
+    }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float e = this.s.e(this.r);
-        if (e > 0.0f && this.c != null && this.f != null) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
-            canvas.save();
-            canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
-            this.c.draw(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + an.M(60.0f));
-            this.f.draw(canvas);
-            canvas.restore();
-            canvas.restore();
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        kp8 kp8Var = this.h;
+        if (kp8Var != null) {
+            kp8Var.invalidate();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        TextPaint textPaint = this.a;
-        textPaint.setColor(-1);
-        float f2 = 0.0f;
-        textPaint.setShadowLayer(an.M(8.0f), 0.0f, 0.0f, 805306368);
-        textPaint.setTextSize(an.M(34.0f));
-        TextPaint textPaint2 = this.b;
-        textPaint2.setColor(-1);
-        textPaint2.setShadowLayer(an.M(12.0f), 0.0f, 0.0f, 805306368);
-        textPaint2.setTextSize(an.M(58.0f));
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(qo6.M0(2131751049, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            if (staticLayout.getLineCount() > 0) {
-                f = this.c.getLineWidth(0);
-            } else {
-                f = 0.0f;
-            }
-            this.d = f;
-            if (this.c.getLineCount() > 0) {
-                f2 = this.c.getLineLeft(0);
-            }
-            this.e = f2;
+    public final void a(View view) {
+        super.a(view);
+        this.h = (kp8) view;
+    }
+
+    @Override
+    public final void b() {
+        super.b();
+        this.h = null;
+    }
+
+    @Override
+    public final void c(Canvas canvas, int i, int i2) {
+        float f = i;
+        float f2 = i2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(0.0f, 0.0f, f, f2);
+        imageReceiver.g(canvas);
+        xj2 xj2Var = this.f;
+        xj2Var.setBounds(0, 0, i, i2);
+        int v0 = aje.v0(null, aje.U6, false);
+        fo0 fo0Var = this.s;
+        int f3 = ro2.f(fo0Var.e, v0, 1073741824);
+        Paint paint = this.e;
+        paint.setColor(f3);
+        canvas.drawRoundRect(0.0f, 0.0f, f, f2, nm.M(7.0f), nm.M(7.0f), paint);
+        int f4 = ro2.f(fo0Var.e, aje.v0(null, aje.i7, false), -1);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        wq wqVar = this.c;
+        wqVar.getClass();
+        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) wqVar.c;
+        if (porterDuffColorFilter == null || wqVar.b != f4 || ((PorterDuff.Mode) wqVar.d) != mode) {
+            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
+            wqVar.c = porterDuffColorFilter;
+            wqVar.b = f4;
+            wqVar.d = mode;
+        }
+        Drawable drawable = this.d;
+        drawable.setColorFilter(porterDuffColorFilter);
+        ru3.e(this.d, f / 2.0f, f2 / 2.0f, nm.M(24.0f), nm.M(24.0f), 17);
+        fo0 fo0Var2 = this.r;
+        ru3.b(canvas, drawable, 1.0f - fo0Var2.e);
+        ru3.b(canvas, xj2Var, fo0Var2.e);
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        kp8 kp8Var = this.h;
+        if (kp8Var != null) {
+            kp8Var.invalidate();
         }
     }
 
-    public void setAllowTouch(boolean z) {
-        this.w = z;
+    @Override
+    public final void a0(float f, int i) {
     }
 
-    public void setFilterView(sp8 sp8Var) {
-        this.x = sp8Var;
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

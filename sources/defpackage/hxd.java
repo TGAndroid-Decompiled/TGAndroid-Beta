@@ -1,27 +1,35 @@
 package defpackage;
-public final class hxd implements Runnable {
-    public final byte a;
-    public final nxd b;
 
-    public hxd(nxd nxdVar, byte b) {
-        this.a = b;
-        this.b = nxdVar;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class hxd extends TLMethod {
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1231326505 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.admins = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (oad) TLObject.TLdeserialize("messages.chatAdminsWithInvites", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        nxd nxdVar = this.b;
-        switch (b) {
-            case 0:
-                nxdVar.b(false);
-                return;
-            case 1:
-                nxdVar.c();
-                return;
-            default:
-                nxdVar.b(false);
-                return;
-        }
+    public final String getName() {
+        return "messages.getAdminsWithInvites";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(958457583);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

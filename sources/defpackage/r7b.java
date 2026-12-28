@@ -1,166 +1,183 @@
 package defpackage;
 
-import android.media.AudioDescriptor;
-import android.media.AudioDeviceInfo;
-import android.media.AudioProfile;
-import android.os.Build;
-import j$.util.Comparator$CC;
-import j$.util.Comparator$EL;
-import j$.util.List;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.TreeSet;
-public abstract class r7b {
-    public static final tq9 a = t06.u(12);
+public final class r7b extends LinearLayout implements uv7 {
+    public final int a;
+    public final tff b;
+    public final q7b c;
+    public final FrameLayout d;
+    public final msa e;
+    public final long f;
 
-    public static t06 a(AudioDeviceInfo audioDeviceInfo) {
-        List<AudioProfile> audioProfiles = audioDeviceInfo.getAudioProfiles();
-        TreeSet treeSet = new TreeSet(Comparator$EL.reversed(Comparator$CC.comparing(new k20((byte) 0))));
-        for (AudioProfile audioProfile : audioProfiles) {
-            if (audioProfile.getEncapsulationType() != 1 && ghe.P(audioProfile.getFormat())) {
-                for (int i : audioProfile.getChannelMasks()) {
-                    treeSet.add(Integer.valueOf(i));
-                }
-            }
+    public r7b(Context context, int i, boolean z, long j, int i2, wie wieVar, msa msaVar) {
+        super(context);
+        tff mf9Var;
+        mf9 mf9Var2;
+        int i3;
+        this.e = msaVar;
+        this.a = i;
+        this.f = j;
+        setOrientation(1);
+        if (msaVar == null) {
+            mf9Var = new tff(context, null);
+        } else {
+            mf9Var = new mf9(context, wieVar, msaVar);
         }
-        return t06.q(treeSet);
+        tff tffVar = mf9Var;
+        this.b = tffVar;
+        q7b q7bVar = new q7b(context, i, z, j, i2, wieVar);
+        this.c = q7bVar;
+        if (msaVar == null) {
+            mf9Var2 = null;
+        } else {
+            mf9Var2 = (mf9) tffVar;
+        }
+        q7bVar.g = mf9Var2;
+        tffVar.setAdapter(q7bVar);
+        if (msaVar == null) {
+            i3 = 3;
+        } else {
+            i3 = -2;
+        }
+        View l = tffVar.l(i3, true);
+        View view = new View(context);
+        cke.h(aje.X6, wieVar, view);
+        if (msaVar == null) {
+            this.d = null;
+            addView(l, nqh.o(-1, 48));
+            addView(view, new LinearLayout.LayoutParams(nqh.z(-1.0f), nqh.z(1.0f / nm.p)));
+            setBackgroundColor(aje.u0(aje.b5, wieVar));
+        } else {
+            setClipChildren(false);
+            setClipToPadding(false);
+            FrameLayout frameLayout = new FrameLayout(context);
+            this.d = frameLayout;
+            frameLayout.setPadding(nm.M(4.0f), nm.M(4.0f), nm.M(4.0f), nm.M(4.0f));
+            frameLayout.addView(l, nqh.e(-1, 48, 48));
+        }
+        addView(tffVar, nqh.o(-1, -1));
     }
 
-    public static t06 b(AudioDeviceInfo audioDeviceInfo) {
-        int type;
-        t06 t06Var;
-        int speakerLayoutChannelMask;
-        boolean a2 = kqg.a(audioDeviceInfo.getType());
-        tq9 tq9Var = a;
-        if (!a2) {
-            if (audioDeviceInfo.getType() == 1) {
-                return t06.u(4);
-            }
-            int type2 = audioDeviceInfo.getType();
-            int i = Build.VERSION.SDK_INT;
-            if (type2 == 2) {
-                if (i >= 36 && (speakerLayoutChannelMask = audioDeviceInfo.getSpeakerLayoutChannelMask()) != 0 && speakerLayoutChannelMask != 1) {
-                    return t06.u(Integer.valueOf(speakerLayoutChannelMask));
-                }
-                rmf.g("SpeakerLayoutUtil", "Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.");
-                return tq9Var;
-            }
-            if (i >= 31) {
-                if (audioDeviceInfo.getType() == 10) {
-                    t06 a3 = a(audioDeviceInfo);
-                    if (!a3.isEmpty()) {
-                        return a3;
+    public final void a(boolean z) {
+        int i;
+        tff tffVar = this.b;
+        msa msaVar = this.e;
+        q7b q7bVar = this.c;
+        if (msaVar == null) {
+            q7bVar.i();
+            tffVar.n(z);
+            return;
+        }
+        ArrayList arrayList = q7bVar.i;
+        ArrayList arrayList2 = q7bVar.i;
+        int i2 = 0;
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            i2 |= 1 << ((d3f) arrayList.get(i3)).A;
+        }
+        View currentView = tffVar.getCurrentView();
+        if (currentView instanceof p7b) {
+            i = ((p7b) currentView).d;
+        } else {
+            i = 0;
+        }
+        q7bVar.i();
+        int i4 = 0;
+        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+            i4 |= 1 << ((d3f) arrayList2.get(i5)).A;
+        }
+        if (i2 != i4) {
+            tffVar.onTouchEvent(null);
+            int i6 = 0;
+            while (true) {
+                if (i6 < arrayList2.size()) {
+                    if (((d3f) arrayList2.get(i6)).A == i) {
+                        break;
                     }
-                    t06 n = k00.n(audioDeviceInfo.getAudioDescriptors());
-                    if (!n.isEmpty()) {
-                        return n;
-                    }
+                    i6++;
                 } else {
-                    int type3 = audioDeviceInfo.getType();
-                    if (i >= 31 && type3 == 29) {
-                        t06 a4 = a(audioDeviceInfo);
-                        if (!a4.isEmpty()) {
-                            return a4;
-                        }
-                        List<AudioDescriptor> audioDescriptors = audioDeviceInfo.getAudioDescriptors();
-                        if (i >= 34) {
-                            if (i >= 34 && audioDescriptors != null) {
-                                ArrayList arrayList = new ArrayList();
-                                for (AudioDescriptor audioDescriptor : audioDescriptors) {
-                                    AudioDescriptor a5 = yz.a(audioDescriptor);
-                                    if (a5.getStandard() == 2) {
-                                        byte[] descriptor = a5.getDescriptor();
-                                        if (descriptor.length != 3) {
-                                            rmf.g("AudioDescriptorUtil", "Invalid SADB length: " + descriptor.length);
-                                        } else {
-                                            int i2 = 0;
-                                            if (Build.VERSION.SDK_INT >= 34 && descriptor.length == 3) {
-                                                byte b = descriptor[0];
-                                                if ((b & 1) != 0) {
-                                                    i2 = 12;
-                                                }
-                                                if ((b & 2) != 0) {
-                                                    i2 |= 32;
-                                                }
-                                                if ((b & 4) != 0) {
-                                                    i2 |= 16;
-                                                }
-                                                if ((b & 8) != 0) {
-                                                    i2 |= 192;
-                                                }
-                                                if ((b & 16) != 0) {
-                                                    i2 |= 1024;
-                                                }
-                                                if ((b & 32) != 0) {
-                                                    i2 |= 768;
-                                                }
-                                                if ((b & 128) != 0) {
-                                                    i2 |= 201326592;
-                                                }
-                                                byte b2 = descriptor[1];
-                                                if ((b2 & 1) != 0) {
-                                                    i2 |= 81920;
-                                                }
-                                                if ((b2 & 2) != 0) {
-                                                    i2 |= 8192;
-                                                }
-                                                if ((b2 & 4) != 0) {
-                                                    i2 |= 32768;
-                                                }
-                                                if ((b2 & 8) != 0) {
-                                                    i2 |= 6144;
-                                                }
-                                                if ((b2 & 16) != 0) {
-                                                    i2 |= 33554432;
-                                                }
-                                                if ((b2 & 32) != 0) {
-                                                    i2 |= 262144;
-                                                }
-                                                if ((b2 & 64) != 0) {
-                                                    i2 |= 6144;
-                                                }
-                                                if ((b2 & 128) != 0) {
-                                                    i2 |= 3145728;
-                                                }
-                                                byte b3 = descriptor[2];
-                                                if ((b3 & 1) != 0) {
-                                                    i2 |= 655360;
-                                                }
-                                                if ((b3 & 2) != 0) {
-                                                    i2 |= 8388608;
-                                                }
-                                                if ((b3 & 4) != 0) {
-                                                    i2 |= 20971520;
-                                                }
-                                            }
-                                            arrayList.add(Integer.valueOf(i2));
-                                        }
-                                    }
-                                }
-                                List.EL.sort(arrayList, new wa((byte) 3));
-                                t06Var = t06.q(arrayList);
-                            } else {
-                                vv4 vv4Var = t06.b;
-                                t06Var = tq9.e;
-                            }
-                            if (!t06Var.isEmpty()) {
-                                return t06Var;
-                            }
-                        }
-                        t06 n2 = k00.n(audioDescriptors);
-                        if (!n2.isEmpty()) {
-                            return n2;
-                        }
-                    }
+                    i6 = 0;
+                    break;
                 }
             }
-            if (i >= 31 && ((type = audioDeviceInfo.getType()) == 11 || type == 12 || (i >= 31 && type == 22))) {
-                t06 a6 = a(audioDeviceInfo);
-                if (!a6.isEmpty()) {
-                    return a6;
+            tffVar.setPosition(i6);
+            tffVar.J();
+            tffVar.n(false);
+            msaVar.s();
+        } else if (!z) {
+            tffVar.n(false);
+        }
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = yv7.F3;
+        long j = this.f;
+        if ((i == i3 && j == 0) || (i == yv7.J3 && j != 0 && ((Long) objArr[0]).longValue() == j)) {
+            a(true);
+        }
+    }
+
+    public kf9 getCurrentListView() {
+        View currentView = this.b.getCurrentView();
+        if (!(currentView instanceof p7b)) {
+            return null;
+        }
+        return ((p7b) currentView).a;
+    }
+
+    public FrameLayout getTabsContainer() {
+        return this.d;
+    }
+
+    public tff getViewPager() {
+        return this.b;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        int i;
+        a(false);
+        yv7 f = yv7.f(this.a);
+        if (this.f == 0) {
+            i = yv7.F3;
+        } else {
+            i = yv7.J3;
+        }
+        f.b(this, i);
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        int i;
+        yv7 f = yv7.f(this.a);
+        if (this.f == 0) {
+            i = yv7.F3;
+        } else {
+            i = yv7.J3;
+        }
+        f.n(this, i);
+        super.onDetachedFromWindow();
+    }
+
+    public void setGlassEngine(c65 c65Var) {
+        View[] viewPages;
+        if (c65Var != null) {
+            q7b q7bVar = this.c;
+            if (q7bVar.h != c65Var) {
+                q7bVar.h = c65Var;
+                tff tffVar = this.b;
+                c65Var.c(tffVar);
+                for (View view : tffVar.getViewPages()) {
+                    if (view instanceof p7b) {
+                        c65Var.b(((p7b) view).a);
+                    }
                 }
             }
         }
-        return tq9Var;
     }
 }

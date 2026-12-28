@@ -1,70 +1,79 @@
 package defpackage;
-
-import android.graphics.RectF;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class e69 implements Runnable {
+public final class e69 {
     public final byte a;
-    public final ProfileActivity b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
-    public final wyc e;
+    public final aoe b;
+    public final z68 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
 
-    public e69(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, wyc wycVar, byte b) {
+    public e69(byte b) {
         this.a = b;
-        this.b = profileActivity;
-        this.c = tL_error;
-        this.d = tLObject;
-        this.e = wycVar;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                ProfileActivity profileActivity = this.b;
-                if (this.c == null) {
-                    pic picVar = (pic) this.d;
-                    profileActivity.getMessagesController().q4(picVar.users, false);
-                    profileActivity.getMessagesController().j4(picVar.chats, false);
-                    if (picVar.users.size() < 200) {
-                        profileActivity.G1 = true;
-                    }
-                    if (this.e.offset == 0) {
-                        profileActivity.F1.b();
-                        profileActivity.y2.participants = new TLRPC.TL_chatParticipants();
-                        profileActivity.getMessagesStorage().r1(picVar.users, picVar.chats, true, true);
-                        at7 messagesStorage = profileActivity.getMessagesStorage();
-                        messagesStorage.a.b(new hs7(messagesStorage, profileActivity.i1, picVar.participants, (byte) 6));
-                    }
-                    for (int i = 0; i < picVar.participants.size(); i++) {
-                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-                        TLRPC.ChannelParticipant channelParticipant = picVar.participants.get(i);
-                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-                        long F1 = vh7.F1(channelParticipant.peer);
-                        tL_chatChannelParticipant.user_id = F1;
-                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
-                        if (profileActivity.F1.h(F1) < 0) {
-                            TLRPC.ChatFull chatFull = profileActivity.y2;
-                            if (chatFull.participants == null) {
-                                chatFull.participants = new TLRPC.TL_chatParticipants();
-                            }
-                            profileActivity.y2.participants.participants.add(tL_chatChannelParticipant);
-                            profileActivity.F1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
-                        }
-                    }
-                }
-                profileActivity.E1 = false;
-                profileActivity.G3();
-                profileActivity.w4(true, false);
+        switch (b) {
+            case 1:
+                this.b = new aoe(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new z68();
                 return;
             default:
-                RectF rectF2 = ProfileActivity.o7;
-                ProfileActivity profileActivity2 = this.b;
-                profileActivity2.getNotificationCenter().d(new e69(profileActivity2, this.c, this.d, this.e, (byte) 0));
+                this.b = new aoe(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new z68();
+                return;
+        }
+    }
+
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    }
+
+    public static long c(z68 z68Var) {
+        int i = z68Var.b;
+        if (z68Var.a() >= 9) {
+            byte[] bArr = new byte[9];
+            z68Var.k(0, 9, bArr);
+            z68Var.N(i);
+            byte b = bArr[0];
+            if ((b & 196) == 68) {
+                byte b2 = bArr[2];
+                if ((b2 & 4) == 4) {
+                    byte b3 = bArr[4];
+                    if ((b3 & 4) == 4 && (bArr[5] & 1) == 1 && (bArr[8] & 3) == 3) {
+                        long j = b;
+                        long j2 = b2;
+                        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
+                    }
+                    return -9223372036854775807L;
+                }
+                return -9223372036854775807L;
+            }
+            return -9223372036854775807L;
+        }
+        return -9223372036854775807L;
+    }
+
+    public final void a(sd3 sd3Var) {
+        byte b = this.a;
+        z68 z68Var = this.c;
+        switch (b) {
+            case 0:
+                byte[] bArr = t7f.b;
+                z68Var.L(bArr.length, bArr);
+                this.d = true;
+                sd3Var.f = 0;
+                return;
+            default:
+                byte[] bArr2 = t7f.b;
+                z68Var.L(bArr2.length, bArr2);
+                this.d = true;
+                sd3Var.f = 0;
                 return;
         }
     }

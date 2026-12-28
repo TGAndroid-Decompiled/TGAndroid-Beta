@@ -1,34 +1,103 @@
 package defpackage;
-public enum hu7 {
-    TERMINATOR(new int[]{0, 0, 0}, 0),
-    NUMERIC(new int[]{10, 12, 14}, 1),
-    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
-    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
-    BYTE(new int[]{8, 16, 16}, 4),
-    ECI(new int[]{0, 0, 0}, 7),
-    KANJI(new int[]{8, 10, 12}, 8),
-    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
-    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
-    HANZI(new int[]{8, 10, 12}, 13);
-    
-    public final int[] a;
-    public final byte b;
 
-    hu7(int[] iArr, int i) {
-        this.a = iArr;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hu7 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final d8f c;
+
+    public hu7(int i, d8f d8fVar, byte b) {
+        this.a = b;
         this.b = i;
+        this.c = d8fVar;
     }
 
-    public final int a(bje bjeVar) {
-        char c;
-        byte b = bjeVar.a;
-        if (b <= 9) {
-            c = 0;
-        } else if (b <= 26) {
-            c = 1;
-        } else {
-            c = 2;
+    @Override
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final d8f d8fVar = this.c;
+        final int i = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        m0c m0cVar;
+                        boolean z;
+                        byte b2 = r4;
+                        d8f d8fVar2 = d8fVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof w7d) {
+                                    m0cVar = ju7.p((w7d) tLObject2);
+                                } else {
+                                    m0cVar = null;
+                                }
+                                ju7.a(i2, m0cVar);
+                                if (m0cVar != null) {
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                                d8fVar2.a(Boolean.valueOf(z));
+                                return;
+                            default:
+                                boolean z2 = tLObject2 instanceof m0c;
+                                if (z2) {
+                                    ju7.a(i2, (m0c) tLObject2);
+                                }
+                                if (d8fVar2 != null) {
+                                    d8fVar2.a(Boolean.valueOf(z2));
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        m0c m0cVar;
+                        boolean z;
+                        byte b2 = r4;
+                        d8f d8fVar2 = d8fVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof w7d) {
+                                    m0cVar = ju7.p((w7d) tLObject2);
+                                } else {
+                                    m0cVar = null;
+                                }
+                                ju7.a(i2, m0cVar);
+                                if (m0cVar != null) {
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                                d8fVar2.a(Boolean.valueOf(z));
+                                return;
+                            default:
+                                boolean z2 = tLObject2 instanceof m0c;
+                                if (z2) {
+                                    ju7.a(i2, (m0c) tLObject2);
+                                }
+                                if (d8fVar2 != null) {
+                                    d8fVar2.a(Boolean.valueOf(z2));
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        return this.a[c];
     }
 }

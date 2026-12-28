@@ -1,90 +1,34 @@
 package defpackage;
 
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import org.telegram.tgnet.TLRPC;
-public final class pf implements ve, Continuation, wp7 {
+import java.util.function.ToLongFunction;
+public final class pf implements ToLongFunction {
     public final byte a;
-    public final Runnable b;
 
-    public pf(Runnable runnable, byte b) {
+    public pf(byte b) {
         this.a = b;
-        this.b = runnable;
     }
 
     @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 9:
-                runnable.run();
-                return true;
-            case 10:
-                runnable.run();
-                return true;
-            case 11:
-                runnable.run();
-                return true;
-            case 12:
-                runnable.run();
-                return true;
-            case 13:
-                runnable.run();
-                return true;
-            default:
-                runnable.run();
-                return true;
-        }
-    }
-
-    @Override
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
+    public final long applyAsLong(Object obj) {
+        switch (this.a) {
             case 0:
-                runnable.run();
-                return;
+                return ((xa7) obj).d1();
             case 1:
-                runnable.run();
-                return;
+                return Long.parseLong((String) obj);
             case 2:
-                runnable.run();
-                return;
+                return ((wx7) obj).e;
             case 3:
-                dfVar.dismiss();
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
+                return ((wx7) obj).e;
             case 4:
-                runnable.run();
-                return;
-            case 5:
-                runnable.run();
-                return;
-            case 6:
-            default:
-                runnable.run();
-                return;
-            case 7:
-                runnable.run();
-                return;
-            case 8:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
+                xa7 xa7Var = ((x9b) obj).b;
+                if (xa7Var == null) {
+                    return 0L;
                 }
-                return;
+                return xa7Var.k.date;
+            case 5:
+                return ((gqf) obj).I;
+            default:
+                return ((gqf) obj).J;
         }
-    }
-
-    @Override
-    public final Object then(Task task) {
-        this.b.run();
-        return Tasks.forResult(null);
     }
 }

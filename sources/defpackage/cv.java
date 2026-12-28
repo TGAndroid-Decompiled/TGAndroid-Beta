@@ -1,47 +1,49 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.o;
-public final class cv implements Runnable {
+import org.telegram.ui.l;
+public final class cv extends lsg {
     public final byte a;
-    public final float b;
-    public final a38 c;
-    public final Object d;
+    public final Object b;
 
-    public cv(a38 a38Var, Object obj, float f, byte b) {
+    public cv(Object obj, byte b) {
         this.a = b;
-        this.c = a38Var;
-        this.d = obj;
-        this.b = f;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        float f = this.b;
-        Object obj = this.d;
-        a38 a38Var = this.c;
-        switch (b) {
-            case 0:
-                o oVar = (o) a38Var;
-                y66 y66Var = (y66) obj;
-                oVar.l0.Q.c(true, 0.0f);
-                y66Var.p = new gv(oVar, f, (byte) 0);
-                y66Var.c0();
+    public final void a() {
+        switch (this.a) {
+            case 3:
+                ((rma) this.b).S1 = true;
                 return;
             default:
-                MediaController mediaController = (MediaController) a38Var;
-                vh7 vh7Var = (vh7) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                if (mediaController.m0 != null && mediaController.y0 != null && !mediaController.k0) {
-                    if (mediaController.K(vh7Var)) {
-                        mediaController.f0(mediaController.y0, f);
-                    }
-                    mediaController.m0.g0();
-                    return;
-                }
                 return;
         }
+    }
+
+    @Override
+    public final boolean b() {
+        boolean z;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                l lVar = (l) obj;
+                che cheVar = lVar.U0;
+                if (cheVar == null || !cheVar.w()) {
+                    return true;
+                }
+                lVar.U0.e(false);
+                return false;
+            case 1:
+                z = ((pc5) obj).m;
+                break;
+            case 2:
+                z = ((fd5) obj).d;
+                break;
+            default:
+                return super.b();
+        }
+        return !z;
     }
 }

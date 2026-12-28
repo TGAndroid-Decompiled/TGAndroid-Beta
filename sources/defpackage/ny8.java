@@ -1,51 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ActionMode;
-import java.util.ArrayList;
-public final class ny8 extends vy8 {
-    public final qy8 J;
+import android.graphics.RectF;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ProfileActivity;
+public final class ny8 implements o7, b90 {
+    public final ProfileActivity a;
 
-    public ny8(qy8 qy8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = qy8Var;
+    public ny8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
     @Override
-    public final void j(boolean z) {
-        this.J.d.w0(this, z);
+    public final void O() {
+        RectF rectF = ProfileActivity.o7;
+        q2a.d(new xq8(this.a, (byte) 5));
     }
 
     @Override
-    public final void k(vy8 vy8Var) {
-        this.J.d.x0(vy8Var);
+    public final void dismiss() {
+        this.a.W0.U(null, null);
     }
 
     @Override
-    public final boolean m(ArrayList arrayList) {
-        sy8 sy8Var = this.J.d;
-        if (arrayList.isEmpty()) {
-            return false;
+    public final void x(int i, int i2) {
+        int i3;
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().c5(i, a);
+        if (profileActivity.z2 == null && profileActivity.y2 == null) {
+            return;
         }
-        e10 e10Var = this.d;
-        e10Var.getText().replace(e10Var.getSelectionStart(), e10Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < sy8Var.n) {
-            for (int length = sy8Var.w.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = sy8Var.w;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            sy8Var.w[i] = (CharSequence) arrayList.remove(0);
-            sy8Var.H++;
-            i++;
+        UndoView undoView = profileActivity.P;
+        qzc b2 = profileActivity.getMessagesController().b2(Long.valueOf(a));
+        rzc rzcVar = profileActivity.z2;
+        if (rzcVar != null) {
+            i3 = rzcVar.ttl_period;
+        } else {
+            i3 = profileActivity.y2.ttl_period;
         }
-        sy8Var.D0();
-        sy8Var.k0 = (sy8Var.r0 + i) - 1;
-        sy8Var.b.f();
-        return true;
+        undoView.k(a, i2, b2, Integer.valueOf(i3), null, null);
     }
 
     @Override
-    public final void h(e10 e10Var, ActionMode actionMode) {
+    public final void z() {
+        this.a.presentFragment(new y80());
+        dismiss();
+    }
+
+    @Override
+    public final void m() {
     }
 }

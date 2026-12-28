@@ -1,55 +1,66 @@
 package defpackage;
-public abstract class a45 implements Cloneable {
-    public final c45 a;
-    public c45 b;
 
-    public a45(c45 c45Var) {
-        this.a = c45Var;
-        if (!c45Var.g()) {
-            this.b = c45Var.i();
-        } else {
-            po6.j("Default instance must be immutable.");
-            throw null;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+public final class a45 implements kc4, z55, bk0 {
+    public final w45 a;
+
+    public a45(w45 w45Var) {
+        this.a = w45Var;
+    }
+
+    @Override
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        mta mtaVar = this.a.u2;
+        if (mtaVar != null) {
+            mtaVar.setTitlesAlpha(f);
         }
     }
 
-    public final c45 a() {
-        c45 b = b();
-        b.getClass();
-        if (c45.f(b, true)) {
-            return b;
+    @Override
+    public final void e(fk0 fk0Var, List list) {
+        int i;
+        w45 w45Var = this.a;
+        ArrayList arrayList = w45Var.f2;
+        Iterator it = list.iterator();
+        long j = 0;
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
+            }
+            ix8 ix8Var = (ix8) it.next();
+            int size = arrayList.size();
+            while (true) {
+                if (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    o35 o35Var = (o35) obj;
+                    if (o35Var.h() != null && o35Var.h().equals(ix8Var.c)) {
+                        o35Var.g = ix8Var;
+                        if (o35Var.f() > j) {
+                            j = o35Var.f();
+                        }
+                    }
+                }
+            }
         }
-        throw new qde();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            ((o35) obj2).f = j;
+        }
+        nm.h3(new zk4(w45Var, (byte) 28));
     }
 
-    public final c45 b() {
-        boolean g = this.b.g();
-        c45 c45Var = this.b;
-        if (!g) {
-            return c45Var;
-        }
-        c45Var.getClass();
-        ce9 ce9Var = ce9.c;
-        ce9Var.getClass();
-        ce9Var.a(c45Var.getClass()).c(c45Var);
-        c45Var.h();
-        return this.b;
+    @Override
+    public final int k() {
+        return aje.u0(aje.V5, this.a.K0);
     }
 
-    public final void c() {
-        if (!this.b.g()) {
-            c45 i = this.a.i();
-            c45 c45Var = this.b;
-            ce9 ce9Var = ce9.c;
-            ce9Var.getClass();
-            ce9Var.a(i.getClass()).b(i, c45Var);
-            this.b = i;
-        }
-    }
-
-    public final Object clone() {
-        a45 a45Var = (a45) this.a.c(5);
-        a45Var.b = b();
-        return a45Var;
+    @Override
+    public final void a0(float f, int i) {
     }
 }

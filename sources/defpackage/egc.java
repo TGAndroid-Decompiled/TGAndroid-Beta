@@ -1,31 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class egc extends TLObject {
-    public l7c rect;
-
+public final class egc extends agc {
     @Override
     public final String getName() {
-        return "videoMessageMappedTrack";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
-        int readInt32 = inputSerializedData.readInt32(z);
-        if (767576119 != readInt32) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        this.rect = (l7c) TLObject.TLdeserialize("rect", tLObject, inputSerializedData, readInt32, z);
+        return "inputMessagesFilterMusic";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-973837270);
-        this.rect.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(928101534);
     }
 }

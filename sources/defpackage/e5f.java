@@ -1,111 +1,384 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.os.Build;
-import android.text.TextUtils;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class e5f extends TLObject {
-    public long a = System.currentTimeMillis();
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+public class e5f extends View {
+    public final TextPaint H;
+    public wu9 I;
+    public ValueAnimator J;
+    public float K;
+    public boolean L;
+    public int M;
+    public int N;
+    public int O;
+    public CharSequence P;
+    public int Q;
+    public short R;
+    public h63 S;
+    public float T;
+    public int U;
+    public boolean V;
+    public StaticLayout W;
+    public int a;
+    public StaticLayout a0;
     public String b;
-    public String c;
-    public String d;
-    public int e;
-    public int f;
-    public Bitmap i;
-    public byte[] j;
+    public StaticLayout b0;
+    public int c;
+    public float c0;
+    public final TextPaint d;
+    public float d0;
+    public final Paint e;
+    public float e0;
+    public final RectF f;
+    public float f0;
+    public int h;
+    public int n;
+    public Drawable r;
+    public StaticLayout s;
+    public Drawable w;
+    public StaticLayout x;
+    public int y;
 
-    public static e5f a(cy0 cy0Var) {
-        e5f e5fVar = new e5f();
-        String L0 = an.L0(cy0Var.getUrl(), true);
-        e5fVar.b = L0;
-        if (TextUtils.isEmpty(L0)) {
-            return null;
-        }
-        if (cy0Var.N) {
-            e5fVar.c = cy0Var.O;
-        }
-        e5fVar.d = cy0Var.r;
-        if (cy0Var.s) {
-            e5fVar.e = cy0Var.x;
-        }
-        if (cy0Var.w) {
-            e5fVar.f = cy0Var.y;
-        }
-        if (cy0Var.Q) {
-            e5fVar.i = cy0Var.S;
-        }
-        return e5fVar;
+    public e5f(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        this.e = new Paint(1);
+        this.f = new RectF();
+        TextPaint textPaint2 = new TextPaint(1);
+        this.H = textPaint2;
+        this.K = 1.0f;
+        this.Q = aje.mf;
+        this.R = (short) 150;
+        this.T = 18.0f;
+        this.U = -1;
+        this.e0 = 1.0f;
+        this.f0 = 1.0f;
+        textPaint.setTextSize(nm.M(13.0f));
+        textPaint.setTypeface(nm.o());
+        g59.o(textPaint2, nm.M(15.0f));
+    }
+
+    public final void a(java.lang.CharSequence r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e5f.a(java.lang.CharSequence, boolean):void");
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readString(z);
-        this.c = inputSerializedData.readString(z);
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readInt32(z);
-        this.f = inputSerializedData.readInt32(z);
-        if (inputSerializedData.readInt32(z) == 1450380236) {
-            this.i = null;
-            return;
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        wu9 wu9Var = this.I;
+        if (wu9Var != null) {
+            wu9Var.setState(getDrawableState());
         }
-        this.j = inputSerializedData.readByteArray(z);
-        this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
+    }
+
+    public wie getResourceProvider() {
+        return null;
+    }
+
+    public float getTopOffset() {
+        return 0.0f;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        Bitmap.CompressFormat compressFormat;
-        outputSerializedData.writeInt64(this.a);
-        String str = this.b;
-        String str2 = "";
-        if (str == null) {
-            str = "";
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        wu9 wu9Var = this.I;
+        if (wu9Var != null) {
+            wu9Var.jumpToCurrentState();
         }
-        outputSerializedData.writeString(str);
-        String str3 = this.c;
-        if (str3 == null) {
-            str3 = "";
-        }
-        outputSerializedData.writeString(str3);
-        String str4 = this.d;
-        if (str4 != null) {
-            str2 = str4;
-        }
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeInt32(this.e);
-        outputSerializedData.writeInt32(this.f);
-        if (this.i == null) {
-            outputSerializedData.writeInt32(1450380236);
-            return;
-        }
-        outputSerializedData.writeInt32(953850003);
-        byte[] bArr = this.j;
-        if (bArr != null) {
-            outputSerializedData.writeByteArray(bArr);
-            return;
-        }
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        int i = Build.VERSION.SDK_INT;
-        Bitmap bitmap = this.i;
-        if (i >= 30) {
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        float f2;
+        int i2;
+        int i3;
+        float f3;
+        float f4;
+        float v;
+        int i4;
+        float f5;
+        float v2;
+        float f6;
+        int i5;
+        StaticLayout staticLayout = this.s;
+        if (isEnabled()) {
+            i = this.Q;
         } else {
-            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
+            i = aje.s6;
         }
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        this.j = byteArray;
-        outputSerializedData.writeByteArray(byteArray);
-        try {
-            byteArrayOutputStream.close();
-        } catch (Exception e) {
-            mk4.g(e, true);
+        int u0 = aje.u0(i, getResourceProvider());
+        int i6 = this.M;
+        TextPaint textPaint = this.H;
+        if (i6 != u0) {
+            this.M = u0;
+            textPaint.setColor(u0);
         }
+        int u02 = aje.u0(aje.De, getResourceProvider());
+        int i7 = this.N;
+        TextPaint textPaint2 = this.d;
+        if (i7 != u02) {
+            this.N = u02;
+            textPaint2.setColor(u02);
+        }
+        int u03 = aje.u0(aje.eg, getResourceProvider());
+        int i8 = this.O;
+        Paint paint = this.e;
+        if (i8 != u03) {
+            this.O = u03;
+            paint.setColor(u03);
+        }
+        if (getParent() != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredWidth2 = (getMeasuredWidth() - measuredWidth) / 2;
+            if (this.n != aje.u0(this.Q, getResourceProvider()) || this.I == null) {
+                int M = nm.M(60.0f);
+                int u04 = aje.u0(this.Q, getResourceProvider());
+                this.n = u04;
+                wu9 g0 = aje.g0(M, 0, ro2.p(u04, 26));
+                this.I = g0;
+                g0.setCallback(this);
+            }
+            if (getLeft() + measuredWidth2 <= 0) {
+                i5 = measuredWidth2 - nm.M(20.0f);
+            } else {
+                i5 = measuredWidth2;
+            }
+            int i9 = measuredWidth2 + measuredWidth;
+            if (i9 > ((View) getParent()).getMeasuredWidth()) {
+                i9 += nm.M(20.0f);
+            }
+            int i10 = measuredWidth / 2;
+            this.I.setBounds(i5, (getMeasuredHeight() / 2) - i10, i9, (getMeasuredHeight() / 2) + i10);
+            this.I.draw(canvas);
+        }
+        if (this.s != null) {
+            canvas.save();
+            if (this.K != 1.0f) {
+                if (this.W != null) {
+                    int alpha = textPaint.getAlpha();
+                    float V1 = nm.V1(this.d0, this.y, this.K);
+                    float measuredWidth3 = ((getMeasuredWidth() - V1) / 2.0f) - (this.h / 2.0f);
+                    f = 2.0f;
+                    float topOffset = getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2.0f);
+                    float M2 = nm.M(this.T);
+                    f2 = 6.0f;
+                    if (this.L) {
+                        f6 = 1.0f;
+                    } else {
+                        f6 = -1.0f;
+                    }
+                    float f7 = M2 * f6;
+                    canvas.save();
+                    canvas.translate(measuredWidth3, topOffset);
+                    this.W.draw(canvas);
+                    canvas.clipRect(this.c0 - nm.M(1.0f), -nm.M(3.0f), V1 + nm.M(4.0f), nm.M(3.0f) + this.s.getHeight());
+                    canvas.save();
+                    canvas.translate(this.c0, (-f7) * this.K);
+                    float f8 = alpha;
+                    textPaint.setAlpha((int) ((1.0f - this.K) * f8));
+                    this.a0.draw(canvas);
+                    canvas.restore();
+                    canvas.translate(this.c0, (1.0f - this.K) * f7);
+                    textPaint.setAlpha((int) (f8 * this.K));
+                    this.b0.draw(canvas);
+                    textPaint.setAlpha(alpha);
+                    canvas.restore();
+                } else {
+                    f = 2.0f;
+                    f2 = 6.0f;
+                    if (this.x != null) {
+                        int alpha2 = textPaint.getAlpha();
+                        canvas.save();
+                        canvas.translate(((getMeasuredWidth() - this.x.getWidth()) / 2) - (this.h / 2), getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
+                        Drawable drawable = this.w;
+                        if (drawable != null) {
+                            i3 = nm.M(3.0f) + (drawable.getIntrinsicWidth() / 2);
+                        } else {
+                            i3 = 0;
+                        }
+                        float f9 = i3;
+                        if (this.L) {
+                            f3 = -1.0f;
+                        } else {
+                            f3 = 1.0f;
+                        }
+                        canvas.translate(f9, f3 * nm.M(this.T) * this.K);
+                        Drawable drawable2 = this.w;
+                        if (drawable2 != null) {
+                            f4 = 3.0f;
+                            drawable2.setBounds((-drawable2.getIntrinsicWidth()) - nm.M(6.0f), nm.M(1.0f) + ((this.s.getHeight() - this.w.getIntrinsicHeight()) / 2), -nm.M(6.0f), nm.M(1.0f) + ((this.w.getIntrinsicHeight() + this.s.getHeight()) / 2));
+                            Drawable drawable3 = this.w;
+                            float f10 = alpha2;
+                            float f11 = this.e0;
+                            if (f11 >= 1.0f) {
+                                v2 = 1.0f - this.K;
+                            } else {
+                                v2 = mq1.v(this.f0, f11, 1.0f, 0.0f);
+                            }
+                            drawable3.setAlpha((int) (v2 * f10));
+                            this.w.draw(canvas);
+                        } else {
+                            f4 = 3.0f;
+                        }
+                        if (this.U != -1 && isEnabled()) {
+                            textPaint.setColor(aje.u0(this.U, getResourceProvider()));
+                        }
+                        float f12 = alpha2;
+                        float f13 = this.e0;
+                        if (f13 >= 1.0f) {
+                            v = 1.0f - this.K;
+                        } else {
+                            v = mq1.v(this.f0, f13, 1.0f, 0.0f);
+                        }
+                        textPaint.setAlpha((int) (v * f12));
+                        this.x.draw(canvas);
+                        if (this.U != -1) {
+                            textPaint.setColor(this.M);
+                        }
+                        canvas.restore();
+                        canvas.save();
+                        canvas.translate(((getMeasuredWidth() - this.y) / 2) - (this.h / 2), getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
+                        Drawable drawable4 = this.r;
+                        if (drawable4 != null) {
+                            i4 = nm.M(f4) + (drawable4.getIntrinsicWidth() / 2);
+                        } else {
+                            i4 = 0;
+                        }
+                        float f14 = i4;
+                        if (this.L) {
+                            f5 = 1.0f;
+                        } else {
+                            f5 = -1.0f;
+                        }
+                        canvas.translate(f14, (1.0f - this.K) * f5 * nm.M(this.T));
+                        Drawable drawable5 = this.r;
+                        if (drawable5 != null) {
+                            drawable5.setBounds((-drawable5.getIntrinsicWidth()) - nm.M(6.0f), nm.M(1.0f) + ((this.s.getHeight() - this.r.getIntrinsicHeight()) / 2), -nm.M(6.0f), nm.M(1.0f) + ((this.r.getIntrinsicHeight() + this.s.getHeight()) / 2));
+                            this.r.setAlpha((int) (this.K * f12));
+                            this.r.draw(canvas);
+                        }
+                        textPaint.setAlpha((int) (f12 * this.K));
+                        this.s.draw(canvas);
+                        canvas.restore();
+                        textPaint.setAlpha(alpha2);
+                    }
+                }
+                canvas.restore();
+            } else {
+                f = 2.0f;
+                f2 = 6.0f;
+            }
+            this.U = -1;
+            int measuredWidth4 = ((getMeasuredWidth() - this.y) / 2) - (this.h / 2);
+            Drawable drawable6 = this.r;
+            if (drawable6 != null) {
+                i2 = nm.M(3.0f) + (drawable6.getIntrinsicWidth() / 2);
+            } else {
+                i2 = 0;
+            }
+            canvas.translate(measuredWidth4 + i2, getTopOffset() + ((getMeasuredHeight() - this.s.getHeight()) / 2));
+            Drawable drawable7 = this.r;
+            if (drawable7 != null) {
+                drawable7.setBounds((-drawable7.getIntrinsicWidth()) - nm.M(f2), nm.M(1.0f) + ((this.s.getHeight() - this.r.getIntrinsicHeight()) / 2), -nm.M(f2), nm.M(1.0f) + ((this.r.getIntrinsicHeight() + this.s.getHeight()) / 2));
+                this.r.setAlpha(255);
+                this.r.draw(canvas);
+            }
+            this.s.draw(canvas);
+            canvas.restore();
+        } else {
+            f = 2.0f;
+            f2 = 6.0f;
+        }
+        if (this.b != null && staticLayout != null) {
+            int ceil = (int) Math.ceil(staticLayout.getLineWidth(0));
+            int M3 = nm.M(f2) + ((((getMeasuredWidth() - ceil) / 2) + ceil) - (this.h / 2));
+            float M4 = nm.M(10.0f) + (getMeasuredHeight() / 2);
+            RectF rectF = this.f;
+            rectF.set(M3, (getMeasuredHeight() / 2) - nm.M(10.0f), M3 + this.h, M4);
+            canvas.drawRoundRect(rectF, nm.M(10.0f), nm.M(10.0f), paint);
+            canvas.drawText(this.b, rectF.centerX() - (this.c / f), rectF.top + nm.M(14.5f), textPaint2);
+        }
+    }
+
+    public void setCounter(int i) {
+        if (this.a != i) {
+            this.a = i;
+            if (i == 0) {
+                this.b = null;
+                this.h = 0;
+            } else {
+                String p0 = nm.p0(i, 0);
+                this.b = p0;
+                this.c = (int) Math.ceil(this.d.measureText(p0));
+                int max = Math.max(nm.M(20.0f), nm.M(12.0f) + this.c);
+                if (this.h != max) {
+                    this.h = max;
+                }
+            }
+            invalidate();
+        }
+    }
+
+    public void setReplaceOutEnd(float f) {
+        this.e0 = f;
+    }
+
+    public void setRollChangedWords(boolean z) {
+        this.V = z;
+    }
+
+    public void setText(CharSequence charSequence) {
+        Typeface o = nm.o();
+        TextPaint textPaint = this.H;
+        textPaint.setTypeface(o);
+        this.y = (int) Math.ceil(Layout.getDesiredWidth(charSequence, textPaint));
+        this.r = null;
+        this.s = new StaticLayout(charSequence, textPaint, this.y, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
+        setContentDescription(charSequence);
+        invalidate();
+    }
+
+    public void setTextColorKey(int i) {
+        ValueAnimator valueAnimator;
+        if (this.Q != i && (valueAnimator = this.J) != null && valueAnimator.isRunning() && this.x != null) {
+            this.U = this.Q;
+        }
+        this.Q = i;
+        invalidate();
+    }
+
+    public void setTextInfo(CharSequence charSequence) {
+        TextPaint textPaint = this.H;
+        textPaint.setTypeface(null);
+        this.y = (int) Math.ceil(Layout.getDesiredWidth(charSequence, textPaint));
+        this.r = null;
+        this.s = new StaticLayout(charSequence, textPaint, this.y + 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
+        setContentDescription(charSequence);
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        wu9 wu9Var = this.I;
+        if (wu9Var != null) {
+            if (wu9Var != drawable && !super.verifyDrawable(drawable)) {
+                return false;
+            }
+            return true;
+        }
+        return super.verifyDrawable(drawable);
     }
 }

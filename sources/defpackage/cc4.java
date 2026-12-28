@@ -1,100 +1,102 @@
 package defpackage;
-public final class cc4 implements uaa {
-    public final cx4 a;
-    public long[] c;
-    public boolean d;
-    public dc4 e;
-    public boolean f;
-    public int h;
-    public final sa7 b = new sa7((byte) 29);
-    public long n = -9223372036854775807L;
 
-    public cc4(dc4 dc4Var, cx4 cx4Var, boolean z) {
-        this.a = cx4Var;
-        this.e = dc4Var;
-        this.c = dc4Var.b;
-        c(dc4Var, z);
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.util.Log;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+import java.util.HashSet;
+public final class cc4 extends z33 {
+    public final fj2 b;
+    public final sdg c;
+    public final Object d;
+    public boolean e;
+
+    public cc4(sdg sdgVar) {
+        super((byte) 2);
+        this.b = new fj2((byte) 3);
+        this.d = new Object();
+        this.e = true;
+        this.c = sdgVar;
     }
 
     @Override
-    public final int a() {
-        return 0;
+    public final void d() {
+        super.d();
+        synchronized (this.d) {
+            if (!this.e) {
+                return;
+            }
+            this.c.l();
+            this.e = false;
+        }
     }
 
-    public final void c(dc4 dc4Var, boolean z) {
-        long j;
-        int i = this.h;
-        long j2 = -9223372036854775807L;
-        if (i == 0) {
-            j = -9223372036854775807L;
+    public final void finalize() {
+        try {
+            synchronized (this.d) {
+                if (this.e) {
+                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
+                    d();
+                }
+            }
+        } finally {
+            super.finalize();
+        }
+    }
+
+    public final SparseArray h(bl2 bl2Var) {
+        ByteBuffer v;
+        ac4[] n;
+        Bitmap bitmap = (Bitmap) bl2Var.d;
+        if (bitmap != null) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int i = width * height;
+            v = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
+            int i2 = i;
+            for (int i3 = 0; i3 < i; i3++) {
+                int i4 = i3 % width;
+                int i5 = i3 / width;
+                int pixel = bitmap.getPixel(i4, i5);
+                float red = Color.red(pixel);
+                float green = Color.green(pixel);
+                float blue = Color.blue(pixel);
+                v.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
+                if (i5 % 2 == 0 && i4 % 2 == 0) {
+                    float i6 = du2.i(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
+                    float i7 = du2.i(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
+                    int i8 = i2 + 1;
+                    v.put(i2, (byte) i6);
+                    i2 += 2;
+                    v.put(i8, (byte) i7);
+                }
+            }
         } else {
-            j = this.c[i - 1];
+            v = bl2Var.v();
         }
-        this.d = z;
-        this.e = dc4Var;
-        long[] jArr = dc4Var.b;
-        this.c = jArr;
-        long j3 = this.n;
-        if (j3 != -9223372036854775807L) {
-            int b = ghe.b(jArr, j3, true);
-            this.h = b;
-            if (this.d && b == this.c.length) {
-                j2 = j3;
+        synchronized (this.d) {
+            if (this.e) {
+                sdg sdgVar = this.c;
+                dvh.h(v);
+                n = sdgVar.n(v, vei.b(bl2Var));
+            } else {
+                throw new IllegalStateException("Cannot use detector after release()");
             }
-            this.n = j2;
-        } else if (j != -9223372036854775807L) {
-            this.h = ghe.b(jArr, j, false);
         }
-    }
-
-    @Override
-    public final boolean j() {
-        return true;
-    }
-
-    @Override
-    public final int n(long j) {
-        int max = Math.max(this.h, ghe.b(this.c, j, true));
-        int i = max - this.h;
-        this.h = max;
-        return i;
-    }
-
-    @Override
-    public final int u(ti4 ti4Var, te3 te3Var, int i) {
-        boolean z;
-        int i2 = this.h;
-        if (i2 == this.c.length) {
-            z = true;
-        } else {
-            z = false;
+        HashSet hashSet = new HashSet();
+        SparseArray sparseArray = new SparseArray(n.length);
+        int i9 = 0;
+        for (ac4 ac4Var : n) {
+            int i10 = ac4Var.a;
+            i9 = Math.max(i9, i10);
+            if (hashSet.contains(Integer.valueOf(i10))) {
+                i10 = i9 + 1;
+                i9 = i10;
+            }
+            hashSet.add(Integer.valueOf(i10));
+            sparseArray.append(this.b.v0(i10), ac4Var);
         }
-        if (z && !this.d) {
-            te3Var.setFlags(4);
-            return -4;
-        } else if ((i & 2) == 0 && this.f) {
-            if (z) {
-                return -3;
-            }
-            if ((i & 1) == 0) {
-                this.h = i2 + 1;
-            }
-            if ((i & 4) == 0) {
-                byte[] i3 = this.b.i(this.e.a[i2]);
-                te3Var.b(i3.length);
-                te3Var.c.put(i3);
-            }
-            te3Var.e = this.c[i2];
-            te3Var.setFlags(1);
-            return -4;
-        } else {
-            ti4Var.c = this.a;
-            this.f = true;
-            return -5;
-        }
-    }
-
-    @Override
-    public final void b() {
+        return sparseArray;
     }
 }

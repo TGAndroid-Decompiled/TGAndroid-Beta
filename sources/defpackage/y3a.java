@@ -1,69 +1,47 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class y3a implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final z3a e;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class y3a implements Runnable {
+    public final byte a;
+    public final e4a b;
 
-    public y3a(z3a z3aVar) {
-        this.e = z3aVar;
-        this.c = z3aVar.d;
-        this.d = z3aVar.c;
-    }
-
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
-        }
-        z3a z3aVar = this.e;
-        Object[] objArr = z3aVar.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % z3aVar.b;
-        this.c = i - 1;
-        return true;
+    public y3a(e4a e4aVar, byte b) {
+        this.a = b;
+        this.b = e4aVar;
     }
 
     @Override
-    public final boolean hasNext() {
+    public final void run() {
         byte b = this.a;
-        if (b != 0) {
-            if (b == 1) {
-                return true;
-            }
-            if (b == 2) {
-                return false;
-            }
-            po6.j("hasNext called when the iterator is in the FAILED state.");
-            return false;
+        e4a e4aVar = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                int i = e4aVar.d;
+                og4.I(i).A(arrayList);
+                og4.I(i).S(arrayList2);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    og4.I(i);
+                    if (og4.P(((xa7) arrayList.get(i2)).k, false, true).exists()) {
+                        arrayList3.add((xa7) arrayList.get(i2));
+                    }
+                }
+                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                    og4.I(i);
+                    if (!og4.P(((xa7) arrayList2.get(i3)).k, false, true).exists()) {
+                        arrayList4.add((xa7) arrayList2.get(i3));
+                    }
+                }
+                nm.h3(new d89((Object) e4aVar, arrayList3, (Object) arrayList4, (byte) 20));
+                return;
+            default:
+                e eVar = e4aVar.K;
+                eVar.showDialog(new lt8(eVar, 2, false));
+                return;
         }
-        return a();
-    }
-
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        } else if (b != 2 && a()) {
-            this.a = (byte) 0;
-            return this.b;
-        } else {
-            ye5.p();
-            return null;
-        }
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

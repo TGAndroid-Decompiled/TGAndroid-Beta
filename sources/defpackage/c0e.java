@@ -1,40 +1,48 @@
 package defpackage;
-public enum c0e extends u0e {
-    public c0e() {
-        super("AfterDoctypePublicKeyword", 54);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class c0e extends TLMethod {
+    public ArrayList<agc> filters = new ArrayList<>();
+    public int flags;
+    public p5c peer;
+    public p5c saved_peer_id;
+    public int top_msg_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 19));
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char d = in1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    pyd pydVar = u0e.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            eydVar.m(this);
-                            eydVar.c = u0e.G0;
-                            return;
-                        }
-                        eydVar.l(this);
-                        eydVar.j();
-                        eydVar.c = pydVar;
-                        return;
-                    }
-                    eydVar.m(this);
-                    eydVar.j();
-                    eydVar.c = pydVar;
-                    return;
-                }
-                eydVar.m(this);
-                eydVar.c = u0e.y0;
-                return;
-            }
-            eydVar.m(this);
-            eydVar.c = u0e.x0;
-            return;
+    public final String getName() {
+        return "messages.getSearchCounters";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(465367808);
+        int i = this.flags;
+        if (this.saved_peer_id != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        eydVar.c = u0e.w0;
+        int flag = TLObject.setFlag(i, 4, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+        Vector.serialize(outputSerializedData, this.filters);
     }
 }

@@ -1,173 +1,108 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
-public final class iq3 extends na {
-    public final TLRPC.Dialog c;
-    public final TLRPC.RecentMeUrl d;
-    public final TLRPC.TL_contact e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final vic i;
-    public final int j;
-    public final int k;
-    public final String l;
-    public final TLRPC.Chat m;
-    public final TLRPC.User n;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class iq3 implements View.OnClickListener {
+    public final byte a = 0;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public iq3(kq3 kq3Var, int i, TLRPC.Dialog dialog) {
-        super(i, true);
-        char c;
-        LongSparseIntArray longSparseIntArray = kq3Var.b0;
-        boolean z = true;
-        this.c = dialog;
-        if (dialog != null) {
-            int i2 = longSparseIntArray.get(dialog.id, -1);
-            if (i2 >= 0) {
-                this.k = i2;
-            } else {
-                int i3 = kq3Var.a0;
-                kq3Var.a0 = i3 + 1;
-                this.k = i3;
-                longSparseIntArray.put(dialog.id, i3);
-            }
-        } else if (i == 19) {
-            this.k = 5;
-        } else {
-            int i4 = kq3Var.a0;
-            kq3Var.a0 = i4 + 1;
-            this.k = i4;
-        }
-        if (dialog != null) {
-            int i5 = kq3Var.h;
-            int i6 = kq3Var.J;
-            if (i5 != 7 && i5 != 8) {
-                this.g = dialog.pinned;
-            } else {
-                qp7[] qp7VarArr = kq7.w1(i6).Q;
-                if (kq3Var.h == 8) {
-                    c = 1;
-                } else {
-                    c = 0;
+    public iq3(v61 v61Var, boolean z, int i, i81 i81Var, Runnable runnable, Context context, wie wieVar) {
+        this.d = v61Var;
+        this.b = z;
+        this.c = i;
+        this.e = i81Var;
+        this.f = runnable;
+        this.h = context;
+        this.n = wieVar;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        boolean z;
+        byte b = this.a;
+        boolean z2 = false;
+        Object obj = this.n;
+        Object obj2 = this.h;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        boolean z3 = this.b;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                mq3 mq3Var = (mq3) obj5;
+                String str = (String) obj3;
+                String[] strArr = (String[]) obj2;
+                s25 s25Var = (s25) obj;
+                mq3Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                String M0 = DictationAsr.M0((xp3) obj4, str);
+                int length = strArr.length;
+                int i = 0;
+                while (i < length) {
+                    String str2 = strArr[i];
+                    Context context = mq3Var.h;
+                    String Q = mq3.Q(str2);
+                    if (z3 && str2.equals(M0)) {
+                        z = true;
+                    } else {
+                        z = z2;
+                    }
+                    arrayList.add(new k7(context, Q, null, this.c, z));
+                    arrayList2.add(new u03(mq3Var, str, str2, (byte) 9));
+                    i++;
+                    z2 = false;
                 }
-                qp7 qp7Var = qp7VarArr[c];
-                this.g = (qp7Var == null || qp7Var.j.indexOfKey(dialog.id) < 0) ? false : z;
-            }
-            this.h = dialog.isFolder;
-            this.f = kq7.w1(i6).z2(dialog.id);
-        }
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.c, this.m, this.d, this.e, this.l);
-    }
-
-    public iq3(kq3 kq3Var, String str) {
-        super(22, false);
-        HashMap hashMap = kq3Var.c0;
-        Integer num = (Integer) hashMap.get(str);
-        if (num != null) {
-            this.k = num.intValue();
-        } else {
-            int i = kq3Var.a0;
-            kq3Var.a0 = i + 1;
-            this.k = i;
-            hashMap.put(str, Integer.valueOf(i));
-        }
-        this.l = str;
-    }
-
-    public iq3(kq3 kq3Var, TLRPC.User user) {
-        super(23, false);
-        this.n = user;
-        long j = user.id;
-        LongSparseIntArray longSparseIntArray = kq3Var.b0;
-        int i = longSparseIntArray.get(j, -1);
-        if (i >= 0) {
-            this.k = i;
-            return;
-        }
-        int i2 = kq3Var.a0;
-        kq3Var.a0 = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(user.id, i2);
-    }
-
-    public iq3(kq3 kq3Var, TLRPC.Chat chat) {
-        super(23, false);
-        this.m = chat;
-        long j = chat.id;
-        LongSparseIntArray longSparseIntArray = kq3Var.b0;
-        int i = longSparseIntArray.get(-j, -1);
-        if (i >= 0) {
-            this.k = i;
-            return;
-        }
-        int i2 = kq3Var.a0;
-        kq3Var.a0 = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(-chat.id, i2);
-    }
-
-    public iq3(kq3 kq3Var, vic vicVar) {
-        super(17, true);
-        this.i = vicVar;
-        int i = kq3Var.a0;
-        kq3Var.a0 = i + 1;
-        this.k = i;
-    }
-
-    public iq3(kq3 kq3Var, TLRPC.RecentMeUrl recentMeUrl) {
-        super(4, true);
-        this.d = recentMeUrl;
-        int i = kq3Var.a0;
-        kq3Var.a0 = i + 1;
-        this.k = i;
-    }
-
-    public iq3(kq3 kq3Var, int i) {
-        super(i, true);
-        this.j = i;
-        if (i == 10) {
-            this.k = 1;
-        } else if (i == 19) {
-            this.k = 5;
-        } else {
-            int i2 = kq3Var.a0;
-            kq3Var.a0 = i2 + 1;
-            this.k = i2;
-        }
-    }
-
-    public iq3(kq3 kq3Var, int i, int i2) {
-        super(5, true);
-        this.j = i;
-        int i3 = kq3Var.a0;
-        kq3Var.a0 = i3 + 1;
-        this.k = i3;
-    }
-
-    public iq3(kq3 kq3Var, TLRPC.TL_contact tL_contact) {
-        super(6, true);
-        LongSparseIntArray longSparseIntArray = kq3Var.b0;
-        this.e = tL_contact;
-        if (tL_contact != null) {
-            int i = longSparseIntArray.get(tL_contact.user_id, -1);
-            if (i > 0) {
-                this.k = i;
+                s25Var.h(arrayList, arrayList2);
                 return;
-            }
-            int i2 = kq3Var.a0;
-            kq3Var.a0 = i2 + 1;
-            this.k = i2;
-            longSparseIntArray.put(tL_contact.user_id, i2);
-            return;
+            default:
+                v61 v61Var = (v61) obj5;
+                i81 i81Var = (i81) obj4;
+                Runnable runnable = (Runnable) obj3;
+                Context context2 = (Context) obj2;
+                wie wieVar = (wie) obj;
+                v61Var.setLoading(true);
+                int i2 = this.c;
+                if (z3) {
+                    qmd qmdVar = new qmd();
+                    qmdVar.key = g6c.inputPrivacyKeyStatusTimestamp;
+                    qmdVar.rules.add(new TLObject());
+                    ConnectionsManager.getInstance(i2).sendRequest(qmdVar, new me5(v61Var, i81Var, runnable, (byte) 13));
+                    return;
+                }
+                ?? tLMethod = new TLMethod();
+                x0c x0cVar = hx2.r(i2).b0;
+                tLMethod.settings = x0cVar;
+                x0c x0cVar2 = x0cVar;
+                if (x0cVar == null) {
+                    ?? tLObject = new TLObject();
+                    tLMethod.settings = tLObject;
+                    x0cVar2 = tLObject;
+                }
+                x0cVar2.hide_read_marks = false;
+                ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new hp0(context2, wieVar, v61Var, i81Var, runnable, (byte) 8));
+                return;
         }
-        int i3 = kq3Var.a0;
-        kq3Var.a0 = i3 + 1;
-        this.k = i3;
+    }
+
+    public iq3(mq3 mq3Var, xp3 xp3Var, String str, String[] strArr, int i, boolean z, s25 s25Var) {
+        this.d = mq3Var;
+        this.e = xp3Var;
+        this.f = str;
+        this.h = strArr;
+        this.c = i;
+        this.b = z;
+        this.n = s25Var;
     }
 }

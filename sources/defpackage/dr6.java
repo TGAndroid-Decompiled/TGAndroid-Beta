@@ -1,18 +1,16 @@
 package defpackage;
-public enum dr6 implements e68 {
-    LOG_ENVIRONMENT_UNKNOWN(0),
-    LOG_ENVIRONMENT_AUTOPUSH(1),
-    LOG_ENVIRONMENT_STAGING(2),
-    LOG_ENVIRONMENT_PROD(3);
-    
-    public final byte a;
+public abstract class dr6 {
+    public static final cr6 a;
+    public static final cr6 b;
 
-    dr6(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
+    static {
+        f59 f59Var = f59.c;
+        cr6 cr6Var = null;
+        try {
+            cr6Var = (cr6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = cr6Var;
+        b = new Object();
     }
 }

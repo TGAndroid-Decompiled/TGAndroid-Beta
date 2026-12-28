@@ -1,33 +1,41 @@
 package defpackage;
-public final class ql9 implements Runnable {
-    public final byte a;
-    public final tl9 b;
 
-    public ql9(tl9 tl9Var, byte b) {
-        this.a = b;
-        this.b = tl9Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum ql9 implements Parcelable {
+    RESIDENT_KEY_DISCOURAGED("discouraged"),
+    RESIDENT_KEY_PREFERRED("preferred"),
+    RESIDENT_KEY_REQUIRED("required");
+    
+    public static final Parcelable.Creator<ql9> CREATOR = new sbg((byte) 5);
+    public final String a;
+
+    ql9(String str) {
+        this.a = str;
+    }
+
+    public static ql9 a(String str) {
+        ql9[] values;
+        for (ql9 ql9Var : values()) {
+            if (str.equals(ql9Var.a)) {
+                return ql9Var;
+            }
+        }
+        throw new Exception(ss6.o("Resident key requirement ", str, " not supported"));
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                if (this.b.a.getImageReceiver().x() != null && !this.b.a.getImageReceiver().x().m0 && !this.b.a.getImageReceiver().x().u()) {
-                    this.b.a.getImageReceiver().x().start();
-                }
-                this.b.I = false;
-                return;
-            default:
-                tl9 tl9Var = this.b;
-                vl9 vl9Var = tl9Var.T;
-                try {
-                    tl9Var.performHapticFeedback(0);
-                } catch (Exception unused) {
-                }
-                vl9Var.q0 = vl9Var.a0.indexOf(tl9Var.e);
-                vl9Var.p0 = tl9Var.e;
-                vl9Var.invalidate();
-                return;
-        }
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

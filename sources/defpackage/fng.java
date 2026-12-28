@@ -1,14 +1,13 @@
 package defpackage;
 public abstract class fng {
-    public static final n13 a(c23 c23Var) {
-        if (c23Var.get(ju7.b) == null) {
-            c23Var = c23Var.plus(new b86());
-        }
-        return new n13(c23Var);
-    }
+    public static final sc4 a;
+    public static final sc4[] b;
 
-    public static final Object b(k15 k15Var, p13 p13Var) {
-        fca fcaVar = new fca(p13Var, p13Var.getContext());
-        return iah.a(fcaVar, fcaVar, k15Var);
+    static {
+        sc4 sc4Var = new sc4("wallet", 1L);
+        sc4 sc4Var2 = new sc4("wallet_biometric_auth_keys", 1L);
+        sc4 sc4Var3 = new sc4("wallet_payment_dynamic_update", 2L);
+        a = sc4Var3;
+        b = new sc4[]{sc4Var, sc4Var2, sc4Var3, new sc4("wallet_1p_initialize_buyflow", 1L), new sc4("wallet_warm_up_ui_process", 1L), new sc4("wallet_get_setup_wizard_intent", 4L), new sc4("wallet_get_payment_card_recognition_intent", 1L)};
     }
 }

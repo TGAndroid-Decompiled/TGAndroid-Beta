@@ -1,54 +1,25 @@
 package defpackage;
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
-public final class uta extends tta implements SortedSet {
-    @Override
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
-    }
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class uta {
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
+    public final Drawable b;
+    public final Drawable c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    @Override
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        n09 n09Var = this.b;
-        n09Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (n09Var.apply(next)) {
-                return next;
-            }
-        }
-        ye5.p();
-        return null;
-    }
-
-    @Override
-    public final SortedSet headSet(Object obj) {
-        return new tta(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
-        }
-    }
-
-    @Override
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new tta(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override
-    public final SortedSet tailSet(Object obj) {
-        return new tta(((SortedSet) this.a).tailSet(obj), this.b);
+    public uta(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackground();
+        this.c = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundColor();
+        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft();
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
+        this.g = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight();
+        this.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom();
     }
 }

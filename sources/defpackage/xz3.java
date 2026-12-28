@@ -1,93 +1,54 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-public final class xz3 extends EdgeEffect {
+public final class xz3 extends awh {
     public final byte a;
-    public final wz3 b;
-    public final RecyclerView c;
-    public final bg3 d;
-    public boolean e;
-    public boolean f;
+    public final Object b;
 
-    public xz3(RecyclerView recyclerView, int i, wz3 wz3Var) {
-        super(recyclerView.getContext());
-        this.d = new bg3(this, (byte) 21);
-        this.c = recyclerView;
-        this.a = i;
-        this.b = wz3Var;
+    public xz3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
+    @Override
     public final void a() {
-        boolean b;
-        if (!this.f && this.e != (b = b())) {
-            this.e = b;
-            wz3 wz3Var = this.b;
-            if (wz3Var != null) {
-                wz3Var.a(this.a, b);
-            }
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((a04) obj).m3 = false;
+                return;
+            case 1:
+                ((t54) obj).j0 = false;
+                return;
+            case 2:
+                ((st7) obj).m2();
+                return;
+            case 3:
+                ((g89) obj).w = false;
+                return;
+            default:
+                ((v9a) obj).B1 = false;
+                return;
         }
     }
 
-    public final boolean b() {
-        if (!isFinished()) {
-            if (Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((a04) obj).m3 = true;
+                return;
+            case 1:
+                ((t54) obj).j0 = true;
+                return;
+            case 2:
+            case 3:
+            default:
+                return;
+            case 4:
+                ((v9a) obj).B1 = true;
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean draw(Canvas canvas) {
-        boolean draw = super.draw(canvas);
-        this.c.postOnAnimation(this.d);
-        return draw;
-    }
-
-    @Override
-    public final void finish() {
-        super.finish();
-        a();
-    }
-
-    @Override
-    public final void onAbsorb(int i) {
-        super.onAbsorb(i);
-        a();
-    }
-
-    @Override
-    public final void onPull(float f) {
-        super.onPull(f);
-        a();
-    }
-
-    @Override
-    public final float onPullDistance(float f, float f2) {
-        float onPullDistance = super.onPullDistance(f, f2);
-        a();
-        return onPullDistance;
-    }
-
-    @Override
-    public final void onRelease() {
-        super.onRelease();
-        a();
-    }
-
-    @Override
-    public final void setSize(int i, int i2) {
-        super.setSize(i, i2);
-        a();
-    }
-
-    @Override
-    public final void onPull(float f, float f2) {
-        super.onPull(f, f2);
-        a();
     }
 }

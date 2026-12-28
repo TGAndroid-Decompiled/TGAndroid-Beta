@@ -1,24 +1,7 @@
 package defpackage;
-public final class jpb implements Runnable {
-    public final byte a;
-    public final mpb b;
 
-    public jpb(mpb mpbVar, byte b) {
-        this.a = b;
-        this.b = mpbVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        mpb mpbVar = this.b;
-        switch (b) {
-            case 0:
-                mpbVar.e();
-                return;
-            default:
-                mpbVar.b();
-                return;
-        }
-    }
+import android.content.BroadcastReceiver;
+public abstract class jpb extends BroadcastReceiver {
+    public static final int a = 0;
+    public static final int b = 0;
 }

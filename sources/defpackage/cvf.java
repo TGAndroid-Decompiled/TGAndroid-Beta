@@ -1,8 +1,58 @@
 package defpackage;
-public interface cvf {
-    public static final int G = 0;
 
-    static {
-        puf.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", xvg.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", xvg.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", xvg.ALTERNATIVE_BILLING_ACTION}, null);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class cvf extends FrameLayout {
+    public final byte a;
+
+    public cvf(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                return false;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 0:
+                return false;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(500.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(500.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                setPivotY(getMeasuredHeight());
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

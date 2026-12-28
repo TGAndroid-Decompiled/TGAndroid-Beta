@@ -1,36 +1,20 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class iig extends mgg {
-    public final transient uig s;
-    public final transient oig w;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class iig extends c4 {
+    public static final Parcelable.Creator<iig> CREATOR = new oig((byte) 0);
+    public final int a;
 
-    public iig(uig uigVar, oig oigVar) {
-        super((byte) 5);
-        this.s = uigVar;
-        this.w = oigVar;
+    public iig(int i) {
+        this.a = i;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.s(parcel, r);
     }
 }

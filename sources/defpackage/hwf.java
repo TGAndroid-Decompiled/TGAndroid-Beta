@@ -1,17 +1,15 @@
 package defpackage;
-public final class hwf implements t68 {
-    public static final hwf a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
-    }
+import java.net.Socket;
+public final class hwf {
+    public final int a;
+    public final Socket b;
+    public long c = 4194304;
+    public long d = 4194304;
+    public boolean e;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public hwf(int i, Socket socket) {
+        this.a = i;
+        this.b = socket;
     }
 }

@@ -1,17 +1,15 @@
 package defpackage;
-public final class d4g implements t68 {
-    public static final d4g a = new Object();
+public final class d4g implements nf0 {
+    public final z75 a;
 
-    static {
-        ayb.w(ayb.o(ijf.class, new hif(1)));
+    public d4g(z75 z75Var) {
+        this.a = z75Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void a(boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        gh9 gh9Var = this.a.y;
+        gh9Var.sendMessage(gh9Var.obtainMessage(1, valueOf));
     }
 }

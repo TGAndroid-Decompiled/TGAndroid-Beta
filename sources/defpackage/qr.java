@@ -1,44 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.widget.SeekBar;
-public class qr extends SeekBar {
-    public final rr a;
+import android.widget.ListAdapter;
+public interface qr {
+    boolean a();
 
-    public qr(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968924);
-        yud.a(getContext(), this);
-        rr rrVar = new rr(this);
-        this.a = rrVar;
-        rrVar.W(attributeSet, 2130968924);
-    }
+    int b();
 
-    @Override
-    public void drawableStateChanged() {
-        super.drawableStateChanged();
-        rr rrVar = this.a;
-        qr qrVar = rrVar.r;
-        Drawable drawable = rrVar.s;
-        if (drawable != null && drawable.isStateful() && drawable.setState(qrVar.getDrawableState())) {
-            qrVar.invalidateDrawable(drawable);
-        }
-    }
+    void d(int i);
 
-    @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        Drawable drawable = this.a.s;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
-        }
-    }
+    void dismiss();
 
-    @Override
-    public final synchronized void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        this.a.i0(canvas);
-    }
+    CharSequence e();
+
+    Drawable h();
+
+    void i(CharSequence charSequence);
+
+    void j(Drawable drawable);
+
+    void l(int i);
+
+    void m(int i);
+
+    void n(int i, int i2);
+
+    int o();
+
+    void p(ListAdapter listAdapter);
 }

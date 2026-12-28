@@ -1,14 +1,6 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class ykc extends wkc {
-    @Override
-    public final String getName() {
-        return "messages.availableReactionsNotModified";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1626924713);
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class ykc extends TLObject {
+    public static final int a = 0;
 }

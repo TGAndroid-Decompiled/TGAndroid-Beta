@@ -1,64 +1,77 @@
 package defpackage;
-public final class tdg extends hzg {
-    private static final tdg zzi;
-    private static volatile x7h zzj;
-    private int zzc;
-    private adg zzd;
-    private odg zze;
-    private kdg zzf;
-    private int zzg;
-    private boolean zzh;
 
-    static {
-        ?? hzgVar = new hzg();
-        zzi = hzgVar;
-        hzg.g(tdg.class, hzgVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class tdg extends c4 {
+    public static final Parcelable.Creator<tdg> CREATOR = new xhi((byte) 13);
+    public int a;
+    public final boolean b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+    public final boolean f;
+
+    public tdg() {
+        this.a = 0;
+        this.b = true;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = false;
     }
 
-    public static sdg k() {
-        return (sdg) ((dzg) zzi.d(5));
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
+        sb.append(this.a);
+        sb.append("' } { uploadable: '");
+        sb.append(this.b);
+        sb.append("' } ");
+        String str = this.c;
+        if (str != null) {
+            vs8.A("{ completionToken: '", str, "' } ", sb);
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            vs8.A("{ accountName: '", str2, "' } ", sb);
+        }
+        byte[] bArr = this.e;
+        if (bArr != null) {
+            sb.append("{ ssbContext: [ ");
+            for (byte b : bArr) {
+                sb.append("0x");
+                sb.append(Integer.toHexString(b));
+                sb.append(" ");
+            }
+            sb.append("] } ");
+        }
+        sb.append("{ contextOnly: '");
+        sb.append(this.f);
+        sb.append("' } }");
+        return sb.toString();
     }
 
     @Override
-    public final Object d(int i) {
-        x7h x7hVar;
-        switch (heg.a[i - 1]) {
-            case 1:
-                return new hzg();
-            case 2:
-                return new dzg(zzi);
-            case 3:
-                return new m8h(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
-            case 4:
-                return zzi;
-            case 5:
-                x7h x7hVar2 = zzj;
-                if (x7hVar2 == null) {
-                    synchronized (tdg.class) {
-                        x7h x7hVar3 = zzj;
-                        x7hVar = x7hVar3;
-                        if (x7hVar3 == null) {
-                            ?? obj = new Object();
-                            zzj = obj;
-                            x7hVar = obj;
-                        }
-                    }
-                    return x7hVar;
-                }
-                return x7hVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                yaf.a();
-                break;
-        }
-        return null;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        int i2 = this.a;
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        wwh.l(parcel, 3, this.c);
+        wwh.l(parcel, 4, this.d);
+        wwh.c(parcel, 5, this.e);
+        wwh.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        wwh.s(parcel, r);
     }
 
-    public final void j(kdg kdgVar) {
-        this.zzf = kdgVar;
-        this.zzc |= 4;
+    public tdg(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
+        this.e = bArr;
+        this.f = z2;
     }
 }

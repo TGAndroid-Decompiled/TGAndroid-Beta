@@ -1,17 +1,17 @@
 package defpackage;
-public final class ohg implements t68 {
-    public static final ohg a = new Object();
+public final class ohg {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
+    public ohg(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(ss6.q(String.valueOf(obj), "=", String.valueOf(this.c), emb.n("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

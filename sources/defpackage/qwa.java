@@ -1,10 +1,12 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qwa {
-    public final TLRPC.TL_dialog a = new TLRPC.TL_dialog();
-    public TLObject b;
-    public int c;
-    public CharSequence d;
+import android.view.ViewGroup;
+public abstract class qwa {
+    public boolean a;
+
+    public abstract void a(ViewGroup viewGroup);
+
+    public abstract void b(gf0 gf0Var, ViewGroup viewGroup);
+
+    public abstract void c(ViewGroup viewGroup);
 }

@@ -1,56 +1,156 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
-public final class sve extends pye {
-    public final byte H = 1;
-    public final Object I;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import java.io.IOException;
+public final class sve implements Runnable {
+    public static final Object f = new Object();
+    public static Boolean h;
+    public static Boolean n;
+    public final Context a;
+    public final im7 b;
+    public final PowerManager.WakeLock c;
+    public final qve d;
+    public final long e;
 
-    public sve(h0f h0fVar, Context context, mre mreVar) {
-        super(context, mreVar, 0);
-        this.I = h0fVar;
+    public sve(qve qveVar, Context context, im7 im7Var, long j) {
+        this.d = qveVar;
+        this.a = context;
+        this.e = j;
+        this.b = im7Var;
+        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
     }
 
-    @Override
-    public final void a() {
-        byte b = this.H;
-        Object obj = this.I;
-        switch (b) {
-            case 0:
-                tve tveVar = (tve) obj;
-                tveVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                tveVar.a.invalidate();
-                return;
-            default:
-                setPaused(true);
-                setVisibility(8);
-                ((h0f) obj).a.setVisibility(0);
-                return;
+    public static boolean a(Context context) {
+        boolean booleanValue;
+        boolean booleanValue2;
+        synchronized (f) {
+            Boolean bool = n;
+            if (bool == null) {
+                booleanValue = b(context, "android.permission.ACCESS_NETWORK_STATE", bool);
+            } else {
+                booleanValue = bool.booleanValue();
+            }
+            Boolean valueOf = Boolean.valueOf(booleanValue);
+            n = valueOf;
+            booleanValue2 = valueOf.booleanValue();
         }
+        return booleanValue2;
+    }
+
+    public static boolean b(Context context, String str, Boolean bool) {
+        boolean z;
+        if (bool != null) {
+            return bool.booleanValue();
+        }
+        if (context.checkCallingOrSelfPermission(str) == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
+        }
+        return z;
+    }
+
+    public static boolean c(Context context) {
+        boolean booleanValue;
+        boolean booleanValue2;
+        synchronized (f) {
+            Boolean bool = h;
+            if (bool == null) {
+                booleanValue = b(context, "android.permission.WAKE_LOCK", bool);
+            } else {
+                booleanValue = bool.booleanValue();
+            }
+            Boolean valueOf = Boolean.valueOf(booleanValue);
+            h = valueOf;
+            booleanValue2 = valueOf.booleanValue();
+        }
+        return booleanValue2;
+    }
+
+    public final synchronized boolean d() {
+        NetworkInfo networkInfo;
+        boolean z;
+        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
+        if (connectivityManager != null) {
+            networkInfo = connectivityManager.getActiveNetworkInfo();
+        } else {
+            networkInfo = null;
+        }
+        if (networkInfo != null) {
+            if (networkInfo.isConnected()) {
+                z = true;
+            }
+        }
+        z = false;
+        return z;
     }
 
     @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.H) {
-            case 1:
-                ImageView imageView = ((h0f) this.I).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
-                    return;
+    public final void run() {
+        qve qveVar = this.d;
+        Context context = this.a;
+        boolean c = c(context);
+        PowerManager.WakeLock wakeLock = this.c;
+        if (c) {
+            wakeLock.acquire(180000L);
+        }
+        try {
+            try {
+                try {
+                    qveVar.c(true);
+                    if (!this.b.e()) {
+                        qveVar.c(false);
+                        if (!c(context)) {
+                            return;
+                        }
+                    } else if (a(context) && !d()) {
+                        new rve(this, this).a();
+                        if (!c(context)) {
+                            return;
+                        }
+                    } else {
+                        if (qveVar.d()) {
+                            qveVar.c(false);
+                        } else {
+                            qveVar.e(this.e);
+                        }
+                        if (c(context)) {
+                            wakeLock.release();
+                            return;
+                        }
+                        return;
+                    }
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                } catch (IOException e) {
+                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
+                    qveVar.c(false);
+                    if (c(context)) {
+                        wakeLock.release();
+                    }
                 }
-                return;
-            default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                return;
+            } catch (Throwable th) {
+                if (c(context)) {
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused2) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                }
+                throw th;
+            }
+        } catch (RuntimeException unused3) {
+            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
         }
-    }
-
-    public sve(tve tveVar, Context context, pve pveVar) {
-        super(context, pveVar, 2);
-        this.I = tveVar;
     }
 }

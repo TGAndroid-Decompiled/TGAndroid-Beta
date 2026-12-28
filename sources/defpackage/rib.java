@@ -1,27 +1,29 @@
 package defpackage;
 public final class rib implements Runnable {
-    public final long a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+    public final byte a;
+    public final xjb b;
 
-    public rib(int i, int i2, long j, boolean z) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public rib(xjb xjbVar, byte b) {
+        this.a = b;
+        this.b = xjbVar;
     }
 
     @Override
     public final void run() {
-        long j = this.a;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        int i2 = this.b;
-        int i3 = this.c;
-        if (i != 0) {
-            bw0.g(i2).p(i3, j);
-        } else {
-            sgb.v(i2, this.d).W(i3);
+        byte b = this.a;
+        xjb xjbVar = this.b;
+        switch (b) {
+            case 0:
+                xjbVar.j0(false);
+                xjbVar.i2 = null;
+                return;
+            case 1:
+                xjbVar.j0(false);
+                xjbVar.i2 = null;
+                return;
+            default:
+                xjbVar.T();
+                return;
         }
     }
 }

@@ -1,9 +1,5 @@
 package defpackage;
 
-import android.media.MediaDataSource;
-import android.media.MediaMetadataRetriever;
-public abstract class vc4 {
-    public static void a(MediaMetadataRetriever mediaMetadataRetriever, MediaDataSource mediaDataSource) {
-        mediaMetadataRetriever.setDataSource(mediaDataSource);
-    }
+import android.widget.FrameLayout;
+public abstract class vc4 extends FrameLayout implements tie {
 }

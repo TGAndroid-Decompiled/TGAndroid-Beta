@@ -1,128 +1,72 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
-public final class l69 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class l69 extends c4 {
+    public static final Parcelable.Creator<l69> CREATOR;
+    public final p69 a;
+    public final rch b;
+    public final ArrayList c;
 
-    public l69(c4b c4bVar, String str, TL_account.inputSimStatus inputsimstatus, rx9 rx9Var) {
-        this.a = (byte) 27;
-        this.b = c4bVar;
-        this.d = str;
-        this.c = inputsimstatus;
-        this.e = rx9Var;
+    static {
+        skg.y(2, wmg.a, wmg.b);
+        CREATOR = new f7g((byte) 27);
     }
 
-    private final void a() {
-        TL_account.inputSimStatus inputsimstatus;
-        int i;
-        String str;
-        String str2;
-        c4b c4bVar = (c4b) this.b;
-        TLObject tLObject = (TLObject) this.c;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
-        rx9 rx9Var = (rx9) this.e;
-        String str3 = "fallback";
-        if (!(tLObject instanceof shc)) {
-            StringBuilder sb = new StringBuilder("requestSimBindNative error ");
-            if (tL_error != null) {
-                str2 = tL_error.text;
-            } else {
-                str2 = null;
-            }
-            sb.append(str2);
-            c4bVar.v(sb.toString());
-            if (tL_error != null && !"SIM_BIND_UNAVAILABLE".equals(tL_error.text)) {
-                str3 = tL_error.text;
-            }
-            rx9Var.a(str3);
-            return;
+    public l69(String str, byte[] bArr, ArrayList arrayList) {
+        rch rchVar = rch.c;
+        rch o = rch.o(bArr.length, bArr);
+        dvh.h(str);
+        try {
+            this.a = p69.a(str);
+            this.b = o;
+            this.c = arrayList;
+        } catch (o69 e) {
+            throw new IllegalArgumentException(e);
         }
-        String str4 = ((shc) tLObject).nonce;
-        g4b d = h4b.d(c4bVar.d, a.b, c4bVar.a());
-        if (!d.b && (inputsimstatus = d.a) != null && inputsimstatus.status == w8c.simMatchStatusMatched && !inputsimstatus.ambiguous) {
-            if (inputsimstatus != null && (inputsimstatus.flags & 2) != 0) {
-                i = inputsimstatus.matched_subscription_id;
-            } else {
-                i = -1;
-            }
-            if (i > 0) {
-                if (c4bVar.a) {
-                    str = "recovery";
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof l69) {
+            l69 l69Var = (l69) obj;
+            ArrayList arrayList = l69Var.c;
+            if (this.a.equals(l69Var.a) && tth.a(this.b, l69Var.b)) {
+                ArrayList arrayList2 = this.c;
+                if (arrayList2 == null) {
+                    if (arrayList == null) {
+                        return true;
+                    }
+                    return false;
+                } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                    return true;
                 } else {
-                    str = "bind";
+                    return false;
                 }
-                inputsimstatus.trigger = str;
-                inputsimstatus.seq = c4bVar.w();
-                inputsimstatus.check_date = (int) (System.currentTimeMillis() / 1000);
-                inputsimstatus.fresh = true;
-                ?? tLMethod = new TLMethod();
-                tLMethod.nonce = str4;
-                tLMethod.status = inputsimstatus;
-                c4bVar.getConnectionsManager().sendRequest(tLMethod, new ok2((Object) c4bVar, (Object) inputsimstatus, (Object) rx9Var, true, (Object) str4, (byte) 5), 2);
-                return;
             }
+            return false;
         }
-        c4bVar.v("native: no match on the live check");
-        rx9Var.a("fallback");
+        return false;
     }
 
-    private final void b() {
-        geb gebVar = (geb) this.b;
-        TLObject tLObject = (TLObject) this.c;
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.e;
-        String str = (String) this.d;
-        if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
-            TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-            if ((tL_payments_uniqueStarGift.gift instanceof TL_stars.TL_starGiftUnique) && !gebVar.L && gebVar.g3 == nftitem && TextUtils.equals(gebVar.F2, str)) {
-                kq7.w1(gebVar.a).q4(tL_payments_uniqueStarGift.users, false);
-                kq7.w1(gebVar.a).j4(tL_payments_uniqueStarGift.chats, false);
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) tL_payments_uniqueStarGift.gift;
-                c.T(nftitem.gift, tL_starGiftUnique);
-                nftitem.gift = tL_starGiftUnique;
-                gebVar.m2(str, tL_starGiftUnique, gebVar.D2);
-            }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String b = grg.b(this.b.p());
+        return h50.k(emb.n("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l69.run():void");
-    }
-
-    public l69(a38 a38Var, TLObject tLObject, Object obj, String str, byte b) {
-        this.a = b;
-        this.b = a38Var;
-        this.c = tLObject;
-        this.e = obj;
-        this.d = str;
-    }
-
-    public l69(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    public l69(String str, rhe rheVar, e eVar, qhe qheVar) {
-        this.a = (byte) 7;
-        this.d = str;
-        this.b = rheVar;
-        this.c = eVar;
-        this.e = qheVar;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        this.a.getClass();
+        wwh.l(parcel, 2, "public-key");
+        wwh.c(parcel, 3, this.b.p());
+        wwh.p(parcel, 4, this.c);
+        wwh.s(parcel, r);
     }
 }

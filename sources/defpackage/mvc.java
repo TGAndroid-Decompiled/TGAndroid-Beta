@@ -1,35 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mvc extends TLMethod {
-    public TLRPC.InputFile file;
-    private int flags;
-    public boolean for_chat;
-    public String mime_type;
-    public TLRPC.TL_wallPaperSettings settings;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class mvc extends zsc {
+    public h4c call;
+    public ArrayList<d1c> participants;
+    public int version;
 
     @Override
     public final String getName() {
-        return "account.uploadWallPaper";
+        return "updateGroupCallParticipants";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.call = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.participants = Vector.deserialize(inputSerializedData, new vsc((byte) 2), z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-476410109);
-        int flag = TLObject.setFlag(this.flags, 1, this.for_chat);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.file.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.mime_type);
-        this.settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-219423922);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.participants);
+        outputSerializedData.writeInt32(this.version);
     }
 }

@@ -1,79 +1,63 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class qqf extends jee implements ListIterator {
-    public final int b;
-    public int c;
-    public final crf d;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.c;
+public final class qqf extends c3f {
+    public static final int b = 0;
 
-    public qqf(crf crfVar, int i) {
-        super((byte) 9);
-        int size = crfVar.size();
-        bdh.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = crfVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    static {
+        c3f.h(new c3f());
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        float f;
+        float f2;
+        rqf rqfVar = (rqf) view;
+        String charSequence = d3fVar.m.toString();
+        long j = d3fVar.C;
+        int i = d3fVar.A;
+        boolean z2 = d3fVar.r;
+        TextView textView = rqfVar.c;
+        TextView textView2 = rqfVar.b;
+        textView2.setText(lqf.i0(charSequence));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (j < 0) {
+            spannableStringBuilder.append((CharSequence) ki6.M0(2131748418, null));
+            spannableStringBuilder.setSpan(new th6(nm.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
+        } else {
+            spannableStringBuilder.append((CharSequence) c.y(j, false));
         }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+        if (i > 0) {
+            spannableStringBuilder = new SpannableStringBuilder(ki6.V(null, null, 2131742473, spannableStringBuilder, ki6.Q(i)));
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
+        textView.setText(spannableStringBuilder);
+        float f3 = 1.0f;
+        if (z2) {
+            f = 0.5f;
+        } else {
+            f = 1.0f;
         }
-        ye5.p();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
+        textView2.setAlpha(f);
+        if (z2) {
+            f2 = 0.5f;
+        } else {
+            f2 = 1.0f;
         }
-        ye5.p();
-        return null;
+        textView.setAlpha(f2);
+        ImageView imageView = rqfVar.d;
+        if (z2) {
+            f3 = 0.5f;
+        }
+        imageView.setAlpha(f3);
     }
 
     @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new rqf(context, wieVar);
     }
 }

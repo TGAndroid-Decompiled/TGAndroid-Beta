@@ -1,16 +1,25 @@
 package defpackage;
-public enum qyd extends u0e {
-    public qyd() {
-        super("ScriptDataEscapeStart", 19);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class qyd extends TLMethod {
+    public long hash;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return xbd.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.m('-')) {
-            eydVar.f('-');
-            eydVar.a(u0e.N);
-            return;
-        }
-        eydVar.c = u0e.f;
+    public final String getName() {
+        return "messages.getFeaturedStickers";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1685588756);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

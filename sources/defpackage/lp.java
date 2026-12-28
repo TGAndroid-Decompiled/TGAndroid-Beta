@@ -1,48 +1,30 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-public final class lp extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+import android.window.BackEvent;
+public final class lp {
+    public static final lp a = new Object();
 
-    public lp(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    public final BackEvent a(float f, float f2, float f3, int i) {
+        return new BackEvent(f, f2, f3, i);
     }
 
-    @Override
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
+    public final float b(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getProgress();
     }
 
-    @Override
-    public final int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+    public final int c(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getSwipeEdge();
     }
 
-    @Override
-    public final Drawable newDrawable() {
-        mp mpVar = new mp(null);
-        Drawable newDrawable = this.a.newDrawable();
-        mpVar.b = newDrawable;
-        newDrawable.setCallback(mpVar.e);
-        return mpVar;
+    public final float d(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchX();
     }
 
-    @Override
-    public final Drawable newDrawable(Resources resources) {
-        mp mpVar = new mp(null);
-        Drawable newDrawable = this.a.newDrawable(resources);
-        mpVar.b = newDrawable;
-        newDrawable.setCallback(mpVar.e);
-        return mpVar;
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        mp mpVar = new mp(null);
-        Drawable newDrawable = this.a.newDrawable(resources, theme);
-        mpVar.b = newDrawable;
-        newDrawable.setCallback(mpVar.e);
-        return mpVar;
+    public final float e(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchY();
     }
 }

@@ -1,27 +1,39 @@
 package defpackage;
-public final class hob implements Runnable {
-    public final iob a;
+public final class hob {
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-    public hob(iob iobVar) {
-        this.a = iobVar;
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
     }
 
-    public final void a() {
-        iob iobVar = this.a;
-        if (iobVar.U) {
-            return;
+    public final float a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hob.a():float");
+    }
+
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
+            i++;
+            this.c = i;
         }
-        iobVar.U = true;
-        iobVar.M.clear();
-        iobVar.N.clear();
-        iobVar.J.clear();
-        iobVar.I.clear();
-        iobVar.K.clear();
-        iobVar.L.clear();
+        if (i == i2) {
+            return (char) 0;
+        }
+        return this.b.charAt(i);
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hob.run():void");
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
+                this.a = b();
+            } else {
+                return;
+            }
+        }
     }
 }

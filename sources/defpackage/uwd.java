@@ -1,65 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class uwd {
-    public final String b;
-    public int a = 0;
-    public final ArrayList d = new ArrayList();
-    public final long c = System.currentTimeMillis();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class uwd extends TLMethod {
+    public long chat_id;
+    public boolean is_admin;
+    public b9c user_id;
 
-    public uwd(String str) {
-        this.b = str;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public static void a(twd twdVar) {
-        if (twdVar != null) {
-            if (twdVar.b < 0) {
-                uwd uwdVar = twdVar.e;
-                int i = uwdVar.a;
-                uwdVar.a = i - 1;
-                twdVar.d = i;
-            }
-            twdVar.b = System.currentTimeMillis();
-        }
+    @Override
+    public final String getName() {
+        return "messages.editChatAdmin";
     }
 
-    public static void b(uwd uwdVar) {
-        if (uwdVar != null) {
-            ArrayList arrayList = uwdVar.d;
-            long currentTimeMillis = System.currentTimeMillis() - uwdVar.c;
-            StringBuilder sb = new StringBuilder(uwdVar.b);
-            sb.append(" total=");
-            sb.append(currentTimeMillis);
-            sb.append("ms\n");
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) != null) {
-                    sb.append("#");
-                    sb.append(i);
-                    int i2 = ((twd) arrayList.get(i)).d;
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        sb.append(" ");
-                    }
-                    sb.append(" ");
-                    sb.append(arrayList.get(i));
-                    sb.append("\n");
-                }
-            }
-            mk4.b(sb.toString());
-        }
-    }
-
-    public static void c(uwd uwdVar, String str) {
-        if (uwdVar != null) {
-            uwdVar.d.add(new twd(uwdVar, str));
-        }
-    }
-
-    public static twd d(uwd uwdVar, String str) {
-        if (uwdVar != null) {
-            twd twdVar = new twd(uwdVar, str);
-            uwdVar.d.add(twdVar);
-            return twdVar;
-        }
-        return null;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1470377534);
+        outputSerializedData.writeInt64(this.chat_id);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.is_admin);
     }
 }

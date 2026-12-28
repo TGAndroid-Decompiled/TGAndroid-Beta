@@ -1,141 +1,172 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class in3 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class in3 extends la {
+    public final yxb c;
+    public final flc d;
+    public final rxb e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final w6d i;
+    public final int j;
+    public final int k;
+    public final String l;
+    public final tub m;
+    public final qzc n;
 
-    public in3(zp3 zp3Var, df dfVar, TLObject tLObject, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_error tL_error, q3d q3dVar) {
-        this.a = (byte) 0;
-        this.c = zp3Var;
-        this.d = dfVar;
-        this.e = tLObject;
-        this.f = user;
-        this.h = chat;
-        this.b = j;
-        this.n = tL_error;
-        this.r = q3dVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        Object obj6 = this.d;
-        Object obj7 = this.c;
-        switch (b) {
-            case 0:
-                ((zp3) obj7).a4((df) obj6, (TLObject) obj5, (TLRPC.User) obj4, (TLRPC.Chat) obj3, this.b, (TLRPC.TL_error) obj2, (q3d) obj);
-                return;
-            case 1:
-                Context context = (Context) obj6;
-                krd krdVar = (krd) obj5;
-                zs9 zs9Var = new zs9(context, krdVar, this.b, (byte[]) obj4);
-                zs9Var.F0((tic) obj7);
-                zs9Var.t1 = new us9((Runnable) obj3, (x51) obj2, context, krdVar, (Runnable) obj);
-                zs9Var.show();
-                return;
-            case 2:
-                geb gebVar = (geb) obj7;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                CharSequence charSequence = (CharSequence) obj;
-                gebVar.getClass();
-                boolean z = false;
-                ((f31) obj4).c(false);
-                ((df) obj6).dismiss();
-                if (((TLObject) obj5) instanceof hoc) {
-                    int i = 0;
-                    while (i < tL_starGiftUnique.attributes.size()) {
-                        if (tL_starGiftUnique.attributes.get(i) instanceof TL_stars.starGiftAttributeOriginalDetails) {
-                            tL_starGiftUnique.attributes.remove(i);
-                            i--;
-                        }
-                        i++;
-                    }
-                    TL_stars.SavedStarGift savedStarGift = gebVar.C2;
-                    if (savedStarGift != null) {
-                        z = savedStarGift.refunded;
-                    }
-                    gebVar.o2(tL_starGiftUnique, z, null, null);
-                    an.h3(new jbb(gebVar, tL_starGiftUnique, (byte) 9));
-                    return;
-                } else if (tL_error != null) {
-                    if ("BALANCE_TOO_LOW".equalsIgnoreCase(tL_error.text)) {
-                        new lib(gebVar.getContext(), gebVar.K0, this.b, 16, null, new jbb(gebVar, charSequence, (byte) 10), 0L).show();
-                        return;
-                    }
-                    gebVar.j().g0(tL_error, false);
-                    return;
+    public in3(kn3 kn3Var, int i, yxb yxbVar) {
+        super(i, true);
+        char c;
+        LongSparseIntArray longSparseIntArray = kn3Var.b0;
+        boolean z = true;
+        this.c = yxbVar;
+        if (yxbVar != null) {
+            int i2 = longSparseIntArray.get(yxbVar.id, -1);
+            if (i2 >= 0) {
+                this.k = i2;
+            } else {
+                int i3 = kn3Var.a0;
+                kn3Var.a0 = i3 + 1;
+                this.k = i3;
+                longSparseIntArray.put(yxbVar.id, i3);
+            }
+        } else if (i == 19) {
+            this.k = 5;
+        } else {
+            int i4 = kn3Var.a0;
+            kn3Var.a0 = i4 + 1;
+            this.k = i4;
+        }
+        if (yxbVar != null) {
+            int i5 = kn3Var.h;
+            int i6 = kn3Var.J;
+            if (i5 != 7 && i5 != 8) {
+                this.g = yxbVar.pinned;
+            } else {
+                ni7[] ni7VarArr = gj7.w1(i6).Q;
+                if (kn3Var.h == 8) {
+                    c = 1;
                 } else {
-                    return;
+                    c = 0;
                 }
-            case 3:
-                l9e l9eVar = (l9e) obj7;
-                vh7 vh7Var = (vh7) obj6;
-                q41 q41Var = (q41) obj2;
-                l9eVar.getClass();
-                TLRPC.Message message = vh7Var.k;
-                message.translatedToLanguage = (String) obj5;
-                message.translatedText = a8e.I0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
-                l9eVar.getMessagesStorage().d2(q41Var.a, vh7Var.k);
-                l9eVar.R.remove(q41Var);
-                an.i3((gr8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
-                return;
-            default:
-                ((WalletEngine2) obj7).lambda$prepareSend$53((byte[]) obj6, (String) obj5, this.b, (byte[]) obj4, (byte[]) obj3, (String) obj2, (lhe) obj);
-                return;
+                ni7 ni7Var = ni7VarArr[c];
+                this.g = (ni7Var == null || ni7Var.j.indexOfKey(yxbVar.id) < 0) ? false : z;
+            }
+            this.h = yxbVar.isFolder;
+            this.f = gj7.w1(i6).z2(yxbVar.id);
         }
     }
 
-    public in3(geb gebVar, f31 f31Var, df dfVar, TLObject tLObject, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_error tL_error, long j, CharSequence charSequence) {
-        this.a = (byte) 2;
-        this.c = gebVar;
-        this.f = f31Var;
-        this.d = dfVar;
-        this.e = tLObject;
-        this.h = tL_starGiftUnique;
-        this.n = tL_error;
-        this.b = j;
-        this.r = charSequence;
+    public final int hashCode() {
+        return Objects.hash(this.c, this.m, this.d, this.e, this.l);
     }
 
-    public in3(l9e l9eVar, vh7 vh7Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, q41 q41Var, gr8 gr8Var, long j) {
-        this.a = (byte) 3;
-        this.c = l9eVar;
-        this.d = vh7Var;
-        this.e = str;
-        this.f = tL_textWithEntities;
-        this.h = tL_textWithEntities2;
-        this.n = q41Var;
-        this.r = gr8Var;
-        this.b = j;
+    public in3(kn3 kn3Var, String str) {
+        super(22, false);
+        HashMap hashMap = kn3Var.c0;
+        Integer num = (Integer) hashMap.get(str);
+        if (num != null) {
+            this.k = num.intValue();
+        } else {
+            int i = kn3Var.a0;
+            kn3Var.a0 = i + 1;
+            this.k = i;
+            hashMap.put(str, Integer.valueOf(i));
+        }
+        this.l = str;
     }
 
-    public in3(Object obj, Object obj2, Object obj3, long j, byte[] bArr, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = j;
-        this.f = bArr;
-        this.h = obj4;
-        this.n = obj5;
-        this.r = obj6;
+    public in3(kn3 kn3Var, qzc qzcVar) {
+        super(23, false);
+        this.n = qzcVar;
+        long j = qzcVar.id;
+        LongSparseIntArray longSparseIntArray = kn3Var.b0;
+        int i = longSparseIntArray.get(j, -1);
+        if (i >= 0) {
+            this.k = i;
+            return;
+        }
+        int i2 = kn3Var.a0;
+        kn3Var.a0 = i2 + 1;
+        this.k = i2;
+        longSparseIntArray.put(qzcVar.id, i2);
+    }
+
+    public in3(kn3 kn3Var, tub tubVar) {
+        super(23, false);
+        this.m = tubVar;
+        long j = tubVar.id;
+        LongSparseIntArray longSparseIntArray = kn3Var.b0;
+        int i = longSparseIntArray.get(-j, -1);
+        if (i >= 0) {
+            this.k = i;
+            return;
+        }
+        int i2 = kn3Var.a0;
+        kn3Var.a0 = i2 + 1;
+        this.k = i2;
+        longSparseIntArray.put(-tubVar.id, i2);
+    }
+
+    public in3(kn3 kn3Var, w6d w6dVar) {
+        super(17, true);
+        this.i = w6dVar;
+        int i = kn3Var.a0;
+        kn3Var.a0 = i + 1;
+        this.k = i;
+    }
+
+    public in3(kn3 kn3Var, flc flcVar) {
+        super(4, true);
+        this.d = flcVar;
+        int i = kn3Var.a0;
+        kn3Var.a0 = i + 1;
+        this.k = i;
+    }
+
+    public in3(kn3 kn3Var, int i) {
+        super(i, true);
+        this.j = i;
+        if (i == 10) {
+            this.k = 1;
+        } else if (i == 19) {
+            this.k = 5;
+        } else {
+            int i2 = kn3Var.a0;
+            kn3Var.a0 = i2 + 1;
+            this.k = i2;
+        }
+    }
+
+    public in3(kn3 kn3Var, int i, int i2) {
+        super(5, true);
+        this.j = i;
+        int i3 = kn3Var.a0;
+        kn3Var.a0 = i3 + 1;
+        this.k = i3;
+    }
+
+    public in3(kn3 kn3Var, rxb rxbVar) {
+        super(6, true);
+        LongSparseIntArray longSparseIntArray = kn3Var.b0;
+        this.e = rxbVar;
+        if (rxbVar != null) {
+            int i = longSparseIntArray.get(rxbVar.user_id, -1);
+            if (i > 0) {
+                this.k = i;
+                return;
+            }
+            int i2 = kn3Var.a0;
+            kn3Var.a0 = i2 + 1;
+            this.k = i2;
+            longSparseIntArray.put(rxbVar.user_id, i2);
+            return;
+        }
+        int i3 = kn3Var.a0;
+        kn3Var.a0 = i3 + 1;
+        this.k = i3;
     }
 }

@@ -1,36 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class l7e extends oo9 {
-    public final a8e i3;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class l7e extends TLMethod {
+    public h4c call;
+    public ArrayList<Integer> sources = new ArrayList<>();
 
-    public l7e(a8e a8eVar, Context context) {
-        super(context, null);
-        this.i3 = a8eVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserializeInt(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            a8e a8eVar = this.i3;
-            if (y < a8eVar.C0(true) - getTop()) {
-                a8eVar.dismiss();
-                return true;
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final String getName() {
+        return "phone.checkGroupCall";
     }
 
     @Override
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        return true;
-    }
-
-    @Override
-    public final void requestChildFocus(View view, View view2) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1248003721);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.sources);
     }
 }

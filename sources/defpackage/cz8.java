@@ -1,148 +1,204 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class cz8 extends FrameLayout {
-    public final byte a;
-    public final fz8 b;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class cz8 extends ep {
+    public final byte b;
+    public final ProfileActivity c;
 
-    public cz8(fz8 fz8Var, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = fz8Var;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        wf2 wf2Var;
-        switch (this.a) {
-            case 0:
-                fz8 fz8Var = this.b;
-                if (fz8Var.H > 0.0f && fz8Var.x != null) {
-                    fz8Var.y.reset();
-                    float width = getWidth() / fz8Var.s.getWidth();
-                    fz8Var.y.postScale(width, width);
-                    fz8Var.w.setLocalMatrix(fz8Var.y);
-                    fz8Var.x.setAlpha((int) (fz8Var.H * 255.0f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), fz8Var.x);
-                } else {
-                    canvas2 = canvas;
-                }
-                if (fz8Var.S && (wf2Var = fz8Var.P) != null) {
-                    wf2Var.j6 = fz8Var.T;
-                    wf2Var.invalidate();
-                    fz8Var.S = false;
-                }
-                super.dispatchDraw(canvas2);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
-        switch (this.a) {
-            case 0:
-                if (keyEvent != null && keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
-                    this.b.b(true);
-                    return true;
-                }
-                return super.dispatchKeyEventPreIme(keyEvent);
-            default:
-                return super.dispatchKeyEventPreIme(keyEvent);
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
+    public cz8(ProfileActivity profileActivity, byte b) {
+        super("headerShadow", (byte) 0);
+        this.b = b;
+        switch (b) {
             case 1:
-                fz8 fz8Var = this.b;
-                if (view != fz8Var.O && view != fz8Var.N) {
-                    return super.drawChild(canvas, view, j);
-                }
-                canvas.save();
-                canvas.clipRect(0.0f, an.V1(fz8Var.Q, 0.0f, fz8Var.H), getWidth(), an.V1(fz8Var.R, getHeight(), fz8Var.H));
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
+                this.c = profileActivity;
+                super("avatarAnimationProgress", (byte) 0);
+                return;
             default:
-                return super.drawChild(canvas, view, j);
+                this.c = profileActivity;
+                return;
         }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
+    public final void c(Object obj, float f) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        c65 c65Var;
+        int u0;
+        int u02;
+        a aVar;
+        int u03;
+        a aVar2;
+        tta ttaVar;
+        int u04;
+        int i;
+        float f2;
+        int N1;
+        byte b = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
             case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                this.b.d();
+                ProfileActivity profileActivity2 = (ProfileActivity) obj;
+                profileActivity.e1 = f;
                 return;
             default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 2:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                fz8 fz8Var = this.b;
-                fz8Var.e();
-                for (int i3 = 0; i3 < getChildCount(); i3++) {
-                    View childAt = getChildAt(i3);
-                    ViewGroup viewGroup = fz8Var.X;
-                    if (childAt == viewGroup) {
-                        float f = fz8Var.Y;
-                        if (f > 0.0f) {
-                            viewGroup.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
-                        }
-                    }
-                    ViewGroup viewGroup2 = fz8Var.V;
-                    if (childAt == viewGroup2) {
-                        float f2 = fz8Var.W;
-                        if (f2 > 0.0f) {
-                            viewGroup2.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f2), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
-                        }
-                    }
-                    vl9 vl9Var = fz8Var.U;
-                    if (childAt == vl9Var) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(vl9Var.getTotalWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                a aVar3 = (a) obj;
+                if (profileActivity.i6 > 0.0f) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (f > 0.0f) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (z != z2) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                profileActivity.i6 = f;
+                c65Var = ((e) profileActivity).glassEngine;
+                c65Var.g();
+                if (z3) {
+                    profileActivity.U1();
+                }
+                profileActivity.p4();
+                profileActivity.q4();
+                zy8 zy8Var = profileActivity.r;
+                if (zy8Var != null && !profileActivity.t2) {
+                    Object tag = zy8Var.getTag();
+                    if (tag instanceof Integer) {
+                        N1 = profileActivity.N1(aje.u0(((Integer) tag).intValue(), profileActivity.D0), Boolean.valueOf(profileActivity.N0[0]));
                     } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                        N1 = profileActivity.N1(aje.u0(aje.v8, profileActivity.D0), Boolean.TRUE);
+                    }
+                    zy8Var.setTextColor(ro2.f(f, N1, aje.u0(aje.yj, profileActivity.D0)));
+                }
+                profileActivity.s4();
+                az8 az8Var = profileActivity.y0;
+                if (az8Var != null) {
+                    az8Var.setActionBarActionMode(f);
+                }
+                w29 w29Var = profileActivity.z0;
+                if (w29Var != null) {
+                    w29Var.setActionBarActionMode(f);
+                }
+                profileActivity.g1.invalidate();
+                int i2 = -1;
+                if (profileActivity.B6 != null) {
+                    u0 = -1;
+                } else {
+                    u0 = aje.u0(aje.ei, profileActivity.D0);
+                }
+                int i3 = aje.xj;
+                int u05 = aje.u0(i3, profileActivity.D0);
+                int U0 = nm.U0(f, 1.0f, u0, u05);
+                profileActivity.f.setTextColor(U0);
+                Drawable drawable = profileActivity.x;
+                if (drawable != null) {
+                    if (profileActivity.B6 != null) {
+                        U0 = -1;
+                    }
+                    drawable.setColorFilter(U0, PorterDuff.Mode.MULTIPLY);
+                }
+                if (profileActivity.O != null) {
+                    profileActivity.O.b(nm.U0(f, 1.0f, aje.u0(aje.b8, profileActivity.D0), u05));
+                }
+                if (profileActivity.B6 != null) {
+                    u02 = -1;
+                } else {
+                    u02 = aje.u0(aje.p8, profileActivity.D0);
+                }
+                int u06 = aje.u0(aje.s8, profileActivity.D0);
+                aVar = ((e) profileActivity).actionBar;
+                aVar.M(nm.U0(f, 1.0f, u02, u06), false);
+                xi7 xi7Var = profileActivity.B6;
+                if (xi7Var != null) {
+                    u03 = 1090519039;
+                } else if (xi7Var != null) {
+                    u03 = 553648127;
+                } else {
+                    u03 = aje.u0(aje.Z7, profileActivity.D0);
+                }
+                int u07 = aje.u0(aje.t8, profileActivity.D0);
+                aVar2 = ((e) profileActivity).actionBar;
+                aVar2.L(nm.U0(f, 1.0f, u03, u07), false);
+                profileActivity.g1.invalidate();
+                if (profileActivity.y != null) {
+                    xi7 xi7Var2 = profileActivity.B6;
+                    if (xi7Var2 != null) {
+                        int g = xi7Var2.g();
+                        boolean o = profileActivity.B6.o(aje.I.o());
+                        xi7 xi7Var3 = profileActivity.B6;
+                        if (o) {
+                            i = xi7Var3.k();
+                        } else {
+                            i = xi7Var3.i();
+                        }
+                        int f3 = ro2.f(0.4f, g, i);
+                        if (aje.I.o()) {
+                            f2 = -0.1f;
+                        } else {
+                            f2 = -0.08f;
+                        }
+                        u04 = aje.a(0.1f, f2, f3);
+                    } else {
+                        u04 = aje.u0(aje.ii, profileActivity.D0);
+                    }
+                    profileActivity.y.setColorFilter(nm.U0(f, 1.0f, u04, aje.u0(i3, profileActivity.D0)), PorterDuff.Mode.MULTIPLY);
+                }
+                if (profileActivity.L != null) {
+                    if (profileActivity.B6 == null) {
+                        i2 = aje.u0(aje.ji, profileActivity.D0);
+                    }
+                    profileActivity.L.setColorFilter(nm.U0(f, 1.0f, i2, aje.u0(aje.X5, profileActivity.D0)), PorterDuff.Mode.MULTIPLY);
+                }
+                if (profileActivity.H != null) {
+                    profileActivity.H.setColorFilter(nm.U0(f, 1.0f, aje.u0(aje.ii, profileActivity.D0), aje.u0(i3, profileActivity.D0)), PorterDuff.Mode.MULTIPLY);
+                }
+                profileActivity.j4();
+                k09 k09Var = profileActivity.s0;
+                int i4 = k09.r;
+                ProfileActivity profileActivity3 = k09Var.n;
+                if (profileActivity3.P0) {
+                    ttaVar = profileActivity3.T0;
+                } else if (profileActivity3.R0) {
+                    ttaVar = profileActivity3.V0;
+                } else {
+                    ttaVar = profileActivity3.X0;
+                    if (ttaVar == null) {
+                        ttaVar = null;
                     }
                 }
-                setMeasuredDimension(size, size2);
-                return;
-            default:
-                super.onMeasure(i, i2);
+                if (ttaVar != null) {
+                    if (profileActivity.Q0 || profileActivity.R0 || profileActivity.P0) {
+                        profileActivity.l3(0, profileActivity.Q1(), true);
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
+    public final Object get(Object obj) {
+        byte b = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
             case 0:
-                super.onSizeChanged(i, i2, i3, i4);
-                fz8 fz8Var = this.b;
-                rn0.d(fz8Var.J, fz8Var.c);
-                fz8Var.K.d();
-                return;
+                ProfileActivity profileActivity2 = (ProfileActivity) obj;
+                return Float.valueOf(profileActivity.e1);
             default:
-                super.onSizeChanged(i, i2, i3, i4);
-                return;
+                a aVar = (a) obj;
+                return Float.valueOf(profileActivity.i6);
         }
     }
 }

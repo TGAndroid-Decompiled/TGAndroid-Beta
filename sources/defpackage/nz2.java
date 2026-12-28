@@ -1,31 +1,31 @@
 package defpackage;
+public final class nz2 {
+    public static final nz2 a;
+    public static final nz2 b;
+    public static final nz2 c;
+    public static final nz2 d;
+    public static final nz2 e;
+    public static final nz2[] f;
 
-import java.text.Collator;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class nz2 implements Comparator {
-    public final byte a;
-    public final Collator b;
-    public final Object c;
-
-    public nz2(Object obj, Collator collator, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = collator;
+    static {
+        ?? r0 = new Enum("CPU_ACQUIRED", 0);
+        a = r0;
+        ?? r1 = new Enum("BLOCKING", 1);
+        b = r1;
+        ?? r3 = new Enum("PARKING", 2);
+        c = r3;
+        ?? r5 = new Enum("DORMANT", 3);
+        d = r5;
+        ?? r7 = new Enum("TERMINATED", 4);
+        e = r7;
+        f = new nz2[]{r0, r1, r3, r5, r7};
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                b03 b03Var = (b03) obj3;
-                return collator.compare(zfe.k(b03Var.getMessagesController().b2(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), zfe.k(b03Var.getMessagesController().b2(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
-            default:
-                fv6 fv6Var = (fv6) obj3;
-                return collator.compare(zfe.k((TLRPC.User) fv6Var.f(((TLRPC.TL_contact) obj).user_id), true), zfe.k((TLRPC.User) fv6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
-        }
+    public static nz2 valueOf(String str) {
+        return (nz2) Enum.valueOf(nz2.class, str);
+    }
+
+    public static nz2[] values() {
+        return (nz2[]) f.clone();
     }
 }

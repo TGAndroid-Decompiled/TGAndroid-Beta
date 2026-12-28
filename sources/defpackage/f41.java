@@ -1,48 +1,33 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public final class f41 implements Runnable {
-    public final byte a;
-    public final q51 b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.widget.ImageView;
+public class f41 extends j31 {
+    public final ImageView a;
+    public final kd6 b;
 
-    public f41(q51 q51Var, byte b) {
-        this.a = b;
-        this.b = q51Var;
+    public f41(Context context, wie wieVar) {
+        super(context, wieVar);
+        int i = aje.qj;
+        getThemedColor(i);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        cke.s(imageView, i, wieVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, nqh.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
+        kd6 kd6Var = new kd6(context, null);
+        this.b = kd6Var;
+        kd6Var.setDisablePaddingsOffsetY(true);
+        kd6Var.setSingleLine();
+        cke.X(kd6Var, i, wieVar);
+        kd6Var.setTypeface(Typeface.SANS_SERIF);
+        kd6Var.setTextSize(1, 15.0f);
+        addView(kd6Var, nqh.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        q51 q51Var = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = q51Var.h;
-                u41 u41Var = q51Var.e;
-                m41 m41Var = q51Var.q;
-                if (m41Var != null && !u41Var.top) {
-                    m41Var.b(0.0f);
-                    q51Var.q.c(q51Var);
-                }
-                u41Var.transitionRunningExit = false;
-                u41Var.onExitTransitionEnd();
-                u41Var.onHide();
-                frameLayout.removeView(q51Var.f);
-                frameLayout.removeOnLayoutChangeListener(q51Var.c);
-                u41Var.onDetach();
-                Runnable runnable = q51Var.w;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 1:
-                FrameLayout frameLayout2 = q51Var.h;
-                frameLayout2.removeView(q51Var.f);
-                frameLayout2.removeOnLayoutChangeListener(q51Var.c);
-                return;
-            default:
-                q51Var.b();
-                return;
-        }
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 }

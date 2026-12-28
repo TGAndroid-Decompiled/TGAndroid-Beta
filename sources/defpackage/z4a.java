@@ -1,22 +1,23 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.concurrent.atomic.AtomicLong;
-public final class z4a {
-    public static final AtomicLong c = new AtomicLong(1);
-    public final long a = c.getAndIncrement();
-    public final long b = SystemClock.elapsedRealtime();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class z4a extends w1 {
+    public static final Parcelable.Creator<z4a> CREATOR = new v1((byte) 2);
+    public boolean c;
 
-    public final void a(String str, Throwable th) {
-        mk4.d(c() + str + ": " + th);
-        mk4.g(th, true);
+    public z4a(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
     }
 
-    public final void b(String str) {
-        mk4.b(c().concat(str));
+    public final String toString() {
+        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
     }
 
-    public final String c() {
-        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeValue(Boolean.valueOf(this.c));
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public class v81 {
-    public int a;
-    public boolean b;
+
+import java.io.File;
+public final class v81 {
+    public final File a;
+    public long b;
     public long c;
+    public byte d;
+    public zv5 e;
+    public xa7 f;
+    public int g;
+    public int h;
+
+    public v81(File file) {
+        this.a = file;
+    }
 }

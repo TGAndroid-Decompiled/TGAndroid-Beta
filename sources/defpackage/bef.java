@@ -1,14 +1,15 @@
 package defpackage;
-public final class bef {
-    public final tt7 a;
-    public final int b;
-    public final long c;
-    public final int d;
 
-    public bef(tt7 tt7Var, int i, long j, int i2) {
-        this.a = tt7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.view.View;
+public abstract class bef {
+    public static View.AccessibilityDelegate a(View view) {
+        return view.getAccessibilityDelegate();
+    }
+
+    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
+        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
     }
 }

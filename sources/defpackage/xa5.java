@@ -1,14 +1,4 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-public final class xa5 extends BitmapShader {
-    public final Bitmap a;
-    public final ya5 b;
-    public final Matrix c;
-
-    public xa5(android.graphics.Bitmap r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xa5.<init>(android.graphics.Bitmap):void");
-    }
+public interface xa5 {
+    String a(hjd hjdVar);
 }

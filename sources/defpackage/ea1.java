@@ -1,29 +1,34 @@
 package defpackage;
 
 import android.view.View;
-public final class ea1 implements co9 {
-    public final oo9 a;
-    public final fa1 b;
+public final class ea1 implements View.OnClickListener {
+    public final byte a;
+    public final za1 b;
 
-    public ea1(fa1 fa1Var, oo9 oo9Var) {
-        this.b = fa1Var;
-        this.a = oo9Var;
+    public ea1(za1 za1Var, byte b) {
+        this.a = b;
+        this.b = za1Var;
     }
 
     @Override
-    public final void e(int i, View view) {
-        ua1 ua1Var = this.b.f;
-        oo9 oo9Var = this.a;
-        ga1 ga1Var = (ga1) oo9Var.getAdapter();
-        na1 na1Var = (na1) ga1Var.e.get(i);
-        if (view instanceof v1b) {
-            int i2 = ua1.K;
-            ua1Var.c(na1Var, (pa1) ga1Var, oo9Var);
-            return;
-        }
-        ja1 ja1Var = ua1Var.J;
-        if (ja1Var != null) {
-            ja1Var.f(na1Var.c, na1Var.d, false);
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                Long l = (Long) view.getTag();
+                za1 za1Var = this.b;
+                ne2 i1 = za1Var.getMessagesController().i1(l.longValue(), false, null);
+                tub O0 = za1Var.getMessagesController().O0(l);
+                za1Var.P = O0;
+                if (i1 != null) {
+                    yhf.l(O0, null, false, null, za1Var.getParentActivity(), za1Var, za1Var.getAccountInstance());
+                    return;
+                }
+                za1Var.Q = l;
+                za1Var.getMessagesController().j3(0, l.longValue(), true);
+                return;
+            default:
+                za1.s0(this.b);
+                return;
         }
     }
 }

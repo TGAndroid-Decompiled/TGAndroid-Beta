@@ -1,219 +1,30 @@
 package defpackage;
+public final class e4b implements Runnable {
+    public final byte a;
+    public final jg2 b;
 
-import android.content.SharedPreferences;
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class e4b {
-    public static final String[] j = {"AUTH_KEY_UNREGISTERED", "SESSION_REVOKED", "USER_DEACTIVATED", "BAD_REQUEST", "UNAUTHORIZED", "INTERNAL"};
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public TL_account.inputSimBindDiagnosticEvent i;
-
-    public e4b(int i) {
-        this.a = i;
+    public e4b(jg2 jg2Var, byte b) {
+        this.a = b;
+        this.b = jg2Var;
     }
 
-    public static String h(TLRPC.TL_error tL_error) {
-        String str;
-        boolean z;
-        if (tL_error != null && (str = tL_error.text) != null) {
-            int i = 0;
-            if (!str.matches("FLOOD_WAIT_[0-9]{1,9}") && !str.matches("(SIM_BIND|PHONE_CODE)_[A-Z0-9_]{1,25}")) {
-                z = false;
-            } else {
-                z = true;
-            }
-            while (!z) {
-                if (i < 6) {
-                    z = j[i].equals(str);
-                    i++;
-                } else {
-                    return "other";
-                }
-            }
-            return "error:".concat(str);
-        }
-        return null;
-    }
-
-    public final void a(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
-        if (!this.g && f()) {
-            d(inputsimbinddiagnosticevent);
-            l();
-        }
-    }
-
-    public final void b() {
-        this.b.clear();
-        this.h = false;
-        this.c = true;
-        i().edit().remove("queue").remove("flush").apply();
-    }
-
-    public final void c() {
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            long j2 = currentTimeMillis - ((d4b) arrayList.get(size)).a;
-            if (j2 > 2592000000L || j2 < -2592000000L) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void d(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
-        String str;
-        e();
-        c();
-        d4b d4bVar = new d4b(System.currentTimeMillis(), inputsimbinddiagnosticevent);
-        ArrayList arrayList = this.b;
-        arrayList.add(d4bVar);
-        while (arrayList.size() > 20) {
-            arrayList.remove(0);
-        }
-        String str2 = inputsimbinddiagnosticevent.trigger;
-        if (!"foreground".equals(str2) && !"resume".equals(str2) && !"background".equals(str2)) {
-            this.h = true;
-        }
-        j();
-        StringBuilder sb = new StringBuilder("queued ");
-        sb.append(inputsimbinddiagnosticevent.trigger);
-        String str3 = "";
-        if (inputsimbinddiagnosticevent.ui_event == null) {
-            str = "";
-        } else {
-            str = "/" + inputsimbinddiagnosticevent.ui_event;
-        }
-        sb.append(str);
-        if (inputsimbinddiagnosticevent.reason != null) {
-            str3 = " reason=" + inputsimbinddiagnosticevent.reason;
-        }
-        sb.append(str3);
-        sb.append(", pending ");
-        sb.append(arrayList.size());
-        g(sb.toString());
-    }
-
-    public final void e() {
-        ArrayList arrayList = this.b;
-        if (!this.c) {
-            this.c = true;
-            this.h = i().getBoolean("flush", false);
-            SerializedData serializedData = null;
-            String string = i().getString("queue", null);
-            if (string == null) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        jg2 jg2Var = this.b;
+        switch (b) {
+            case 0:
+                jg2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
                 return;
-            }
-            try {
-                SerializedData serializedData2 = new SerializedData(Base64.decode(string, 0));
-                try {
-                    int readInt32 = serializedData2.readInt32(true);
-                    for (int i = 0; i < readInt32; i++) {
-                        long readInt64 = serializedData2.readInt64(true);
-                        TL_account.inputSimBindDiagnosticEvent TLdeserialize = TL_account.inputSimBindDiagnosticEvent.TLdeserialize(serializedData2, serializedData2.readInt32(true), true);
-                        if (TLdeserialize != null) {
-                            arrayList.add(new d4b(readInt64, TLdeserialize));
-                        }
-                    }
-                    serializedData2.cleanup();
-                } catch (Throwable th) {
-                    th = th;
-                    serializedData = serializedData2;
-                    try {
-                        mk4.g(th, true);
-                        arrayList.clear();
-                        c();
-                    } finally {
-                        if (serializedData != null) {
-                            serializedData.cleanup();
-                        }
-                    }
-                }
-            } catch (Throwable th2) {
-                th = th2;
-            }
-            c();
-        }
-    }
-
-    public final boolean f() {
-        return kq7.w1(this.a).r4.B.f;
-    }
-
-    public final void g(String str) {
-        if (a41.a) {
-            mk4.b("simbind" + this.a + " diag: " + str);
-        }
-    }
-
-    public final SharedPreferences i() {
-        return xr1.l(new StringBuilder("simbind_diag"), this.a, a.b, 0);
-    }
-
-    public final void j() {
-        ArrayList arrayList = this.b;
-        int i = 0;
-        if (arrayList.isEmpty()) {
-            this.h = false;
-            i().edit().remove("queue").remove("flush").apply();
-            return;
-        }
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(arrayList.size());
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            d4b d4bVar = (d4b) obj;
-            serializedData.writeInt64(d4bVar.a);
-            d4bVar.b.serializeToStream(serializedData);
-        }
-        i().edit().putString("queue", Base64.encodeToString(serializedData.toByteArray(), 2)).putBoolean("flush", this.h).apply();
-        serializedData.cleanup();
-    }
-
-    public final boolean k(kta ktaVar) {
-        c();
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        ?? tLMethod = new TLMethod();
-        tLMethod.events = new ArrayList<>();
-        HashSet hashSet = new HashSet();
-        for (int i = 0; i < arrayList.size() && i < 20; i++) {
-            tLMethod.events.add(((d4b) arrayList.get(i)).b);
-            hashSet.add(((d4b) arrayList.get(i)).b.event_id);
-        }
-        this.d = true;
-        g("upload " + tLMethod.events.size());
-        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, new ui8(this, hashSet, ktaVar, (byte) 18), 2);
-        return true;
-    }
-
-    public final void l() {
-        int currentTime;
-        if (!this.d && !this.g && f()) {
-            e();
-            ArrayList arrayList = this.b;
-            if (!arrayList.isEmpty() && (currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime()) >= this.f && currentTime >= this.e) {
-                if (this.h || arrayList.size() >= 20 || System.currentTimeMillis() - ((d4b) arrayList.get(0)).a >= 86400000) {
-                    k(null);
-                }
-            }
+            case 1:
+                jg2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                return;
+            case 2:
+                jg2Var.a(Boolean.FALSE, null);
+                return;
+            default:
+                nm.h3(new e4b(jg2Var, (byte) 2));
+                return;
         }
     }
 }

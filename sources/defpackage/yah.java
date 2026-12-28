@@ -1,11 +1,20 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.net.Uri;
 public abstract class yah {
-    public static boolean a() {
-        if (kq7.g1().getBoolean("asr_live_text", true) && DictationAsr.a0()) {
-            return true;
+    public static Uri a(Uri uri) {
+        if (uri.isHierarchical() && uri.getQueryParameter("CMCD") != null) {
+            Uri.Builder buildUpon = uri.buildUpon();
+            buildUpon.clearQuery();
+            for (String str : uri.getQueryParameterNames()) {
+                if (!str.equals("CMCD")) {
+                    for (String str2 : uri.getQueryParameters(str)) {
+                        buildUpon.appendQueryParameter(str, str2);
+                    }
+                }
+            }
+            return buildUpon.build();
         }
-        return false;
+        return uri;
     }
 }

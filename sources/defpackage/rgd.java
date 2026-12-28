@@ -2,27 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rgd extends TLMethod {
-    public TLRPC.InputPeer join_as;
-    public TLRPC.InputPeer peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class rgd extends TLObject {
+    public String key;
+    public String url;
 
     @Override
     public final String getName() {
-        return "phone.saveDefaultGroupCallJoinAs";
+        return "phone.groupCallStreamRtmpUrl";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.key = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1465786252);
-        this.peer.serializeToStream(outputSerializedData);
-        this.join_as.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(767505458);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeString(this.key);
     }
 }

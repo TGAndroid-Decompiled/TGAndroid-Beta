@@ -1,62 +1,17 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.FrameLayout;
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import android.content.ClipDescription;
+import android.net.Uri;
 public interface yw5 {
-    e getBackgroundFragment();
+    Uri a();
 
-    d01 getBottomSheet();
+    void b();
 
-    List getFragmentStack();
+    Uri c();
 
-    e getLastFragment();
+    Object d();
 
-    vg7 getMessageDrawableOutMediaStart();
+    void e();
 
-    vg7 getMessageDrawableOutStart();
-
-    FrameLayout getOverlayContainerView();
-
-    Activity getParentActivity();
-
-    List getPulledDialogs();
-
-    e getSafeLastFragment();
-
-    float getThemeAnimationValue();
-
-    ViewGroup getView();
-
-    Window getWindow();
-
-    void setBackgroundView(View view);
-
-    void setDelegate(uw5 uw5Var);
-
-    void setDrawerLayoutContainer(vx3 vx3Var);
-
-    void setFragmentPanTranslationOffset(int i);
-
-    void setFragmentStack(List list);
-
-    void setHighlightActionButtons(boolean z);
-
-    void setInBubbleMode(boolean z);
-
-    void setIsSheet(boolean z);
-
-    void setNavigationBarColor(int i);
-
-    void setPulledDialogs(List list);
-
-    void setRemoveActionBarExtraHeight(boolean z);
-
-    void setUseAlphaAnimations(boolean z);
-
-    void setWindow(Window window);
+    ClipDescription getDescription();
 }

@@ -1,18 +1,18 @@
 package defpackage;
-public final class v90 implements t68 {
+public final class v90 implements mz7 {
     public static final v90 a = new Object();
-    public static final cj4 b = new cj4("window", w50.o(w50.n(be9.class, new wz(1))));
-    public static final cj4 c = new cj4("logSourceMetrics", w50.o(w50.n(be9.class, new wz(2))));
-    public static final cj4 d = new cj4("globalMetrics", w50.o(w50.n(be9.class, new wz(3))));
-    public static final cj4 e = new cj4("appNamespace", w50.o(w50.n(be9.class, new wz(4))));
+    public static final kf4 b = kf4.c("processName");
+    public static final kf4 c = kf4.c("pid");
+    public static final kf4 d = kf4.c("importance");
+    public static final kf4 e = kf4.c("defaultProcess");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        qn2 qn2Var = (qn2) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, qn2Var.a);
-        u68Var.a(c, qn2Var.b);
-        u68Var.a(d, qn2Var.c);
-        u68Var.a(e, qn2Var.d);
+        yw8 yw8Var = (yw8) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, yw8Var.a);
+        nz7Var.e(c, yw8Var.b);
+        nz7Var.e(d, yw8Var.c);
+        nz7Var.d(e, yw8Var.d);
     }
 }

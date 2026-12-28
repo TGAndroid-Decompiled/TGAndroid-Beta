@@ -1,14 +1,9 @@
 package defpackage;
-public final class av7 {
-    public final String a;
-    public final String b;
-    public final long c;
-    public final long d;
+public final class av7 extends RuntimeException {
+    public Throwable a;
 
-    public av7(String str, String str2, long j, long j2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.d = j2;
+    @Override
+    public final Throwable getCause() {
+        return this.a;
     }
 }

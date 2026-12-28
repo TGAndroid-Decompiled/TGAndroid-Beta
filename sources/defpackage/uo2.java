@@ -1,207 +1,131 @@
 package defpackage;
 
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-public abstract class uo2 {
-    public static int c;
-    public static final x39 a = new x39(new uz1((byte) 18), new uz1((byte) 19));
-    public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
-    public static final Object d = new Object();
-    public static final ArrayList e = new ArrayList();
+import java.io.Serializable;
+public final class uo2 implements hz2, Serializable {
+    public final hz2 a;
+    public final fz2 b;
 
-    public static void a(Spannable spannable, int i, int i2, gf6 gf6Var) {
-        Object[] spans;
-        no2[] no2VarArr;
-        Object[] spans2;
-        so2[] so2VarArr;
-        if (i != i2) {
-            boolean z = spannable instanceof oo2;
-            if (z) {
-                int i3 = oo2.b;
-                spans = ((oo2) spannable).c(i, i2, no2.class);
-            } else {
-                spans = spannable.getSpans(i, i2, no2.class);
-            }
-            for (no2 no2Var : (no2[]) spans) {
-                d(spannable, i, i2, no2Var);
-                spannable.removeSpan(no2Var);
-            }
-            if (z) {
-                int i4 = oo2.b;
-                spans2 = ((oo2) spannable).c(i, i2, so2.class);
-            } else {
-                spans2 = spannable.getSpans(i, i2, so2.class);
-            }
-            for (so2 so2Var : (so2[]) spans2) {
-                d(spannable, i, i2, so2Var);
-                spannable.removeSpan(so2Var);
-            }
-            if (gf6Var != null) {
-                int[] b2 = gf6Var.b();
-                for (int i5 = 0; i5 < b2.length; i5 += 3) {
-                    int i6 = b2[i5] + i;
-                    int i7 = b2[i5 + 1] + i;
-                    int i8 = b2[i5 + 2];
-                    if (i6 >= i && i7 <= i2 && i6 < i7) {
-                        int i9 = i8 & 255;
-                        if (i9 != 0) {
-                            spannable.setSpan(new no2(i9), i6, i7, 33);
-                        }
-                        if ((i8 & 768) != 0) {
-                            spannable.setSpan(new so2(i8), i6, i7, 33);
-                        }
-                    }
-                }
-            }
-        }
+    public uo2(fz2 fz2Var, hz2 hz2Var) {
+        hz2Var.getClass();
+        this.a = hz2Var;
+        this.b = fz2Var;
     }
 
-    public static SpannableString b(CharSequence charSequence, String str) {
+    public final boolean equals(Object obj) {
         boolean z;
-        if (charSequence == null) {
-            charSequence = "";
-        }
-        String b2 = x39.b(str);
-        if (!b2.isEmpty() && charSequence.length() != 0) {
-            String charSequence2 = charSequence.toString();
-            mo2 mo2Var = new mo2(b2, charSequence2);
-            if (!(charSequence instanceof Spanned) && charSequence2.length() <= 65536) {
-                z = true;
-            } else {
-                z = false;
-            }
-            LinkedHashMap linkedHashMap = b;
-            synchronized (linkedHashMap) {
-                if (z) {
-                    SpannableString spannableString = (SpannableString) linkedHashMap.get(mo2Var);
-                    if (spannableString != null) {
-                        return spannableString;
-                    }
-                }
-                oo2 oo2Var = new oo2(charSequence);
-                if (z) {
-                    linkedHashMap.put(mo2Var, oo2Var);
-                    c += charSequence2.length();
-                    while (true) {
-                        LinkedHashMap linkedHashMap2 = b;
-                        if (linkedHashMap2.size() <= 8 && c <= 65536) {
-                            break;
-                        }
-                        Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
-                        c -= ((mo2) entry.getKey()).b.length();
-                        linkedHashMap2.remove(entry.getKey());
-                    }
-                }
-                c(oo2Var, 0, oo2Var.length(), b2);
-                return oo2Var;
-            }
-        }
-        return new SpannableString(charSequence);
-    }
-
-    public static void c(Spannable spannable, final int i, final int i2, String str) {
-        to2 to2Var;
-        w39 w39Var;
-        if (spannable == null) {
-            return;
-        }
-        if (i >= 0 && i2 >= i && i2 <= spannable.length()) {
-            final qo2 qo2Var = new qo2(spannable.subSequence(i, i2).toString());
-            final long j = (i << 32) | (i2 & 4294967295L);
-            synchronized (d) {
-                ArrayList arrayList = e;
-                Iterator it = arrayList.iterator();
+        if (this != obj) {
+            if (obj instanceof uo2) {
+                uo2 uo2Var = (uo2) obj;
+                int i = 2;
+                uo2 uo2Var2 = uo2Var;
+                int i2 = 2;
                 while (true) {
-                    if (it.hasNext()) {
-                        to2Var = (to2) it.next();
-                        Spannable spannable2 = (Spannable) to2Var.a.get();
-                        if (spannable2 == null) {
-                            it.remove();
-                        } else if (spannable2 == spannable) {
-                            break;
-                        }
+                    hz2 hz2Var = uo2Var2.a;
+                    if (hz2Var instanceof uo2) {
+                        uo2Var2 = (uo2) hz2Var;
                     } else {
-                        to2Var = new to2(spannable);
-                        arrayList.add(to2Var);
+                        uo2Var2 = null;
+                    }
+                    if (uo2Var2 == null) {
                         break;
                     }
+                    i2++;
                 }
-                qo2 qo2Var2 = (qo2) to2Var.b.put(Long.valueOf(j), qo2Var);
-                if (qo2Var2 != null && (w39Var = qo2Var2.b) != null) {
-                    w39Var.a = null;
+                uo2 uo2Var3 = this;
+                while (true) {
+                    hz2 hz2Var2 = uo2Var3.a;
+                    if (hz2Var2 instanceof uo2) {
+                        uo2Var3 = (uo2) hz2Var2;
+                    } else {
+                        uo2Var3 = null;
+                    }
+                    if (uo2Var3 == null) {
+                        break;
+                    }
+                    i++;
                 }
-            }
-            final to2 to2Var2 = to2Var;
-            w39 e2 = a.e(qo2Var.a, str, new u39() {
-                @Override
-                public final void i(us4 us4Var) {
-                    boolean z;
-                    to2 to2Var3 = to2.this;
-                    long j2 = j;
-                    qo2 qo2Var3 = qo2Var;
-                    int i3 = i;
-                    int i4 = i2;
-                    synchronized (uo2.d) {
-                        Spannable spannable3 = (Spannable) to2Var3.a.get();
-                        if (spannable3 != null && to2Var3.b.get(Long.valueOf(j2)) == qo2Var3) {
-                            if ((spannable3 instanceof oo2) && !((oo2) spannable3).a) {
-                                uo2.a(spannable3, i3, i4, (gf6) us4Var.b);
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            an.h3(new x27(to2Var3, j2, qo2Var3, i3, i4, z, us4Var));
+                if (i2 == i) {
+                    while (true) {
+                        fz2 fz2Var = this.b;
+                        if (!uy5.a(uo2Var.get(fz2Var.getKey()), fz2Var)) {
+                            z = false;
+                            break;
+                        }
+                        hz2 hz2Var3 = this.a;
+                        if (hz2Var3 instanceof uo2) {
+                            this = (uo2) hz2Var3;
+                        } else {
+                            hz2Var3.getClass();
+                            fz2 fz2Var2 = (fz2) hz2Var3;
+                            z = uy5.a(uo2Var.get(fz2Var2.getKey()), fz2Var2);
+                            break;
                         }
                     }
-                }
-            });
-            synchronized (d) {
-                if (to2Var2.b.get(Long.valueOf(j)) == qo2Var) {
-                    qo2Var.b = e2;
-                } else {
-                    e2.a = null;
+                    if (z) {
+                        return true;
+                    }
                 }
             }
-            return;
+            return false;
         }
-        throw new IndexOutOfBoundsException();
+        return true;
     }
 
-    public static void d(Spannable spannable, int i, int i2, CharacterStyle characterStyle) {
-        int spanStart;
-        int spanEnd;
-        Object so2Var;
-        Object so2Var2;
-        if (spannable instanceof oo2) {
-            oo2 oo2Var = (oo2) spannable;
-            int i3 = oo2.b;
-            spanStart = oo2Var.b(characterStyle);
-            spanEnd = oo2Var.a(characterStyle);
-        } else {
-            spanStart = spannable.getSpanStart(characterStyle);
-            spanEnd = spannable.getSpanEnd(characterStyle);
-        }
-        if (spanStart >= 0 && spanStart < i) {
-            if (characterStyle instanceof no2) {
-                so2Var2 = new no2(((no2) characterStyle).a);
-            } else {
-                so2Var2 = new so2(((so2) characterStyle).b);
+    @Override
+    public final Object fold(Object obj, kx4 kx4Var) {
+        return kx4Var.invoke(this.a.fold(obj, kx4Var), this.b);
+    }
+
+    @Override
+    public final fz2 get(gz2 gz2Var) {
+        gz2Var.getClass();
+        while (true) {
+            fz2 fz2Var = this.b.get(gz2Var);
+            if (fz2Var != null) {
+                return fz2Var;
             }
-            spannable.setSpan(so2Var2, spanStart, Math.min(i, spanEnd), 33);
-        }
-        if (spanEnd > i2) {
-            if (characterStyle instanceof no2) {
-                so2Var = new no2(((no2) characterStyle).a);
+            hz2 hz2Var = this.a;
+            if (hz2Var instanceof uo2) {
+                this = (uo2) hz2Var;
             } else {
-                so2Var = new so2(((so2) characterStyle).b);
+                return hz2Var.get(gz2Var);
             }
-            spannable.setSpan(so2Var, Math.max(i2, spanStart), spanEnd, 33);
         }
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + this.a.hashCode();
+    }
+
+    @Override
+    public final hz2 minusKey(gz2 gz2Var) {
+        gz2Var.getClass();
+        fz2 fz2Var = this.b;
+        fz2 fz2Var2 = fz2Var.get(gz2Var);
+        hz2 hz2Var = this.a;
+        if (fz2Var2 != null) {
+            return hz2Var;
+        }
+        hz2 minusKey = hz2Var.minusKey(gz2Var);
+        if (minusKey == hz2Var) {
+            return this;
+        }
+        if (minusKey == z54.a) {
+            return fz2Var;
+        }
+        return new uo2(fz2Var, minusKey);
+    }
+
+    @Override
+    public final hz2 plus(hz2 hz2Var) {
+        hz2Var.getClass();
+        if (hz2Var == z54.a) {
+            return this;
+        }
+        return (hz2) hz2Var.fold(this, new to2((byte) 1));
+    }
+
+    public final String toString() {
+        return "[" + ((String) fold("", new to2((byte) 0))) + ']';
     }
 }

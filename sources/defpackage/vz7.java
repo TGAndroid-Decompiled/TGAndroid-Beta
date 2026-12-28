@@ -1,28 +1,33 @@
 package defpackage;
 
-import android.view.View;
-public final class vz7 implements sn9, s78 {
-    public final y08 a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
+public final class vz7 extends c4 {
+    public static final Parcelable.Creator<vz7> CREATOR = new xhi((byte) 3);
+    public final int a;
+    public final String b;
+    public final CommonWalletObject c;
 
-    public vz7(y08 y08Var) {
-        this.a = y08Var;
+    public vz7(int i, String str, String str2, CommonWalletObject commonWalletObject) {
+        this.a = i;
+        this.b = str2;
+        if (i < 3) {
+            CommonWalletObject commonWalletObject2 = new CommonWalletObject();
+            commonWalletObject2.a = str;
+            this.c = commonWalletObject2;
+            return;
+        }
+        this.c = commonWalletObject;
     }
 
     @Override
-    public final w9f D1(View view, w9f w9fVar) {
-        t26 J0 = an.J0(w9fVar, false);
-        int i = J0.d;
-        y08 y08Var = this.a;
-        y08Var.K = i;
-        y08Var.T = w9fVar.a.f(8).d;
-        view.setPadding(J0.a, view.getPaddingTop(), J0.c, 0);
-        y08Var.h2(false);
-        view.post(new yz7(y08Var, (byte) 2));
-        return w9f.b;
-    }
-
-    @Override
-    public final void f() {
-        this.a.m2();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        wwh.l(parcel, 3, this.b);
+        wwh.k(parcel, 4, this.c, i);
+        wwh.s(parcel, r);
     }
 }

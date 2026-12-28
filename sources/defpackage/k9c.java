@@ -2,26 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class k9c extends TLObject {
-    public int max_date;
-    public int min_date;
+public final class k9c extends i9c {
+    public long id;
 
     @Override
     public final String getName() {
-        return "statsDateRangeDays";
+        return "inputWallPaperNoFile";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.min_date = inputSerializedData.readInt32(z);
-        this.max_date = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1237848657);
-        outputSerializedData.writeInt32(this.min_date);
-        outputSerializedData.writeInt32(this.max_date);
+        outputSerializedData.writeInt32(-1770371538);
+        outputSerializedData.writeInt64(this.id);
     }
 }

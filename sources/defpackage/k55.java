@@ -1,16 +1,6 @@
 package defpackage;
+public interface k55 {
+    void i1(m55 m55Var, long j);
 
-import android.graphics.Canvas;
-import android.graphics.RenderNode;
-public final class k55 {
-    public final RenderNode a = tx1.o();
-
-    public final Canvas a(int i, int i2) {
-        this.a.setPosition(0, 0, i, i2);
-        return this.a.beginRecording(i, i2);
-    }
-
-    public final void b() {
-        this.a.endRecording();
-    }
+    void s();
 }

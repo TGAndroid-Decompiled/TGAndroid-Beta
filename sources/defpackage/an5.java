@@ -1,118 +1,85 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import java.security.SecureRandom;
+import android.content.SharedPreferences;
 import org.telegram.messenger.Utilities;
 public final class an5 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+    public static final an5 d;
+    public static final an5 e;
+    public static final an5 f;
+    public static final an5 h;
+    public static final an5 n;
+    public static final an5 r;
+    public static final an5 s;
+    public static final an5 w;
+    public static final an5 x;
+    public static final an5[] y;
+    public final String a;
+    public final byte b;
+    public final float c;
 
-    public an5(int i) {
-        this.i = i;
+    static {
+        an5 an5Var = new an5("RoundHint2", 0, "needShowRoundHint2", 3, 0.2f);
+        d = an5Var;
+        an5 an5Var2 = new an5("RoundHintChannel2", 1, "needShowRoundHintChannel2", 3, 0.2f);
+        e = an5Var2;
+        an5 an5Var3 = new an5("ChannelSuggestHint", 2, "channelsuggesthint", 3, 0.2f);
+        f = an5Var3;
+        an5 an5Var4 = new an5("ChannelGiftHint", 3, "channelgifthint", 3, 0.2f);
+        h = an5Var4;
+        an5 an5Var5 = new an5("GroupEmojiPackHintShown", 4, "groupEmojiPackShownHint", 1, 1.0f);
+        n = an5Var5;
+        an5 an5Var6 = new an5("AccountSwitchHint", 5, "accountswitchhint", 3, 1.0f);
+        r = an5Var6;
+        an5 an5Var7 = new an5("GiftMessageHint", 6, "giftMessaheHint", 3, 1.0f);
+        s = an5Var7;
+        an5 an5Var8 = new an5("PlaybackSpeedHint", 7, "playbackspeedhint", 3, 0.2f);
+        w = an5Var8;
+        an5 an5Var9 = new an5();
+        x = an5Var9;
+        y = new an5[]{an5Var, an5Var2, an5Var3, an5Var4, an5Var5, an5Var6, an5Var7, an5Var8, an5Var9};
     }
 
-    public final void a(float f) {
-        float f2;
-        int i = this.i;
-        if (i == 0) {
-            int i2 = this.j;
-            int i3 = ord.Ch;
-            if (i2 != ord.v0(null, i3, false) || this.k != ord.v0(null, ord.Dh, false)) {
-                int v0 = ord.v0(null, i3, false);
-                this.j = v0;
-                int v02 = ord.v0(null, ord.Dh, false);
-                this.k = v02;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v0, v02}, (float[]) null, Shader.TileMode.CLAMP);
-            }
-        } else if (i == 1) {
-            int i4 = this.j;
-            int i5 = ord.Eh;
-            if (i4 != ord.v0(null, i5, false) || this.k != ord.v0(null, ord.Fh, false)) {
-                int v03 = ord.v0(null, i5, false);
-                this.j = v03;
-                int v04 = ord.v0(null, ord.Fh, false);
-                this.k = v04;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v03, v04}, (float[]) null, Shader.TileMode.CLAMP);
-            }
-        } else if (i == 3) {
-            int i6 = this.j;
-            int i7 = ord.Rh;
-            if (i6 != ord.v0(null, i7, false) || this.k != ord.v0(null, ord.Sh, false) || this.l != ord.v0(null, ord.Th, false)) {
-                int v05 = ord.v0(null, ord.Sh, false);
-                this.k = v05;
-                int v06 = ord.v0(null, ord.Th, false);
-                this.l = v06;
-                int v07 = ord.v0(null, i7, false);
-                this.j = v07;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v05, v06, v07}, (float[]) null, Shader.TileMode.CLAMP);
-            }
-        } else {
-            return;
-        }
-        int M = an.M(130.0f);
-        float f3 = this.e;
-        if (f3 == 0.0f || this.f >= f3) {
-            this.e = Utilities.b.nextInt(700) + 500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                b();
-            }
-            this.c = this.a;
-            this.d = this.b;
-            b();
-        }
-        float i8 = sw2.i(0.32f, f, 16.0f, this.f);
-        this.f = i8;
-        float f4 = this.e;
-        if (i8 > f4) {
-            this.f = f4;
-            i8 = f4;
-        }
-        float interpolation = d93.g.getInterpolation(i8 / f4);
-        float f5 = M;
-        float f6 = this.c;
-        float f7 = ((((this.a - f6) * interpolation) + f6) * f5) - 200.0f;
-        float f8 = this.d;
-        float f9 = ((((this.b - f8) * interpolation) + f8) * f5) - 200.0f;
-        if (i == 3) {
-            f2 = 2.0f;
-        } else {
-            f2 = 1.5f;
-        }
-        float f10 = (f5 / 400.0f) * f2;
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f7, f9);
-        matrix.postScale(f10, f10, f7 + 200.0f, f9 + 200.0f);
-        this.g.setLocalMatrix(matrix);
+    public an5() {
+        this.a = "hints_controller_" + this;
+        this.b = (byte) 3;
+        this.c = 1.0f;
+    }
+
+    public static an5 valueOf(String str) {
+        return (an5) Enum.valueOf(an5.class, str);
+    }
+
+    public static an5[] values() {
+        return (an5[]) y.clone();
+    }
+
+    public final void a() {
+        gj7.g1().edit().putInt(this.a, this.b).apply();
     }
 
     public final void b() {
-        int i = this.i;
-        if (i == 0) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = qz6.c(secureRandom.nextInt(100), 0.1f, 100.0f, 0.2f);
-            this.b = qz6.c(secureRandom.nextInt(100), 0.1f, 100.0f, 0.7f);
-        } else if (i == 3) {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = qz6.c(secureRandom2.nextInt(100), 0.1f, 100.0f, 0.6f);
-            this.b = (secureRandom2.nextInt(100) * 0.1f) / 100.0f;
-        } else {
-            SecureRandom secureRandom3 = Utilities.b;
-            this.a = w50.B(secureRandom3.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom3.nextInt(100) / 100.0f;
+        SharedPreferences g1 = gj7.g1();
+        String str = this.a;
+        gj7.g1().edit().putInt(str, g1.getInt(str, 0) + 1).apply();
+    }
+
+    public final boolean c() {
+        if (gj7.g1().getInt(this.a, 0) < this.b) {
+            float f2 = this.c;
+            if (f2 < 1.0f) {
+                if (f2 > 0.0f && Utilities.c.nextFloat() < f2) {
+                    return true;
+                }
+            } else {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public an5(String str, int i, String str2, int i2, float f2) {
+        this.a = str2;
+        this.b = i2;
+        this.c = f2;
     }
 }

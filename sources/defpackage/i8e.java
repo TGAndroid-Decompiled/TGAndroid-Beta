@@ -1,13 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class i8e extends x8b {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class i8e extends TLMethod {
+    public h4c call;
+    public vxb params;
+
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        b9b.a(canvas, getLayout());
-        canvas.restore();
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "phone.joinGroupCallPresentation";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-873829436);
+        this.call.serializeToStream(outputSerializedData);
+        this.params.serializeToStream(outputSerializedData);
     }
 }

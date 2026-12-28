@@ -1,25 +1,42 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class t92 implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class t92 extends AnimatorListenerAdapter {
     public final byte a;
-    public final oa2 b;
+    public final u92 b;
 
-    public t92(oa2 oa2Var, byte b) {
+    public t92(u92 u92Var, byte b) {
         this.a = b;
-        this.b = oa2Var;
+        this.b = u92Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        oa2 oa2Var = this.b;
-        switch (b) {
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
             case 0:
-                oa2Var.T.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                this.b.U = null;
                 return;
             default:
-                oa2Var.T.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                super.onAnimationCancel(animator);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        u92 u92Var = this.b;
+        switch (b) {
+            case 0:
+                if (u92Var.U == animator) {
+                    u92Var.getSubtitleTextView().setVisibility(4);
+                    u92Var.U = null;
+                    return;
+                }
+                return;
+            default:
+                u92Var.U = null;
                 return;
         }
     }

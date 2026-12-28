@@ -1,73 +1,390 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.ActionBar.e;
-public final class sb2 extends vg0 {
-    public final rb2 K;
-    public final e L;
-    public final boolean M;
-    public final krd N;
-    public final wb2 O;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public class sb2 extends LinearLayout implements tie {
+    public static final int M = 0;
+    public boolean H;
+    public boolean I;
+    public AnimatorSet J;
+    public boolean K;
+    public boolean L;
+    public TLRPC.Document a;
+    public final TextView b;
+    public final TextView c;
+    public rb2 d;
+    public final int e;
+    public final FrameLayout f;
+    public cg0 h;
+    public cg0 n;
+    public final wie r;
+    public boolean s;
+    public sa9 w;
+    public TextView x;
+    public pb2 y;
 
-    public sb2(wb2 wb2Var, Context context, e eVar, boolean z, krd krdVar) {
+    public sb2(Context context, int i, TLRPC.Document document, wie wieVar) {
         super(context);
-        this.O = wb2Var;
-        this.L = eVar;
-        this.M = z;
-        this.N = krdVar;
-        this.K = new rb2(this);
+        setOrientation(1);
+        this.e = i;
+        this.r = wieVar;
+        setPadding(0, nm.M(8.0f), 0, 0);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(nm.o());
+        textView.setTextAlignment(4);
+        textView.setGravity(17);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTextAlignment(4);
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.f = frameLayout;
+        cg0 cg0Var = new cg0(context);
+        this.h = cg0Var;
+        cg0Var.getImageReceiver().V0 = true;
+        frameLayout.addView(this.h, nqh.c(112.0f, 112));
+        cxh.a(this.h);
+        cg0 cg0Var2 = new cg0(context);
+        this.n = cg0Var2;
+        cg0Var2.getImageReceiver().V0 = true;
+        frameLayout.addView(this.n, nqh.c(112.0f, 112));
+        this.n.setVisibility(8);
+        this.n.setAlpha(0.0f);
+        cxh.a(this.n);
+        e();
+        updateColors();
+        String M0 = ki6.M0(2131747762, null);
+        String M02 = ki6.M0(2131747760, null);
+        textView.setText(M0);
+        textView2.setText(M02);
+        textView2.setMaxWidth(ym5.a(textView2.getText(), textView2.getPaint()));
+        this.h.setContentDescription(textView2.getText());
+        this.a = document;
+        if (document == null) {
+            sy6 e0 = sy6.e0(i);
+            TLRPC.Document document2 = e0.C0;
+            e0.q1();
+            this.a = document2;
+        }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        long j;
-        wb2 wb2Var = this.O;
-        if (wb2Var.b && this.e == null) {
-            rb2 rb2Var = this.K;
-            rb2Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            rb2Var.a = true;
-            rb2Var.v = true;
-            rb2Var.J = this.N;
-            Integer num = wb2Var.c;
-            if (num != null) {
-                rb2Var.z = num.intValue();
-            }
-            rx1 rx1Var = wb2Var.K;
-            if (rx1Var != null) {
-                j = rx1Var.a();
+    public static String a(TLRPC.Document document) {
+        float min;
+        float f;
+        int i;
+        if (nm.S1()) {
+            min = nm.S0();
+            f = 0.4f;
+        } else {
+            Point point = nm.q;
+            min = Math.min(point.x, point.y);
+            f = 0.5f;
+        }
+        float f2 = min * f;
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            if (i3 < document.attributes.size()) {
+                TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i3);
+                if (documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) {
+                    i2 = documentAttribute.w;
+                    i = documentAttribute.h;
+                    break;
+                }
+                i3++;
             } else {
-                e eVar = this.L;
-                if (eVar instanceof u3e) {
-                    j = -((u3e) eVar).a;
+                i = 0;
+                break;
+            }
+        }
+        if (xa7.V2(document, true) && i2 == 0 && i == 0) {
+            i2 = 512;
+            i = 512;
+        }
+        if (i2 == 0) {
+            i = (int) f2;
+            i2 = nm.M(100.0f) + i;
+        }
+        int i4 = (int) ((f2 / i2) * i);
+        int i5 = (int) f2;
+        float f3 = i4;
+        if (f3 > f2) {
+            i5 = (int) ((f2 / f3) * i5);
+            i4 = i5;
+        }
+        float f4 = i5;
+        float f5 = nm.p;
+        Locale locale = Locale.US;
+        return rh4.o((int) (f4 / f5), (int) (i4 / f5), "_");
+    }
+
+    public final void b(boolean z, boolean z2, SpannableStringBuilder spannableStringBuilder, String str, View.OnClickListener onClickListener) {
+        if (this.H == z) {
+            return;
+        }
+        this.H = z;
+        this.I = z2;
+        if (z) {
+            if (this.w == null) {
+                ?? imageView = new ImageView(getContext());
+                this.w = imageView;
+                imageView.setScaleType(ImageView.ScaleType.CENTER);
+                this.w.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                this.w.setBackground(aje.I(nm.M(78.0f), 469762048));
+                sa9 sa9Var = this.w;
+                if (z2) {
+                    sa9Var.setImageResource(2131231103);
                 } else {
-                    j = 0;
+                    sa9Var.f(2131624096, 80, 80, null);
+                    this.w.setOnClickListener(new o81(this, (byte) 15));
                 }
             }
-            dqb.h(j, canvas, this.a, rb2Var);
-            return;
+            this.w.d();
+            if (this.x == null) {
+                TextView textView = new TextView(getContext());
+                this.x = textView;
+                textView.setTextAlignment(4);
+                this.x.setGravity(17);
+                this.x.setTextSize(1, 13.0f);
+            }
+            this.x.setText(spannableStringBuilder);
+            TextView textView2 = this.x;
+            textView2.setMaxWidth(ym5.a(textView2.getText(), this.x.getPaint()));
+            TextView textView3 = this.x;
+            int i = aje.Tc;
+            wie wieVar = this.r;
+            cke.X(textView3, i, wieVar);
+            this.x.setLineSpacing(nm.M(2.0f), 1.0f);
+            if (this.y == null) {
+                pb2 pb2Var = new pb2(getContext());
+                this.y = pb2Var;
+                pb2Var.setTextAlignment(4);
+                this.y.setGravity(17);
+                this.y.setTypeface(nm.o());
+                this.y.setTextSize(1, 14.0f);
+                this.y.setPadding(nm.M(13.0f), nm.M(5.0f), nm.M(13.0f), nm.M(8.0f));
+                pb2 pb2Var2 = this.y;
+                int M2 = nm.M(15.0f);
+                pb2Var2.setBackground(aje.h0(M2, M2, M2, M2, 503316480, 855638016, 855638016));
+                cxh.a(this.y);
+            }
+            this.y.setText(str);
+            cke.X(this.y, i, wieVar);
+            this.y.setOnClickListener(onClickListener);
         }
-        super.onDraw(canvas);
+        e();
+    }
+
+    public final void c(CharSequence charSequence, CharSequence charSequence2) {
+        String trim;
+        String trim2;
+        int i;
+        this.L = true;
+        if (charSequence == null) {
+            trim = null;
+        } else {
+            trim = charSequence.toString().trim();
+        }
+        if (TextUtils.isEmpty(trim)) {
+            charSequence = ki6.M0(2131747762, null);
+        }
+        this.b.setText(charSequence);
+        if (charSequence2 == null) {
+            trim2 = null;
+        } else {
+            trim2 = charSequence2.toString().trim();
+        }
+        if (TextUtils.isEmpty(trim2)) {
+            charSequence2 = ki6.M0(2131747760, null);
+        }
+        TextView textView = this.c;
+        textView.setText(charSequence2);
+        if (textView.getText().length() > 60) {
+            i = Math.min((int) (nm.q.x * 0.5f), ym5.a(textView.getText(), textView.getPaint()));
+        } else {
+            i = (int) (nm.q.x * 0.5f);
+        }
+        textView.setMaxWidth(i);
+    }
+
+    public final void d() {
+        AnimatorSet animatorSet = this.J;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.n.setVisibility(0);
+        this.h.setVisibility(0);
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.J = animatorSet2;
+        animatorSet2.setDuration(420L);
+        this.J.setInterpolator(h63.h);
+        this.J.addListener(new y7(this));
+        AnimatorSet animatorSet3 = this.J;
+        Property property = View.ALPHA;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this.n, property, 0.0f, 1.0f);
+        Property property2 = View.SCALE_X;
+        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this.n, property2, 0.7f, 1.0f);
+        Property property3 = View.SCALE_Y;
+        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(this.n, property3, 0.7f, 1.0f);
+        cg0 cg0Var = this.n;
+        float[] fArr = {-nm.M(24.0f), 0.0f};
+        Property property4 = View.TRANSLATION_Y;
+        animatorSet3.playTogether(ofFloat, ofFloat2, ofFloat3, ObjectAnimator.ofFloat(cg0Var, property4, fArr), ObjectAnimator.ofFloat(this.h, property, 1.0f, 0.0f), ObjectAnimator.ofFloat(this.h, property2, 1.0f, 0.7f), ObjectAnimator.ofFloat(this.h, property3, 1.0f, 0.7f), ObjectAnimator.ofFloat(this.h, property4, 0.0f, nm.M(24.0f)));
+        this.J.start();
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.M && getImageReceiver().D()) {
-            accessibilityNodeInfo.setText(qo6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qo6.M0(2131747382, null)));
+    public final void dispatchDraw(Canvas canvas) {
+        if (!this.s) {
+            this.s = true;
+            setSticker(this.a);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    public final void e() {
+        int i;
+        removeAllViews();
+        if (this.H) {
+            addView(this.w, nqh.t(78, 78, 49, 20, 9, 20, 9));
+            boolean T3 = gj7.w1(this.e).T3();
+            TextView textView = this.x;
+            if (T3) {
+                i = 13;
+            } else {
+                i = 9;
+            }
+            addView(textView, nqh.t(-2, -2, 49, 20, 0, 20, i));
+            if (!T3) {
+                pb2 pb2Var = this.y;
+                if ((pb2Var != null && !TextUtils.isEmpty(pb2Var.getText())) || !this.I) {
+                    addView(this.y, nqh.t(-2, 30, 49, 20, 2, 20, 13));
+                    return;
+                }
+                return;
+            }
             return;
         }
-        accessibilityNodeInfo.setVisibleToUser(false);
+        addView(this.b, nqh.t(-2, -2, 1, 20, 6, 20, 6));
+        addView(this.c, nqh.t(-2, -2, 1, 20, 6, 20, 6));
+        addView(this.f, nqh.t(112, 112, 1, 16, 10, 16, 16));
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.O.b && this.K.a(this, motionEvent)) {
-            return true;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.a == null) {
+            sy6 e0 = sy6.e0(this.e);
+            TLRPC.Document document = e0.C0;
+            e0.q1();
+            this.a = document;
+            if (this.s) {
+                setSticker(document);
+            }
         }
-        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        this.K = true;
+        boolean z = this.L;
+        TextView textView = this.c;
+        if (!z) {
+            textView.setVisibility(0);
+        }
+        this.h.setVisibility(0);
+        super.onMeasure(i, i2);
+        if (getMeasuredHeight() > View.MeasureSpec.getSize(i2) && !this.L) {
+            textView.setVisibility(8);
+            this.h.setVisibility(8);
+        } else {
+            if (!this.L) {
+                textView.setVisibility(0);
+            }
+            this.h.setVisibility(0);
+        }
+        this.K = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.K) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    public void setListener(rb2 rb2Var) {
+        this.d = rb2Var;
+    }
+
+    public void setSticker(TLRPC.Document document) {
+        TLRPC.Document document2;
+        if (document == null) {
+            return;
+        }
+        this.s = true;
+        this.n.c();
+        lob f = at3.f(document, aje.Wc, 1.0f, null);
+        if (f != null) {
+            this.h.q(yt5.b(document), a(document), f, document);
+            document2 = document;
+        } else {
+            document2 = document;
+            this.h.i(yt5.b(document), a(document), yt5.c(og4.y(document.thumbs, 90, false, null, false), document), null, 0, document2);
+        }
+        this.h.setOnClickListener(new gd1(this, document2, (byte) 17));
+    }
+
+    @Override
+    public final void updateColors() {
+        wie wieVar = this.r;
+        TextView textView = this.b;
+        if (textView != null) {
+            textView.setTextColor(aje.u0(aje.Tc, wieVar));
+        }
+        TextView textView2 = this.c;
+        if (textView2 != null) {
+            textView2.setTextColor(aje.u0(aje.Tc, wieVar));
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void setSticker(String str) {
+        if (str == null) {
+            return;
+        }
+        this.s = true;
+        this.n.c();
+        this.h.i(yt5.g(str), "256_256", null, null, 0, null);
     }
 }

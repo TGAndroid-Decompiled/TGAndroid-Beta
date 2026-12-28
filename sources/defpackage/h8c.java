@@ -1,6 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public abstract class h8c extends TLObject {
-    public static final int a = 0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class h8c extends x7c {
+    @Override
+    public final String getName() {
+        return "inputStickerSetShortName";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.short_name = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2044933984);
+        outputSerializedData.writeString(this.short_name);
+    }
 }

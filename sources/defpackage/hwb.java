@@ -1,20 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class hwb extends oq6 {
-    public final iwb V;
-
-    public hwb(iwb iwbVar, Context context, float f) {
-        super(context, f);
-        this.V = iwbVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class hwb extends dwb {
+    @Override
+    public final String getName() {
+        return "chatInvitePeek";
     }
 
     @Override
-    public final void invalidate() {
-        View view = this.V.c;
-        if (view != null) {
-            view.invalidate();
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat = tub.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.expires = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1634294960);
+        this.chat.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

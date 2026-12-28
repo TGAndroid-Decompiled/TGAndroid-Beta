@@ -1,309 +1,338 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Path;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class leb {
-    public long a;
-    public final int b;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public int l;
-    public int m;
-    public float n;
-    public long o;
-    public float p;
-    public float q;
-    public float r;
-    public final meb t;
-    public float c = 1.0f;
-    public boolean s = true;
+import java.util.Collections;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
+public final class leb implements mkb {
+    public final kf9 a;
+    public final yz8 b;
+    public final int[] c;
+    public final boolean d;
+    public keb e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public int s;
 
-    public leb(meb mebVar) {
-        this.t = mebVar;
-        int i = mebVar.S;
-        mebVar.S = i + 1;
-        this.b = i;
+    public leb(kf9 kf9Var, boolean z) {
+        this.c = new int[2];
+        this.a = kf9Var;
+        this.d = z;
+        this.b = null;
     }
 
-    public final void a(Canvas canvas, long j, float f) {
-        float f2;
-        float f3;
-        float f4;
-        Paint paint;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        meb mebVar = this.t;
-        boolean z = mebVar.G;
-        RectF rectF = mebVar.c;
-        float f9 = mebVar.A;
-        if (z) {
-            int[] iArr = mebVar.E;
-            int i = this.l;
-            int i2 = iArr[i];
-            float[] fArr = mebVar.D[i];
-            int i3 = i2 << 1;
-            this.h = fArr[i3];
-            this.i = fArr[i3 + 1];
-            iArr[i] = i2 + 1;
-        } else {
-            this.h = this.d;
-            this.i = this.e;
+    public static leb a(kf9 kf9Var) {
+        return new leb(kf9Var, false);
+    }
+
+    public final void b(nkb nkbVar) {
+        View view = nkbVar.g;
+        if (view == null) {
+            return;
         }
-        if (!rectF.isEmpty() && rectF.contains(this.h, this.i)) {
-            f5 = f9;
-            f3 = 1000.0f;
+        if (view instanceof jeb) {
+            int[] iArr = this.c;
+            ((jeb) view).b(iArr);
+            nkbVar.h = iArr[0];
+            nkbVar.i = iArr[1] - this.s;
+        } else if (view instanceof sn0) {
+            nkbVar.h = ((sn0) view).i3;
+            nkbVar.i = (view.getMeasuredHeight() - nkbVar.g.getPaddingBottom()) - this.s;
         } else {
-            canvas.save();
-            canvas.translate(this.h, this.i);
-            float f10 = this.n;
-            if (f10 != 0.0f) {
-                f3 = 1000.0f;
-                f2 = 2.0f;
-                canvas.rotate(f10, mebVar.d[this.l].getWidth() / 2.0f, mebVar.d[this.l].getHeight() / 2.0f);
-            } else {
-                f2 = 2.0f;
-                f3 = 1000.0f;
-            }
-            long j2 = this.a - j;
-            if (j2 < 200) {
-                f4 = Utilities.i(1.0f - (((float) j2) / 150.0f), 1.0f, 0.0f);
-            } else {
-                f4 = 0.0f;
-            }
-            float f11 = this.q;
-            if (f11 < 1.0f || b25.a != 1.0f) {
-                float interpolation = an.H.getInterpolation(f11) * b25.a;
-                canvas.scale(interpolation, interpolation, 0.0f, 0.0f);
-            }
-            if (mebVar.f[this.l]) {
-                float min = (Math.min(mebVar.o, 3.5f) * (f9 / f3)) + this.r;
-                this.r = min;
-                canvas.scale((float) Math.cos(min * 3.141592653589793d), 1.0f, 0.0f, 0.0f);
-            }
-            rhe rheVar = mebVar.l;
-            if (rheVar != null) {
-                paint = (Paint) rheVar.a(Integer.valueOf(this.b));
-            } else {
-                paint = mebVar.i;
-            }
-            if (mebVar.M) {
-                f5 = f9;
-                long j3 = this.o;
-                float i4 = 1.0f - Utilities.i(((float) (j - j3)) / ((float) Math.max(1L, this.a - j3)), 1.0f, 0.0f);
-                f6 = ayb.A((float) Math.sin((((float) j) * 0.011f) + this.p), 0.28f, 0.72f, ayb.B(i4, f2, 3.0f, i4 * i4));
-                f4 = 0.0f;
-            } else {
-                f5 = f9;
-                f6 = 1.0f;
-            }
-            float f12 = 1.0f - f4;
-            paint.setAlpha((int) ayb.C(this.m, f12, f, f6));
-            Bitmap bitmap = mebVar.d[this.l];
-            if (mebVar.m) {
-                float f13 = this.c * f12 * f * this.q;
-                if (mebVar.M) {
-                    f7 = 0.75f + (f6 * 0.25f);
-                } else {
-                    f7 = 1.0f;
-                }
-                float f14 = f13 * f7;
-                canvas.scale(f14, f14);
-            }
-            canvas.drawBitmap(bitmap, -(bitmap.getWidth() >> 1), -(bitmap.getHeight() >> 1), paint);
-            canvas.restore();
-        }
-        if (!mebVar.g) {
-            float M = (f5 / 660.0f) * an.M(4.0f);
-            boolean z2 = mebVar.f[this.l];
-            float f15 = mebVar.o;
-            if (z2) {
-                f8 = Math.min(f15, 3.5f) * 4.0f * M;
-            } else {
-                f8 = M * f15;
-            }
-            if (mebVar.M) {
-                long j4 = this.o;
-                float i5 = 1.0f - Utilities.i(((float) (j - j4)) / ((float) Math.max(1L, this.a - j4)), 1.0f, 0.0f);
-                f8 *= (2.2f * i5 * i5) + 0.15f;
-                this.e = ayb.x(f5, f3, an.M(5.0f), this.e);
-            }
-            this.d = (this.j * f8) + this.d;
-            this.e = (this.k * f8) + this.e;
-            float f16 = this.q;
-            if (f16 != 1.0f) {
-                float f17 = (f5 / 200.0f) + f16;
-                this.q = f17;
-                if (f17 > 1.0f) {
-                    this.q = 1.0f;
-                }
-            }
+            nkbVar.h = view.getPaddingTop();
+            nkbVar.i = (nkbVar.g.getMeasuredHeight() - nkbVar.g.getPaddingBottom()) - this.s;
         }
     }
 
-    public final void b(long j) {
-        xaf xafVar;
-        int abs;
-        short s;
-        float f;
-        float f2;
-        float f3;
-        double atan2;
-        xaf xafVar2;
-        int i;
-        float f4;
-        float f5;
-        float f6;
-        float nextFloat;
-        meb mebVar = this.t;
-        int i2 = mebVar.N;
-        ArrayList arrayList = mebVar.n;
-        RectF rectF = mebVar.a;
-        if (i2 == 28) {
-            xafVar = Utilities.c;
-            if (xafVar.nextFloat() < 0.13f) {
-                this.l = 0;
-                abs = 0;
-            } else {
-                abs = (int) Math.floor((nextFloat * (mebVar.d.length - 2)) + 1.0f);
-                this.l = abs;
-            }
+    @Override
+    public final void c(boolean z) {
+        keb kebVar = this.e;
+        if (kebVar != null) {
+            kebVar.c(z);
+        }
+    }
+
+    @Override
+    public final boolean h(long j, int i, int i2, int i3, nkb nkbVar) {
+        zj3 zj3Var;
+        ViewGroup viewGroup;
+        boolean z;
+        kkb kkbVar = null;
+        nkbVar.a = null;
+        nkbVar.b = null;
+        nkbVar.c = null;
+        nkbVar.e = null;
+        kf9 kf9Var = this.a;
+        if (kf9Var != null && (kf9Var.getParent() instanceof zj3)) {
+            zj3Var = (zj3) kf9Var.getParent();
         } else {
-            xafVar = Utilities.c;
-            abs = Math.abs(((int) xafVar.nextLong()) % mebVar.d.length);
-            this.l = abs;
+            zj3Var = null;
         }
-        long j2 = mebVar.x + j;
-        short s2 = mebVar.y;
-        if (mebVar.f[abs]) {
-            s = 3;
+        if (zj3Var != null && !zj3Var.g()) {
+            viewGroup = zj3Var.r;
         } else {
-            s = 1;
+            viewGroup = kf9Var;
         }
-        this.a = xafVar.nextInt(s2 * s) + j2;
-        this.o = j;
-        this.p = xafVar.nextFloat() * 6.28f;
-        float f7 = 0.0f;
-        this.n = 0.0f;
-        float f8 = 0.6f;
-        if (mebVar.m) {
-            this.c = (xafVar.nextFloat() * 0.6f) + 0.4f;
+        ViewGroup viewGroup2 = this.b;
+        if (viewGroup2 != null) {
+            viewGroup = viewGroup2;
         }
-        if (mebVar.B) {
-            float abs2 = Math.abs(((int) xafVar.nextLong()) % rectF.width()) + rectF.left;
-            float abs3 = Math.abs(((int) xafVar.nextLong()) % rectF.height()) + rectF.top;
-            float f9 = 0.0f;
-            int i3 = 0;
-            while (i3 < 10) {
-                float f10 = rectF.left;
-                xaf xafVar3 = Utilities.c;
-                float f11 = f7;
-                int i4 = i3;
-                float abs4 = Math.abs(((int) xafVar3.nextLong()) % rectF.width()) + f10;
-                float abs5 = Math.abs(((int) xafVar3.nextLong()) % rectF.height()) + rectF.top;
-                float f12 = 2.1474836E9f;
-                int i5 = 0;
-                while (i5 < arrayList.size()) {
-                    if (mebVar.h) {
-                        f5 = ((leb) arrayList.get(i5)).f - abs4;
-                        f4 = f8;
-                        f6 = ((leb) arrayList.get(i5)).g;
+        if (viewGroup != null) {
+            int i4 = 0;
+            while (i4 < viewGroup.getChildCount()) {
+                View childAt = viewGroup.getChildAt(i4);
+                if (childAt instanceof yj3) {
+                    yj3 yj3Var = (yj3) childAt;
+                    if (yj3Var.I == j) {
+                        nkbVar.a = childAt;
+                        nkbVar.b = yj3Var.r;
+                        nkbVar.m = yj3Var.S;
+                        nkbVar.d = yj3Var.V;
+                        zj3 zj3Var2 = (zj3) yj3Var.getParent().getParent();
+                        nkbVar.g = zj3Var2;
+                        nkbVar.i = 0.0f;
+                        nkbVar.h = 0.0f;
+                        nkbVar.k = 1.0f;
+                        if (yj3Var.K && zj3Var2.g()) {
+                            nkbVar.f = new saa(new Path(), (byte) 23);
+                            return true;
+                        }
+                        nkbVar.f = kkbVar;
+                        return true;
+                    }
+                } else if (childAt instanceof xi3) {
+                    xi3 xi3Var = (xi3) childAt;
+                    ImageReceiver imageReceiver = xi3Var.c2;
+                    q92 q92Var = xi3Var.x0;
+                    int i5 = (xi3Var.getDialogId() > j ? 1 : (xi3Var.getDialogId() == j ? 0 : -1));
+                    boolean z2 = this.d;
+                    if ((i5 == 0 && !z2) || (z2 && xi3Var.U())) {
+                        nkbVar.a = childAt;
+                        nkbVar.m = q92Var;
+                        nkbVar.b = imageReceiver;
+                        nkbVar.g = (View) xi3Var.getParent();
+                        if (z2) {
+                            nkbVar.l = imageReceiver;
+                            boolean z3 = q92Var.w;
+                        }
+                        nkbVar.k = 1.0f;
+                        b(nkbVar);
+                        return true;
+                    }
+                } else if (childAt instanceof od2) {
+                    od2 od2Var = (od2) childAt;
+                    if (od2Var.getMessageObject().j1() == i) {
+                        nkbVar.a = childAt;
+                        if (i3 != 1 && i3 != 2) {
+                            nkbVar.c = od2Var.b8;
+                        } else {
+                            nkbVar.c = od2Var.getPhotoImage();
+                        }
+                        nkbVar.g = (View) od2Var.getParent();
+                        nkbVar.k = 1.0f;
+                        b(nkbVar);
+                        return true;
+                    }
+                } else if (childAt instanceof om1) {
+                    om1 om1Var = (om1) childAt;
+                    if (om1Var.getMessageObject().j1() == i) {
+                        nkbVar.a = childAt;
+                        if (om1Var.getMessageObject().k.media.storyItem.noforwards) {
+                            nkbVar.b = om1Var.getPhotoImage();
+                        } else {
+                            nkbVar.c = om1Var.getPhotoImage();
+                        }
+                        nkbVar.g = (View) om1Var.getParent();
+                        nkbVar.k = 1.0f;
+                        b(nkbVar);
+                        return true;
+                    }
+                } else if ((childAt instanceof xqa) && kf9Var != null) {
+                    xqa xqaVar = (xqa) childAt;
+                    xa7 messageObject = xqaVar.getMessageObject();
+                    if ((xqaVar.getStyle() == 1 && i2 == 0) || (messageObject != null && messageObject.J4() && messageObject.j1() == i2 && messageObject.l.dialogId == j)) {
+                        re9 fastScroll = kf9Var.getFastScroll();
+                        int[] iArr = new int[2];
+                        if (fastScroll != null) {
+                            fastScroll.getLocationInWindow(iArr);
+                        }
+                        nkbVar.a = childAt;
+                        nkbVar.c = xqaVar.c;
+                        nkbVar.e = new bd8(xqaVar, fastScroll, iArr, (byte) 15);
+                        nkbVar.g = (View) xqaVar.getParent();
+                        nkbVar.k = 1.0f;
+                        b(nkbVar);
+                        return true;
+                    }
+                } else if (childAt instanceof y5f) {
+                    y5f y5fVar = (y5f) childAt;
+                    if (y5fVar.getDialogId() == j) {
+                        od0 od0Var = y5fVar.a;
+                        nkbVar.a = od0Var;
+                        nkbVar.m = y5fVar.a0;
+                        nkbVar.b = od0Var.getImageReceiver();
+                        nkbVar.g = (View) y5fVar.getParent();
+                        nkbVar.k = 1.0f;
+                        b(nkbVar);
+                        return true;
+                    }
+                } else if (childAt instanceof sb9) {
+                    sb9 sb9Var = (sb9) childAt;
+                    cg0 cg0Var = sb9Var.h;
+                    if (sb9Var.H != j) {
+                        continue;
                     } else {
-                        f4 = f8;
-                        f5 = ((leb) arrayList.get(i5)).d - abs4;
-                        f6 = ((leb) arrayList.get(i5)).e;
+                        if (cg0Var != null && cg0Var.getImageReceiver() != null && cg0Var.getImageReceiver().W != null) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (sb9Var.n == i2 && z) {
+                            nkbVar.a = cg0Var;
+                            nkbVar.c = cg0Var.getImageReceiver();
+                            nkbVar.g = (View) sb9Var.getParent();
+                            float alphaInternal = sb9Var.getAlphaInternal() * sb9Var.getAlpha();
+                            nkbVar.k = alphaInternal;
+                            if (alphaInternal < 1.0f) {
+                                Paint paint = new Paint(1);
+                                nkbVar.j = paint;
+                                paint.setColor(aje.u0(aje.b5, sb9Var.getResourcesProvider()));
+                            }
+                            b(nkbVar);
+                            return true;
+                        } else if (!z) {
+                            rb9 rb9Var = sb9Var.c;
+                            nkbVar.a = rb9Var;
+                            nkbVar.m = sb9Var.I;
+                            nkbVar.b = rb9Var.getImageReceiver();
+                            nkbVar.g = (View) sb9Var.getParent();
+                            float alphaInternal2 = sb9Var.getAlphaInternal() * sb9Var.getAlpha();
+                            nkbVar.k = alphaInternal2;
+                            if (alphaInternal2 < 1.0f) {
+                                Paint paint2 = new Paint(1);
+                                nkbVar.j = paint2;
+                                paint2.setColor(aje.u0(aje.b5, sb9Var.getResourcesProvider()));
+                            }
+                            b(nkbVar);
+                            return true;
+                        }
                     }
-                    float f13 = f6 - abs5;
-                    float f14 = (f13 * f13) + (f5 * f5);
-                    if (f14 < f12) {
-                        f12 = f14;
+                } else if (childAt instanceof t39) {
+                    t39 t39Var = (t39) childAt;
+                    if (t39Var.getDialogId() == j) {
+                        nkbVar.a = t39Var;
+                        nkbVar.m = t39Var.y0;
+                        nkbVar.b = t39Var.n;
+                        nkbVar.g = (View) t39Var.getParent();
+                        nkbVar.k = 1.0f;
+                        b(nkbVar);
+                        return true;
                     }
-                    i5++;
-                    f8 = f4;
-                }
-                float f15 = f8;
-                if (f12 > f9) {
-                    abs2 = abs4;
-                    f9 = f12;
-                    abs3 = abs5;
-                }
-                i3 = i4 + 1;
-                f7 = f11;
-                f8 = f15;
-            }
-            f = f7;
-            f2 = f8;
-            this.d = abs2;
-            this.e = abs3;
-        } else {
-            f = 0.0f;
-            f2 = 0.6f;
-            if (mebVar.I) {
-                float width = rectF.width();
-                float f16 = mebVar.j;
-                float z = kl4.z(width, f16, Math.abs(((int) xafVar.nextLong()) % 1000) / 1000.0f, f16);
-                float abs6 = Math.abs(((int) xafVar.nextLong()) % 360);
-                if (mebVar.f[this.l] && !this.s) {
-                    z = Math.min(z, an.M(10.0f));
-                    f3 = an.M(30.0f) + 0.0f;
+                } else if (childAt instanceof aab) {
+                    aab aabVar = (aab) childAt;
+                    if (aabVar.getPostInfo().b() == i2) {
+                        nkbVar.a = aabVar.getImageView();
+                        nkbVar.m = aabVar.getStoryAvatarParams();
+                        nkbVar.c = aabVar.getImageView().getImageReceiver();
+                        nkbVar.g = (View) aabVar.getParent();
+                        nkbVar.k = 1.0f;
+                        b(nkbVar);
+                        return true;
+                    }
+                } else if (childAt instanceof kq6) {
+                    kq6 kq6Var = (kq6) childAt;
+                    if (kq6Var.getStoryItem() != null && kq6Var.getStoryItem().dialogId == j && kq6Var.getStoryItem().messageId == i) {
+                        nkbVar.a = kq6Var.getAvatarImageView();
+                        nkbVar.m = kq6Var.getStoryAvatarParams();
+                        nkbVar.b = kq6Var.getAvatarImageView().getImageReceiver();
+                        nkbVar.g = (View) kq6Var.getParent();
+                        nkbVar.k = 1.0f;
+                        b(nkbVar);
+                        return true;
+                    }
                 } else {
-                    f3 = 0.0f;
+                    continue;
                 }
-                double d = z;
-                double d2 = abs6;
-                this.d = rectF.centerX() + 0.0f + ((float) (Math.sin(Math.toRadians(d2)) * d));
-                this.e = rectF.centerY() + f3 + mebVar.k + ((float) (Math.cos(Math.toRadians(d2)) * d));
-            } else {
-                this.d = Math.abs(((int) xafVar.nextLong()) % rectF.width()) + rectF.left;
-                this.e = Math.abs(((int) xafVar.nextLong()) % rectF.height()) + rectF.top;
+                i4++;
+                kkbVar = null;
             }
         }
-        if (mebVar.f[this.l]) {
-            this.r = Math.abs(Utilities.c.nextFloat() * 2.0f);
+        return false;
+    }
+
+    @Override
+    public final void s(long j, int i, le8 le8Var) {
+        ArrayList arrayList;
+        int i2 = 0;
+        kf9 kf9Var = this.a;
+        if (kf9Var != null) {
+            if (kf9Var.getParent() instanceof zj3) {
+                zj3 zj3Var = (zj3) kf9Var.getParent();
+                if (zj3Var.k(j)) {
+                    zj3Var.f0.add(le8Var);
+                    return;
+                } else {
+                    le8Var.run();
+                    return;
+                }
+            } else if (kf9Var.getParent() instanceof cca) {
+                cca ccaVar = (cca) kf9Var.getParent();
+                mi4 mi4Var = ccaVar.y;
+                yba ybaVar = ccaVar.x;
+                if (ybaVar != null && (arrayList = ybaVar.c) != null && mi4Var != null) {
+                    while (true) {
+                        if (i2 < arrayList.size()) {
+                            vba vbaVar = (vba) arrayList.get(i2);
+                            if (vbaVar != null) {
+                                TL_stories.StoryReaction storyReaction = vbaVar.c;
+                                if (storyReaction instanceof TL_stories.TL_storyReactionPublicRepost) {
+                                    TL_stories.TL_storyReactionPublicRepost tL_storyReactionPublicRepost = (TL_stories.TL_storyReactionPublicRepost) storyReaction;
+                                    if (tL_storyReactionPublicRepost.story != null && fj3.n(tL_storyReactionPublicRepost.peer_id) == j && tL_storyReactionPublicRepost.story.id == i) {
+                                        break;
+                                    }
+                                } else {
+                                    continue;
+                                }
+                            }
+                            i2++;
+                        } else {
+                            i2 = -1;
+                            break;
+                        }
+                    }
+                    if (i2 >= 0) {
+                        int K0 = mi4Var.K0();
+                        int M0 = mi4Var.M0();
+                        if (i2 < K0 || i2 > M0) {
+                            mi4Var.g1(i2, nm.M(60.0f));
+                            kf9Var.post(le8Var);
+                            return;
+                        }
+                    }
+                }
+                le8Var.run();
+                return;
+            }
         }
-        if (mebVar.f[this.l]) {
-            atan2 = Math.toRadians(280.0f - (Utilities.c.nextFloat() * 200.0f));
-        } else if (mebVar.h) {
-            atan2 = Utilities.c.nextDouble() * 3.141592653589793d * 2.0d;
-        } else {
-            atan2 = Math.atan2(this.e - (rectF.centerY() + mebVar.k), this.d - (rectF.centerX() + f));
+        if (this.d) {
+            deb S1 = gj7.w1(b6f.w0).S1();
+            ArrayList arrayList2 = S1.h;
+            S1.u(arrayList2);
+            Collections.sort(arrayList2, S1.J);
+            yv7.f(S1.a).k(yv7.E5, new Object[0]);
         }
-        this.j = (float) Math.cos(atan2);
-        this.k = (float) Math.sin(atan2);
-        if (mebVar.e[this.l]) {
-            xafVar2 = Utilities.c;
-            this.m = (int) (((xafVar2.nextInt(50) + 50) / 100.0f) * 120.0f);
-        } else {
-            xafVar2 = Utilities.c;
-            this.m = (int) (((xafVar2.nextInt(50) + 50) / 100.0f) * 255.0f);
-        }
-        int i6 = mebVar.N;
-        if ((i6 == 6 && ((i = this.l) == 1 || i == 2)) || i6 == 9 || i6 == 3 || i6 == 7 || i6 == 24 || i6 == 11 || i6 == 22 || i6 == 4) {
-            this.n = (int) (((((int) xafVar2.nextLong()) % 100) / 100.0f) * 45.0f);
-        }
-        if (mebVar.N != 101) {
-            this.q = f;
-        }
-        if (mebVar.h) {
-            float min = (Math.min(rectF.width(), rectF.height()) * ((xafVar2.nextFloat() * 1.2f) + f2)) / 2.0f;
-            float cos = (((float) Math.cos(atan2)) * min) + rectF.centerX() + 0.0f;
-            this.d = cos;
-            this.f = cos;
-            float sin = (((float) Math.sin(atan2)) * min) + rectF.centerY() + mebVar.k;
-            this.e = sin;
-            this.g = sin;
-        }
-        this.s = false;
+        le8Var.run();
+    }
+
+    public leb(yz8 yz8Var) {
+        this.c = new int[2];
+        this.b = yz8Var;
+        this.a = null;
     }
 }

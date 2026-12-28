@@ -1,153 +1,42 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class s94 implements List, Serializable, RandomAccess {
-    public static final s94 a = new Object();
+import android.media.metrics.LogSessionId;
+import android.os.Handler;
+import java.util.ArrayList;
+public final class s94 implements xi9 {
+    public final ti2 a = new ti2((byte) 11);
+    public final jy3 b;
+    public final w37 c;
+    public final int d;
+    public final vy e;
+    public final LogSessionId f;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public s94(jy3 jy3Var, w37 w37Var, int i, vy vyVar, LogSessionId logSessionId) {
+        this.b = jy3Var;
+        this.c = w37Var;
+        this.d = i;
+        this.e = vyVar;
+        this.f = logSessionId;
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return false;
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        collection.getClass();
-        return collection.isEmpty();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if ((obj instanceof List) && ((List) obj).isEmpty()) {
-            return true;
+    public final ui0[] b(Handler handler, y94 y94Var, y94 y94Var2, y94 y94Var3, y94 y94Var4) {
+        ArrayList arrayList = new ArrayList();
+        jy3 jy3Var = this.b;
+        boolean z = jy3Var.b;
+        vy vyVar = this.e;
+        ti2 ti2Var = this.a;
+        w37 w37Var = this.c;
+        if (!z) {
+            arrayList.add(new h94(w37Var, ti2Var, vyVar, this.f));
         }
-        return false;
-    }
-
-    @Override
-    public final Object get(int i) {
-        throw new IndexOutOfBoundsException("Empty list doesn't contain element at index " + i + '.');
-    }
-
-    @Override
-    public final int hashCode() {
-        return 1;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        return -1;
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return true;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return r94.a;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        if (i == 0) {
-            return r94.a;
+        if (!jy3Var.c) {
+            arrayList.add(new j94(w37Var, this.d, ti2Var, vyVar, this.f, jy3Var.e));
         }
-        bv3.d(ayb.i(i, "Index: "));
-        return null;
+        return (ui0[]) arrayList.toArray(new ui0[0]);
     }
 
     @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final int size() {
-        return 0;
-    }
-
-    @Override
-    public final List subList(int i, int i2) {
-        if (i == 0 && i2 == 0) {
-            return this;
-        }
-        bv3.d(w50.h(i, i2, "fromIndex: ", ", toIndex: "));
-        return null;
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        return zj3.d(this, objArr);
-    }
-
-    public final String toString() {
-        return "[]";
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final Object[] toArray() {
-        return zj3.c(this);
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return r94.a;
+    public final void a(ui0 ui0Var) {
     }
 }

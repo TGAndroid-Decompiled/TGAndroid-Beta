@@ -1,17 +1,33 @@
 package defpackage;
-public final class q7g implements t68 {
-    public static final q7g a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class q7g implements IInterface {
+    public final IBinder a;
+
+    public q7g(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(spg spgVar, y05 y05Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(spgVar);
+            obtain.writeInt(1);
+            d2i.a(y05Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

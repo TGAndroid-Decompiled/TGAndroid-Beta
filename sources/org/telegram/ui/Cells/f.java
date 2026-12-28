@@ -11,13 +11,13 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadioButton;
-public abstract class f extends oo9 implements a38 {
+public abstract class f extends kf9 implements uv7 {
     public static final byte[] t3 = new byte[1024];
     public boolean i3;
-    public final yt j3;
+    public final lt j3;
     public final HashMap k3;
     public final HashMap l3;
-    public nrd m3;
+    public zie m3;
     public final e n3;
     public final ArrayList o3;
     public final ArrayList p3;
@@ -34,52 +34,52 @@ public abstract class f extends oo9 implements a38 {
         this.q3 = i;
         this.s3 = eVar;
         if (i == 2) {
-            qsd.h(ord.b5, null, this);
+            cke.h(aje.b5, null, this);
         } else {
-            qsd.h(ord.X5, null, this);
+            cke.h(aje.X5, null, this);
         }
         setItemAnimator(null);
         setLayoutAnimation(null);
-        yt ytVar = new yt((byte) 18);
-        this.j3 = ytVar;
+        lt ltVar = new lt((byte) 18);
+        this.j3 = ltVar;
         setPadding(0, 0, 0, 0);
         setClipToPadding(false);
-        ytVar.i1(0);
-        setLayoutManager(ytVar);
+        ltVar.i1(0);
+        setLayoutManager(ltVar);
         e eVar2 = new e(this, context);
         this.n3 = eVar2;
         setAdapter(eVar2);
-        setOnItemClickListener(new co9() {
+        setOnItemClickListener(new ye9() {
             @Override
-            public final void e(int i2, View view) {
-                nrd nrdVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
+            public final void f(int i2, View view) {
+                zie zieVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
                 f fVar = f.this;
-                fVar.K1(nrdVar, view);
+                fVar.K1(zieVar, view);
                 int left = view.getLeft();
                 int right = view.getRight();
                 if (left < 0) {
-                    fVar.C0(left - an.M(8.0f), 0, null);
+                    fVar.C0(left - nm.M(8.0f), 0, null);
                 } else if (right > fVar.getMeasuredWidth()) {
                     fVar.C0(right - fVar.getMeasuredWidth(), 0, null);
                 }
             }
         });
-        setOnItemLongClickListener(new eo9() {
+        setOnItemLongClickListener(new af9() {
             @Override
-            public final boolean e(int i2, View view) {
+            public final boolean f(int i2, View view) {
                 f.this.L1(((ThemesHorizontalListCell$InnerThemeView) view).b);
                 return true;
             }
         });
     }
 
-    public final void I1(nrd nrdVar) {
+    public final void I1(zie zieVar) {
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
-                if (themesHorizontalListCell$InnerThemeView.b == nrdVar && themesHorizontalListCell$InnerThemeView.c()) {
+                if (themesHorizontalListCell$InnerThemeView.b == zieVar && themesHorizontalListCell$InnerThemeView.c()) {
                     themesHorizontalListCell$InnerThemeView.b.Y = true;
                     themesHorizontalListCell$InnerThemeView.a();
                 }
@@ -88,16 +88,16 @@ public abstract class f extends oo9 implements a38 {
     }
 
     public final void J1(int i) {
-        nrd B0;
+        zie B0;
         View view;
         if (i == 0 && (view = (View) getParent()) != null) {
             i = view.getMeasuredWidth();
         }
         if (i != 0) {
             if (this.q3 == 1) {
-                B0 = ord.J;
+                B0 = aje.J;
             } else {
-                B0 = ord.B0();
+                B0 = aje.B0();
             }
             this.m3 = B0;
             ArrayList arrayList = this.p3;
@@ -105,22 +105,22 @@ public abstract class f extends oo9 implements a38 {
             if (indexOf < 0 && (indexOf = this.o3.indexOf(this.m3) + arrayList.size()) < 0) {
                 return;
             }
-            this.j3.g1(indexOf, (i - an.M(76.0f)) / 2);
+            this.j3.g1(indexOf, (i - nm.M(76.0f)) / 2);
         }
     }
 
-    public final void K1(nrd nrdVar, View view) {
+    public final void K1(zie zieVar, View view) {
         String str;
-        nrd B0;
+        zie B0;
         boolean z;
         boolean z2;
-        TLRPC.TL_theme tL_theme = nrdVar.J;
+        TLRPC.TL_theme tL_theme = zieVar.J;
         if (tL_theme != null) {
-            if (nrdVar.Y) {
+            if (zieVar.Y) {
                 if (tL_theme.document == null) {
                     org.telegram.ui.ActionBar.e eVar = this.s3;
                     if (eVar != null) {
-                        eVar.presentFragment(new tud(nrdVar, null, true));
+                        eVar.presentFragment(new zle(zieVar, null, true));
                         return;
                     }
                     return;
@@ -130,29 +130,29 @@ public abstract class f extends oo9 implements a38 {
             }
         }
         SharedPreferences.Editor edit = org.telegram.messenger.a.b.getSharedPreferences("themeconfig", 0).edit();
-        if (this.q3 != 1 && !nrdVar.o()) {
+        if (this.q3 != 1 && !zieVar.o()) {
             str = "lastDayTheme";
         } else {
             str = "lastDarkTheme";
         }
-        edit.putString(str, nrdVar.k());
+        edit.putString(str, zieVar.k());
         edit.commit();
         if (this.q3 == 1) {
-            if (nrdVar != ord.J) {
-                if (ord.I == ord.J) {
+            if (zieVar != aje.J) {
+                if (aje.I == aje.J) {
                     z2 = true;
                 } else {
                     z2 = false;
                 }
-                ord.J = nrdVar;
+                aje.J = zieVar;
                 if (z2) {
-                    ord.l(true);
+                    aje.l(true);
                 }
             } else {
                 return;
             }
-        } else if (nrdVar != ord.B0()) {
-            ord.K1(nrdVar, false, -1, view);
+        } else if (zieVar != aje.B0()) {
+            aje.K1(zieVar, false, -1, view);
         } else {
             return;
         }
@@ -163,9 +163,9 @@ public abstract class f extends oo9 implements a38 {
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
                 if (themesHorizontalListCell$InnerThemeView.e0.q3 == 1) {
-                    B0 = ord.J;
+                    B0 = aje.J;
                 } else {
-                    B0 = ord.B0();
+                    B0 = aje.B0();
                 }
                 RadioButton radioButton = themesHorizontalListCell$InnerThemeView.a;
                 if (themesHorizontalListCell$InnerThemeView.b == B0) {
@@ -176,9 +176,9 @@ public abstract class f extends oo9 implements a38 {
                 radioButton.a(z, true);
             }
         }
-        b64.r(nrdVar, nrdVar.c0);
+        x24.r(zieVar, zieVar.c0);
         if (this.q3 != 1) {
-            ord.M1(this.s3);
+            aje.M1(this.s3);
         }
     }
 
@@ -186,19 +186,19 @@ public abstract class f extends oo9 implements a38 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.a2) {
+        if (i == yv7.a2) {
             String str = (String) objArr[0];
             File file = (File) objArr[1];
-            nrd nrdVar = (nrd) this.k3.get(str);
-            if (nrdVar != null) {
+            zie zieVar = (zie) this.k3.get(str);
+            if (zieVar != null) {
                 this.k3.remove(str);
-                if (this.l3.remove(nrdVar) != null) {
-                    Utilities.e.b(new yob(this, nrdVar, file, (byte) 14));
+                if (this.l3.remove(zieVar) != null) {
+                    Utilities.e.b(new pdb(this, zieVar, file, (byte) 13));
                 } else {
-                    I1(nrdVar);
+                    I1(zieVar);
                 }
             }
-        } else if (i == e38.b2) {
+        } else if (i == yv7.b2) {
             this.k3.remove((String) objArr[0]);
         }
     }
@@ -207,8 +207,8 @@ public abstract class f extends oo9 implements a38 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         for (int i = 0; i < 4; i++) {
-            e38.f(i).b(this, e38.a2);
-            e38.f(i).b(this, e38.b2);
+            yv7.f(i).b(this, yv7.a2);
+            yv7.f(i).b(this, yv7.b2);
         }
     }
 
@@ -216,8 +216,8 @@ public abstract class f extends oo9 implements a38 {
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         for (int i = 0; i < 4; i++) {
-            e38.f(i).n(this, e38.a2);
-            e38.f(i).n(this, e38.b2);
+            yv7.f(i).n(this, yv7.a2);
+            yv7.f(i).n(this, yv7.b2);
         }
     }
 
@@ -227,20 +227,20 @@ public abstract class f extends oo9 implements a38 {
         int i;
         super.onDraw(canvas);
         if (this.i3) {
-            if (qo6.a0) {
+            if (ki6.a0) {
                 M = 0.0f;
             } else {
-                M = an.M(20.0f);
+                M = nm.M(20.0f);
             }
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (qo6.a0) {
-                i = an.M(20.0f);
+            if (ki6.a0) {
+                i = nm.M(20.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
         }
     }
 
@@ -262,6 +262,6 @@ public abstract class f extends oo9 implements a38 {
         this.i3 = z;
     }
 
-    public void L1(nrd nrdVar) {
+    public void L1(zie zieVar) {
     }
 }

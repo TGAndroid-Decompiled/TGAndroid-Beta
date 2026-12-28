@@ -1,40 +1,87 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class r24 implements tz5 {
-    public final s24 a;
-    public final boolean b;
-    public final vh7 c;
-    public final t24 d;
+import android.text.InputFilter;
+import android.text.method.PasswordTransformationMethod;
+import android.text.method.TransformationMethod;
+import android.util.SparseArray;
+import android.widget.TextView;
+public final class r24 extends djh {
+    public final TextView a;
+    public final j14 b;
+    public boolean c = true;
 
-    public r24(t24 t24Var, s24 s24Var, boolean z, vh7 vh7Var) {
-        this.d = t24Var;
-        this.a = s24Var;
-        this.b = z;
-        this.c = vh7Var;
+    public r24(TextView textView) {
+        this.a = textView;
+        this.b = new j14(textView);
     }
 
     @Override
-    public final void v(ImageReceiver imageReceiver) {
-        vh7 vh7Var;
-        if (this.b && (vh7Var = this.c) != null && vh7Var.P2() && imageReceiver.x() != null && imageReceiver.x().y == null) {
-            try {
-                this.d.K.performHapticFeedback(3, 1);
-            } catch (Exception unused) {
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        if (!this.c) {
+            SparseArray sparseArray = new SparseArray(1);
+            for (int i = 0; i < inputFilterArr.length; i++) {
+                InputFilter inputFilter = inputFilterArr[i];
+                if (inputFilter instanceof j14) {
+                    sparseArray.put(i, inputFilter);
+                }
+            }
+            if (sparseArray.size() == 0) {
+                return inputFilterArr;
+            }
+            int length = inputFilterArr.length;
+            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
+            int i2 = 0;
+            for (int i3 = 0; i3 < length; i3++) {
+                if (sparseArray.indexOfKey(i3) < 0) {
+                    inputFilterArr2[i2] = inputFilterArr[i3];
+                    i2++;
+                }
+            }
+            return inputFilterArr2;
+        }
+        int length2 = inputFilterArr.length;
+        int i4 = 0;
+        while (true) {
+            j14 j14Var = this.b;
+            if (i4 < length2) {
+                if (inputFilterArr[i4] == j14Var) {
+                    return inputFilterArr;
+                }
+                i4++;
+            } else {
+                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
+                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
+                inputFilterArr3[length2] = j14Var;
+                return inputFilterArr3;
             }
         }
     }
 
     @Override
-    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ImageReceiver imageReceiver2 = this.a.r;
-        if (imageReceiver2.x() != null) {
-            imageReceiver2.x().J(0, false, true);
+    public final void b(boolean z) {
+        if (z) {
+            d();
         }
     }
 
     @Override
-    public final void N(int i, Drawable drawable) {
+    public final void c(boolean z) {
+        this.c = z;
+        d();
+        TextView textView = this.a;
+        textView.setFilters(a(textView.getFilters()));
+    }
+
+    public final void d() {
+        TextView textView = this.a;
+        TransformationMethod transformationMethod = textView.getTransformationMethod();
+        if (this.c) {
+            if (!(transformationMethod instanceof y24) && !(transformationMethod instanceof PasswordTransformationMethod)) {
+                transformationMethod = new y24(transformationMethod);
+            }
+        } else if (transformationMethod instanceof y24) {
+            transformationMethod = ((y24) transformationMethod).a;
+        }
+        textView.setTransformationMethod(transformationMethod);
     }
 }

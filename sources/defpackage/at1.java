@@ -1,31 +1,16 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
 import android.widget.FrameLayout;
-public final class at1 extends FrameLayout {
-    public final rx1 a;
+public final class at1 extends rz3 {
+    public final yv1 R;
 
-    public at1(rx1 rx1Var, Activity activity) {
-        super(activity);
-        this.a = rx1Var;
+    public at1(yv1 yv1Var, yv1 yv1Var2, FrameLayout frameLayout, cs1 cs1Var, int i, long j, long j2) {
+        super(yv1Var2, frameLayout, cs1Var, i, j, j2);
+        this.R = yv1Var;
     }
 
     @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.T5(true);
-        }
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), an.M(300.0f));
-        if (min == 0) {
-            min = an.M(300.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE));
+    public final void h() {
+        this.R.vd();
     }
 }

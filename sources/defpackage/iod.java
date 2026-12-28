@@ -1,65 +1,58 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
-public final class iod extends FrameLayout {
-    public TextView a;
-    public CheckBoxSquare b;
-    public boolean c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class iod extends TLMethod {
+    public boolean display_author;
+    public long emoji_id;
+    public int flags;
+    public String prompt;
+    public String title;
+    public r1c tone;
 
-    public final void a(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return lpb.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
+    public final String getName() {
+        return "aicompose.updateTone";
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (qo6.a0) {
-                M = 0.0f;
-            } else {
-                M = an.M(20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (qo6.a0) {
-                i = an.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1875128487);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.title != null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.h);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(50.0f) + (this.c ? 1 : 0), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        this.b.a(z, true);
+        int flag = TLObject.setFlag(i, 4, z);
+        this.flags = flag;
+        if (this.prompt != null) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 8, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.tone.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.display_author);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.emoji_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.prompt);
+        }
     }
 }

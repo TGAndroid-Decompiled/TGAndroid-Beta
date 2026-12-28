@@ -1,33 +1,19 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class um extends ClickableSpan {
-    public final boolean a;
-    public final int b;
-    public final krd c;
-    public final Runnable d;
+import java.util.ArrayList;
+public final class um implements Runnable {
+    public final byte a;
+    public final ym b;
+    public final ArrayList c;
 
-    public um(boolean z, int i, krd krdVar, Runnable runnable) {
-        this.a = z;
-        this.b = i;
-        this.c = krdVar;
-        this.d = runnable;
+    public um(ym ymVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = ymVar;
+        this.c = arrayList;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.d.run();
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(an.o());
-        }
-        textPaint.setColor(ord.u0(this.b, this.c));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.um.run():void");
     }
 }

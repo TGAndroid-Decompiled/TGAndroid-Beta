@@ -1,36 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class rjd extends TLMethod {
-    public TLRPC.InputUser id;
+    public boolean call_requests_disabled;
+    public boolean confirmed;
+    public boolean encrypted_requests_disabled;
+    public int flags;
+    public long hash;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (997004590 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (mqc) TLObject.TLdeserialize("users.userFull", tLObject, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "users.getFullUser";
+        return "account.changeAuthorizationSettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1240508136);
-        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1089766498);
+        int flag = TLObject.setFlag(this.flags, 8, this.confirmed);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.hash);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.encrypted_requests_disabled);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeBool(this.call_requests_disabled);
+        }
     }
 }

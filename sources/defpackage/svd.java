@@ -1,14 +1,31 @@
 package defpackage;
-public final class svd {
-    public long a;
-    public final long b;
 
-    public svd(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class svd extends TLMethod {
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1571952873 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (xad) TLObject.TLdeserialize("messages.checkedHistoryImportPeer", tLObject, inputSerializedData, i, z);
     }
 
-    public final String toString() {
-        return "Entry{count=" + this.a + ", delta=" + this.b + '}';
+    @Override
+    public final String getName() {
+        return "messages.checkHistoryImportPeer";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1573261059);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

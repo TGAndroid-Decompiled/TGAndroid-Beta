@@ -1,854 +1,1143 @@
 package defpackage;
 
+import android.app.ActivityManager;
+import android.content.IntentFilter;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
-import android.os.Handler;
-import android.util.SparseIntArray;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
+import android.os.AsyncTask;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Pair;
+import android.util.SparseArray;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.RandomAccessFile;
+import java.io.Serializable;
+import java.net.InetAddress;
+import java.net.URL;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
-public final class xt5 implements mn6, qn6, rqa, of4, raa {
-    public static final Set t0 = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(1, 2, 5)));
-    public final ArrayList H;
-    public final List I;
-    public final ut5 J;
-    public final ut5 K;
-    public final Handler L;
-    public final ArrayList M;
-    public final Map N;
-    public yl2 O;
-    public wt5[] P;
-    public int[] Q;
-    public final HashSet R;
-    public final SparseIntArray S;
-    public vt5 T;
-    public int U;
-    public int V;
-    public boolean W;
-    public boolean X;
-    public int Y;
-    public cx4 Z;
-    public final String a;
-    public cx4 a0;
-    public final byte b;
-    public boolean b0;
-    public final kc5 c;
-    public w5e c0;
-    public final vs5 d;
-    public Set d0;
-    public final t63 e;
-    public int[] e0;
-    public final cx4 f;
-    public int f0;
-    public boolean g0;
-    public final fy3 h;
-    public boolean[] h0;
-    public boolean[] i0;
-    public long j0;
-    public long k0;
-    public boolean l0;
-    public boolean m0;
-    public final cy3 n;
-    public boolean n0;
-    public long o0;
-    public boolean p0;
-    public long q0;
-    public final yhg r;
-    public xx3 r0;
-    public final ta7 s;
-    public xs5 s0;
-    public final jr w;
-    public final boolean x;
-    public final rz y;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.zip.GZIPInputStream;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xt5 {
+    public static Bitmap M;
+    public final ConcurrentHashMap A;
+    public final LinkedList B;
+    public final HashMap C;
+    public final HashMap D;
+    public int E;
+    public String F;
+    public int G;
+    public File H;
+    public final et5 b;
+    public final et5 c;
+    public final ft5 d;
+    public final et5 e;
+    public final ny2 p;
+    public final is3 q;
+    public final is3 r;
+    public final is3 s;
+    public final HashMap t;
+    public final ConcurrentHashMap u;
+    public final HashMap v;
+    public final HashMap w;
+    public int x;
+    public int y;
+    public final boolean z;
+    public static final ThreadLocal I = new ThreadLocal();
+    public static final ThreadLocal J = new ThreadLocal();
+    public static final byte[] K = new byte[12];
+    public static final byte[] L = new byte[12];
+    public static volatile xt5 N = null;
+    public final HashMap a = new HashMap();
+    public final ArrayList f = new ArrayList();
+    public final HashMap g = new HashMap();
+    public final HashMap h = new HashMap();
+    public final ConcurrentHashMap i = new ConcurrentHashMap();
+    public final HashSet j = new HashSet();
+    public final SparseArray k = new SparseArray();
+    public final HashMap l = new HashMap();
+    public final SparseArray m = new SparseArray();
+    public final LinkedList n = new LinkedList();
+    public final LinkedList o = new LinkedList();
 
-    public xt5(String str, int i, kc5 kc5Var, vs5 vs5Var, Map map, t63 t63Var, long j, cx4 cx4Var, fy3 fy3Var, cy3 cy3Var, yhg yhgVar, jr jrVar, int i2, br9 br9Var) {
-        ta7 ta7Var;
-        this.a = str;
-        this.b = i;
-        this.c = kc5Var;
-        this.d = vs5Var;
-        this.N = map;
-        this.e = t63Var;
-        this.f = cx4Var;
-        this.h = fy3Var;
-        this.n = cy3Var;
-        this.r = yhgVar;
-        this.w = jrVar;
-        this.x = i2;
-        if (br9Var != null) {
-            ta7Var = new ta7(br9Var, (byte) 5);
-        } else {
-            ta7Var = new ta7("Loader:HlsSampleStreamWrapper");
-        }
-        this.s = ta7Var;
-        rz rzVar = new rz();
-        rzVar.c = null;
-        rzVar.b = false;
-        rzVar.d = null;
-        this.y = rzVar;
-        this.Q = new int[0];
-        Set set = t0;
-        this.R = new HashSet(set.size());
-        this.S = new SparseIntArray(set.size());
-        this.P = new wt5[0];
-        this.i0 = new boolean[0];
-        this.h0 = new boolean[0];
-        ArrayList arrayList = new ArrayList();
-        this.H = arrayList;
-        this.I = DesugarCollections.unmodifiableList(arrayList);
-        this.M = new ArrayList();
-        this.J = new Runnable(this) {
-            public final xt5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r2;
-                xt5 xt5Var = this.b;
-                switch (b) {
-                    case 0:
-                        xt5Var.B();
-                        return;
-                    default:
-                        for (wt5 wt5Var : xt5Var.P) {
-                            wt5Var.K(xt5Var.o0);
-                        }
-                        xt5Var.W = true;
-                        xt5Var.B();
-                        return;
-                }
-            }
-        };
-        this.K = new Runnable(this) {
-            public final xt5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r2;
-                xt5 xt5Var = this.b;
-                switch (b) {
-                    case 0:
-                        xt5Var.B();
-                        return;
-                    default:
-                        for (wt5 wt5Var : xt5Var.P) {
-                            wt5Var.K(xt5Var.o0);
-                        }
-                        xt5Var.W = true;
-                        xt5Var.B();
-                        return;
-                }
-            }
-        };
-        this.L = ghe.r(null);
-        this.j0 = j;
-        this.k0 = j;
-        this.o0 = Long.MIN_VALUE;
-    }
-
-    public static fv3 n(int i, int i2) {
-        rmf.g("HlsSampleStreamWrapper", "Unmapped track with id " + i + " of type " + i2);
-        return new fv3();
-    }
-
-    public static cx4 w(cx4 cx4Var, cx4 cx4Var2, boolean z) {
-        String b;
+    public xt5() {
+        boolean z;
         int i;
-        int i2;
-        if (cx4Var == null) {
-            return cx4Var2;
-        }
-        String str = cx4Var.l;
-        String str2 = cx4Var2.t;
-        int h = vt7.h(str2);
-        if (ghe.x(h, str) == 1) {
-            b = ghe.y(h, str);
-            str2 = vt7.d(b);
+        ny2 ny2Var = new ny2((byte) 1);
+        ny2Var.b = new ls3(ny2Var, new PriorityBlockingQueue(10, new u07((byte) 6)));
+        this.p = ny2Var;
+        this.q = new is3("cacheThumbOutQueue");
+        is3 is3Var = new is3("thumbGeneratingQueue");
+        this.r = is3Var;
+        this.s = new is3("imageLoadQueue");
+        this.t = new HashMap();
+        this.u = new ConcurrentHashMap();
+        this.v = new HashMap();
+        this.w = new HashMap();
+        this.x = 0;
+        this.y = 0;
+        this.A = new ConcurrentHashMap();
+        this.B = new LinkedList();
+        this.C = new HashMap();
+        this.D = new HashMap();
+        this.E = 0;
+        this.F = null;
+        this.G = 0;
+        this.H = null;
+        is3Var.setPriority(1);
+        int memoryClass = ((ActivityManager) a.b.getSystemService("activity")).getMemoryClass();
+        if (memoryClass >= 192) {
+            z = true;
         } else {
-            b = vt7.b(str, str2);
+            z = false;
         }
-        cx4Var2.o = cx4Var.o;
-        cx4Var2.p = cx4Var.p;
-        cx4Var2.q = cx4Var.q;
-        cx4Var2.r = cx4Var.r;
-        bx4 a = cx4Var2.a();
-        a.a = cx4Var.a;
-        a.b = cx4Var.b;
-        a.c = t06.q(cx4Var.c);
-        a.d = cx4Var.d;
-        a.e = cx4Var.e;
-        a.f = cx4Var.f;
+        this.z = z;
         if (z) {
-            i = cx4Var.i;
+            i = 30;
         } else {
-            i = -1;
+            i = 15;
         }
-        a.i = i;
-        if (z) {
-            i2 = cx4Var.j;
-        } else {
-            i2 = -1;
-        }
-        a.j = i2;
-        a.k = b;
-        a.q = cx4Var.q;
-        a.o = cx4Var.p;
-        a.n = cx4Var.o;
-        a.p = cx4Var.r;
-        if (h == 2) {
-            a.z = cx4Var.A;
-            a.A = cx4Var.B;
-            a.a(cx4Var.F);
-        }
-        if (str2 != null) {
-            a.s = vt7.n(str2);
-        }
-        int i3 = cx4Var.N;
-        if (i3 != -1 && h == 1) {
-            a.M = i3;
-        }
-        mt7 mt7Var = cx4Var.m;
-        if (mt7Var != null) {
-            mt7 mt7Var2 = cx4Var2.m;
-            if (mt7Var2 != null) {
-                mt7Var = mt7Var2.b(mt7Var);
+        int min = Math.min(i, memoryClass / 7) << 20;
+        float f = min;
+        this.c = new et5(this, (int) (0.8f * f), (byte) 0);
+        this.b = new et5(this, (int) (f * 0.2f), (byte) 1);
+        this.d = new ur(min / 4);
+        this.e = new et5(this);
+        SparseArray sparseArray = new SparseArray();
+        File F0 = nm.F0();
+        if (!F0.isDirectory()) {
+            try {
+                F0.mkdirs();
+            } catch (Exception e) {
+                tg4.g(e, true);
             }
-            a.l = mt7Var;
         }
-        return new cx4(a);
+        nm.H(new File(F0, ".nomedia"));
+        sparseArray.put(4, F0);
+        for (int i2 = 0; i2 < 4; i2++) {
+            og4.I(i2).I = new ne(this, i2, (byte) 6);
+        }
+        og4.O = sparseArray;
+        gl glVar = new gl(this, (byte) 5);
+        IntentFilter intentFilter = new IntentFilter();
+        intentFilter.addAction("android.intent.action.MEDIA_BAD_REMOVAL");
+        intentFilter.addAction("android.intent.action.MEDIA_CHECKING");
+        intentFilter.addAction("android.intent.action.MEDIA_EJECT");
+        intentFilter.addAction("android.intent.action.MEDIA_MOUNTED");
+        intentFilter.addAction("android.intent.action.MEDIA_NOFS");
+        intentFilter.addAction("android.intent.action.MEDIA_REMOVED");
+        intentFilter.addAction("android.intent.action.MEDIA_SHARED");
+        intentFilter.addAction("android.intent.action.MEDIA_UNMOUNTABLE");
+        intentFilter.addAction("android.intent.action.MEDIA_UNMOUNTED");
+        intentFilter.addDataScheme("file");
+        try {
+            if (Build.VERSION.SDK_INT >= 33) {
+                a.b.registerReceiver(glVar, intentFilter, 4);
+            } else {
+                a.b.registerReceiver(glVar, intentFilter);
+            }
+        } catch (Throwable unused) {
+        }
+        e(null);
     }
 
-    public static int z(int i) {
-        if (i == 1) {
-            return 2;
+    public static File A() {
+        File file = a.b.getExternalMediaDirs()[0];
+        if (!TextUtils.isEmpty(fna.c0)) {
+            for (int i = 0; i < a.b.getExternalMediaDirs().length; i++) {
+                File file2 = a.b.getExternalMediaDirs()[i];
+                if (file2 != null && file2.getPath().startsWith(fna.c0)) {
+                    file = a.b.getExternalMediaDirs()[i];
+                }
+            }
         }
-        if (i == 2) {
-            return 3;
-        }
-        if (i == 3) {
-            return 1;
-        }
-        return 0;
+        return file;
     }
 
-    public final boolean A() {
-        if (this.k0 != -9223372036854775807L) {
+    public static Bitmap B(String str, byte[] bArr) {
+        boolean z;
+        Bitmap.Config config;
+        if (bArr != null && bArr.length >= 3) {
+            try {
+                int length = bArr.length;
+                byte[] bArr2 = d13.a;
+                byte[] bArr3 = d13.b;
+                int i = length + 622;
+                ThreadLocal threadLocal = I;
+                byte[] bArr4 = (byte[]) threadLocal.get();
+                if (bArr4 == null || bArr4.length < i) {
+                    bArr4 = null;
+                }
+                if (bArr4 == null) {
+                    bArr4 = new byte[i];
+                    threadLocal.set(bArr4);
+                }
+                System.arraycopy(bArr2, 0, bArr4, 0, 623);
+                System.arraycopy(bArr, 3, bArr4, 623, bArr.length - 3);
+                System.arraycopy(bArr3, 0, bArr4, bArr.length + 620, 2);
+                bArr4[164] = bArr[1];
+                bArr4[166] = bArr[2];
+                BitmapFactory.Options options = new BitmapFactory.Options();
+                if (!TextUtils.isEmpty(str) && str.contains("r")) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (!fna.j() && !z) {
+                    config = Bitmap.Config.RGB_565;
+                } else {
+                    config = Bitmap.Config.ARGB_8888;
+                }
+                options.inPreferredConfig = config;
+                Bitmap decodeByteArray = BitmapFactory.decodeByteArray(bArr4, 0, i, options);
+                if (decodeByteArray == null) {
+                    return C();
+                }
+                if (z) {
+                    Bitmap createBitmap = Bitmap.createBitmap(decodeByteArray.getWidth(), decodeByteArray.getHeight(), decodeByteArray.getConfig());
+                    Canvas canvas = new Canvas(createBitmap);
+                    canvas.save();
+                    canvas.scale(1.2f, 1.2f, decodeByteArray.getWidth() / 2.0f, decodeByteArray.getHeight() / 2.0f);
+                    canvas.drawBitmap(decodeByteArray, 0.0f, 0.0f, (Paint) null);
+                    canvas.restore();
+                    Path path = new Path();
+                    path.addCircle(decodeByteArray.getWidth() / 2.0f, decodeByteArray.getHeight() / 2.0f, Math.min(decodeByteArray.getWidth(), decodeByteArray.getHeight()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(path);
+                    canvas.drawBitmap(decodeByteArray, 0.0f, 0.0f, (Paint) null);
+                    decodeByteArray.recycle();
+                    decodeByteArray = createBitmap;
+                }
+                if (!TextUtils.isEmpty(str) && str.contains("b")) {
+                    Utilities.blurBitmap(decodeByteArray, 3);
+                }
+                return decodeByteArray;
+            } catch (Exception e) {
+                tg4.g(e, true);
+                return C();
+            }
+        }
+        return C();
+    }
+
+    public static synchronized Bitmap C() {
+        Bitmap bitmap;
+        synchronized (xt5.class) {
+            Bitmap bitmap2 = M;
+            if (bitmap2 == null || bitmap2.isRecycled()) {
+                Bitmap createBitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+                M = createBitmap;
+                createBitmap.eraseColor(-16777216);
+            }
+            bitmap = M;
+        }
+        return bitmap;
+    }
+
+    public static boolean E(String str) {
+        if (str != null && str.endsWith("avatar")) {
             return true;
         }
         return false;
     }
 
-    public final void B() {
-        boolean z;
+    public static boolean G(URL url) {
+        InetAddress[] allByName;
+        byte[] address;
         int i;
-        cx4 w;
-        if (!this.b0 && this.e0 == null && this.W) {
-            int i2 = 0;
-            for (wt5 wt5Var : this.P) {
-                if (wt5Var.y() == null) {
-                    return;
-                }
-            }
-            w5e w5eVar = this.c0;
-            if (w5eVar != null) {
-                int i3 = w5eVar.a;
-                int[] iArr = new int[i3];
-                this.e0 = iArr;
-                Arrays.fill(iArr, -1);
-                for (int i4 = 0; i4 < i3; i4++) {
-                    int i5 = 0;
-                    while (true) {
-                        wt5[] wt5VarArr = this.P;
-                        if (i5 < wt5VarArr.length) {
-                            cx4 y = wt5VarArr[i5].y();
-                            y.getClass();
-                            cx4 cx4Var = this.c0.a(i4).d[0];
-                            String str = y.t;
-                            String str2 = cx4Var.t;
-                            int h = vt7.h(str);
-                            if (h != 3) {
-                                if (h == vt7.h(str2)) {
-                                    break;
-                                }
-                                i5++;
-                            } else {
-                                if (!Objects.equals(str, str2)) {
-                                    continue;
-                                } else if ((!"application/cea-608".equals(str) && !"application/cea-708".equals(str)) || y.T == cx4Var.T) {
-                                    break;
-                                }
-                                i5++;
-                            }
-                        }
-                    }
-                    this.e0[i4] = i5;
-                }
-                ArrayList arrayList = this.M;
-                int size = arrayList.size();
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    ((tt5) obj).c();
-                }
-                return;
-            }
-            int length = this.P.length;
-            int i6 = 0;
-            int i7 = -1;
-            int i8 = -2;
-            while (true) {
-                int i9 = 1;
-                if (i6 >= length) {
-                    break;
-                }
-                cx4 y2 = this.P[i6].y();
-                y2.getClass();
-                String str3 = y2.t;
-                if (vt7.m(str3)) {
-                    i9 = 2;
-                } else if (!vt7.i(str3)) {
-                    if (vt7.l(str3)) {
-                        i9 = 3;
-                    } else {
-                        i9 = -2;
+        String protocol = url.getProtocol();
+        if ("http".equalsIgnoreCase(protocol) || "https".equalsIgnoreCase(protocol)) {
+            String host = url.getHost();
+            if (!TextUtils.isEmpty(host) && (allByName = InetAddress.getAllByName(host)) != null && allByName.length != 0) {
+                for (InetAddress inetAddress : allByName) {
+                    if (!inetAddress.isAnyLocalAddress() && !inetAddress.isLoopbackAddress() && !inetAddress.isLinkLocalAddress() && !inetAddress.isSiteLocalAddress() && !inetAddress.isMulticastAddress() && ((address = inetAddress.getAddress()) == null || ((address.length != 4 || ((i = address[0] & 255) != 0 && (i != 100 || (address[1] & 192) != 64))) && (address.length != 16 || (address[0] & 254) != 252)))) {
                     }
                 }
-                if (z(i9) > z(i8)) {
-                    i7 = i6;
-                    i8 = i9;
-                } else if (i9 == i8 && i7 != -1) {
-                    i7 = -1;
-                }
-                i6++;
+                return true;
             }
-            v5e v5eVar = this.d.i;
-            int i10 = v5eVar.a;
-            this.f0 = -1;
-            this.e0 = new int[length];
-            for (int i11 = 0; i11 < length; i11++) {
-                this.e0[i11] = i11;
+        }
+        return false;
+    }
+
+    public static android.graphics.Bitmap H(java.lang.String r18, android.net.Uri r19, float r20, float r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt5.H(java.lang.String, android.net.Uri, float, float, boolean):android.graphics.Bitmap");
+    }
+
+    public static void S(org.telegram.tgnet.TLRPC.Message r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt5.S(org.telegram.tgnet.TLRPC$Message):void");
+    }
+
+    public static void T(ArrayList arrayList) {
+        if (arrayList != null && !arrayList.isEmpty()) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                S((TLRPC.Message) arrayList.get(i));
             }
-            v5e[] v5eVarArr = new v5e[length];
-            int i12 = 0;
-            while (i12 < length) {
-                cx4 y3 = this.P[i12].y();
-                y3.getClass();
-                cx4 cx4Var2 = this.f;
-                String str4 = this.a;
-                if (i12 == i7) {
-                    cx4[] cx4VarArr = new cx4[i10];
-                    for (int i13 = i2; i13 < i10; i13++) {
-                        cx4 cx4Var3 = v5eVar.d[i13];
-                        if (i8 == 1 && cx4Var2 != null) {
-                            cx4Var3 = cx4Var3.e(cx4Var2);
-                        }
-                        if (i10 == 1) {
-                            w = y3.e(cx4Var3);
-                        } else {
-                            w = w(cx4Var3, y3, true);
-                        }
-                        cx4VarArr[i13] = w;
-                    }
-                    v5eVarArr[i12] = new v5e(str4, cx4VarArr);
-                    this.f0 = i12;
-                    i = 0;
-                } else {
-                    cx4Var2 = (i8 == 2 && vt7.i(y3.t)) ? null : null;
-                    StringBuilder l = w50.l(str4, ":muxed:");
-                    l.append(i12 < i7 ? i12 : i12 - 1);
-                    String sb = l.toString();
-                    i = 0;
-                    bx4 a = w(cx4Var2, y3, false).a();
-                    a.m = str4;
-                    v5eVarArr[i12] = new v5e(sb, new cx4(a));
-                }
-                i12++;
-                i2 = i;
-            }
-            int i14 = i2;
-            this.c0 = u(v5eVarArr);
-            if (this.d0 == null) {
-                z = 1;
+        }
+    }
+
+    public static TLRPC.PhotoSize U(Bitmap bitmap, float f, float f2, int i, int i2, int i3) {
+        return X(null, bitmap, Bitmap.CompressFormat.JPEG, f, f2, i, false, i2, i3, false);
+    }
+
+    public static TLRPC.PhotoSize V(Bitmap bitmap, float f, float f2, int i, boolean z) {
+        return X(null, bitmap, Bitmap.CompressFormat.JPEG, f, f2, i, z, 0, 0, false);
+    }
+
+    public static TLRPC.PhotoSize W(Bitmap bitmap, Bitmap.CompressFormat compressFormat, float f, float f2, int i) {
+        return X(null, bitmap, compressFormat, f, f2, i, false, 101, 101, false);
+    }
+
+    public static org.telegram.tgnet.TLRPC.PhotoSize X(org.telegram.tgnet.TLRPC.PhotoSize r17, android.graphics.Bitmap r18, android.graphics.Bitmap.CompressFormat r19, float r20, float r21, int r22, boolean r23, int r24, int r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt5.X(org.telegram.tgnet.TLRPC$PhotoSize, android.graphics.Bitmap, android.graphics.Bitmap$CompressFormat, float, float, int, boolean, int, int, boolean):org.telegram.tgnet.TLRPC$PhotoSize");
+    }
+
+    public static org.telegram.tgnet.TLRPC.PhotoSize Y(org.telegram.tgnet.TLRPC.PhotoSize r5, android.graphics.Bitmap r6, android.graphics.Bitmap.CompressFormat r7, int r8, int r9, float r10, int r11, boolean r12, boolean r13, boolean r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt5.Y(org.telegram.tgnet.TLRPC$PhotoSize, android.graphics.Bitmap, android.graphics.Bitmap$CompressFormat, int, int, float, int, boolean, boolean, boolean):org.telegram.tgnet.TLRPC$PhotoSize");
+    }
+
+    public static boolean Z(Uri uri, String str) {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        if (str == null && uri != null && uri.getScheme() != null) {
+            if (uri.getScheme().contains("file")) {
+                str = uri.getPath();
             } else {
-                z = i14;
-            }
-            i4h.q(z);
-            this.d0 = Collections.EMPTY_SET;
-            this.X = true;
-            this.c.b1();
-        }
-    }
-
-    public final void C() {
-        this.s.b();
-        vs5 vs5Var = this.d;
-        ck0 ck0Var = vs5Var.o;
-        if (ck0Var == null) {
-            Uri uri = vs5Var.p;
-            if (uri != null && uri.equals(vs5Var.q)) {
-                vs5Var.g.i(vs5Var.p);
-                return;
-            }
-            return;
-        }
-        throw ck0Var;
-    }
-
-    public final void D(v5e[] v5eVarArr, int... iArr) {
-        this.c0 = u(v5eVarArr);
-        this.d0 = new HashSet();
-        for (int i : iArr) {
-            this.d0.add(this.c0.a(i));
-        }
-        this.f0 = 0;
-        this.L.post(new lb5(this.c, (byte) 22));
-        this.X = true;
-    }
-
-    public final void E() {
-        for (wt5 wt5Var : this.P) {
-            wt5Var.G(this.l0);
-        }
-        this.l0 = false;
-    }
-
-    @Override
-    public final z5e E0(int i, int i2) {
-        xs5 xs5Var;
-        Integer valueOf = Integer.valueOf(i2);
-        Set set = t0;
-        boolean contains = set.contains(valueOf);
-        boolean z = false;
-        HashSet hashSet = this.R;
-        SparseIntArray sparseIntArray = this.S;
-        ?? r5 = 0;
-        r5 = 0;
-        if (contains) {
-            i4h.f(set.contains(Integer.valueOf(i2)));
-            int i3 = sparseIntArray.get(i2, -1);
-            if (i3 != -1) {
-                if (hashSet.add(Integer.valueOf(i2))) {
-                    this.Q[i3] = i;
-                }
-                r5 = this.Q[i3] == i ? this.P[i3] : n(i, i2);
-            }
-        } else {
-            int i4 = 0;
-            while (true) {
-                ?? r1 = this.P;
-                if (i4 >= r1.length) {
-                    break;
-                } else if (this.Q[i4] == i) {
-                    r5 = r1[i4];
-                    break;
-                } else {
-                    i4++;
+                try {
+                    str = nm.V0(uri);
+                } catch (Throwable th) {
+                    tg4.g(th, true);
                 }
             }
         }
-        if (r5 == 0) {
-            if (this.p0) {
-                return n(i, i2);
+        if (str != null) {
+            BitmapFactory.decodeFile(str, options);
+        } else if (uri != null) {
+            try {
+                InputStream openInputStream = a.b.getContentResolver().openInputStream(uri);
+                BitmapFactory.decodeStream(openInputStream, null, options);
+                openInputStream.close();
+            } catch (Throwable th2) {
+                tg4.g(th2, true);
+                return false;
             }
-            int length = this.P.length;
-            if (i2 == 1 || i2 == 2) {
-                z = true;
-            }
-            r5 = new wt5(this.e, this.h, this.n, this.N);
-            r5.t = this.j0;
-            if (z) {
-                r5.L = this.r0;
-                r5.C = true;
-            }
-            long j = this.q0;
-            if (r5.I != j) {
-                r5.I = j;
-                r5.C = true;
-            }
-            if (this.s0 != null) {
-                r5.F = xs5Var.w;
-            }
-            r5.f = this;
-            int i5 = length + 1;
-            int[] copyOf = Arrays.copyOf(this.Q, i5);
-            this.Q = copyOf;
-            copyOf[length] = i;
-            wt5[] wt5VarArr = this.P;
-            String str = ghe.a;
-            ?? copyOf2 = Arrays.copyOf(wt5VarArr, wt5VarArr.length + 1);
-            copyOf2[wt5VarArr.length] = r5;
-            this.P = (wt5[]) copyOf2;
-            boolean[] copyOf3 = Arrays.copyOf(this.i0, i5);
-            this.i0 = copyOf3;
-            copyOf3[length] = z;
-            this.g0 |= z;
-            hashSet.add(Integer.valueOf(i2));
-            sparseIntArray.append(i2, length);
-            if (z(i2) > z(this.U)) {
-                this.V = length;
-                this.U = i2;
-            }
-            this.h0 = Arrays.copyOf(this.h0, i5);
         }
-        if (i2 == 5) {
-            vt5 vt5Var = this.T;
-            if (vt5Var == null) {
-                vt5 vt5Var2 = new vt5(r5, this.x ? 1 : 0);
-                this.T = vt5Var2;
-                return vt5Var2;
-            }
-            return vt5Var;
-        }
-        return r5;
-    }
-
-    public final boolean F(long j, boolean z) {
-        xs5 xs5Var;
-        boolean z2;
-        boolean J;
-        this.j0 = j;
-        if (A()) {
-            this.k0 = j;
+        float f = options.outWidth;
+        float f2 = options.outHeight;
+        if (f / f2 > 10.0f || f2 / f > 10.0f) {
             return true;
         }
-        boolean z3 = this.d.r;
-        ArrayList arrayList = this.H;
-        if (z3) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                xs5Var = (xs5) arrayList.get(i);
-                if (xs5Var.h == j) {
-                    break;
-                }
+        return false;
+    }
+
+    public static int a0(BitmapDrawable bitmapDrawable) {
+        if (bitmapDrawable instanceof rn) {
+            rn rnVar = (rn) bitmapDrawable;
+            return (Math.max(rnVar.getIntrinsicHeight() * rnVar.getIntrinsicWidth(), rnVar.n0 * rnVar.m0) << 2) * 3;
+        } else if (bitmapDrawable instanceof pa9) {
+            pa9 pa9Var = (pa9) bitmapDrawable;
+            int i = pa9Var.b * pa9Var.c;
+            if (pa9Var.K) {
+                return i << 1;
             }
+            return i << 3;
+        } else {
+            return bitmapDrawable.getBitmap().getByteCount();
         }
-        xs5Var = null;
-        if (this.W && !z && !arrayList.isEmpty()) {
-            int length = this.P.length;
-            for (int i2 = 0; i2 < length; i2++) {
-                wt5 wt5Var = this.P[i2];
-                if (xs5Var != null) {
-                    J = wt5Var.I(xs5Var.f(i2));
-                } else {
-                    long h = h();
-                    if (h != Long.MIN_VALUE && j >= h) {
-                        z2 = false;
+    }
+
+    public static boolean b(File file, File file2, int i) {
+        File file3;
+        File file4;
+        byte[] bArr;
+        RandomAccessFile randomAccessFile;
+        RandomAccessFile randomAccessFile2 = null;
+        try {
+            try {
+                if (i == 0) {
+                    file3 = new File(file, "000000000_999999_temp.f");
+                    file4 = new File(file2, "000000000_999999.f");
+                } else if (i != 3 && i != 5 && i != 6) {
+                    if (i == 1) {
+                        file3 = new File(file, "000000000_999999_temp.f");
+                        file4 = new File(file2, "000000000_999999.f");
+                    } else if (i == 2) {
+                        file3 = new File(file, "000000000_999999_temp.f");
+                        file4 = new File(file2, "000000000_999999.f");
                     } else {
-                        z2 = true;
+                        file4 = null;
+                        file3 = null;
                     }
-                    J = wt5Var.J(j, z2);
+                } else {
+                    file3 = new File(file, "000000000_999999_temp.f");
+                    file4 = new File(file2, "000000000_999999.f");
                 }
-                if (J || (!this.i0[i2] && this.g0)) {
+                bArr = new byte[1024];
+                file3.createNewFile();
+                randomAccessFile = new RandomAccessFile(file3, "rws");
+            } catch (Exception e) {
+                e = e;
+            }
+        } catch (Throwable th) {
+            th = th;
+        }
+        try {
+            randomAccessFile.write(bArr);
+            randomAccessFile.close();
+            boolean renameTo = file3.renameTo(file4);
+            file3.delete();
+            file4.delete();
+            if (renameTo) {
+                return true;
+            }
+            return false;
+        } catch (Exception e2) {
+            e = e2;
+            randomAccessFile2 = randomAccessFile;
+            tg4.g(e, true);
+            if (randomAccessFile2 != null) {
+                try {
+                    randomAccessFile2.close();
+                    return false;
+                } catch (Exception e3) {
+                    tg4.g(e3, true);
+                    return false;
                 }
             }
             return false;
-        }
-        this.k0 = j;
-        this.n0 = false;
-        arrayList.clear();
-        ta7 ta7Var = this.s;
-        if (ta7Var.b0()) {
-            if (this.W) {
-                for (wt5 wt5Var2 : this.P) {
-                    wt5Var2.l();
+        } catch (Throwable th2) {
+            th = th2;
+            randomAccessFile2 = randomAccessFile;
+            if (randomAccessFile2 != null) {
+                try {
+                    randomAccessFile2.close();
+                } catch (Exception e4) {
+                    tg4.g(e4, true);
                 }
             }
-            ta7Var.r();
-            return true;
+            throw th;
         }
-        ta7Var.d = null;
-        E();
-        return true;
     }
 
-    @Override
-    public final void G(pn6 pn6Var, long j, long j2) {
-        yl2 yl2Var = (yl2) pn6Var;
-        this.O = null;
-        if (yl2Var instanceof rs5) {
-            rs5 rs5Var = (rs5) yl2Var;
-            byte[] bArr = rs5Var.s;
-            vs5 vs5Var = this.d;
-            vs5Var.n = bArr;
-            zo4 zo4Var = vs5Var.k;
-            Uri uri = rs5Var.b.a;
-            byte[] bArr2 = rs5Var.x;
-            bArr2.getClass();
-            uri.getClass();
-            byte[] bArr3 = (byte[]) ((t05) zo4Var.b).put(uri, bArr2);
+    public static boolean b0(yt5 yt5Var, String str) {
+        if (!str.endsWith("_firstframe") && !str.endsWith("_lastframe")) {
+            if ((yt5Var != null && (xa7.V2(yt5Var.i, true) || yt5Var.p == 1 || xa7.a5(yt5Var.i))) || E(str)) {
+                return true;
+            }
+            return false;
         }
-        jn6 jn6Var = new jn6(yl2Var.a, yl2Var.b, j);
-        jlb jlbVar = yl2Var.r;
-        jn6Var.d = jlbVar.c;
-        jn6Var.e = jlbVar.d;
-        jn6Var.f = j2;
-        jn6Var.g = jlbVar.b;
-        kn6 kn6Var = new kn6(jn6Var);
-        this.r.getClass();
-        this.w.r(kn6Var, yl2Var.c, this.b, yl2Var.d, yl2Var.e, yl2Var.f, yl2Var.h, yl2Var.n);
-        if (!this.X) {
-            xn6 xn6Var = new xn6();
-            xn6Var.a = this.j0;
-            s(new yn6(xn6Var));
-            return;
-        }
-        this.c.b0(this);
+        return false;
     }
 
-    public final void H(long r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt5.H(long):void");
-    }
-
-    @Override
-    public final defpackage.nn6 N0(defpackage.pn6 r23, long r24, long r26, java.io.IOException r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt5.N0(pn6, long, long, java.io.IOException, int):nn6");
-    }
-
-    @Override
-    public final void S() {
-        this.p0 = true;
-        this.L.post(this.K);
-    }
-
-    @Override
-    public final void a() {
-        this.L.post(this.J);
-    }
-
-    public final void b() {
-        i4h.q(this.X);
-        this.c0.getClass();
-        this.d0.getClass();
-    }
-
-    @Override
-    public final void d() {
-        wt5[] wt5VarArr;
-        for (wt5 wt5Var : this.P) {
-            wt5Var.G(true);
-            zx3 zx3Var = wt5Var.h;
-            if (zx3Var != null) {
-                zx3Var.c(wt5Var.e);
-                wt5Var.h = null;
-                wt5Var.g = null;
+    public static BitmapDrawable i(ArrayList arrayList) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (arrayList.get(i) instanceof TLRPC.TL_photoStrippedSize) {
+                return new BitmapDrawable(a.b.getResources(), B("b", ((TLRPC.TL_photoStrippedSize) arrayList.get(i)).bytes));
             }
         }
+        return null;
     }
 
-    @Override
-    public final boolean f() {
-        return this.s.b0();
+    public static String j(String str) {
+        if (str == null) {
+            return null;
+        }
+        int indexOf = str.indexOf(64);
+        if (indexOf >= 0) {
+            return str.substring(0, indexOf);
+        }
+        return str;
     }
 
-    @Override
-    public final long h() {
-        if (A()) {
-            return this.k0;
+    public static String k(File file) {
+        StringBuilder sb = new StringBuilder();
+        if (file == null) {
+            return "";
         }
-        if (this.n0) {
-            return Long.MIN_VALUE;
-        }
-        return y().n;
-    }
-
-    public final boolean j(int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt5.j(int):boolean");
-    }
-
-    @Override
-    public final void p(pn6 pn6Var, long j, long j2, boolean z) {
-        yl2 yl2Var = (yl2) pn6Var;
-        this.O = null;
-        jn6 jn6Var = new jn6(yl2Var.a, yl2Var.b, j);
-        jlb jlbVar = yl2Var.r;
-        jn6Var.d = jlbVar.c;
-        jn6Var.e = jlbVar.d;
-        jn6Var.f = j2;
-        jn6Var.g = jlbVar.b;
-        kn6 kn6Var = new kn6(jn6Var);
-        this.r.getClass();
-        this.w.p(kn6Var, yl2Var.c, this.b, yl2Var.d, yl2Var.e, yl2Var.f, yl2Var.h, yl2Var.n);
-        if (!z) {
-            if (A() || this.Y == 0) {
-                E();
-            }
-            if (this.Y > 0) {
-                this.c.b0(this);
-            }
-        }
-    }
-
-    @Override
-    public final boolean s(defpackage.yn6 r69) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt5.s(yn6):boolean");
-    }
-
-    @Override
-    public final long t() {
-        if (this.n0) {
-            return Long.MIN_VALUE;
-        }
-        if (A()) {
-            return this.k0;
-        }
-        long j = this.j0;
-        xs5 y = y();
-        if (!y.b0) {
-            ArrayList arrayList = this.H;
-            if (arrayList.size() > 1) {
-                y = (xs5) w50.g(2, arrayList);
-            } else {
-                y = null;
-            }
-        }
-        if (y != null) {
-            j = Math.max(j, y.n);
-        }
-        if (this.W) {
-            for (wt5 wt5Var : this.P) {
-                j = Math.max(j, wt5Var.s());
-            }
-        }
-        return j;
-    }
-
-    public final w5e u(v5e[] v5eVarArr) {
-        for (int i = 0; i < v5eVarArr.length; i++) {
-            v5e v5eVar = v5eVarArr[i];
-            cx4[] cx4VarArr = new cx4[v5eVar.a];
-            for (int i2 = 0; i2 < v5eVar.a; i2++) {
-                cx4 cx4Var = v5eVar.d[i2];
-                int C0 = this.h.C0(cx4Var);
-                bx4 a = cx4Var.a();
-                a.W = C0;
-                cx4VarArr[i2] = new cx4(a);
-            }
-            v5eVarArr[i] = new v5e(v5eVar.b, cx4VarArr);
-        }
-        return new w5e(v5eVarArr);
-    }
-
-    @Override
-    public final void v(long j) {
-        int size;
-        ta7 ta7Var = this.s;
-        if (!ta7Var.X() && !A()) {
-            boolean b0 = ta7Var.b0();
-            boolean z = false;
-            vs5 vs5Var = this.d;
-            ArrayList arrayList = this.H;
-            List list = this.I;
-            if (b0) {
-                yl2 yl2Var = this.O;
-                yl2Var.getClass();
-                if (!(yl2Var instanceof xs5) || j(arrayList.size() - 1)) {
-                    long j2 = this.o0;
-                    if (j2 == Long.MIN_VALUE || yl2Var.h < j2) {
-                        if (vs5Var.o == null) {
-                            z = vs5Var.s.g(j, yl2Var, list);
-                        }
-                        if (!z) {
-                            return;
-                        }
+        try {
+            GZIPInputStream gZIPInputStream = new GZIPInputStream(new FileInputStream(file));
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(gZIPInputStream, "UTF-8"));
+            while (true) {
+                try {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine != null) {
+                        sb.append(readLine);
+                    } else {
+                        String sb2 = sb.toString();
+                        bufferedReader.close();
+                        gZIPInputStream.close();
+                        return sb2;
                     }
-                    ta7Var.r();
-                    return;
+                } catch (Throwable th) {
+                    try {
+                        bufferedReader.close();
+                    } catch (Throwable th2) {
+                        th.addSuppressed(th2);
+                    }
+                    throw th;
                 }
-                return;
             }
-            int size2 = list.size();
-            while (size2 > 0 && vs5Var.c((xs5) list.get(size2 - 1)) == 2) {
-                size2--;
-            }
-            if (size2 < list.size()) {
-                x(size2);
-            }
-            int size3 = arrayList.size();
-            if (vs5Var.o == null && vs5Var.s.length() >= 2) {
-                size = vs5Var.s.k(j, list);
+        } catch (Exception unused) {
+            return "";
+        }
+    }
+
+    public static TLRPC.TL_photoSize_layer127 m(String str) {
+        File B;
+        if (str == null) {
+            return null;
+        }
+        try {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(str, options);
+            int i = options.outWidth;
+            int i2 = options.outHeight;
+            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = new TLRPC.TL_fileLocationToBeDeprecated();
+            tL_fileLocationToBeDeprecated.volume_id = -2147483648L;
+            tL_fileLocationToBeDeprecated.dc_id = Integer.MIN_VALUE;
+            tL_fileLocationToBeDeprecated.local_id = fna.p();
+            tL_fileLocationToBeDeprecated.file_reference = new byte[0];
+            TLRPC.TL_photoSize_layer127 tL_photoSize_layer127 = new TLRPC.TL_photoSize_layer127();
+            tL_photoSize_layer127.location = tL_fileLocationToBeDeprecated;
+            tL_photoSize_layer127.w = i;
+            tL_photoSize_layer127.h = i2;
+            if (i <= 100 && i2 <= 100) {
+                tL_photoSize_layer127.type = "s";
+            } else if (i <= 320 && i2 <= 320) {
+                tL_photoSize_layer127.type = "m";
+            } else if (i <= 800 && i2 <= 800) {
+                tL_photoSize_layer127.type = "x";
+            } else if (i <= 1280 && i2 <= 1280) {
+                tL_photoSize_layer127.type = "y";
             } else {
-                size = list.size();
+                tL_photoSize_layer127.type = "w";
             }
-            int min = Math.min(size3, size);
-            if (this.o0 != Long.MIN_VALUE) {
-                while (min > 0 && ((xs5) arrayList.get(min - 1)).h >= this.o0) {
-                    min--;
-                    z = true;
+            StringBuilder sb = new StringBuilder();
+            sb.append(tL_fileLocationToBeDeprecated.volume_id);
+            sb.append("_");
+            String k = emb.k(sb, tL_fileLocationToBeDeprecated.local_id, ".jpg");
+            if (tL_fileLocationToBeDeprecated.volume_id != -2147483648L) {
+                B = og4.B(0);
+            } else {
+                B = og4.B(4);
+            }
+            File file = new File(B, k);
+            new File(str).renameTo(file);
+            tL_photoSize_layer127.size = (int) file.length();
+            return tL_photoSize_layer127;
+        } catch (Exception e) {
+            tg4.g(e, true);
+            return null;
+        }
+    }
+
+    public static void n(TLRPC.PhotoSize photoSize) {
+        if (photoSize != null) {
+            byte[] bArr = photoSize.bytes;
+            if (bArr == null || bArr.length == 0) {
+                og4.I(b6f.w0);
+                try {
+                    RandomAccessFile randomAccessFile = new RandomAccessFile(og4.M(photoSize, null, true, true), "r");
+                    if (((int) randomAccessFile.length()) < 20000) {
+                        int length = (int) randomAccessFile.length();
+                        byte[] bArr2 = new byte[length];
+                        photoSize.bytes = bArr2;
+                        randomAccessFile.readFully(bArr2, 0, length);
+                    }
+                } catch (Throwable th) {
+                    tg4.g(th, true);
                 }
             }
-            if (min < arrayList.size()) {
-                x(min);
-            }
-            if (z) {
-                this.k0 = -9223372036854775807L;
-                this.n0 = true;
-            }
         }
     }
 
-    @Override
-    public final void w0(pn6 pn6Var, long j, long j2, int i) {
-        yl2 yl2Var = (yl2) pn6Var;
-        jn6 jn6Var = new jn6(yl2Var.a, yl2Var.b, j);
-        if (i != 0) {
-            jlb jlbVar = yl2Var.r;
-            jn6Var.d = jlbVar.c;
-            jn6Var.e = jlbVar.d;
-            jn6Var.f = j2;
-            jn6Var.g = jlbVar.b;
+    public static Drawable o(String str, List list) {
+        if (list != null) {
+            for (int i = 0; i < list.size(); i++) {
+                ImageReceiver imageReceiver = (ImageReceiver) list.get(i);
+                if (str.equals(imageReceiver.U)) {
+                    return imageReceiver.W;
+                }
+                if (str.equals(imageReceiver.l0)) {
+                    return imageReceiver.n0;
+                }
+            }
+            return null;
         }
-        this.w.v(new kn6(jn6Var), yl2Var.c, this.b, yl2Var.d, yl2Var.e, yl2Var.f, yl2Var.h, yl2Var.n, i);
+        return null;
     }
 
-    public final void x(int i) {
-        ArrayList arrayList;
-        i4h.q(!this.s.b0());
-        while (true) {
-            arrayList = this.H;
-            if (i < arrayList.size()) {
-                if (j(i)) {
-                    break;
+    public static TLRPC.PhotoSize p(TLRPC.Message message) {
+        TLRPC.MessageMedia messageMedia = message.media;
+        int i = 0;
+        if (messageMedia instanceof TLRPC.TL_messageMediaPhoto) {
+            int size = messageMedia.photo.sizes.size();
+            while (i < size) {
+                TLRPC.PhotoSize photoSize = message.media.photo.sizes.get(i);
+                if (photoSize instanceof TLRPC.TL_photoCachedSize) {
+                    return photoSize;
                 }
                 i++;
-            } else {
-                i = -1;
-                break;
+            }
+            return null;
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaDocument) {
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                int size2 = document.thumbs.size();
+                while (i < size2) {
+                    TLRPC.PhotoSize photoSize2 = message.media.document.thumbs.get(i);
+                    if (photoSize2 instanceof TLRPC.TL_photoCachedSize) {
+                        return photoSize2;
+                    }
+                    i++;
+                }
+                return null;
+            }
+            return null;
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
+            TLRPC.Photo photo = messageMedia.webpage.photo;
+            if (photo != null) {
+                int size3 = photo.sizes.size();
+                while (i < size3) {
+                    TLRPC.PhotoSize photoSize3 = message.media.webpage.photo.sizes.get(i);
+                    if (photoSize3 instanceof TLRPC.TL_photoCachedSize) {
+                        return photoSize3;
+                    }
+                    i++;
+                }
+                return null;
+            }
+            return null;
+        } else if ((messageMedia instanceof TLRPC.TL_messageMediaInvoice) && !messageMedia.extended_media.isEmpty() && (message.media.extended_media.get(0) instanceof gfc)) {
+            return ((gfc) message.media.extended_media.get(0)).thumb;
+        } else {
+            return null;
+        }
+    }
+
+    public static tt5 q(TLRPC.Message message) {
+        int i;
+        int i2;
+        float f;
+        Bitmap B;
+        byte[] bArr;
+        float f2;
+        TLRPC.PhotoSize p = p(message);
+        if (p != null && (bArr = p.bytes) != null && bArr.length != 0) {
+            og4.I(b6f.w0);
+            File M2 = og4.M(p, null, true, true);
+            TLRPC.TL_photoSize_layer127 tL_photoSize_layer127 = new TLRPC.TL_photoSize_layer127();
+            tL_photoSize_layer127.w = p.w;
+            tL_photoSize_layer127.h = p.h;
+            tL_photoSize_layer127.location = p.location;
+            tL_photoSize_layer127.size = p.size;
+            tL_photoSize_layer127.type = p.type;
+            if (M2.exists() && message.grouped_id == 0) {
+                PointF W1 = od2.W1(p.w, p.h, 0, 0);
+                Locale locale = Locale.US;
+                TLRPC.FileLocation fileLocation = p.location;
+                long j = fileLocation.volume_id;
+                int i3 = fileLocation.local_id;
+                float f3 = W1.x;
+                String str = j + "_" + i3 + "@" + ((int) (f3 / f2)) + "_" + ((int) (W1.y / nm.p)) + "_b";
+                if (!z().F(str, false)) {
+                    String path = M2.getPath();
+                    float f4 = W1.x;
+                    float f5 = nm.p;
+                    Bitmap H = H(path, null, (int) (f4 / f5), (int) (W1.y / f5), false);
+                    if (H != null) {
+                        Utilities.blurBitmap(H, 3);
+                        float f6 = W1.x;
+                        float f7 = nm.p;
+                        Bitmap createScaledBitmap = Bitmap.createScaledBitmap(H, (int) (f6 / f7), (int) (W1.y / f7), true);
+                        if (createScaledBitmap != H) {
+                            H.recycle();
+                            H = createScaledBitmap;
+                        }
+                        return new tt5(str, new BitmapDrawable(H));
+                    }
+                }
+            }
+        } else {
+            TLRPC.MessageMedia messageMedia = message.media;
+            if (messageMedia instanceof TLRPC.TL_messageMediaDocument) {
+                int size = messageMedia.document.thumbs.size();
+                for (int i4 = 0; i4 < size; i4++) {
+                    TLRPC.PhotoSize photoSize = message.media.document.thumbs.get(i4);
+                    if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
+                        TLRPC.PhotoSize y = og4.y(message.media.document.thumbs, 320, false, null, false);
+                        if (y != null) {
+                            i2 = y.h;
+                            i = y.w;
+                        } else {
+                            int i5 = 0;
+                            while (true) {
+                                if (i5 < message.media.document.attributes.size()) {
+                                    if (message.media.document.attributes.get(i5) instanceof TLRPC.TL_documentAttributeVideo) {
+                                        TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) message.media.document.attributes.get(i5);
+                                        i2 = tL_documentAttributeVideo.h;
+                                        i = tL_documentAttributeVideo.w;
+                                        break;
+                                    }
+                                    i5++;
+                                } else {
+                                    i = 0;
+                                    i2 = 0;
+                                    break;
+                                }
+                            }
+                        }
+                        PointF W12 = od2.W1(i, i2, 0, 0);
+                        Locale locale2 = Locale.US;
+                        String s = yt5.s(message, message, photoSize);
+                        float f8 = W12.x;
+                        String str2 = s + "_false@" + ((int) (f8 / f)) + "_" + ((int) (W12.y / nm.p)) + "_b";
+                        if (!z().F(str2, false) && (B = B(null, photoSize.bytes)) != null) {
+                            Utilities.blurBitmap(B, 3);
+                            float f9 = W12.x;
+                            float f10 = nm.p;
+                            Bitmap createScaledBitmap2 = Bitmap.createScaledBitmap(B, (int) (f9 / f10), (int) (W12.y / f10), true);
+                            if (createScaledBitmap2 != B) {
+                                B.recycle();
+                                B = createScaledBitmap2;
+                            }
+                            return new tt5(str2, new BitmapDrawable(B));
+                        }
+                    }
+                }
             }
         }
-        if (i == -1) {
+        return null;
+    }
+
+    public static File w(String str) {
+        String x = x(str, "jpg");
+        File B = og4.B(4);
+        return new File(B, Utilities.a(str) + "." + x);
+    }
+
+    public static java.lang.String x(java.lang.String r6, java.lang.String r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt5.x(java.lang.String, java.lang.String):java.lang.String");
+    }
+
+    public static xt5 z() {
+        xt5 xt5Var;
+        xt5 xt5Var2 = N;
+        if (xt5Var2 == null) {
+            synchronized (xt5.class) {
+                xt5Var = N;
+                if (xt5Var == null) {
+                    xt5Var = new xt5();
+                    N = xt5Var;
+                }
+            }
+            return xt5Var;
+        }
+        return xt5Var2;
+    }
+
+    public final void D(String str) {
+        HashMap hashMap = this.a;
+        Integer num = (Integer) hashMap.get(str);
+        if (num == null) {
+            hashMap.put(str, 1);
+        } else {
+            hashMap.put(str, Integer.valueOf(num.intValue() + 1));
+        }
+    }
+
+    public final boolean F(String str, boolean z) {
+        if (z) {
+            if (u(str) != null) {
+                return true;
+            }
+            return false;
+        } else if (v(str) != null) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public final void I(int i, String str, String str2) {
+        if (str != null && str.length() != 0) {
+            HashMap hashMap = this.C;
+            if (!hashMap.containsKey(str)) {
+                String x = x(str, str2);
+                File B = og4.B(4);
+                File file = new File(B, Utilities.a(str) + "_temp." + x);
+                file.delete();
+                ot5 ot5Var = new ot5(this, str, file, x, i);
+                this.B.add(ot5Var);
+                hashMap.put(str, ot5Var);
+                nm.h3(new kg4(this, (Object) null, 0, (byte) 4));
+            }
+        }
+    }
+
+    public final void J(org.telegram.messenger.ImageReceiver r38, java.util.List r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt5.J(org.telegram.messenger.ImageReceiver, java.util.List):void");
+    }
+
+    public final void K(String str, String str2) {
+        et5 et5Var = this.c;
+        BitmapDrawable bitmapDrawable = (BitmapDrawable) et5Var.j(str);
+        if (bitmapDrawable == null) {
+            et5Var = this.b;
+            bitmapDrawable = (BitmapDrawable) et5Var.j(str);
+        }
+        this.t.put(str, str2);
+        if (bitmapDrawable != null) {
+            BitmapDrawable bitmapDrawable2 = (BitmapDrawable) et5Var.j(str2);
+            if (bitmapDrawable2 != null && bitmapDrawable2.getBitmap() != null && bitmapDrawable.getBitmap() != null) {
+                Bitmap bitmap = bitmapDrawable2.getBitmap();
+                Bitmap bitmap2 = bitmapDrawable.getBitmap();
+                if (bitmap.getWidth() > bitmap2.getWidth() || bitmap.getHeight() > bitmap2.getHeight()) {
+                    et5Var.r(str);
+                }
+            }
+            this.F = str;
+            et5Var.r(str);
+            et5Var.p(str2, bitmapDrawable);
+            this.F = null;
+        }
+        HashMap hashMap = this.a;
+        Integer num = (Integer) hashMap.get(str);
+        if (num != null) {
+            hashMap.put(str2, num);
+            hashMap.remove(str);
+        }
+    }
+
+    public final void L(BitmapDrawable bitmapDrawable, String str, boolean z) {
+        if (str.endsWith("_nocache")) {
             return;
         }
-        long j = y().n;
-        xs5 xs5Var = (xs5) arrayList.get(i);
-        ghe.d0(i, arrayList.size(), arrayList);
-        for (int i2 = 0; i2 < this.P.length; i2++) {
-            this.P[i2].o(xs5Var.f(i2));
-        }
-        if (arrayList.isEmpty()) {
-            this.k0 = Math.max(this.j0, xs5Var.h);
+        if (z) {
+            this.b.p(str, bitmapDrawable);
         } else {
-            ((xs5) hyg.c(arrayList)).d0 = true;
+            this.c.p(str, bitmapDrawable);
         }
-        this.n0 = false;
-        this.w.C(xs5Var.h, this.U, j);
     }
 
-    public final xs5 y() {
-        return (xs5) w50.g(1, this.H);
+    public final void M(ArrayList arrayList) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            L(((tt5) arrayList.get(i)).a, ((tt5) arrayList.get(i)).b, true);
+        }
     }
 
-    @Override
-    public final void F0(aha ahaVar) {
+    public final void N(String str) {
+        this.a.remove(str);
+        this.c.r(str);
+        this.b.r(str);
+    }
+
+    public final void O(String str, String str2, yt5 yt5Var, boolean z) {
+        if (z) {
+            nm.h3(new ke5((Object) this, str, (Serializable) str2, (Object) yt5Var, (byte) 6));
+        } else {
+            P(str, str2, yt5Var);
+        }
+    }
+
+    public final void P(String str, String str2, yt5 yt5Var) {
+        for (int i = 0; i < 2; i++) {
+            ArrayList arrayList = null;
+            if (i == 0) {
+                ArrayList arrayList2 = (ArrayList) ((LinkedHashMap) this.c.d).get(str);
+                if (arrayList2 != null) {
+                    arrayList = new ArrayList(arrayList2);
+                }
+            } else {
+                ArrayList arrayList3 = (ArrayList) ((LinkedHashMap) this.b.d).get(str);
+                if (arrayList3 != null) {
+                    arrayList = new ArrayList(arrayList3);
+                }
+            }
+            int i2 = yv7.v4;
+            if (arrayList != null) {
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    String str3 = (String) arrayList.get(i3);
+                    String o = ss6.o(str, "@", str3);
+                    String str4 = str2 + "@" + str3;
+                    K(o, str4);
+                    yv7.e().k(i2, o, str4, yt5Var);
+                }
+            } else {
+                K(str, str2);
+                yv7.e().k(i2, str, str2, yt5Var);
+            }
+        }
+    }
+
+    public final void Q(boolean z) {
+        if (z) {
+            this.y--;
+        }
+        while (this.y < 4) {
+            LinkedList linkedList = this.o;
+            if (!linkedList.isEmpty()) {
+                try {
+                    ((kt5) linkedList.poll()).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
+                    this.y++;
+                } catch (Throwable unused) {
+                    Q(false);
+                }
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void R(boolean z) {
+        if (z) {
+            this.x--;
+        }
+        while (this.x < 4) {
+            LinkedList linkedList = this.n;
+            if (!linkedList.isEmpty()) {
+                st5 st5Var = (st5) linkedList.poll();
+                if (st5Var != null) {
+                    st5Var.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
+                    this.x++;
+                }
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void a(String str, zuf zufVar) {
+        if (str != null && zufVar != null) {
+            this.A.put(str, zufVar);
+        }
+    }
+
+    public final void c(String str) {
+        HashMap hashMap = this.C;
+        ot5 ot5Var = (ot5) hashMap.get(str);
+        if (ot5Var != null) {
+            ot5Var.cancel(true);
+            hashMap.remove(str);
+            this.B.remove(ot5Var);
+        }
+        Runnable runnable = (Runnable) this.D.get(str);
+        if (runnable != null) {
+            nm.r(runnable);
+        }
+        nm.h3(new kg4(this, (Object) null, 0, (byte) 4));
+    }
+
+    public final void d(ImageReceiver imageReceiver, boolean z) {
+        ArrayList arrayList = imageReceiver.z1;
+        HashMap hashMap = jvf.f;
+        if (hashMap != null) {
+            Iterator it = hashMap.entrySet().iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                }
+                Map.Entry entry = (Map.Entry) it.next();
+                String str = (String) entry.getKey();
+                ArrayList arrayList2 = (ArrayList) entry.getValue();
+                int i = 0;
+                while (true) {
+                    if (i >= arrayList2.size()) {
+                        break;
+                    } else if (((Pair) arrayList2.get(i)).first == imageReceiver) {
+                        arrayList2.remove(i);
+                        break;
+                    } else {
+                        i++;
+                    }
+                }
+                if (arrayList2.isEmpty()) {
+                    jvf.f.remove(str);
+                    break;
+                }
+            }
+        }
+        boolean isEmpty = arrayList.isEmpty();
+        is3 is3Var = this.s;
+        if (!isEmpty) {
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                is3Var.a((Runnable) arrayList.get(i2));
+            }
+            arrayList.clear();
+        }
+        arrayList.add(null);
+        is3Var.b(new eg7(this, z, imageReceiver, (byte) 25));
+    }
+
+    public final void e(Runnable runnable) {
+        ((ls3) this.p.b).execute(new va5(this, runnable, (byte) 16));
+    }
+
+    public final void f() {
+        this.b.w(-1, null);
+        this.c.w(-1, null);
+        this.e.w(-1, null);
+    }
+
+    public final void g(final ImageReceiver imageReceiver, final String str, final String str2, final String str3, final yt5 yt5Var, final String str4, final long j, final int i, final int i2, final int i3, final int i4) {
+        final boolean z;
+        long j2;
+        if (str2 != null && str != null && yt5Var != null) {
+            int z2 = imageReceiver.z(i2);
+            if (z2 == 0) {
+                z2 = this.G;
+                if (i2 == 1) {
+                    imageReceiver.d0 = z2;
+                } else if (i2 == 3) {
+                    imageReceiver.m0 = z2;
+                } else {
+                    imageReceiver.V = z2;
+                }
+                int i5 = z2 + 1;
+                this.G = i5;
+                if (i5 == Integer.MAX_VALUE) {
+                    this.G = 0;
+                }
+            }
+            final int i6 = z2;
+            final boolean z3 = imageReceiver.J0;
+            final Object obj = imageReceiver.h;
+            final TLRPC.Document document = imageReceiver.L0;
+            final boolean z4 = imageReceiver.K0;
+            final int i7 = imageReceiver.d;
+            if (i2 == 0 && imageReceiver.M0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Runnable runnable = new Runnable() {
+                @Override
+                public final void run() {
+                    throw new UnsupportedOperationException("Method not decompiled: defpackage.dt5.run():void");
+                }
+            };
+            if (imageReceiver.w == 0) {
+                j2 = 0;
+            } else {
+                j2 = 1;
+            }
+            this.s.c(runnable, j2);
+            imageReceiver.z1.add(runnable);
+        }
+    }
+
+    public final android.util.SparseArray h() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt5.h():android.util.SparseArray");
+    }
+
+    public final boolean l(String str) {
+        HashMap hashMap = this.a;
+        Integer num = (Integer) hashMap.get(str);
+        if (num == null) {
+            return true;
+        }
+        if (num.intValue() == 1) {
+            hashMap.remove(str);
+            return true;
+        }
+        hashMap.put(str, Integer.valueOf(num.intValue() - 1));
+        return false;
+    }
+
+    public final void r(int i, File file, vt5 vt5Var) {
+        if ((i == 0 || i == 2 || i == 3) && file != null) {
+            if (((wt5) this.v.get(og4.t(null, vt5Var.a))) == null) {
+                this.r.b(new wt5(this, i, file, vt5Var));
+            }
+        }
+    }
+
+    public final Float s(String str) {
+        long[] jArr;
+        if (str == null || (jArr = (long[]) this.u.get(str)) == null) {
+            return null;
+        }
+        long j = jArr[1];
+        if (j == 0) {
+            return Float.valueOf(0.0f);
+        }
+        return Float.valueOf(Math.min(1.0f, ((float) jArr[0]) / ((float) j)));
+    }
+
+    public final long[] t(String str) {
+        if (str == null) {
+            return null;
+        }
+        return (long[]) this.u.get(str);
+    }
+
+    public final BitmapDrawable u(String str) {
+        BitmapDrawable bitmapDrawable = (BitmapDrawable) this.e.j(str);
+        if (bitmapDrawable instanceof rn) {
+            rn rnVar = (rn) bitmapDrawable;
+            if (!rnVar.g0 && rnVar.I0 < 15) {
+                return bitmapDrawable;
+            }
+            this.e.r(str);
+            return null;
+        }
+        return bitmapDrawable;
+    }
+
+    public final BitmapDrawable v(String str) {
+        BitmapDrawable bitmapDrawable = (BitmapDrawable) this.c.j(str);
+        if (bitmapDrawable == null) {
+            bitmapDrawable = (BitmapDrawable) this.b.j(str);
+        }
+        if (bitmapDrawable == null) {
+            bitmapDrawable = (BitmapDrawable) this.d.j(str);
+        }
+        if (bitmapDrawable == null) {
+            return u(str);
+        }
+        return bitmapDrawable;
+    }
+
+    public final BitmapDrawable y(TLObject tLObject) {
+        String str = null;
+        if (tLObject == null) {
+            return null;
+        }
+        if (tLObject instanceof TLRPC.FileLocation) {
+            TLRPC.FileLocation fileLocation = (TLRPC.FileLocation) tLObject;
+            str = fileLocation.volume_id + "_" + fileLocation.local_id;
+        } else if (tLObject instanceof TLRPC.Document) {
+            TLRPC.Document document = (TLRPC.Document) tLObject;
+            str = document.dc_id + "_" + document.id;
+        } else if (tLObject instanceof r6a) {
+            rmc rmcVar = ((r6a) tLObject).b;
+            str = rmcVar.dc_id + "_" + rmcVar.id;
+        } else if (tLObject instanceof zuf) {
+            str = Utilities.a(((zuf) tLObject).a);
+        }
+        return v(str + "@50_50");
     }
 }

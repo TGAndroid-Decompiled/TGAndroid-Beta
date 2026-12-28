@@ -1,205 +1,293 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
+import android.content.Context;
+import android.util.SparseIntArray;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
-public final class o22 {
-    public final e a;
-    public final TLRPC.Chat b;
-    public final int c;
-    public FrameLayout d;
-    public l22 e;
-    public LinearLayout f;
-    public TextView g;
-    public ImageView h;
-    public m22 i;
-    public TLRPC.ChatFull j;
-    public int k;
-    public int l = -1;
-    public n22 m;
+public final class o22 extends jf9 {
+    public int H;
+    public int I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public int N;
+    public l22 P;
+    public int Q;
+    public int R;
+    public int S;
+    public final v22 T;
+    public final Context c;
+    public int d;
+    public int e;
+    public int f;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
+    public final ArrayList h = new ArrayList();
+    public final SparseIntArray O = new SparseIntArray();
 
-    public o22(e eVar, TLRPC.Chat chat) {
-        this.a = eVar;
-        this.b = chat;
-        this.c = eVar.getCurrentAccount();
+    public o22(v22 v22Var, Context context) {
+        this.T = v22Var;
+        this.c = context;
     }
 
-    public final void a(boolean z, boolean z2) {
-        boolean z3;
-        if (this.d.getVisibility() == 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (z != z3) {
-            if (z) {
-                int i = this.l;
-                e eVar = this.a;
-                TLRPC.Chat chat = this.b;
-                if (i == -1 && chat != null) {
-                    kq7 messagesController = eVar.getMessagesController();
-                    long j = chat.id;
-                    i = messagesController.d4.getInt("chatPendingRequests" + j, 0);
-                    this.l = i;
-                }
-                if (this.k != i) {
-                    if (i != 0 && chat != null) {
-                        eVar.getMessagesController().Y4(0, chat.id);
-                    }
-                } else {
-                    return;
-                }
-            }
-            n22 n22Var = this.m;
-            if (n22Var != null) {
-                n22Var.f(z, z2);
-            }
-        }
+    @Override
+    public final boolean D(kg9 kg9Var) {
+        return false;
     }
 
-    public final FrameLayout b() {
-        if (this.d == null) {
-            e eVar = this.a;
-            FrameLayout frameLayout = new FrameLayout(eVar.getParentActivity());
-            this.d = frameLayout;
-            frameLayout.setBackground(ord.L0(false));
-            this.d.setOnClickListener(new View.OnClickListener(this) {
-                public final o22 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    o22 o22Var = this.b;
-                    switch (b) {
-                        case 0:
-                            e eVar2 = o22Var.a;
-                            m22 m22Var = o22Var.i;
-                            if (m22Var == null) {
-                                m22Var = new m22(o22Var, eVar2, o22Var.b.id);
-                                o22Var.i = m22Var;
-                            }
-                            eVar2.showDialog(m22Var);
-                            return;
-                        default:
-                            o22Var.a.getMessagesController().Y4(o22Var.k, o22Var.b.id);
-                            o22Var.l = o22Var.k;
-                            o22Var.a(false, true);
-                            return;
-                    }
-                }
-            });
-            LinearLayout linearLayout = new LinearLayout(eVar.getParentActivity());
-            this.f = linearLayout;
-            linearLayout.setOrientation(0);
-            this.d.addView(this.f, tzg.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
-            l22 l22Var = new l22((byte) 0, eVar.getParentActivity(), false);
-            this.e = l22Var;
-            l22Var.setAvatarsTextSize(an.M(18.0f));
-            af0 af0Var = this.e.a;
-            for (int i = 0; i < af0Var.c.length; i++) {
-                af0Var.j(0, 0, null);
-            }
-            this.f.addView(this.e, tzg.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
-            TextView textView = new TextView(eVar.getParentActivity());
-            this.g = textView;
-            textView.setEllipsize(TextUtils.TruncateAt.END);
-            this.g.setGravity(16);
-            this.g.setSingleLine();
-            this.g.setText((CharSequence) null);
-            qsd.X(this.g, ord.Qe, eVar.getResourceProvider());
-            this.g.setTypeface(an.o());
-            this.f.addView(this.g, tzg.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
-            this.h = new ImageView(eVar.getParentActivity());
-            int i2 = ord.r7;
-            int themedColor = eVar.getThemedColor(i2);
-            e4a d0 = ord.d0(436207615 & themedColor, 1, an.M(14.0f));
-            int i3 = themedColor >>> 24;
-            ImageView imageView = this.h;
-            if (i3 == 255) {
-                qsd.R(imageView, d0, null, qsd.g(i2, 25), eVar.getResourceProvider());
+    public final int E(int i) {
+        int i2;
+        int i3;
+        if (i >= 0 && i < (i2 = this.S)) {
+            int i4 = this.Q;
+            if (i == i2 - 1) {
+                i3 = this.R;
             } else {
-                imageView.setBackground(d0);
+                i3 = 0;
             }
-            qsd.s(this.h, ord.Oe, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-            this.h.setContentDescription(qo6.M0(2131751964, null));
-            this.h.setImageResource(2131231997);
-            this.h.setScaleType(ImageView.ScaleType.CENTER);
-            this.h.setOnClickListener(new View.OnClickListener(this) {
-                public final o22 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    o22 o22Var = this.b;
-                    switch (b) {
-                        case 0:
-                            e eVar2 = o22Var.a;
-                            m22 m22Var = o22Var.i;
-                            if (m22Var == null) {
-                                m22Var = new m22(o22Var, eVar2, o22Var.b.id);
-                                o22Var.i = m22Var;
-                            }
-                            eVar2.showDialog(m22Var);
-                            return;
-                        default:
-                            o22Var.a.getMessagesController().Y4(o22Var.k, o22Var.b.id);
-                            o22Var.l = o22Var.k;
-                            o22Var.a(false, true);
-                            return;
-                    }
-                }
-            });
-            this.d.addView(this.h, tzg.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
-            TLRPC.ChatFull chatFull = this.j;
-            if (chatFull != null) {
-                c(chatFull.requests_pending, chatFull.recent_requesters, false);
-            }
+            return i4 + i3;
         }
-        return this.d;
+        return this.Q;
     }
 
-    public final void c(int i, List list, boolean z) {
-        if (this.d != null) {
-            e eVar = this.a;
-            if (i <= 0) {
-                TLRPC.Chat chat = this.b;
-                if (chat != null) {
-                    eVar.getMessagesController().Y4(0, chat.id);
-                    this.l = 0;
+    @Override
+    public final int b() {
+        int i = this.N;
+        v22 v22Var = this.T;
+        if (v22Var.O2 == null && (v22Var.n1 instanceof yv1) && !v22Var.L0) {
+            return sy6.e0(v22Var.Q2).n1.size() + i;
+        }
+        return i;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i >= this.N) {
+            return 1;
+        }
+        if (i >= this.e && i < this.f) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void f() {
+        tub tubVar;
+        int i = 0;
+        this.N = 0;
+        this.d = -1;
+        this.n = -1;
+        this.s = -1;
+        this.w = -1;
+        this.x = -1;
+        this.y = -1;
+        this.H = -1;
+        this.I = -1;
+        this.J = -1;
+        this.L = -1;
+        this.M = -1;
+        this.K = -1;
+        this.e = -1;
+        this.f = -1;
+        this.r = -1;
+        v22 v22Var = this.T;
+        boolean z = true;
+        if (v22Var.L0) {
+            this.N = 1;
+            this.d = 0;
+            int i2 = v22Var.M0;
+            if (i2 == 0 || esg.a(i2, 16)) {
+                int i3 = this.N;
+                this.N = i3 + 1;
+                this.n = i3;
+            }
+            int i4 = this.T.M0;
+            if (i4 == 0 || esg.a(i4, 8192)) {
+                int i5 = this.N;
+                this.N = i5 + 1;
+                this.J = i5;
+            }
+            int i6 = this.T.M0;
+            if (i6 == 0 || esg.a(i6, 16384)) {
+                int i7 = this.N;
+                this.N = i7 + 1;
+                this.K = i7;
+            }
+            int i8 = this.T.M0;
+            if (i8 == 0 || esg.a(i8, 8)) {
+                int i9 = this.N;
+                this.N = i9 + 1;
+                this.s = i9;
+            }
+            int i10 = this.T.M0;
+            if (i10 == 0 || esg.a(i10, 64)) {
+                int i11 = this.N;
+                this.N = i11 + 1;
+                this.I = i11;
+            }
+            int i12 = this.T.M0;
+            if (i12 == 0 || esg.a(i12, 32768)) {
+                int i13 = this.N;
+                this.N = i13 + 1;
+                this.L = i13;
+            }
+        } else {
+            e eVar = v22Var.n1;
+            if (!(eVar instanceof yv1)) {
+                this.d = 0;
+                this.N = 2;
+                this.n = 1;
+                if (v22Var.a1) {
+                    this.N = 3;
+                    this.s = 2;
                 }
-                a(false, z);
-                this.k = 0;
-            } else if (this.k != i) {
-                this.k = i;
-                this.g.setText(qo6.G(i, "JoinUsersRequests", new Object[0]));
-                a(true, z);
-                if (list != null && !list.isEmpty()) {
-                    int min = Math.min(3, list.size());
-                    for (int i2 = 0; i2 < min; i2++) {
-                        TLRPC.User b2 = eVar.getMessagesController().b2((Long) list.get(i2));
-                        if (b2 != null) {
-                            this.e.b(i2, this.c, b2);
+            } else if (v22Var.O2 != null) {
+                int i14 = v22Var.N2;
+                if (i14 == -1) {
+                    this.d = 0;
+                    this.n = 1;
+                    this.N = 3;
+                    this.s = 2;
+                } else {
+                    if (i14 == 0) {
+                        this.N = 1;
+                        this.d = 0;
+                        i = 1;
+                    }
+                    if (i14 == 1) {
+                        int i15 = i + 1;
+                        this.N = i15;
+                        this.n = i;
+                        i = i15;
+                    }
+                    if (i14 == 2) {
+                        this.N = i + 1;
+                        this.s = i;
+                    }
+                }
+            } else {
+                qzc i16 = ((yv1) eVar).i();
+                e eVar2 = this.T.n1;
+                if (eVar2 instanceof yv1) {
+                    tubVar = ((yv1) eVar2).e;
+                } else {
+                    tubVar = null;
+                }
+                if (i16 == null || ((yv1) eVar2).getMessagesController().Q1(i16.id) <= 0) {
+                    z = false;
+                }
+                int i17 = this.N;
+                this.d = i17;
+                this.N = i17 + 2;
+                this.n = i17 + 1;
+                if (gj7.w1(this.T.Q2).r4.C0.f && ((yv1) this.T.n1).k4 == 0 && v22.z0(i16)) {
+                    int i18 = this.N;
+                    this.N = i18 + 1;
+                    this.r = i18;
+                }
+                v22 v22Var2 = this.T;
+                if (v22Var2.X2) {
+                    int i19 = this.N;
+                    this.N = i19 + 1;
+                    this.I = i19;
+                    gj7.w1(v22Var2.Q2);
+                    boolean z2 = y21.a;
+                    int i20 = this.N;
+                    this.N = i20 + 1;
+                    this.M = i20;
+                }
+                v22 v22Var3 = this.T;
+                if (v22Var3.V2) {
+                    int i21 = this.N;
+                    this.N = i21 + 1;
+                    this.w = i21;
+                }
+                if (v22Var3.X2) {
+                    int i22 = this.N;
+                    this.N = i22 + 1;
+                    this.y = i22;
+                }
+                int i23 = this.N;
+                int i24 = i23 + 1;
+                this.N = i24;
+                this.s = i23;
+                if (v22Var3.W2) {
+                    this.N = i23 + 2;
+                    this.x = i24;
+                }
+                e eVar3 = v22Var3.n1;
+                if ((eVar3 instanceof yv1) && ((yv1) eVar3).k4 == 0 && i16 != null && !z && !i16.bot && !q99.f(v22Var3.Q2).b.isEmpty()) {
+                    int i25 = this.N;
+                    this.N = i25 + 1;
+                    this.H = i25;
+                }
+                v22 v22Var4 = this.T;
+                if ((v22Var4.S2 || v22Var4.T2) && !z && (tubVar == null || !pe2.p0(tubVar))) {
+                    e eVar4 = this.T.n1;
+                    if ((eVar4 instanceof yv1) && !((yv1) eVar4).f8() && !((yv1) this.T.n1).C()) {
+                        yv1 yv1Var = (yv1) this.T.n1;
+                        if (yv1Var.k4 != 5) {
+                            this.e = this.N;
+                            this.h.clear();
+                            ArrayList<ppb> arrayList = sy6.e0(this.T.Q2).b.bots;
+                            int size = arrayList.size();
+                            while (i < size) {
+                                ppb ppbVar = arrayList.get(i);
+                                i++;
+                                ppb ppbVar2 = ppbVar;
+                                if (ppbVar2.show_in_attach_menu) {
+                                    TLObject tLObject = yv1Var.e;
+                                    if (tLObject == null) {
+                                        tLObject = yv1Var.i();
+                                    }
+                                    if (sy6.w(ppbVar2, tLObject)) {
+                                        this.h.add(ppbVar2);
+                                    }
+                                }
+                            }
+                            int size2 = this.h.size() + this.N;
+                            this.N = size2;
+                            this.f = size2;
                         }
                     }
-                    this.e.setCount(min);
-                    this.e.a(true);
                 }
             }
         }
+        this.O.clear();
+        super.f();
+    }
+
+    @Override
+    public final void t(defpackage.kg9 r20, int r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o22.t(kg9, int):void");
+    }
+
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View l22Var;
+        Context context = this.c;
+        v22 v22Var = this.T;
+        if (i != 0) {
+            l22Var = new k22(v22Var, context);
+        } else {
+            l22Var = new l22(v22Var, context);
+        }
+        l22Var.setImportantForAccessibility(1);
+        l22Var.setFocusable(true);
+        l22Var.setLayoutParams(new wf9(-2, -1));
+        return new kg9(l22Var);
+    }
+
+    @Override
+    public final void y(kg9 kg9Var) {
     }
 }

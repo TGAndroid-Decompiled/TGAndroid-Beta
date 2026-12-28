@@ -1,59 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.SystemClock;
-public final class lz8 extends oo9 {
-    public final cd5 i3;
-    public long j3;
-    public final sz8 k3;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class lz8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final ProfileActivity c;
 
-    public lz8(sz8 sz8Var, Context context) {
-        super(context, null);
-        this.k3 = sz8Var;
-        this.i3 = new cd5(8);
+    public lz8(ProfileActivity profileActivity, boolean z, byte b) {
+        this.a = b;
+        this.c = profileActivity;
+        this.b = z;
     }
 
     @Override
-    public final boolean L0(float f) {
-        if (f >= this.k3.x1 + an.m) {
-            return true;
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                this.c.j0 = null;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-        return false;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        sz8 sz8Var = this.k3;
-        if (sz8Var.E1) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long abs = Math.abs(this.j3 - elapsedRealtime);
-            if (abs > 17) {
-                abs = 16;
-            }
-            this.j3 = elapsedRealtime;
-            sz8Var.C1 = qz6.c((float) abs, sz8Var.D1, 1800.0f, sz8Var.C1);
-            while (true) {
-                f = sz8Var.C1;
-                float f2 = sz8Var.D1 * 2.0f;
-                if (f < f2) {
-                    break;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        oi5 oi5Var;
+        byte b = this.a;
+        boolean z = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.D4(z);
+                profileActivity.b0.setClickable(true);
+                if (z) {
+                    tta ttaVar = profileActivity.X0;
+                    if (ttaVar.J.getWidth() != 0 && !ttaVar.e.isFocused()) {
+                        ttaVar.e.requestFocus();
+                        nm.J3(ttaVar.e);
+                    }
                 }
-                sz8Var.C1 = f - f2;
-            }
-            sz8Var.B1.setTranslate(f, 0.0f);
-            sz8Var.A1.setLocalMatrix(sz8Var.B1);
-            n1();
-            invalidate();
+                profileActivity.k3(true);
+                profileActivity.Z1 = null;
+                profileActivity.fragmentView.invalidate();
+                if (z) {
+                    profileActivity.g5 = true;
+                    profileActivity.G3();
+                    Activity parentActivity = profileActivity.getParentActivity();
+                    i = ((e) profileActivity).classGuid;
+                    nm.a3(parentActivity, i);
+                    profileActivity.S.setPreventMoving(false);
+                    return;
+                }
+                return;
+            default:
+                if (profileActivity.j0 != null && (oi5Var = profileActivity.k0) != null) {
+                    if (!z) {
+                        oi5Var.setVisibility(4);
+                    }
+                    profileActivity.j0 = null;
+                    return;
+                }
+                return;
         }
-        super.dispatchDraw(canvas);
-        int measuredHeight = getMeasuredHeight() - an.n;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        cd5 cd5Var = this.i3;
-        cd5Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
-        cd5Var.b(ord.u0(ord.c5, this.r2));
-        cd5Var.draw(canvas);
     }
 }

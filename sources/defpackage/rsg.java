@@ -1,17 +1,24 @@
 package defpackage;
-public final class rsg implements t68 {
-    public static final rsg a = new Object();
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class rsg extends c4 {
+    public static final Parcelable.Creator<rsg> CREATOR = new urg((byte) 2);
+    public final int a;
+    public final ArrayList b;
+
+    public rsg(int i, ArrayList arrayList) {
+        this.a = i;
+        this.b = arrayList;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.p(parcel, 3, this.b);
+        wwh.s(parcel, r);
     }
 }

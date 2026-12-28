@@ -1,26 +1,39 @@
 package defpackage;
-public final class yb0 extends k43 {
-    public final String a;
 
-    public yb0(String str) {
-        this.a = str;
+import java.util.ArrayList;
+public final class yb0 {
+    public final String a;
+    public final ArrayList b;
+
+    public yb0(String str, ArrayList arrayList) {
+        if (str != null) {
+            this.a = str;
+            this.b = arrayList;
+            return;
+        }
+        i1g.h("Null userAgent");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (obj != this) {
+            if (obj instanceof yb0) {
+                yb0 yb0Var = (yb0) obj;
+                if (this.a.equals(yb0Var.a) && this.b.equals(yb0Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        if (obj instanceof k43) {
-            return this.a.equals(((yb0) ((k43) obj)).a);
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return w50.k(new StringBuilder("Log{content="), this.a, "}");
+        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
     }
 }

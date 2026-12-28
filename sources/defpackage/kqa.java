@@ -1,140 +1,120 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-public final class kqa extends llb {
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public float d;
-    public final Paint e;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class kqa {
+    public boolean g;
+    public boolean h;
+    public int k;
+    public int m;
+    public int n;
+    public boolean o;
+    public int p;
+    public boolean r;
+    public boolean s;
+    public final ArrayList a = new ArrayList();
+    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final ArrayList e = new ArrayList();
+    public final int[] f = {0, 0};
+    public final boolean[] i = {false, true};
+    public final int[] j = {0, 0};
+    public boolean l = true;
+    public byte q = 0;
+    public final cg9 t = new cg9();
 
-    public kqa(boolean z) {
+    public final boolean a(xa7 xa7Var, int i, boolean z, boolean z2) {
+        SparseArray[] sparseArrayArr = this.b;
+        SparseArray sparseArray = sparseArrayArr[i];
+        int j1 = xa7Var.j1();
+        String str = xa7Var.Y;
+        if (sparseArray.indexOfKey(j1) >= 0) {
+            return false;
+        }
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            hashMap.put(str, arrayList);
+            ArrayList arrayList2 = this.c;
+            if (z) {
+                arrayList2.add(0, str);
+            } else {
+                arrayList2.add(str);
+            }
+        }
+        ArrayList arrayList3 = this.a;
         if (z) {
-            Paint paint = new Paint(1);
-            this.e = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(an.M(2.0f));
+            arrayList.add(0, xa7Var);
+            arrayList3.add(0, xa7Var);
+        } else {
+            arrayList.add(xa7Var);
+            arrayList3.add(xa7Var);
         }
-    }
-
-    @Override
-    public final void b(int i) {
-        Paint paint = this.e;
-        if (paint != null) {
-            paint.setColor(i);
+        sparseArrayArr[i].put(xa7Var.j1(), xa7Var);
+        int[] iArr = this.j;
+        if (!z2) {
+            if (xa7Var.j1() > 0) {
+                iArr[i] = Math.min(xa7Var.j1(), iArr[i]);
+                this.k = Math.max(xa7Var.j1(), this.k);
+            }
+        } else {
+            iArr[i] = Math.max(xa7Var.j1(), iArr[i]);
+            this.k = Math.min(xa7Var.j1(), this.k);
         }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        Paint paint = this.e;
-        if (paint == null) {
-            paint = ord.b2;
+        if (!this.r && xa7.Y4(xa7Var.k)) {
+            this.r = true;
         }
-        Paint paint2 = paint;
-        int i = 0;
-        while (i < 3) {
-            if (i == 0) {
-                paint2.setAlpha((int) (this.d * 255.0f));
-            } else if (i == 2) {
-                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
-            } else {
-                paint2.setAlpha(255);
-            }
-            float M = (an.M(5.0f) * i) + (an.M(5.0f) * this.d);
-            if (this.a) {
-                f = 3.0f;
-            } else {
-                f = 4.0f;
-            }
-            float M2 = an.M(f);
-            float M3 = M + an.M(4.0f);
-            float f4 = 8.0f;
-            if (this.a) {
-                f2 = 7.0f;
-            } else {
-                f2 = 8.0f;
-            }
-            float M4 = an.M(f2);
-            Canvas canvas2 = canvas;
-            canvas2.drawLine(M, M2, M3, M4, paint2);
-            if (this.a) {
-                f3 = 11.0f;
-            } else {
-                f3 = 12.0f;
-            }
-            float M5 = an.M(f3);
-            float M6 = M + an.M(4.0f);
-            if (this.a) {
-                f4 = 7.0f;
-            }
-            canvas2.drawLine(M, M5, M6, an.M(f4), paint2);
-            i++;
-            canvas = canvas2;
+        if (!this.s && xa7.e4(xa7Var.k)) {
+            this.s = true;
         }
-        if (this.c) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.b;
-            this.b = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
+        return true;
+    }
+
+    public final xa7 b(int i, int i2) {
+        SparseArray[] sparseArrayArr = this.b;
+        xa7 xa7Var = (xa7) sparseArrayArr[i2].get(i);
+        if (xa7Var != null) {
+            String str = xa7Var.Y;
+            HashMap hashMap = this.d;
+            ArrayList arrayList = (ArrayList) hashMap.get(str);
+            if (arrayList == null) {
+                return null;
             }
-            this.d = (((float) j) / 500.0f) + this.d;
-            while (true) {
-                float f5 = this.d;
-                if (f5 > 1.0f) {
-                    this.d = f5 - 1.0f;
-                } else {
-                    a();
-                    return;
-                }
+            arrayList.remove(xa7Var);
+            this.a.remove(xa7Var);
+            sparseArrayArr[i2].remove(xa7Var.j1());
+            if (arrayList.isEmpty()) {
+                hashMap.remove(str);
+                this.c.remove(str);
             }
+            int[] iArr = this.f;
+            int i3 = iArr[i2] - 1;
+            iArr[i2] = i3;
+            if (i3 < 0) {
+                iArr[i2] = 0;
+            }
+            return xa7Var;
         }
+        return null;
     }
 
-    @Override
-    public final void e() {
-        this.c = false;
+    public final int c() {
+        int[] iArr = this.f;
+        return iArr[0] + iArr[1];
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return an.M(14.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return an.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void d(int i, int i2, int i3) {
+        SparseArray[] sparseArrayArr = this.b;
+        xa7 xa7Var = (xa7) sparseArrayArr[i].get(i2);
+        if (xa7Var != null) {
+            sparseArrayArr[i].remove(i2);
+            sparseArrayArr[i].put(i3, xa7Var);
+            xa7Var.k.id = i3;
+            int[] iArr = this.j;
+            iArr[i] = Math.min(i3, iArr[i]);
+        }
     }
 }

@@ -1,57 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class hxe extends FrameLayout implements hrd {
-    public final krd a;
-    public final ImageView b;
-    public final TextView c;
-    public final TextView d;
+import java.util.Arrays;
+public final class hxe {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public final int a;
+    public final wwe b;
+    public final boolean c;
+    public final int[] d;
+    public final boolean[] e;
 
-    public hxe(Context context, krd krdVar) {
-        super(context);
-        this.a = krdVar;
-        setPadding(an.M(36.0f), an.M(8.0f), an.M(36.0f), an.M(8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, tzg.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, tzg.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        sw2.t(textView, 1, 14.0f);
-        TextView l = de9.l(linearLayout, textView, tzg.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.d = l;
-        l.setTextSize(1, 14.0f);
-        linearLayout.addView(l, tzg.t(-1, -2, 55, 0, 0, 0, 2));
-        updateColors();
+    static {
+        String str = t7f.a;
+        f = "0";
+        g = "1";
+        h = "3";
+        i = "4";
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.b.setImageResource(i);
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
+    public hxe(wwe wweVar, boolean z, int[] iArr, boolean[] zArr) {
+        boolean z2;
+        int i2 = wweVar.a;
+        this.a = i2;
+        boolean z3 = false;
+        if (i2 == iArr.length && i2 == zArr.length) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        evh.f(z2);
+        this.b = wweVar;
+        if (z && i2 > 1) {
+            z3 = true;
+        }
+        this.c = z3;
+        this.d = (int[]) iArr.clone();
+        this.e = (boolean[]) zArr.clone();
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.A6));
-        hashSet.add(Integer.valueOf(ord.t6));
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && hxe.class == obj.getClass()) {
+                hxe hxeVar = (hxe) obj;
+                if (this.c == hxeVar.c && this.b.equals(hxeVar.b) && Arrays.equals(this.d, hxeVar.d) && Arrays.equals(this.e, hxeVar.e)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void updateColors() {
-        int i = ord.A6;
-        krd krdVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(ord.u0(i, krdVar), PorterDuff.Mode.SRC_IN));
-        this.c.setTextColor(ord.u0(i, krdVar));
-        this.d.setTextColor(ord.u0(ord.t6, krdVar));
+    public final int hashCode() {
+        int hashCode = Arrays.hashCode(this.d);
+        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
     }
 }

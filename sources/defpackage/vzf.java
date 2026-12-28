@@ -1,17 +1,24 @@
 package defpackage;
-public final class vzf implements t68 {
-    public static final vzf a = new Object();
-
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
+public final class vzf extends uzf {
+    public vzf() {
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void c(int i, dx5 dx5Var) {
+        this.c.setInsets(f0g.a(i), dx5Var.d());
+    }
+
+    @Override
+    public void d(int i, dx5 dx5Var) {
+        this.c.setInsetsIgnoringVisibility(f0g.a(i), dx5Var.d());
+    }
+
+    @Override
+    public void j(int i, boolean z) {
+        this.c.setVisible(f0g.a(i), z);
+    }
+
+    public vzf(g0g g0gVar) {
+        super(g0gVar);
     }
 }

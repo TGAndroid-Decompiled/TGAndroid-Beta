@@ -1,47 +1,18 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class pn5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final qn5 b;
+import java.util.List;
+public final class pn5 extends qn5 {
+    public final String x;
+    public final dv5 y;
 
-    public pn5(qn5 qn5Var, byte b) {
-        this.a = b;
-        this.b = qn5Var;
+    public pn5(String str, pn5 pn5Var, String str2, long j, int i, long j2, wu3 wu3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
+        super(str, pn5Var, j, i, j2, wu3Var, str3, str4, j3, j4, z);
+        this.x = str2;
+        this.y = dv5.q(list);
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        qn5 qn5Var = this.b;
-        switch (b) {
-            case 0:
-                qn5Var.R0 = null;
-                qn5Var.H.I = false;
-                pm5 pm5Var = qn5Var.I;
-                if (pm5Var != null) {
-                    if (pm5Var.getParent() != null) {
-                        qn5Var.removeView(qn5Var.I);
-                        qn5Var.I.e();
-                    }
-                    qn5Var.I = null;
-                    return;
-                }
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                qn5Var.N0 = null;
-                qn5Var.M0 = 0.0f;
-                qn5Var.invalidate();
-                return;
-            default:
-                qn5Var.F0 = null;
-                qn5Var.C0 = 1.0f;
-                qn5Var.v0 = 0.0f;
-                qn5Var.w0 = 0.0f;
-                qn5Var.invalidate();
-                return;
-        }
+    public pn5(String str, long j, long j2, String str2, String str3) {
+        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, oh9.e);
+        xr4 xr4Var = dv5.b;
     }
 }

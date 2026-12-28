@@ -1,19 +1,19 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public abstract class kr6 {
-    public static kr6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            yl ylVar = new yl((byte) 0);
-            ylVar.b = simpleName;
-            return ylVar;
-        }
-        String simpleName2 = cls.getSimpleName();
-        yl ylVar2 = new yl((byte) 1);
-        ylVar2.b = Logger.getLogger(simpleName2);
-        return ylVar2;
+import java.util.Map;
+public final class kr6 implements gx4 {
+    public final mr6 a;
+
+    public kr6(mr6 mr6Var) {
+        this.a = mr6Var;
     }
 
-    public abstract void b(String str);
+    @Override
+    public final Object apply(Object obj) {
+        Map.Entry entry = (Map.Entry) obj;
+        mr6 mr6Var = this.a;
+        mr6Var.getClass();
+        entry.getClass();
+        return new jr6(entry, mr6Var);
+    }
 }

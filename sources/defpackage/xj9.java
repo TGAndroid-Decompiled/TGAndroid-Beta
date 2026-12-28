@@ -1,151 +1,157 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.Components.RadioButton;
-public class xj9 extends FrameLayout {
-    public final TextView a;
-    public final RadioButton b;
-    public boolean c;
+import android.app.Activity;
+import android.app.Application;
+import android.app.Fragment;
+import android.os.Build;
+import android.os.Bundle;
+public class xj9 extends Fragment {
+    public static final int b = 0;
+    public mk4 a;
 
-    public xj9(Context context, krd krdVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        qsd.X(textView, ord.A6, krdVar);
-        g19.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (qo6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+    public static final class a implements Application.ActivityLifecycleCallbacks {
+        public static final wj9 Companion = new Object();
+
+        public static final void registerIn(Activity activity) {
+            Companion.getClass();
+            wj9.a(activity);
         }
-        textView.setGravity(i | 16);
-        if (qo6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
+
+        @Override
+        public void onActivityCreated(Activity activity, Bundle bundle) {
+            activity.getClass();
         }
-        addView(textView, tzg.d(-1, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.b = radioButton;
-        radioButton.setSize(an.M(20.0f));
-        qsd.O(radioButton, ord.a7, ord.b7, krdVar);
-        boolean z = qo6.a0;
-        int i4 = (z ? 3 : 5) | 48;
-        if (z) {
-            i3 = 22;
-        } else {
-            i3 = 0;
+
+        @Override
+        public void onActivityDestroyed(Activity activity) {
+            activity.getClass();
         }
-        addView(radioButton, tzg.d(22, 22.0f, i4, i3, 14.0f, z ? 0 : 22, 0.0f));
+
+        @Override
+        public void onActivityPaused(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override
+        public void onActivityPostCreated(Activity activity, Bundle bundle) {
+            activity.getClass();
+            int i = xj9.b;
+            vj9.a(activity, t96.ON_CREATE);
+        }
+
+        @Override
+        public void onActivityPostResumed(Activity activity) {
+            activity.getClass();
+            int i = xj9.b;
+            vj9.a(activity, t96.ON_RESUME);
+        }
+
+        @Override
+        public void onActivityPostStarted(Activity activity) {
+            activity.getClass();
+            int i = xj9.b;
+            vj9.a(activity, t96.ON_START);
+        }
+
+        @Override
+        public void onActivityPreDestroyed(Activity activity) {
+            activity.getClass();
+            int i = xj9.b;
+            vj9.a(activity, t96.ON_DESTROY);
+        }
+
+        @Override
+        public void onActivityPrePaused(Activity activity) {
+            activity.getClass();
+            int i = xj9.b;
+            vj9.a(activity, t96.ON_PAUSE);
+        }
+
+        @Override
+        public void onActivityPreStopped(Activity activity) {
+            activity.getClass();
+            int i = xj9.b;
+            vj9.a(activity, t96.ON_STOP);
+        }
+
+        @Override
+        public void onActivityResumed(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override
+        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+            activity.getClass();
+            bundle.getClass();
+        }
+
+        @Override
+        public void onActivityStarted(Activity activity) {
+            activity.getClass();
+        }
+
+        @Override
+        public void onActivityStopped(Activity activity) {
+            activity.getClass();
+        }
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.b.a(z, z2);
-    }
-
-    public final void b(ArrayList arrayList, boolean z) {
-        float f;
-        float f2;
-        super.setEnabled(z);
-        RadioButton radioButton = this.b;
-        float f3 = 0.5f;
-        TextView textView = this.a;
-        if (arrayList != null) {
-            if (z) {
-                f2 = 1.0f;
-            } else {
-                f2 = 0.5f;
-            }
-            float[] fArr = {f2};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, property, fArr));
-            if (z) {
-                f3 = 1.0f;
-            }
-            arrayList.add(ObjectAnimator.ofFloat(radioButton, property, f3));
-            return;
-        }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.5f;
-        }
-        textView.setAlpha(f);
-        if (z) {
-            f3 = 1.0f;
-        }
-        radioButton.setAlpha(f3);
-    }
-
-    public final void c(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (qo6.a0) {
-                M = 0.0f;
-            } else {
-                M = an.M(20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (qo6.a0) {
-                i = an.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
+    public final void a(t96 t96Var) {
+        if (Build.VERSION.SDK_INT < 29) {
+            Activity activity = getActivity();
+            activity.getClass();
+            vj9.a(activity, t96Var);
         }
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
+    public final void onActivityCreated(Bundle bundle) {
+        super.onActivityCreated(bundle);
+        a(t96.ON_CREATE);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(50.0f) + (this.c ? 1 : 0));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - an.M(34.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(an.M(22.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(an.M(22.0f), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+    public final void onDestroy() {
+        super.onDestroy();
+        a(t96.ON_DESTROY);
+        this.a = null;
     }
 
-    public void setRadioIcon(Drawable drawable) {
-        this.b.setIcon(drawable);
+    @Override
+    public final void onPause() {
+        super.onPause();
+        a(t96.ON_PAUSE);
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    @Override
+    public final void onResume() {
+        super.onResume();
+        mk4 mk4Var = this.a;
+        if (mk4Var != null) {
+            ((cx8) mk4Var.a).a();
+        }
+        a(t96.ON_RESUME);
     }
 
-    public xj9(Context context) {
-        this(context, null);
+    @Override
+    public final void onStart() {
+        super.onStart();
+        mk4 mk4Var = this.a;
+        if (mk4Var != null) {
+            cx8 cx8Var = (cx8) mk4Var.a;
+            int i = cx8Var.a + 1;
+            cx8Var.a = i;
+            if (i == 1 && cx8Var.d) {
+                cx8Var.f.e(t96.ON_START);
+                cx8Var.d = false;
+            }
+        }
+        a(t96.ON_START);
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        a(t96.ON_STOP);
     }
 }

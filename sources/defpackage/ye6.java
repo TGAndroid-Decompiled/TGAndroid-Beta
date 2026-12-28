@@ -1,33 +1,25 @@
 package defpackage;
+public final class ye6 {
+    public final Object a;
+    public e51 b = new e51();
+    public boolean c;
+    public boolean d;
 
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-public final class ye6 implements OnBackInvokedCallback {
-    public final LaunchActivity a;
-
-    public ye6(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public ye6(Object obj) {
+        this.a = obj;
     }
 
-    public final void onBackInvoked() {
-        boolean S1 = an.S1();
-        LaunchActivity launchActivity = this.a;
-        if (S1) {
-            launchActivity.onBackPressed();
-        } else if (!launchActivity.e0(true)) {
-        } else {
-            ActionBarLayout actionBarLayout = launchActivity.s0;
-            if (actionBarLayout != null) {
-                if (!actionBarLayout.m1) {
-                    actionBarLayout.F();
-                    return;
-                }
-                actionBarLayout.m1 = false;
-                actionBarLayout.d(false);
-                return;
-            }
-            launchActivity.onBackPressed();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && ye6.class == obj.getClass()) {
+            return this.a.equals(((ye6) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

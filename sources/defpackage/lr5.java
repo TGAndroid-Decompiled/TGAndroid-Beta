@@ -1,12 +1,6 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class lr5 extends ViewOutlineProvider {
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        float M = an.M(12.0f);
-        outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + M), M);
-    }
+import android.os.Binder;
+public abstract class lr5 extends Binder implements mr5 {
+    public static final int a = 0;
 }

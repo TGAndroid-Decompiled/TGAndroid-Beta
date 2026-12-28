@@ -1,26 +1,9 @@
 package defpackage;
-
-import android.view.View;
-public final class oca implements View.OnClickListener {
-    public final byte a;
-    public final tca b;
-
-    public oca(tca tcaVar, byte b) {
-        this.a = b;
-        this.b = tcaVar;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        tca tcaVar = this.b;
-        switch (b) {
-            case 0:
-                tcaVar.f.a(((Integer) view.getTag(2131296463)).intValue());
-                return;
-            default:
-                tcaVar.f.a(((Integer) view.getTag(2131296463)).intValue());
-                return;
-        }
-    }
+public abstract class oca {
+    public static final int a = izh.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
+    public static final lv2 b = new lv2("PERMIT", (byte) 3);
+    public static final lv2 c = new lv2("TAKEN", (byte) 3);
+    public static final lv2 d = new lv2("BROKEN", (byte) 3);
+    public static final lv2 e = new lv2("CANCELLED", (byte) 3);
+    public static final int f = izh.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
 }

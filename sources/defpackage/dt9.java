@@ -1,73 +1,62 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class dt9 {
-    public final double a;
-    public final double b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final ArrayBlockingQueue f;
-    public final ThreadPoolExecutor g;
-    public final r9e h;
-    public final ti4 i;
-    public int j;
-    public long k;
+import android.view.View;
+import java.util.ArrayList;
+public final class dt9 implements Runnable {
+    public final byte a = 0;
+    public final et9 b;
+    public final ft9 c;
+    public final View d;
 
-    public dt9(r9e r9eVar, xta xtaVar, ti4 ti4Var) {
-        double d = xtaVar.d;
-        double d2 = xtaVar.e;
-        this.a = d;
-        this.b = d2;
-        this.c = xtaVar.f * 1000;
-        this.h = r9eVar;
-        this.i = ti4Var;
-        this.d = SystemClock.elapsedRealtime();
-        int i = (int) d;
-        this.e = i;
-        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
-        this.f = arrayBlockingQueue;
-        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
-        this.j = 0;
-        this.k = 0L;
+    public dt9(et9 et9Var, ft9 ft9Var, View view) {
+        this.b = et9Var;
+        this.c = ft9Var;
+        this.d = view;
     }
 
-    public final int a() {
-        int max;
-        if (this.k == 0) {
-            this.k = System.currentTimeMillis();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        ft9 ft9Var = this.c;
+        et9 et9Var = this.b;
+        switch (b) {
+            case 0:
+                et9Var.getClass();
+                if (view != null) {
+                    view.post(new dt9(et9Var, ft9Var, view));
+                    return;
+                }
+                return;
+            default:
+                if (ft9Var != null) {
+                    et9Var.getClass();
+                    xa7 xa7Var = ft9Var.b;
+                    if (xa7Var != null) {
+                        xa7Var.N0 = true;
+                    }
+                    ArrayList arrayList = ft9Var.n;
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        mhe mheVar = (mhe) obj;
+                        if (mheVar instanceof et9) {
+                            ((et9) mheVar).x.clear();
+                        }
+                    }
+                } else {
+                    et9Var.x.clear();
+                }
+                view.invalidate();
+                return;
         }
-        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
-        int size = this.f.size();
-        int i = this.j;
-        if (size == this.e) {
-            max = Math.min(100, i + currentTimeMillis);
-        } else {
-            max = Math.max(0, i - currentTimeMillis);
-        }
-        if (this.j != max) {
-            this.j = max;
-            this.k = System.currentTimeMillis();
-        }
-        return max;
     }
 
-    public final void b(va0 va0Var, TaskCompletionSource taskCompletionSource) {
-        boolean z;
-        String str = "Sending report through Google DataTransport: " + va0Var.b;
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str, null);
-        }
-        if (SystemClock.elapsedRealtime() - this.d < 2000) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h.a(new hc0(null, va0Var.a, q39.c, null), new uh(this, taskCompletionSource, z, va0Var, (byte) 6));
+    public dt9(et9 et9Var, View view, ft9 ft9Var) {
+        this.b = et9Var;
+        this.d = view;
+        this.c = ft9Var;
     }
 }

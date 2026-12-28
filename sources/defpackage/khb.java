@@ -1,122 +1,114 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.view.KeyEvent;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class khb implements View.OnClickListener {
-    public final byte a = 1;
-    public final int b;
-    public final boolean c;
-    public final krd d;
-    public final long e;
-    public final KeyEvent.Callback f;
-    public final Object h;
-    public final Object n;
-    public final Context r;
-    public final Object s;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class khb extends FrameLayout {
+    public final sn a;
+    public float b;
+    private final Path c;
+    public final cib d;
 
-    public khb(z71 z71Var, int i, TL_stars.StarsSubscription starsSubscription, d01[] d01VarArr, long j, Activity activity, krd krdVar, boolean z, String str) {
-        this.f = z71Var;
-        this.b = i;
-        this.h = starsSubscription;
-        this.n = d01VarArr;
-        this.e = j;
-        this.r = activity;
-        this.d = krdVar;
-        this.c = z;
-        this.s = str;
+    public khb(cib cibVar, Context context) {
+        super(context);
+        this.d = cibVar;
+        this.a = new sn(250L, this, h63.h);
+        this.c = new Path();
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        String str;
-        byte b = this.a;
-        Object obj = this.s;
-        boolean z = this.c;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        KeyEvent.Callback callback = this.f;
-        switch (b) {
-            case 0:
-                z71 z71Var = (z71) callback;
-                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj3;
-                d01[] d01VarArr = (d01[]) obj2;
-                Activity activity = (Activity) this.r;
-                String str2 = (String) obj;
-                if (!z71Var.U) {
-                    int i2 = this.b;
-                    sgb v = sgb.v(i2, false);
-                    long j = this.e;
-                    k10 k10Var = new k10(z71Var, starsSubscription, i2, d01VarArr, j, (byte) 11);
-                    if (v.f.amount < starsSubscription.pricing.amount) {
-                        long j2 = starsSubscription.pricing.amount;
-                        if (z) {
-                            i = 8;
-                        } else if (j < 0) {
-                            i = 2;
-                        } else {
-                            i = 7;
-                        }
-                        new lib(activity, this.d, j2, i, str2, k10Var, j).show();
-                        return;
-                    }
-                    k10Var.run();
-                    return;
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float paddingTop;
+        float y;
+        cib cibVar = this.d;
+        View[] viewPages = cibVar.k1.getViewPages();
+        float f3 = 0.0f;
+        this.b = 0.0f;
+        int i = 0;
+        while (i < viewPages.length) {
+            View view = viewPages[i];
+            if (view != null) {
+                xhb xhbVar = (xhb) view;
+                float i2 = Utilities.i(1.0f - Math.abs(xhbVar.getTranslationX() / xhbVar.getMeasuredWidth()), 1.0f, f3);
+                float f4 = this.b;
+                kf9 kf9Var = xhbVar.f;
+                FrameLayout frameLayout = xhbVar.e;
+                tb6 tb6Var = xhbVar.h;
+                if (!tb6Var.t && xhbVar.a != 0) {
+                    f2 = f3;
+                } else {
+                    f2 = nm.q.y;
                 }
-                return;
-            default:
-                njb njbVar = (njb) callback;
-                vh7 vh7Var = (vh7) obj3;
-                rx1 rx1Var = (rx1) obj2;
-                TLRPC.Chat chat = (TLRPC.Chat) obj;
-                if (!njbVar.M1) {
-                    long value = njbVar.r1.getValue();
-                    if ((njbVar.K1 != null || (vh7Var != null && rx1Var != null)) && njbVar.Q1 == null) {
-                        int i3 = this.b;
-                        if (kq7.w1(i3).B2()) {
-                            i5.b(i3);
-                            return;
+                for (int i3 = 0; i3 < kf9Var.getChildCount(); i3++) {
+                    View childAt = kf9Var.getChildAt(i3);
+                    if (tb6Var.t) {
+                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
+                        float alpha = childAt.getAlpha();
+                        if (y2 < f2) {
+                            f2 = nm.V1(f2, y2, alpha);
                         }
-                        sgb v2 = sgb.v(i3, false);
-                        un7 un7Var = new un7(njbVar, value, v2, vh7Var, rx1Var, (byte) 21);
-                        if (v2.e && v2.m().amount < value) {
-                            Context context = this.r;
-                            krd krdVar = this.d;
-                            long j3 = this.e;
-                            if (z) {
-                                new lib(context, krdVar, value, 17, dm3.r(i3, j3), un7Var, j3).show();
-                                return;
-                            }
-                            if (chat == null) {
-                                str = "";
-                            } else {
-                                str = chat.title;
-                            }
-                            new lib(context, krdVar, value, 5, str, un7Var, j3).show();
-                            return;
+                    } else if (xhbVar.a == 0) {
+                        if (!(childAt instanceof whb)) {
+                            f2 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f2);
                         }
-                        un7Var.run();
-                        return;
+                    } else {
+                        if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
+                            paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
+                            y = childAt.getTranslationY();
+                        } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
+                            paddingTop = frameLayout.getPaddingTop();
+                            y = childAt.getY();
+                        }
+                        f2 = y + paddingTop;
+                        break;
                     }
-                    return;
                 }
-                return;
+                this.b = (f2 * i2) + f4;
+                if (xhbVar.getVisibility() == 0) {
+                    xhbVar.k();
+                }
+            }
+            i++;
+            f3 = 0.0f;
         }
+        if (this.b <= nm.m) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f5 = this.a.f(false, f);
+        float max = Math.max(nm.m, this.b) - (nm.m * f5);
+        this.b = max;
+        RectF rectF = nm.P;
+        rectF.set(cibVar.v0, max, getWidth() - cibVar.v0, nm.M(8.0f) + getHeight());
+        float Y1 = nm.Y1(f5, nm.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, Y1, Y1, cibVar.K1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public khb(njb njbVar, vh7 vh7Var, rx1 rx1Var, int i, boolean z, Context context, krd krdVar, long j, TLRPC.Chat chat) {
-        this.f = njbVar;
-        this.h = vh7Var;
-        this.n = rx1Var;
-        this.b = i;
-        this.c = z;
-        this.r = context;
-        this.d = krdVar;
-        this.e = j;
-        this.s = chat;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
+            this.d.dismiss();
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

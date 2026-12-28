@@ -1,63 +1,115 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xj2 implements ak2 {
-    public final hk2 a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public class xj2 extends Drawable {
+    public static final pc4 h = new pc4((byte) 1);
+    public float a;
+    public final float b;
+    public long c;
+    public final float[] d;
+    public final Paint e;
+    public float f;
+    public final RectF g;
 
-    public xj2(hk2 hk2Var) {
-        this.a = hk2Var;
+    public xj2(float f, float f2, int i) {
+        this.a = nm.M(18.0f);
+        this.b = nm.M(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        this.a = f;
+        this.b = f2;
+        b(i);
     }
 
-    @Override
-    public final void a(TLRPC.User user) {
-        this.a.E0(user);
-    }
-
-    @Override
-    public final void b(long j) {
-        hk2 hk2Var = this.a;
-        kq7 messagesController = hk2Var.getMessagesController();
-        ArrayList arrayList = hk2Var.I;
-        fv6 fv6Var = hk2Var.N;
-        TLRPC.User b2 = messagesController.b2(Long.valueOf(j));
-        if (b2 != null) {
-            an.i3(new ce2(this, b2, (byte) 16), 200L);
-        }
-        if (fv6Var.f(j) == null) {
-            bk2 I0 = hk2Var.I0();
-            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
-            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-            tL_channelParticipantAdmin.peer = tL_peerUser;
-            tL_peerUser.user_id = b2.id;
-            tL_channelParticipantAdmin.date = hk2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantAdmin.promoted_by = mfe.h(hk2Var.getAccountInstance().a).n;
-            arrayList.add(tL_channelParticipantAdmin);
-            fv6Var.k(b2.id, tL_channelParticipantAdmin);
-            Collections.sort(arrayList, new wa((byte) 26));
-            hk2Var.L0(I0);
-        }
-    }
-
-    @Override
-    public final void c(long j, TLObject tLObject) {
-        if (tLObject != null) {
-            hk2 hk2Var = this.a;
-            fv6 fv6Var = hk2Var.N;
-            ArrayList arrayList = hk2Var.I;
-            if (fv6Var.f(j) == null) {
-                bk2 I0 = hk2Var.I0();
-                arrayList.add(tLObject);
-                hk2Var.N.k(j, tLObject);
-                Collections.sort(arrayList, new wa((byte) 26));
-                hk2Var.L0(I0);
-            }
+    public static void a(float f, float[] fArr) {
+        int i;
+        float f2 = (1520.0f * f) / 5400.0f;
+        fArr[0] = Math.max(0.0f, f2 - 20.0f);
+        fArr[1] = f2;
+        for (int i2 = 0; i2 < 4; i2++) {
+            pc4 pc4Var = h;
+            fArr[1] = (pc4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
+            fArr[0] = (pc4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
         }
     }
 
+    public final void b(int i) {
+        this.e.setColor(i);
+    }
+
     @Override
-    public final void d(long j) {
+    public final void draw(Canvas canvas) {
+        if (this.c < 0) {
+            this.c = SystemClock.elapsedRealtime();
+        }
+        float[] fArr = this.d;
+        a((float) ((SystemClock.elapsedRealtime() - this.c) % 5400), fArr);
+        float f = this.f;
+        float f2 = fArr[0];
+        Paint paint = this.e;
+        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, paint);
+        invalidateSelf();
+    }
+
+    @Override
+    public int getIntrinsicHeight() {
+        return (int) (this.a + this.b);
+    }
+
+    @Override
+    public int getIntrinsicWidth() {
+        return (int) (this.a + this.b);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.e.setAlpha(i);
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        float f = i;
+        float f2 = i3 - i;
+        float f3 = this.b;
+        float f4 = this.a;
+        float f5 = i2;
+        float f6 = i4 - i2;
+        this.g.set(mq1.x(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
+        super.setBounds(i, i2, i3, i4);
+        this.e.setStrokeWidth(f3);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public xj2(int i) {
+        this.a = nm.M(18.0f);
+        this.b = nm.M(2.25f);
+        this.c = -1L;
+        this.d = new float[2];
+        Paint paint = new Paint();
+        this.e = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.g = new RectF();
+        b(i);
     }
 }

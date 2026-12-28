@@ -1,49 +1,33 @@
 package defpackage;
-public final class yo8 extends rp {
-    public final byte b;
-    public final bp8 c;
 
-    public yo8(bp8 bp8Var, byte b) {
-        super("thumbAnimationProgress", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = bp8Var;
-                super("thumbImageVisibleProgress", (byte) 0);
-                return;
-            default:
-                this.c = bp8Var;
-                return;
-        }
+import android.os.Looper;
+public final class yo8 {
+    public final xo8 a;
+    public final oa4 b;
+    public byte c;
+    public Object d;
+    public final Looper e;
+    public boolean f;
+
+    public yo8(oa4 oa4Var, xo8 xo8Var, cne cneVar, int i, Looper looper) {
+        this.b = oa4Var;
+        this.a = xo8Var;
+        this.e = looper;
     }
 
-    @Override
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        bp8 bp8Var = this.c;
-        switch (b) {
-            case 0:
-                bp8Var.r = f;
-                ((bp8) obj).invalidate();
-                return;
-            default:
-                bp8Var.n = f;
-                ((bp8) obj).invalidate();
-                return;
-        }
+    public final synchronized void a(boolean z) {
+        notifyAll();
     }
 
-    @Override
-    public final Object get(Object obj) {
-        byte b = this.b;
-        bp8 bp8Var = this.c;
-        switch (b) {
-            case 0:
-                bp8 bp8Var2 = (bp8) obj;
-                return Float.valueOf(bp8Var.r);
-            default:
-                bp8 bp8Var3 = (bp8) obj;
-                return Float.valueOf(bp8Var.n);
+    public final void b() {
+        evh.q(!this.f);
+        this.f = true;
+        oa4 oa4Var = this.b;
+        if (!oa4Var.d0 && oa4Var.r.getThread().isAlive()) {
+            oa4Var.h.c(14, this).b();
+            return;
         }
+        cdg.g("ExoPlayerImplInternal", "Ignoring messages sent after release.");
+        a(false);
     }
 }

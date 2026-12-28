@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class uxg {
-    public static p13 a(p13 p13Var) {
-        q13 q13Var;
-        p13 intercepted;
-        p13Var.getClass();
-        if (p13Var instanceof q13) {
-            q13Var = (q13) p13Var;
-        } else {
-            q13Var = null;
+public final class uxg implements mz7 {
+    public static final uxg a = new Object();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        if (q13Var != null && (intercepted = q13Var.intercepted()) != null) {
-            return intercepted;
-        }
-        return p13Var;
+        throw new ClassCastException();
     }
 }

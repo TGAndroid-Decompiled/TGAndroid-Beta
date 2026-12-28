@@ -1,171 +1,197 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-public final class si4 {
-    public final li4 a;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public int k;
-    public qi4 l;
-    public final ArrayList b = new ArrayList();
-    public final HashMap c = new HashMap();
-    public final g24 d = new g24(this, (byte) 21);
-    public int j = 100;
+import android.content.Intent;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class si4 implements View.OnClickListener {
+    public final byte a;
+    public final cj4 b;
 
-    public si4(li4 li4Var) {
-        this.a = li4Var;
+    public si4(cj4 cj4Var, byte b) {
+        this.a = b;
+        this.b = cj4Var;
     }
 
-    public final void a(int i, int i2, ArrayList arrayList) {
-        int intValue;
-        if (i == this.k && this.f) {
-            boolean z = false;
-            this.f = false;
-            int size = arrayList.size();
-            HashMap hashMap = this.c;
-            ArrayList arrayList2 = this.b;
-            if (i2 != -1 && i2 != -2) {
-                long j = 2000;
-                if (i2 >= 0) {
-                    e(Math.max(i2 * 1000, 2000L));
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        cj4 cj4Var = this.b;
+        switch (b) {
+            case 0:
+                String str = cj4Var.s;
+                if (str != null) {
+                    nm.g(str);
+                    u41.b0(cj4Var.r).i(ki6.M0(2131748560, null)).j();
                     return;
                 }
-                if (i2 == -3) {
-                    if (size > 1) {
-                        this.j = size / 2;
-                        e(0L);
+                return;
+            case 1:
+                cj4 cj4Var2 = this.b;
+                FrameLayout frameLayout = cj4Var2.a;
+                if (frameLayout.getBackground() instanceof RippleDrawable) {
+                    frameLayout.getBackground().setState(new int[]{16842919, 16842910});
+                    cj4Var2.postDelayed(new wy3(cj4Var2, (byte) 29), 180L);
+                }
+                float[] fArr = cj4Var2.H;
+                if (cj4Var2.y == null && cj4Var2.s != null) {
+                    ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(cj4Var2.getContext(), null);
+                    a8 a8Var = new a8(cj4Var2.getContext(), true, false);
+                    a8Var.k(ki6.M0(2131751187, null), 2131232131, null);
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var, nqh.o(-1, 48));
+                    a8Var.setOnClickListener(new si4(cj4Var2, (byte) 4));
+                    a8 a8Var2 = new a8(cj4Var2.getContext(), false, false);
+                    a8Var2.k(ki6.M0(2131750352, null), 2131232335, null);
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var2, nqh.o(-1, 48));
+                    a8Var2.setOnClickListener(new si4(cj4Var2, (byte) 5));
+                    a8 a8Var3 = new a8(cj4Var2.getContext(), false, true);
+                    a8Var3.k(ki6.M0(2131751457, null), 2131232123, null);
+                    int i = aje.j7;
+                    a8Var3.c(i, i);
+                    a8Var3.i(0.12f, i);
+                    a8Var3.setOnClickListener(new si4(cj4Var2, (byte) 6));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var3, nqh.o(-1, 48));
+                    FrameLayout overlayContainerView = cj4Var2.r.getParentLayout().getOverlayContainerView();
+                    if (overlayContainerView != null) {
+                        wi4.a(frameLayout, overlayContainerView, fArr);
+                        float f = fArr[1];
+                        t91 t91Var = new t91(cj4Var2, cj4Var2.getContext(), overlayContainerView, (byte) 6);
+                        hb hbVar = new hb(t91Var, (byte) 3);
+                        overlayContainerView.getViewTreeObserver().addOnPreDrawListener(hbVar);
+                        overlayContainerView.addView(t91Var, nqh.c(-1.0f, -1));
+                        float f2 = 0.0f;
+                        t91Var.setAlpha(0.0f);
+                        t91Var.animate().alpha(1.0f).setDuration(150L);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(overlayContainerView.getMeasuredWidth(), 0), View.MeasureSpec.makeMeasureSpec(overlayContainerView.getMeasuredHeight(), 0));
+                        m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+                        cj4Var2.y = m8Var;
+                        m8Var.setOnDismissListener(new ui4(cj4Var2, t91Var, overlayContainerView, hbVar, (byte) 0));
+                        cj4Var2.y.setOutsideTouchable(true);
+                        cj4Var2.y.setFocusable(true);
+                        cj4Var2.y.setBackgroundDrawable(new ColorDrawable(0));
+                        cj4Var2.y.setAnimationStyle(2131755192);
+                        cj4Var2.y.setInputMethodMode(2);
+                        cj4Var2.y.setSoftInputMode(0);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new tu3(cj4Var2, (byte) 22));
+                        if (nm.S1()) {
+                            f += overlayContainerView.getPaddingTop();
+                            f2 = 0.0f - overlayContainerView.getPaddingLeft();
+                        }
+                        cj4Var2.y.showAtLocation(overlayContainerView, 0, (int) (overlayContainerView.getX() + ((overlayContainerView.getMeasuredWidth() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) - nm.M(16.0f)) + f2), (int) (overlayContainerView.getY() + f + frameLayout.getMeasuredHeight()));
                         return;
                     }
-                    qi4 qi4Var = (qi4) arrayList2.remove(0);
-                    Integer num = (Integer) hashMap.remove(Long.valueOf(qi4Var.c));
-                    if (num == null) {
-                        intValue = 1;
-                    } else {
-                        intValue = num.intValue() + 1;
-                    }
-                    if (intValue < 3) {
-                        arrayList2.add(qi4Var);
-                        hashMap.put(Long.valueOf(qi4Var.c), Integer.valueOf(intValue));
-                    }
-                    d();
-                    this.j = 100;
-                    int size2 = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size2) {
-                        Object obj = arrayList2.get(i3);
-                        i3++;
-                        if (!hashMap.containsKey(Long.valueOf(((qi4) obj).c))) {
-                            e(0L);
-                            return;
-                        }
-                    }
+                    return;
                 }
-                if (i2 != -5) {
-                    this.i = Math.min(this.i + 1, 8);
-                }
-                if (i2 == -3) {
-                    z = true;
-                }
-                this.h = z;
-                if (i2 != -5) {
-                    j = 2000 << (this.i - 1);
-                }
-                e(j);
                 return;
-            }
-            arrayList2.subList(0, size).clear();
-            int size3 = arrayList.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj2 = arrayList.get(i4);
-                i4++;
-                hashMap.remove(Long.valueOf(((qi4) obj2).c));
-            }
-            d();
-            this.j = 100;
-            this.i = 0;
-            if (!arrayList2.isEmpty()) {
-                e(0L);
-            }
-        }
-    }
-
-    public final void b(qi4 qi4Var) {
-        c();
-        qi4 qi4Var2 = this.l;
-        if (qi4Var2 != null && qi4Var2.c == qi4Var.c) {
-            this.l = null;
-        }
-        this.b.add(qi4Var);
-        d();
-        if (this.h) {
-            ni4.e.cancelRunnable(this.d);
-            this.g = false;
-            this.h = false;
-        }
-        e(1000L);
-    }
-
-    public final void c() {
-        li4 li4Var = this.a;
-        if (!this.e) {
-            this.e = true;
-            ArrayList arrayList = new ArrayList();
-            String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + li4Var.a, "").split("\n");
-            int length = split.length;
-            boolean z = false;
-            for (int i = 0; i < length; i++) {
-                String trim = split[i].trim();
-                if (!trim.isEmpty()) {
+            case 2:
+                String str2 = cj4Var.s;
+                if (str2 != null) {
+                    nm.g(str2);
+                    u41.b0(cj4Var.r).i(ki6.M0(2131748560, null)).j();
+                    return;
+                }
+                return;
+            case 3:
+                if (cj4Var.s != null) {
                     try {
-                        boolean startsWith = trim.startsWith("~");
-                        if (startsWith) {
-                            trim = trim.substring(1);
-                        }
-                        arrayList.add(qi4.a(trim));
-                        z |= startsWith;
-                    } catch (RuntimeException unused) {
-                        z = true;
+                        Intent intent = new Intent("android.intent.action.SEND");
+                        intent.setType("text/plain");
+                        intent.putExtra("android.intent.extra.TEXT", cj4Var.s);
+                        cj4Var.r.startActivityForResult(Intent.createChooser(intent, ki6.M0(2131748752, null)), 500);
+                        return;
+                    } catch (Exception e) {
+                        tg4.g(e, true);
+                        return;
                     }
                 }
-            }
-            this.b.addAll(0, arrayList);
-            if (z) {
-                d();
-            }
-        }
-    }
-
-    public final void d() {
-        StringBuilder sb = new StringBuilder();
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            sb.append(((qi4) obj).b());
-            sb.append('\n');
-        }
-        if (this.l != null) {
-            sb.append('~');
-            sb.append(this.l.b());
-            sb.append('\n');
-        }
-        li4 li4Var = this.a;
-        String sb2 = sb.toString();
-        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + li4Var.a, sb2).apply();
-    }
-
-    public final void e(long j) {
-        if (!this.g && !this.f) {
-            this.g = true;
-            ni4.e.postRunnable(this.d, j);
+                return;
+            case 4:
+                cj4 cj4Var3 = this.b;
+                m8 m8Var2 = cj4Var3.y;
+                if (m8Var2 != null) {
+                    m8Var2.d(true);
+                }
+                ej4 ej4Var = cj4Var3.I.c;
+                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = ej4Var.d;
+                if (tL_exportedChatlistInvite != null && tL_exportedChatlistInvite.url != null) {
+                    EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(cj4Var3.getContext());
+                    editTextBoldCursor.setBackgroundDrawable(aje.R(cj4Var3.getContext()));
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(cj4Var3.getContext());
+                    int i2 = aje.B5;
+                    ze zeVar = alertDialog$Builder.a;
+                    zeVar.M = i2;
+                    zeVar.V = ki6.M0(2131750687, null);
+                    alertDialog$Builder.g(ki6.M0(2131752532, null), new xi4(editTextBoldCursor, (byte) 0));
+                    LinearLayout linearLayout = new LinearLayout(cj4Var3.getContext());
+                    linearLayout.setOrientation(1);
+                    alertDialog$Builder.n(linearLayout);
+                    editTextBoldCursor.setTextSize(1, 16.0f);
+                    int i3 = aje.d5;
+                    cke.X(editTextBoldCursor, i3, null);
+                    editTextBoldCursor.setMaxLines(1);
+                    editTextBoldCursor.setLines(1);
+                    editTextBoldCursor.setInputType(16385);
+                    editTextBoldCursor.setGravity(51);
+                    editTextBoldCursor.setSingleLine(true);
+                    editTextBoldCursor.setImeOptions(6);
+                    editTextBoldCursor.setHint(ej4Var.c.b);
+                    cke.D(editTextBoldCursor, aje.n5, null);
+                    cke.l(editTextBoldCursor, 30, i3, null);
+                    editTextBoldCursor.setCursorSize(nm.M(20.0f));
+                    editTextBoldCursor.setCursorWidth(1.5f);
+                    editTextBoldCursor.setPadding(0, nm.M(4.0f), 0, 0);
+                    linearLayout.addView(editTextBoldCursor, nqh.t(-1, 36, 51, 24, 6, 24, 0));
+                    editTextBoldCursor.setOnEditorActionListener(new yi4(alertDialog$Builder, (byte) 0));
+                    editTextBoldCursor.addTextChangedListener(new bj4(editTextBoldCursor, (byte) 0));
+                    if (!TextUtils.isEmpty(tL_exportedChatlistInvite.title)) {
+                        editTextBoldCursor.setText(tL_exportedChatlistInvite.title);
+                        editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    }
+                    alertDialog$Builder.j(ki6.M0(2131745508, null), new ew2(cj4Var3, editTextBoldCursor, alertDialog$Builder, false, (byte) 11));
+                    zeVar.setOnShowListener(new zi4(editTextBoldCursor, (byte) 0));
+                    zeVar.setOnDismissListener(new aj4(editTextBoldCursor, (byte) 0));
+                    zeVar.show();
+                    zeVar.p(aje.v0(null, i3, false));
+                    editTextBoldCursor.requestFocus();
+                    return;
+                }
+                return;
+            case 5:
+                m8 m8Var3 = cj4Var.y;
+                if (m8Var3 != null) {
+                    m8Var3.d(true);
+                }
+                if (cj4Var.s != null) {
+                    z69 z69Var = new z69(cj4Var.getContext(), ki6.M0(2131748812, null), cj4Var.s, ki6.M0(2131746070, null), false);
+                    z69Var.z0();
+                    z69Var.show();
+                    return;
+                }
+                return;
+            default:
+                m8 m8Var4 = cj4Var.y;
+                if (m8Var4 != null) {
+                    m8Var4.d(true);
+                }
+                ?? tLMethod = new TLMethod();
+                ?? tLObject = new TLObject();
+                tLMethod.chatlist = tLObject;
+                ej4 ej4Var2 = cj4Var.I.c;
+                tLObject.filter_id = ej4Var2.c.a;
+                tLMethod.slug = ej4Var2.m0();
+                ze zeVar2 = new ze(3, null, cj4Var.getContext());
+                zeVar2.r(180L);
+                ej4Var2.getConnectionsManager().sendRequest(tLMethod, new i04(cj4Var, zeVar2, (byte) 2));
+                return;
         }
     }
 }

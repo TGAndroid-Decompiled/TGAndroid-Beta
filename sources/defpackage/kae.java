@@ -1,38 +1,35 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
-public abstract class kae {
-    public String[] a = new String[0];
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class kae extends TLMethod {
+    public p5c peer;
 
-    public boolean a() {
-        return false;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-890861720 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (thd) TLObject.TLdeserialize("stories.peerStories", tLObject, inputSerializedData, i, z);
     }
 
-    public String[] b() {
-        return this.a;
+    @Override
+    public final String getName() {
+        return "stories.getPeerStories";
     }
 
-    public boolean c() {
-        return false;
-    }
-
-    public boolean d(dae daeVar, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean e(dae daeVar, ig9 ig9Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(743103056);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

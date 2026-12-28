@@ -1,35 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fd8 extends AnimatorListenerAdapter {
+import org.webrtc.AudioTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.VideoTrack;
+public final class fd8 implements NativeLifecycleLock.NativePointerCallable {
     public final byte a;
-    public final vl9 b;
+    public final long b;
+    public final String c;
 
-    public fd8(vl9 vl9Var, byte b) {
+    public fd8(long j, String str, byte b) {
         this.a = b;
-        this.b = vl9Var;
+        this.b = j;
+        this.c = str;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vl9 vl9Var = this.b;
-        switch (b) {
+    public final Object call(long j) {
+        AudioTrack lambda$createAudioTrack$6;
+        VideoTrack lambda$createVideoTrack$3;
+        switch (this.a) {
             case 0:
-                an.F2(vl9Var);
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                vl9Var.P0.e();
-                return;
+                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
+                return lambda$createAudioTrack$6;
             default:
-                super.onAnimationEnd(animator);
-                vl9Var.U = null;
-                vl9Var.r0 = 0.0f;
-                vl9Var.p0 = null;
-                vl9Var.invalidate();
-                return;
+                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
+                return lambda$createVideoTrack$3;
         }
     }
 }

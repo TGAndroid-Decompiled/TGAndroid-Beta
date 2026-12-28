@@ -1,465 +1,225 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.webkit.WebView;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.identitycredentials.GetCredentialRequest;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.locks.ReentrantLock;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
-public final class tee implements kn2, nda, n6f, pdf, ydf, cr9, glf, zk6, OnCompleteListener, qsa {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class tee extends LinearLayout {
+    public final int a;
+    public final long b;
+    public final zt0 c;
+    public final sd0 d;
+    public final cg0 e;
+    public final lq8 f;
+    public final vo h;
+    public xa7 n;
+    public boolean r;
+    public boolean s;
+    public d8f w;
+    public boolean x;
+    public float y;
 
-    public tee(aj4 aj4Var, String[] strArr) {
-        this.a = (byte) 12;
-        this.b = strArr;
+    public tee(int i, long j, wie wieVar, Context context) {
+        super(context);
+        this.y = -6.0f;
+        this.a = i;
+        this.b = j;
+        setOrientation(1);
+        pa1 pa1Var = new pa1((byte) 9, context, this);
+        pa1Var.O(av8.d(null, i, j, aje.I.o()));
+        zt0 zt0Var = new zt0(context, i, (byte) 2);
+        this.c = zt0Var;
+        pa1Var.addView(zt0Var, nqh.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
+        this.d = new sd0((wie) null);
+        cg0 cg0Var = new cg0(context);
+        this.e = cg0Var;
+        cg0Var.setRoundRadius(nm.M(21.0f));
+        pa1Var.addView(cg0Var, nqh.d(42, 42.0f, 83, 8.0f, 0.0f, 0.0f, 12.0f));
+        addView(pa1Var, nqh.r(-1, -2, 7));
+        lq8 lq8Var = new lq8(context, 0, null, wieVar);
+        this.f = lq8Var;
+        EditTextBoldCursor textView = lq8Var.getTextView();
+        textView.setEnabled(true);
+        textView.setSingleLine(true);
+        textView.setImeOptions(6);
+        lq8Var.setTextRight(114);
+        ImageView l = rh4.l(context, 2131231798);
+        cke.s(l, aje.s6, wieVar, PorterDuff.Mode.SRC_IN);
+        lq8Var.addView(l, nqh.d(24, 24.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
+        cxh.a(l);
+        l.setOnClickListener(new j(textView, (byte) 3));
+        vo voVar = new vo(context, false, true, false);
+        this.h = voVar;
+        voVar.n = false;
+        voVar.setTypeface(nm.o());
+        cke.U(voVar, aje.k7, wieVar);
+        voVar.setTextSize(nm.M(14.0f));
+        voVar.setGravity(17);
+        voVar.setAllowCancel(true);
+        voVar.setScaleProperty(0.6f);
+        lq8Var.addView(voVar, nqh.d(56, 50.0f, 117, 0.0f, 0.0f, 44.0f, 0.0f));
+        textView.addTextChangedListener(new h25(this, (byte) 26));
+        addView(lq8Var, nqh.r(-1, -2, 7));
+        zt0Var.setDelegate(new cj9(this, textView, (byte) 10));
     }
 
-    @Override
-    public final void B() {
-        rdf rdfVar = (rdf) this.b;
-        Iterator it = ((iu) rdfVar.f.values()).iterator();
-        while (it.hasNext()) {
-            ((sb5) it.next()).c();
+    public static void b(final android.content.Context r37, final int r38, final long r39, final defpackage.qzc r41, final java.lang.String r42, final boolean r43, final boolean r44, boolean r45, final defpackage.wie r46) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tee.b(android.content.Context, int, long, qzc, java.lang.String, boolean, boolean, boolean, wie):void");
+    }
+
+    public static void c(Context context, int i, long j, qzc qzcVar, String str, final boolean z, boolean z2, wie wieVar) {
+        boolean z3;
+        int i2;
+        String str2;
+        String a0;
+        boolean z4;
+        gj7 w1 = gj7.w1(i);
+        w1.O0(Long.valueOf(-j));
+        dz0 h = g59.h(1, wieVar, context, true);
+        LinearLayout j2 = g59.j(context, 1);
+        h.Q = j2;
+        LinearLayout linearLayout = new LinearLayout(context);
+        int i3 = aje.A6;
+        TextView b = c0i.b(context, 20.0f, i3, true, null);
+        b.setText(ki6.M0(2131748266, null));
+        linearLayout.addView(b, nqh.q(0, -2, 1.0f, 19, 22, 0, 22, 0));
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231278);
+        cke.s(imageView, i3, wieVar, PorterDuff.Mode.SRC_IN);
+        int i4 = aje.c6;
+        wu9 d0 = aje.d0(aje.u0(i4, wieVar), 1, nm.M(18.0f));
+        yje M = cke.M(i4);
+        imageView.setBackground(d0);
+        cke.j(imageView, d0, null, M, wieVar);
+        linearLayout.addView(imageView, nqh.t(32, 32, 21, 0, 0, 10, 0));
+        j2.addView(linearLayout, nqh.k(0.0f, 6.0f, 0.0f, 6.0f, -1, -2));
+        final v61 h2 = emb.h(24, wieVar, context, true);
+        if (TextUtils.isEmpty(str) && !z) {
+            z3 = false;
+        } else {
+            z3 = true;
         }
-        rdfVar.o.J = Collections.EMPTY_SET;
-    }
-
-    @Override
-    public final void C(defpackage.jra r10, java.lang.String r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tee.C(jra, java.lang.String):void");
-    }
-
-    @Override
-    public final void D(jra jraVar, String str) {
-        y3h.j.b("onSessionStarted with sessionId = %s", str);
-        y3h y3hVar = (y3h) this.b;
-        y3hVar.h = (lg1) jraVar;
-        y3hVar.c();
-        h8h h8hVar = y3hVar.g;
-        h8hVar.f = str;
-        y3hVar.a.a((sfh) y3hVar.c.b(h8hVar).a(), 222);
-        y3h.b(y3hVar);
-        y3hVar.e();
-    }
-
-    @Override
-    public final fv6 F() {
-        return null;
-    }
-
-    @Override
-    public final boolean G(float f, float f2) {
-        int M = an.M(9.0f);
-        RectF rectF = ((uee) this.b).g;
-        float f3 = -M;
-        rectF.inset(f3, f3);
-        boolean contains = rectF.contains(f, f2);
-        float f4 = M;
-        rectF.inset(f4, f4);
-        return contains;
-    }
-
-    @Override
-    public final fv6 H() {
-        return null;
-    }
-
-    @Override
-    public final boolean I(View view, float f, float f2) {
-        return false;
-    }
-
-    @Override
-    public final boolean J(int i) {
-        return true;
-    }
-
-    @Override
-    public final void M(Bundle bundle) {
-        mff mffVar = (mff) this.b;
-        ReentrantLock reentrantLock = mffVar.o;
-        reentrantLock.lock();
-        try {
-            Bundle bundle2 = mffVar.k;
-            if (bundle2 == null) {
-                mffVar.k = bundle;
-            } else if (bundle != null) {
-                bundle2.putAll(bundle);
-            }
-            mffVar.l = nx2.f;
-            mffVar.j();
-        } finally {
-            reentrantLock.unlock();
+        if (TextUtils.isEmpty(str) && !z && z3) {
+            i2 = 2131748271;
+        } else if (z3) {
+            i2 = 2131748272;
+        } else {
+            i2 = 2131748273;
         }
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final void a() {
-        rdf rdfVar = (rdf) this.b;
-        ReentrantLock reentrantLock = rdfVar.a;
-        reentrantLock.lock();
-        try {
-            rdfVar.m = new jdf(rdfVar, rdfVar.j, rdfVar.k, rdfVar.d, rdfVar.l, reentrantLock, rdfVar.c);
-            rdfVar.m.B();
-            rdfVar.b.signalAll();
-        } finally {
-            rdfVar.a.unlock();
+        h2.setText(ki6.M0(i2, null));
+        if (str == null) {
+            str2 = "";
+        } else {
+            str2 = str;
         }
-    }
-
-    @Override
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        Object obj3 = this.b;
-        switch (b) {
-            case 7:
-                mi8 mi8Var = (mi8) obj3;
-                zhf zhfVar = (zhf) obj;
-                Bundle B = zhfVar.B();
-                B.putBoolean("com.google.android.gms.wallet.EXTRA_USING_AUTO_RESOLVABLE_RESULT", true);
-                qhf qhfVar = new qhf((TaskCompletionSource) obj2, (byte) 0);
-                try {
-                    ooh oohVar = (ooh) zhfVar.k();
-                    Parcel obtain = Parcel.obtain();
-                    obtain.writeInterfaceToken("com.google.android.gms.wallet.internal.IOwService");
-                    int i = ysf.a;
-                    obtain.writeInt(1);
-                    mi8Var.writeToParcel(obtain, 0);
-                    obtain.writeInt(1);
-                    B.writeToParcel(obtain, 0);
-                    obtain.writeStrongBinder(qhfVar);
-                    oohVar.a.transact(19, obtain, null, 1);
-                    obtain.recycle();
-                    return;
-                } catch (RemoteException e) {
-                    Log.e("WalletClientImpl", "RemoteException getting payment data", e);
-                    Bundle bundle = Bundle.EMPTY;
-                    qhfVar.R(Status.h, null);
-                    return;
+        final String[] strArr = {str2};
+        final boolean z5 = z3;
+        tee teeVar = new tee(i, j, wieVar, context);
+        teeVar.setClipToOutline(true);
+        teeVar.setOutlineProvider(new hk((byte) 21));
+        cke.h(aje.X5, wieVar, teeVar);
+        teeVar.a(qzcVar, str, z, z2, new d8f() {
+            @Override
+            public final void a(Object obj) {
+                int i5;
+                String str3 = (String) obj;
+                strArr[0] = str3;
+                boolean isEmpty = TextUtils.isEmpty(str3);
+                boolean z6 = z5;
+                if (isEmpty && !z && z6) {
+                    i5 = 2131748271;
+                } else if (z6) {
+                    i5 = 2131748272;
+                } else {
+                    i5 = 2131748273;
                 }
-            case 8:
-            case 10:
-            case 11:
-            default:
-                g46 g46Var = new g46((TaskCompletionSource) obj2, (byte) 1);
-                hq hqVar = new hq(new nu2(-1, -1, 0, true), false);
-                hqVar.c = false;
-                Parcel obtain2 = Parcel.obtain();
-                obtain2.writeInterfaceToken("com.google.android.gms.identitycredentials.internal.IIdentityCredentialService");
-                int i2 = osf.a;
-                obtain2.writeStrongBinder(g46Var);
-                osf.b(obtain2, (GetCredentialRequest) obj3);
-                osf.b(obtain2, hqVar);
-                ((mv5) ((ov5) ((ey5) obj).k())).a(obtain2, 1);
-                return;
-            case 9:
-                teh tehVar = (teh) ((ozf) obj).k();
-                gwf gwfVar = new gwf((TaskCompletionSource) obj2, (byte) 1);
-                Parcel R = tehVar.R();
-                int i3 = psf.a;
-                R.writeInt(1);
-                ((qq6) obj3).writeToParcel(R, 0);
-                psf.c(R, gwfVar);
-                R.writeString(null);
-                tehVar.V(R, 63);
-                return;
-            case 12:
-                w3h w3hVar = new w3h((TaskCompletionSource) obj2, (byte) 0);
-                pjf pjfVar = (pjf) ((ygh) obj).k();
-                Parcel R2 = pjfVar.R();
-                hsf.d(R2, w3hVar);
-                R2.writeStringArray((String[]) obj3);
-                pjfVar.W(R2, 5);
-                return;
-            case 13:
-                myg mygVar = new myg((TaskCompletionSource) obj2, (byte) 1);
-                Parcel obtain3 = Parcel.obtain();
-                obtain3.writeInterfaceToken("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-                int i4 = wsf.a;
-                obtain3.writeStrongBinder(mygVar);
-                obtain3.writeInt(1);
-                ((v16) obj3).writeToParcel(obtain3, 0);
-                ((lag) ((sbh) obj).k()).a(obtain3, 1);
-                return;
-        }
-    }
-
-    @Override
-    public final cj0 b(cj0 cj0Var) {
-        throw new IllegalStateException("GoogleApiClient is not connected yet.");
-    }
-
-    @Override
-    public final WebViewProviderBoundaryInterface createWebView(WebView webView) {
-        return (WebViewProviderBoundaryInterface) g11.a(WebViewProviderBoundaryInterface.class, ((WebViewProviderFactoryBoundaryInterface) this.b).createWebView(webView));
-    }
-
-    @Override
-    public final void d(jra jraVar, int i) {
-        y3h y3hVar = (y3h) this.b;
-        y3hVar.h = (lg1) jraVar;
-        y3h.a(y3hVar, i);
-    }
-
-    @Override
-    public final void e(nx2 nx2Var) {
-        mff mffVar = (mff) this.b;
-        ReentrantLock reentrantLock = mffVar.o;
-        reentrantLock.lock();
-        try {
-            mffVar.l = nx2Var;
-            mffVar.j();
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    @Override
-    public final long getLongPressDuration() {
-        return ViewConfiguration.getLongPressTimeout();
-    }
-
-    @Override
-    public final StaticsBoundaryInterface getStatics() {
-        return (StaticsBoundaryInterface) g11.a(StaticsBoundaryInterface.class, ((WebViewProviderFactoryBoundaryInterface) this.b).getStatics());
-    }
-
-    @Override
-    public final void i(Object obj) {
-        yk6 yk6Var;
-        fc5 fc5Var = (fc5) obj;
-        rz rzVar = ((cyf) this.b).b;
-        synchronized (rzVar) {
-            rzVar.b = false;
-            yk6Var = ((al6) rzVar.c).b;
-        }
-        if (yk6Var != null) {
-            ((aj4) rzVar.d).c(yk6Var, 2441);
-        }
-    }
-
-    @Override
-    public final void k(int i) {
-        k1f k1fVar = (k1f) this.b;
-        if (!k1fVar.r && i == k1fVar.N) {
-            k1fVar.r0(k1fVar.R.getText().toString().trim());
-        }
-    }
-
-    @Override
-    public final void l(String str, long j, long j2, long j3) {
-        mpf mpfVar = (mpf) this.b;
-        try {
-            mpfVar.a(new vof(new Status(2103, null, null, null), (byte) 1));
-        } catch (IllegalStateException e) {
-            lr6 lr6Var = fr9.k;
-            Log.e(lr6Var.a, lr6Var.d("Result already set when calling onRequestReplaced", new Object[0]), e);
-        }
-        Iterator it = mpfVar.q.i.iterator();
-        while (it.hasNext()) {
-            ((er9) it.next()).h(str, j, 2103, j2, j3);
-        }
-    }
-
-    @Override
-    public final void m(jra jraVar) {
-        lr6 lr6Var = y3h.j;
-        lr6Var.b("onSessionStarting", new Object[0]);
-        y3h y3hVar = (y3h) this.b;
-        y3hVar.h = (lg1) jraVar;
-        if (y3hVar.g != null) {
-            Log.w(lr6Var.a, lr6Var.d("Start a session while there's already an active session. Create a new one.", new Object[0]));
-        }
-        y3hVar.d();
-        xbh xbhVar = y3hVar.c;
-        h8h h8hVar = y3hVar.g;
-        qfh b = xbhVar.b(h8hVar);
-        if (h8hVar.j == 1) {
-            efh m = ffh.m(b.d());
-            m.c();
-            ffh.r((ffh) m.b, 17);
-            b.e((ffh) m.a());
-        }
-        y3hVar.a.a((sfh) b.a(), 221);
-    }
-
-    @Override
-    public final void n(jra jraVar, int i) {
-        y3h.j.b("onSessionSuspended with reason = %d", Integer.valueOf(i));
-        y3h y3hVar = (y3h) this.b;
-        y3hVar.h = (lg1) jraVar;
-        y3hVar.c();
-        g4h.h(y3hVar.g);
-        y3hVar.a.a(y3hVar.c.a(y3hVar.g, i), 225);
-        y3h.b(y3hVar);
-        y3hVar.e.removeCallbacks(y3hVar.d);
-    }
-
-    @Override
-    public final void o(jra jraVar) {
-        ((y3h) this.b).h = (lg1) jraVar;
-    }
-
-    @Override
-    public final void onComplete(Task task) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 11:
-                ((CountDownLatch) obj).countDown();
-                return;
-            default:
-                lg1.h((lg1) ((whf) obj).c, "joinApplication", task);
-                return;
-        }
-    }
-
-    @Override
-    public final void p(float f, float f2) {
-        Runnable runnable = ((uee) this.b).j;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override
-    public final boolean q() {
-        return true;
-    }
-
-    @Override
-    public final void r(jra jraVar, boolean z) {
-        y3h.j.b("onSessionResumed with wasSuspended = %b", Boolean.valueOf(z));
-        y3h y3hVar = (y3h) this.b;
-        y3hVar.h = (lg1) jraVar;
-        y3hVar.c();
-        g4h.h(y3hVar.g);
-        qfh b = y3hVar.c.b(y3hVar.g);
-        efh m = ffh.m(b.d());
-        m.c();
-        ffh.p((ffh) m.b, z);
-        b.c();
-        sfh.p((sfh) b.b, (ffh) m.a());
-        y3hVar.a.a((sfh) b.a(), 227);
-        y3h.b(y3hVar);
-        y3hVar.e();
-    }
-
-    @Override
-    public final void s(int i) {
-        nx2 nx2Var;
-        mff mffVar = (mff) this.b;
-        ReentrantLock reentrantLock = mffVar.o;
-        reentrantLock.lock();
-        try {
-            if (!mffVar.n && (nx2Var = mffVar.m) != null && nx2Var.d()) {
-                mffVar.n = true;
-                mffVar.e.onConnectionSuspended(i);
-            } else {
-                mffVar.n = false;
-                mffVar.b.s(i);
-                mffVar.m = null;
-                mffVar.l = null;
+                h2.i(ki6.M0(i5, null), true, true);
             }
-        } finally {
-            reentrantLock.unlock();
+        });
+        j2.addView(teeVar, nqh.s(-1, -2, 7, 12.0f, 12.0f, 12.0f, 1.66f));
+        jge jgeVar = new jge(22, wieVar, context);
+        if (n6f.D(qzcVar)) {
+            a0 = ki6.M0(2131748268, null);
+        } else {
+            a0 = ki6.a0(null, null, 2131748267, n6f.r(qzcVar));
         }
+        jgeVar.setText(a0);
+        j2.addView(jgeVar, nqh.t(-1, -2, 7, 0, 0, 0, 0));
+        j2.addView(h2, nqh.t(-1, 48, 7, 14, 19, 14, 12));
+        h.R0 = true;
+        h.q0(aje.U6);
+        if (TextUtils.isEmpty(str) && !z && !z2) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        h2.setOnClickListener(new sh1(h2, teeVar, w1, j, qzcVar, strArr, i, h, z4, wieVar));
+        imageView.setOnClickListener(new ki(h, (byte) 6));
+        h.show();
+        EditTextBoldCursor textView = teeVar.f.getTextView();
+        textView.post(new k(textView, (byte) 8));
     }
 
-    @Override
-    public final void t(jra jraVar, int i) {
-        y3h y3hVar = (y3h) this.b;
-        y3hVar.h = (lg1) jraVar;
-        y3h.a(y3hVar, i);
-    }
-
-    @Override
-    public final void u() {
-        ((uee) this.b).h.c(true);
-    }
-
-    @Override
-    public final String[] v() {
-        return ((WebViewProviderFactoryBoundaryInterface) this.b).getSupportedFeatures();
-    }
-
-    @Override
-    public final void w() {
-        ((uee) this.b).h.c(false);
-    }
-
-    @Override
-    public final void x(java.lang.String r13, long r14, int r16, defpackage.s8f r17, long r18, long r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tee.x(java.lang.String, long, int, s8f, long, long):void");
-    }
-
-    @Override
-    public final void y(jra jraVar, int i) {
-        y3h y3hVar = (y3h) this.b;
-        y3hVar.h = (lg1) jraVar;
-        y3h.a(y3hVar, i);
-    }
-
-    @Override
-    public final boolean z() {
-        return true;
-    }
-
-    public tee(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void L(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void f(Bundle bundle) {
-    }
-
-    @Override
-    public final void j(int i) {
-    }
-
-    @Override
-    public final void g(float f, float f2) {
-    }
-
-    @Override
-    public final void A(nx2 nx2Var, zp zpVar, boolean z) {
-    }
-
-    @Override
-    public final void K(View view, float f, float f2) {
-    }
-
-    @Override
-    public final void c(View view, float f, float f2) {
-    }
-
-    @Override
-    public final void h(View view, float f, float f2) {
+    public final void a(qzc qzcVar, String str, boolean z, boolean z2, d8f d8fVar) {
+        boolean z3;
+        boolean z4;
+        int i;
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        int i2 = this.a;
+        tL_message.from_id = gj7.w1(i2).C1(qzcVar.id);
+        gj7 w1 = gj7.w1(i2);
+        long j = this.b;
+        tL_message.peer_id = w1.C1(j);
+        tL_message.message = "";
+        tL_message.date = ConnectionsManager.getInstance(i2).getCurrentTime();
+        tL_message.out = false;
+        this.r = z;
+        this.s = z2;
+        xa7 xa7Var = new xa7(i2, tL_message, true, false);
+        this.n = xa7Var;
+        xa7Var.m2 = true;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("_\n_  ");
+        Point point = nm.q;
+        spannableStringBuilder.setSpan(new qc8((int) Math.min(point.x * 0.5f, nm.M(200.0f))), 0, 1, 33);
+        spannableStringBuilder.setSpan(new qc8((int) Math.min(point.x * 0.44f, nm.M(160.0f))), 2, 3, 33);
+        this.n.v = spannableStringBuilder;
+        tub O0 = gj7.w1(i2).O0(Long.valueOf(-j));
+        if (O0 != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        zt0 zt0Var = this.c;
+        zt0Var.l6 = z3;
+        if (pe2.T(O0) && O0.megagroup) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        zt0Var.q6 = z4;
+        fna.y();
+        this.n.o0(null);
+        fna.x();
+        zt0Var.M3(this.n, null, false, false, false);
+        sd0 sd0Var = this.d;
+        sd0Var.p(qzcVar);
+        this.e.g(qzcVar, sd0Var);
+        this.w = d8fVar;
+        this.x = true;
+        if (TextUtils.isEmpty(str) && !z) {
+            i = 2131748270;
+        } else {
+            i = 2131748269;
+        }
+        this.f.o(str, ki6.M0(i, null), false);
+        this.x = false;
     }
 }

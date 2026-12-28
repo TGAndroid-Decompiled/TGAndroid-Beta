@@ -1,40 +1,31 @@
 package defpackage;
 
-import android.view.View;
-public final class cf3 implements bl6, eo9, zn9 {
-    public final byte a;
-    public final Object b;
+import java.nio.ByteBuffer;
+public final class cf3 implements pq7 {
+    public static final String b = sw4.a;
+    public final vv5 a;
 
-    public cf3(nl nlVar, int i, yw8 yw8Var, yw8 yw8Var2) {
-        this.b = nlVar;
-        this.a = i;
+    public cf3(vv5 vv5Var) {
+        this.a = vv5Var;
     }
 
     @Override
-    public final boolean e(int i, View view) {
-        ul9 ul9Var;
-        vl9 vl9Var = (vl9) this.b;
-        if (this.a == 5 || (ul9Var = vl9Var.k0) == null || !(view instanceof tl9)) {
-            return false;
-        }
-        ul9Var.o(vl9Var, ((tl9) view).e, true, false);
-        return true;
+    public final void close() {
+        this.a.close();
     }
 
     @Override
-    public final void invoke(Object obj) {
-        ol olVar = (ol) obj;
-        olVar.getClass();
-        olVar.v((nl) this.b, this.a);
+    public final void g(hm7 hm7Var) {
+        this.a.g(hm7Var);
     }
 
     @Override
-    public final int run() {
-        return ((z7b) this.b).a.J1(this.a);
+    public final void h(int i, ByteBuffer byteBuffer, p21 p21Var) {
+        this.a.h(i, byteBuffer, p21Var);
     }
 
-    public cf3(Object obj, int i) {
-        this.b = obj;
-        this.a = i;
+    @Override
+    public final int k(dt4 dt4Var) {
+        return this.a.k(dt4Var);
     }
 }

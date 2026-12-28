@@ -1,56 +1,45 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public class pce extends URLSpan {
-    public final boolean a;
-    public final gqd b;
-    public TLObject c;
-    public String d;
+public final class pce extends TLMethod {
+    public byte[] body;
+    private int flags;
+    public int msg_id;
+    public long session_id;
+    public String trace_id;
 
-    public pce(String str, gqd gqdVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = gqdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public void onClick(View view) {
-        String url = getURL();
-        if (url.startsWith("@")) {
-            g31.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-            return;
-        }
-        g31.u(view.getContext(), url);
+    public final String getName() {
+        return "wallet.tonConnectSubmitResponse";
     }
 
     @Override
-    public void updateDrawState(TextPaint textPaint) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        gqd gqdVar = this.b;
-        if (gqdVar != null) {
-            gqdVar.a(textPaint);
-        }
-        if (i == color && !this.a) {
+        outputSerializedData.writeInt32(-87655108);
+        int i = this.flags;
+        if (this.trace_id != null) {
             z = true;
         } else {
             z = false;
         }
-        textPaint.setUnderlineText(z);
-    }
-
-    public pce(String str, int i) {
-        this(str, (gqd) null);
-        this.a = true;
-    }
-
-    public pce(String str) {
-        this(str, (gqd) null);
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeByteArray(this.body);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.trace_id);
+        }
     }
 }

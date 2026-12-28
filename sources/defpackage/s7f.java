@@ -1,29 +1,58 @@
 package defpackage;
+public abstract class s7f {
+    public static final q7f a;
 
-import java.util.ArrayList;
-public final class s7f {
-    public final ArrayList a = new ArrayList();
+    static {
+        q7f q7fVar;
+        if (j5f.e && j5f.d && !dl.a()) {
+            q7fVar = new q7f((byte) 1);
+        } else {
+            q7fVar = new q7f((byte) 0);
+        }
+        a = q7fVar;
+    }
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
         while (true) {
-            if (i3 >= this.a.size()) {
+            if (i >= length) {
                 break;
             }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                return false;
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
             } else {
-                this.a.remove(i3);
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new r7f(i, length2);
+                            }
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
             }
         }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
+        if (i2 >= length) {
+            return i2;
         }
-        return true;
+        i1g.g(i2 + 4294967296L);
+        return 0;
     }
 }

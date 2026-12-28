@@ -1,72 +1,82 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.util.Collections;
 import java.util.HashSet;
-public final class as2 extends FrameLayout implements hrd {
-    public final vg0 a;
-    public final krd b;
-    public final TextView c;
-    public final TextView d;
+public final class as2 {
+    public String a = null;
+    public final HashSet b;
+    public final HashSet c;
+    public byte d;
+    public boolean e;
+    public ps2 f;
+    public final HashSet g;
 
-    public as2(Context context, krd krdVar) {
-        super(context);
-        this.b = krdVar;
-        vg0 vg0Var = new vg0(context);
-        this.a = vg0Var;
-        vg0Var.setRoundRadius(an.M(20.0f));
-        addView(vg0Var, tzg.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTypeface(an.o());
-        textView.setTextSize(1, 20.0f);
-        textView.setGravity(17);
-        addView(textView, tzg.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity(17);
-        textView2.setLineSpacing(an.M(2.0f), 1.0f);
-        addView(textView2, tzg.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
-        updateColors();
+    public as2(Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(z89.a(cls));
+        for (Class cls2 : clsArr) {
+            hvh.a(cls2, "Null interface");
+            this.b.add(z89.a(cls2));
+        }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.A6));
-        hashSet.add(Integer.valueOf(ord.t6));
+    public final void a(bi3 bi3Var) {
+        if (!this.b.contains(bi3Var.a)) {
+            this.c.add(bi3Var);
+        } else {
+            ji6.l("Components are not allowed to depend on interfaces they themselves provide.");
+        }
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Drawable drawable = ord.P0;
-        vg0 vg0Var = this.a;
-        sx3.a(canvas, drawable, (vg0Var.getWidth() / 2.0f) + vg0Var.getLeft(), (vg0Var.getHeight() / 2.0f) + vg0Var.getTop(), vg0Var.getHeight());
+    public final bs2 b() {
+        boolean z;
+        if (this.f != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            String str = this.a;
+            HashSet hashSet = new HashSet(this.b);
+            HashSet hashSet2 = new HashSet(this.c);
+            byte b = this.d;
+            boolean z2 = this.e;
+            return new bs2(str, hashSet, hashSet2, b, z2 ? 1 : 0, this.f, this.g);
+        }
+        vce.b("Missing required property: factory.");
+        return null;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(218.0f), 1073741824));
+    public final void c(int i) {
+        boolean z;
+        if (this.d == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            this.d = i;
+        } else {
+            vce.b("Instantiation type has already been set.");
+        }
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        this.d.setText(charSequence);
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = ord.A6;
-        krd krdVar = this.b;
-        this.c.setTextColor(ord.u0(i, krdVar));
-        this.d.setTextColor(ord.u0(ord.t6, krdVar));
+    public as2(z89 z89Var, z89... z89VarArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(z89Var);
+        for (z89 z89Var2 : z89VarArr) {
+            hvh.a(z89Var2, "Null interface");
+        }
+        Collections.addAll(this.b, z89VarArr);
     }
 }

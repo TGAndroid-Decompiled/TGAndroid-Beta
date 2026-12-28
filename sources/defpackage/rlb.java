@@ -1,37 +1,55 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public final class rlb {
-    public final int a;
-    public final long b;
-    public final Uri c;
-    public final t06 d;
-    public final t06 e;
+import android.os.AsyncTask;
+import java.util.Locale;
+import org.telegram.ui.m;
+public final class rlb extends AsyncTask {
+    public final String a;
+    public final pe1 b;
+    public final bb8 c;
+    public final ph8 d;
 
-    public rlb(int i, long j, Uri uri, tq9 tq9Var, tq9 tq9Var2) {
-        this.a = i;
-        this.b = j;
-        this.c = uri;
-        this.d = t06.q(tq9Var);
-        this.e = t06.q(tq9Var2);
+    public rlb(ph8 ph8Var, String str, pe1 pe1Var, bb8 bb8Var) {
+        this.d = ph8Var;
+        this.a = str;
+        this.b = pe1Var;
+        this.c = bb8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final Object doInBackground(Object[] objArr) {
+        Void[] voidArr = (Void[]) objArr;
+        ph8 ph8Var = this.d;
+        try {
+            wa7 c = ulb.c(cyh.a(this.b), new gx5(this.a, false));
+            Object obj = ph8Var.b;
+            return new slb(c, null);
+        } catch (vlb e) {
+            Object obj2 = ph8Var.b;
+            return new slb(null, e);
         }
-        if (!(obj instanceof rlb)) {
-            return false;
-        }
-        rlb rlbVar = (rlb) obj;
-        if (this.a == rlbVar.a && this.b == rlbVar.b && Objects.equals(this.c, rlbVar.c) && Objects.equals(this.d, rlbVar.d) && Objects.equals(this.e, rlbVar.e)) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
+    @Override
+    public final void onPostExecute(Object obj) {
+        slb slbVar = (slb) obj;
+        Object obj2 = this.d.b;
+        wa7 wa7Var = slbVar.a;
+        bb8 bb8Var = this.c;
+        if (wa7Var != null) {
+            m mVar = bb8Var.a;
+            if (mVar.U0) {
+                return;
+            }
+            mVar.A0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) wa7Var.c, (String) wa7Var.b);
+            nm.h3(new su7(bb8Var, (byte) 21));
+            return;
+        }
+        vlb vlbVar = slbVar.b;
+        if (vlbVar != null) {
+            bb8Var.a(vlbVar);
+        } else {
+            bb8Var.a(new RuntimeException("Somehow got neither a token response or an error response"));
+        }
     }
 }

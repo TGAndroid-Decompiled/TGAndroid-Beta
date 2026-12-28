@@ -1,17 +1,11 @@
 package defpackage;
-public final class f6h implements t68 {
-    public static final f6h a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)));
-    }
+import java.io.Serializable;
+public final class f6h extends k6h implements Serializable {
+    public final byte[] b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public f6h(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 }

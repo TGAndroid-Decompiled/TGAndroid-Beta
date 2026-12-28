@@ -1,64 +1,63 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class vv2 {
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class vv2 implements Runnable {
     public final byte a = 0;
-    public t06 b;
-    public ceh c;
-    public s14 d;
-    public boolean e;
-    public boolean f;
+    public final byte b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public vv2(List list, ceh cehVar, s14 s14Var, boolean z, boolean z2) {
-        boolean z3 = true;
-        Iterator it = list.iterator();
-        if (it.hasNext()) {
-            ((m14) it.next()).getClass();
-        } else {
-            z3 = false;
-        }
-        i4h.e("Composition must have at least one non-looping sequence.", z3);
-        this.b = t06.q(list);
-        this.c = cehVar;
-        this.d = s14Var;
-        this.e = z;
-        this.f = z2;
+    public vv2(bw2 bw2Var, TLRPC.FileLocation fileLocation, p3c p3cVar, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+        this.c = bw2Var;
+        this.d = fileLocation;
+        this.f = p3cVar;
+        this.h = tLObject;
+        this.e = fileLocation2;
+        this.b = i;
     }
 
-    public final vv2 a() {
-        return new vv2(this.b, this.c, this.d, this.e, this.f);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                t06 t06Var = this.b;
-                JSONObject jSONObject = new JSONObject();
-                try {
-                    JSONArray jSONArray = new JSONArray();
-                    for (int i = 0; i < t06Var.size(); i++) {
-                        jSONArray.put(((m14) t06Var.get(i)).b());
-                    }
-                    jSONObject.put("sequences", jSONArray);
-                    jSONObject.put("effects", this.d.a());
-                    jSONObject.put("transmuxAudio", false);
-                    jSONObject.put("transmuxVideo", this.e);
-                    jSONObject.put("hdrMode", 0);
-                    jSONObject.put("retainHdrFromUltraHdrImage", this.f);
-                } catch (JSONException e) {
-                    rmf.h("Composition", "JSON conversion failed.", e);
-                    jSONObject = new JSONObject();
-                }
-                return jSONObject.toString();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        switch (b) {
+            case 0:
+                ((bw2) obj5).o0((TLRPC.FileLocation) obj4, (p3c) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
+                return;
             default:
-                return super.toString();
+                sy6 sy6Var = (sy6) obj5;
+                boolean[] zArr = (boolean[]) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                Context context = (Context) obj2;
+                e eVar = (e) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        sy6Var.l2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    public vv2() {
+    public vv2(sy6 sy6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = sy6Var;
+        this.d = zArr;
+        this.e = arrayList;
+        this.f = context;
+        this.h = eVar;
+        this.b = i;
     }
 }

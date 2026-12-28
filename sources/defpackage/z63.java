@@ -1,29 +1,34 @@
 package defpackage;
 
-import android.os.CancellationSignal;
-public final class z63 implements w05 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.Utilities;
+public final class z63 extends AnimatorListenerAdapter {
     public final byte a;
-    public final Object b;
+    public final b73 b;
 
-    public z63(Object obj, byte b) {
+    public z63(b73 b73Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = b73Var;
     }
 
     @Override
-    public final Object invoke(Object obj) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        rde rdeVar = rde.a;
-        Object obj2 = this.b;
+        b73 b73Var = this.b;
         switch (b) {
             case 0:
-                Throwable th = (Throwable) obj;
-                ((CancellationSignal) obj2).cancel();
-                return rdeVar;
+                b73Var.f();
+                return;
             default:
-                Throwable th2 = (Throwable) obj;
-                ((td1) obj2).resumeWith(rdeVar);
-                return rdeVar;
+                b73Var.a(false);
+                b73Var.j = 0.0f;
+                vc9 vc9Var = b73Var.n;
+                vc9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
+                vc9Var.setSkipDraw(false);
+                b73Var.c.setVisibility(8);
+                b73Var.f();
+                return;
         }
     }
 }

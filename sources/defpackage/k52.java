@@ -1,108 +1,173 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-public final class k52 extends GestureDetector.SimpleOnGestureListener {
-    public final byte a;
-    public final int b;
-    public final ViewGroup c;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import java.nio.charset.StandardCharsets;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class k52 extends EditTextBoldCursor {
+    public final byte Q1 = 0;
+    public final rm R1;
+    public int S1;
+    public final uo T1;
+    public final uv7 U1;
 
-    public k52(ViewGroup viewGroup, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
-        this.b = i;
+    public k52(nrf nrfVar, Activity activity) {
+        super(activity);
+        this.U1 = nrfVar;
+        this.S1 = 960;
+        this.R1 = new rm(this);
+        uo uoVar = new uo(false, true, true);
+        this.T1 = uoVar;
+        uoVar.n(0.2f, 160L, h63.h);
+        uoVar.w(nm.M(15.33f));
+        uoVar.b = 5;
+        uoVar.setCallback(this);
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                da3 da3Var = (da3) this.c;
-                aa3 aa3Var = da3Var.r;
-                if (da3Var.n) {
-                    da3Var.removeCallbacks(aa3Var);
-                }
-                da3Var.n = true;
-                da3Var.postDelayed(aa3Var, 200L);
-                da3Var.h.run();
-                return true;
-            case 2:
-                return true;
-            default:
-                return super.onDown(motionEvent);
-        }
-    }
-
-    @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        cy0 cy0Var;
-        byte b = this.a;
-        ViewGroup viewGroup = this.c;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        int i2;
+        int i3;
+        byte b = this.Q1;
+        uv7 uv7Var = this.U1;
+        rm rmVar = this.R1;
+        uo uoVar = this.T1;
         switch (b) {
             case 0:
-                m52 m52Var = (m52) viewGroup;
-                if (m52Var.d || !m52Var.Q) {
-                    return false;
-                }
-                if (m52Var.N && !m52Var.P) {
-                    return false;
-                }
-                if (m52Var.R && !m52Var.b(false)) {
-                    return false;
-                }
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                float x2 = motionEvent2.getX();
-                float y2 = motionEvent2.getY();
-                Typeface typeface = an.a;
-                float f3 = x2 - x;
-                float f4 = y2 - y;
-                float sqrt = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-                float eventTime = (float) (motionEvent2.getEventTime() - motionEvent.getEventTime());
-                if (f2 >= an.M(650.0f) && ((sqrt > an.M(200.0f) || eventTime > 250.0f) && ((cy0Var = m52Var.y) == null || cy0Var.getScrollY() == 0))) {
-                    m52Var.x = true;
-                    float f5 = m52Var.r;
-                    int i = m52Var.L;
-                    if (f5 < i && !m52Var.N) {
-                        m52Var.d(0.0f);
-                    } else if (m52Var.N && m52Var.P && (m52Var.U == (-m52Var.f) + m52Var.e || (f5 <= (-i) && f2 < an.M(1200.0f)))) {
-                        m52Var.d((-m52Var.f) + m52Var.e);
-                    } else {
-                        l52 l52Var = m52Var.J;
-                        if (l52Var != null) {
-                            l52Var.e(false);
-                        }
-                    }
-                } else if (f2 > -700.0f) {
-                    return false;
+                super.dispatchDraw(canvas);
+                if (this.S1 <= 0) {
+                    i = aje.j7;
                 } else {
-                    float f6 = m52Var.r;
-                    float f7 = (-m52Var.f) + m52Var.e;
-                    if (f6 <= f7) {
-                        return false;
-                    }
-                    m52Var.x = true;
-                    m52Var.d(f7);
+                    i = aje.J5;
                 }
-                return true;
+                uoVar.u(rmVar.a(aje.u0(i, ((m52) uv7Var).c), false));
+                int M = nm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                int height = getHeight() + getScrollY();
+                uoVar.setBounds(M - nm.M(48.0f), height - Math.min(nm.M(44.0f), getHeight()), M, height);
+                uoVar.draw(canvas);
+                return;
             case 1:
-            default:
-                return super.onFling(motionEvent, motionEvent2, f, f2);
-            case 2:
-                d09 d09Var = (d09) viewGroup;
-                if (!d09Var.f && !d09Var.h && f >= 600.0f) {
-                    d09Var.e = false;
-                    d09Var.h = false;
-                    d09Var.a(0.0f, f / 6000.0f);
+                super.dispatchDraw(canvas);
+                if (this.S1 < 0) {
+                    i2 = aje.j7;
+                } else {
+                    i2 = aje.J5;
                 }
-                return false;
+                uoVar.u(rmVar.a(aje.u0(i2, ((pj6) uv7Var).getResourceProvider()), false));
+                uoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                uoVar.draw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                if (this.S1 <= 0) {
+                    i3 = aje.j7;
+                } else {
+                    i3 = aje.J5;
+                }
+                uoVar.u(rmVar.a(aje.u0(i3, ((nrf) uv7Var).getResourceProvider()), false));
+                int M2 = nm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                int height2 = getHeight() + getScrollY();
+                uoVar.setBounds(M2 - nm.M(48.0f), height2 - Math.min(nm.M(44.0f), getHeight()), M2, height2);
+                uoVar.draw(canvas);
+                return;
         }
     }
 
     @Override
-    public final boolean onScroll(android.view.MotionEvent r17, android.view.MotionEvent r18, float r19, float r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k52.onScroll(android.view.MotionEvent, android.view.MotionEvent, float, float):boolean");
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.Q1;
+        String str = "";
+        uo uoVar = this.T1;
+        switch (b) {
+            case 0:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (uoVar != null) {
+                    this.S1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+                    uoVar.a();
+                    int i4 = this.S1;
+                    if (i4 <= 100) {
+                        str = Integer.toString(i4);
+                    }
+                    uoVar.t(str, isAttachedToWindow(), true);
+                    invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (uoVar != null) {
+                    this.S1 = 96 - charSequence.length();
+                    uoVar.a();
+                    if (this.S1 <= 12) {
+                        str = String.valueOf(this.S1);
+                    }
+                    uoVar.t(str, true, true);
+                    return;
+                }
+                return;
+            default:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (uoVar != null) {
+                    this.S1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+                    uoVar.a();
+                    int i5 = this.S1;
+                    if (i5 <= 100) {
+                        str = Integer.toString(i5);
+                    }
+                    uoVar.t(str, isAttachedToWindow(), true);
+                    invalidate();
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.Q1) {
+            case 0:
+                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
+                    return false;
+                }
+                return true;
+            case 1:
+                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
+                    return false;
+                }
+                return true;
+            default:
+                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    public k52(m52 m52Var, Context context) {
+        super(context);
+        this.U1 = m52Var;
+        this.S1 = 960;
+        this.R1 = new rm(this);
+        uo uoVar = new uo(false, true, true);
+        this.T1 = uoVar;
+        uoVar.n(0.2f, 160L, h63.h);
+        uoVar.w(nm.M(15.33f));
+        uoVar.b = 5;
+        uoVar.setCallback(this);
+    }
+
+    public k52(pj6 pj6Var, Activity activity) {
+        super(activity);
+        this.U1 = pj6Var;
+        this.R1 = new rm(this);
+        uo uoVar = new uo(false, true, true);
+        this.T1 = uoVar;
+        uoVar.n(0.2f, 160L, h63.h);
+        uoVar.w(nm.M(15.33f));
+        uoVar.setCallback(this);
+        uoVar.b = 5;
     }
 }

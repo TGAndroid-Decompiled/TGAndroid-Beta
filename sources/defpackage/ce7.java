@@ -1,76 +1,89 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class ce7 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final KeyEvent.Callback g;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class ce7 implements Runnable {
+    public final byte a = 1;
+    public final gj7 b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public ce7(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
-        this.a = b;
-        this.g = callback;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
-        this.f = i;
+    public ce7(gj7 gj7Var, ArrayList arrayList, long j, bid bidVar, tub tubVar, xo6 xo6Var, int i, long j2) {
+        this.b = gj7Var;
+        this.f = arrayList;
+        this.c = j;
+        this.h = bidVar;
+        this.n = tubVar;
+        this.r = xo6Var;
+        this.d = i;
+        this.e = j2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.f;
-        float f = this.e;
-        float f2 = this.d;
-        float f3 = this.c;
-        float f4 = this.b;
-        KeyEvent.Callback callback = this.g;
-        switch (b) {
+    public final void run() {
+        int i = 0;
+        switch (this.a) {
             case 0:
-                he7 he7Var = (he7) callback;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                he7Var.y = floatValue;
-                float z = kl4.z(1.0f, f4, floatValue, f4);
-                ge7 ge7Var = he7Var.H;
-                ge7Var.setScaleX(z);
-                ge7Var.setScaleY(z);
-                ge7Var.setTranslationX((1.0f - he7Var.y) * f3);
-                ge7Var.setTranslationY((1.0f - he7Var.y) * f2);
-                int i2 = (int) ((1.0f - he7Var.y) * f);
-                he7Var.h.N(i2, i2);
-                float a = x0h.a((he7Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
-                he7Var.c.setAlpha((int) (a * 255.0f));
-                he7Var.d.setAlpha(a);
-                he7Var.e.setAlpha(a);
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = he7Var.f;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - he7Var.y) * i);
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
-                BitmapDrawable bitmapDrawable = he7Var.x;
-                if (bitmapDrawable != null) {
-                    bitmapDrawable.setAlpha((int) (he7Var.y * 255.0f));
+                gj7 gj7Var = this.b;
+                boolean[] zArr = (boolean[]) this.f;
+                xl7 xl7Var = (xl7) this.h;
+                long j = this.c;
+                ?? r8 = (Runnable[]) this.n;
+                long j2 = this.e;
+                int i2 = this.d;
+                wi7 wi7Var = (wi7) this.r;
+                if (!zArr[0]) {
+                    nm.h3(new ig(gj7Var, zArr, xl7Var.Q(j), r8, j2, i2, wi7Var, (byte) 3));
+                    return;
                 }
-                he7Var.n.setAlpha(a);
                 return;
             default:
-                b1f b1fVar = (b1f) callback;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d93 d93Var = d93.h;
-                float interpolation = d93Var.getInterpolation(floatValue2);
-                float interpolation2 = d93Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
-                b1fVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
-                b1fVar.f.setAlpha(((f - f2) * interpolation2) + f2);
-                FrameLayout frameLayout = b1fVar.e;
-                frameLayout.getLayoutParams().width = Math.round(((b1fVar.H - i) * interpolation) + i);
-                frameLayout.requestLayout();
+                gj7 gj7Var2 = this.b;
+                ArrayList arrayList = (ArrayList) this.f;
+                long j3 = this.c;
+                bid bidVar = (bid) this.h;
+                tub tubVar = (tub) this.n;
+                xo6 xo6Var = (xo6) this.r;
+                int i3 = this.d;
+                long j4 = this.e;
+                if (!arrayList.isEmpty()) {
+                    SparseArray sparseArray = new SparseArray();
+                    int size = arrayList.size();
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        int i4 = i + 1;
+                        uvc uvcVar = (uvc) obj;
+                        ArrayList arrayList2 = arrayList;
+                        long[] g2 = gj7Var2.getMessagesStorage().g2(uvcVar.random_id, -j3, null, uvcVar.id, 0, -1, 0);
+                        if (g2 != null) {
+                            sparseArray.put(uvcVar.id, g2);
+                        }
+                        i = i4;
+                        arrayList = arrayList2;
+                    }
+                    if (sparseArray.size() != 0) {
+                        nm.h3(new bf7(gj7Var2, sparseArray, (byte) 1));
+                    }
+                }
+                Utilities.d.b(new og7(gj7Var2, bidVar, j3, tubVar, xo6Var, i3, j4));
                 return;
         }
+    }
+
+    public ce7(gj7 gj7Var, boolean[] zArr, xl7 xl7Var, long j, Runnable[] runnableArr, long j2, int i, wi7 wi7Var) {
+        this.b = gj7Var;
+        this.f = zArr;
+        this.h = xl7Var;
+        this.c = j;
+        this.n = runnableArr;
+        this.e = j2;
+        this.d = i;
+        this.r = wi7Var;
     }
 }

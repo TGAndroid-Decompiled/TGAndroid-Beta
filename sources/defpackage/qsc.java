@@ -2,25 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
-public final class qsc extends TLMethod {
-    public b4c password;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_account.passwordSettings.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class qsc extends TLObject {
+    public long event_id;
 
     @Override
     public final String getName() {
-        return "account.getPasswordSettings";
+        return "tonConnectNextEventId";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.event_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1663767815);
-        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1478780131);
+        outputSerializedData.writeInt64(this.event_id);
     }
 }

@@ -1,38 +1,17 @@
 package defpackage;
+public final class j6h implements mz7 {
+    public static final j6h a = new Object();
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-public abstract class j6h {
-    public static jba a(Bundle bundle, Bundle bundle2) {
-        if (bundle == null) {
-            if (bundle2 == null) {
-                return new jba();
-            }
-            HashMap hashMap = new HashMap();
-            for (String str : bundle2.keySet()) {
-                str.getClass();
-                hashMap.put(str, bundle2.get(str));
-            }
-            return new jba(hashMap);
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        ClassLoader classLoader = jba.class.getClassLoader();
-        classLoader.getClass();
-        bundle.setClassLoader(classLoader);
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
-        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
-        if (parcelableArrayList != null && parcelableArrayList2 != null && parcelableArrayList.size() == parcelableArrayList2.size()) {
-            LinkedHashMap linkedHashMap = new LinkedHashMap();
-            int size = parcelableArrayList.size();
-            for (int i = 0; i < size; i++) {
-                Object obj = parcelableArrayList.get(i);
-                obj.getClass();
-                linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
-            }
-            return new jba(linkedHashMap);
-        }
-        dld.b("Invalid bundle passed as restored state");
-        return null;
+        throw new ClassCastException();
     }
 }

@@ -1,111 +1,146 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-public final class sc9 extends xoe {
-    public boolean a;
-    public final xya b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import org.telegram.messenger.ImageReceiver;
+public final class sc9 extends cg0 {
+    public final byte K;
+    public final tc9 L;
 
-    public sc9(xya xyaVar) {
-        this.b = xyaVar;
+    public sc9(tc9 tc9Var, Context context, byte b) {
+        super(context);
+        this.K = b;
+        this.L = tc9Var;
     }
 
     @Override
-    public final void a(ArrayList arrayList) {
-        xya xyaVar = this.b;
-        epe epeVar = xyaVar.b;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2 && intValue != 0) {
-                arrayList2.add(num);
-            }
-        }
-        int f = f(epeVar.getCurrentPosition());
-        xyaVar.c.e(arrayList2);
-        if (f >= 0) {
-            int i2 = i(f);
-            epeVar.g(0.0f, i2, i2);
+    public final ImageReceiver d() {
+        switch (this.K) {
+            case 0:
+                return new rc9(this, (byte) 0);
+            case 1:
+                return new rc9(this, (byte) 1);
+            default:
+                return super.d();
         }
     }
 
     @Override
-    public final boolean c(int i) {
-        if (i == 0) {
-            return false;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.K) {
+            case 0:
+                tc9 tc9Var = this.L;
+                sc9 sc9Var = tc9Var.b;
+                super.dispatchDraw(canvas);
+                if (this.a.x() != null && !tc9Var.I) {
+                    this.a.x().start();
+                }
+                if (tc9Var.s && !tc9Var.w && this.a.x() != null && this.a.x().w() && sc9Var.a.x() != null && sc9Var.a.x().q()) {
+                    tc9Var.w = true;
+                    sc9Var.a.x().J(0, false, true);
+                    sc9Var.setVisibility(0);
+                    Runnable runnable = tc9Var.T.T0;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                    nm.h3(new qy8(this, (byte) 18));
+                }
+                invalidate();
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        if (this.a && i == e() - 1) {
-            return false;
-        }
-        return true;
     }
 
     @Override
-    public final View d(int i) {
-        if (i == -1) {
-            return null;
+    public final void invalidate() {
+        byte b = this.K;
+        tc9 tc9Var = this.L;
+        switch (b) {
+            case 0:
+                vc9 vc9Var = tc9Var.T;
+                if (!ep5.c(this, vc9Var)) {
+                    super.invalidate();
+                    vc9Var.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                if (!ep5.c(this)) {
+                    super.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                tc9Var.T.invalidate();
+                return;
         }
-        return new View(this.b.getContext());
     }
 
     @Override
-    public final int e() {
-        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver;
+        switch (this.K) {
+            case 1:
+                this.L.a();
+                super.onDraw(canvas);
+                return;
+            case 2:
+                cn cnVar = this.e;
+                if (cnVar != null) {
+                    imageReceiver = cnVar.k;
+                } else {
+                    imageReceiver = this.a;
+                }
+                if (imageReceiver != null && imageReceiver.x() != null) {
+                    imageReceiver.x().start();
+                }
+                super.onDraw(canvas);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
     @Override
-    public final int f(int i) {
-        if (i == 0) {
-            return 0;
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.K) {
+            case 0:
+                if (ep5.c(this)) {
+                    return;
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 1:
+                if (ep5.c(this)) {
+                    return;
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
         }
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return ((gpb) this.b.c.h.get(i - 1)).a;
     }
 
     @Override
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return qo6.M0(2131744239, null);
+    public final void invalidate(Rect rect) {
+        switch (this.K) {
+            case 0:
+                vc9 vc9Var = this.L.T;
+                if (ep5.c(this, vc9Var)) {
+                    return;
+                }
+                super.invalidate(rect);
+                vc9Var.invalidate();
+                return;
+            default:
+                super.invalidate(rect);
+                return;
         }
-        if (this.a && i == e() - 1) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-            spannableStringBuilder.append((CharSequence) qo6.M0(2131744260, null));
-            hr2 hr2Var = new hr2(2131232591, 0);
-            hr2Var.K = 0.8f;
-            spannableStringBuilder.setSpan(hr2Var, 0, 1, 33);
-            return spannableStringBuilder;
-        }
-        return ((gpb) this.b.c.h.get(i - 1)).b;
-    }
-
-    @Override
-    public final int h(int i) {
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return i;
-    }
-
-    public final int i(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        int c = this.b.c.c(i);
-        if (c == -1) {
-            return -1;
-        }
-        return c + 1;
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
     }
 }

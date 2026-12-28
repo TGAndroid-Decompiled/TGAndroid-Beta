@@ -1,16 +1,20 @@
 package defpackage;
 
-import android.util.Log;
+import android.os.Build;
+import android.widget.EdgeEffect;
 public abstract class vih {
-    public static void a(String str) {
-        boolean isLoggable;
-        if (Log.isLoggable("FirebaseAppIndex", 3)) {
-            isLoggable = true;
-        } else {
-            isLoggable = Log.isLoggable("FirebaseAppIndex", 3);
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return uw3.b(edgeEffect);
         }
-        if (isLoggable) {
-            Log.d("FirebaseAppIndex", str);
+        return 0.0f;
+    }
+
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return uw3.c(edgeEffect, f, f2);
         }
+        tw3.a(edgeEffect, f, f2);
+        return f;
     }
 }

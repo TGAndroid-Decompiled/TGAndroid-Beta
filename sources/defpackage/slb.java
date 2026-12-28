@@ -1,24 +1,10 @@
 package defpackage;
-public final class slb implements Runnable {
-    public final byte a;
-    public final s26 b;
+public final class slb {
+    public final wa7 a;
+    public final vlb b;
 
-    public slb(s26 s26Var, byte b) {
-        this.a = b;
-        this.b = s26Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        s26 s26Var = this.b;
-        switch (b) {
-            case 0:
-                s26Var.b();
-                return;
-            default:
-                s26Var.b();
-                return;
-        }
+    public slb(wa7 wa7Var, vlb vlbVar) {
+        this.b = vlbVar;
+        this.a = wa7Var;
     }
 }

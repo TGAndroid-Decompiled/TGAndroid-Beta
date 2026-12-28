@@ -1,43 +1,25 @@
 package defpackage;
-public enum iyd extends u0e {
-    public iyd() {
-        super("RCDATAEndTagName", 12);
-    }
 
-    public static void e(eyd eydVar, in1 in1Var) {
-        eydVar.h("</".concat(eydVar.h.toString()));
-        in1Var.q();
-        eydVar.c = u0e.c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class iyd extends TLMethod {
+    public long hash;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return y9d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.o()) {
-            String e = in1Var.e();
-            eydVar.i.y(e);
-            eydVar.h.append(e);
-            return;
-        }
-        char d = in1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                if (d != '>') {
-                    e(eydVar, in1Var);
-                } else if (eydVar.n()) {
-                    eydVar.k();
-                    eydVar.c = u0e.a;
-                } else {
-                    e(eydVar, in1Var);
-                }
-            } else if (eydVar.n()) {
-                eydVar.c = u0e.i0;
-            } else {
-                e(eydVar, in1Var);
-            }
-        } else if (eydVar.n()) {
-            eydVar.c = u0e.a0;
-        } else {
-            e(eydVar, in1Var);
-        }
+    public final String getName() {
+        return "messages.getEmojiStickers";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-67329649);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

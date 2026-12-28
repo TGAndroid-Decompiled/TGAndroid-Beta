@@ -1,25 +1,22 @@
 package defpackage;
-public final class d11 {
-    public boolean a;
-    public int b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public int f;
-    public krd g;
+public interface d11 {
+    void a(String str);
 
-    public d11(d11 d11Var) {
-        this.a = d11Var.a;
-        this.b = d11Var.b;
-        this.c = d11Var.c;
-        this.d = d11Var.d;
-        this.e = d11Var.e;
-        this.f = d11Var.f;
-        this.g = d11Var.g;
-    }
+    void b(float f);
 
-    public d11() {
-        this.b = 1;
-        this.f = 1;
-    }
+    void c(k11 k11Var);
+
+    void d(long j);
+
+    void e(u01 u01Var);
+
+    void f();
+
+    void g(long j, int i, long j2);
+
+    long h();
+
+    oi i(h11 h11Var, g11 g11Var);
+
+    c11 j(Runnable runnable, long j);
 }

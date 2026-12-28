@@ -1,50 +1,23 @@
 package defpackage;
-public final class ftb extends lh3 {
-    public final ktb F;
 
-    public ftb(ktb ktbVar) {
-        this.F = ktbVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class ftb extends esb {
+    public xzb invite;
+
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionExportedInviteRevoke";
     }
 
     @Override
-    public final void M() {
-        ktb ktbVar = this.F;
-        ptb ptbVar = ktbVar.d0;
-        int i = ptb.W1;
-        ptbVar.b.invalidate();
-        ktbVar.e.invalidate();
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final void O() {
-        ktb ktbVar = this.F;
-        ptb ptbVar = ktbVar.d0;
-        int i = ptb.W1;
-        ptbVar.b.invalidate();
-        ktbVar.e.invalidate();
-    }
-
-    @Override
-    public final void P(pp9 pp9Var) {
-        ktb ktbVar = this.F;
-        ptb ptbVar = ktbVar.d0;
-        int i = ptb.W1;
-        ptbVar.b.invalidate();
-        ktbVar.e.invalidate();
-        ktbVar.f.invalidate();
-    }
-
-    @Override
-    public final void Q() {
-        ktb ktbVar = this.F;
-        ptb ptbVar = ktbVar.d0;
-        int i = ptb.W1;
-        ptbVar.b.invalidate();
-        ktbVar.e.invalidate();
-    }
-
-    @Override
-    public final boolean t(pp9 pp9Var) {
-        return true;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1091179342);
+        this.invite.serializeToStream(outputSerializedData);
     }
 }

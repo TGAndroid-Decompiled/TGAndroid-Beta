@@ -1,7 +1,17 @@
 package defpackage;
+public final class xnh implements mz7 {
+    public static final xnh a = new Object();
 
-import java.io.Closeable;
-import java.util.HashMap;
-public abstract class xnh implements Closeable {
-    public static final HashMap a = new HashMap();
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

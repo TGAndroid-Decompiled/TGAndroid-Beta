@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class k4h {
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+public final class k4h implements mz7 {
+    public static final k4h a = new Object();
+
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        yaf.i(str);
+        throw new ClassCastException();
     }
 }

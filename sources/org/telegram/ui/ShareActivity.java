@@ -13,13 +13,13 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 public class ShareActivity extends Activity {
     public static final int b = 0;
-    public bxa a;
+    public rma a;
 
     @Override
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        an.v(this, getResources().getConfiguration());
-        an.w3(getWindow());
+        nm.v(this, getResources().getConfiguration());
+        nm.w3(getWindow());
         requestWindowFeature(1);
         setTheme(2131755339);
         super.onCreate(bundle);
@@ -37,7 +37,7 @@ public class ShareActivity extends Activity {
                     finish();
                     return;
                 }
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
+                SerializedData serializedData = new SerializedData(Utilities.w(string));
                 TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(serializedData, serializedData.readInt32(false), false);
                 if (TLdeserialize == null) {
                     finish();
@@ -46,17 +46,17 @@ public class ShareActivity extends Activity {
                 TLdeserialize.readAttachPath(serializedData, 0L);
                 serializedData.cleanup();
                 String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-                vh7 vh7Var = new vh7(mfe.w0, TLdeserialize, false, true);
-                vh7Var.k.with_my_score = true;
+                xa7 xa7Var = new xa7(b6f.w0, TLdeserialize, false, true);
+                xa7Var.k.with_my_score = true;
                 try {
-                    bxa C0 = bxa.C0(this, vh7Var, null, false, string2);
+                    rma C0 = rma.C0(this, xa7Var, null, false, string2);
                     this.a = C0;
                     C0.setCanceledOnTouchOutside(true);
-                    this.a.setOnDismissListener(new ar8(this, (byte) 8));
+                    this.a.setOnDismissListener(new ri8(this, (byte) 8));
                     this.a.show();
                     return;
                 } catch (Exception e) {
-                    mk4.g(e, true);
+                    tg4.g(e, true);
                     finish();
                     return;
                 }
@@ -71,13 +71,13 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            bxa bxaVar = this.a;
-            if (bxaVar != null && bxaVar.isShowing()) {
+            rma rmaVar = this.a;
+            if (rmaVar != null && rmaVar.isShowing()) {
                 this.a.dismiss();
                 this.a = null;
             }
         } catch (Exception e) {
-            mk4.g(e, true);
+            tg4.g(e, true);
         }
     }
 }

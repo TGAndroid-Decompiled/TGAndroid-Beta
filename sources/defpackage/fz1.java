@@ -1,33 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class fz1 implements qhe {
+import android.content.Context;
+import android.view.View;
+public final class fz1 extends View {
     public final byte a;
-    public final ChatActivityEnterView b;
+    public final nkf b;
 
-    public fz1(ChatActivityEnterView chatActivityEnterView, byte b) {
+    public fz1(Context context, nkf nkfVar, byte b) {
+        super(context);
         this.a = b;
-        this.b = chatActivityEnterView;
+        this.b = nkfVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
+    public final void setAlpha(float f) {
+        switch (this.a) {
             case 0:
-                float f = ChatActivityEnterView.s9;
-                chatActivityEnterView.y0((Canvas) obj, false);
-                return;
-            case 1:
-                chatActivityEnterView.I1((r7c) obj);
+                super.setAlpha(f);
+                this.b.setLanguagePillAlpha(f);
                 return;
             default:
-                CharSequence charSequence = (CharSequence) obj;
-                float f2 = ChatActivityEnterView.s9;
-                chatActivityEnterView.I0.setText(charSequence);
-                chatActivityEnterView.I0.setSelection(charSequence.length(), charSequence.length());
+                super.setAlpha(f);
+                this.b.setPillAlpha(f);
                 return;
         }
     }

@@ -1,79 +1,47 @@
 package defpackage;
 
-import android.app.ApplicationExitInfo;
-import android.system.OsConstants;
-import j$.util.Objects;
-import j$.util.function.Predicate$CC;
-import java.io.File;
-import java.util.function.Predicate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class yi implements Predicate {
+import android.view.View;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class yi implements View.OnClickListener {
     public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public yi(byte b) {
-        this.a = b;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+    public yi(m8 m8Var, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, wie wieVar) {
+        this.a = (byte) 14;
+        this.c = m8Var;
+        this.d = arrayList;
+        this.e = tL_messages_stickerSet;
+        this.b = eVar;
+        this.f = wieVar;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                return !vh7.o3(((vh7) obj).k);
-            case 1:
-                return Objects.nonNull((TLObject) obj);
-            case 2:
-                if (((String) obj) == null) {
-                    return false;
-                }
-                return true;
-            case 3:
-                if (((Integer) obj).intValue() == 0) {
-                    return false;
-                }
-                return true;
-            case 4:
-                return ((File) obj).exists();
-            case 5:
-                return !((TL_stars.StarGift) obj).auction;
-            case 6:
-                if (((ApplicationExitInfo) obj).getReason() != 6) {
-                    return false;
-                }
-                return true;
-            default:
-                ApplicationExitInfo applicationExitInfo = (ApplicationExitInfo) obj;
-                if (applicationExitInfo.getReason() == 3 && applicationExitInfo.getDescription() != null && applicationExitInfo.getDescription().contains("OOM")) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (applicationExitInfo.getReason() == 2 && applicationExitInfo.getStatus() == OsConstants.SIGKILL) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (!z && !z2) {
-                    return false;
-                }
-                return true;
-        }
+    public final void onClick(android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yi.onClick(android.view.View):void");
+    }
+
+    public yi(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+    }
+
+    public yi(AtomicReference atomicReference, df0 df0Var, jr5 jr5Var, TLRPC.TL_forumTopic tL_forumTopic, e eVar) {
+        this.a = (byte) 1;
+        this.c = atomicReference;
+        this.d = df0Var;
+        this.e = jr5Var;
+        this.f = tL_forumTopic;
+        this.b = eVar;
     }
 }

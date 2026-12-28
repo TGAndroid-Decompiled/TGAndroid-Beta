@@ -1,6 +1,15 @@
 package defpackage;
-public interface bk3 {
-    uv3 a(long j, rwd rwdVar, c23 c23Var);
+public final class bk3 implements Runnable {
+    public final byte a;
+    public final zm3 b;
 
-    void b(long j, td1 td1Var);
+    public bk3(zm3 zm3Var, byte b) {
+        this.a = b;
+        this.b = zm3Var;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bk3.run():void");
+    }
 }

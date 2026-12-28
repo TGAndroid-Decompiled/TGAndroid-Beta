@@ -1,56 +1,55 @@
 package defpackage;
-public final class vf6 {
-    private static final vf6[] $VALUES;
-    public static final tf6 Companion;
-    public static final vf6 ON_ANY;
-    public static final vf6 ON_CREATE;
-    public static final vf6 ON_DESTROY;
-    public static final vf6 ON_PAUSE;
-    public static final vf6 ON_RESUME;
-    public static final vf6 ON_START;
-    public static final vf6 ON_STOP;
 
-    static {
-        ?? r0 = new Enum("ON_CREATE", 0);
-        ON_CREATE = r0;
-        ?? r1 = new Enum("ON_START", 1);
-        ON_START = r1;
-        ?? r3 = new Enum("ON_RESUME", 2);
-        ON_RESUME = r3;
-        ?? r5 = new Enum("ON_PAUSE", 3);
-        ON_PAUSE = r5;
-        ?? r7 = new Enum("ON_STOP", 4);
-        ON_STOP = r7;
-        ?? r9 = new Enum("ON_DESTROY", 5);
-        ON_DESTROY = r9;
-        ?? r11 = new Enum("ON_ANY", 6);
-        ON_ANY = r11;
-        $VALUES = new vf6[]{r0, r1, r3, r5, r7, r9, r11};
-        Companion = new Object();
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+public final class vf6 implements Runnable {
+    public final byte a;
+    public final qd8 b;
+
+    public vf6(qd8 qd8Var, byte b) {
+        this.a = b;
+        this.b = qd8Var;
     }
 
-    public static vf6 valueOf(String str) {
-        return (vf6) Enum.valueOf(vf6.class, str);
-    }
-
-    public static vf6[] values() {
-        return (vf6[]) $VALUES.clone();
-    }
-
-    public final wf6 a() {
-        switch (uf6.a[ordinal()]) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        qd8 qd8Var = this.b;
+        switch (b) {
+            case 0:
+                qd8Var.a();
+                return;
             case 1:
+                if (qd8Var.S != null && !qd8Var.b0) {
+                    nm.r(qd8Var.c0);
+                    qd8Var.b0 = true;
+                    ?? tLMethod = new TLMethod();
+                    tLMethod.call = qd8Var.S;
+                    ConnectionsManager.getInstance(qd8Var.R).sendRequestTyped(tLMethod, new lc((byte) 0), new jg2(qd8Var, (Object) tLMethod, (byte) 28));
+                    return;
+                }
+                return;
             case 2:
-                return wf6.c;
-            case 3:
-            case 4:
-                return wf6.d;
-            case 5:
-                return wf6.e;
-            case 6:
-                return wf6.a;
+                nm.r(qd8Var.h0);
+                n41 n41Var = qd8Var.d0;
+                if (n41Var != null) {
+                    n41Var.b();
+                    qd8Var.d0 = null;
+                }
+                long j = qd8Var.V;
+                if (j > 0) {
+                    qd8Var.V = 0L;
+                    qd8Var.W = true;
+                    qd8Var.n(new TLRPC.TL_textWithEntities(), j);
+                    return;
+                }
+                qd8Var.i();
+                return;
             default:
-                throw new IllegalArgumentException(this + " has no target state");
+                qd8Var.e.O(true);
+                qd8Var.n.O(true);
+                return;
         }
     }
 }

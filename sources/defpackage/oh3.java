@@ -1,50 +1,67 @@
 package defpackage;
-public final class oh3 {
-    public final long a;
-    public final long b;
-    public long c = -9223372036854775807L;
-    public long d = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public float j = 0.97f;
-    public float i = 1.03f;
-    public float k = 1.0f;
-    public long l = -9223372036854775807L;
-    public long e = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public long m = -9223372036854775807L;
-    public long n = -9223372036854775807L;
 
-    public oh3(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import java.nio.ByteBuffer;
+public final class oh3 extends bua implements omb {
+    public final String r;
+    public final xmb s;
+
+    public oh3(String str, xmb xmbVar) {
+        super(new tmb[2], new umb[2]);
+        this.r = str;
+        q(1024);
+        this.s = xmbVar;
     }
 
-    public final void a() {
-        long j;
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            j = this.d;
-            if (j == -9223372036854775807L) {
-                long j3 = this.f;
-                if (j3 != -9223372036854775807L && j2 < j3) {
-                    j2 = j3;
-                }
-                j = this.g;
-                if (j == -9223372036854775807L || j2 <= j) {
-                    j = j2;
-                }
+    @Override
+    public final wb3 f() {
+        return new tmb();
+    }
+
+    @Override
+    public final yb3 g() {
+        return new gua(this);
+    }
+
+    @Override
+    public final String getName() {
+        return this.r;
+    }
+
+    @Override
+    public final ub3 h(Throwable th) {
+        return new Exception("Unexpected decode error", th);
+    }
+
+    @Override
+    public final ub3 i(wb3 wb3Var, yb3 yb3Var, boolean z) {
+        tmb tmbVar = (tmb) wb3Var;
+        umb umbVar = (umb) yb3Var;
+        try {
+            ByteBuffer byteBuffer = tmbVar.c;
+            byteBuffer.getClass();
+            byte[] array = byteBuffer.array();
+            int limit = byteBuffer.limit();
+            xmb xmbVar = this.s;
+            if (z) {
+                xmbVar.reset();
             }
-        } else {
-            j = -9223372036854775807L;
+            nmb q = xmbVar.q(0, limit, array);
+            long j = tmbVar.e;
+            long j2 = tmbVar.r;
+            umbVar.timeUs = j;
+            umbVar.a = q;
+            if (j2 != Long.MAX_VALUE) {
+                j = j2;
+            }
+            umbVar.b = j;
+            umbVar.shouldBeSkipped = false;
+            return null;
+        } catch (pmb e) {
+            return e;
         }
-        if (this.e == j) {
-            return;
-        }
-        this.e = j;
-        this.h = j;
-        this.m = -9223372036854775807L;
-        this.n = -9223372036854775807L;
-        this.l = -9223372036854775807L;
+    }
+
+    @Override
+    public final void b(long j) {
     }
 }

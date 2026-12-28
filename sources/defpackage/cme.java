@@ -1,38 +1,63 @@
 package defpackage;
-public final class cme implements Runnable {
-    public final byte a;
-    public final l8b b;
-    public final qe3 c;
 
-    public cme(l8b l8bVar, qe3 qe3Var, byte b) {
-        this.a = b;
-        this.b = l8bVar;
-        this.c = qe3Var;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class cme extends FrameLayout {
+    public TextView a;
+    public ImageView b;
+    public boolean c;
+
+    public final void a(String str, boolean z, boolean z2) {
+        int i;
+        this.a.setText(str);
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
+        this.c = z2;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                l8b l8bVar = this.b;
-                qe3 qe3Var = this.c;
-                String str = ghe.a;
-                ff3 ff3Var = ((nd4) ((dme) l8bVar.c)).a.s;
-                nl U = ff3Var.U();
-                ff3Var.V(U, 1015, new bf3(U, qe3Var, (byte) 28));
-                return;
-            default:
-                l8b l8bVar2 = this.b;
-                qe3 qe3Var2 = this.c;
-                synchronized (qe3Var2) {
-                }
-                String str2 = ghe.a;
-                td4 td4Var = ((nd4) ((dme) l8bVar2.c)).a;
-                ff3 ff3Var2 = td4Var.s;
-                nl R = ff3Var2.R((xc7) ff3Var2.d.e);
-                ff3Var2.V(R, 1020, new oq2(R, qe3Var2, (byte) 18));
-                td4Var.S = null;
-                return;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.c) {
+            if (ki6.a0) {
+                M = 0.0f;
+            } else {
+                M = nm.M(20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ki6.a0) {
+                i = nm.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f) + (this.c ? 1 : 0), 1073741824));
+    }
+
+    public void setTypeChecked(boolean z) {
+        int i;
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
     }
 }

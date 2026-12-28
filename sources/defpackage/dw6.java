@@ -1,99 +1,67 @@
 package defpackage;
 
-import java.io.DataInputStream;
-import java.io.EOFException;
-public final class dw6 extends ew6 {
-    public final byte g;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+public final class dw6 implements Runnable {
+    public final byte a;
+    public final sy6 b;
+    public final ArrayList c;
+    public final int d;
+    public final int e;
 
-    public dw6(f81 f81Var, ew6 ew6Var, String str, byte b) {
-        super(f81Var, ew6Var, str);
-        this.g = b;
-    }
-
-    public static void h(StringBuffer stringBuffer, ew6 ew6Var) {
-        ew6 ew6Var2 = (ew6) ew6Var.c;
-        if (ew6Var2 != null) {
-            h(stringBuffer, ew6Var2);
-            stringBuffer.append("/");
-        }
-        stringBuffer.append((String) ew6Var.d);
-    }
-
-    public final long i() {
-        return ((ck9) ((f81) this.b)).f();
-    }
-
-    public final boolean j() {
-        long j;
-        dw6 dw6Var = (dw6) this.f;
-        if (dw6Var != null) {
-            j = dw6Var.i();
-        } else {
-            j = 0;
-        }
-        if (j < i()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final dw6 k(String str) {
-        while (i() > 0) {
-            dw6 c = c();
-            if (((String) c.d).matches(str)) {
-                return c;
-            }
-        }
-        po6.o("atom type mismatch, not found: ".concat(str));
-        return null;
-    }
-
-    public final short l() {
-        return ((DataInputStream) this.e).readShort();
-    }
-
-    public final String m() {
-        byte[] bArr = new byte[(int) i()];
-        ((DataInputStream) this.e).readFully(bArr);
-        String str = new String(bArr, "UTF-8");
-        int indexOf = str.indexOf(0);
-        if (indexOf < 0) {
-            return str;
-        }
-        return str.substring(0, indexOf);
-    }
-
-    public final void n(int i) {
-        int i2 = 0;
-        while (i2 < i) {
-            int skipBytes = ((DataInputStream) this.e).skipBytes(i - i2);
-            if (skipBytes > 0) {
-                i2 += skipBytes;
-            } else {
-                throw new EOFException();
-            }
-        }
+    public dw6(sy6 sy6Var, ArrayList arrayList, int i, int i2, byte b) {
+        this.a = b;
+        this.b = sy6Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final String toString() {
-        switch (this.g) {
+    public final void run() {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        ArrayList arrayList = this.c;
+        sy6 sy6Var = this.b;
+        switch (b) {
             case 0:
-                StringBuffer stringBuffer = new StringBuffer();
-                h(stringBuffer, this);
-                stringBuffer.append("[off=");
-                long j = ((f81) ((ew6) this.c).b).b;
-                f81 f81Var = (f81) this.b;
-                stringBuffer.append(j - f81Var.b);
-                stringBuffer.append(",pos=");
-                stringBuffer.append(f81Var.b);
-                stringBuffer.append(",len=");
-                ck9 ck9Var = (ck9) f81Var;
-                stringBuffer.append(ck9Var.f() + ck9Var.b);
-                stringBuffer.append("]");
-                return stringBuffer.toString();
+                sy6Var.A1(i2, i, arrayList, true);
+                return;
             default:
-                return qz6.q(new StringBuilder("mp4[pos="), ((f81) this.b).b, "]");
+                try {
+                    if (arrayList != null) {
+                        sy6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
+                        SQLitePreparedStatement executeFast = sy6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
+                        executeFast.requery();
+                        int i3 = 4;
+                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                            i3 += ((dqb) arrayList.get(i4)).getObjectSize();
+                        }
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
+                        nativeByteBuffer.writeInt32(arrayList.size());
+                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                            ((dqb) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
+                        }
+                        executeFast.bindByteBuffer(1, nativeByteBuffer);
+                        executeFast.bindInteger(2, i2);
+                        executeFast.bindInteger(3, i);
+                        executeFast.step();
+                        nativeByteBuffer.reuse();
+                        executeFast.dispose();
+                        return;
+                    }
+                    SQLitePreparedStatement executeFast2 = sy6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
+                    executeFast2.requery();
+                    executeFast2.bindLong(1, i);
+                    executeFast2.step();
+                    executeFast2.dispose();
+                    return;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return;
+                }
         }
     }
 }

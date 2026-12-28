@@ -1,4 +1,18 @@
 package defpackage;
-public interface uv3 {
-    void dispose();
+
+import java.util.concurrent.TimeUnit;
+public enum uv3 {
+    NANOSECONDS(TimeUnit.NANOSECONDS),
+    MICROSECONDS(TimeUnit.MICROSECONDS),
+    MILLISECONDS(TimeUnit.MILLISECONDS),
+    SECONDS(TimeUnit.SECONDS),
+    MINUTES(TimeUnit.MINUTES),
+    HOURS(TimeUnit.HOURS),
+    DAYS(TimeUnit.DAYS);
+    
+    public final TimeUnit a;
+
+    uv3(TimeUnit timeUnit) {
+        this.a = timeUnit;
+    }
 }

@@ -1,110 +1,260 @@
 package defpackage;
 
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.util.SparseArray;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class qr9 {
-    public final RenderNode a;
-    public final h61 b;
-    public final tyb c = new Object();
-    public long d = 0;
-    public int e;
-    public int f;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qr9 implements uv7 {
+    public int H;
+    public volatile String I;
+    public String J;
+    public p3c K;
+    public boolean L;
+    public final int a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final TLRPC.Document r;
+    public final pr9 s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
 
-    public qr9(RenderNode renderNode, h61 h61Var) {
-        this.a = renderNode;
-        this.b = h61Var;
+    public qr9(int i, String str, boolean z, int i2, int i3, int i4, zp9 zp9Var) {
+        this.a = i;
+        this.b = str;
+        this.c = z;
+        this.d = false;
+        this.e = false;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = null;
+        this.s = zp9Var;
     }
 
-    public final void a() {
-        long j;
+    public final void a(String str) {
+        int i;
         boolean z;
-        RecordingCanvas recordingCanvas;
-        fb5 E;
-        fb5 E2;
-        int width = this.a.getWidth();
-        int height = this.a.getHeight();
-        tyb tybVar = this.c;
-        tybVar.a = 0L;
-        int i = 0;
-        tybVar.b = false;
-        h61 h61Var = this.b;
-        boolean z2 = h61Var.b;
-        lw6 lw6Var = (lw6) h61Var.c;
-        int themedColor = lw6Var.getThemedColor(ord.X5);
-        RectF rectF = lw6Var.c0;
-        tybVar.a(themedColor);
-        tybVar.b(pxa.f());
-        SparseArray sparseArray = lw6Var.a;
-        int size = sparseArray.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            e eVar = ((qoe) sparseArray.valueAt(i2)).a;
-            View view = eVar.fragmentView;
-            if (view != null && ipe.c(view, lw6Var.b, rectF) && rectF.right > 0.0f && rectF.left < lw6Var.fragmentView.getMeasuredWidth()) {
-                kw6 kw6Var = (kw6) eVar;
+        if (!this.x && !this.y) {
+            this.I = str;
+            yv7 f = yv7.f(this.a);
+            f.a(this, yv7.W1);
+            f.a(this, yv7.X1);
+            f.a(this, yv7.Y1);
+            if (this.c) {
+                i = 33554432;
+            } else if (this.d) {
+                i = 50331648;
+            } else if (this.e) {
+                i = 67108864;
+            } else {
+                i = 16777216;
+            }
+            og4 I = og4.I(this.a);
+            String str2 = this.I;
+            if (!this.c && !this.d && !this.e) {
+                z = true;
+            } else {
+                z = false;
+            }
+            I.k0(false, i, str2, z);
+        }
+    }
+
+    public final void b() {
+        if (!this.y && !this.x) {
+            this.x = true;
+            try {
+                if (this.I != null) {
+                    og4.I(this.a).b(this.I, false);
+                }
+            } catch (Throwable unused) {
+            }
+            if (this.H != 0) {
+                ConnectionsManager.getInstance(this.a).cancelRequest(this.H, true);
+                this.H = 0;
+            }
+            e();
+        }
+    }
+
+    public final void c(p3c p3cVar, p3c p3cVar2) {
+        String str;
+        ?? tLMethod = new TLMethod();
+        tLMethod.peer = new TLObject();
+        if (this.c) {
+            TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
+            tL_inputMediaUploadedDocument.file = p3cVar;
+            tL_inputMediaUploadedDocument.mime_type = "video/mp4";
+            TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
+            tL_documentAttributeVideo.supports_streaming = true;
+            tL_documentAttributeVideo.duration = this.n;
+            tL_documentAttributeVideo.w = this.f;
+            tL_documentAttributeVideo.h = this.h;
+            tL_inputMediaUploadedDocument.attributes.add(tL_documentAttributeVideo);
+            tLMethod.media = tL_inputMediaUploadedDocument;
+        } else {
+            boolean z = this.d;
+            boolean z2 = this.e;
+            if (!z && !z2) {
+                TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
+                tL_inputMediaUploadedPhoto.file = p3cVar;
+                tLMethod.media = tL_inputMediaUploadedPhoto;
+            } else {
+                TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument2 = new TLRPC.TL_inputMediaUploadedDocument();
+                tL_inputMediaUploadedDocument2.file = p3cVar;
+                TLRPC.Document document = this.r;
                 if (z2) {
-                    E2 = kw6Var.k();
-                } else {
-                    E2 = kw6Var.E();
+                    str = "application/octet-stream";
+                } else if (document == null || (str = document.mime_type) == null) {
+                    str = "audio/mpeg";
                 }
-                if (E2 != null) {
-                    tybVar.c(rectF.left);
-                    tybVar.c(rectF.top);
-                    tybVar.a(eVar.getClassGuid());
-                }
-            }
-        }
-        if (tybVar.b) {
-            j = -1;
-        } else {
-            j = tybVar.a;
-        }
-        if (this.a.hasDisplayList() && width == this.e && height == this.f && j == this.d && j != -1) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.e = width;
-        this.f = height;
-        this.d = j;
-        if (z) {
-            RecordingCanvas beginRecording = this.a.beginRecording();
-            View view2 = lw6Var.fragmentView;
-            SparseArray sparseArray2 = lw6Var.a;
-            RectF rectF2 = lw6Var.c0;
-            int measuredWidth = view2.getMeasuredWidth();
-            int measuredHeight = lw6Var.fragmentView.getMeasuredHeight();
-            beginRecording.drawColor(lw6Var.getThemedColor(ord.X5));
-            int size2 = sparseArray2.size();
-            while (i < size2) {
-                e eVar2 = ((qoe) sparseArray2.valueAt(i)).a;
-                View view3 = eVar2.fragmentView;
-                if (view3 != null && ipe.c(view3, lw6Var.b, rectF2) && rectF2.right > 0.0f && rectF2.left < lw6Var.fragmentView.getMeasuredWidth()) {
-                    kw6 kw6Var2 = (kw6) eVar2;
+                tL_inputMediaUploadedDocument2.mime_type = str;
+                if (document != null) {
                     if (z2) {
-                        E = kw6Var2.k();
+                        ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            TLRPC.DocumentAttribute documentAttribute = arrayList.get(i);
+                            i++;
+                            TLRPC.DocumentAttribute documentAttribute2 = documentAttribute;
+                            if (documentAttribute2 instanceof TLRPC.TL_documentAttributeFilename) {
+                                tL_inputMediaUploadedDocument2.attributes.add(documentAttribute2);
+                            }
+                        }
                     } else {
-                        E = kw6Var2.E();
-                    }
-                    fb5 fb5Var = E;
-                    if (fb5Var != null) {
-                        beginRecording.save();
-                        beginRecording.translate(rectF2.left, rectF2.top);
-                        recordingCanvas = beginRecording;
-                        fb5Var.h(0.0f, 0.0f, measuredWidth, measuredHeight, recordingCanvas);
-                        recordingCanvas.restore();
-                        i++;
-                        beginRecording = recordingCanvas;
+                        tL_inputMediaUploadedDocument2.attributes.addAll(document.attributes);
                     }
                 }
-                recordingCanvas = beginRecording;
-                i++;
-                beginRecording = recordingCanvas;
+                if (z2) {
+                    tL_inputMediaUploadedDocument2.force_file = true;
+                    if (p3cVar2 != null) {
+                        tL_inputMediaUploadedDocument2.thumb = p3cVar2;
+                        tL_inputMediaUploadedDocument2.flags |= 4;
+                    }
+                }
+                tLMethod.media = tL_inputMediaUploadedDocument2;
             }
-            this.a.endRecording();
         }
+        this.H = ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, new wj5(this, (byte) 25));
+    }
+
+    public final void d() {
+        int i;
+        int i2;
+        if (!this.w && !this.x && !this.y) {
+            this.w = true;
+            if (this.c) {
+                pr9 pr9Var = this.s;
+                int i3 = this.f;
+                if (i3 > 0 && (i2 = this.h) > 0) {
+                    pr9Var.b(i3, i2);
+                }
+                a(this.b);
+            } else if (this.e) {
+                Utilities.e.b(new nr9(this, (byte) 0));
+            } else if (this.d) {
+                a(this.b);
+            } else {
+                try {
+                    BitmapFactory.Options options = new BitmapFactory.Options();
+                    options.inJustDecodeBounds = true;
+                    BitmapFactory.decodeFile(this.b, options);
+                    int i4 = options.outWidth;
+                    if (i4 > 0 && (i = options.outHeight) > 0) {
+                        this.s.b(i4, i);
+                    }
+                } catch (Exception unused) {
+                }
+                Utilities.e.b(new nr9(this, (byte) 1));
+            }
+        }
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        float f;
+        p3c p3cVar;
+        if (i2 == this.a && !this.x && !this.y) {
+            String str = (String) objArr[0];
+            if (this.I != null && this.I.equals(str)) {
+                if (i == yv7.W1) {
+                    p3c p3cVar2 = (p3c) objArr[1];
+                    if (this.e && !this.L && !TextUtils.isEmpty(this.J)) {
+                        this.K = p3cVar2;
+                        this.L = true;
+                        this.I = this.J;
+                        og4.I(this.a).k0(false, 16777216, this.I, true);
+                    } else if (this.e && this.L) {
+                        c(this.K, p3cVar2);
+                    } else {
+                        c(p3cVar2, null);
+                    }
+                } else if (i == yv7.X1) {
+                    if (this.e && this.L && (p3cVar = this.K) != null) {
+                        c(p3cVar, null);
+                        return;
+                    }
+                    this.y = true;
+                    e();
+                    this.s.a();
+                } else if (i == yv7.Y1) {
+                    long longValue = ((Long) objArr[1]).longValue();
+                    long longValue2 = ((Long) objArr[2]).longValue();
+                    pr9 pr9Var = this.s;
+                    if (!this.L) {
+                        if (longValue2 > 0) {
+                            f = ((float) longValue) / ((float) longValue2);
+                        } else {
+                            f = 0.0f;
+                        }
+                        pr9Var.g(f);
+                    }
+                }
+            }
+        }
+    }
+
+    public final void e() {
+        yv7 f = yv7.f(this.a);
+        f.n(this, yv7.W1);
+        f.n(this, yv7.X1);
+        f.n(this, yv7.Y1);
+    }
+
+    public qr9(int i, String str, TLRPC.Document document, yp9 yp9Var) {
+        this.a = i;
+        this.b = str;
+        this.c = false;
+        this.d = true;
+        this.e = false;
+        this.f = 0;
+        this.h = 0;
+        this.n = 0;
+        this.r = document;
+        this.s = yp9Var;
+    }
+
+    public qr9(int i, String str, TLRPC.Document document, xp9 xp9Var) {
+        this.a = i;
+        this.b = str;
+        this.c = false;
+        this.d = false;
+        this.e = true;
+        this.f = 0;
+        this.h = 0;
+        this.n = 0;
+        this.r = document;
+        this.s = xp9Var;
     }
 }

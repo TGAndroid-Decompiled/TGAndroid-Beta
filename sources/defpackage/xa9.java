@@ -1,152 +1,128 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
+import android.content.Context;
 import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-public final class xa9 extends xoe {
-    public final int a;
-    public final krd b;
-    public final uya c;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class xa9 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final RadioButton c;
+    public byte d;
 
-    public xa9(uya uyaVar, int i, krd krdVar) {
-        this.c = uyaVar;
-        this.a = i;
-        this.b = krdVar;
-    }
-
-    @Override
-    public final void a(ArrayList arrayList) {
-        uya uyaVar = this.c;
-        igb igbVar = uyaVar.e;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2) {
-                arrayList2.add(num);
-            }
-        }
-        igbVar.l(arrayList2);
-        kb9 currentPage = uyaVar.getCurrentPage();
-        if (currentPage != null) {
-            if (currentPage.d) {
-                i = igbVar.f(currentPage.e.d) + 1;
-            }
-            uyaVar.n.g(0.0f, i, i);
-        }
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
-        jgb jgbVar;
-        boolean z;
-        kb9 kb9Var = (kb9) view;
-        uya uyaVar = this.c;
-        igb igbVar = uyaVar.e;
-        int i3 = 0;
-        if (i2 == 0) {
-            jgbVar = uyaVar.d;
-            z = false;
+    public xa9(Context context, wie wieVar) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        this.d = (byte) 50;
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(nm.M(20.0f));
+        cke.O(radioButton, aje.x5, aje.y5, wieVar);
+        boolean z = ki6.a0;
+        if (z) {
+            i = 5;
         } else {
-            int i4 = i - 1;
-            if (i4 >= 0) {
-                if (i4 < igbVar.d().size()) {
-                    jgbVar = igbVar.e(((TL_stars.TL_starGiftCollection) igbVar.d().get(i4)).collection_id);
-                    z = true;
-                }
-            } else {
-                igbVar.getClass();
-            }
-            jgbVar = null;
-            z = true;
+            i = 3;
         }
-        kb9Var.d = z;
-        kb9Var.e = jgbVar;
-        if (jgbVar != null) {
-            jgbVar.a();
+        int i9 = i | 48;
+        if (z) {
+            i2 = 0;
+        } else {
+            i2 = 18;
         }
-        kb9Var.g(false);
-        LinearLayout linearLayout = kb9Var.H;
-        if (linearLayout != null) {
-            if (!kb9Var.a.e.h()) {
-                i3 = 8;
-            }
-            linearLayout.setVisibility(i3);
+        addView(radioButton, nqh.d(22, 22.0f, i9, i2, 14.0f, z ? 18 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        cke.X(textView, aje.d5, wieVar);
+        vs8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (ki6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
         }
-        kb9Var.setVisibleHeight(uyaVar.c0);
-        kb9Var.setHasTabs(!igbVar.d().isEmpty());
+        textView.setGravity(i3 | 16);
+        boolean z2 = ki6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i10 = i4 | 48;
+        if (z2) {
+            i5 = 21;
+        } else {
+            i5 = 51;
+        }
+        float f = i5;
+        if (z2) {
+            i6 = 51;
+        } else {
+            i6 = 21;
+        }
+        addView(textView, nqh.d(-2, -2.0f, i10, f, 13.0f, i6, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        cke.X(textView2, aje.s6, wieVar);
+        textView2.setTextSize(1, 14.0f);
+        if (ki6.a0) {
+            i7 = 5;
+        } else {
+            i7 = 3;
+        }
+        textView2.setGravity(i7 | 16);
+        textView2.setVisibility(8);
+        boolean z3 = ki6.a0;
+        int i11 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            i8 = 21;
+        } else {
+            i8 = 51;
+        }
+        addView(textView2, nqh.d(-2, -2.0f, i11, i8, 37.0f, z3 ? 51 : 21, 0.0f));
+    }
+
+    public final void a(int i, int i2) {
+        this.c.b(i, i2);
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        this.a.setText(charSequence);
+        this.b.setVisibility(8);
+        this.c.a(z, false);
     }
 
     @Override
-    public final boolean c(int i) {
-        if (i == 0) {
-            return false;
-        }
-        return true;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.f);
     }
 
     @Override
-    public final View d(int i) {
-        if (i == -1) {
-            return null;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        TextView textView = this.b;
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - nm.M(72.0f), 1073741824), i2);
         }
-        int i2 = this.a;
-        krd krdVar = this.b;
-        uya uyaVar = this.c;
-        kb9 kb9Var = new kb9(uyaVar, i2, krdVar);
-        ea5 ea5Var = uyaVar.S;
-        if (ea5Var != null) {
-            ea5Var.b(kb9Var.f);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        int M = nm.M(this.d);
+        if (textView.getVisibility() == 0) {
+            i3 = textView.getMeasuredHeight() + nm.M(4.0f);
+        } else {
+            i3 = 0;
         }
-        return kb9Var;
-    }
-
-    @Override
-    public final int e() {
-        return this.c.e.d().size() + 1;
-    }
-
-    @Override
-    public final int f(int i) {
-        if (i == 0) {
-            return -2;
-        }
-        return ((TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1)).collection_id;
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return qo6.M0(2131750126, null);
-        }
-        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1);
-        if (tL_starGiftCollection == null) {
-            return null;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_starGiftCollection.title);
-        if (tL_starGiftCollection.icon != null) {
-            TextPaint textPaint = new TextPaint(1);
-            textPaint.setTextSize(an.M(16.0f));
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("e ");
-            spannableStringBuilder2.setSpan(new ao(tL_starGiftCollection.icon, textPaint.getFontMetricsInt()), 0, 1, 33);
-            spannableStringBuilder.insert(0, (CharSequence) spannableStringBuilder2);
-        }
-        return spannableStringBuilder;
-    }
-
-    @Override
-    public final int h(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return 1;
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, 1073741824));
     }
 }

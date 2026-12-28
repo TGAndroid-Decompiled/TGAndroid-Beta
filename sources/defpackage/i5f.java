@@ -1,92 +1,123 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-public final class i5f implements Runnable {
-    public final byte a;
-    public final p5f b;
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
+public abstract class i5f {
+    public final Unsafe a;
 
-    public i5f(p5f p5fVar, byte b) {
-        this.a = b;
-        this.b = p5fVar;
+    public double A(Object obj, long j) {
+        return this.a.getDouble(obj, j);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        p5f p5fVar = this.b;
-        switch (b) {
-            case 0:
-                l5f l5fVar = p5fVar.j0;
-                rle rleVar = p5fVar.a;
-                if (rleVar != null && rleVar.c0()) {
-                    l5fVar.c((int) (rleVar.S() / 1000));
-                    l5fVar.x = (int) (rleVar.J() / 1000);
-                    l5fVar.invalidate();
-                    an.i3(p5fVar.m0, 1000L);
-                    return;
-                }
-                return;
-            default:
-                l5f l5fVar2 = p5fVar.j0;
-                ImageView imageView = p5fVar.e;
-                TextureView textureView = p5fVar.d;
-                p5fVar.d0 = false;
-                Bitmap bitmap = p5fVar.h;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    p5fVar.h = null;
-                }
-                p5fVar.W = true;
-                if (imageView != null) {
-                    try {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                        Bitmap a = y33.a(width, height);
-                        p5fVar.h = a;
-                        textureView.getBitmap(a);
-                    } catch (Throwable th) {
-                        Bitmap bitmap2 = p5fVar.h;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                            p5fVar.h = null;
-                        }
-                        mk4.g(th, true);
-                    }
-                    if (p5fVar.h != null) {
-                        imageView.setVisibility(0);
-                        imageView.setImageBitmap(p5fVar.h);
-                    } else {
-                        imageView.setImageDrawable(null);
-                    }
-                }
-                p5fVar.b0 = true;
-                p5fVar.n();
-                p5fVar.o();
-                p5fVar.k();
-                p5fVar.m();
-                ViewGroup viewGroup = (ViewGroup) l5fVar2.getParent();
-                if (viewGroup != null) {
-                    viewGroup.removeView(l5fVar2);
-                }
-                m5f m5fVar = p5fVar.w;
-                l5f l5fVar3 = p5fVar.j0;
-                boolean z = p5fVar.b0;
-                int i = p5fVar.k0;
-                int i2 = p5fVar.l0;
-                p5fVar.c.getVideoRotation();
-                TextureView f = m5fVar.f(l5fVar3, z, i, i2, p5fVar.M);
-                p5fVar.n = f;
-                f.setVisibility(4);
-                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
-                if (viewGroup2 != null) {
-                    viewGroup2.removeView(textureView);
-                }
-                l5fVar2.d(false, false);
-                return;
+    public byte B(long j, Object obj) {
+        return this.a.getByte(obj, j);
+    }
+
+    public boolean a(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public double b(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public float c(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public void d(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public void e(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
+    }
+
+    public void f(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void g(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public boolean h() {
+        Unsafe unsafe = this.a;
+        if (unsafe == null) {
+            return false;
         }
+        try {
+            Class<?> cls = unsafe.getClass();
+            cls.getMethod("objectFieldOffset", Field.class);
+            cls.getMethod("arrayBaseOffset", Class.class);
+            cls.getMethod("arrayIndexScale", Class.class);
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getInt", Object.class, cls2);
+            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
+            cls.getMethod("getLong", Object.class, cls2);
+            cls.getMethod("putLong", Object.class, cls2, cls2);
+            cls.getMethod("getObject", Object.class, cls2);
+            cls.getMethod("putObject", Object.class, cls2, Object.class);
+            return true;
+        } catch (Throwable th) {
+            j5f.i(th);
+            return false;
+        }
+    }
+
+    public abstract boolean i();
+
+    public byte j(long j, Object obj) {
+        return this.a.getByte(obj, j);
+    }
+
+    public abstract double k(Object obj, long j);
+
+    public void l(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
+    }
+
+    public void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public abstract float p(Object obj, long j);
+
+    public boolean q(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float r(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public abstract void s(Object obj, long j, boolean z);
+
+    public double t(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public abstract void u(Object obj, long j, byte b);
+
+    public abstract void v(Object obj, long j, double d);
+
+    public abstract void w(Object obj, long j, float f);
+
+    public abstract boolean x(Object obj, long j);
+
+    public boolean y(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float z(long j, Object obj) {
+        return this.a.getFloat(obj, j);
     }
 }

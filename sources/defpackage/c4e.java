@@ -1,64 +1,69 @@
 package defpackage;
 
-import j$.util.Objects;
 import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class c4e implements lhe {
-    public final n4e a;
-    public final String b;
-    public final long c;
-    public final Boolean d;
+import org.telegram.tgnet.Vector;
+public final class c4e extends TLMethod {
+    public int flags;
+    public p5c peer;
+    public String ref;
+    public String to_lang;
+    public String tone;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<TLRPC.TL_textWithEntities> text = new ArrayList<>();
 
-    public c4e(n4e n4eVar, String str, long j, Boolean bool) {
-        this.a = n4eVar;
-        this.b = str;
-        this.c = j;
-        this.d = bool;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        ied iedVar;
+        if (870003448 != i) {
+            iedVar = null;
+        } else {
+            iedVar = new ied();
+        }
+        return (ied) TLObject.TLdeserialize("messages.translateResult", iedVar, inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) obj;
-        t2e t2eVar = (t2e) obj2;
-        Integer num = (Integer) obj3;
-        n4e n4eVar = this.a;
-        ArrayList arrayList2 = n4eVar.Q;
-        boolean z = false;
-        n4eVar.R = 0;
-        if (this.b.equals(n4eVar.P)) {
-            if (this.c == n4eVar.b0) {
-                if (Objects.equals(this.d, n4eVar.c0)) {
-                    int size = arrayList.size();
-                    boolean z2 = false;
-                    int i = 0;
-                    while (i < size) {
-                        Object obj4 = arrayList.get(i);
-                        i++;
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj4;
-                        int size2 = arrayList2.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size2) {
-                                Object obj5 = arrayList2.get(i2);
-                                i2++;
-                                if (((TLRPC.TL_forumTopic) obj5).id == tL_forumTopic.id) {
-                                    break;
-                                }
-                            } else {
-                                arrayList2.add(tL_forumTopic);
-                                z2 = true;
-                                break;
-                            }
-                        }
-                    }
-                    n4eVar.T = t2eVar;
-                    if (t2eVar == null || !z2) {
-                        z = true;
-                    }
-                    n4eVar.U = z;
-                    n4eVar.n();
-                }
-            }
+    public final String getName() {
+        return "messages.translateText";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-164244753);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.tone != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 4, z);
+        this.flags = flag;
+        if (this.ref != null) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 8, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+            Vector.serializeInt(outputSerializedData, this.id);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.text);
+        }
+        outputSerializedData.writeString(this.to_lang);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.tone);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.ref);
         }
     }
 }

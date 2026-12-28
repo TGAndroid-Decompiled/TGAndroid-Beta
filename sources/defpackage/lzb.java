@@ -1,13 +1,24 @@
 package defpackage;
-public final class lzb {
-    public final float a;
-    public final float b;
-    public final float c;
-    public float d;
 
-    public lzb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class lzb extends TLObject {
+    public String url;
+
+    @Override
+    public final String getName() {
+        return "emojiURL";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1519029347);
+        outputSerializedData.writeString(this.url);
     }
 }

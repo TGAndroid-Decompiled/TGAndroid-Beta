@@ -1,40 +1,18 @@
 package defpackage;
-public final class r93 implements Runnable {
-    public final byte a;
-    public final x93 b;
+public final class r93 {
+    public final mq7 a;
+    public final rg9 b;
+    public final ug9 c;
+    public final oa3 d;
 
-    public r93(x93 x93Var, byte b) {
-        this.a = b;
-        this.b = x93Var;
+    public r93(mq7 mq7Var, rg9 rg9Var, ug9 ug9Var, oa3 oa3Var) {
+        this.a = mq7Var;
+        this.b = rg9Var;
+        this.c = ug9Var;
+        this.d = oa3Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        x93 x93Var = this.b;
-        switch (b) {
-            case 0:
-                x93Var.a.invalidate();
-                return;
-            default:
-                pga pgaVar = x93Var.c;
-                if (pgaVar.getParent() != null) {
-                    if (x93Var.d) {
-                        an.F2(pgaVar);
-                    } else {
-                        try {
-                            x93Var.b.removeView(pgaVar);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    d99 d99Var = x93Var.q;
-                    if (d99Var != null) {
-                        d99Var.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final java.lang.Object a(defpackage.y83 r9, defpackage.vy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r93.a(y83, vy2):java.lang.Object");
     }
 }

@@ -1,98 +1,29 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.SurfaceView;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class xs8 extends gz {
-    public final byte h;
-    public final Object n;
-
-    public xs8(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
-    }
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class xs8 extends ys {
+    public i3b e;
+    public Paint f;
+    public float h;
 
     @Override
     public final void draw(Canvas canvas) {
-        switch (this.h) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                super.draw(canvas);
-                return;
-            default:
-                super.draw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.h) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) this.n;
-                if (view == photoViewer.H3 && photoViewer.j4) {
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                ImageView imageView = photoViewer.A3;
-                if (imageView != null) {
-                    ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
-                    layoutParams.width = getMeasuredWidth();
-                    layoutParams.height = getMeasuredHeight();
-                }
-                TextureView textureView = photoViewer.F2;
-                if (textureView instanceof oje) {
-                    textureView.setPivotX(textureView.getMeasuredWidth() / 2);
-                    photoViewer.I2.setPivotX(photoViewer.F2.getMeasuredWidth() / 2);
-                } else {
-                    if (textureView != null) {
-                        textureView.setPivotX(0.0f);
-                    }
-                    SurfaceView surfaceView = photoViewer.G2;
-                    if (surfaceView != null) {
-                        surfaceView.setPivotX(0.0f);
-                    }
-                    photoViewer.I2.setPivotX(0.0f);
-                }
-                photoViewer.t();
-                return;
-            default:
-                super.onMeasure(i, i2);
-                p5f p5fVar = (p5f) obj;
-                if (p5fVar.f != null) {
-                    ViewGroup.LayoutParams layoutParams2 = p5fVar.d.getLayoutParams();
-                    layoutParams2.width = getMeasuredWidth();
-                    layoutParams2.height = getMeasuredHeight();
-                    ImageView imageView2 = p5fVar.e;
-                    if (imageView2 != null) {
-                        ViewGroup.LayoutParams layoutParams3 = imageView2.getLayoutParams();
-                        layoutParams3.width = getMeasuredWidth();
-                        layoutParams3.height = getMeasuredHeight();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+        int M = nm.M(10.0f);
+        i3b i3bVar = this.e;
+        i3bVar.c.set(nm.M(5.0f), nm.M(5.0f), getMeasuredWidth() - nm.M(5.0f), getMeasuredHeight() - nm.M(5.0f));
+        float f = -M;
+        i3bVar.a.set(f, f, getWidth() + M, getHeight() + M);
+        canvas.save();
+        float f2 = 1.0f - this.h;
+        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        i3bVar.d(canvas);
+        canvas.restore();
+        invalidate();
+        RectF rectF = nm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, nm.M(18.0f), nm.M(18.0f), this.f);
+        super.draw(canvas);
     }
 }

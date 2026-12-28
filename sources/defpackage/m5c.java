@@ -1,36 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class m5c extends TLObject {
-    public ArrayList<TLRPC.DocumentAttribute> attributes;
-    public String mime_type;
-    public int size;
-    public String url;
+public final class m5c extends l5c {
+    private int flags;
 
     @Override
     public final String getName() {
-        return "inputWebDocument";
+        return "inputPaymentCredentials";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.size = inputSerializedData.readInt32(z);
-        this.mime_type = inputSerializedData.readString(z);
-        this.attributes = Vector.deserialize(inputSerializedData, new akd((byte) 19), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.save = TLObject.hasFlag(readInt32, 1);
+        this.data = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1678949555);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt32(this.size);
-        outputSerializedData.writeString(this.mime_type);
-        Vector.serialize(outputSerializedData, this.attributes);
+        outputSerializedData.writeInt32(873977640);
+        int flag = TLObject.setFlag(this.flags, 1, this.save);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.data.serializeToStream(outputSerializedData);
     }
 }

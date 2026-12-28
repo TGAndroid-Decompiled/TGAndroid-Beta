@@ -1,50 +1,75 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.PasskeysActivity;
-public final class yf8 implements jhe {
-    public final byte a;
-    public final PasskeysActivity b;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
+public final class yf8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public Switch d;
+    public boolean e;
 
-    public yf8(PasskeysActivity passkeysActivity, byte b) {
-        this.a = b;
-        this.b = passkeysActivity;
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        Switch r0 = this.d;
+        if (r0 != null) {
+            r0.invalidate();
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        PasskeysActivity passkeysActivity = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                wde wdeVar = (wde) obj2;
-                ArrayList arrayList2 = passkeysActivity.b;
-                passkeysActivity.addPasskeyRow = -1;
-                String M0 = qo6.M0(2131747194, null);
-                lce lceVar = new lce(2);
-                lceVar.m = M0;
-                lceVar.k = 2131624134;
-                arrayList.add(lceVar);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    pw6 pw6Var = new pw6(passkeysActivity, (byte) 13);
-                    int i2 = zf8.b;
-                    lce M = lce.M(zf8.class);
-                    M.H = (m6c) arrayList2.get(i);
-                    M.E = pw6Var;
-                    arrayList.add(M);
-                }
-                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().r4.M.f()) {
-                    passkeysActivity.addPasskeyRow = arrayList.size();
-                    lce c = lce.c(-1, 2131231858, qo6.M0(2131747215, null));
-                    c.r = true;
-                    arrayList.add(c);
-                }
-                arrayList.add(lce.E(an.I2(an.S2(qo6.M0(2131747200, null), -1, 0, new s28(passkeysActivity, (byte) 13), null), true)));
-                return;
-            default:
-                passkeysActivity.j0((m6c) obj, (String) obj2);
-                return;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.e) {
+            if (ki6.a0) {
+                M = 0.0f;
+            } else {
+                M = nm.M(70.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ki6.a0) {
+                i = nm.M(70.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = nm.M(13.0f) + this.a.getMeasuredHeight();
+        TextView textView = this.b;
+        textView.layout(textView.getLeft(), M, textView.getRight(), textView.getMeasuredHeight() + M);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.a;
+        measureChildWithMargins(textView, i, 0, i2, 0);
+        TextView textView2 = this.b;
+        measureChildWithMargins(textView2, i, 0, i2, 0);
+        measureChildWithMargins(this.c, i, 0, i2, 0);
+        Switch r7 = this.d;
+        if (r7 != null) {
+            measureChildWithMargins(r7, i, 0, i2, 0);
+        }
+        setMeasuredDimension(View.MeasureSpec.getSize(i), ss6.e(20.0f, textView2.getMeasuredHeight() + textView.getMeasuredHeight(), nm.M(64.0f)) + (this.e ? 1 : 0));
+    }
+
+    public void setChecked(boolean z) {
+        Switch r1 = this.d;
+        if (r1 != null) {
+            r1.c(z, true);
         }
     }
 }

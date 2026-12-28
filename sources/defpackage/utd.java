@@ -1,28 +1,31 @@
 package defpackage;
-public final class utd implements bud {
-    public boolean a;
-    public final rx1 b;
 
-    public utd(rx1 rx1Var, boolean z) {
-        this.b = rx1Var;
-        this.a = z;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class utd extends TLMethod {
+    private int flags;
+    public p5c id;
+    public boolean my_stories_from;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void N0(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        px1 px1Var = this.b.Na;
-        px1Var.s(px1Var.f, px1Var.g, z, Boolean.valueOf(z2), false);
+    public final String getName() {
+        return "contacts.unblock";
     }
 
     @Override
-    public final boolean a() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean c0() {
-        return true;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1252994264);
+        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.id.serializeToStream(outputSerializedData);
     }
 }

@@ -1,10 +1,14 @@
 package defpackage;
-public final class yl0 {
-    public final zl0 a;
-    public final int b;
 
-    public yl0(zl0 zl0Var, int i) {
-        this.a = zl0Var;
-        this.b = i;
+import android.graphics.Bitmap;
+public final class yl0 {
+    public final Bitmap a;
+    public final jw4 b;
+    public final jv2 c;
+
+    public yl0(Bitmap bitmap, jw4 jw4Var, jv2 jv2Var) {
+        this.a = bitmap;
+        this.b = jw4Var;
+        this.c = jv2Var;
     }
 }

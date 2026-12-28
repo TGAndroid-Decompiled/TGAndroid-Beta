@@ -2,29 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class k8c extends h8c {
-    public byte[] file_hash;
-    public String text;
-    public TLRPC.SecureValueType type;
+public final class k8c extends j8c {
+    public h3c id;
 
     @Override
     public final String getName() {
-        return "secureValueErrorFile";
+        return "inputStickeredMediaDocument";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.type = TLRPC.SecureValueType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.file_hash = inputSerializedData.readByteArray(z);
-        this.text = inputSerializedData.readString(z);
+        this.id = h3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2054162547);
-        this.type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.file_hash);
-        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeInt32(70813275);
+        this.id.serializeToStream(outputSerializedData);
     }
 }

@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class erg {
-    public static Exception a(h1 h1Var, String str, Exception exc) {
-        if (exc instanceof k63) {
-            return new k63(h1Var, str);
+public final class erg implements mz7 {
+    public static final erg a = new Object();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        if (exc instanceof x45) {
-            return new x45(h1Var, str);
-        }
-        throw new Exception();
+        throw new ClassCastException();
     }
 }

@@ -1,51 +1,9 @@
 package defpackage;
-
-import java.util.Set;
-public abstract class cth extends ykf implements Set {
-    public transient crh f;
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
+public abstract class cth {
+    public static void a() {
+        for (int i = 0; i < 4; i++) {
+            gj7.w1(i).d4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
+            nm.h3(new wx0(i, (byte) 6));
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
-    }
-
-    public final crh l() {
-        crh crhVar = this.f;
-        if (crhVar == null) {
-            sth sthVar = new sth((hhf) this);
-            this.f = sthVar;
-            return sthVar;
-        }
-        return crhVar;
     }
 }

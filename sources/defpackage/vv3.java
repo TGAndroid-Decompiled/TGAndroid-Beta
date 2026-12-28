@@ -1,18 +1,14 @@
 package defpackage;
-public final class vv3 extends d86 {
-    public final uv3 e;
+public final class vv3 {
+    public final int a;
+    public final int[] b;
+    public final int[] c;
+    public final int[] d;
 
-    public vv3(uv3 uv3Var) {
-        this.e = uv3Var;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        this.e.dispose();
+    public vv3(int i, int[] iArr, int[] iArr2, int[] iArr3) {
+        this.a = i;
+        this.b = iArr;
+        this.c = iArr2;
+        this.d = iArr3;
     }
 }

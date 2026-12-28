@@ -1,24 +1,38 @@
 package defpackage;
+public final class ia0 extends w03 {
+    public final String a;
+    public final String b;
+    public final String c;
 
-import android.os.Build;
-public final class ia0 implements t68 {
-    public static final ia0 a = new Object();
-    public static final cj4 b = cj4.c("packageName");
-    public static final cj4 c = cj4.c("versionName");
-    public static final cj4 d = cj4.c("appBuildVersion");
-    public static final cj4 e = cj4.c("deviceManufacturer");
-    public static final cj4 f = cj4.c("currentProcessDetails");
-    public static final cj4 g = cj4.c("appProcessDetails");
+    public ia0(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+    }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        rl rlVar = (rl) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, rlVar.a);
-        u68Var.a(c, rlVar.b);
-        u68Var.a(d, rlVar.c);
-        u68Var.a(e, Build.MANUFACTURER);
-        u68Var.a(f, rlVar.d);
-        u68Var.a(g, rlVar.e);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof w03) {
+            ia0 ia0Var = (ia0) ((w03) obj);
+            if (this.a.equals(ia0Var.a) && this.b.equals(ia0Var.b) && this.c.equals(ia0Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("BuildIdMappingForArch{arch=");
+        sb.append(this.a);
+        sb.append(", libraryName=");
+        sb.append(this.b);
+        sb.append(", buildId=");
+        return h50.k(sb, this.c, "}");
     }
 }

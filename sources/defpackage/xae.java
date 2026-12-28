@@ -1,204 +1,97 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.Pair;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.TreeSet;
-public final class xae {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final long d;
-    public final long e;
-    public final bbe f;
-    public final String[] g;
-    public final String h;
-    public final String i;
-    public final xae j;
-    public final HashMap k;
-    public final HashMap l;
-    public ArrayList m;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class xae extends TLMethod {
+    public ArrayList<Integer> albums;
+    public String caption;
+    public ArrayList<TLRPC.MessageEntity> entities;
+    public int flags;
+    public p5c fwd_from_id;
+    public int fwd_from_story;
+    public boolean fwd_modified;
+    public TLRPC.InputMedia media;
+    public ArrayList<uac> media_areas;
+    public h3c music;
+    public boolean noforwards;
+    public p5c peer;
+    public int period;
+    public boolean pinned;
+    public ArrayList<h6c> privacy_rules;
+    public long random_id;
 
-    public xae(String str, String str2, long j, long j2, bbe bbeVar, String[] strArr, String str3, String str4, xae xaeVar) {
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "stories.sendStory";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        this.a = str;
-        this.b = str2;
-        this.i = str4;
-        this.f = bbeVar;
-        this.g = strArr;
-        if (str2 != null) {
+        boolean z2;
+        outputSerializedData.writeInt32(-1885443944);
+        int flag = TLObject.setFlag(this.flags, 4, this.pinned);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 16, this.noforwards);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 128, this.fwd_modified);
+        this.flags = flag3;
+        boolean z3 = false;
+        if (this.caption != null) {
             z = true;
         } else {
             z = false;
         }
-        this.c = z;
-        this.d = j;
-        this.e = j2;
-        str3.getClass();
-        this.h = str3;
-        this.j = xaeVar;
-        this.k = new HashMap();
-        this.l = new HashMap();
-    }
-
-    public static xae a(String str) {
-        return new xae(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
-    }
-
-    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
-        if (!treeMap.containsKey(str)) {
-            e93 e93Var = new e93();
-            e93Var.a = new SpannableStringBuilder();
-            e93Var.b = null;
-            treeMap.put(str, e93Var);
+        int flag4 = TLObject.setFlag(flag3, 1, z);
+        this.flags = flag4;
+        if (this.albums != null) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        CharSequence charSequence = ((e93) treeMap.get(str)).a;
-        charSequence.getClass();
-        return (SpannableStringBuilder) charSequence;
-    }
-
-    public final xae b(int i) {
-        ArrayList arrayList = this.m;
-        if (arrayList != null) {
-            return (xae) arrayList.get(i);
+        int flag5 = TLObject.setFlag(flag4, 256, z2);
+        this.flags = flag5;
+        if (this.music != null) {
+            z3 = true;
         }
-        throw new IndexOutOfBoundsException();
-    }
-
-    public final int c() {
-        ArrayList arrayList = this.m;
-        if (arrayList == null) {
-            return 0;
+        int flag6 = TLObject.setFlag(flag5, 512, z3);
+        this.flags = flag6;
+        outputSerializedData.writeInt32(flag6);
+        this.peer.serializeToStream(outputSerializedData);
+        this.media.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            Vector.serialize(outputSerializedData, this.media_areas);
         }
-        return arrayList.size();
-    }
-
-    public final void d(TreeSet treeSet, boolean z) {
-        boolean z2;
-        String str = this.a;
-        boolean equals = "p".equals(str);
-        boolean equals2 = "div".equals(str);
-        if (z || equals || (equals2 && this.i != null)) {
-            long j = this.d;
-            if (j != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j));
-            }
-            long j2 = this.e;
-            if (j2 != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j2));
-            }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.caption);
         }
-        if (this.m != null) {
-            for (int i = 0; i < this.m.size(); i++) {
-                xae xaeVar = (xae) this.m.get(i);
-                if (!z && !equals) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-                xaeVar.d(treeSet, z2);
-            }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.entities);
         }
-    }
-
-    public final boolean f(long j) {
-        long j2 = this.d;
-        int i = (j2 > (-9223372036854775807L) ? 1 : (j2 == (-9223372036854775807L) ? 0 : -1));
-        long j3 = this.e;
-        if (i != 0 || j3 != -9223372036854775807L) {
-            if (j2 > j || j3 != -9223372036854775807L) {
-                if (j2 != -9223372036854775807L || j >= j3) {
-                    if (j2 <= j && j < j3) {
-                        return true;
-                    }
-                    return false;
-                }
-                return true;
-            }
-            return true;
+        Vector.serialize(outputSerializedData, this.privacy_rules);
+        outputSerializedData.writeInt64(this.random_id);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.period);
         }
-        return true;
-    }
-
-    public final void g(long j, String str, ArrayList arrayList) {
-        String str2;
-        String str3 = this.h;
-        if (!"".equals(str3)) {
-            str = str3;
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.fwd_from_id.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.fwd_from_story);
         }
-        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
-            arrayList.add(new Pair(str, str2));
-            return;
+        if (TLObject.hasFlag(this.flags, 256)) {
+            Vector.serializeInt(outputSerializedData, this.albums);
         }
-        for (int i = 0; i < c(); i++) {
-            b(i).g(j, str, arrayList);
-        }
-    }
-
-    public final void h(long r21, java.util.Map r23, java.util.HashMap r24, java.lang.String r25, java.util.TreeMap r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xae.h(long, java.util.Map, java.util.HashMap, java.lang.String, java.util.TreeMap):void");
-    }
-
-    public final void i(long j, boolean z, String str, TreeMap treeMap) {
-        String str2;
-        boolean z2;
-        HashMap hashMap = this.k;
-        hashMap.clear();
-        HashMap hashMap2 = this.l;
-        hashMap2.clear();
-        String str3 = this.a;
-        if (!"metadata".equals(str3)) {
-            String str4 = this.h;
-            if ("".equals(str4)) {
-                str2 = str;
-            } else {
-                str2 = str4;
-            }
-            if (this.c && z) {
-                SpannableStringBuilder e = e(str2, treeMap);
-                String str5 = this.b;
-                str5.getClass();
-                e.append((CharSequence) str5);
-            } else if ("br".equals(str3) && z) {
-                e(str2, treeMap).append('\n');
-            } else if (f(j)) {
-                for (Map.Entry entry : treeMap.entrySet()) {
-                    CharSequence charSequence = ((e93) entry.getValue()).a;
-                    charSequence.getClass();
-                    hashMap.put((String) entry.getKey(), Integer.valueOf(charSequence.length()));
-                }
-                boolean equals = "p".equals(str3);
-                for (int i = 0; i < c(); i++) {
-                    xae b = b(i);
-                    if (!z && !equals) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    b.i(j, z2, str2, treeMap);
-                }
-                if (equals) {
-                    SpannableStringBuilder e2 = e(str2, treeMap);
-                    int length = e2.length() - 1;
-                    while (true) {
-                        if (length < 0) {
-                            break;
-                        } else if (e2.charAt(length) == ' ') {
-                            length--;
-                        } else if (e2.charAt(length) != '\n') {
-                            e2.append('\n');
-                        }
-                    }
-                }
-                for (Map.Entry entry2 : treeMap.entrySet()) {
-                    CharSequence charSequence2 = ((e93) entry2.getValue()).a;
-                    charSequence2.getClass();
-                    hashMap2.put((String) entry2.getKey(), Integer.valueOf(charSequence2.length()));
-                }
-            }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.music.serializeToStream(outputSerializedData);
         }
     }
 }

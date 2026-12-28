@@ -1,36 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class rz8 {
-    public int a;
-    public ArrayList b;
-    public String c;
-    public final byte[] d;
-    public boolean e;
-    public int f = 10;
+import org.telegram.ui.ProfileActivity;
+public final class rz8 implements Runnable {
+    public final byte a;
+    public final sz8 b;
 
-    public rz8(TLRPC.TL_messages_votesList tL_messages_votesList, byte[] bArr) {
-        this.a = tL_messages_votesList.count;
-        this.b = tL_messages_votesList.votes;
-        this.c = tL_messages_votesList.next_offset;
-        this.d = bArr;
+    public rz8(sz8 sz8Var, byte b) {
+        this.a = b;
+        this.b = sz8Var;
     }
 
-    public final int a() {
-        if (this.b.size() <= 15) {
-            return 0;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        sz8 sz8Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = sz8Var.h0;
+                fz8 fz8Var = profileActivity.f6;
+                if (fz8Var != null) {
+                    fz8Var.dismiss();
+                    profileActivity.f6 = null;
+                    return;
+                }
+                return;
+            default:
+                try {
+                    kf9 currentListView = sz8Var.b0.R.getCurrentListView();
+                    if (currentListView != null && currentListView.getAdapter() != null) {
+                        currentListView.getAdapter().f();
+                        return;
+                    }
+                    return;
+                } catch (Throwable unused) {
+                    return;
+                }
         }
-        if (this.e) {
-            return 1;
-        }
-        return 2;
-    }
-
-    public final int b() {
-        if (this.e) {
-            return Math.min(this.f, this.b.size());
-        }
-        return this.b.size();
     }
 }

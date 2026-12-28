@@ -1,90 +1,75 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class ea9 implements noe {
-    public final la9 a;
-
-    public ea9(la9 la9Var) {
-        this.a = la9Var;
-    }
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
+public final class ea9 extends MetricAffectingSpan implements LineHeightSpan {
+    public fa9 a;
 
     @Override
-    public final void a(int i) {
-        boolean z;
-        la9 la9Var = this.a;
-        int i2 = la9Var.s1;
-        int i3 = 0;
-        if (i >= i2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (i != i2) {
-            la9Var.s1 = i;
-        }
-        tp7 tp7Var = la9Var.W0;
-        if (tp7Var != null) {
-            ka9 ka9Var = la9Var.H0;
-            if (ka9Var != null) {
-                i3 = ka9Var.j();
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        int i5;
+        int i6;
+        fa9 fa9Var = this.a;
+        if (fa9Var.b) {
+            int i7 = 2;
+            if (fa9Var.f) {
+                i5 = 7;
+            } else {
+                i5 = 2;
             }
-            tp7Var.b(i - i3, z);
-        }
-    }
-
-    @Override
-    public final void b(float f, int i, int i2) {
-        oz5 oz5Var;
-        la9 la9Var = this.a;
-        la9Var.B(f, i);
-        if (i2 == 0) {
-            int k = la9Var.H0.k(i);
-            if (la9Var.m1) {
-                k--;
-            }
-            la9Var.getCurrentItemView();
-            int childCount = la9Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = la9Var.getChildAt(i3);
-                if (childAt instanceof vg0) {
-                    ka9 ka9Var = la9Var.H0;
-                    int k2 = ka9Var.k(ka9Var.d.indexOf(childAt));
-                    if (la9Var.m1) {
-                        k2--;
-                    }
-                    ImageReceiver imageReceiver = ((vg0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.x0;
-                    if (k2 >= 0 && k2 < la9Var.a1.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.x0 = true;
-                                imageReceiver.v0(false);
-                            }
-                            oz5 oz5Var2 = (oz5) la9Var.a1.get(k2);
-                            if (oz5Var2 != null) {
-                                hk4 I = hk4.I(la9Var.P0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = oz5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    hk4.N.b(new e34(I, tL_fileLocationToBeDeprecated, (byte) 22));
-                                }
-                            }
-                        } else if (z) {
-                            fo l = imageReceiver.l();
-                            if (l != null && (oz5Var = (oz5) la9Var.a1.get(k2)) != null) {
-                                l.y(oz5Var.j, false, true);
-                            }
-                            imageReceiver.x0 = false;
-                            imageReceiver.w0();
-                        }
-                    }
+            if (i <= fa9Var.c) {
+                int i8 = fontMetricsInt.ascent;
+                if (fa9Var.n) {
+                    i6 = 2;
+                } else {
+                    i6 = 0;
                 }
+                fontMetricsInt.ascent = i8 - nm.M(i6 + i5);
+                int i9 = fontMetricsInt.top;
+                if (!this.a.n) {
+                    i7 = 0;
+                }
+                fontMetricsInt.top = i9 - nm.M(i7 + i5);
+            }
+            if (i2 >= this.a.d) {
+                float f = i5;
+                fontMetricsInt.descent = nm.M(f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = nm.M(f) + fontMetricsInt.bottom;
             }
         }
     }
 
     @Override
-    public final void c(int i) {
+    public final void updateDrawState(TextPaint textPaint) {
+        float f;
+        if (textPaint == null) {
+            return;
+        }
+        if (this.a.a) {
+            f = 16.0f;
+        } else {
+            f = fna.S0 - 2;
+        }
+        textPaint.setTextSize(nm.M(f));
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        float f;
+        float f2;
+        if (this.a.a) {
+            f = 16.0f;
+        } else {
+            f = fna.S0 - 2;
+        }
+        textPaint.setTextSize(nm.M(f));
+        if (this.a.a) {
+            f2 = 1.1f;
+        } else {
+            f2 = 1.0f;
+        }
+        textPaint.setTextScaleX(f2);
     }
 }

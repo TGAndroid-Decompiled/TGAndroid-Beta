@@ -1,11 +1,12 @@
 package defpackage;
+public interface pyf {
+    void b(boolean z);
 
-import com.google.android.gms.common.api.Status;
-public abstract class pyf {
-    public static aq a(Status status) {
-        if (status.c != null) {
-            return new aq(status);
-        }
-        return new aq(status);
-    }
+    void c();
+
+    void d();
+
+    void h();
+
+    void setCursor(String str);
 }

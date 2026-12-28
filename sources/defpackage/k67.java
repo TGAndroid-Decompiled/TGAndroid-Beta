@@ -1,89 +1,130 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public class k67 {
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final Uri a;
-    public final String b;
-    public final String c;
-    public final int d;
-    public final int e;
-    public final String f;
-    public final String g;
+import android.util.Pair;
+import java.io.IOException;
+public final class k67 implements e67, cv3 {
+    public final m67 a;
+    public final n67 b;
 
-    static {
-        String str = ghe.a;
-        h = "0";
-        i = "1";
-        j = "2";
-        k = "3";
-        l = "4";
-        m = "5";
-        n = "6";
+    public k67(n67 n67Var, m67 m67Var) {
+        this.b = n67Var;
+        this.a = m67Var;
     }
 
-    public k67(j67 j67Var) {
-        this.a = j67Var.a;
-        this.b = j67Var.b;
-        this.c = j67Var.c;
-        this.d = j67Var.d;
-        this.e = j67Var.e;
-        this.f = j67Var.f;
-        this.g = j67Var.g;
+    @Override
+    public final void J(int i, a67 a67Var) {
+        Pair c = c(i, a67Var);
+        if (c != null) {
+            this.b.j.f(new j67(this, c, (byte) 0));
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void O(int i, a67 a67Var, eh6 eh6Var, rz6 rz6Var, int i2) {
+        Pair c = c(i, a67Var);
+        if (c != null) {
+            this.b.j.f(new qd7(this, c, eh6Var, rz6Var, i2, (byte) 22));
         }
-        if (!(obj instanceof k67)) {
-            return false;
-        }
-        k67 k67Var = (k67) obj;
-        if (this.a.equals(k67Var.a) && Objects.equals(this.b, k67Var.b) && Objects.equals(this.c, k67Var.c) && this.d == k67Var.d && this.e == k67Var.e && Objects.equals(this.f, k67Var.f) && Objects.equals(this.g, k67Var.g)) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4 = this.a.hashCode() * 31;
-        int i2 = 0;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
+    @Override
+    public final void a(int i, a67 a67Var, Exception exc) {
+        Pair c = c(i, a67Var);
+        if (c != null) {
+            this.b.j.f(new in6(this, c, exc, (byte) 19));
         }
-        int i3 = (hashCode4 + hashCode) * 31;
-        String str2 = this.c;
-        if (str2 == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str2.hashCode();
+    }
+
+    @Override
+    public final void b(int i, a67 a67Var, rz6 rz6Var) {
+        Pair c = c(i, a67Var);
+        if (c != null) {
+            this.b.j.f(new h67(this, c, rz6Var, (byte) 1));
         }
-        int i4 = (((((i3 + hashCode2) * 31) + this.d) * 31) + this.e) * 31;
-        String str3 = this.f;
-        if (str3 == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = str3.hashCode();
+    }
+
+    public final Pair c(int i, a67 a67Var) {
+        a67 a67Var2;
+        m67 m67Var = this.a;
+        a67 a67Var3 = null;
+        if (a67Var != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 < m67Var.c.size()) {
+                    if (((a67) m67Var.c.get(i2)).d == a67Var.d) {
+                        Object obj = a67Var.a;
+                        Object obj2 = m67Var.b;
+                        int i3 = dp8.n;
+                        a67Var2 = a67Var.a(Pair.create(obj2, obj));
+                        break;
+                    }
+                    i2++;
+                } else {
+                    a67Var2 = null;
+                    break;
+                }
+            }
+            if (a67Var2 == null) {
+                return null;
+            }
+            a67Var3 = a67Var2;
         }
-        int i5 = (i4 + hashCode3) * 31;
-        String str4 = this.g;
-        if (str4 != null) {
-            i2 = str4.hashCode();
+        return Pair.create(Integer.valueOf(i + m67Var.d), a67Var3);
+    }
+
+    @Override
+    public final void d(int i, a67 a67Var, rz6 rz6Var) {
+        Pair c = c(i, a67Var);
+        if (c != null) {
+            this.b.j.f(new h67(this, c, rz6Var, (byte) 0));
         }
-        return i5 + i2;
+    }
+
+    @Override
+    public final void n(int i, a67 a67Var, int i2) {
+        Pair c = c(i, a67Var);
+        if (c != null) {
+            this.b.j.f(new kg4(this, c, i2, (byte) 9));
+        }
+    }
+
+    @Override
+    public final void s(int i, a67 a67Var, eh6 eh6Var, rz6 rz6Var) {
+        Pair c = c(i, a67Var);
+        if (c != null) {
+            this.b.j.f(new i67(this, c, eh6Var, rz6Var, (byte) 0));
+        }
+    }
+
+    @Override
+    public final void u(int i, a67 a67Var, eh6 eh6Var, rz6 rz6Var) {
+        Pair c = c(i, a67Var);
+        if (c != null) {
+            this.b.j.f(new i67(this, c, eh6Var, rz6Var, (byte) 1));
+        }
+    }
+
+    @Override
+    public final void w(int i, a67 a67Var, eh6 eh6Var, rz6 rz6Var, IOException iOException, boolean z) {
+        Pair c = c(i, a67Var);
+        if (c != null) {
+            this.b.j.f(new qea(this, c, eh6Var, rz6Var, iOException, z, (byte) 10));
+        }
+    }
+
+    @Override
+    public final void x(int i, a67 a67Var, gn7 gn7Var) {
+        Pair c = c(i, a67Var);
+        if (c != null) {
+            this.b.j.f(new in6(this, c, gn7Var, (byte) 18));
+        }
+    }
+
+    @Override
+    public final void z(int i, a67 a67Var) {
+        Pair c = c(i, a67Var);
+        if (c != null) {
+            this.b.j.f(new j67(this, c, (byte) 1));
+        }
     }
 }

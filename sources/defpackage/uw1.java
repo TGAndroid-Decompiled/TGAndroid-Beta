@@ -1,107 +1,98 @@
 package defpackage;
-public final class uw1 extends f31 {
-    public final byte d;
-    public final wf2 e;
-    public final bx1 f;
 
-    public uw1(bx1 bx1Var, wf2 wf2Var, byte b) {
-        this.d = b;
-        this.f = bx1Var;
-        this.e = wf2Var;
+import android.animation.ValueAnimator;
+import android.view.animation.AnimationUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class uw1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a = 0;
+    public final float b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+
+    public uw1(rw5 rw5Var, hp8 hp8Var, n21 n21Var, float f) {
+        this.c = rw5Var;
+        this.d = hp8Var;
+        this.e = n21Var;
+        this.b = f;
     }
 
     @Override
-    public final void c(boolean z) {
-        byte b = this.d;
-        bx1 bx1Var = this.f;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
+        int currentColor;
+        byte b = this.a;
+        float f2 = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                if (!z) {
-                    an.i3(new vr1(bx1Var.a, (byte) 9), 250L);
-                    return;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
+                d02 d02Var = (d02) obj2;
+                ChatActivityEnterView.RecordCircle recordCircle = (ChatActivityEnterView.RecordCircle) obj;
+                float f3 = ChatActivityEnterView.s9;
+                int i = (chatActivityEnterView.P5 > 0.0f ? 1 : (chatActivityEnterView.P5 == 0.0f ? 0 : -1));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (i != 0) {
+                    if (chatActivityEnterView.P5 != 0.0f) {
+                        f = (float) (AnimationUtils.currentAnimationTimeMillis() - chatActivityEnterView.Q5);
+                    } else {
+                        f = chatActivityEnterView.W5;
+                    }
+                    floatValue = Math.max(floatValue, (f / 1000.0f) * 1000.0f);
                 }
-                return;
-            case 1:
-                if (!z) {
-                    an.i3(new vr1(bx1Var.a, (byte) 9), 250L);
-                    return;
+                chatActivityEnterView.W5 = floatValue;
+                float interpolation = h63.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
+                float f4 = chatActivityEnterView.X5;
+                float i2 = Utilities.i((floatValue - f4) / Math.max(60.0f, chatActivityEnterView.Y5 - f4), 1.0f, 0.0f);
+                d02Var.w = interpolation;
+                d02Var.x = i2;
+                d02Var.invalidate();
+                double radians = Math.toRadians(d02Var.g());
+                chatActivityEnterView.O5.S = ((float) Math.sin(radians)) * f2;
+                chatActivityEnterView.O5.T = (1.0f - ((float) Math.cos(radians))) * f2;
+                float f5 = chatActivityEnterView.Z5;
+                if (floatValue >= f5) {
+                    float min = Math.min(1.0f, (floatValue - f5) / 260.0f);
+                    d02Var.y = min;
+                    d02Var.invalidate();
+                    chatActivityEnterView.u(min);
+                    if (!chatActivityEnterView.b6) {
+                        chatActivityEnterView.b6 = true;
+                        chatActivityEnterView.O2(true);
+                    }
                 }
-                return;
-            case 2:
-                if (!z) {
-                    an.i3(new vr1(bx1Var.a, (byte) 9), 250L);
-                    return;
-                }
-                return;
-            case 3:
-                if (!z) {
-                    an.i3(new vr1(bx1Var.a, (byte) 9), 250L);
-                    return;
-                }
-                return;
-            case 4:
-                if (!z) {
-                    an.i3(new vr1(bx1Var.a, (byte) 9), 250L);
-                    return;
-                }
+                recordCircle.invalidate();
                 return;
             default:
-                if (!z) {
-                    an.i3(new vr1(bx1Var.a, (byte) 9), 250L);
+                n21 n21Var = (n21) obj;
+                ui9 ui9Var = ((rw5) obj3).a;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ca8 ca8Var = new ca8(new hp8[]{(hp8) obj2});
+                n21Var.getClass();
+                if (n21Var instanceof j21) {
+                    currentColor = -1;
+                } else {
+                    currentColor = ui9Var.getCurrentColor();
+                }
+                ca8Var.c = currentColor;
+                ca8Var.d = floatValue2 * f2;
+                ca8Var.e = n21Var;
+                i68 painting = ui9Var.getPainting();
+                if (painting.L == null) {
+                    painting.f.f(new r47(painting, ca8Var, true, true, null, (byte) 1));
                     return;
                 }
                 return;
         }
     }
 
-    @Override
-    public final void d() {
-        byte b = this.d;
-        wf2 wf2Var = this.e;
-        bx1 bx1Var = this.f;
-        switch (b) {
-            case 0:
-                rx1 rx1Var = bx1Var.a;
-                rx1Var.Gc = wf2Var.getMessageObject().i1();
-                rx1Var.Hc = 2;
-                rx1Var.Ic = null;
-                wf2Var.invalidate();
-                return;
-            case 1:
-                rx1 rx1Var2 = bx1Var.a;
-                rx1Var2.Gc = wf2Var.getMessageObject().i1();
-                rx1Var2.Hc = 2;
-                rx1Var2.Ic = null;
-                wf2Var.invalidate();
-                return;
-            case 2:
-                rx1 rx1Var3 = bx1Var.a;
-                rx1Var3.Gc = wf2Var.getMessageObject().i1();
-                rx1Var3.Hc = 2;
-                rx1Var3.Ic = null;
-                wf2Var.invalidate();
-                return;
-            case 3:
-                rx1 rx1Var4 = bx1Var.a;
-                rx1Var4.Gc = wf2Var.getMessageObject().i1();
-                rx1Var4.Hc = 2;
-                rx1Var4.Ic = null;
-                wf2Var.invalidate();
-                return;
-            case 4:
-                rx1 rx1Var5 = bx1Var.a;
-                rx1Var5.Gc = wf2Var.getMessageObject().i1();
-                rx1Var5.Hc = 2;
-                rx1Var5.Ic = null;
-                wf2Var.invalidate();
-                return;
-            default:
-                rx1 rx1Var6 = bx1Var.a;
-                rx1Var6.Gc = wf2Var.getMessageObject().i1();
-                rx1Var6.Hc = 2;
-                rx1Var6.Ic = null;
-                wf2Var.invalidate();
-                return;
-        }
+    public uw1(ChatActivityEnterView chatActivityEnterView, d02 d02Var, float f, ChatActivityEnterView.RecordCircle recordCircle) {
+        this.c = chatActivityEnterView;
+        this.d = d02Var;
+        this.b = f;
+        this.e = recordCircle;
     }
 }

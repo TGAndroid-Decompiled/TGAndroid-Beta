@@ -2,31 +2,43 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gxc extends TLMethod {
-    public TLRPC.InputUser bot;
-    public String lang_code;
-    public TLRPC.InputMedia media;
-    public TLRPC.InputMedia new_media;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return q1c.a(inputSerializedData, i, z);
-    }
+public final class gxc extends zsc {
+    public long channel_id;
+    private int flags;
+    public int folder_id;
+    public int max_id;
+    public int pts;
+    public int still_unread_count;
 
     @Override
     public final String getName() {
-        return "bots.editPreviewMedia";
+        return "updateReadChannelInbox";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.max_id = inputSerializedData.readInt32(z);
+        this.still_unread_count = inputSerializedData.readInt32(z);
+        this.pts = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2061148049);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.lang_code);
-        this.media.serializeToStream(outputSerializedData);
-        this.new_media.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1842450928);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.folder_id);
+        }
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.still_unread_count);
+        outputSerializedData.writeInt32(this.pts);
     }
 }

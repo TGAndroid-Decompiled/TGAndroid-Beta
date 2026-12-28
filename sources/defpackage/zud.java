@@ -1,15 +1,25 @@
 package defpackage;
-public abstract class zud {
-    public static final ThreadLocal a = new ThreadLocal();
 
-    public static ub4 a() {
-        ThreadLocal threadLocal = a;
-        ub4 ub4Var = (ub4) threadLocal.get();
-        if (ub4Var == null) {
-            nn0 nn0Var = new nn0(Thread.currentThread());
-            threadLocal.set(nn0Var);
-            return nn0Var;
-        }
-        return ub4Var;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class zud extends TLMethod {
+    public int hash;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return g9d.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "help.getPeerColors";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-629083089);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

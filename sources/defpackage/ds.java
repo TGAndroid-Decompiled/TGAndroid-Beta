@@ -1,31 +1,19 @@
 package defpackage;
+public final class ds extends pp6 {
+    public final es f;
 
-import android.graphics.drawable.Drawable;
-import android.widget.ListAdapter;
-public interface ds {
-    boolean a();
+    public ds(es esVar) {
+        super(esVar, (byte) 4);
+        this.f = esVar;
+    }
 
-    int b();
+    @Override
+    public final void b(int i) {
+        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+    }
 
-    void c(int i);
-
-    void dismiss();
-
-    CharSequence e();
-
-    Drawable g();
-
-    void h(CharSequence charSequence);
-
-    void i(Drawable drawable);
-
-    void k(int i);
-
-    void l(int i);
-
-    void m(int i, int i2);
-
-    int n();
-
-    void o(ListAdapter listAdapter);
+    @Override
+    public final void d(int i) {
+        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
+    }
 }

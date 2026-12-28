@@ -1,23 +1,106 @@
 package defpackage;
-public final class nc3 extends q13 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public zp9 d;
-    public ld3 e;
-    public Object f;
-    public final oc3 h;
-    public int n;
 
-    public nc3(oc3 oc3Var, q13 q13Var) {
-        super(q13Var);
-        this.h = oc3Var;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.os.Build;
+public final class nc3 {
+    public final Context a;
+    public Boolean b;
+
+    public nc3(Context context) {
+        Context applicationContext;
+        if (context == null) {
+            applicationContext = null;
+        } else {
+            applicationContext = context.getApplicationContext();
+        }
+        this.a = applicationContext;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        return this.h.a(null, this);
+    public final m20 a(n10 n10Var, dt4 dt4Var) {
+        Boolean bool;
+        boolean booleanValue;
+        boolean z;
+        dt4Var.getClass();
+        int i = dt4Var.P;
+        n10Var.getClass();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 29 && i != -1) {
+            Boolean bool2 = this.b;
+            boolean z2 = false;
+            if (bool2 != null) {
+                booleanValue = bool2.booleanValue();
+            } else {
+                Context context = this.a;
+                if (context != null) {
+                    String parameters = k20.e(context).getParameters("offloadVariableRateSupported");
+                    if (parameters != null && parameters.equals("offloadVariableRateSupported=1")) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    bool = Boolean.valueOf(z);
+                    this.b = bool;
+                } else {
+                    bool = Boolean.FALSE;
+                    this.b = bool;
+                }
+                booleanValue = bool.booleanValue();
+            }
+            String str = dt4Var.t;
+            str.getClass();
+            int c = sm7.c(str, dt4Var.l);
+            if (c != 0 && i2 >= t7f.u(c)) {
+                int i3 = dt4Var.O;
+                if (i3 == -1) {
+                    i3 = t7f.v(dt4Var.N);
+                }
+                if (i3 == 0) {
+                    return m20.d;
+                }
+                try {
+                    AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
+                    if (i2 >= 33) {
+                        int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, n10Var.b());
+                        if ((directPlaybackSupport & 1) == 0) {
+                            return m20.d;
+                        }
+                        if ((directPlaybackSupport & 3) == 3) {
+                            z2 = true;
+                        }
+                        ?? obj = new Object();
+                        obj.a = true;
+                        obj.b = z2;
+                        obj.c = booleanValue;
+                        return obj.a();
+                    } else if (i2 >= 31) {
+                        int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, n10Var.b());
+                        if (playbackOffloadSupport == 0) {
+                            return m20.d;
+                        }
+                        ?? obj2 = new Object();
+                        if (i2 > 32 && playbackOffloadSupport == 2) {
+                            z2 = true;
+                        }
+                        obj2.a = true;
+                        obj2.b = z2;
+                        obj2.c = booleanValue;
+                        return obj2.a();
+                    } else if (!AudioManager.isOffloadedPlaybackSupported(build, n10Var.b())) {
+                        return m20.d;
+                    } else {
+                        ?? obj3 = new Object();
+                        obj3.a = true;
+                        obj3.c = booleanValue;
+                        return obj3.a();
+                    }
+                } catch (IllegalArgumentException unused) {
+                    return m20.d;
+                }
+            }
+            return m20.d;
+        }
+        return m20.d;
     }
 }

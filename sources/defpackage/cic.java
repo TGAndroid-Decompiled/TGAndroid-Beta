@@ -1,45 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class cic extends TLObject {
-    private int flags;
-    public ArrayList<bic> models;
-    public String next_offset;
+public abstract class cic extends TLObject {
+    public long channel_id;
+    public long chat_id;
+    public long user_id;
 
-    @Override
-    public final String getName() {
-        return "agent.models";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.models = Vector.deserialize(inputSerializedData, new b1c((byte) 20), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
+    public static cic a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1649296275:
+                tLObject = new TLObject();
+                break;
+            case -1566230754:
+                tLObject = new TLObject();
+                break;
+            case -1160714821:
+                tLObject = new TLObject();
+                break;
+            case -1109531342:
+                tLObject = new TLObject();
+                break;
+            case 918946202:
+                tLObject = new TLObject();
+                break;
+            case 1498486562:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(852822840);
-        int i = this.flags;
-        if (this.next_offset != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        Vector.serialize(outputSerializedData, this.models);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
+        return (cic) TLObject.TLdeserialize("Peer", tLObject, inputSerializedData, i, z);
     }
 }

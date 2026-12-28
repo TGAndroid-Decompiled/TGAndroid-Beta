@@ -1,41 +1,33 @@
 package defpackage;
+public final class tdb implements Runnable {
+    public final byte a;
+    public final wdb b;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class tdb extends Drawable {
-    public final float a;
-    public final Paint b;
-
-    public tdb(float f, int i) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = f;
-        paint.setColor(i);
+    public tdb(wdb wdbVar, byte b) {
+        this.a = b;
+        this.b = wdbVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = an.P;
-        rectF.set(getBounds());
-        Paint paint = this.b;
-        float f = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        an.Q(canvas, rectF, f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void run() {
+        byte b = this.a;
+        wdb wdbVar = this.b;
+        switch (b) {
+            case 0:
+                wdbVar.u = false;
+                wdbVar.w = true;
+                yv7.f(wdbVar.c).k(336, wdbVar, Boolean.FALSE);
+                return;
+            case 1:
+                wdbVar.z = false;
+                return;
+            case 2:
+                wdbVar.k.clear();
+                wdbVar.d(true);
+                return;
+            default:
+                yv7.f(wdbVar.c).k(336, wdbVar);
+                return;
+        }
     }
 }

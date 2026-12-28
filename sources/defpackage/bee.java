@@ -1,42 +1,32 @@
 package defpackage;
-public final class bee extends lh3 {
-    public final cee F;
+public final class bee {
+    public final int a;
+    public final int b;
 
-    public bee(cee ceeVar) {
-        this.F = ceeVar;
+    public bee(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void M() {
-        cee ceeVar = this.F;
-        if (ceeVar.h1()) {
-            ceeVar.invalidate();
+    public final int a() {
+        return this.b - this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ceeVar.O1();
-    }
-
-    @Override
-    public final void O() {
-        cee ceeVar = this.F;
-        if (ceeVar.h1()) {
-            ceeVar.invalidate();
+        if (obj == null || bee.class != obj.getClass()) {
+            return false;
         }
-        ceeVar.O1();
-    }
-
-    @Override
-    public final void P(pp9 pp9Var) {
-        cee ceeVar = this.F;
-        ceeVar.invalidate();
-        ceeVar.O1();
-    }
-
-    @Override
-    public final void Q() {
-        cee ceeVar = this.F;
-        if (ceeVar.h1()) {
-            ceeVar.invalidate();
+        bee beeVar = (bee) obj;
+        if (this.b == beeVar.b && this.a == beeVar.a) {
+            return true;
         }
-        ceeVar.O1();
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
     }
 }

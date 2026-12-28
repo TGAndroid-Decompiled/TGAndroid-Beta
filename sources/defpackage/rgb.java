@@ -1,11 +1,17 @@
 package defpackage;
-public final class rgb extends j51 {
-    public int y;
+
+import android.content.Context;
+public final class rgb extends cd6 {
+    public final tgb x0;
+
+    public rgb(tgb tgbVar, Context context, float f) {
+        super(context, f);
+        this.x0 = tgbVar;
+    }
 
     @Override
-    public final void setColor(int i) {
-        super.setColor(i);
-        this.y = i;
-        invalidate();
+    public final void invalidate() {
+        this.x0.d.invalidate();
+        super.invalidate();
     }
 }

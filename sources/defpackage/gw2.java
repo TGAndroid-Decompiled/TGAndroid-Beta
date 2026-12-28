@@ -1,40 +1,32 @@
 package defpackage;
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gw2 implements Runnable {
-    public final byte a;
-    public final ConferenceCall b;
-    public final long c;
-    public final TLObject d;
-    public final TLRPC.TL_error e;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
+public final class gw2 extends o3a {
+    public final ContactsActivity O;
 
-    public gw2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
-        this.d = tLObject;
-        this.e = tL_error;
+    public gw2(ContactsActivity contactsActivity, Context context, xo6 xo6Var, boolean z, boolean z2, boolean z3) {
+        this.O = contactsActivity;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.L = new ArrayList();
+        this.c = context;
+        this.h = xo6Var;
+        this.r = z;
+        this.s = z2;
+        this.y = 0L;
+        this.w = z3;
+        this.x = true;
+        v3a v3aVar = new v3a(true);
+        this.f = v3aVar;
+        v3aVar.a = new q19(this, (byte) 11);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.d;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
-                return;
-            case 1:
-                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
-                return;
-            default:
-                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
-                return;
+    public final void F() {
+        if (!this.H && !this.f.e() && b() == 0) {
+            this.O.c.e(false, true);
         }
     }
 }

@@ -1,19 +1,26 @@
 package defpackage;
-
-import android.view.View;
-public final class ude extends View {
-    public int a;
+public final class ude extends yde {
+    public int d;
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final int a(gee geeVar, aee aeeVar, tde tdeVar, int i, boolean z) {
+        return Math.max(0, this.a - tdeVar.a(aeeVar, i));
     }
 
-    public void setHeight(int i) {
-        if (this.a == i) {
-            return;
-        }
-        this.a = i;
-        requestLayout();
+    @Override
+    public final void b(int i, int i2) {
+        super.b(i, i2);
+        this.d = Math.max(this.d, i + i2);
+    }
+
+    @Override
+    public final void c() {
+        super.c();
+        this.d = Integer.MIN_VALUE;
+    }
+
+    @Override
+    public final int d(boolean z) {
+        return Math.max(super.d(z), this.d);
     }
 }

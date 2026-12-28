@@ -1,14 +1,15 @@
 package defpackage;
-public interface h93 {
-    long a(long j);
 
-    boolean b(i93 i93Var, long j);
+import android.net.Uri;
+import java.util.Map;
+public interface h93 extends z83 {
+    void addTransferListener(yxe yxeVar);
 
-    t06 c(long j);
+    void close();
 
-    void clear();
+    Map getResponseHeaders();
 
-    long d(long j);
+    Uri getUri();
 
-    void e(long j);
+    long open(n93 n93Var);
 }

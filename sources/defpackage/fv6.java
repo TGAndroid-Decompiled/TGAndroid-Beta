@@ -1,359 +1,127 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class fv6 implements Cloneable {
-    public boolean a;
-    public long[] b;
-    public Object[] c;
-    public int d;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.ParcelableVolumeInfo;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+public final class fv6 extends Binder implements xq5 {
+    public final WeakReference a;
 
-    public fv6(int i) {
-        if (i == 0) {
-            this.b = i46.b;
-            this.c = i46.c;
-            return;
-        }
-        int i2 = i << 3;
-        int i3 = 4;
-        while (true) {
-            if (i3 >= 32) {
-                break;
-            }
-            int i4 = (1 << i3) - 12;
-            if (i2 <= i4) {
-                i2 = i4;
-                break;
-            }
-            i3++;
-        }
-        int i5 = i2 / 8;
-        this.b = new long[i5];
-        this.c = new Object[i5];
+    public fv6(d17 d17Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(d17Var);
     }
 
-    public final void a(long j, Long l) {
-        int i = this.d;
-        if (i != 0 && j <= this.b[i - 1]) {
-            k(j, l);
-            return;
+    @Override
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            d17Var.e(2, playbackStateCompat, null);
         }
-        if (this.a) {
-            long[] jArr = this.b;
-            if (i >= jArr.length) {
-                Object[] objArr = this.c;
-                int i2 = 0;
-                for (int i3 = 0; i3 < i; i3++) {
-                    Object obj = objArr[i3];
-                    if (obj != umf.a) {
-                        if (i3 != i2) {
-                            jArr[i2] = jArr[i3];
-                            objArr[i2] = obj;
-                            objArr[i3] = null;
-                        }
-                        i2++;
-                    }
-                }
-                this.a = false;
-                this.d = i2;
-                i = i2;
-            }
-        }
-        if (i >= this.b.length) {
-            int i4 = (i + 1) << 3;
-            int i5 = 4;
-            while (true) {
-                if (i5 >= 32) {
-                    break;
-                }
-                int i6 = (1 << i5) - 12;
-                if (i4 <= i6) {
-                    i4 = i6;
-                    break;
-                }
-                i5++;
-            }
-            int i7 = i4 / 8;
-            this.b = Arrays.copyOf(this.b, i7);
-            this.c = Arrays.copyOf(this.c, i7);
-        }
-        this.b[i] = j;
-        this.c[i] = l;
-        this.d = i + 1;
     }
 
-    public final void b() {
-        int i = this.d;
-        Object[] objArr = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = null;
+    @Override
+    public final void g(int i) {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            d17Var.e(9, Integer.valueOf(i), null);
         }
-        this.d = 0;
-        this.a = false;
     }
 
-    public final fv6 clone() {
-        Object clone = super.clone();
-        clone.getClass();
-        fv6 fv6Var = (fv6) clone;
-        fv6Var.b = (long[]) this.b.clone();
-        fv6Var.c = (Object[]) this.c.clone();
-        return fv6Var;
+    @Override
+    public final void i(int i) {
+        d17 d17Var = (d17) this.a.get();
+        if (d17Var != null) {
+            d17Var.e(12, Integer.valueOf(i), null);
+        }
     }
 
-    public final boolean d(long j) {
-        if (h(j) >= 0) {
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        }
+        if (i == 1598968902) {
+            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
             return true;
         }
-        return false;
-    }
-
-    public final void e(long j) {
-        int c = i46.c(this.b, this.d, j);
-        if (c >= 0) {
-            Object[] objArr = this.c;
-            Object obj = objArr[c];
-            Object obj2 = umf.a;
-            if (obj != obj2) {
-                objArr[c] = obj2;
-                this.a = true;
-            }
-        }
-    }
-
-    public final Object f(long j) {
-        Object obj;
-        int c = i46.c(this.b, this.d, j);
-        if (c >= 0 && (obj = this.c[c]) != umf.a) {
-            return obj;
-        }
-        return null;
-    }
-
-    public final Object g(long j, Object obj) {
-        Object obj2;
-        int c = i46.c(this.b, this.d, j);
-        if (c >= 0 && (obj2 = this.c[c]) != umf.a) {
-            return obj2;
-        }
-        return obj;
-    }
-
-    public final int h(long j) {
-        if (this.a) {
-            int i = this.d;
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                Object obj = objArr[i3];
-                if (obj != umf.a) {
-                    if (i3 != i2) {
-                        jArr[i2] = jArr[i3];
-                        objArr[i2] = obj;
-                        objArr[i3] = null;
-                    }
-                    i2++;
-                }
-            }
-            this.a = false;
-            this.d = i2;
-        }
-        return i46.c(this.b, this.d, j);
-    }
-
-    public final boolean i() {
-        if (m() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final long j(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.d)) {
-            if (this.a) {
-                long[] jArr = this.b;
-                Object[] objArr = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj = objArr[i4];
-                    if (obj != umf.a) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr[i3] = obj;
-                            objArr[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-            }
-            return this.b[i];
-        }
-        oga.p(ayb.i(i, "Expected index to be within 0..size()-1, but was "));
-        return 0L;
-    }
-
-    public final void k(long j, Object obj) {
-        int c = i46.c(this.b, this.d, j);
-        if (c >= 0) {
-            this.c[c] = obj;
-            return;
-        }
-        int i = ~c;
-        int i2 = this.d;
-        Object obj2 = umf.a;
-        if (i < i2) {
-            Object[] objArr = this.c;
-            if (objArr[i] == obj2) {
-                this.b[i] = j;
-                objArr[i] = obj;
-                return;
-            }
-        }
-        if (this.a) {
-            long[] jArr = this.b;
-            if (i2 >= jArr.length) {
-                Object[] objArr2 = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj3 = objArr2[i4];
-                    if (obj3 != obj2) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr2[i3] = obj3;
-                            objArr2[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-                i = ~i46.c(this.b, i3, j);
-            }
-        }
-        int i5 = this.d;
-        if (i5 >= this.b.length) {
-            int i6 = (i5 + 1) << 3;
-            int i7 = 4;
-            while (true) {
-                if (i7 >= 32) {
+        boolean z = false;
+        switch (i) {
+            case 1:
+                String readString = parcel.readString();
+                Bundle bundle = (Bundle) nnh.a(parcel, Bundle.CREATOR);
+                d17 d17Var = (d17) this.a.get();
+                if (d17Var != null) {
+                    d17Var.e(1, readString, bundle);
                     break;
                 }
-                int i8 = (1 << i7) - 12;
-                if (i6 <= i8) {
-                    i6 = i8;
+                break;
+            case 2:
+                ua5.i();
+                return false;
+            case 3:
+                N((PlaybackStateCompat) nnh.a(parcel, PlaybackStateCompat.CREATOR));
+                break;
+            case 4:
+                MediaMetadataCompat mediaMetadataCompat = (MediaMetadataCompat) nnh.a(parcel, MediaMetadataCompat.CREATOR);
+                ua5.i();
+                return false;
+            case 5:
+                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
+                ua5.i();
+                return false;
+            case 6:
+                CharSequence charSequence = (CharSequence) nnh.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR);
+                ua5.i();
+                return false;
+            case 7:
+                Bundle bundle2 = (Bundle) nnh.a(parcel, Bundle.CREATOR);
+                ua5.i();
+                return false;
+            case 8:
+                ParcelableVolumeInfo parcelableVolumeInfo = (ParcelableVolumeInfo) nnh.a(parcel, ParcelableVolumeInfo.CREATOR);
+                ua5.i();
+                return false;
+            case 9:
+                g(parcel.readInt());
+                break;
+            case 10:
+                parcel.readInt();
+                break;
+            case 11:
+                if (parcel.readInt() != 0) {
+                    z = true;
+                }
+                d17 d17Var2 = (d17) this.a.get();
+                if (d17Var2 != null) {
+                    d17Var2.e(11, Boolean.valueOf(z), null);
                     break;
                 }
-                i7++;
-            }
-            int i9 = i6 / 8;
-            this.b = Arrays.copyOf(this.b, i9);
-            this.c = Arrays.copyOf(this.c, i9);
-        }
-        int i10 = this.d - i;
-        if (i10 != 0) {
-            long[] jArr2 = this.b;
-            int i11 = i + 1;
-            jArr2.getClass();
-            System.arraycopy(jArr2, i, jArr2, i11, i10);
-            Object[] objArr3 = this.c;
-            su.c(i11, i, this.d, objArr3, objArr3);
-        }
-        this.b[i] = j;
-        this.c[i] = obj;
-        this.d++;
-    }
-
-    public final void l(long j) {
-        int c = i46.c(this.b, this.d, j);
-        if (c >= 0) {
-            Object[] objArr = this.c;
-            Object obj = objArr[c];
-            Object obj2 = umf.a;
-            if (obj != obj2) {
-                objArr[c] = obj2;
-                this.a = true;
-            }
-        }
-    }
-
-    public final int m() {
-        if (this.a) {
-            int i = this.d;
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                Object obj = objArr[i3];
-                if (obj != umf.a) {
-                    if (i3 != i2) {
-                        jArr[i2] = jArr[i3];
-                        objArr[i2] = obj;
-                        objArr[i3] = null;
-                    }
-                    i2++;
+                break;
+            case 12:
+                i(parcel.readInt());
+                break;
+            case 13:
+                d17 d17Var3 = (d17) this.a.get();
+                if (d17Var3 != null) {
+                    d17Var3.e(13, null, null);
+                    break;
                 }
-            }
-            this.a = false;
-            this.d = i2;
+                break;
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
         }
-        return this.d;
+        return true;
     }
 
-    public final Object n(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.d)) {
-            if (this.a) {
-                long[] jArr = this.b;
-                Object[] objArr = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj = objArr[i4];
-                    if (obj != umf.a) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr[i3] = obj;
-                            objArr[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-            }
-            return this.c[i];
-        }
-        oga.p(ayb.i(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final String toString() {
-        if (m() <= 0) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(this.d * 28);
-        sb.append('{');
-        int i = this.d;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (i2 > 0) {
-                sb.append(", ");
-            }
-            sb.append(j(i2));
-            sb.append('=');
-            Object n = n(i2);
-            if (n != sb) {
-                sb.append(n);
-            } else {
-                sb.append("(this Map)");
-            }
-        }
-        sb.append('}');
-        return sb.toString();
-    }
-
-    public fv6() {
-        this(10);
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

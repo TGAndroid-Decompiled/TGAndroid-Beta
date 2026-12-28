@@ -1,20 +1,37 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class en5 implements RendererCommon.RendererEvents {
-    public final fn5 a;
+import android.os.SystemClock;
+import java.util.List;
+public final class en5 extends vi0 {
+    public int h;
 
-    public en5(fn5 fn5Var) {
-        this.a = fn5Var;
+    @Override
+    public final void b(long j, long j2, long j3, List list, bt6[] bt6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!a(this.h, elapsedRealtime)) {
+            return;
+        }
+        for (int i = this.b - 1; i >= 0; i--) {
+            if (!a(i, elapsedRealtime)) {
+                this.h = i;
+                return;
+            }
+        }
+        vce.a();
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        an.h3(new lb5(this.a, (byte) 15));
+    public final int d() {
+        return this.h;
     }
 
     @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        an.h3(new lb5(this.a, (byte) 15));
+    public final int o() {
+        return 0;
+    }
+
+    @Override
+    public final Object r() {
+        return null;
     }
 }

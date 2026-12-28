@@ -1,33 +1,79 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class je implements io0, ve {
-    public final df a;
+import android.content.Context;
+public final class je extends yhe {
+    public final byte d;
 
-    public je(df dfVar) {
-        this.a = dfVar;
+    public je(Context context, byte b) {
+        super(context);
+        this.d = b;
     }
 
     @Override
-    public final int f(krd krdVar, boolean z) {
+    public final void setEnabled(boolean z) {
         float f;
-        df dfVar = this.a;
-        cf cfVar = dfVar.j1;
-        if (cfVar != null) {
-            f = cfVar.h();
-        } else {
-            f = dfVar.R0;
+        float f2;
+        float f3;
+        float f4;
+        switch (this.d) {
+            case 0:
+                super.setEnabled(z);
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.5f;
+                }
+                setAlpha(f);
+                return;
+            case 1:
+                super.setEnabled(z);
+                if (z) {
+                    f2 = 1.0f;
+                } else {
+                    f2 = 0.5f;
+                }
+                setAlpha(f2);
+                return;
+            case 2:
+                super.setEnabled(z);
+                if (z) {
+                    f3 = 1.0f;
+                } else {
+                    f3 = 0.5f;
+                }
+                setAlpha(f3);
+                return;
+            default:
+                super.setEnabled(z);
+                if (z) {
+                    f4 = 1.0f;
+                } else {
+                    f4 = 0.5f;
+                }
+                setAlpha(f4);
+                return;
         }
-        return gr2.l(ord.q1(dfVar.E0, dfVar.V0), gr2.p(-16777216, (int) (f * 255.0f)));
     }
 
     @Override
-    public final void o(df dfVar, int i) {
-        df dfVar2 = this.a;
-        DialogInterface.OnCancelListener onCancelListener = dfVar2.N;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dfVar2);
+    public final void setTextColor(int i) {
+        switch (this.d) {
+            case 0:
+                super.setTextColor(i);
+                setBackground(aje.H0(nm.M(20.0f), i));
+                return;
+            case 1:
+                super.setTextColor(i);
+                setBackground(aje.H0(nm.M(20.0f), i));
+                return;
+            case 2:
+                super.setTextColor(i);
+                setBackground(aje.H0(nm.M(20.0f), i));
+                return;
+            default:
+                super.setTextColor(i);
+                setBackgroundDrawable(aje.H0(nm.M(20.0f), i));
+                return;
         }
-        dfVar2.dismiss();
     }
 }

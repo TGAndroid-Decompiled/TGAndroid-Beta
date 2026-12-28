@@ -1,36 +1,24 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 import org.telegram.ui.ActionBar.e;
-public final class xba extends yba {
-    public final TLRPC.Chat b;
+import org.telegram.ui.LaunchActivity;
+public final class xba extends sb9 {
+    public final yba P;
 
-    public xba(String str, TLRPC.Chat chat) {
-        super(str);
-        this.b = chat;
+    public xba(int i, x73 x73Var, yba ybaVar, Context context) {
+        super(1, i, x73Var, context, false, true);
+        this.P = ybaVar;
     }
 
     @Override
-    public final String a() {
-        return qo6.M0(2131754814, null);
-    }
-
-    @Override
-    public final String b() {
-        return this.b.title;
-    }
-
-    @Override
-    public final void c(e eVar) {
-        eVar.presentFragment(rx1.ra(-this.b.id));
-    }
-
-    @Override
-    public final void d(ImageReceiver imageReceiver) {
-        je0 je0Var = new je0((krd) null);
-        TLRPC.Chat chat = this.b;
-        je0Var.p(chat);
-        imageReceiver.T(chat, je0Var, null);
+    public final void b(long j) {
+        e R = LaunchActivity.R();
+        if (R == null) {
+            return;
+        }
+        qkb createOverlayStoryViewer = R.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, leb.a(this.P.d.r));
     }
 }

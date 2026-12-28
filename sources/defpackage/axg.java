@@ -1,12 +1,17 @@
 package defpackage;
+public final class axg implements mz7 {
+    public static final axg a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class axg {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

@@ -1,38 +1,25 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class sq5 implements i0b {
-    @Override
-    public final oo9 d() {
-        return null;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+public final class sq5 implements tq5 {
+    public IBinder a;
+
+    public final void a(int i, Bundle bundle) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            knh.a(obtain, bundle);
+            this.a.transact(3001, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 
     @Override
-    public final TLRPC.Chat e() {
-        return null;
-    }
-
-    @Override
-    public final boolean f0() {
-        return false;
-    }
-
-    @Override
-    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override
-    public final boolean v() {
-        return true;
-    }
-
-    @Override
-    public final void M() {
-    }
-
-    @Override
-    public final void c0() {
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

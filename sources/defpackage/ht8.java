@@ -1,82 +1,90 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.webkit.CookieManager;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
-public final class ht8 extends ku8 {
-    public final Rect Q;
-    public final PhotoViewer R;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Field;
+public final class ht8 extends dff {
+    public long A0;
+    public boolean B0;
+    public final gt8 C0;
+    public final lt8 D0;
 
-    public ht8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, c8 c8Var) {
+    public ht8(lt8 lt8Var, Context context) {
         super(context);
-        this.R = photoViewer;
-        this.a = mfe.w0;
-        this.w = new ArrayList();
-        this.P = new vp8(this, (byte) 14);
-        this.b = photoViewer2;
-        this.r = c8Var;
-        d24 d24Var = new d24(this, context, context, (byte) 1);
-        this.f = d24Var;
-        d24Var.getSettings().setJavaScriptEnabled(true);
-        d24Var.getSettings().setDomStorageEnabled(true);
-        d24Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        d24Var.getSettings().setMixedContentMode(0);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(d24Var, true);
-        d24Var.setWebViewClient(new pw(this, (byte) 2));
-        addView(d24Var, tzg.e(-1, -1, 51));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.c = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(17);
-        linearLayout.setVisibility(8);
-        addView(linearLayout, tzg.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 16.0f);
-        qsd.X(textView, ord.s6, null);
-        textView.setGravity(17);
-        linearLayout.addView(textView, tzg.r(-2, -2, 1));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 16.0f);
-        int i = ord.h6;
-        qsd.X(textView2, i, null);
-        textView2.setPadding(an.M(12.0f), an.M(8.0f), an.M(12.0f), an.M(8.0f));
-        int i2 = grd.a;
-        textView2.setBackground(grd.d(0, grd.b(ord.v0(null, i, false)), 12.0f));
-        textView2.setVisibility(8);
-        linearLayout.addView(textView2, tzg.t(-2, -2, 1, 0, 8, 0, 0));
-        wb wbVar = new wb((byte) 28, context, this);
-        this.h = wbVar;
-        wbVar.setBackgroundColor(-16777216);
-        wbVar.setVisibility(4);
-        addView(wbVar, tzg.c(-1.0f, -1));
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        this.n = radialProgressView;
-        radialProgressView.setVisibility(4);
-        addView(radialProgressView, tzg.e(-2, -2, 17));
-        this.Q = new Rect();
+        this.D0 = lt8Var;
+        try {
+            Field declaredField = dff.class.getDeclaredField("r");
+            declaredField.setAccessible(true);
+            gt8 gt8Var = new gt8(this, getContext());
+            this.C0 = gt8Var;
+            declaredField.set(this, gt8Var);
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
     }
 
-    public final void j(Canvas canvas, int i, int i2) {
-        Bitmap m = this.R.E4.m();
-        if (m != null) {
-            float min = Math.min(i / m.getWidth(), i2 / m.getHeight());
-            int width = (int) (m.getWidth() * min);
-            int height = (int) (m.getHeight() * min);
-            int i3 = (i2 - height) / 2;
-            int i4 = (i - width) / 2;
-            Rect rect = this.Q;
-            rect.set(i4, i3, width + i4, height + i3);
-            canvas.drawBitmap(m, (Rect) null, rect, (Paint) null);
+    public final boolean A(MotionEvent motionEvent) {
+        gt8 gt8Var;
+        if (motionEvent.getAction() == 0) {
+            this.A0 = System.currentTimeMillis();
+            return true;
         }
+        if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.A0 <= ViewConfiguration.getTapTimeout() && (gt8Var = this.C0) != null && gt8Var.isFinished()) {
+                this.B0 = true;
+                int i = (motionEvent.getX() > (getWidth() * 0.45f) ? 1 : (motionEvent.getX() == (getWidth() * 0.45f) ? 0 : -1));
+                lt8 lt8Var = this.D0;
+                int i2 = lt8Var.z1;
+                if (i > 0) {
+                    if (i2 + 1 < lt8Var.m1.size()) {
+                        x(lt8Var.z1 + 1, true);
+                    }
+                } else {
+                    int i3 = i2 - 1;
+                    if (i3 >= 0) {
+                        x(i3, true);
+                    }
+                }
+                this.B0 = false;
+                return false;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.A0 = -1L;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        try {
+            A(motionEvent);
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (Exception unused) {
+            return false;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M = nm.M(100.0f);
+        if (getChildCount() > 0) {
+            getChildAt(0).measure(i, 0);
+            M = getChildAt(0).getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.D0.E1, 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.D0.u1) {
+            boolean A = A(motionEvent);
+            if (!super.onTouchEvent(motionEvent) && !A) {
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 }

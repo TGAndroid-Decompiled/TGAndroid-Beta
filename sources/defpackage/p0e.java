@@ -1,33 +1,26 @@
 package defpackage;
-public enum p0e extends u0e {
-    public p0e() {
-        super("CdataSection", 66);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class p0e extends TLMethod {
+    public int version;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 22));
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        String c;
-        StringBuilder sb = eydVar.h;
-        String[] strArr = in1Var.h;
-        char[] cArr = in1Var.a;
-        int p = in1Var.p("]]>");
-        if (p != -1) {
-            c = in1.c(cArr, strArr, in1Var.e, p);
-            in1Var.e += p;
-        } else {
-            in1Var.b();
-            int i = in1Var.e;
-            c = in1.c(cArr, strArr, i, in1Var.c - i);
-            in1Var.e = in1Var.c;
-        }
-        sb.append(c);
-        if (!in1Var.k("]]>") && !in1Var.j()) {
-            return;
-        }
-        String sb2 = sb.toString();
-        ?? b76Var = new b76(5, (byte) 2);
-        b76Var.e = sb2;
-        eydVar.g(b76Var);
-        eydVar.c = u0e.a;
+    public final String getName() {
+        return "messages.getVoipModels";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(546169867);
+        outputSerializedData.writeInt32(this.version);
     }
 }

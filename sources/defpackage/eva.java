@@ -1,176 +1,257 @@
 package defpackage;
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public abstract class eva {
-    public static void a(int i, long j, pw0 pw0Var) {
-        TLRPC.User b2 = kq7.w1(i).b2(Long.valueOf(j));
-        TLRPC.UserFull c2 = kq7.w1(i).c2(j);
-        if (c2 == null) {
-            kq7.w1(i).k3(b2, 0, true, new f91(pw0Var, i, b2, (byte) 5));
-        } else {
-            b(i, b2, c2, pw0Var);
-        }
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public final class eva extends FrameLayout implements tie {
+    public final wie a;
+    public final vo b;
+    public final vo c;
+    public final vo d;
+    public final s01 e;
+    public int f;
+    public int h;
+    public d8f n;
+    public dva r;
+    public CharSequence s;
+    public float w;
+    public float x;
+    public ValueAnimator y;
+
+    public eva(Context context, wie wieVar) {
+        super(context);
+        this.h = Integer.MIN_VALUE;
+        this.x = -1.0f;
+        this.a = wieVar;
+        vo voVar = new vo(context, true, true, true);
+        this.b = voVar;
+        h63 h63Var = h63.h;
+        voVar.b(0.3f, 220L, h63Var);
+        voVar.setTextSize(nm.M(13.0f));
+        int i = aje.s6;
+        cke.U(voVar, i, wieVar);
+        voVar.setGravity(3);
+        voVar.setEmojiCacheType(19);
+        voVar.setEmojiColor(-1);
+        voVar.setImportantForAccessibility(2);
+        addView(voVar, nqh.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        vo voVar2 = new vo(context, false, true, true);
+        this.c = voVar2;
+        voVar2.b(0.3f, 220L, h63Var);
+        voVar2.setTextSize(nm.M(13.0f));
+        voVar2.setGravity(17);
+        cke.U(voVar2, aje.C6, wieVar);
+        voVar2.setEmojiColor(-1);
+        voVar2.setEmojiCacheType(19);
+        voVar2.setImportantForAccessibility(2);
+        addView(voVar2, nqh.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        vo voVar3 = new vo(context, true, true, true);
+        this.d = voVar3;
+        voVar3.b(0.3f, 220L, h63Var);
+        voVar3.setTextSize(nm.M(13.0f));
+        voVar3.setGravity(5);
+        voVar3.setTextColor(aje.u0(i, wieVar));
+        voVar3.setEmojiColor(-1);
+        voVar3.setEmojiCacheType(19);
+        voVar3.setImportantForAccessibility(2);
+        addView(voVar3, nqh.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        s01 s01Var = new s01(context, false, wieVar, (byte) 2);
+        this.e = s01Var;
+        s01Var.setReportChanges(true);
+        s01Var.setDelegate(new f98(this, (byte) 26));
+        addView(s01Var, nqh.d(-1, 38.0f, 55, 6.0f, 30.0f, 6.0f, 0.0f));
     }
 
-    public static void b(final int i, final TLRPC.User user, final TLRPC.UserFull userFull, final pw0 pw0Var) {
-        if (userFull.bot_can_manage_emoji_status) {
-            pw0Var.a(Boolean.FALSE, "allowed");
-            return;
+    public static int[] a(int[] iArr, int i) {
+        boolean z = false;
+        int i2 = 0;
+        for (int i3 : iArr) {
+            if (i3 <= i) {
+                i2++;
+                if (i3 == i) {
+                    z = true;
+                }
+            }
         }
-        Context X = an.X(LaunchActivity.N1);
-        if (X == null) {
-            X = a.b;
+        if (!z) {
+            i2++;
         }
-        final Context context = X;
-        TLRPC.User f = mfe.h(i).f();
-        final boolean[] zArr = new boolean[1];
-        final boolean[] zArr2 = new boolean[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
-        dva dvaVar = new dva(f);
-        int i2 = ord.F5;
-        int v0 = ord.v0(null, i2, false);
-        df dfVar = alertDialog$Builder.a;
-        dfVar.f0 = dvaVar;
-        dfVar.g0 = v0;
-        dfVar.h0 = -1;
-        alertDialog$Builder.m(i2, null);
-        alertDialog$Builder.a.X = an.X2(qo6.a0(null, null, 2131753043, zfe.r(user), zfe.r(user)));
-        alertDialog$Builder.j(qo6.M0(2131753045, null), new ve() {
-            @Override
-            public final void o(df dfVar2, int i3) {
-                int i4 = i;
-                boolean p = mfe.h(i4).p();
-                boolean[] zArr3 = zArr2;
-                boolean[] zArr4 = zArr;
-                pw0 pw0Var2 = pw0Var;
-                if (!p) {
-                    new w19(new e(null), 12, false).show();
-                    if (!zArr3[0] && !zArr4[0]) {
-                        zArr4[0] = true;
-                        pw0Var2.a(Boolean.TRUE, "cancelled");
-                        return;
+        if (i2 == iArr.length) {
+            return iArr;
+        }
+        int[] iArr2 = new int[i2];
+        int i4 = 0;
+        for (int i5 : iArr) {
+            if (i5 <= i) {
+                iArr2[i4] = i5;
+                i4++;
+            }
+        }
+        if (!z) {
+            iArr2[i4] = i;
+        }
+        return iArr2;
+    }
+
+    public final float b(int i) {
+        int i2;
+        dva dvaVar = this.r;
+        if (dvaVar.c != null) {
+            int i3 = 1;
+            while (true) {
+                dva dvaVar2 = this.r;
+                int[] iArr = dvaVar2.c;
+                if (i3 < iArr.length) {
+                    int i4 = iArr[i3 - 1];
+                    int i5 = iArr[i3];
+                    if (i >= i4 && i <= i5) {
+                        return (1.0f / (iArr.length - 1)) * ((Math.round(((i - i4) / (i5 - i4)) * dvaVar2.d) / this.r.d) + i2);
                     }
+                    i3++;
+                } else {
+                    dvaVar = dvaVar2;
+                    break;
+                }
+            }
+        }
+        return Utilities.l((i - dvaVar.b()) / (this.r.a() - this.r.b()));
+    }
+
+    public final int c(int i) {
+        if (this.r.c != null) {
+            int i2 = 1;
+            while (true) {
+                int[] iArr = this.r.c;
+                if (i2 >= iArr.length) {
+                    break;
+                }
+                int i3 = i2 - 1;
+                int i4 = iArr[i3];
+                int i5 = iArr[i2];
+                if (i >= i4 && i <= i5) {
+                    return i3;
+                }
+                i2++;
+            }
+        }
+        return i;
+    }
+
+    public final void d(int i, dva dvaVar, d8f d8fVar) {
+        this.f = i;
+        this.r = dvaVar;
+        this.n = d8fVar;
+        this.e.e(false, b(i));
+        e(i, false);
+    }
+
+    public final void e(int i, boolean z) {
+        int i2;
+        float f;
+        dva dvaVar = this.r;
+        if (dvaVar != null && dvaVar.e != null) {
+            vo voVar = this.b;
+            voVar.a();
+            vo voVar2 = this.d;
+            voVar2.a();
+            vo voVar3 = this.c;
+            voVar3.a();
+            voVar3.c((CharSequence) this.r.e.h(0, Integer.valueOf(i)), z, true);
+            voVar.c((CharSequence) this.r.e.h(-1, Integer.valueOf(this.r.b())), z, true);
+            voVar2.c((CharSequence) this.r.e.h(1, Integer.valueOf(this.r.a())), z, true);
+            if (i >= this.r.a()) {
+                i2 = aje.C6;
+            } else {
+                i2 = aje.s6;
+            }
+            voVar2.c.v(aje.u0(i2, this.a), z);
+            voVar2.invalidate();
+            if (i >= this.r.a()) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            if (Math.abs(this.x - f) >= 0.01f) {
+                ValueAnimator valueAnimator = this.y;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.y = null;
+                }
+                this.x = f;
+                if (z) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, f);
+                    this.y = ofFloat;
+                    ofFloat.addUpdateListener(new k6a(this, (byte) 15));
+                    this.y.addListener(new t7(this, f, (byte) 7));
+                    this.y.setDuration(240L);
+                    this.y.start();
                     return;
                 }
-                zArr3[0] = true;
-                TLRPC.User user2 = user;
-                eva.e(context, i4, user2.id);
-                ?? tLMethod = new TLMethod();
-                tLMethod.bot = kq7.w1(i4).u1(user2);
-                tLMethod.enabled = true;
-                ConnectionsManager.getInstance(i4).sendRequest(tLMethod, new ui8(zArr4, pw0Var2, userFull, (byte) 17));
-            }
-        });
-        alertDialog$Builder.g(qo6.M0(2131753044, null), null);
-        df dfVar2 = alertDialog$Builder.a;
-        dfVar2.show();
-        dfVar2.setOnDismissListener(new e53(zArr2, zArr, context, i, user, pw0Var));
-    }
-
-    public static void c() {
-        Context context = a.b;
-        if (context != null) {
-            for (int i = 0; i < 4; i++) {
-                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
+                ColorMatrix colorMatrix = new ColorMatrix();
+                this.w = f;
+                colorMatrix.setSaturation(f);
+                if (aje.I.o()) {
+                    nm.h(colorMatrix, (1.0f - this.w) * (-0.3f));
+                }
+                voVar2.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
             }
         }
     }
 
-    public static boolean d(Activity activity, int i, long j) {
-        if (activity == null) {
-            return false;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(75.0f), 1073741824));
+        if (Build.VERSION.SDK_INT >= 29) {
+            setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, nm.M(80.0f), getMeasuredHeight()), new Rect(getMeasuredWidth() - nm.M(80.0f), 0, getMeasuredWidth(), getMeasuredHeight())));
         }
-        return qz6.x("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
     }
 
-    public static void e(Context context, int i, long j) {
-        if (context == null) {
+    public void setLabel(CharSequence charSequence) {
+        this.s = charSequence;
+    }
+
+    public void setMinValueAllowed(int i) {
+        this.h = i;
+        if (this.f < i) {
+            this.f = i;
+        }
+        if (this.r == null) {
             return;
         }
-        SharedPreferences.Editor edit = context.getSharedPreferences("botemojistatus_" + i, 0).edit();
-        edit.putBoolean("requested_" + j, true).apply();
+        this.e.setMinProgress(b(i));
+        e(this.f, false);
+        invalidate();
     }
 
-    public static void f(final int i, final TLRPC.User user, long j, final int i2, final pw0 pw0Var) {
-        TLRPC.Document e = pn.e(i, j);
-        if (e != null) {
-            g(i, user, e, i2, new xua(pw0Var, e, (byte) 1));
-        } else {
-            pn.g(i).b(j, new mn() {
-                @Override
-                public final void a(TLRPC.Document document) {
-                    an.h3(new a21(i, user, document, i2, pw0Var));
+    @Override
+    public final void updateColors() {
+        vo voVar;
+        int i;
+        try {
+            dva dvaVar = this.r;
+            if (dvaVar != null && (voVar = this.d) != null) {
+                if (this.f >= dvaVar.a()) {
+                    i = aje.C6;
+                } else {
+                    i = aje.s6;
                 }
-            });
+                voVar.c.v(aje.u0(i, this.a), false);
+                voVar.invalidate();
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
-    public static void g(int i, TLRPC.User user, TLRPC.Document document, int i2, qhe qheVar) {
-        SpannableStringBuilder X2;
-        if (document instanceof TLRPC.TL_documentEmpty) {
-            qheVar.a("SUGGESTED_EMOJI_INVALID");
-            return;
-        }
-        Context X = an.X(LaunchActivity.N1);
-        if (X == null) {
-            X = a.b;
-        }
-        ConnectionsManager.getInstance(i).getCurrentTime();
-        TLRPC.User f = mfe.h(i).f();
-        boolean[] zArr = new boolean[1];
-        boolean[] zArr2 = new boolean[1];
-        if (i2 > 0) {
-            int i3 = i2 / 86400;
-            int i4 = i2 - (86400 * i3);
-            int i5 = i4 / 3600;
-            int round = Math.round((i4 - (i5 * 3600)) / 60.0f);
-            StringBuilder sb = new StringBuilder();
-            if (i3 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(qo6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
-            }
-            if (i5 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(qo6.G(i5, "BotEmojiStatusSetRequestForHour", new Object[0]));
-            }
-            if (round > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(qo6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
-            }
-            X2 = an.X2(qo6.a0(null, null, 2131753040, zfe.r(user), sb));
-        } else {
-            X2 = an.X2(qo6.a0(null, null, 2131753041, zfe.r(user)));
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, X);
-        dva dvaVar = new dva(f, document);
-        int i6 = ord.F5;
-        int v0 = ord.v0(null, i6, false);
-        df dfVar = alertDialog$Builder.a;
-        dfVar.f0 = dvaVar;
-        dfVar.g0 = v0;
-        dfVar.h0 = -1;
-        alertDialog$Builder.m(i6, null);
-        alertDialog$Builder.a.X = X2;
-        alertDialog$Builder.j(qo6.M0(2131753046, null), new mp0(i, zArr2, document, i2, zArr, qheVar));
-        alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-        df dfVar2 = alertDialog$Builder.a;
-        dfVar2.show();
-        dfVar2.setOnDismissListener(new xg(zArr2, zArr, qheVar, (byte) 7));
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

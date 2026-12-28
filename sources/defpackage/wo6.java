@@ -1,31 +1,20 @@
 package defpackage;
+public final class wo6 implements d46 {
+    public static final wo6 a = new Object();
+    public static final cv8 b = new cv8("kotlin.Long", bv8.e);
 
-import android.util.SparseArray;
-import j$.util.Comparator$CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-public final class wo6 {
-    public SparseArray a;
+    @Override
+    public final void b(d50 d50Var, Object obj) {
+        d50Var.e(((Number) obj).longValue());
+    }
 
-    public final void a(HashMap hashMap) {
-        if (this.a == null) {
-            this.a = new SparseArray(hashMap.size());
-            ArrayList arrayList = new ArrayList(hashMap.entrySet());
-            Collections.sort(arrayList, Comparator$CC.comparingInt(new ho((byte) 6)));
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                Map.Entry entry = (Map.Entry) obj;
-                this.a.append(((String) entry.getKey()).hashCode(), (String) entry.getValue());
-            }
-            return;
-        }
-        for (Map.Entry entry2 : hashMap.entrySet()) {
-            this.a.put(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
-        }
+    @Override
+    public final Object c(iii iiiVar) {
+        return Long.valueOf(iiiVar.f());
+    }
+
+    @Override
+    public final uga d() {
+        return b;
     }
 }

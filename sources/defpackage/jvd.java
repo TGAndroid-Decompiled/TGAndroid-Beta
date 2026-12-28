@@ -1,17 +1,26 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class jvd {
-    public int a;
-    public float b;
-    public String[] c;
-    public float d;
-    public float e;
-    public float[] f;
-    public float g;
-    public final RectF h = new RectF();
-    public Paint i;
-    public Paint j;
-    public float k;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class jvd extends TLMethod {
+    public String lang_pack;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 16));
+    }
+
+    @Override
+    public final String getName() {
+        return "langpack.getLanguages";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1120311183);
+        outputSerializedData.writeString(this.lang_pack);
+    }
 }

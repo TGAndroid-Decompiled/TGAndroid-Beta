@@ -1,8 +1,11 @@
 package defpackage;
-public interface mpe {
-    void a();
+public enum mpe extends vre {
+    public mpe() {
+        super("RawtextEndTagName", 15);
+    }
 
-    void b();
-
-    void c();
+    @Override
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        vre.b(fpeVar, xl1Var, vre.e);
+    }
 }

@@ -1,17 +1,16 @@
 package defpackage;
-public final class upg implements t68 {
-    public static final upg a = new Object();
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class upg extends mdg implements fvg {
+    public static fvg asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        throw new ClassCastException();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        if (queryLocalInterface instanceof fvg) {
+            return (fvg) queryLocalInterface;
+        }
+        return new ojg(iBinder);
     }
 }

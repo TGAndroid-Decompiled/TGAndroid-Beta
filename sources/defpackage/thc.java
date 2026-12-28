@@ -1,22 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-public abstract class thc extends TLObject {
-    public static thc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1707242387) {
-            if (i != -199313886) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.themes = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (thc) TLObject.TLdeserialize("account.Themes", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.Vector;
+public final class thc extends shc {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-9);
+        this.flags = readInt32;
+        this.part = TLObject.hasFlag(readInt32, 1);
+        this.rtl = TLObject.hasFlag(this.flags, 2);
+        this.v2 = TLObject.hasFlag(this.flags, 4);
+        this.url = inputSerializedData.readString(z);
+        this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+        this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
+        this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
     }
 }

@@ -1,159 +1,157 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.tgnet.TLRPC;
-public abstract class it0 extends LinearLayout implements j16, hs9 {
-    public final krd a;
-    public final FrameLayout b;
-    public TLRPC.TL_replyKeyboardMarkup c;
-    public ft0 d;
-    public int e;
-    public boolean f;
-    public int h;
-    public final ArrayList n;
-    public final ScrollView r;
-    public int s;
-    public final GradientDrawable w;
-    public int x;
-    public final is9 y;
+import android.animation.AnimatorSet;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.utils.twidget.z;
+public final class it0 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public it0(Context context, krd krdVar) {
-        super(context);
-        this.n = new ArrayList();
-        this.w = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, null);
-        this.y = new is9(this, d93.h, 320L);
-        this.a = krdVar;
-        setOrientation(1);
-        ScrollView scrollView = new ScrollView(context);
-        this.r = scrollView;
-        scrollView.setClipToPadding(false);
-        addView(scrollView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        scrollView.addView(frameLayout);
-        d();
+    public it0(FirebaseMessaging firebaseMessaging, long j) {
+        this.a = (byte) 1;
+        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new zy7("firebase-iid-executor"));
+        this.d = firebaseMessaging;
+        this.b = j;
+        PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
+        this.c = newWakeLock;
+        newWakeLock.setReferenceCounted(false);
     }
 
-    @Override
-    public final void b(int i) {
-        if (this.s == i) {
-            return;
+    public final boolean a() {
+        NetworkInfo networkInfo;
+        ConnectivityManager connectivityManager = (ConnectivityManager) ((FirebaseMessaging) this.d).b.getSystemService("connectivity");
+        if (connectivityManager != null) {
+            networkInfo = connectivityManager.getActiveNetworkInfo();
+        } else {
+            networkInfo = null;
         }
-        this.s = i;
-        ScrollView scrollView = this.r;
-        if (scrollView.getPaddingBottom() != i) {
-            scrollView.setPadding(0, 0, 0, i);
+        if (networkInfo != null && networkInfo.isConnected()) {
+            return true;
         }
-        invalidate();
+        return false;
     }
 
-    public final void d() {
-        an.z3(this.r, ord.u0(ord.tf, this.a));
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                ((gt0) arrayList.get(i)).a();
-                i++;
+    public final boolean b() {
+        try {
+            if (((FirebaseMessaging) this.d).a() == null) {
+                Log.e("FirebaseMessaging", "Token retrieval failed: null");
+                return false;
+            } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "Token successfully retrieved");
+                return true;
             } else {
-                invalidate();
-                return;
+                return true;
             }
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float T0 = an.T0(this.s);
-        if (T0 > 0.0f) {
-            int q1 = ord.q1(T0, ord.u0(ord.tf, this.a));
-            int i = this.x;
-            GradientDrawable gradientDrawable = this.w;
-            if (i != q1) {
-                gradientDrawable.setColors(new int[]{q1, ord.q1(0.66f, q1), gr2.p(q1, 0)});
-                this.x = q1;
-            }
-            gradientDrawable.setBounds(0, getMeasuredHeight() - this.s, getMeasuredWidth(), getMeasuredHeight());
-            gradientDrawable.draw(canvas);
-        }
-    }
-
-    @Override
-    public final void g(is9 is9Var) {
-        Iterator it = this.y.iterator();
-        while (it.hasNext()) {
-            yj6 yj6Var = (yj6) it.next();
-            float c = yj6Var.c();
-            Object obj = yj6Var.a;
-            float V1 = an.V1(0.7f, 1.0f, c);
-            ((ht0) obj).setAlpha(c);
-            ((ht0) obj).setScaleX(V1);
-            ((ht0) obj).setScaleY(V1);
-        }
-    }
-
-    public int getKeyboardHeight() {
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup = this.c;
-        if (tL_replyKeyboardMarkup == null) {
-            return 0;
-        }
-        if (this.f) {
-            return this.e;
-        }
-        int M = an.M(this.h) * tL_replyKeyboardMarkup.rows.size();
-        return de9.x(4.0f, this.c.rows.size() - 1, an.M(16.0f) + M);
-    }
-
-    public void setButtons(org.telegram.tgnet.TLRPC.TL_replyKeyboardMarkup r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.it0.setButtons(org.telegram.tgnet.TLRPC$TL_replyKeyboardMarkup):void");
-    }
-
-    public void setDelegate(ft0 ft0Var) {
-        this.d = ft0Var;
-    }
-
-    public void setPanelHeight(int i) {
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup;
-        int max;
-        this.e = i;
-        if (this.f && (tL_replyKeyboardMarkup = this.c) != null && !tL_replyKeyboardMarkup.rows.isEmpty()) {
-            if (!this.f) {
-                max = 44;
-            } else {
-                max = (int) Math.max(44.0f, (((this.e - an.M(16.0f)) - (an.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / an.p);
-            }
-            this.h = max;
-            int M = an.M(max);
-            Iterator it = this.y.iterator();
-            while (it.hasNext()) {
-                yj6 yj6Var = (yj6) it.next();
-                int childCount = ((ht0) yj6Var.a).getChildCount();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = ((ht0) yj6Var.a).getChildAt(i2);
-                    LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt.getLayoutParams();
-                    if (layoutParams.height != M) {
-                        layoutParams.height = M;
-                        childAt.setLayoutParams(layoutParams);
-                    }
+        } catch (IOException e) {
+            String message = e.getMessage();
+            if (!"SERVICE_NOT_AVAILABLE".equals(message) && !"INTERNAL_SERVER_ERROR".equals(message) && !"InternalServerError".equals(message)) {
+                if (e.getMessage() == null) {
+                    Log.w("FirebaseMessaging", "Token retrieval failed without exception message. Will retry token retrieval");
+                    return false;
                 }
+                throw e;
             }
+            Log.w("FirebaseMessaging", "Token retrieval failed: " + e.getMessage() + ". Will retry token retrieval");
+            return false;
+        } catch (SecurityException unused) {
+            Log.w("FirebaseMessaging", "Token retrieval failed with SecurityException. Will retry token retrieval");
+            return false;
         }
     }
 
     @Override
-    public final void a() {
+    public final void run() {
+        String str;
+        switch (this.a) {
+            case 0:
+                kt0 kt0Var = (kt0) this.e;
+                if (kt0Var.y == ((AnimatorSet) this.c)) {
+                    lt0 lt0Var = kt0Var.d;
+                    lyf lyfVar = lt0Var.w;
+                    if (lyfVar != null && !lyfVar.e()) {
+                        z zVar = lt0Var.w.e;
+                        if (zVar == null) {
+                            str = null;
+                        } else {
+                            str = zVar.U;
+                        }
+                        if (str == null && System.currentTimeMillis() - this.b < 250) {
+                            nm.i3(this, 16L);
+                            return;
+                        }
+                    }
+                    ((jy6) this.d).run();
+                    return;
+                }
+                return;
+            default:
+                PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
+                fha r = fha.r();
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
+                if (r.x(firebaseMessaging.b)) {
+                    wakeLock.acquire();
+                }
+                try {
+                    try {
+                        synchronized (firebaseMessaging) {
+                            firebaseMessaging.k = true;
+                        }
+                        if (!firebaseMessaging.i.e()) {
+                            firebaseMessaging.f(false);
+                            if (!fha.r().x(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else if (fha.r().u(firebaseMessaging.b) && !a()) {
+                            vob vobVar = new vob();
+                            vobVar.c = this;
+                            vobVar.a();
+                            if (!fha.r().x(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else {
+                            if (b()) {
+                                firebaseMessaging.f(false);
+                            } else {
+                                firebaseMessaging.i(this.b);
+                            }
+                            if (!fha.r().x(firebaseMessaging.b)) {
+                                return;
+                            }
+                        }
+                    } catch (IOException e) {
+                        Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
+                        firebaseMessaging.f(false);
+                        if (!fha.r().x(firebaseMessaging.b)) {
+                            return;
+                        }
+                    }
+                    wakeLock.release();
+                    return;
+                } catch (Throwable th) {
+                    if (fha.r().x(firebaseMessaging.b)) {
+                        wakeLock.release();
+                    }
+                    throw th;
+                }
+        }
     }
 
-    @Override
-    public final void c(float f) {
+    public it0(kt0 kt0Var, AnimatorSet animatorSet, long j, jy6 jy6Var) {
+        this.a = (byte) 0;
+        this.e = kt0Var;
+        this.c = animatorSet;
+        this.b = j;
+        this.d = jy6Var;
     }
 }

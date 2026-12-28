@@ -1,36 +1,16 @@
 package defpackage;
-public final class cnh extends oqh {
-    private static final cnh zzb;
-    private int zzd;
-    private String zze = "";
-    private long zzf;
-    private long zzg;
-    private dnh zzh;
-
-    static {
-        cnh cnhVar = new cnh();
-        zzb = cnhVar;
-        oqh.e(cnh.class, cnhVar);
+public abstract class cnh {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 
-    @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new nqh(zzb);
-                }
-                return new cnh();
-            }
-            return new lsh(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဉ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+    public static int b(Object obj) {
+        int hashCode;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
         }
-        return (byte) 1;
+        return a(hashCode);
     }
 }

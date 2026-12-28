@@ -1,82 +1,150 @@
 package defpackage;
-public final class w51 {
-    public static final w51 H;
-    public static final w51 I;
-    public static final w51 J;
-    public static final w51 K;
-    public static final w51 L;
-    public static final w51 M;
-    public static final w51[] N;
-    public static final w51 e;
-    public static final w51 f;
-    public static final w51 h;
-    public static final w51 n;
-    public static final w51 r;
-    public static final w51 s;
-    public static final w51 w;
-    public static final w51 x;
-    public static final w51 y;
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final v51 d;
 
-    static {
-        v51 v51Var = v51.SAVED_TO_GALLERY;
-        w51 w51Var = new w51("PHOTO", 0, "PhotoSavedHint", 2131746829, v51Var);
-        e = w51Var;
-        w51 w51Var2 = new w51("PHOTOS", 1, "PhotosSavedHint", v51Var);
-        f = w51Var2;
-        w51 w51Var3 = new w51("VIDEO", 2, "VideoSavedHint", 2131743031, v51Var);
-        h = w51Var3;
-        w51 w51Var4 = new w51("VIDEOS", 3, "VideosSavedHint", v51Var);
-        n = w51Var4;
-        w51 w51Var5 = new w51("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748473, v51Var);
-        r = w51Var5;
-        w51 w51Var6 = new w51("LIVEPHOTOS", 5, "LivePhotosSavedHint", v51Var);
-        s = w51Var6;
-        w51 w51Var7 = new w51("MEDIA", 6, "MediaSavedHint", v51Var);
-        w = w51Var7;
-        v51 v51Var2 = v51.SAVED_TO_DOWNLOADS;
-        w51 w51Var8 = new w51("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746828, v51Var2);
-        x = w51Var8;
-        w51 w51Var9 = new w51("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743030, v51Var2);
-        y = w51Var9;
-        w51 w51Var10 = new w51("GIF", 9, "GifSavedHint", 2131750350, v51.SAVED_TO_GIFS);
-        H = w51Var10;
-        w51 w51Var11 = new w51("GIF_TO_DOWNLOADS", 10, "GifSavedToDownloadsHintLinked", 2131750349, v51Var2);
-        I = w51Var11;
-        v51 v51Var3 = v51.SAVED_TO_MUSIC;
-        w51 w51Var12 = new w51("AUDIO", 11, "AudioSavedHint", 2131753862, v51Var3);
-        J = w51Var12;
-        w51 w51Var13 = new w51("AUDIOS", 12, "AudiosSavedHint", v51Var3);
-        K = w51Var13;
-        w51 w51Var14 = new w51("UNKNOWN", 13, "FileSavedHintLinked", 2131750751, v51Var2);
-        L = w51Var14;
-        w51 w51Var15 = new w51("UNKNOWNS", 14, "FilesSavedHintLinked", v51Var2);
-        M = w51Var15;
-        N = new w51[]{w51Var, w51Var2, w51Var3, w51Var4, w51Var5, w51Var6, w51Var7, w51Var8, w51Var9, w51Var10, w51Var11, w51Var12, w51Var13, w51Var14, w51Var15};
+import android.app.Activity;
+import android.content.Context;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
+public final class w51 extends v22 {
+    public final byte Q4;
+    public final Object R4;
+
+    public w51(Context context, e eVar, wie wieVar, ep1 ep1Var) {
+        super(context, eVar, false, false, true, wieVar);
+        this.Q4 = (byte) 2;
+        this.R4 = ep1Var;
     }
 
-    public w51(String str, int i, String str2, v51 v51Var) {
-        this.a = str2;
-        this.d = v51Var;
-        this.b = 0;
-        this.c = true;
+    @Override
+    public final void d() {
+        int i;
+        byte b = this.Q4;
+        Object obj = this.R4;
+        switch (b) {
+            case 0:
+                x51 x51Var = (x51) obj;
+                w51 w51Var = x51Var.P;
+                if (w51Var != null && w51Var.isShowing()) {
+                    nm.a3(x51Var.getParentActivity(), x51.l0(x51Var));
+                }
+                super.d();
+                return;
+            case 1:
+                yv1 yv1Var = (yv1) obj;
+                w51 w51Var2 = yv1Var.c2;
+                if (w51Var2 != null && (w51Var2.isShowing() || this.G1)) {
+                    Activity parentActivity = yv1Var.getParentActivity();
+                    i = ((e) yv1Var).classGuid;
+                    nm.a3(parentActivity, i);
+                }
+                super.d();
+                yv1Var.ta(false, true);
+                pu1 pu1Var = yv1Var.q1;
+                if (pu1Var != null) {
+                    WeakHashMap weakHashMap = fef.a;
+                    vdf.c(pu1Var);
+                    return;
+                }
+                return;
+            case 2:
+                super.d();
+                ep1 ep1Var = (ep1) obj;
+                if (ep1Var != null) {
+                    ep1Var.run();
+                    return;
+                }
+                return;
+            default:
+                super.d();
+                return;
+        }
     }
 
-    public static w51 valueOf(String str) {
-        return (w51) Enum.valueOf(w51.class, str);
+    @Override
+    public final void p() {
+        int i;
+        rs1 rs1Var;
+        byte b = this.Q4;
+        Object obj = this.R4;
+        switch (b) {
+            case 0:
+                x51 x51Var = (x51) obj;
+                w51 w51Var = x51Var.P;
+                if (w51Var != null) {
+                    w51Var.u(false, false);
+                }
+                w51 w51Var2 = x51Var.P;
+                if (w51Var2 != null && w51Var2.isShowing()) {
+                    nm.a3(x51Var.getParentActivity(), x51.m0(x51Var));
+                    return;
+                }
+                return;
+            case 1:
+                yv1 yv1Var = (yv1) obj;
+                boolean z = this.G1;
+                boolean Y = this.K1.Y();
+                if (!Y) {
+                    yv1Var.W3 = false;
+                    rs1 rs1Var2 = yv1Var.e0;
+                    if (rs1Var2 != null) {
+                        if (!z) {
+                            rs1Var2.W();
+                        }
+                        if (yv1Var.e0.getEditField() != null) {
+                            yv1Var.e0.getEditField().clearFocus();
+                        }
+                    }
+                }
+                if (!z) {
+                    w51 w51Var3 = yv1Var.c2;
+                    if (w51Var3 != null) {
+                        w51Var3.u(false, false);
+                    }
+                    if (Y && (rs1Var = yv1Var.e0) != null && rs1Var.getEditField() != null) {
+                        yv1Var.e0.getEditField().requestFocus();
+                    }
+                    w51 w51Var4 = yv1Var.c2;
+                    if (w51Var4 != null && w51Var4.isShowing()) {
+                        Activity parentActivity = yv1Var.getParentActivity();
+                        i = ((e) yv1Var).classGuid;
+                        nm.a3(parentActivity, i);
+                    }
+                    yv1Var.ta(false, false);
+                    pu1 pu1Var = yv1Var.q1;
+                    if (pu1Var != null) {
+                        WeakHashMap weakHashMap = fef.a;
+                        vdf.c(pu1Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 2:
+            default:
+                return;
+            case 3:
+                bf8 bf8Var = (bf8) obj;
+                w51 w51Var5 = bf8Var.m2;
+                if (w51Var5 != null) {
+                    w51Var5.u(false, false);
+                }
+                vd8 vd8Var = bf8Var.F1;
+                if (vd8Var != null && vd8Var.getEditField() != null) {
+                    bf8Var.F1.getEditField().requestFocus();
+                    return;
+                }
+                return;
+        }
     }
 
-    public static w51[] values() {
-        return (w51[]) N.clone();
+    public w51(e eVar, Activity activity, e eVar2, wie wieVar, byte b) {
+        super(activity, eVar2, false, false, true, wieVar);
+        this.Q4 = b;
+        this.R4 = eVar;
     }
 
-    public w51(String str, int i, String str2, int i2, v51 v51Var) {
-        this.a = str2;
-        this.b = i2;
-        this.d = v51Var;
-        this.c = false;
+    public w51(bf8 bf8Var, Context context, x73 x73Var) {
+        super(context, null, false, false, true, x73Var);
+        this.Q4 = (byte) 3;
+        this.R4 = bf8Var;
     }
 }

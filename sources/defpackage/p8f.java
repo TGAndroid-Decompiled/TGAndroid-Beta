@@ -1,21 +1,58 @@
 package defpackage;
-public final class p8f {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-    public final float[][] g;
-    public q8f h;
 
-    public p8f(String str, int i, int i2, int i3, int[] iArr, int[] iArr2, float[][] fArr) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
-        this.g = fArr;
+import android.graphics.RectF;
+public final class p8f {
+    public final RectF e = new RectF();
+    public final o8f a = new o8f(0.0f);
+    public final o8f b = new o8f(0.0f);
+    public final o8f c = new o8f(0.0f);
+    public final o8f d = new o8f(0.0f);
+
+    public final boolean a(float f) {
+        boolean z;
+        boolean z2;
+        boolean a = this.a.a(f);
+        if (!this.b.a(f) && !a) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!this.c.a(f) && !z) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        if (this.d.a(f) || z2) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean b(float f, float f2, float f3, float f4) {
+        if (!this.a.b(f) && !this.b.b(f2) && !this.c.b(f3) && !this.d.b(f4)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void c(boolean z) {
+        this.a.c(z);
+        this.b.c(z);
+        this.c.c(z);
+        this.d.c(z);
+    }
+
+    public final void d(float f, float f2, float f3, float f4) {
+        this.a.d(f);
+        this.b.d(f2);
+        this.c.d(f3);
+        this.d.d(f4);
+    }
+
+    public final void e(float f, float f2, float f3, float f4) {
+        this.a.c = f;
+        this.b.c = f2;
+        this.c.c = f3;
+        this.d.c = f4;
     }
 }

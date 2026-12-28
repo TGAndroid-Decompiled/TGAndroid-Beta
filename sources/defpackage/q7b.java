@@ -1,128 +1,114 @@
 package defpackage;
 
 import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.media.Spatializer;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import j$.util.Objects;
-import java.util.List;
-public final class q7b {
-    public final Spatializer a;
-    public final boolean b;
-    public final Handler c;
-    public final p7b d;
+import android.view.View;
+import java.util.ArrayList;
+public final class q7b extends lff {
+    public final Context a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final wie e;
+    public final long f;
+    public mf9 g;
+    public c65 h;
+    public final ArrayList i = new ArrayList();
 
-    public q7b(Context context, Runnable runnable, Boolean bool) {
-        AudioManager e;
-        boolean z;
-        if (context == null) {
-            e = null;
-        } else {
-            e = z20.e(context);
+    public q7b(Context context, int i, boolean z, long j, int i2, wie wieVar) {
+        this.a = context;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = wieVar;
+        this.f = j;
+        i();
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
+        mf9 mf9Var = this.g;
+        if (mf9Var != null) {
+            mf9Var.L(view);
         }
-        if (e != null && (bool == null || !bool.booleanValue())) {
-            Spatializer spatializer = e.getSpatializer();
-            this.a = spatializer;
-            if (spatializer.getImmersiveAudioLevel() != 0) {
-                z = true;
-            } else {
-                z = false;
+    }
+
+    @Override
+    public final View d(int i) {
+        p7b p7bVar = new p7b(this.a, this.c, this.f, i, this.b, this.d, this.e);
+        if (this.g != null) {
+            p7bVar.setClipChildren(false);
+            p7bVar.setClipToPadding(false);
+            t4f t4fVar = p7bVar.a;
+            t4fVar.setClipToPadding(false);
+            t4fVar.A1(nm.M(12.0f), nm.M(16.0f), false);
+            t4fVar.j3.r = false;
+            t4fVar.setCaptureSectionsDecoratorAllowed(true);
+            t4fVar.setOverScrollMode(0);
+            c65 c65Var = this.h;
+            if (c65Var != null) {
+                c65Var.b(t4fVar);
             }
-            this.b = z;
-            Looper myLooper = Looper.myLooper();
-            myLooper.getClass();
-            Handler handler = new Handler(myLooper);
-            this.c = handler;
-            p7b p7bVar = new p7b(runnable);
-            this.d = p7bVar;
-            spatializer.addOnSpatializerStateChangedListener(new z60(handler, (byte) 0), p7bVar);
+        }
+        return p7bVar;
+    }
+
+    @Override
+    public final int e() {
+        return this.i.size();
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        int h = h(i);
+        if (h != 0) {
+            if (h != 1) {
+                if (h != 2) {
+                    return "";
+                }
+                return ki6.M0(2131744371, null);
+            }
+            return ki6.M0(2131744372, null);
+        }
+        return ki6.M0(2131744373, null);
+    }
+
+    @Override
+    public final int h(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.i;
+            if (i < arrayList.size()) {
+                return ((d3f) arrayList.get(i)).A;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    public final void i() {
+        ArrayList arrayList = this.i;
+        arrayList.clear();
+        long j = this.f;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        int i2 = this.b;
+        if (i == 0) {
+            o5b v = o5b.v(i2, this.c);
+            arrayList.add(d3f.F(0));
+            if (v.K(1)) {
+                arrayList.add(d3f.F(1));
+            }
+            if (v.K(2)) {
+                arrayList.add(d3f.F(2));
+                return;
+            }
             return;
         }
-        this.a = null;
-        this.b = false;
-        this.c = null;
-        this.d = null;
-    }
-
-    public final boolean a(c20 c20Var, cx4 cx4Var) {
-        int i;
-        if (this.a == null || !this.b || !c() || !d()) {
-            return false;
+        bv0 g = bv0.g(i2);
+        arrayList.add(d3f.F(0));
+        if (!g.k(j).a[1].isEmpty()) {
+            arrayList.add(d3f.F(1));
         }
-        String str = cx4Var.t;
-        int i2 = cx4Var.N;
-        if (Objects.equals(str, "audio/eac3-joc")) {
-            if (i2 == 16) {
-                i = 12;
-            }
-            i = i2;
-        } else if (Objects.equals(str, "audio/iamf")) {
-            if (i2 == -1) {
-                i = 6;
-            }
-            i = i2;
-        } else {
-            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
-                i = 24;
-            }
-            i = i2;
-        }
-        int i3 = cx4Var.O;
-        if (i3 == -1 || i2 != i) {
-            i3 = ghe.v(i);
-        }
-        if (i3 == 0) {
-            return false;
-        }
-        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
-        int i4 = cx4Var.P;
-        if (i4 != -1) {
-            channelMask.setSampleRate(i4);
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.canBeSpatialized(c20Var.b(), channelMask.build());
-    }
-
-    public final List b() {
-        if (this.a != null && this.b && c() && d()) {
-            if (Build.VERSION.SDK_INT >= 36) {
-                Spatializer spatializer = this.a;
-                spatializer.getClass();
-                return spatializer.getSpatializedChannelMasks();
-            }
-            return t06.u(252);
-        }
-        vv4 vv4Var = t06.b;
-        return tq9.e;
-    }
-
-    public final boolean c() {
-        Spatializer spatializer = this.a;
-        if (spatializer != null && spatializer.isAvailable()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        Spatializer spatializer = this.a;
-        if (spatializer != null && spatializer.isEnabled()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void e() {
-        p7b p7bVar;
-        Handler handler;
-        Spatializer spatializer = this.a;
-        if (spatializer != null && (p7bVar = this.d) != null && (handler = this.c) != null) {
-            spatializer.removeOnSpatializerStateChangedListener(p7bVar);
-            handler.removeCallbacksAndMessages(null);
+        if (!g.k(j).a[2].isEmpty()) {
+            arrayList.add(d3f.F(2));
         }
     }
 }

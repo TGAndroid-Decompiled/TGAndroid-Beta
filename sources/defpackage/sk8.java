@@ -1,192 +1,144 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class sk8 extends Drawable {
-    public static final int j = 0;
-    public float a = an.O(10.6665f);
-    public final boolean b;
-    public Paint c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    private final Path g;
-    private final Path h;
-    public final nn i;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
+public final class sk8 extends dl8 {
+    public final byte s0;
+    public final uv7 t0;
 
-    public sk8(int i, int i2, int i3, long j2) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        d();
-        nn nnVar = new nn(an.M(14.0f), null);
-        this.i = nnVar;
-        nnVar.j(j2, false);
-    }
-
-    public static sk8 a(int i, int i2) {
-        aq7 aq7Var = null;
-        if (i2 < 7) {
-            int[] iArr = ord.l8;
-            return new sk8(ord.v0(null, iArr[i2], false), ord.v0(null, iArr[i2], false), ord.v0(null, iArr[i2], false));
-        }
-        bq7 bq7Var = kq7.w1(i).K3;
-        if (bq7Var != null) {
-            aq7Var = bq7Var.d(i2);
-        }
-        return b(aq7Var, false);
-    }
-
-    public static sk8 b(aq7 aq7Var, boolean z) {
-        int g;
-        int i;
-        if (aq7Var == null) {
-            return new sk8(0, 0, 0);
-        }
-        int f = aq7Var.f();
-        if (z && !aq7Var.o(ord.I.o())) {
-            g = aq7Var.f();
-        } else {
-            g = aq7Var.g();
-        }
-        if (z) {
-            i = aq7Var.f();
-        } else {
-            i = aq7Var.i();
-        }
-        return new sk8(f, g, i);
-    }
-
-    public static sk8 c(int i, int i2) {
-        aq7 d;
-        bq7 bq7Var = kq7.w1(i).L3;
-        if (bq7Var == null) {
-            d = null;
-        } else {
-            d = bq7Var.d(i2);
-        }
-        return b(d, true);
-    }
-
-    public final void d() {
-        this.h.rewind();
-        Path path = this.h;
-        float f = this.a;
-        path.addCircle(f, f, f, Path.Direction.CW);
-        this.g.rewind();
-        this.g.moveTo(this.a * 2.0f, 0.0f);
-        Path path2 = this.g;
-        float f2 = this.a;
-        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
-        this.g.lineTo(0.0f, this.a * 2.0f);
-        this.g.close();
+    public sk8(uv7 uv7Var, Context context, gl8 gl8Var, FrameLayout frameLayout, byte b) {
+        super(context, gl8Var, frameLayout);
+        this.s0 = b;
+        this.t0 = uv7Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
-        Paint paint = this.c;
-        if (paint != null) {
-            float f = this.a;
-            canvas.drawCircle(f, f, f, paint);
-        }
-        canvas.clipPath(this.h);
-        canvas.drawPaint(this.d);
-        canvas.drawPath(this.g, this.e);
-        if (this.b) {
-            RectF rectF = an.P;
-            rectF.set(this.a - an.M(3.66f), this.a - an.M(3.66f), this.a + an.M(3.66f), this.a + an.M(3.66f));
-            float f2 = this.a;
-            canvas.rotate(45.0f, f2, f2);
-            canvas.drawRoundRect(rectF, an.M(2.33f), an.M(2.33f), this.f);
-        }
-        canvas.restore();
-        nn nnVar = this.i;
-        if (nnVar != null) {
-            int M = an.M(14.0f) / 2;
-            nnVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
-            nnVar.draw(canvas);
+    public final boolean D() {
+        switch (this.s0) {
+            case 0:
+                return !((PhotoViewer) this.t0).s;
+            default:
+                return super.D();
         }
     }
 
-    public final void e(View view) {
-        nn nnVar = this.i;
-        if (view == null) {
-            if (nnVar != null) {
-                nnVar.b();
-                nnVar.l(null);
+    @Override
+    public final void E() {
+        switch (this.s0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.t0;
+                if (secretMediaViewer.N && getScrollY() <= 0) {
+                    nm.i3(secretMediaViewer.t1, 3000L);
+                    return;
+                }
                 return;
-            }
-            return;
+            default:
+                return;
         }
-        if (nnVar != null) {
-            nnVar.l(view);
+    }
+
+    @Override
+    public final void F() {
+        switch (this.s0) {
+            case 1:
+                nm.r(((SecretMediaViewer) this.t0).t1);
+                return;
+            default:
+                return;
         }
-        view.addOnAttachStateChangeListener(new ke(this, (byte) 13));
     }
 
-    public final void f(float f, int i) {
-        if (this.c == null) {
-            Paint paint = new Paint(1);
-            this.c = paint;
-            paint.setStyle(Paint.Style.STROKE);
+    @Override
+    public final void G() {
+        boolean z;
+        switch (this.s0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.t0;
+                if (secretMediaViewer.M0 == null) {
+                    if (getScrollY() < getMeasuredHeight() / 3.0f && secretMediaViewer.m0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    secretMediaViewer.l(z, true);
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        this.c.setStrokeWidth(f);
-        this.c.setColor(i);
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return (int) (this.a * 2.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return (int) (this.a * 2.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public sk8(int i, int i2, int i3) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        this.i = null;
-        d();
+    public final void invalidate() {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3;
+        switch (this.s0) {
+            case 0:
+                super.invalidate();
+                PhotoViewer photoViewer = (PhotoViewer) this.t0;
+                uj8[] uj8VarArr = photoViewer.a1;
+                ImageView[] imageViewArr = photoViewer.B3;
+                if (photoViewer.N) {
+                    int scrollY = getScrollY();
+                    float translationY = photoViewer.U1.getTranslationY();
+                    float f = 0.0f;
+                    if (scrollY == 0 && translationY == 0.0f) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (scrollY == 0 && translationY == 0.0f) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (!z) {
+                        int b = uj8VarArr[0].b() + uj8VarArr[0].j;
+                        if (D()) {
+                            i = nm.m;
+                        } else {
+                            i = 0;
+                        }
+                        int top = (((photoViewer.d2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + i)) - nm.M(12.0f);
+                        if (top > nm.M(32.0f) + ((int) imageViewArr[0].getY())) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (top > b) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        z2 = z3;
+                    }
+                    if (photoViewer.C3) {
+                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
+                            imageViewArr[0].setTag(2);
+                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new gx7(this, (byte) 18)).start();
+                        } else if (imageViewArr[0].getTag() == null && !z2) {
+                            imageViewArr[0].setTag(3);
+                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
+                        }
+                    }
+                    uj8 uj8Var = uj8VarArr[0];
+                    if (z) {
+                        f = 1.0f;
+                    }
+                    uj8Var.e(2, f, true);
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 }

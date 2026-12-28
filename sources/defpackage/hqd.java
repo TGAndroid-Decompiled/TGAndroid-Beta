@@ -1,57 +1,46 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class hqd extends MetricAffectingSpan {
-    public final int a;
-    public final gqd b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class hqd extends TLMethod {
+    public h2c channel;
+    public ArrayList<Integer> id = new ArrayList<>();
 
-    public hqd(gqd gqdVar, int i) {
-        this.b = gqdVar;
-        if (i > 0) {
-            this.a = i;
+    public static hqd a(int i, NativeByteBuffer nativeByteBuffer) {
+        hqd hqdVar;
+        if (-2067661490 != i) {
+            hqdVar = null;
+        } else {
+            hqdVar = new hqd();
         }
-    }
-
-    public final void a(TextPaint textPaint) {
-        gqd gqdVar = this.b;
-        if (e1g.a(gqdVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (e1g.a(gqdVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (e1g.a(gqdVar.a, 16384)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
-        }
-    }
-
-    public final boolean b() {
-        if ((this.b.a & 256) > 0) {
-            return true;
-        }
-        return false;
+        return (hqd) TLObject.TLdeserialize("channels.deleteMessages", hqdVar, (InputSerializedData) nativeByteBuffer, i, false);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return x9d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+    public final String getName() {
+        return "channels.deleteMessages";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel = h2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.id = Vector.deserializeInt(inputSerializedData, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2067661490);
+        this.channel.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

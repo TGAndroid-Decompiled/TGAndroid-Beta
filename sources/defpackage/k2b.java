@@ -1,91 +1,171 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Map;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 public final class k2b {
-    public final rta a;
-    public final nsa b;
-    public final msa c;
-    public final rvd d;
-    public final lc3 e;
-    public final k59 f;
-    public final c23 g;
-    public csa h;
-    public boolean i;
-    public boolean j;
-    public String k;
+    public final Runnable a;
+    public j2b b;
+    public j2b c;
+    public j2b d;
+    public int e;
+    public float f;
+    public final ArrayList g;
+    public final j2b h;
+    public final j2b i;
+    public final float j;
+    public final byte k;
+    public int l;
+    public final sn m;
+    public int n = -1;
 
-    public k2b(rta rtaVar, nsa nsaVar, msa msaVar, rvd rvdVar, lc3 lc3Var, k59 k59Var, c23 c23Var) {
-        rtaVar.getClass();
-        nsaVar.getClass();
-        msaVar.getClass();
-        rvdVar.getClass();
-        lc3Var.getClass();
-        k59Var.getClass();
-        c23Var.getClass();
-        this.a = rtaVar;
-        this.b = nsaVar;
-        this.c = msaVar;
-        this.d = rvdVar;
-        this.e = lc3Var;
-        this.f = k59Var;
-        this.g = c23Var;
-        this.k = "";
-        i2g.b(fng.a(c23Var), new g2b(this, null, (byte) 0));
+    public k2b(Runnable runnable, ArrayList arrayList, j2b j2bVar, j2b j2bVar2, float f, int i) {
+        this.f = 0.0f;
+        this.a = runnable;
+        this.g = arrayList;
+        this.h = j2bVar;
+        this.i = j2bVar2;
+        this.j = f;
+        this.k = i;
+        sn snVar = new sn(runnable, 300L, h63.h);
+        this.m = snVar;
+        snVar.a(true);
+        this.f = -0.5f;
+        this.e = 1;
+        this.l = i;
+        this.b = j2bVar;
+        this.c = d(false);
+        this.d = d(false);
     }
 
     public final void a() {
-        this.i = false;
-        if (this.h == null) {
-            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
-            return;
-        }
-        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
-        i2g.b(fng.a(this.g), new g2b(this, null, (byte) 1));
+        this.h.a();
+        this.i.a();
     }
 
-    public final void b() {
-        this.i = true;
-        csa csaVar = this.h;
-        if (csaVar == null) {
-            this.j = true;
-            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
-        } else if (csaVar != null) {
-            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
-            if (!d(csaVar) && !c(csaVar)) {
-                return;
+    public final boolean b(float f) {
+        if (this.c == this.i && this.f + f >= this.e + 0.5f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        if (this.c == this.i && this.f >= this.e + 0.5f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final j2b d(boolean z) {
+        ArrayList arrayList;
+        Object obj;
+        if (z) {
+            j2b j2bVar = this.i;
+            if (j2bVar.b()) {
+                int i = this.l;
+                if (i <= 0) {
+                    return j2bVar;
+                }
+                this.l = i - 1;
             }
-            i2g.b(fng.a(this.g), new ur4(this, csaVar, null, (byte) 1));
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            arrayList = this.g;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            if (i2 != this.n && ((j2b) arrayList.get(i2)).b()) {
+                arrayList2.add(Integer.valueOf(i2));
+            }
+            i2++;
+        }
+        if (arrayList2.isEmpty()) {
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                if (((j2b) arrayList.get(i3)).b()) {
+                    arrayList2.add(Integer.valueOf(i3));
+                }
+            }
+            if (arrayList2.isEmpty()) {
+                return this.h;
+            }
+        }
+        Typeface typeface = nm.a;
+        if (arrayList2.isEmpty()) {
+            obj = null;
         } else {
-            i46.f("localSessionData");
-            throw null;
+            obj = arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size()));
         }
+        int intValue = ((Integer) obj).intValue();
+        this.n = intValue;
+        return (j2b) arrayList.get(intValue);
     }
 
-    public final boolean c(csa csaVar) {
-        Map map = csaVar.c;
-        boolean z = true;
-        k59 k59Var = this.f;
-        if (map != null) {
-            k59Var.getClass();
-            i59 i59Var = (i59) map.get(k59Var.a());
-            if (i59Var != null && i59Var.a == k59Var.c && i46.a(i59Var.b, (String) k59Var.d.getValue())) {
-                z = false;
+    public final void e() {
+        this.b = this.c;
+        this.c = this.i;
+        this.d = null;
+        int i = this.e + 1;
+        this.e = i;
+        this.f = i + 0.5f;
+    }
+
+    public final float f(boolean z, float f) {
+        int i;
+        long j;
+        boolean z2;
+        float f2;
+        j2b j2bVar;
+        j2b d;
+        int i2 = this.l;
+        byte b = this.k;
+        if (i2 >= b) {
+            j = 450;
+        } else {
+            if (b == 3) {
+                i = 4500;
+            } else {
+                i = 2500;
             }
-            if (z) {
-                Log.d("FirebaseSessions", "Process " + k59Var.a() + " is stale");
-            }
-            return z;
+            j = i;
         }
-        Log.d("FirebaseSessions", "No process data for " + k59Var.a());
-        return true;
-    }
-
-    public final boolean d(defpackage.csa r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k2b.d(csa):boolean");
-    }
-
-    public final java.lang.Object e(java.lang.String r6, defpackage.h2b r7, defpackage.p13 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k2b.e(java.lang.String, h2b, p13):java.lang.Object");
+        sn snVar = this.m;
+        snVar.g = j;
+        if (i2 >= b) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        float e = snVar.e(z2);
+        if (b == 3) {
+            f2 = 0.75f;
+        } else {
+            f2 = 2.0f;
+        }
+        float V1 = (f * nm.V1(f2, 7.5f, e) * this.j) + this.f;
+        this.f = V1;
+        int i3 = (V1 > 0.0f ? 1 : (V1 == 0.0f ? 0 : -1));
+        j2b j2bVar2 = this.i;
+        if (i3 >= 0) {
+            double d2 = V1;
+            if (Math.floor(d2) + 1.0d > this.e && (j2bVar = this.c) != j2bVar2) {
+                this.b = j2bVar;
+                j2b j2bVar3 = this.d;
+                this.c = j2bVar3;
+                if (j2bVar3 == j2bVar2) {
+                    d = null;
+                } else {
+                    d = d(z);
+                }
+                this.d = d;
+                this.e = ((int) Math.floor(d2)) + 1;
+            }
+        }
+        if (this.c == j2bVar2) {
+            return Math.min(V1, this.e + 0.5f);
+        }
+        return V1;
     }
 }

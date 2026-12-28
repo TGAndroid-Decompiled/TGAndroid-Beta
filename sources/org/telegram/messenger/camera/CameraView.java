@@ -176,7 +176,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         }
     }
 
-    public class CameraGLThread extends kv3 {
+    public class CameraGLThread extends js3 {
         private static final int EGL_CONTEXT_CLIENT_VERSION = 12440;
         private static final int EGL_OPENGL_ES2_BIT = 4;
         private final int BLUR_CAMERA1;
@@ -203,19 +203,19 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         private int blurTextureHandle;
         private int blurTextureMatrixHandle;
         private int blurVertexMatrixHandle;
-        private final go camera1Appear;
+        private final sn camera1Appear;
         private boolean camera1Appeared;
         private long camera1AppearedUntil;
         private final int[] cameraId;
         private int cameraMatrixHandle;
         private final SurfaceTexture[] cameraSurface;
-        private final go crossfade;
+        private final sn crossfade;
         private int crossfadeHandle;
         private boolean crossfading;
         private final CameraSessionWrapper[] currentSession;
         private int drawBlurProgram;
         private int drawProgram;
-        private final go dualAppear;
+        private final sn dualAppear;
         private boolean dualAppeared;
         private int dualHandle;
         private EGL10 egl10;
@@ -239,7 +239,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         private boolean recording;
         private int roundRadiusHandle;
         private int scaleHandle;
-        private final go shape;
+        private final sn shape;
         private int shapeFromHandle;
         private int shapeHandle;
         private float shapeTo;
@@ -273,13 +273,13 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             this.DO_BLUR_TEXTURE = 12;
             this.cameraId = new int[]{-1, -1};
             this.verticesData = new float[]{-1.0f, -1.0f, 0.0f, 1.0f, -1.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f};
-            md1 md1Var = new md1(this, (byte) 2);
-            d93 d93Var = d93.h;
-            this.crossfade = new go(md1Var, 560L, d93Var);
-            this.camera1Appear = new go(1.0f, new md1(this, (byte) 3), 0L, 420L, d93Var);
-            this.dualAppear = new go(new md1(this, (byte) 4), 340L, d93Var);
-            this.shape = new go(new md1(this, (byte) 5), 340L, d93Var);
-            this.shapeTo = kq7.g1().getInt("dualshape", 0);
+            ec1 ec1Var = new ec1(this, (byte) 2);
+            h63 h63Var = h63.h;
+            this.crossfade = new sn(ec1Var, 560L, h63Var);
+            this.camera1Appear = new sn(1.0f, new ec1(this, (byte) 3), 0L, 420L, h63Var);
+            this.dualAppear = new sn(new ec1(this, (byte) 4), 340L, h63Var);
+            this.shape = new sn(new ec1(this, (byte) 5), 340L, h63Var);
+            this.shapeTo = gj7.g1().getInt("dualshape", 0);
             this.array = new int[1];
             this.updateTex1 = new Object();
             this.updateTex2 = new Object();
@@ -331,8 +331,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                         this.eglBlurSurface = eglCreateWindowSurface;
                         if (eglCreateWindowSurface != null && eglCreateWindowSurface != EGL10.EGL_NO_SURFACE) {
                             if (this.egl10.eglMakeCurrent(this.eglDisplay, eglCreateWindowSurface, eglCreateWindowSurface, this.eglBlurContext)) {
-                                int loadShader = CameraView.this.loadShader(35633, an.z2(null, 2131623961));
-                                int loadShader2 = CameraView.this.loadShader(35632, an.z2(null, 2131623960));
+                                int loadShader = CameraView.this.loadShader(35633, nm.z2(null, 2131623961));
+                                int loadShader2 = CameraView.this.loadShader(35632, nm.z2(null, 2131623960));
                                 if (loadShader != 0 && loadShader2 != 0) {
                                     int glCreateProgram = GLES20.glCreateProgram();
                                     this.drawBlurProgram = glCreateProgram;
@@ -357,8 +357,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                                 }
                                 return true;
                             }
-                            if (a41.a) {
-                                w50.x(this.egl10, new StringBuilder("eglMakeCurrent failed "));
+                            if (y21.a) {
+                                h50.x(this.egl10, new StringBuilder("eglMakeCurrent failed "));
                             }
                             finishBlur();
                             EGL10 egl10 = this.egl10;
@@ -367,8 +367,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                             egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.eglContext);
                             return false;
                         }
-                        if (a41.a) {
-                            w50.x(this.egl10, new StringBuilder("createWindowSurface failed "));
+                        if (y21.a) {
+                            h50.x(this.egl10, new StringBuilder("createWindowSurface failed "));
                         }
                         finishBlur();
                         return false;
@@ -377,31 +377,31 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     return false;
                 }
                 this.eglBlurContext = null;
-                if (a41.a) {
-                    w50.x(this.egl10, new StringBuilder("eglCreateContext (blur) failed "));
+                if (y21.a) {
+                    h50.x(this.egl10, new StringBuilder("eglCreateContext (blur) failed "));
                 }
             }
             return false;
         }
 
         private boolean initGL() {
-            if (a41.a) {
-                mk4.b("CameraView start init gl");
+            if (y21.a) {
+                tg4.b("CameraView start init gl");
             }
             EGL10 egl10 = (EGL10) EGLContext.getEGL();
             this.egl10 = egl10;
             EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
             this.eglDisplay = eglGetDisplay;
             if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
-                if (a41.a) {
-                    w50.x(this.egl10, new StringBuilder("eglGetDisplay failed "));
+                if (y21.a) {
+                    h50.x(this.egl10, new StringBuilder("eglGetDisplay failed "));
                 }
                 this.eglDisplay = null;
                 finish();
                 return false;
             } else if (!this.egl10.eglInitialize(eglGetDisplay, new int[2])) {
-                if (a41.a) {
-                    w50.x(this.egl10, new StringBuilder("eglInitialize failed "));
+                if (y21.a) {
+                    h50.x(this.egl10, new StringBuilder("eglInitialize failed "));
                 }
                 finish();
                 return false;
@@ -409,8 +409,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                 int[] iArr = new int[1];
                 EGLConfig[] eGLConfigArr = new EGLConfig[1];
                 if (!this.egl10.eglChooseConfig(this.eglDisplay, new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 0, 12325, 0, 12326, 0, 12344}, eGLConfigArr, 1, iArr)) {
-                    if (a41.a) {
-                        w50.x(this.egl10, new StringBuilder("eglChooseConfig failed "));
+                    if (y21.a) {
+                        h50.x(this.egl10, new StringBuilder("eglChooseConfig failed "));
                     }
                     finish();
                     return false;
@@ -429,15 +429,15 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                             this.eglSurface = eglCreateWindowSurface;
                             if (eglCreateWindowSurface != null && eglCreateWindowSurface != EGL10.EGL_NO_SURFACE) {
                                 if (!this.egl10.eglMakeCurrent(this.eglDisplay, eglCreateWindowSurface, eglCreateWindowSurface, this.eglContext)) {
-                                    if (a41.a) {
-                                        w50.x(this.egl10, new StringBuilder("eglMakeCurrent failed "));
+                                    if (y21.a) {
+                                        h50.x(this.egl10, new StringBuilder("eglMakeCurrent failed "));
                                     }
                                     finish();
                                     return false;
                                 }
                                 android.opengl.Matrix.setIdentityM(CameraView.this.mSTMatrix[0], 0);
-                                int loadShader = CameraView.this.loadShader(35633, an.z2(null, 2131623966));
-                                int loadShader2 = CameraView.this.loadShader(35632, an.z2(null, 2131623964));
+                                int loadShader = CameraView.this.loadShader(35633, nm.z2(null, 2131623966));
+                                int loadShader2 = CameraView.this.loadShader(35632, nm.z2(null, 2131623964));
                                 if (loadShader != 0 && loadShader2 != 0) {
                                     int glCreateProgram = GLES20.glCreateProgram();
                                     this.drawProgram = glCreateProgram;
@@ -447,8 +447,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                                     int[] iArr2 = new int[1];
                                     GLES20.glGetProgramiv(this.drawProgram, 35714, iArr2, 0);
                                     if (iArr2[0] == 0) {
-                                        if (a41.a) {
-                                            mk4.d("failed link shader");
+                                        if (y21.a) {
+                                            tg4.d("failed link shader");
                                         }
                                         GLES20.glDeleteProgram(this.drawProgram);
                                         this.drawProgram = 0;
@@ -479,8 +479,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                                     GLES20.glEnable(3042);
                                     GLES20.glBlendFuncSeparate(770, 771, 1, 771);
                                     android.opengl.Matrix.setIdentityM(CameraView.this.mMVPMatrix[0], 0);
-                                    if (a41.a) {
-                                        mk4.d("gl initied");
+                                    if (y21.a) {
+                                        tg4.d("gl initied");
                                     }
                                     updateScale(0);
                                     float f = (1.0f / CameraView.this.scaleX) / 2.0f;
@@ -494,7 +494,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                                     CameraView.this.textureBuffer = ByteBuffer.allocateDirect(32).order(ByteOrder.nativeOrder()).asFloatBuffer();
                                     CameraView.this.textureBuffer.put(new float[]{f3, f4, f5, f4, f3, f6, f5, f6}).position(0);
                                     this.cameraSurface[0] = new SurfaceTexture(CameraView.this.cameraTexture[0][0]);
-                                    this.cameraSurface[0].setOnFrameAvailableListener(new nd1(this, (byte) 0));
+                                    this.cameraSurface[0].setOnFrameAvailableListener(new fc1(this, (byte) 0));
                                     if (this.initDual) {
                                         GLES20.glGenTextures(1, CameraView.this.cameraTexture[1], 0);
                                         GLES20.glBindTexture(36197, CameraView.this.cameraTexture[1][0]);
@@ -503,7 +503,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                                         GLES20.glTexParameteri(36197, 10242, 33071);
                                         GLES20.glTexParameteri(36197, 10243, 33071);
                                         this.cameraSurface[1] = new SurfaceTexture(CameraView.this.cameraTexture[1][0]);
-                                        this.cameraSurface[1].setOnFrameAvailableListener(new nd1(this, (byte) 0));
+                                        this.cameraSurface[1].setOnFrameAvailableListener(new fc1(this, (byte) 0));
                                     }
                                     if (!this.initDual) {
                                         CameraView.this.createCamera(this.cameraSurface[0], 0);
@@ -532,14 +532,14 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                                     CameraView.this.lastShapeTo = this.shapeTo;
                                     return true;
                                 }
-                                if (a41.a) {
-                                    mk4.d("failed creating shader");
+                                if (y21.a) {
+                                    tg4.d("failed creating shader");
                                 }
                                 finish();
                                 return false;
                             }
-                            if (a41.a) {
-                                w50.x(this.egl10, new StringBuilder("createWindowSurface failed "));
+                            if (y21.a) {
+                                h50.x(this.egl10, new StringBuilder("createWindowSurface failed "));
                             }
                             finish();
                             return false;
@@ -548,14 +548,14 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                         return false;
                     }
                     this.eglContext = null;
-                    if (a41.a) {
-                        w50.x(this.egl10, new StringBuilder("eglCreateContext failed "));
+                    if (y21.a) {
+                        h50.x(this.egl10, new StringBuilder("eglCreateContext failed "));
                     }
                     finish();
                     return false;
                 } else {
-                    if (a41.a) {
-                        mk4.d("eglConfig not initialized");
+                    if (y21.a) {
+                        tg4.d("eglConfig not initialized");
                     }
                     finish();
                     return false;
@@ -629,7 +629,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     CameraView cameraView2 = CameraView.this;
                     cameraView2.scaleY = i2 / cameraView2.surfaceHeight;
                 }
-                mk4.b("CameraView camera scaleX = " + CameraView.this.scaleX + " scaleY = " + CameraView.this.scaleY);
+                tg4.b("CameraView camera scaleX = " + CameraView.this.scaleX + " scaleY = " + CameraView.this.scaleY);
             }
         }
 
@@ -733,8 +733,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     EGLDisplay eGLDisplay = this.eglDisplay;
                     EGLSurface eGLSurface = this.eglSurface;
                     if (!egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.eglContext)) {
-                        if (a41.a) {
-                            mk4.b("CameraView eglMakeCurrent failed " + GLUtils.getEGLErrorString(this.egl10.eglGetError()));
+                        if (y21.a) {
+                            tg4.b("CameraView eglMakeCurrent failed " + GLUtils.getEGLErrorString(this.egl10.eglGetError()));
                             return;
                         }
                         return;
@@ -759,7 +759,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                         applyDualMatrix((Matrix) message.obj);
                     }
                     this.cameraSurface[i] = new SurfaceTexture(CameraView.this.cameraTexture[i][0]);
-                    this.cameraSurface[i].setOnFrameAvailableListener(new nd1(this, (byte) 0));
+                    this.cameraSurface[i].setOnFrameAvailableListener(new fc1(this, (byte) 0));
                     if (this.ignoreCamera1Upd) {
                         this.camera1Appeared = false;
                         this.camera1AppearedUntil = System.currentTimeMillis() + 60;
@@ -795,8 +795,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                             this.cameraId[i5] = cameraSessionWrapper.getCameraId();
                         }
                         int worldAngle = this.currentSession[i5].getWorldAngle();
-                        if (a41.a) {
-                            mk4.b("CameraView set gl renderer session " + i5 + " angle=" + worldAngle);
+                        if (y21.a) {
+                            tg4.b("CameraView set gl renderer session " + i5 + " angle=" + worldAngle);
                         }
                         android.opengl.Matrix.setIdentityM(CameraView.this.mMVPMatrix[i5], 0);
                         if (worldAngle != 0) {
@@ -868,8 +868,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     EGLDisplay eGLDisplay2 = this.eglDisplay;
                     EGLSurface eGLSurface2 = this.eglSurface;
                     if (!egl102.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, this.eglContext)) {
-                        if (a41.a) {
-                            mk4.b("CameraView eglMakeCurrent failed " + GLUtils.getEGLErrorString(this.egl10.eglGetError()));
+                        if (y21.a) {
+                            tg4.b("CameraView eglMakeCurrent failed " + GLUtils.getEGLErrorString(this.egl10.eglGetError()));
                             return;
                         }
                         return;
@@ -1035,19 +1035,19 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                             return;
                         }
                     }
-                    if (a41.a) {
-                        mk4.d("stop encoder");
+                    if (y21.a) {
+                        tg4.d("stop encoder");
                     }
                     videoRecorder.handleStopRecording(message.arg1);
                     return;
                 }
                 try {
-                    if (a41.a) {
-                        mk4.d("start encoder");
+                    if (y21.a) {
+                        tg4.d("start encoder");
                     }
                     videoRecorder.prepareEncoder();
                 } catch (Exception e) {
-                    mk4.g(e, true);
+                    tg4.g(e, true);
                     videoRecorder.handleStopRecording(0);
                     Looper.myLooper().quit();
                 }
@@ -1083,7 +1083,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         this.measurementsCount = 0;
         this.lastWidth = -1;
         this.lastHeight = -1;
-        this.updateRotationMatrix = new ld1(this, (byte) 1);
+        this.updateRotationMatrix = new dc1(this, (byte) 1);
         this.takePictureProgress = 1.0f;
         this.invalidateListeners = new ArrayList<>();
         this.cameraTexture = (int[][]) Array.newInstance(Integer.TYPE, 2, 1);
@@ -1098,12 +1098,12 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         setWillNotDraw(!z2);
         ImageView imageView = new ImageView(context);
         this.blurredStubView = imageView;
-        addView(imageView, tzg.e(-1, -1, 17));
+        addView(imageView, nqh.e(-1, -1, 17));
         this.blurredStubView.setVisibility(8);
-        this.focusAreaSize = an.M(96.0f);
+        this.focusAreaSize = nm.M(96.0f);
         this.outerPaint.setColor(-1);
         this.outerPaint.setStyle(Paint.Style.STROKE);
-        this.outerPaint.setStrokeWidth(an.M(2.0f));
+        this.outerPaint.setStrokeWidth(nm.M(2.0f));
         this.innerPaint.setColor(Integer.MAX_VALUE);
     }
 
@@ -1164,7 +1164,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
     }
 
     public void createCamera(SurfaceTexture surfaceTexture, int i) {
-        an.h3(new ps7(this, i, surfaceTexture, (byte) 10));
+        nm.h3(new ll7(this, i, surfaceTexture, (byte) 10));
     }
 
     private void enableDualInternal() {
@@ -1174,7 +1174,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                 return;
             }
             this.closingDualCamera = true;
-            cameraSessionWrapper.destroy(false, null, new ld1(this, (byte) 6));
+            cameraSessionWrapper.destroy(false, null, new dc1(this, (byte) 6));
             CameraSessionWrapper cameraSessionWrapper2 = this.cameraSessionRecording;
             CameraSessionWrapper[] cameraSessionWrapperArr = this.cameraSession;
             if (cameraSessionWrapper2 == cameraSessionWrapperArr[1]) {
@@ -1189,7 +1189,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                 Objects.requireNonNull(cameraGLThread);
                 cameraGLThread.sendMessage(handler.obtainMessage(11), 0);
             }
-            this.cameraSession[0].destroy(false, null, new b31(this, handler, (byte) 16));
+            this.cameraSession[0].destroy(false, null, new z11(this, handler, (byte) 16));
             this.cameraSession[0] = null;
         } else {
             updateCameraInfoSize(1);
@@ -1205,7 +1205,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
 
     public static boolean isCameraAllowed() {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if ((sharedInstance != null && sharedInstance.hasVideoCapturer()) || ym6.Q != null) {
+        if ((sharedInstance != null && sharedInstance.hasVideoCapturer()) || sg6.Q != null) {
             return false;
         }
         return true;
@@ -1218,8 +1218,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
     public void lambda$createCamera$11(int i, SurfaceTexture surfaceTexture) {
         CameraGLThread cameraGLThread = this.cameraThread;
         if (cameraGLThread != null) {
-            if (a41.a) {
-                mk4.b("CameraView create camera session " + i);
+            if (y21.a) {
+                tg4.b("CameraView create camera session " + i);
             }
             if (this.previewSize[i] == null) {
                 updateCameraInfoSize(i);
@@ -1234,7 +1234,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             this.cameraSession[i] = CameraSessionWrapper.of(cameraSession);
             cameraGLThread.setCurrentSession(this.cameraSession[i], i);
             requestLayout();
-            CameraController.getInstance().open(cameraSession, surfaceTexture, new n27(this, i, cameraSession, cameraGLThread, (byte) 10), new ps7(this, cameraGLThread, i, (byte) 11));
+            CameraController.getInstance().open(cameraSession, surfaceTexture, new qv6(this, i, cameraSession, cameraGLThread, (byte) 10), new ll7(this, cameraGLThread, i, (byte) 11));
         }
     }
 
@@ -1246,15 +1246,15 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
 
     public void lambda$createCamera$9(int i, CameraSession cameraSession, CameraGLThread cameraGLThread) {
         if (this.cameraSession[i] != null) {
-            if (a41.a) {
-                mk4.b("CameraView camera initied " + i);
+            if (y21.a) {
+                tg4.b("CameraView camera initied " + i);
             }
             cameraSession.setInitied();
             requestLayout();
         }
         if (this.dual && i == 1 && this.initFirstCameraAfterSecond) {
             this.initFirstCameraAfterSecond = false;
-            an.h3(new b31(this, cameraGLThread, (byte) 15));
+            nm.h3(new z11(this, cameraGLThread, (byte) 15));
         }
     }
 
@@ -1334,8 +1334,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         int[] iArr = new int[1];
         GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
         if (iArr[0] == 0) {
-            if (a41.a) {
-                mk4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+            if (y21.a) {
+                tg4.d(GLES20.glGetShaderInfoLog(glCreateShader));
             }
             GLES20.glDeleteShader(glCreateShader);
             return 0;
@@ -1379,7 +1379,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             }
         }
         Object obj = this.renderNode;
-        if (obj != null && !lo0.h(obj).hasDisplayList()) {
+        if (obj != null && !pn0.h(obj).hasDisplayList()) {
             invalidate();
         }
     }
@@ -1416,7 +1416,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             if (this.info[i] == null) {
                 return;
             }
-            Point point = an.q;
+            Point point = nm.q;
             float max = Math.max(point.x, point.y) / Math.min(point.x, point.y);
             int i6 = 720;
             if (square()) {
@@ -1436,7 +1436,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     i3 = 960;
                     if (i7 < 0) {
                         size = new Size(4, 3);
-                        if (pxa.o() == 0) {
+                        if (fna.o() == 0) {
                             i6 = 1280;
                             i4 = 960;
                         } else {
@@ -1444,7 +1444,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                         }
                     } else {
                         size = new Size(16, 9);
-                        if (pxa.o() == 0) {
+                        if (fna.o() == 0) {
                             i4 = 960;
                             i3 = 720;
                         } else {
@@ -1464,8 +1464,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             }
             this.previewSize[i] = CameraController.chooseOptimalSize(this.info[i].getPreviewSizes(), i6, i3, size, this.isStory);
             this.pictureSize[i] = CameraController.chooseOptimalSize(this.info[i].getPictureSizes(), i2, i4, size, false);
-            if (a41.a) {
-                mk4.b("camera preview " + this.previewSize[0]);
+            if (y21.a) {
+                tg4.b("camera preview " + this.previewSize[0]);
             }
             requestLayout();
         }
@@ -1496,7 +1496,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             } else {
                 invalidate();
             }
-            canvas.drawColor(gr2.p(-16777216, (int) ((1.0f - this.takePictureProgress) * 150.0f)));
+            canvas.drawColor(ro2.p(-16777216, (int) ((1.0f - this.takePictureProgress) * 150.0f)));
         }
     }
 
@@ -1506,7 +1506,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         Object obj;
         Object obj2;
         if (view == this.textureView && canvas.isHardwareAccelerated() && (obj2 = this.renderNode) != null) {
-            RenderNode h = lo0.h(obj2);
+            RenderNode h = pn0.h(obj2);
             h.setPosition(0, 0, getWidth(), getHeight());
             recordingCanvas = h.beginRecording();
         } else {
@@ -1514,19 +1514,19 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         }
         boolean drawChild = super.drawChild(recordingCanvas, view, j);
         if (view == this.textureView && canvas.isHardwareAccelerated() && (obj = this.renderNode) != null) {
-            RenderNode h2 = lo0.h(obj);
+            RenderNode h2 = pn0.h(obj);
             h2.endRecording();
             canvas.drawRenderNode(h2);
             Object obj3 = this.blurRenderNode;
             if (obj3 != null) {
-                RenderNode h3 = lo0.h(obj3);
+                RenderNode h3 = pn0.h(obj3);
                 h3.setPosition(0, 0, getWidth(), getHeight());
                 h3.beginRecording().drawRenderNode(h2);
                 h3.endRecording();
             }
         }
         if (this.focusProgress != 1.0f || this.innerAlpha != 0.0f || this.outerAlpha != 0.0f) {
-            int M = an.M(30.0f);
+            int M = nm.M(30.0f);
             long currentTimeMillis = System.currentTimeMillis();
             long j2 = currentTimeMillis - this.lastDrawTime;
             if (j2 < 0 || j2 > 17) {
@@ -1537,7 +1537,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             this.innerPaint.setAlpha((int) (this.interpolator.getInterpolation(this.innerAlpha) * 127.0f));
             float interpolation = this.interpolator.getInterpolation(this.focusProgress);
             float f = M;
-            canvas.drawCircle(this.cx, this.cy, kl4.z(1.0f, interpolation, f, f), this.outerPaint);
+            canvas.drawCircle(this.cx, this.cy, rh4.z(1.0f, interpolation, f, f), this.outerPaint);
             canvas.drawCircle(this.cx, this.cy, f * interpolation, this.innerPaint);
             float f2 = this.focusProgress;
             if (f2 < 1.0f) {
@@ -1577,11 +1577,11 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             Handler handler = this.cameraThread.getHandler();
             Integer num = this.shape;
             if (num == null) {
-                num = Integer.valueOf(kq7.g1().getInt("dualshape", 0));
+                num = Integer.valueOf(gj7.g1().getInt("dualshape", 0));
                 this.shape = num;
             }
             this.shape = Integer.valueOf(num.intValue() + 1);
-            kq7.g1().edit().putInt("dualshape", this.shape.intValue()).apply();
+            gj7.g1().edit().putInt("dualshape", this.shape.intValue()).apply();
             if (handler != null) {
                 Objects.requireNonNull(this.cameraThread);
                 handler.sendMessage(handler.obtainMessage(9));
@@ -1616,7 +1616,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             RenderNode renderNode = new RenderNode("CameraViewRenderNodeBlur");
             this.blurRenderNode = renderNode;
             tileMode = Shader.TileMode.DECAL;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(an.M(32.0f), an.M(32.0f), tileMode));
+            renderNode.setRenderEffect(RenderEffect.createBlurEffect(nm.M(32.0f), nm.M(32.0f), tileMode));
         }
         return this.blurRenderNode;
     }
@@ -1644,7 +1644,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
     public int getDualShape() {
         Integer num = this.shape;
         if (num == null) {
-            num = Integer.valueOf(kq7.g1().getInt("dualshape", 0));
+            num = Integer.valueOf(gj7.g1().getInt("dualshape", 0));
             this.shape = num;
         }
         return num.intValue();
@@ -1704,7 +1704,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             return;
         }
         this.textureView.setSurfaceTextureListener(this);
-        addView(this.textureView, 0, tzg.e(-1, -1, 17));
+        addView(this.textureView, 0, nqh.e(-1, -1, 17));
         this.textureInited = true;
     }
 
@@ -1856,8 +1856,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         this.surfaceHeight = i2;
         this.surfaceWidth = i;
         if (this.cameraThread == null && surfaceTexture != null) {
-            if (a41.a) {
-                mk4.b("CameraView start create thread");
+            if (y21.a) {
+                tg4.b("CameraView start create thread");
             }
             CameraGLThread cameraGLThread = new CameraGLThread(surfaceTexture);
             this.cameraThread = cameraGLThread;
@@ -1874,7 +1874,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         CameraGLThread cameraGLThread = this.cameraThread;
         if (cameraGLThread != null) {
             cameraGLThread.shutdown(0);
-            this.cameraThread.postRunnable(new ld1(this, (byte) 4));
+            this.cameraThread.postRunnable(new dc1(this, (byte) 4));
         }
         CameraSessionWrapper cameraSessionWrapper = this.cameraSession[0];
         if (cameraSessionWrapper != null) {
@@ -1898,9 +1898,9 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
     public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
         Object obj;
         CameraSessionWrapper cameraSessionWrapper;
-        if ((!this.inited && (cameraSessionWrapper = this.cameraSession[0]) != null && cameraSessionWrapper.isInitiated()) || ((obj = this.renderNode) != null && !lo0.h(obj).hasDisplayList())) {
+        if ((!this.inited && (cameraSessionWrapper = this.cameraSession[0]) != null && cameraSessionWrapper.isInitiated()) || ((obj = this.renderNode) != null && !pn0.h(obj).hasDisplayList())) {
             if (Looper.myLooper() != Looper.getMainLooper()) {
-                an.h3(new ld1(this, (byte) 5));
+                nm.h3(new dc1(this, (byte) 5));
             } else {
                 onSurfaceTextureUpdatedInternal();
             }
@@ -1926,7 +1926,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                 Objects.requireNonNull(cameraGLThread);
                 cameraGLThread.sendMessage(handler.obtainMessage(11), 0);
             }
-            this.cameraSession[0].destroy(false, null, new ld1(this, (byte) 0));
+            this.cameraSession[0].destroy(false, null, new dc1(this, (byte) 0));
             this.cameraSession[0] = null;
         }
     }
@@ -2134,7 +2134,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             }
         });
         this.flipAnimator.setDuration(500L);
-        this.flipAnimator.setInterpolator(d93.f);
+        this.flipAnimator.setInterpolator(h63.f);
         this.flipAnimator.start();
         invalidate();
     }
@@ -2191,7 +2191,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     if (this.cameraSessionRecording == cameraSessionWrapper2) {
                         this.cameraSessionRecording = null;
                     }
-                    cameraSessionWrapper2.destroy(false, null, new ld1(this, (byte) 3));
+                    cameraSessionWrapper2.destroy(false, null, new dc1(this, (byte) 3));
                     this.cameraSession[0] = null;
                 }
                 this.isFrontface = !this.isFrontface;
@@ -2229,7 +2229,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     if (this.cameraSessionRecording == cameraSessionWrapper3) {
                         this.cameraSessionRecording = null;
                     }
-                    cameraSessionWrapper3.destroy(false, null, new ld1(this, (byte) 2));
+                    cameraSessionWrapper3.destroy(false, null, new dc1(this, (byte) 2));
                     this.cameraSession[1] = null;
                     this.previewSize[1] = null;
                     this.pictureSize[1] = null;
@@ -2348,7 +2348,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         private android.opengl.EGLDisplay eglDisplay;
         private android.opengl.EGLSurface eglSurface;
         private File fileToWrite;
-        kv3 fileWriteQueue;
+        js3 fileWriteQueue;
         private boolean firstEncode;
         private volatile EncoderHandler handler;
         private ArrayList<Bitmap> keyframeThumbs;
@@ -2439,7 +2439,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             try {
                 drainEncoder(true);
             } catch (Exception e) {
-                mk4.g(e, true);
+                tg4.g(e, true);
             }
             MediaCodec mediaCodec = this.videoEncoder;
             if (mediaCodec != null) {
@@ -2448,7 +2448,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     this.videoEncoder.release();
                     this.videoEncoder = null;
                 } catch (Exception e2) {
-                    mk4.g(e2, true);
+                    tg4.g(e2, true);
                 }
             }
             MediaCodec mediaCodec2 = this.audioEncoder;
@@ -2458,7 +2458,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     this.audioEncoder.release();
                     this.audioEncoder = null;
                 } catch (Exception e3) {
-                    mk4.g(e3, true);
+                    tg4.g(e3, true);
                 }
             }
             final CountDownLatch countDownLatch = new CountDownLatch(1);
@@ -2474,13 +2474,13 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                 e4.printStackTrace();
             }
             if (this.writingToDifferentFile && !this.fileToWrite.renameTo(this.videoFile)) {
-                mk4.d("unable to rename file, try move file");
+                tg4.d("unable to rename file, try move file");
                 try {
-                    an.E(this.fileToWrite, this.videoFile);
+                    nm.E(this.fileToWrite, this.videoFile);
                     this.fileToWrite.delete();
                 } catch (IOException e5) {
-                    mk4.g(e5, true);
-                    mk4.d("unable to move file");
+                    tg4.g(e5, true);
+                    tg4.d("unable to move file");
                 }
             }
             EGL14.eglDestroySurface(this.eglDisplay, this.eglSurface);
@@ -2502,7 +2502,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             this.eglContext = EGL14.EGL_NO_CONTEXT;
             this.eglConfig = null;
             this.handler.exit();
-            an.h3(new Runnable() {
+            nm.h3(new Runnable() {
                 @Override
                 public final void run() {
                     CameraView.VideoRecorder.this.lambda$handleStopRecording$1();
@@ -2520,7 +2520,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             try {
                 drainEncoder(false);
             } catch (Exception e) {
-                mk4.g(e, true);
+                tg4.g(e, true);
             }
             long currentTimeMillis = System.currentTimeMillis();
             if (!this.lastCameraId.equals(num)) {
@@ -2550,8 +2550,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             this.currentTimestamp += j2;
             if (this.videoFirst == -1) {
                 this.videoFirst = j / 1000;
-                if (a41.a) {
-                    g19.r(this.videoFirst, new StringBuilder("CameraView first video frame was at "));
+                if (y21.a) {
+                    vs8.r(this.videoFirst, new StringBuilder("CameraView first video frame was at "));
                 }
             }
             this.videoLast = j;
@@ -2632,14 +2632,14 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                                 GLES20.glUniform1f(this.shapeHandle, 0.0f);
                                 GLES20.glUniform1f(this.crossfadeHandle, 1.0f);
                             } else if (!z) {
-                                GLES20.glUniform1f(i6, an.M(16.0f));
+                                GLES20.glUniform1f(i6, nm.M(16.0f));
                                 GLES20.glUniform1f(this.scaleHandle, 1.0f);
                                 GLES20.glUniform1f(this.shapeFromHandle, (float) Math.floor(CameraView.this.shapeValue));
                                 GLES20.glUniform1f(this.shapeToHandle, (float) Math.ceil(CameraView.this.shapeValue));
                                 GLES20.glUniform1f(this.shapeHandle, CameraView.this.shapeValue - ((float) Math.floor(CameraView.this.shapeValue)));
                                 GLES20.glUniform1f(this.crossfadeHandle, 0.0f);
                             } else {
-                                GLES20.glUniform1f(i6, an.M(16.0f));
+                                GLES20.glUniform1f(i6, nm.M(16.0f));
                                 GLES20.glUniform1f(this.scaleHandle, 1.0f - f2);
                                 GLES20.glUniform1f(this.shapeFromHandle, (float) Math.floor(CameraView.this.shapeValue));
                                 GLES20.glUniform1f(this.shapeToHandle, (float) Math.ceil(CameraView.this.shapeValue));
@@ -2651,7 +2651,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                             GLES20.glUniform1f(i5, 1.0f);
                             int i7 = this.roundRadiusHandle;
                             if (z) {
-                                GLES20.glUniform1f(i7, an.Y1(f2, an.M(12.0f), an.M(16.0f)));
+                                GLES20.glUniform1f(i7, nm.Y1(f2, nm.M(12.0f), nm.M(16.0f)));
                                 GLES20.glUniform1f(this.scaleHandle, 1.0f);
                                 GLES20.glUniform1f(this.shapeFromHandle, CameraView.this.lastShapeTo);
                                 GLES20.glUniform1f(this.shapeToHandle, 2.0f);
@@ -2683,7 +2683,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             try {
                 this.mediaMuxer.writeSampleData(this.videoTrackIndex, byteBuffer, bufferInfo, true);
             } catch (Exception e) {
-                mk4.g(e, true);
+                tg4.g(e, true);
             }
         }
 
@@ -2691,7 +2691,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             try {
                 this.mediaMuxer.writeSampleData(this.audioTrackIndex, byteBuffer, bufferInfo, false);
             } catch (Exception e) {
-                mk4.g(e, true);
+                tg4.g(e, true);
             }
         }
 
@@ -2734,8 +2734,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                 AudioRecord audioRecord = new AudioRecord(0, 44100, 16, 2, i2);
                 this.audioRecorder = audioRecord;
                 audioRecord.startRecording();
-                if (a41.a) {
-                    mk4.b("CameraView initied audio record with channels " + this.audioRecorder.getChannelCount() + " sample rate = " + this.audioRecorder.getSampleRate() + " bufferSize = " + i2);
+                if (y21.a) {
+                    tg4.b("CameraView initied audio record with channels " + this.audioRecorder.getChannelCount() + " sample rate = " + this.audioRecorder.getSampleRate() + " bufferSize = " + i2);
                 }
                 Thread thread = new Thread(this.recorderRunnable);
                 thread.setPriority(10);
@@ -2760,7 +2760,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                 }
                 this.outputMimeType = str;
                 if (z2) {
-                    String l = pxa.l();
+                    String l = fna.l();
                     if (l != null) {
                         this.videoEncoder = MediaCodec.createByCodecName(l);
                     }
@@ -2769,7 +2769,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     this.videoEncoder = MediaCodec.createEncoderByType("video/avc");
                 }
                 if (this.outputMimeType.equals("video/hevc") && (mediaCodec = this.videoEncoder) != null && !mediaCodec.getCodecInfo().isHardwareAccelerated()) {
-                    mk4.d("hevc encoder isn't hardware accelerated");
+                    tg4.d("hevc encoder isn't hardware accelerated");
                     this.videoEncoder.release();
                     this.videoEncoder = null;
                 }
@@ -2787,8 +2787,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                 this.surface = this.videoEncoder.createInputSurface();
                 this.videoEncoder.start();
                 File file = this.videoFile;
-                ThreadLocal threadLocal = nz5.I;
-                if (!TextUtils.isEmpty(pxa.c0) && file.getAbsolutePath().startsWith(pxa.c0)) {
+                ThreadLocal threadLocal = xt5.I;
+                if (!TextUtils.isEmpty(fna.c0) && file.getAbsolutePath().startsWith(fna.c0)) {
                     z = true;
                 } else {
                     z = false;
@@ -2823,7 +2823,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                                     this.eglContext = eGLContext;
                                     this.eglConfig = eGLConfigArr[0];
                                 } else {
-                                    ar4.i("Unable to find a suitable EGLConfig");
+                                    fn4.g("Unable to find a suitable EGLConfig");
                                     return;
                                 }
                             }
@@ -2833,10 +2833,10 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                                 this.eglSurface = eglCreateWindowSurface;
                                 if (eglCreateWindowSurface != null) {
                                     if (!EGL14.eglMakeCurrent(this.eglDisplay, eglCreateWindowSurface, eglCreateWindowSurface, this.eglContext)) {
-                                        if (a41.a) {
-                                            mk4.d("eglMakeCurrent failed " + GLUtils.getEGLErrorString(EGL14.eglGetError()));
+                                        if (y21.a) {
+                                            tg4.d("eglMakeCurrent failed " + GLUtils.getEGLErrorString(EGL14.eglGetError()));
                                         }
-                                        ar4.i("eglMakeCurrent failed");
+                                        fn4.g("eglMakeCurrent failed");
                                         return;
                                     }
                                     GLES20.glBlendFunc(770, 771);
@@ -2847,11 +2847,11 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                                     float f5 = f + 0.5f;
                                     float f6 = f2 + 0.5f;
                                     float[] fArr = {f3, f4, f5, f4, f3, f6, f5, f6};
-                                    FloatBuffer m = w50.m(ByteBuffer.allocateDirect(32));
+                                    FloatBuffer m = h50.m(ByteBuffer.allocateDirect(32));
                                     this.textureBuffer = m;
                                     m.put(fArr).position(0);
-                                    int loadShader = CameraView.this.loadShader(35633, an.z2(null, 2131623966));
-                                    int loadShader2 = CameraView.this.loadShader(35632, an.z2(null, 2131623964));
+                                    int loadShader = CameraView.this.loadShader(35633, nm.z2(null, 2131623966));
+                                    int loadShader2 = CameraView.this.loadShader(35632, nm.z2(null, 2131623964));
                                     if (loadShader != 0 && loadShader2 != 0) {
                                         int glCreateProgram = GLES20.glCreateProgram();
                                         this.drawProgram = glCreateProgram;
@@ -2887,22 +2887,22 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                                     }
                                     return;
                                 }
-                                ar4.i("surface was null");
+                                fn4.g("surface was null");
                                 return;
                             }
-                            dld.b("surface already created");
+                            vce.b("surface already created");
                             return;
                         }
                         this.eglDisplay = null;
-                        ar4.i("unable to initialize EGL14");
+                        fn4.g("unable to initialize EGL14");
                         return;
                     }
-                    ar4.i("unable to get EGL14 display");
+                    fn4.g("unable to get EGL14 display");
                     return;
                 }
-                ar4.i("EGL already set up");
+                fn4.g("EGL already set up");
             } catch (Exception e) {
-                zwd.j(e);
+                wte.l(e);
             }
         }
 
@@ -2911,9 +2911,9 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         }
 
         public void finalize() {
-            kv3 kv3Var = this.fileWriteQueue;
-            if (kv3Var != null) {
-                kv3Var.recycle();
+            js3 js3Var = this.fileWriteQueue;
+            if (js3Var != null) {
+                js3Var.recycle();
                 this.fileWriteQueue = null;
             }
             try {
@@ -2943,8 +2943,8 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     int i = this.zeroTimeStamps + 1;
                     this.zeroTimeStamps = i;
                     if (i > 1) {
-                        if (a41.a) {
-                            mk4.b("CameraView fix timestamp enabled");
+                        if (y21.a) {
+                            tg4.b("CameraView fix timestamp enabled");
                         }
                     } else {
                         return;
@@ -3008,9 +3008,9 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                     } catch (InterruptedException unused) {
                     }
                 }
-                kv3 kv3Var = new kv3("VR_FileWriteQueue", true);
-                this.fileWriteQueue = kv3Var;
-                kv3Var.setPriority(10);
+                js3 js3Var = new js3("VR_FileWriteQueue", true);
+                this.fileWriteQueue = js3Var;
+                js3Var.setPriority(10);
                 this.keyframeThumbs.clear();
                 this.handler.sendMessage(this.handler.obtainMessage(0));
             }

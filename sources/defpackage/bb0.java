@@ -1,41 +1,39 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class bb0 extends u33 {
+public final class bb0 extends i13 {
     public final String a;
-    public final byte[] b;
+    public final String b;
+    public final long c;
 
-    public bb0(String str, byte[] bArr) {
+    public bb0(long j, String str, String str2) {
         this.a = str;
-        this.b = bArr;
+        this.b = str2;
+        this.c = j;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof u33) {
-                u33 u33Var = (u33) obj;
-                bb0 bb0Var = (bb0) u33Var;
-                if (this.a.equals(bb0Var.a)) {
-                    if (u33Var instanceof bb0) {
-                        bb0Var = (bb0) u33Var;
-                    }
-                    if (Arrays.equals(this.b, bb0Var.b)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof i13) {
+            bb0 bb0Var = (bb0) ((i13) obj);
+            if (this.a.equals(bb0Var.a) && this.b.equals(bb0Var.b) && this.c == bb0Var.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        long j = this.c;
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
+        StringBuilder sb = new StringBuilder("Signal{name=");
+        sb.append(this.a);
+        sb.append(", code=");
+        sb.append(this.b);
+        sb.append(", address=");
+        return ss6.r(sb, this.c, "}");
     }
 }

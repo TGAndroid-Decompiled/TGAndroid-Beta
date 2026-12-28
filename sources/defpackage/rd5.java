@@ -1,96 +1,213 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
-public final class rd5 implements Runnable {
-    public final qhe H;
-    public final vg5 I;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public final class rd5 extends qf9 {
     public final byte a;
-    public final c b;
-    public final String c;
-    public final qhe d;
-    public final TL_wallet.nftItem e;
-    public final String f;
-    public final String h;
-    public final byte[] n;
-    public final long r;
-    public final pe5 s;
-    public final vg5 w;
-    public final TLRPC.User x;
-    public final String y;
+    public final Object b;
 
-    public rd5(c cVar, String str, qhe qheVar, TL_wallet.nftItem nftitem, String str2, String str3, byte[] bArr, long j, pe5 pe5Var, vg5 vg5Var, TLRPC.User user, String str4, qhe qheVar2, vg5 vg5Var2, byte b) {
+    public rd5(Object obj, byte b) {
         this.a = b;
-        this.b = cVar;
-        this.c = str;
-        this.d = qheVar;
-        this.e = nftitem;
-        this.f = str2;
-        this.h = str3;
-        this.n = bArr;
-        this.r = j;
-        this.s = pe5Var;
-        this.w = vg5Var;
-        this.x = user;
-        this.y = str4;
-        this.H = qheVar2;
-        this.I = vg5Var2;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                c cVar = this.b;
-                String str = this.c;
-                qhe qheVar = this.d;
-                rd5 rd5Var = new rd5(cVar, str, qheVar, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y, this.H, this.I, (byte) 1);
-                if (cVar.Y() && !cVar.X()) {
-                    c.V("send " + str + ": asking passcode");
-                    e T = LaunchActivity.T();
-                    if (T == 0) {
-                        qheVar.a("PASSCODE_FAILED");
-                        return;
+                ((td5) obj).h();
+                return;
+            case 1:
+                ((o38) obj).f();
+                return;
+            case 2:
+                kf9 kf9Var = (kf9) obj;
+                kf9Var.R0(true);
+                if (kf9Var.u2) {
+                    kf9Var.u1 = -1;
+                    if (kf9Var.X1 == null) {
+                        kf9Var.I1.setEmpty();
                     }
-                    ?? obj = new Object();
-                    obj.a = true;
-                    boolean[] zArr = {false};
-                    ge5 ge5Var = new ge5(zArr, qheVar);
-                    ge5Var.Z = new en4(zArr, rd5Var, (byte) 29);
-                    T.showAsSheet(ge5Var, obj);
-                    return;
                 }
-                rd5Var.run();
+                kf9Var.invalidate();
                 return;
             default:
-                StringBuilder sb = new StringBuilder("send ");
-                final String str2 = this.c;
-                sb.append(str2);
-                sb.append(": ready, get secret phrase");
-                c.V(sb.toString());
-                final c cVar2 = this.b;
-                final qhe qheVar2 = this.d;
-                final TL_wallet.nftItem nftitem = this.e;
-                final String str3 = this.f;
-                final String str4 = this.h;
-                final byte[] bArr = this.n;
-                final long j = this.r;
-                final pe5 pe5Var = this.s;
-                final vg5 vg5Var = this.w;
-                final TLRPC.User user = this.x;
-                final String str5 = this.y;
-                final qhe qheVar3 = this.H;
-                final vg5 vg5Var2 = this.I;
-                cVar2.H(false, true, true, new jhe() {
-                    @Override
-                    public final void a(java.lang.Object r38, java.lang.Object r39) {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.td5.a(java.lang.Object, java.lang.Object):void");
-                    }
-                });
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.n(null);
+                recyclerView.y0.f = true;
+                boolean z = y21.a;
+                recyclerView.d.h("notifyDataSetChanged()");
+                recyclerView.s0(true);
+                if (!recyclerView.d.g()) {
+                    recyclerView.requestLayout();
+                    return;
+                }
                 return;
         }
+    }
+
+    @Override
+    public final void b(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ((o38) this.b).m(i + 1, i2);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void c(int i, int i2, Object obj) {
+        switch (this.a) {
+            case 3:
+                RecyclerView recyclerView = (RecyclerView) this.b;
+                recyclerView.n(null);
+                ja jaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) jaVar.d;
+                if (i2 >= 1) {
+                    boolean z = y21.a;
+                    StringBuilder p = du2.p("onItemRangeChanged(", i, ", ", i2, ", ");
+                    p.append(obj);
+                    p.append(")");
+                    jaVar.h(p.toString());
+                    arrayList.add(jaVar.i(obj, 4, i, i2));
+                    jaVar.b |= 4;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.c(i, i2, obj);
+                return;
+        }
+    }
+
+    @Override
+    public final void d(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((td5) obj).h();
+                return;
+            case 1:
+                ((o38) obj).p(i + 1, i2);
+                return;
+            case 2:
+                kf9 kf9Var = (kf9) obj;
+                kf9Var.R0(true);
+                View view = kf9Var.t1;
+                if (view != null && view.getAlpha() == 0.0f) {
+                    kf9Var.u1 = -1;
+                    kf9Var.n1();
+                    return;
+                }
+                return;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.n(null);
+                ja jaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) jaVar.d;
+                if (i2 >= 1) {
+                    boolean z = y21.a;
+                    jaVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
+                    arrayList.add(jaVar.i(null, 1, i, i2));
+                    jaVar.b = jaVar.b | 1;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void e(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((td5) obj).h();
+                return;
+            case 1:
+                ((o38) obj).m(i + 1, i2 + 2);
+                return;
+            case 2:
+            default:
+                return;
+            case 3:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.n(null);
+                ja jaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) jaVar.d;
+                if (i != i2) {
+                    boolean z = y21.a;
+                    jaVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
+                    arrayList.add(jaVar.i(null, 8, i, i2));
+                    jaVar.b = jaVar.b | 8;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void f(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((td5) obj).h();
+                return;
+            case 1:
+                ((o38) obj).q(i + 1, i2);
+                return;
+            case 2:
+                ((kf9) obj).R0(true);
+                return;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.n(null);
+                ja jaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) jaVar.d;
+                if (i2 >= 1) {
+                    boolean z = y21.a;
+                    jaVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
+                    arrayList.add(jaVar.i(null, 2, i, i2));
+                    jaVar.b = jaVar.b | 2;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    public final void g() {
+        int[] iArr = RecyclerView.U0;
+        RecyclerView recyclerView = (RecyclerView) this.b;
+        if (recyclerView.L && recyclerView.K) {
+            nf9 nf9Var = recyclerView.n;
+            WeakHashMap weakHashMap = fef.a;
+            recyclerView.postOnAnimation(nf9Var);
+            return;
+        }
+        recyclerView.requestLayout();
     }
 }

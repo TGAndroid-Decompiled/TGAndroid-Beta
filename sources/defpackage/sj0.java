@@ -1,55 +1,33 @@
 package defpackage;
+public final class sj0 {
+    public static final String b;
+    public static final String c;
+    public static final sj0 d;
+    public static final sj0 e;
+    public final boolean a;
 
-import java.nio.ByteBuffer;
-public final class sj0 extends te3 {
-    public long r;
-    public int s;
-    public byte w;
-
-    @Override
-    public final void clear() {
-        super.clear();
-        this.s = 0;
+    static {
+        e51 e51Var = fge.c;
+        b = "\u200e";
+        c = "\u200f";
+        d = new sj0(false);
+        e = new sj0(true);
     }
 
-    public final boolean e(te3 te3Var) {
-        ByteBuffer byteBuffer;
-        i4h.f(!te3Var.getFlag(1073741824));
-        i4h.f(!te3Var.hasSupplementalData());
-        i4h.f(!te3Var.isEndOfStream());
-        if (f()) {
-            if (this.s < this.w) {
-                ByteBuffer byteBuffer2 = te3Var.c;
-                if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
-                    if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
-                        return false;
-                    }
-                }
-            } else {
-                return false;
-            }
-        }
-        int i = this.s;
-        this.s = i + 1;
-        if (i == 0) {
-            this.e = te3Var.e;
-            if (te3Var.isKeyFrame()) {
-                setFlags(1);
-            }
-        }
-        ByteBuffer byteBuffer3 = te3Var.c;
-        if (byteBuffer3 != null) {
-            b(byteBuffer3.remaining());
-            this.c.put(byteBuffer3);
-        }
-        this.r = te3Var.e;
-        return true;
+    public sj0(boolean z) {
+        e51 e51Var = fge.a;
+        this.a = z;
     }
 
-    public final boolean f() {
-        if (this.s > 0) {
-            return true;
-        }
-        return false;
+    public static int a(java.lang.CharSequence r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj0.a(java.lang.CharSequence):int");
+    }
+
+    public static int b(java.lang.CharSequence r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj0.b(java.lang.CharSequence):int");
+    }
+
+    public final android.text.SpannableStringBuilder c(java.lang.CharSequence r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj0.c(java.lang.CharSequence):android.text.SpannableStringBuilder");
     }
 }

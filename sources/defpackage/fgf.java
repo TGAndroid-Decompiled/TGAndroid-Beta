@@ -1,83 +1,92 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class fgf extends jee implements ListIterator {
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public class fgf {
+    public static long g;
+    public final deb a;
     public final int b;
-    public int c;
-    public final igf d;
+    public final long c;
+    public int d;
+    public boolean e;
+    public final dwe f = new dwe(this, (byte) 27);
 
-    public fgf(igf igfVar, int i) {
-        super((byte) 2);
-        int size = igfVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = igfVar;
+    public fgf(int i, long j, deb debVar) {
+        this.b = i;
+        this.a = debVar;
+        this.c = j;
+    }
+
+    public void a(ArrayList arrayList) {
+        nic x = this.a.x(this.c);
+        if (x != null && x.stories != null) {
+            int i = 0;
+            while (i < x.stories.size()) {
+                i = ss6.g(x.stories.get(i).id, i, 1, arrayList);
+            }
+        }
+    }
+
+    public final void b(boolean z) {
+        if (this.e == z) {
             return;
         }
-        bv3.d(jch.c(i, size, "index"));
-        throw null;
+        if (z) {
+            this.e = true;
+            c();
+            return;
+        }
+        this.e = false;
+        nm.r(this.f);
+        ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
+        this.d = 0;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    public final void c() {
+        if (!this.e) {
+            return;
+        }
+        long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
+        if (currentTimeMillis > 0) {
+            dwe dweVar = this.f;
+            nm.r(dweVar);
+            nm.i3(dweVar, currentTimeMillis);
+            return;
+        }
+        if (this.d == 0) {
+            ?? tLMethod = new TLMethod();
+            tLMethod.id = new ArrayList<>();
+            a(tLMethod.id);
+            if (!tLMethod.id.isEmpty()) {
+                int i = this.b;
+                tLMethod.peer = gj7.w1(i).n1(this.c);
+                this.d = ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ata(this, tLMethod, (byte) 27));
+                return;
+            }
+        }
+        this.d = 0;
+        this.e = false;
     }
 
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public boolean d(ArrayList arrayList, whd whdVar) {
+        if (whdVar != null && whdVar.views != null) {
+            long j = this.c;
+            deb debVar = this.a;
+            nic x = debVar.x(j);
+            if (x != null && !x.stories.isEmpty()) {
+                for (int i = 0; i < whdVar.views.size(); i++) {
+                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
+                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
+                            x.stories.get(i2).views = whdVar.views.get(i);
+                        }
+                    }
+                }
+                peb pebVar = debVar.k;
+                pebVar.b.a.b(new neb(pebVar, x, (byte) 0));
+                return true;
+            }
         }
         return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ye5.p();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ye5.p();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

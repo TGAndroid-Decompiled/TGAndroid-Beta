@@ -1,69 +1,95 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import java.lang.ref.WeakReference;
-public final class zn0 extends l1g {
-    public final Paint a;
-    public final Paint b;
-    public final Matrix c;
-    public WeakReference d;
-    public BitmapShader e;
-    public final eo0 f;
+import java.util.List;
+public final class zn0 implements wb4 {
+    public final byte a;
+    public final pua b;
 
-    public zn0(eo0 eo0Var) {
-        this.f = eo0Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Matrix();
-        this.d = new WeakReference(null);
-        paint.setFilterBitmap(true);
+    public zn0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new pua(35152, 2, "image/png");
+                return;
+            default:
+                this.b = new pua(16973, 2, "image/bmp");
+                return;
+        }
     }
 
     @Override
-    public final void b(Canvas canvas, wa5 wa5Var) {
-        ab5 ab5Var = (ab5) eo0.w(wa5Var);
-        eo0 eo0Var = this.f;
-        do0 do0Var = eo0Var.V;
-        int i = eo0Var.c;
-        Bitmap bitmap = ab5Var.f;
-        Object obj = this.d.get();
-        Paint paint = this.a;
-        if (bitmap != obj) {
-            this.d = new WeakReference(bitmap);
-            if (bitmap != null && !bitmap.isRecycled()) {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                this.e = bitmapShader;
-                paint.setShader(bitmapShader);
-            } else {
-                this.e = null;
-                paint.setShader(null);
-            }
+    public final wb4 a() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final int b(xb4 xb4Var, o31 o31Var) {
+        byte b = this.a;
+        pua puaVar = this.b;
+        switch (b) {
+            case 0:
+                return puaVar.b(xb4Var, o31Var);
+            default:
+                return puaVar.b(xb4Var, o31Var);
         }
-        if (Color.alpha(eo0Var.x) > 0) {
-            eo0Var.h0.c(canvas, 0);
+    }
+
+    @Override
+    public final boolean c(xb4 xb4Var) {
+        byte b = this.a;
+        pua puaVar = this.b;
+        switch (b) {
+            case 0:
+                return puaVar.c(xb4Var);
+            default:
+                return puaVar.c(xb4Var);
         }
-        if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
-            Matrix a = ab5Var.a();
-            Matrix matrix = this.c;
-            matrix.set(a);
-            matrix.postTranslate(-eo0Var.d, -eo0Var.e);
-            this.e.setLocalMatrix(matrix);
-            paint.setAlpha(i);
-            do0Var.c(canvas, paint);
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        byte b = this.a;
+        pua puaVar = this.b;
+        switch (b) {
+            case 0:
+                puaVar.d(j, j2);
+                return;
+            default:
+                puaVar.d(j, j2);
+                return;
         }
-        int q1 = ord.q1(i / 255.0f, eo0Var.y);
-        if (Color.alpha(q1) > 0) {
-            Paint paint2 = this.b;
-            paint2.setColor(q1);
-            do0Var.c(canvas, paint2);
+    }
+
+    @Override
+    public final List e() {
+        byte b = this.a;
+        xr4 xr4Var = dv5.b;
+        return oh9.e;
+    }
+
+    @Override
+    public final void f(yb4 yb4Var) {
+        byte b = this.a;
+        pua puaVar = this.b;
+        switch (b) {
+            case 0:
+                puaVar.f(yb4Var);
+                return;
+            default:
+                puaVar.f(yb4Var);
+                return;
         }
+    }
+
+    @Override
+    public final void release() {
+        byte b = this.a;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
     }
 }

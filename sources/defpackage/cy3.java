@@ -1,55 +1,55 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-public final class cy3 {
-    public final int a;
-    public final xc7 b;
-    public final CopyOnWriteArrayList c;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.c0;
+public final class cy3 implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public cy3(CopyOnWriteArrayList copyOnWriteArrayList, int i, xc7 xc7Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = xc7Var;
+    public cy3(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    public final void a(vqh vqhVar) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            by3 by3Var = (by3) it.next();
-            ghe.c0(by3Var.a, new p33(this, by3Var.b, vqhVar, (byte) 14));
-        }
-    }
-
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            by3 by3Var = (by3) it.next();
-            ghe.c0(by3Var.a, new ay3(this, by3Var.b, (byte) 1));
-        }
-    }
-
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            by3 by3Var = (by3) it.next();
-            ghe.c0(by3Var.a, new ck4(this, by3Var.b, i, (byte) 2));
-        }
-    }
-
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            by3 by3Var = (by3) it.next();
-            ghe.c0(by3Var.a, new p33(this, by3Var.b, exc, (byte) 13));
-        }
-    }
-
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            by3 by3Var = (by3) it.next();
-            ghe.c0(by3Var.a, new ay3(this, by3Var.b, (byte) 0));
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                hy3 hy3Var = (hy3) ((dy3) obj).c;
+                if (i == 0) {
+                    hy3Var.e.remove(i2 - hy3Var.n);
+                    hy3Var.m0();
+                    gy3 gy3Var = hy3Var.f;
+                    if (gy3Var != null) {
+                        gy3Var.a();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                ((NotificationsSettingsActivity) obj).K0(i2, i);
+                return;
+            default:
+                ThemeActivity themeActivity = (ThemeActivity) obj;
+                themeActivity.getClass();
+                SharedPreferences.Editor edit = gj7.g1().edit();
+                edit.putInt("sortContactsBy", i);
+                edit.commit();
+                c0 c0Var = themeActivity.a;
+                if (c0Var != null) {
+                    c0Var.g(i2);
+                    return;
+                }
+                return;
         }
     }
 }

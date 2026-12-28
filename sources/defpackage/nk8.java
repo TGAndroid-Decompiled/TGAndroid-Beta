@@ -1,65 +1,98 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.SurfaceView;
+import android.view.TextureView;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class nk8 extends pja {
-    public final qk8 i2;
-    public final gja[] j2;
-    public final rk8 k2;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class nk8 extends ry {
+    public final byte h;
+    public final Object n;
 
-    public nk8(rk8 rk8Var, e eVar, Context context, Integer num, int i, krd krdVar, int i2, int i3, qk8 qk8Var, gja[] gjaVarArr) {
-        super(eVar, context, true, num, i, true, krdVar, i2, i3);
-        this.k2 = rk8Var;
-        this.i2 = qk8Var;
-        this.j2 = gjaVarArr;
+    public nk8(byte b, Context context, Object obj) {
+        super(context);
+        this.h = b;
+        this.n = obj;
     }
 
     @Override
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
+    public final void draw(Canvas canvas) {
+        switch (this.h) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                super.draw(canvas);
+                return;
+            default:
+                super.draw(canvas);
+                return;
+        }
     }
 
     @Override
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        long longValue;
-        rk8 rk8Var = this.k2;
-        if (tL_starGiftUnique != null) {
-            if (!rk8Var.q0) {
-                TLRPC.PeerColor peerColor = tL_starGiftUnique.peer_color;
-                if (peerColor instanceof TLRPC.TL_peerColorCollectible) {
-                    rk8Var.s = (TLRPC.TL_peerColorCollectible) peerColor;
-                    rk8Var.r = null;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.h) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) this.n;
+                if (view == photoViewer.H3 && photoViewer.j4) {
+                    return true;
+                }
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        byte b = this.h;
+        Object obj = this.n;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                ImageView imageView = photoViewer.A3;
+                if (imageView != null) {
+                    ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
+                    layoutParams.width = getMeasuredWidth();
+                    layoutParams.height = getMeasuredHeight();
+                }
+                TextureView textureView = photoViewer.F2;
+                if (textureView instanceof z9f) {
+                    textureView.setPivotX(textureView.getMeasuredWidth() / 2);
+                    photoViewer.I2.setPivotX(photoViewer.F2.getMeasuredWidth() / 2);
                 } else {
+                    if (textureView != null) {
+                        textureView.setPivotX(0.0f);
+                    }
+                    SurfaceView surfaceView = photoViewer.G2;
+                    if (surfaceView != null) {
+                        surfaceView.setPivotX(0.0f);
+                    }
+                    photoViewer.I2.setPivotX(0.0f);
+                }
+                photoViewer.t();
+                return;
+            default:
+                super.onMeasure(i, i2);
+                awf awfVar = (awf) obj;
+                if (awfVar.f != null) {
+                    ViewGroup.LayoutParams layoutParams2 = awfVar.d.getLayoutParams();
+                    layoutParams2.width = getMeasuredWidth();
+                    layoutParams2.height = getMeasuredHeight();
+                    ImageView imageView2 = awfVar.e;
+                    if (imageView2 != null) {
+                        ViewGroup.LayoutParams layoutParams3 = imageView2.getLayoutParams();
+                        layoutParams3.width = getMeasuredWidth();
+                        layoutParams3.height = getMeasuredHeight();
+                        return;
+                    }
                     return;
                 }
-            } else {
-                rk8Var.s = null;
-                rk8Var.r = kq7.q0(tL_starGiftUnique);
-            }
-            rk8Var.M = null;
-            rk8Var.h = -1;
-        } else {
-            if (l == null) {
-                longValue = 0;
-            } else {
-                longValue = l.longValue();
-            }
-            rk8Var.n = longValue;
-            rk8Var.r = null;
-            rk8Var.s = null;
-            rk8Var.M = null;
-        }
-        this.i2.b(true);
-        rk8Var.j(true);
-        rk8Var.i();
-        rk8Var.f(true);
-        gja gjaVar = this.j2[0];
-        if (gjaVar != null) {
-            rk8Var.s0 = null;
-            gjaVar.dismiss();
+                return;
         }
     }
 }

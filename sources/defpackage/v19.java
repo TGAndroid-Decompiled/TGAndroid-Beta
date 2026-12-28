@@ -1,111 +1,78 @@
 package defpackage;
+public final class v19 {
+    public final double[] a = new double[16];
+    public final double[] b = new double[16];
+    public final double[] c = new double[16];
+    public final double[] d = new double[16];
+    public final double[] e = new double[16];
+    public final double[] f = new double[16];
+    public final double[] g = new double[16];
+    public final double[] h = new double[16];
+    public final double[] i = new double[16];
+    public final double[] j = new double[16];
+    public final boolean[] k = new boolean[16];
+    public final boolean[] l = new boolean[16];
+    public final double[] m = new double[16];
+    public final double[] n = new double[16];
+    public boolean o;
+    public double p;
+    public double q;
+    public double r;
+    public double s;
+    public double t;
+    public double u;
+    public double v;
+    public long w;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class v19 extends LinearLayout {
-    public int a;
-    public final TextView b;
-    public final pj6 c;
-    public LinearLayout d;
-    public final jb8 e;
-    public final ViewGroup f;
-    public boolean h;
-    public final w19 n;
-
-    public v19(w19 w19Var, Context context, int i) {
-        super(context);
-        int i2;
-        ug4 ug4Var;
-        this.n = w19Var;
-        setOrientation(1);
-        s29 s29Var = (s29) w19Var.m1.get(i);
-        byte b = s29Var.a;
-        if (b == 0) {
-            ?? ej0Var = new ej0(context, w19Var.K0);
-            ej0Var.b.setOnScrollListener(new p19(w19Var, (byte) 1));
-            ug4Var = ej0Var;
-        } else if (b != 14 && b != 28) {
-            if (b == 5) {
-                ug4Var = new d39(context, w19Var.a);
-            } else if (b == 10) {
-                ug4Var = new j19(context, w19Var.K0);
+    public v19(long j) {
+        boolean z;
+        double a;
+        double d;
+        boolean z2;
+        this.w = j;
+        for (int i = 0; i < 16; i++) {
+            double a2 = a() * 2.0d * 3.141592653589793d;
+            double sqrt = (Math.sqrt(a()) * 0.62d) + 0.15d;
+            boolean z3 = true;
+            if (a() < 0.3d) {
+                z = true;
             } else {
-                ug4Var = new ime(context, w19Var.v1, w19Var.a, s29Var.a, w19Var.K0);
+                z = false;
             }
-        } else {
-            if (b == 28) {
-                i2 = 1;
+            this.a[i] = Math.cos(a2) * sqrt;
+            this.b[i] = Math.sin(a2) * sqrt;
+            double[] dArr = this.e;
+            if (z) {
+                a = a() * 0.03d;
+                d = 0.085d;
             } else {
-                i2 = 0;
+                a = a() * 0.025d;
+                d = 0.055d;
             }
-            ug4 ug4Var2 = new ug4(i2, w19Var.K0, context);
-            ug4Var2.b.setOnScrollListener(new p19(w19Var, (byte) 0));
-            ug4Var = ug4Var2;
+            dArr[i] = a + d;
+            this.f[i] = a() * 2.0d * 3.141592653589793d;
+            this.g[i] = (a() - 0.5d) * 0.9d;
+            this.h[i] = (a() - 0.5d) * 0.5d;
+            this.i[i] = (a() * 0.5d) + 0.5d;
+            boolean[] zArr = this.k;
+            if (i % 3 != 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            zArr[i] = z2;
+            this.j[i] = z ? 1.3d : 0.9d;
+            boolean[] zArr2 = this.l;
+            if (i % 2 != 0) {
+                z3 = false;
+            }
+            zArr2[i] = z3;
         }
-        this.f = ug4Var;
-        addView(ug4Var);
-        this.e = ug4Var;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setGravity(1);
-        int i3 = ord.d5;
-        kl4.w(textView, i3, w19Var.K0, 1, 20.0f);
-        addView(textView, tzg.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
-        pj6 pj6Var = new pj6(context, null);
-        this.c = pj6Var;
-        pj6Var.setGravity(1);
-        pj6Var.setTextSize(1, 15.0f);
-        qsd.X(pj6Var, i3, w19Var.K0);
-        if (!w19Var.x1) {
-            pj6Var.setLines(2);
-        }
-        addView(pj6Var, tzg.t(-1, -2, 1, 21, 10, 21, 16));
-        setImportantForAccessibility(2);
-        setClipChildren(false);
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.f) {
-            if (view instanceof ej0) {
-                setTranslationY(0.0f);
-                return super.drawChild(canvas, view, j);
-            }
-            setTranslationY(this.n.E1);
-            canvas.save();
-            canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        TextView textView = this.b;
-        textView.setVisibility(0);
-        ViewGroup viewGroup = this.f;
-        boolean z = viewGroup instanceof ej0;
-        w19 w19Var = this.n;
-        if (z) {
-            ((ej0) viewGroup).setTopOffset(w19Var.E1);
-        }
-        viewGroup.getLayoutParams().height = w19Var.s1;
-        pj6 pj6Var = this.c;
-        pj6Var.setVisibility(0);
-        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
-        super.onMeasure(i, i2);
-        if (this.h) {
-            viewGroup.getLayoutParams().height = getMeasuredHeight() - an.M(16.0f);
-            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = an.M(16.0f);
-            textView.setVisibility(8);
-            pj6Var.setVisibility(8);
-            super.onMeasure(i, i2);
-        }
+    public final double a() {
+        long j = (this.w * 6364136223846793005L) + 1442695040888963407L;
+        this.w = j;
+        return (j >>> 11) / 9.007199254740992E15d;
     }
 }

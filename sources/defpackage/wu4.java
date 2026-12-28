@@ -1,11 +1,13 @@
 package defpackage;
+public final class wu4 implements fv4 {
+    public final zt4 a;
 
-import android.view.animation.Interpolator;
-public final class wu4 implements Interpolator {
-    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
+    public wu4(zt4 zt4Var) {
+        this.a = zt4Var;
+    }
 
     @Override
-    public final float getInterpolation(float f) {
-        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
+    public final void a() {
+        this.a.getClass();
     }
 }

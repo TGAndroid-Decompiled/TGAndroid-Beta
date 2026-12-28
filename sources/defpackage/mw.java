@@ -1,29 +1,43 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.RectF;
 import android.view.View;
-import org.telegram.ui.o;
-public final class mw extends View {
-    public final RectF a;
+import org.telegram.ui.l;
+public final class mw implements View.OnScrollChangeListener {
+    public final byte a;
+    public final Object b;
 
-    public mw(Activity activity) {
-        super(activity);
-        this.a = new RectF();
-        setImportantForAccessibility(2);
+    public mw(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int measuredWidth = getMeasuredWidth() / 3;
-        RectF rectF = this.a;
-        rectF.set(measuredWidth, an.M(8.0f), measuredWidth << 1, an.M(10.0f));
-        canvas.drawRoundRect(rectF, an.M(1.0f), an.M(1.0f), o.w1);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(18.0f));
+    public final void onScrollChange(View view, int i, int i2, int i3, int i4) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                che cheVar = ((l) ((kp5) obj)).T0;
+                if (cheVar != null && cheVar.w()) {
+                    cheVar.v();
+                    return;
+                }
+                return;
+            default:
+                xd4 xd4Var = (xd4) obj;
+                float f = xd4Var.h0;
+                if (f <= 0.0f || f >= 1.0f) {
+                    if (f >= 1.0f) {
+                        for (int i5 = 0; i5 < xd4Var.e0; i5++) {
+                            if (xd4Var.p(i5)) {
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
+                xd4Var.requestLayout();
+                return;
+        }
     }
 }

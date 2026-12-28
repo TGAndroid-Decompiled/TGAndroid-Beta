@@ -1,64 +1,265 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
+import android.content.Context;
+import android.graphics.Point;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-public final class nb8 {
-    public final long a;
-    public final float b;
-    public final float c;
-    public final qj9 d;
-    public final Paint e;
-    public final ImageReceiver f;
-    public final eod g;
-    public boolean h;
-    public final go i;
-    public final go j;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public final class nb8 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final cg0 d;
 
-    public nb8(ob8 ob8Var, View view, int i, long j, int i2, boolean z) {
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.a = j;
-        xaf xafVar = Utilities.c;
-        this.b = Utilities.l(xafVar.nextFloat());
-        this.c = Utilities.l(xafVar.nextFloat());
+    public nb8(Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        float f;
+        float f2;
+        int i4;
+        int i5;
+        float f3;
+        float f4;
+        int i6;
+        float f5;
+        float f6;
+        cg0 cg0Var = new cg0(context);
+        this.d = cg0Var;
+        cg0Var.getImageReceiver().o0(nm.M(8.0f));
+        if (ki6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        addView(cg0Var, nqh.d(100, 100.0f, i, 10.0f, 10.0f, 10.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        int i7 = aje.A6;
+        cke.X(textView, i7, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setTypeface(nm.o());
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (ki6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        textView.setGravity(i2 | 48);
+        boolean z = ki6.a0;
         if (z) {
-            int[] iArr = ob8Var.f;
-            qj9 qj9Var = new qj9(iArr[xafVar.nextInt(iArr.length)], an.M(70.0f), an.M(70.0f));
-            this.d = qj9Var;
-            qj9Var.N(view);
-            qj9Var.F(true);
-            qj9Var.G(0);
-            qj9Var.start();
+            i3 = 5;
+        } else {
+            i3 = 3;
         }
-        TLObject f2 = kq7.w1(i).f2(j);
-        je0 je0Var = new je0((krd) null);
-        je0Var.k(f2);
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.f = imageReceiver;
-        imageReceiver.h0(an.M(2.0f), an.M(2.0f), an.M(14.0f), an.M(14.0f));
-        imageReceiver.p0(an.M(7.0f));
-        imageReceiver.T(f2, je0Var, null);
-        view.addOnAttachStateChangeListener(new ke(this, (byte) 12));
-        if (view.isAttachedToWindow()) {
-            imageReceiver.H();
+        int i8 = i3 | 48;
+        if (z) {
+            f = 10.0f;
+        } else {
+            f = 123.0f;
         }
-        paint.setColor(-1135603);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("⭐️");
-        hr2 hr2Var = new hr2(2131232787, 0);
-        hr2Var.K = 0.875f;
-        spannableStringBuilder.setSpan(hr2Var, 0, spannableStringBuilder.length(), 33);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) qo6.E(i2, ','));
-        this.g = new eod(spannableStringBuilder, 10.0f, an.r1("fonts/num.otf"));
-        go goVar = new go(2000L, view, new LinearInterpolator());
-        this.i = goVar;
-        goVar.f(true, 0.0f);
-        goVar.f(false, 1.0f);
-        this.j = new go(view, 350L, 240L, d93.h);
+        if (z) {
+            f2 = 123.0f;
+        } else {
+            f2 = 10.0f;
+        }
+        addView(textView, nqh.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        cke.X(textView2, i7, null);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setMaxLines(3);
+        textView2.setEllipsize(truncateAt);
+        if (ki6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        textView2.setGravity(i4 | 48);
+        boolean z2 = ki6.a0;
+        if (z2) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        int i9 = i5 | 48;
+        if (z2) {
+            f3 = 10.0f;
+        } else {
+            f3 = 123.0f;
+        }
+        if (z2) {
+            f4 = 123.0f;
+        } else {
+            f4 = 10.0f;
+        }
+        addView(textView2, nqh.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.c = textView3;
+        cke.X(textView3, aje.t6, null);
+        vs8.x(textView3, 1, 14.0f, 1, 1);
+        textView3.setSingleLine(true);
+        textView3.setEllipsize(truncateAt);
+        if (ki6.a0) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        textView3.setGravity(i6 | 48);
+        boolean z3 = ki6.a0;
+        int i10 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f5 = 10.0f;
+        } else {
+            f5 = 123.0f;
+        }
+        if (z3) {
+            f6 = 123.0f;
+        } else {
+            f6 = 10.0f;
+        }
+        addView(textView3, nqh.d(-1, -2.0f, i10, f5, 90.0f, f6, 9.0f));
+    }
+
+    public final void a(String str, String str2, f2d f2dVar, String str3, Object obj) {
+        int min;
+        int i;
+        int i2;
+        int i3;
+        float f;
+        float f2;
+        int i4;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        TextView textView3 = this.c;
+        textView3.setText(str3);
+        if (nm.S1()) {
+            min = nm.S0();
+        } else {
+            Point point = nm.q;
+            min = Math.min(point.x, point.y);
+        }
+        float M = 640.0f / (((int) (min * 0.7f)) - nm.M(2.0f));
+        int i5 = (int) (640.0f / M);
+        int i6 = (int) (360.0f / M);
+        cg0 cg0Var = this.d;
+        int i7 = 3;
+        if (f2dVar != null && f2dVar.mime_type.startsWith("image/")) {
+            boolean z = ki6.a0;
+            if (z) {
+                i3 = 5;
+            } else {
+                i3 = 3;
+            }
+            int i8 = i3 | 48;
+            if (z) {
+                f = 10.0f;
+            } else {
+                f = 123.0f;
+            }
+            if (z) {
+                f2 = 123.0f;
+            } else {
+                f2 = 10.0f;
+            }
+            textView.setLayoutParams(nqh.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
+            boolean z2 = ki6.a0;
+            if (z2) {
+                i4 = 5;
+            } else {
+                i4 = 3;
+            }
+            int i9 = i4 | 48;
+            if (z2) {
+                f3 = 10.0f;
+            } else {
+                f3 = 123.0f;
+            }
+            if (z2) {
+                f4 = 123.0f;
+            } else {
+                f4 = 10.0f;
+            }
+            textView2.setLayoutParams(nqh.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
+            boolean z3 = ki6.a0;
+            if (z3) {
+                i7 = 5;
+            }
+            int i10 = i7 | 48;
+            if (z3) {
+                f5 = 10.0f;
+            } else {
+                f5 = 123.0f;
+            }
+            if (z3) {
+                f6 = 123.0f;
+            } else {
+                f6 = 10.0f;
+            }
+            textView3.setLayoutParams(nqh.d(-1, -2.0f, i10, f5, 90.0f, f6, 0.0f));
+            cg0Var.setVisibility(0);
+            Locale locale = Locale.US;
+            cg0Var.getImageReceiver().X(yt5.p(zuf.c(f2dVar)), rh4.o(i5, i6, "_"), null, null, null, -1L, null, obj, 1);
+            return;
+        }
+        if (ki6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setLayoutParams(nqh.d(-1, -2.0f, i | 48, 17.0f, 9.0f, 17.0f, 0.0f));
+        if (ki6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        textView2.setLayoutParams(nqh.d(-1, -2.0f, i2 | 48, 17.0f, 33.0f, 17.0f, 0.0f));
+        if (ki6.a0) {
+            i7 = 5;
+        }
+        textView3.setLayoutParams(nqh.d(-1, -2.0f, i7 | 48, 17.0f, 90.0f, 17.0f, 9.0f));
+        cg0Var.setVisibility(8);
+    }
+
+    public final void b(TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, String str) {
+        a(tL_messageMediaInvoice.title, tL_messageMediaInvoice.description, tL_messageMediaInvoice.webPhoto, str, tL_messageMediaInvoice);
+    }
+
+    public final void c(cfd cfdVar, String str) {
+        a(cfdVar.title, cfdVar.description, cfdVar.photo, str, cfdVar);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        nb8 nb8Var;
+        int i3;
+        int i4;
+        if (this.d.getVisibility() != 8) {
+            i4 = View.MeasureSpec.makeMeasureSpec(nm.M(120.0f), 1073741824);
+            nb8Var = this;
+            i3 = i;
+        } else {
+            TextView textView = this.b;
+            nb8Var = this;
+            i3 = i;
+            nb8Var.measureChildWithMargins(textView, i3, 0, i2, 0);
+            ((FrameLayout.LayoutParams) nb8Var.c.getLayoutParams()).topMargin = nm.M(3.0f) + textView.getMeasuredHeight() + nm.M(33.0f);
+            i4 = 0;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i3), 1073741824), i4);
     }
 }

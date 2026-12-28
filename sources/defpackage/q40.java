@@ -1,20 +1,25 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-public final class q40 extends vga {
-    public final y40 q0;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public interface q40 {
+    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
 
-    public q40(y40 y40Var, Activity activity, krd krdVar) {
-        super(krdVar, activity, false);
-        this.q0 = y40Var;
-    }
+    boolean c();
 
-    @Override
-    public final boolean d(MotionEvent motionEvent) {
-        if (this.q0.z2 != 0) {
-            return false;
-        }
-        return super.d(motionEvent);
-    }
+    ByteBuffer d();
+
+    void e(o40 o40Var);
+
+    void f(ByteBuffer byteBuffer);
+
+    m40 g(m40 m40Var);
+
+    void h();
+
+    long i(long j);
+
+    boolean isActive();
+
+    void reset();
 }

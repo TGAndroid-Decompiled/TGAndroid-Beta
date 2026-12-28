@@ -1,36 +1,39 @@
 package defpackage;
 
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.List;
-public abstract class fve {
-    public static final q06 a = new q06(new int[]{0, 2, 1}, 3);
-    public static final q06 b = new q06(new int[]{0, 2, 1, 3, 4}, 5);
-    public static final q06 c = new q06(new int[]{0, 2, 1, 5, 3, 4}, 6);
-    public static final q06 d = q06.c(2, 1, 6, 5, 3, 4);
-    public static final q06 e = q06.c(2, 1, 7, 5, 6, 3, 4);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class fve extends AnimatorListenerAdapter {
+    public final byte a;
+    public final nve b;
 
-    public static mt7 a(List list) {
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list.size(); i++) {
-            String str = (String) list.get(i);
-            String str2 = ghe.a;
-            String[] split = str.split("=", 2);
-            if (split.length != 2) {
-                rmf.g("VorbisUtil", "Failed to parse Vorbis comment: ".concat(str));
-            } else if (split[0].equals("METADATA_BLOCK_PICTURE")) {
-                try {
-                    arrayList.add(lu8.d(new te8(Base64.decode(split[1], 0))));
-                } catch (RuntimeException e2) {
-                    rmf.h("VorbisUtil", "Failed to parse vorbis picture", e2);
+    public fve(nve nveVar, byte b) {
+        this.a = b;
+        this.b = nveVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        nve nveVar = this.b;
+        switch (b) {
+            case 0:
+                if (nveVar.e0 == animator) {
+                    nveVar.e0 = null;
+                    return;
                 }
-            } else {
-                arrayList.add(new cve(split[0], split[1]));
-            }
+                return;
+            case 1:
+                if (nveVar.n0 == animator) {
+                    nveVar.n0 = null;
+                }
+                nveVar.b(1.0f);
+                return;
+            default:
+                if (nveVar.N == animator) {
+                    nveVar.N = null;
+                    return;
+                }
+                return;
         }
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        return new mt7(arrayList);
     }
 }

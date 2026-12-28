@@ -1,32 +1,42 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class rl9 extends ImageReceiver {
-    public final byte Q1;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class rl9 {
+    private volatile AtomicReferenceArray<Object> array;
 
-    public rl9(View view, byte b) {
-        super(view);
-        this.Q1 = b;
+    public rl9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    @Override
-    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
-        switch (this.Q1) {
-            case 0:
-                if (drawable instanceof qj9) {
-                    ((qj9) drawable).J(0, false, true);
-                }
-                return super.g0(drawable, str, i, z, i2);
-            default:
-                boolean g0 = super.g0(drawable, str, i, z, i2);
-                if (g0 && (drawable instanceof qj9)) {
-                    qj9 qj9Var = (qj9) drawable;
-                    qj9Var.J(0, false, true);
-                    qj9Var.stop();
-                }
-                return g0;
+    public final int a() {
+        return this.array.length();
+    }
+
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
         }
+        return null;
+    }
+
+    public final void c(int i, mz2 mz2Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, mz2Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, mz2Var);
+        this.array = atomicReferenceArray2;
     }
 }

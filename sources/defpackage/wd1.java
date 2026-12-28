@@ -1,290 +1,198 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.AnimationUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class wd1 extends Drawable {
-    public final byte a;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.util.Log;
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
+public final class wd1 {
+    public final Object a;
     public final Object b;
     public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 
-    public wd1(boolean z) {
-        this.a = (byte) 2;
-        Paint paint = new Paint();
-        this.b = paint;
-        Paint paint2 = new Paint();
-        this.c = paint2;
-        paint2.setStrokeWidth(an.M(1.0f));
-        if (z) {
-            paint.setColor(-14865331);
-            paint2.setColor(-15854042);
-            return;
-        }
-        paint.setColor(-2172970);
-        paint2.setColor(-3752002);
+    public wd1(Context context, iib iibVar) {
+        this.b = new AtomicReference();
+        this.c = new AtomicBoolean(false);
+        this.h = new a79(this, (byte) 0);
+        this.d = iibVar;
+        this.a = gj7.w1(b6f.w0).S2;
+        Utilities.e.b(new fw8(this, context, (byte) 23));
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        float offsetY;
-        boolean z;
-        Canvas canvas2 = canvas;
-        byte b = this.a;
-        boolean z2 = false;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                xd1 xd1Var = (xd1) obj2;
-                if (xd1Var.c > 1) {
-                    xd1Var.c(canvas2, xd1Var.o);
-                    return;
-                } else {
-                    xd1Var.c(canvas2, (Paint) obj);
-                    return;
-                }
-            case 1:
-                Paint paint = (Paint) obj;
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
-                if (chatActivityEnterView.Y0 != null) {
-                    paint.setAlpha(Math.round(chatActivityEnterView.u4 * 102.0f));
-                    float width = chatActivityEnterView.getWidth();
-                    float y = (chatActivityEnterView.Y0.getY() - chatActivityEnterView.getHeight()) + ord.c3.getIntrinsicHeight();
-                    p02 p02Var = chatActivityEnterView.I0;
-                    if (p02Var == null) {
-                        offsetY = 0.0f;
+    public static void f(String str, JSONObject jSONObject) {
+        String str2 = str + jSONObject.toString();
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str2, null);
+        }
+    }
+
+    public final void a(cjb cjbVar) {
+        this.f = cjbVar;
+        if (((AtomicReference) this.b).get() != null && !((AtomicBoolean) this.c).get()) {
+            Utilities.e.a((a79) this.h);
+            Utilities.e.c((a79) this.h, d());
+        }
+    }
+
+    public final nja b(int i) {
+        nja njaVar = null;
+        try {
+            if (!vs8.c(2, i)) {
+                JSONObject V0 = ((yu9) this.e).V0();
+                if (V0 != null) {
+                    nja j0 = ((p77) this.d).j0(V0);
+                    f("Loaded cached settings: ", V0);
+                    long currentTimeMillis = System.currentTimeMillis();
+                    if (!vs8.c(3, i) && j0.c < currentTimeMillis) {
+                        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                            Log.v("FirebaseCrashlytics", "Cached settings have expired.", null);
+                            return null;
+                        }
                     } else {
-                        offsetY = p02Var.getOffsetY();
-                    }
-                    canvas.drawRect(0.0f, 0.0f, width, y + offsetY, paint);
-                    return;
-                }
-                return;
-            case 2:
-                Paint paint2 = (Paint) obj2;
-                canvas2.drawRect(getBounds(), (Paint) obj);
-                int M = an.M(9.0f);
-                int width2 = getBounds().width() / M;
-                int height = getBounds().height() / M;
-                int i = getBounds().left;
-                int i2 = getBounds().top;
-                int i3 = 0;
-                while (i3 < width2) {
-                    int i4 = i3 + 1;
-                    float f = (M * i4) + i;
-                    canvas2.drawLine(f, i2, f, getBounds().height() + i2, paint2);
-                    canvas2 = canvas;
-                    i3 = i4;
-                }
-                int i5 = 0;
-                while (i5 < height) {
-                    i5++;
-                    float f2 = (M * i5) + i2;
-                    canvas.drawLine(i, f2, getBounds().width() + i, f2, paint2);
-                }
-                return;
-            case 3:
-                eod eodVar = (eod) obj;
-                eodVar.c(getBounds().centerX() - (eodVar.c / 2.0f), getBounds().centerY(), 1.0f, ord.u0(ord.A6, (krd) obj2), canvas2);
-                return;
-            case 4:
-                ImageReceiver imageReceiver = (ImageReceiver) obj;
-                imageReceiver.g(canvas2);
-                Drawable drawable = (Drawable) obj2;
-                int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
-                int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
-                int x = (int) xr1.x(imageReceiver.Q0, intrinsicWidth, 2.0f, imageReceiver.O0);
-                int interpolation = (int) ((((imageReceiver.R0 / 2.0f) - intrinsicHeight) + imageReceiver.P0) - ((1.0f - d93.k.getInterpolation(imageReceiver.l1)) * an.M(16.0f)));
-                drawable.setAlpha((int) (imageReceiver.getAlpha() * Math.min(1.0f, imageReceiver.l1 * 5.0f) * 255.0f));
-                drawable.setBounds(x, interpolation, intrinsicWidth + x, intrinsicHeight + interpolation);
-                drawable.draw(canvas2);
-                return;
-            default:
-                ale aleVar = (ale) obj2;
-                yke ykeVar = aleVar.W;
-                int[] iArr = aleVar.e0;
-                int[] iArr2 = aleVar.d0;
-                if (ykeVar != null) {
-                    aleVar.getLocationInWindow(iArr2);
-                    ((View) obj).getLocationInWindow(iArr);
-                    canvas2.save();
-                    canvas2.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                    Paint paint3 = aleVar.i0;
-                    RectF rectF = aleVar.h0;
-                    RectF rectF2 = aleVar.g0;
-                    Bitmap bitmap = aleVar.f0;
-                    if (bitmap != null) {
-                        float min = Math.min(1.0f, ((float) (AnimationUtils.currentAnimationTimeMillis() - aleVar.j0)) / 220.0f);
-                        if (min >= 1.0f) {
-                            aleVar.f0 = null;
-                            bitmap.recycle();
-                            z2 = false;
-                        } else {
-                            float f3 = 1.0f - min;
-                            float f4 = 1.0f - (f3 * f3);
-                            float f5 = 1.0f - (0.15f * f4);
-                            float width3 = (rectF2.width() / 2.0f) * f5;
-                            float height2 = (rectF2.height() / 2.0f) * f5;
-                            rectF.set(rectF2.centerX() - width3, rectF2.centerY() - height2, rectF2.centerX() + width3, rectF2.centerY() + height2);
-                            paint3.setAlpha((int) ((1.0f - f4) * 255.0f));
-                            canvas2.drawBitmap(bitmap, (Rect) null, rectF, paint3);
-                            z2 = true;
+                        try {
+                            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                                Log.v("FirebaseCrashlytics", "Returning cached settings.", null);
+                            }
+                            return j0;
+                        } catch (Exception e) {
+                            njaVar = j0;
+                            e = e;
+                            Log.e("FirebaseCrashlytics", "Failed to get cached settings", e);
+                            return njaVar;
                         }
                     }
-                    if (!ykeVar.a(canvas2) && !z2) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    canvas2.restore();
-                    if (z) {
-                        invalidateSelf();
-                        return;
-                    } else {
-                        aleVar.post(new g8e(aleVar, (byte) 15));
-                        return;
-                    }
+                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "No cached settings data found.", null);
+                }
+            }
+            return null;
+        } catch (Exception e2) {
+            e = e2;
+        }
+    }
+
+    public final nja c() {
+        return (nja) ((AtomicReference) this.g).get();
+    }
+
+    public final long d() {
+        if (((b79) this.e) == null) {
+            return 750L;
+        }
+        int o = fna.o();
+        if (o != 1) {
+            if (o != 2) {
+                return 800L;
+            }
+            return 80L;
+        }
+        return 400L;
+    }
+
+    public final void e() {
+        this.g = null;
+        n41 n41Var = (n41) this.h;
+        if (n41Var != null) {
+            n41Var.b();
+            this.h = null;
+        }
+    }
+
+    public final void g(boolean z) {
+        if (((AtomicBoolean) this.c).getAndSet(z) != z) {
+            if (z) {
+                Utilities.e.a((a79) this.h);
+                if (((b79) this.e) != null) {
+                    this.e = null;
+                    nm.h3(new a79(this, (byte) 1));
+                    return;
                 }
                 return;
+            }
+            Utilities.e.a((a79) this.h);
+            Utilities.e.c((a79) this.h, d());
         }
     }
 
-    @Override
-    public final int getAlpha() {
-        switch (this.a) {
-            case 4:
-                return (int) (((ImageReceiver) this.b).getAlpha() * 255.0f);
-            default:
-                return super.getAlpha();
+    public final void h(long j, long j2, boolean z) {
+        boolean z2;
+        n41 f;
+        wie wieVar = (wie) this.e;
+        Context context = (Context) this.b;
+        if (!z) {
+            e();
+            return;
+        }
+        if (((h41) this.g) == null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2) {
+            h41 h41Var = new h41(context, wieVar);
+            this.g = h41Var;
+            h41Var.a.setAutoRepeat(true);
+            ((h41) this.g).a.f(2131624005, 32, 32, null);
+            ((h41) this.g).a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            ((h41) this.g).b.setText(ki6.a0(null, null, 2131744161, (String) this.a));
+            l41 l41Var = new l41(wieVar, context, true);
+            l41Var.b = new nt0(this, (byte) 25);
+            ((h41) this.g).setButton(l41Var);
+            e eVar = (e) this.d;
+            if (eVar != null) {
+                f = n41.g(eVar, (h41) this.g, -1);
+            } else {
+                f = n41.f((FrameLayout) this.c, (h41) this.g, -1);
+            }
+            this.h = f;
+        }
+        if (j2 > 0) {
+            ((h41) this.g).c.c(ki6.a0(null, null, 2131744160, nm.j0(Math.min(j, j2), false, false), nm.j0(j2, false, false)), !z2, true);
+        }
+        if (z2) {
+            ((n41) this.h).k(true);
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return 0;
-            default:
-                return super.getIntrinsicHeight();
-        }
+    public wd1(e eVar, String str, u0b u0bVar) {
+        this.b = eVar.getContext();
+        this.c = null;
+        this.d = eVar;
+        this.e = eVar.getResourceProvider();
+        this.a = str;
+        this.f = u0bVar;
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return 0;
-            default:
-                return super.getIntrinsicWidth();
-        }
+    public wd1(Context context, FrameLayout frameLayout, wie wieVar, String str, Runnable runnable) {
+        this.b = context;
+        this.c = frameLayout;
+        this.d = null;
+        this.e = wieVar;
+        this.a = str;
+        this.f = runnable;
     }
 
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 3:
-                return -2;
-            case 2:
-            case 4:
-                return 0;
-            default:
-                return -3;
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 4:
-                ((ImageReceiver) this.b).h0(an.M(2.0f) + rect.left, an.M(2.0f) + rect.top, g19.C(2.0f, rect.left, rect.right - an.M(2.0f)), g19.C(2.0f, rect.top, rect.bottom - an.M(2.0f)));
-                return;
-            default:
-                super.onBoundsChange(rect);
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                return;
-            case 4:
-                ((ImageReceiver) this.b).setAlpha(i / 255.0f);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(int i) {
-    }
-
-    private final void d(int i) {
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(ColorFilter colorFilter) {
-    }
-
-    private final void g(ColorFilter colorFilter) {
-    }
-
-    private final void h(ColorFilter colorFilter) {
-    }
-
-    private final void i(ColorFilter colorFilter) {
-    }
-
-    private final void j(ColorFilter colorFilter) {
-    }
-
-    private final void k(ColorFilter colorFilter) {
-    }
-
-    public wd1(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    public wd1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
-
-    public wd1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 1;
-        this.c = chatActivityEnterView;
-        Paint paint = new Paint();
-        this.b = paint;
-        paint.setColor(0);
+    public wd1(Context context, hka hkaVar, q7i q7iVar, p77 p77Var, yu9 yu9Var, yd3 yd3Var, p83 p83Var) {
+        AtomicReference atomicReference = new AtomicReference();
+        this.g = atomicReference;
+        this.h = new AtomicReference(new TaskCompletionSource());
+        this.b = context;
+        this.c = hkaVar;
+        this.d = p77Var;
+        this.e = yu9Var;
+        this.a = yd3Var;
+        this.f = p83Var;
+        atomicReference.set(q7i.w1(q7iVar));
     }
 }

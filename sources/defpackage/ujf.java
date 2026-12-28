@@ -1,60 +1,44 @@
 package defpackage;
 
-import java.util.Map;
-public final class ujf implements t68 {
-    public static final ujf b = new ujf((byte) 0);
-    public static final ujf c = new ujf((byte) 1);
-    public static final ujf d = new ujf((byte) 2);
-    public static final ujf e = new ujf((byte) 3);
-    public static final ujf f = new ujf((byte) 4);
-    public static final ujf g = new ujf((byte) 5);
-    public static final ujf h = new ujf((byte) 6);
-    public static final ujf i = new ujf((byte) 7);
+import android.animation.ValueAnimator;
+public final class ujf implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
+    public final vjf b;
 
-    public ujf(byte b2) {
-        this.a = b2;
+    public ujf(vjf vjfVar, byte b) {
+        this.a = b;
+        this.b = vjfVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        vjf vjfVar = this.b;
+        switch (b) {
             case 0:
-                Map.Entry entry = (Map.Entry) obj;
-                u68 u68Var = (u68) obj2;
-                u68Var.a(akf.f, entry.getKey());
-                u68Var.a(akf.g, entry.getValue());
-                return;
-            case 1:
-                u68 u68Var2 = (u68) obj2;
-                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 2:
-                Map.Entry entry2 = (Map.Entry) obj;
-                u68 u68Var3 = (u68) obj2;
-                u68Var3.a(qkf.f, entry2.getKey());
-                u68Var3.a(qkf.g, entry2.getValue());
-                return;
-            case 3:
-                u68 u68Var4 = (u68) obj2;
-                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 4:
-                Map.Entry entry3 = (Map.Entry) obj;
-                u68 u68Var5 = (u68) obj2;
-                u68Var5.a(ouf.f, entry3.getKey());
-                u68Var5.a(ouf.g, entry3.getValue());
-                return;
-            case 5:
-                u68 u68Var6 = (u68) obj2;
-                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 6:
-                Map.Entry entry4 = (Map.Entry) obj;
-                u68 u68Var7 = (u68) obj2;
-                u68Var7.a(swf.f, entry4.getKey());
-                u68Var7.a(swf.g, entry4.getValue());
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                vjfVar.d = intValue;
+                vjfVar.e = intValue;
+                vjfVar.f = intValue;
+                vjfVar.h = intValue;
+                vjfVar.n = intValue;
+                vjfVar.invalidate();
                 return;
             default:
-                u68 u68Var8 = (u68) obj2;
-                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+                vjfVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vjfVar.d = nm.Y1(floatValue, vjfVar.J, nm.M(56.0f));
+                vjfVar.e = nm.Y1(floatValue, vjfVar.J, nm.M(36.0f));
+                vjfVar.f = nm.Y1(floatValue, vjfVar.J, nm.M(60.0f));
+                vjfVar.h = nm.Y1(floatValue, vjfVar.J, nm.M(36.0f));
+                vjfVar.n = nm.Y1(floatValue, vjfVar.J, nm.M(64.0f));
+                vjfVar.r = nm.Y1(floatValue, 0, nm.M(50.0f));
+                vjfVar.s = nm.Y1(floatValue, 0, nm.M(20.0f));
+                vjfVar.w = nm.Y1(floatValue, 0, 0);
+                vjfVar.x = nm.Y1(floatValue, 0, nm.M(-20.0f));
+                vjfVar.y = nm.Y1(floatValue, 0, nm.M(-40.0f));
+                vjfVar.invalidate();
+                return;
         }
     }
 }

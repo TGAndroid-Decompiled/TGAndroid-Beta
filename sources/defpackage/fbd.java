@@ -1,30 +1,52 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class fbd extends TLMethod {
-    public TLRPC.InputPeer peer;
-    public long random_id;
-    public TLRPC.InputReplyTo reply_to;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class fbd extends ebd {
+    private int flags;
+    public ArrayList<TLRPC.ForumTopic> topics;
 
     @Override
     public final String getName() {
-        return "messages.sendScreenshotNotification";
+        return "messages.dialogs";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.topics = Vector.deserialize(inputSerializedData, new y6d((byte) 24), z);
+        }
+        this.dialogs = Vector.deserialize(inputSerializedData, new y6d((byte) 25), z);
+        this.messages = Vector.deserialize(inputSerializedData, new wbe((byte) 23), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1589618665);
-        this.peer.serializeToStream(outputSerializedData);
-        this.reply_to.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
+        boolean z;
+        outputSerializedData.writeInt32(771611027);
+        int i = this.flags;
+        if (this.topics != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.topics);
+        }
+        Vector.serialize(outputSerializedData, this.dialogs);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

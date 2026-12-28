@@ -8,11 +8,10 @@ import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class d implements jhe {
+public final class d implements w7f {
     public final byte a;
     public final Object b;
 
@@ -22,109 +21,109 @@ public final class d implements jhe {
     }
 
     private final void b(Object obj, Object obj2) {
-        wde wdeVar;
-        a71 a71Var = (a71) this.b;
-        a71Var.P.dismiss();
-        a71Var.H = (String) obj;
-        a71Var.I = (TLRPC.InputDocument) obj2;
-        a71Var.x = false;
-        an.r(a71Var.e);
-        a71Var.n.setSticker(a71Var.H);
-        a71Var.o0(true);
-        za zaVar = a71Var.a;
-        if (zaVar != null && (wdeVar = zaVar.j3) != null) {
-            wdeVar.O(true);
+        o4f o4fVar;
+        x51 x51Var = (x51) this.b;
+        x51Var.P.dismiss();
+        x51Var.H = (String) obj;
+        x51Var.I = (h3c) obj2;
+        x51Var.x = false;
+        nm.r(x51Var.e);
+        x51Var.n.setSticker(x51Var.H);
+        x51Var.o0(true);
+        xa xaVar = x51Var.a;
+        if (xaVar != null && (o4fVar = xaVar.j3) != null) {
+            o4fVar.O(true);
         }
     }
 
     private final void c(Object obj, Object obj2) {
-        TLRPC.Chat O0;
-        gc1 gc1Var = (gc1) this.b;
+        tub O0;
+        za1 za1Var = (za1) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        wde wdeVar = (wde) obj2;
-        boolean isEmpty = gc1Var.J.isEmpty();
-        ArrayList arrayList2 = gc1Var.x;
+        o4f o4fVar = (o4f) obj2;
+        boolean isEmpty = za1Var.J.isEmpty();
+        ArrayList arrayList2 = za1Var.x;
         boolean isEmpty2 = arrayList2.isEmpty();
         if (!isEmpty || !isEmpty2) {
-            lce c = lce.c(1, 2131231783, qo6.M0(2131749132, null));
+            d3f c = d3f.c(1, 2131231783, ki6.M0(2131749132, null));
             c.r = true;
             arrayList.add(c);
-            if (!gc1Var.getUserConfig().a0 && !gc1Var.getMessagesController().K3()) {
-                lce c2 = lce.c(2, 2131231777, qo6.M0(2131749103, null));
+            if (!za1Var.getUserConfig().a0 && !za1Var.getMessagesController().K3()) {
+                d3f c2 = d3f.c(2, 2131231777, ki6.M0(2131749103, null));
                 c2.r = true;
                 arrayList.add(c2);
             }
-            arrayList.add(lce.E(null));
+            arrayList.add(d3f.E(null));
         }
         int i = 0;
         if (!isEmpty) {
-            ArrayList arrayList3 = gc1Var.J;
+            ArrayList arrayList3 = za1Var.J;
             int size = arrayList3.size();
             int i2 = 0;
             while (i2 < size) {
                 Object obj3 = arrayList3.get(i2);
                 i2++;
                 Long l = (Long) obj3;
-                if (l != null && (O0 = gc1Var.getMessagesController().O0(l)) != null) {
-                    jb1 jb1Var = new jb1(gc1Var, (byte) 0);
-                    int i3 = ec1.b;
-                    lce M = lce.M(ec1.class);
+                if (l != null && (O0 = za1Var.getMessagesController().O0(l)) != null) {
+                    ea1 ea1Var = new ea1(za1Var, (byte) 0);
+                    int i3 = xa1.b;
+                    d3f M = d3f.M(xa1.class);
                     M.H = O0;
-                    M.E = jb1Var;
+                    M.E = ea1Var;
                     arrayList.add(M);
                 }
             }
-            arrayList.add(lce.E(null));
+            arrayList.add(d3f.E(null));
         }
         if (!isEmpty2) {
             int size2 = arrayList2.size();
             while (i < size2) {
                 Object obj4 = arrayList2.get(i);
                 i++;
-                dc1 dc1Var = (dc1) obj4;
-                s sVar = new s(gc1Var, dc1Var, (byte) 29);
-                int i4 = bc1.b;
-                lce M2 = lce.M(bc1.class);
-                M2.H = dc1Var;
+                wa1 wa1Var = (wa1) obj4;
+                s sVar = new s(za1Var, wa1Var, (byte) 29);
+                int i4 = ua1.b;
+                d3f M2 = d3f.M(ua1.class);
+                M2.H = wa1Var;
                 M2.E = sVar;
-                M2.N(gc1Var.n0(dc1Var.c));
+                M2.N(za1Var.n0(wa1Var.c));
                 arrayList.add(M2);
             }
-            if (!gc1Var.I) {
-                arrayList.add(lce.q(-1, 8));
-                arrayList.add(lce.q(-2, 8));
-                arrayList.add(lce.q(-3, 8));
+            if (!za1Var.I) {
+                arrayList.add(d3f.q(-1, 8));
+                arrayList.add(d3f.q(-2, 8));
+                arrayList.add(d3f.q(-3, 8));
             }
         }
     }
 
     private final void d(Object obj, Object obj2) {
         int i;
-        ne1 ne1Var = (ne1) this.b;
+        ed1 ed1Var = (ed1) this.b;
         Canvas canvas = (Canvas) obj;
         Runnable runnable = (Runnable) obj2;
-        Paint paint = ne1Var.M;
-        RectF rectF = ne1Var.C0;
-        he1 he1Var = ne1Var.f;
-        if (ne1Var.g()) {
-            if (ne1Var.K == null) {
+        Paint paint = ed1Var.M;
+        RectF rectF = ed1Var.C0;
+        zc1 zc1Var = ed1Var.f;
+        if (ed1Var.g()) {
+            if (ed1Var.K == null) {
                 runnable.run();
                 return;
             }
-            o04 editText = he1Var.getEditText();
+            nx3 editText = zc1Var.getEditText();
             canvas.translate(-editText.t0, 0.0f);
-            canvas.saveLayerAlpha(0.0f, 0.0f, ne1Var.K.getWidth(), ne1Var.K.getHeight(), 255, 31);
-            rectF.set(0.0f, 1.0f, ne1Var.K.getWidth(), ne1Var.K.getHeight() - 1);
-            ne1Var.h(ne1Var.T, canvas, rectF, 0.0f, true, (-he1Var.getX()) - editText.getPaddingLeft(), ((-he1Var.getY()) - editText.getPaddingTop()) - editText.getExtendedPaddingTop(), true);
+            canvas.saveLayerAlpha(0.0f, 0.0f, ed1Var.K.getWidth(), ed1Var.K.getHeight(), 255, 31);
+            rectF.set(0.0f, 1.0f, ed1Var.K.getWidth(), ed1Var.K.getHeight() - 1);
+            ed1Var.h(ed1Var.T, canvas, rectF, 0.0f, true, (-zc1Var.getX()) - editText.getPaddingLeft(), ((-zc1Var.getY()) - editText.getPaddingTop()) - editText.getExtendedPaddingTop(), true);
             canvas.save();
             paint.setAlpha(165);
-            canvas.drawBitmap(ne1Var.K, 0.0f, 0.0f, paint);
+            canvas.drawBitmap(ed1Var.K, 0.0f, 0.0f, paint);
             canvas.restore();
             canvas.restore();
             return;
         }
-        Paint c = ne1Var.T.c(1.0f);
-        o04 editText2 = he1Var.getEditText();
+        Paint c = ed1Var.T.c(1.0f);
+        nx3 editText2 = zc1Var.getEditText();
         if (c != null) {
             i = -1;
         } else {
@@ -135,7 +134,7 @@ public final class d implements jhe {
             runnable.run();
             return;
         }
-        o04 editText3 = he1Var.getEditText();
+        nx3 editText3 = zc1Var.getEditText();
         canvas.saveLayerAlpha(0.0f, 0.0f, editText3.getWidth(), editText3.getHeight(), 255, 31);
         runnable.run();
         canvas.drawRect(0.0f, 0.0f, editText3.getWidth(), editText3.getHeight(), c);
@@ -143,57 +142,57 @@ public final class d implements jhe {
     }
 
     private final void e(Object obj, Object obj2) {
-        ((lj1) this.b).L0((ArrayList) obj, (wde) obj2);
+        ((ai1) this.b).L0((ArrayList) obj, (o4f) obj2);
     }
 
     private final void f(Object obj, Object obj2) {
         int i;
         int i2;
-        rkb rkbVar;
-        jm1 jm1Var = (jm1) this.b;
+        m9b m9bVar;
+        yk1 yk1Var = (yk1) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        wde wdeVar = (wde) obj2;
-        jm1Var.U0 = -1;
-        TLRPC.Chat O0 = kq7.w1(jm1Var.r0).O0(Long.valueOf(-jm1Var.s0));
-        TLRPC.ChatFull P0 = kq7.w1(jm1Var.r0).P0(-jm1Var.s0);
+        o4f o4fVar = (o4f) obj2;
+        yk1Var.U0 = -1;
+        tub O0 = gj7.w1(yk1Var.r0).O0(Long.valueOf(-yk1Var.s0));
+        vub P0 = gj7.w1(yk1Var.r0).P0(-yk1Var.s0);
         if (P0 != null) {
             i = P0.stats_dc;
         } else {
             i = -1;
         }
-        if (jm1Var.e1) {
-            arrayList.add(lce.g(jm1Var.v0));
-            rkb rkbVar2 = jm1Var.o1;
-            if (rkbVar2 != null && !rkbVar2.l) {
-                arrayList.add(lce.h(5, i, rkbVar2));
-                arrayList.add(lce.D(-1, null));
+        if (yk1Var.e1) {
+            arrayList.add(d3f.g(yk1Var.v0));
+            m9b m9bVar2 = yk1Var.o1;
+            if (m9bVar2 != null && !m9bVar2.l) {
+                arrayList.add(d3f.h(5, i, m9bVar2));
+                arrayList.add(d3f.D(-1, null));
             }
-            rkb rkbVar3 = jm1Var.p1;
-            if (rkbVar3 != null && !rkbVar3.l) {
-                arrayList.add(lce.h(2, i, rkbVar3));
-                arrayList.add(lce.D(-2, null));
+            m9b m9bVar3 = yk1Var.p1;
+            if (m9bVar3 != null && !m9bVar3.l) {
+                arrayList.add(d3f.h(2, i, m9bVar3));
+                arrayList.add(d3f.D(-2, null));
             }
         }
-        if (jm1Var.f1 && (rkbVar = jm1Var.q1) != null && !rkbVar.l) {
-            arrayList.add(lce.h(2, i, rkbVar));
-            arrayList.add(lce.D(-3, null));
+        if (yk1Var.f1 && (m9bVar = yk1Var.q1) != null && !m9bVar.l) {
+            arrayList.add(d3f.h(2, i, m9bVar));
+            arrayList.add(d3f.D(-3, null));
         }
-        if (jm1Var.r1) {
-            arrayList.add(lce.b(qo6.M0(2131748019, null)));
-            arrayList.add(lce.w(jm1Var.s1));
-            arrayList.add(lce.w(jm1Var.t1));
-            arrayList.add(lce.w(jm1Var.u1));
-            arrayList.add(lce.D(-4, jm1Var.x0));
+        if (yk1Var.r1) {
+            arrayList.add(d3f.b(ki6.M0(2131748019, null)));
+            arrayList.add(d3f.w(yk1Var.s1));
+            arrayList.add(d3f.w(yk1Var.t1));
+            arrayList.add(d3f.w(yk1Var.u1));
+            arrayList.add(d3f.D(-4, yk1Var.x0));
         }
         if (O0 != null && O0.creator) {
-            if (jm1Var.e1) {
-                arrayList.add(lce.b(qo6.M0(2131748040, null)));
-                arrayList.add(lce.k(jm1Var.z0));
-                arrayList.add(lce.D(-5, jm1Var.w0));
-                int f = kq7.w1(jm1Var.r0).r4.k2.f();
-                String M0 = qo6.M0(2131747999, null);
+            if (yk1Var.e1) {
+                arrayList.add(d3f.b(ki6.M0(2131748040, null)));
+                arrayList.add(d3f.k(yk1Var.z0));
+                arrayList.add(d3f.D(-5, yk1Var.w0));
+                int f = gj7.w1(yk1Var.r0).r4.j2.f();
+                String M0 = ki6.M0(2131747999, null);
                 boolean z = false;
-                if (jm1Var.u0 < f) {
+                if (yk1Var.u0 < f) {
                     i2 = f;
                 } else {
                     i2 = 0;
@@ -202,76 +201,76 @@ public final class d implements jhe {
                     Context context = a.b;
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
                     spannableStringBuilder.append((CharSequence) "  L");
-                    hr2 hr2Var = new hr2(0, new ud(i2, null, context, false));
-                    hr2Var.s = an.M(1.0f);
-                    spannableStringBuilder.setSpan(hr2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                    so2 so2Var = new so2(0, new qd(i2, null, context, false));
+                    so2Var.s = nm.M(1.0f);
+                    spannableStringBuilder.setSpan(so2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                     M0 = spannableStringBuilder;
                 }
-                lce i3 = lce.i(1, M0);
-                if (jm1Var.u0 >= f && jm1Var.m1) {
+                d3f i3 = d3f.i(1, M0);
+                if (yk1Var.u0 >= f && yk1Var.m1) {
                     z = true;
                 }
                 i3.N(z);
                 arrayList.add(i3);
-                arrayList.add(lce.D(-8, qo6.M0(2131747998, null)));
+                arrayList.add(d3f.D(-8, ki6.M0(2131747998, null)));
             }
-            if (jm1Var.f1) {
-                arrayList.add(lce.b(qo6.M0(2131748007, null)));
-                arrayList.add(lce.j(3, jm1Var.F0));
-                arrayList.add(lce.D(-6, jm1Var.y0));
+            if (yk1Var.f1) {
+                arrayList.add(d3f.b(ki6.M0(2131748007, null)));
+                arrayList.add(d3f.j(3, yk1Var.F0));
+                arrayList.add(d3f.D(-6, yk1Var.y0));
             }
         }
-        if (yg2.V(kq7.w1(jm1Var.r0).O0(Long.valueOf(-jm1Var.s0))) && kq7.w1(jm1Var.r0).r4.T2.f) {
-            arrayList.add(bc.i(4, ord.u0(ord.dk, jm1Var.q0), cd2.j0(qo6.M0(2131752411, null)), qo6.M0(2131752412, null)));
-            arrayList.add(lce.D(-7, null));
+        if (pe2.V(gj7.w1(yk1Var.r0).O0(Long.valueOf(-yk1Var.s0))) && gj7.w1(yk1Var.r0).r4.S2.f) {
+            arrayList.add(zb.i(4, aje.u0(aje.dk, yk1Var.q0), ab2.j0(ki6.M0(2131752411, null)), ki6.M0(2131752412, null)));
+            arrayList.add(d3f.D(-7, null));
         }
-        if (jm1Var.d1.a()) {
-            jm1Var.U0 = arrayList.size();
-            arrayList.add(lce.n(jm1Var.W0, -2));
+        if (yk1Var.d1.a()) {
+            yk1Var.U0 = arrayList.size();
+            arrayList.add(d3f.n(yk1Var.W0, -2));
             return;
         }
-        arrayList.add(lce.D(-10, null));
+        arrayList.add(d3f.D(-10, null));
     }
 
     private final void g(Object obj, Object obj2) {
         ArrayList arrayList;
         String str;
-        dm1 dm1Var = (dm1) this.b;
+        sk1 sk1Var = (sk1) this.b;
         ArrayList arrayList2 = (ArrayList) obj;
-        wde wdeVar = (wde) obj2;
-        fm1 fm1Var = dm1Var.f;
-        int i = dm1Var.d;
-        int i2 = fm1.H;
+        o4f o4fVar = (o4f) obj2;
+        uk1 uk1Var = sk1Var.f;
+        int i = sk1Var.d;
+        int i2 = uk1.H;
         if (i == 0) {
-            arrayList = fm1Var.s;
+            arrayList = uk1Var.s;
         } else {
-            arrayList = fm1Var.r;
+            arrayList = uk1Var.r;
         }
         int size = arrayList.size();
         int i3 = 0;
         while (i3 < size) {
             Object obj3 = arrayList.get(i3);
             i3++;
-            int i4 = pib.b;
-            lce M = lce.M(pib.class);
+            int i4 = l7b.b;
+            d3f M = d3f.M(l7b.class);
             M.H = (TL_stars.StarsTransaction) obj3;
             M.r = true;
             arrayList2.add(M);
         }
         if (i == 0) {
-            str = fm1Var.w;
+            str = uk1Var.w;
         } else {
-            str = fm1Var.n;
+            str = uk1Var.n;
         }
         if (!TextUtils.isEmpty(str)) {
-            arrayList2.add(lce.q(arrayList2.size(), 7));
-            arrayList2.add(lce.q(arrayList2.size(), 7));
-            arrayList2.add(lce.q(arrayList2.size(), 7));
+            arrayList2.add(d3f.q(arrayList2.size(), 7));
+            arrayList2.add(d3f.q(arrayList2.size(), 7));
+            arrayList2.add(d3f.q(arrayList2.size(), 7));
         }
     }
 
     private final void h(Object obj, Object obj2) {
-        ((ChatActivityEnterView) this.b).z0((Canvas) obj, (ihe) obj2);
+        ((ChatActivityEnterView) this.b).z0((Canvas) obj, (v7f) obj2);
     }
 
     private final void i(java.lang.Object r21, java.lang.Object r22) {

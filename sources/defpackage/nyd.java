@@ -1,17 +1,29 @@
 package defpackage;
-public enum nyd extends u0e {
-    public nyd() {
-        super("ScriptDataEndTagOpen", 17);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class nyd extends TLMethod {
+    public ArrayList<Integer> msg_id;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 17));
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.o()) {
-            eydVar.d(false);
-            eydVar.c = u0e.L;
-            return;
-        }
-        eydVar.h("</");
-        eydVar.c = u0e.f;
+    public final String getName() {
+        return "messages.getFactCheck";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1177696786);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.msg_id);
     }
 }

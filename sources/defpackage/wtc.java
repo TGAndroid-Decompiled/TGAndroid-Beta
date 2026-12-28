@@ -2,40 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class wtc extends TLMethod {
-    public TLRPC.InputDocument after_id;
-    private int flags;
-    public TLRPC.InputDocument id;
-    public boolean unsave;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class wtc extends zsc {
+    public TLRPC.TL_chatBannedRights default_banned_rights;
+    public cic peer;
+    public int version;
 
     @Override
     public final String getName() {
-        return "account.saveMusic";
+        return "updateChatDefaultBannedRights";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.default_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1301859671);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.unsave);
-        this.flags = flag;
-        if (this.after_id == null) {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.id.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.after_id.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(1421875280);
+        this.peer.serializeToStream(outputSerializedData);
+        this.default_banned_rights.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.version);
     }
 }

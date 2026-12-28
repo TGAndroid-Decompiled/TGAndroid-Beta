@@ -1,45 +1,26 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.List;
-public final class b6e {
-    public static final String c;
-    public static final String d;
-    public final v5e a;
-    public final t06 b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+public final class b6e extends TLMethod {
+    public long gift_id;
 
-    static {
-        String str = ghe.a;
-        c = "0";
-        d = "1";
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_stars.starGiftUpgradeAttributes.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public b6e(v5e v5eVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= v5eVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = v5eVar;
-        this.b = t06.q(list);
+    @Override
+    public final String getName() {
+        return "payments.getStarGiftUpgradeAttributes";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && b6e.class == obj.getClass()) {
-            b6e b6eVar = (b6e) obj;
-            if (this.a.equals(b6eVar.a) && this.b.equals(b6eVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    public b6e(v5e v5eVar, int i) {
-        this(v5eVar, t06.u(Integer.valueOf(i)));
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1828948824);
+        outputSerializedData.writeInt64(this.gift_id);
     }
 }

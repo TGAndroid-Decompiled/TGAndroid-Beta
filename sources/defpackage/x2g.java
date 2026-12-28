@@ -1,17 +1,19 @@
 package defpackage;
-public final class x2g implements t68 {
-    public static final x2g a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class x2g extends d2g {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            i2g.b(parcel);
+            b((Bundle) i2g.a(parcel));
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
+
+    public abstract void b(Bundle bundle);
 }

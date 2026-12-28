@@ -1,10 +1,8 @@
 package defpackage;
+public class tmb extends wb3 {
+    public long r;
 
-import android.graphics.Bitmap;
-public final class tmb {
-    public Bitmap a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+    public tmb() {
+        super(1, 0);
+    }
 }

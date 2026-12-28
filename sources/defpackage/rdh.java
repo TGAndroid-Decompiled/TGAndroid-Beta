@@ -1,13 +1,37 @@
 package defpackage;
-
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 public abstract class rdh {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, zvf zvfVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(zvfVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(zvfVar) != obj && atomicReferenceFieldUpdater.get(zvfVar) != obj) {
-                return false;
-            }
+    public static final int[] a;
+
+    static {
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return true;
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

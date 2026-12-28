@@ -1,17 +1,16 @@
 package defpackage;
-public final class afh {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof afh)) {
-            return true;
-        }
-        return false;
-    }
 
-    public final int hashCode() {
-        return -1705342425;
-    }
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class afh {
+    public static final byte[] a;
 
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=play-services-mlkit-image-labeling, enableFirelog=true, firelogEventType=1}";
+    static {
+        Charset.forName("US-ASCII");
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        a = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

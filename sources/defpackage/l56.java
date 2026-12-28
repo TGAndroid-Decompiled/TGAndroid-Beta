@@ -1,42 +1,195 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class l56 implements vi6 {
-    public final m56 a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class l56 implements v44 {
+    public final t56 a;
 
-    public l56(m56 m56Var) {
-        this.a = m56Var;
+    public l56(t56 t56Var) {
+        this.a = t56Var;
     }
 
     @Override
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        int i;
-        ki1 ki1Var = this.a.a.c.c2;
-        if (ki1Var != null) {
-            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
-            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
-            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
-            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
-            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
-            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
-            ui1 ui1Var = ki1Var.a;
-            tL_channelAdminLogEvent.user_id = mfe.h(ui1Var.getAccountInstance().a).n;
-            i = ((e) ui1Var).currentAccount;
-            if (new vh7(i, tL_channelAdminLogEvent, ui1Var.s0, ui1Var.r0, ui1Var.f, ui1Var.X, true).U != xd2.y) {
-                ui1Var.W0();
-                ui1Var.I.f();
-                ui1Var.g1();
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final int d() {
+        return 0;
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final boolean g() {
+        return false;
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final boolean j() {
+        ay3 editText = ((tge) this.a.w0).getEditText();
+        if (editText == null || editText.length() == 0) {
+            return false;
+        }
+        editText.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override
+    public final void k(String str) {
+        tge tgeVar;
+        ay3 editText;
+        kz3[] kz3VarArr;
+        n74 n74Var = this.a.w0;
+        if (!(n74Var instanceof tge) || (editText = (tgeVar = (tge) n74Var).getEditText()) == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = nz3.m(str, tgeVar.getFontMetricsInt(), false, null, 0);
+            if ((m instanceof Spanned) && (kz3VarArr = (kz3[]) ((Spanned) m).getSpans(0, m.length(), kz3.class)) != null) {
+                for (kz3 kz3Var : kz3VarArr) {
+                    kz3Var.b = 0.85f;
+                }
             }
+            editText.setText(editText.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
     @Override
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    public final void n() {
+        t56 t56Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, t56Var.v1, t56Var.getContext());
+        String M0 = ki6.M0(2131751991, null);
+        ze zeVar = alertDialog$Builder.a;
+        zeVar.V = M0;
+        zeVar.X = ki6.M0(2131751992, null);
+        alertDialog$Builder.j(ki6.M0(2131752022, null), new s15(this, (byte) 23));
+        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.o();
     }
 
     @Override
-    public final void c(TLObject tLObject) {
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void v(long j, TLRPC.Document document, String str, boolean z) {
+        nn nnVar;
+        ay3 editText = ((tge) this.a.w0).getEditText();
+        if (editText == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            if (document != null) {
+                nnVar = new nn(document, editText.getPaint().getFontMetricsInt());
+            } else {
+                nnVar = new nn(j, editText.getPaint().getFontMetricsInt());
+            }
+            spannableString.setSpan(nnVar, 0, spannableString.length(), 33);
+            editText.setText(editText.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void u() {
+    }
+
+    @Override
+    public final void f(g1f g1fVar) {
+    }
+
+    @Override
+    public final void h(int i) {
+    }
+
+    @Override
+    public final void m(rrc rrcVar) {
+    }
+
+    @Override
+    public final void q(int i) {
+    }
+
+    @Override
+    public final void r(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void x(long j) {
+    }
+
+    @Override
+    public final void z(rrc rrcVar) {
+    }
+
+    @Override
+    public final void c(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void l(TLRPC.StickerSet stickerSet, x7c x7cVar, boolean z) {
+    }
+
+    @Override
+    public final void t(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void w(View view, TLRPC.Document document, String str, Object obj, sa7 sa7Var, boolean z, int i) {
     }
 }

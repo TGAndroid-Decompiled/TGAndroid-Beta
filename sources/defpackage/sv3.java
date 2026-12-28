@@ -1,28 +1,9 @@
 package defpackage;
+public abstract class sv3 {
+    public static final int a = 0;
 
-import android.view.DisplayCutout;
-public final class sv3 {
-    public final DisplayCutout a;
-
-    public sv3(DisplayCutout displayCutout) {
-        this.a = displayCutout;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    static {
+        for (int i = 0; i < 4; i++) {
         }
-        if (obj != null && sv3.class == obj.getClass()) {
-            return this.a.equals(((sv3) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

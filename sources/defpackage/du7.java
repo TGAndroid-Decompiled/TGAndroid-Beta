@@ -1,112 +1,45 @@
 package defpackage;
+public final class du7 implements Runnable {
+    public final byte a;
+    public final gu7 b;
+    public final q2a c;
+    public final String d;
 
-import java.util.Collection;
-import java.util.Deque;
-import java.util.List;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class du7 implements ExecutorService, AutoCloseable {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final ThreadPoolExecutor a;
-
-    public du7() {
-        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
-        int availableProcessors = Runtime.getRuntime().availableProcessors();
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new li3(defaultThreadFactory, (byte) 2));
-        this.a = threadPoolExecutor;
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
+    public du7(gu7 gu7Var, q2a q2aVar, String str, byte b) {
+        this.a = b;
+        this.b = gu7Var;
+        this.c = q2aVar;
+        this.d = str;
     }
 
     @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public final void close() {
-        a3.e(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        Deque deque = (Deque) b.get();
-        if (deque != null && deque.size() <= 1) {
-            deque.add(runnable);
-            if (deque.size() <= 1) {
-                do {
-                    runnable.run();
-                    deque.removeFirst();
-                    runnable = (Runnable) deque.peekFirst();
-                } while (runnable != null);
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        q2a q2aVar = this.c;
+        gu7 gu7Var = this.b;
+        switch (b) {
+            case 0:
+                q2aVar.dismiss();
+                nm.g(str);
+                u41.b0(gu7Var.a).i(ki6.M0(2131742645, null)).j();
                 return;
-            }
-            return;
+            case 1:
+                gu7Var.getClass();
+                q2aVar.dismiss();
+                nm.g("@".concat(str));
+                u41.b0(gu7Var.a).i(ki6.M0(2131743114, null)).j();
+                return;
+            case 2:
+                q2aVar.dismiss();
+                nm.g(str);
+                u41.b0(gu7Var.a).i(ki6.M0(2131752496, null)).j();
+                return;
+            default:
+                q2aVar.dismiss();
+                nm.g(str);
+                u41.b0(gu7Var.a).i(ki6.M0(2131745899, null)).j();
+                return;
         }
-        this.a.execute(new haa(runnable, (byte) 3));
-    }
-
-    @Override
-    public final List invokeAll(Collection collection) {
-        return this.a.invokeAll(collection);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection) {
-        return this.a.invokeAny(collection);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return this.a.submit(runnable);
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override
-    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAll(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAny(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return this.a.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return this.a.submit(callable);
     }
 }

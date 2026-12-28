@@ -1,85 +1,91 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.concurrent.CancellationException;
+import android.util.Pair;
+import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class su6 implements z23, OnSuccessListener, OnFailureListener {
-    public final wu6 a;
+public final class su6 {
+    public final int a;
+    public i3c b;
+    public long c = -9223372036854775807L;
+    public final ArrayList d = new ArrayList();
+    public final xy5 e = new xy5(this, (byte) 28);
 
-    public su6(wu6 wu6Var) {
-        this.a = wu6Var;
+    public su6(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void D0(w23 w23Var) {
-        wu6 wu6Var = this.a;
-        wu6Var.O = true;
-        String str = w23Var.c;
-        wu6Var.a.setText(str);
-        wu6Var.u(str, w23Var);
-        wu6Var.J = w23Var;
-        wu6Var.I = (byte) 0;
-        wu6Var.O = false;
-        SharedPreferences.Editor edit = kq7.g1().edit();
-        edit.putString("phone_code_last_matched_" + w23Var.c, w23Var.d).apply();
-        an.i3(new nu6(wu6Var, (byte) 3), 300L);
-        uu6 uu6Var = wu6Var.b;
-        uu6Var.requestFocus();
-        uu6Var.setSelection(uu6Var.length());
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
-        int i;
-        wu6 wu6Var = this.a;
-        xu6 xu6Var = wu6Var.m0;
-        if (!wu6Var.f0) {
-            if (exc instanceof ConnectionsManager.RequestException) {
-                String message = exc.getMessage();
-                if (message != null) {
-                    if (message.contains("SESSION_PASSWORD_NEEDED")) {
-                        TLMethod<?> tLMethod = new TLMethod<>();
-                        i = ((e) xu6Var).currentAccount;
-                        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ru6(wu6Var, (byte) 1), 10);
-                        return;
-                    }
-                    boolean z = a41.a;
-                    new x51(xu6Var.d0, null).f0(message, false);
-                }
-            } else if (!(exc instanceof CancellationException)) {
-                mk4.g(exc, true);
-            }
-            if (wu6Var.o()) {
-                wu6Var.t(false);
-            }
-        }
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
-        wu6 wu6Var = this.a;
-        xu6 xu6Var = wu6Var.m0;
-        if (wu6Var.f0) {
+    public final void a() {
+        if (this.b == null) {
             return;
         }
-        if (auth_authorization instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-            TLRPC.TL_auth_authorizationSignUpRequired tL_auth_authorizationSignUpRequired = (TLRPC.TL_auth_authorizationSignUpRequired) auth_authorization;
-            xu6Var.v0 = tL_auth_authorizationSignUpRequired.sim_check_required;
-            TLRPC.TL_help_termsOfService tL_help_termsOfService = tL_auth_authorizationSignUpRequired.terms_of_service;
-            if (tL_help_termsOfService != null) {
-                xu6Var.y0 = tL_help_termsOfService;
-            }
-            xu6Var.a2(5, true, sw2.m("fromFirebasePhoneNumberVerification", true), false);
-        } else if (auth_authorization instanceof TLRPC.TL_auth_authorization) {
-            xu6Var.S1((TLRPC.TL_auth_authorization) auth_authorization, false);
-        } else {
-            wu6Var.t(false);
+        e();
+        this.b = null;
+    }
+
+    public final r94 b(ea4 ea4Var) {
+        return new r94(this, ea4Var, (byte) 1);
+    }
+
+    public final long c() {
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        long j = 0;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Pair pair = (Pair) obj;
+            j += ((Long) pair.second).longValue() - ((Long) pair.first).longValue();
         }
+        return j;
+    }
+
+    public final void d(long j, long j2) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i >= arrayList.size() || ((Long) ((Pair) arrayList.get(i)).first).longValue() > j) {
+                break;
+            }
+            i++;
+        }
+        arrayList.add(i, new Pair(Long.valueOf(j), Long.valueOf(j2)));
+        int max = Math.max(0, i - 1);
+        while (max < arrayList.size() - 1) {
+            Pair pair = (Pair) arrayList.get(max);
+            int i2 = max + 1;
+            Pair pair2 = (Pair) arrayList.get(i2);
+            if (((Long) pair.second).longValue() >= ((Long) pair2.first).longValue()) {
+                arrayList.set(max, new Pair((Long) pair.first, Long.valueOf(Math.max(((Long) pair.second).longValue(), ((Long) pair2.second).longValue()))));
+                arrayList.remove(i2);
+            } else {
+                max = i2;
+            }
+        }
+    }
+
+    public final void e() {
+        nm.r(this.e);
+        if (this.b == null || c() < 3000) {
+            return;
+        }
+        ?? tLMethod = new TLMethod();
+        tLMethod.id = this.b;
+        tLMethod.listened_duration = (int) Math.round(c() / 1000.0d);
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, null);
+        this.c = -9223372036854775807L;
+        this.d.clear();
+    }
+
+    public final void f(i3c i3cVar) {
+        nm.r(this.e);
+        if (i3cVar.id == 0) {
+            i3cVar = null;
+        }
+        this.b = i3cVar;
+        this.c = -9223372036854775807L;
+        this.d.clear();
     }
 }

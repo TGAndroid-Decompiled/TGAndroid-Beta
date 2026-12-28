@@ -1,58 +1,39 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class dnd extends wf2 {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class dnd extends TLMethod {
+    public csb business_work_hours;
+    private int flags;
+
     @Override
-    public final void M3(vh7 vh7Var, qh7 qh7Var, boolean z, boolean z2, boolean z3) {
-        pxa.y();
-        try {
-            super.M3(vh7Var, qh7Var, z, z2, z3);
-        } finally {
-            pxa.x();
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+    }
+
+    @Override
+    public final String getName() {
+        return "account.updateBusinessWorkHours";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1258348646);
+        int i = this.flags;
+        if (this.business_work_hours != null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        pxa.y();
-        try {
-            super.draw(canvas);
-        } finally {
-            pxa.x();
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.business_work_hours.serializeToStream(outputSerializedData);
         }
-    }
-
-    @Override
-    public final int getParentWidth() {
-        return g19.E(128.0f, an.q.x, 2);
-    }
-
-    @Override
-    public final boolean isPressed() {
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        pxa.y();
-        try {
-            super.onLayout(z, i, i2, i3, i4);
-        } finally {
-            pxa.x();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        pxa.y();
-        try {
-            super.onMeasure(i, i2);
-        } finally {
-            pxa.x();
-        }
-    }
-
-    @Override
-    public final void w4() {
     }
 }

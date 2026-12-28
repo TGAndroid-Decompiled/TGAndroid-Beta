@@ -1,22 +1,15 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class tmc extends TLObject {
-    public static tmc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1334846497) {
-            if (i != -352454890) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.reactions = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (tmc) TLObject.TLdeserialize("messages.Reactions", tLObject, inputSerializedData, i, z);
+public final class tmc extends rmc {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.size = inputSerializedData.readInt32(z);
+        this.dc_id = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.file_hash = inputSerializedData.readByteArray(z);
+        this.secret = inputSerializedData.readByteArray(z);
     }
 }

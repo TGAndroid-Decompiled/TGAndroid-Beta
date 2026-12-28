@@ -1,115 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.util.Log;
-import java.util.List;
-public final class lt7 {
-    public byte a;
-    public int b;
-    public String c;
-    public Object d;
-    public Object e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class lt7 extends Drawable {
+    public final Paint a;
+    public final RectF b;
+    public final float c;
+    public float d;
+    public final float e;
 
-    public static String b(yq4 yq4Var) {
-        yq4Var.a();
-        nr4 nr4Var = yq4Var.c;
-        String str = nr4Var.e;
-        if (str != null) {
-            return str;
-        }
-        yq4Var.a();
-        String str2 = nr4Var.b;
-        if (!str2.startsWith("1:")) {
-            return str2;
-        }
-        String[] split = str2.split(":");
-        if (split.length < 2) {
-            return null;
-        }
-        String str3 = split[1];
-        if (str3.isEmpty()) {
-            return null;
-        }
-        return str3;
+    public lt7(float f, float f2, int i) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new RectF();
+        paint.setColor(i);
+        this.c = f;
+        this.e = f2;
     }
 
-    public final synchronized String a() {
-        if (this.c == null) {
-            f();
-        }
-        return this.c;
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float M = nm.M(4.0f) / this.e;
+        int q1 = aje.q1(this.d, 318767104);
+        Paint paint = this.a;
+        paint.setShadowLayer(M, 0.0f, 0.0f, q1);
+        float f = this.d;
+        float f2 = this.c;
+        canvas.drawRoundRect(rectF, f2 * f, f2 * f, paint);
     }
 
-    public final synchronized int c() {
-        PackageInfo d;
-        if (this.b == 0 && (d = d("com.google.android.gms")) != null) {
-            this.b = d.versionCode;
-        }
-        return this.b;
+    @Override
+    public final int getOpacity() {
+        return -3;
     }
 
-    public final PackageInfo d(String str) {
-        try {
-            return ((Context) this.d).getPackageManager().getPackageInfo(str, 0);
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.w("FirebaseMessaging", "Failed to find package " + e);
-            return null;
-        }
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
     }
 
-    public final boolean e() {
-        byte b;
-        synchronized (this) {
-            b = this.a;
-            if (b == 0) {
-                PackageManager packageManager = ((Context) this.d).getPackageManager();
-                if (packageManager.checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
-                    Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
-                    b = 0;
-                } else {
-                    if (!c4h.a()) {
-                        Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-                        intent.setPackage("com.google.android.gms");
-                        List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-                        if (queryIntentServices != null && queryIntentServices.size() > 0) {
-                            this.a = (byte) 1;
-                            b = 1;
-                        }
-                    }
-                    Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-                    intent2.setPackage("com.google.android.gms");
-                    List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-                    if (queryBroadcastReceivers != null && queryBroadcastReceivers.size() > 0) {
-                        this.a = (byte) 2;
-                        b = 2;
-                    } else {
-                        Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
-                        if (c4h.a()) {
-                            this.a = (byte) 2;
-                            b = 2;
-                        } else {
-                            this.a = (byte) 1;
-                            b = 1;
-                        }
-                    }
-                }
-            }
-        }
-        if (b != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final synchronized void f() {
-        PackageInfo d = d(((Context) this.d).getPackageName());
-        if (d != null) {
-            this.c = Integer.toString(d.versionCode);
-            this.e = d.versionName;
-        }
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

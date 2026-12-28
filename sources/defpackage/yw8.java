@@ -1,166 +1,43 @@
 package defpackage;
-
-import android.os.Bundle;
-import j$.util.Objects;
 public final class yw8 {
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final Object a;
+    public final String a;
     public final int b;
-    public final l67 c;
-    public final Object d;
-    public final int e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final int i;
+    public final int c;
+    public final boolean d;
 
-    static {
-        String str = ghe.a;
-        j = "0";
-        k = "1";
-        l = "2";
-        m = "3";
-        n = "4";
-        o = "5";
-        p = "6";
-    }
-
-    public yw8(Object obj, int i, l67 l67Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
-        boolean z;
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        i4h.f(i2 >= 0);
-        this.a = obj;
+    public yw8(int i, int i2, String str, boolean z) {
+        this.a = str;
         this.b = i;
-        this.c = l67Var;
-        this.d = obj2;
-        this.e = i2;
-        this.f = j2;
-        this.g = j3;
-        this.h = i3;
-        this.i = i4;
-    }
-
-    public final boolean a(yw8 yw8Var) {
-        if (this.b == yw8Var.b && this.e == yw8Var.e && this.f == yw8Var.f && this.g == yw8Var.g && this.h == yw8Var.h && this.i == yw8Var.i && Objects.equals(this.c, yw8Var.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final yw8 b(boolean z, boolean z2) {
-        int i;
-        l67 l67Var;
-        long j2;
-        long j3;
-        int i2;
-        int i3;
-        if (z && z2) {
-            return this;
-        }
-        int i4 = 0;
-        if (z2) {
-            i = this.b;
-        } else {
-            i = 0;
-        }
-        if (z) {
-            l67Var = this.c;
-        } else {
-            l67Var = null;
-        }
-        if (z2) {
-            i4 = this.e;
-        }
-        int i5 = i4;
-        if (z) {
-            long j4 = this.f;
-            long j5 = this.g;
-            i2 = this.h;
-            i3 = this.i;
-            j3 = j5;
-            j2 = j4;
-        } else {
-            j2 = 0;
-            j3 = 0;
-            i2 = -1;
-            i3 = -1;
-        }
-        return new yw8(this.a, i, l67Var, this.d, i5, j2, j3, i2, i3);
-    }
-
-    public final Bundle c(int i) {
-        Bundle bundle = new Bundle();
-        int i2 = this.b;
-        if (i < 3 || i2 != 0) {
-            bundle.putInt(j, i2);
-        }
-        l67 l67Var = this.c;
-        if (l67Var != null) {
-            bundle.putBundle(k, l67Var.b(i, false));
-        }
-        int i3 = this.e;
-        if (i < 3 || i3 != 0) {
-            bundle.putInt(l, i3);
-        }
-        long j2 = this.f;
-        if (i < 3 || j2 != 0) {
-            bundle.putLong(m, j2);
-        }
-        long j3 = this.g;
-        if (i < 3 || j3 != 0) {
-            bundle.putLong(n, j3);
-        }
-        int i4 = this.h;
-        if (i4 != -1) {
-            bundle.putInt(o, i4);
-        }
-        int i5 = this.i;
-        if (i5 != -1) {
-            bundle.putInt(p, i5);
-        }
-        return bundle;
+        this.c = i2;
+        this.d = z;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && yw8.class == obj.getClass()) {
-            yw8 yw8Var = (yw8) obj;
-            if (a(yw8Var) && Objects.equals(this.a, yw8Var.a) && Objects.equals(this.d, yw8Var.d)) {
+        if (this != obj) {
+            if (obj instanceof yw8) {
+                yw8 yw8Var = (yw8) obj;
+                if (!this.a.equals(yw8Var.a) || this.b != yw8Var.b || this.c != yw8Var.c || this.d != yw8Var.d) {
+                    return false;
+                }
                 return true;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
+        int i;
+        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
+        if (this.d) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return hashCode + i;
     }
 
     public final String toString() {
-        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
-        int i = this.h;
-        if (i == -1) {
-            return str;
-        }
-        StringBuilder l2 = w50.l(str, ", contentPos=");
-        l2.append(this.g);
-        l2.append(", adGroup=");
-        l2.append(i);
-        l2.append(", ad=");
-        l2.append(this.i);
-        return l2.toString();
+        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

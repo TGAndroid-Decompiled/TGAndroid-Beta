@@ -1,18 +1,41 @@
 package defpackage;
-public final class la0 implements t68 {
-    public static final la0 a = new Object();
-    public static final cj4 b = cj4.c("processName");
-    public static final cj4 c = cj4.c("pid");
-    public static final cj4 d = cj4.c("importance");
-    public static final cj4 e = cj4.c("defaultProcess");
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        m59 m59Var = (m59) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, m59Var.a);
-        u68Var.e(c, m59Var.b);
-        u68Var.e(d, m59Var.c);
-        u68Var.d(e, m59Var.d);
+import java.util.Arrays;
+public final class la0 extends z03 {
+    public final String a;
+    public final byte[] b;
+
+    public la0(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof z03) {
+                z03 z03Var = (z03) obj;
+                la0 la0Var = (la0) z03Var;
+                if (this.a.equals(la0Var.a)) {
+                    if (z03Var instanceof la0) {
+                        la0Var = (la0) z03Var;
+                    }
+                    if (Arrays.equals(this.b, la0Var.b)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+    }
+
+    public final String toString() {
+        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
     }
 }

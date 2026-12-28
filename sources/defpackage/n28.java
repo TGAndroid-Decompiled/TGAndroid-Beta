@@ -1,11 +1,9 @@
 package defpackage;
+public final class n28 extends kwf {
+    public final cp5 b;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class n28 {
-    public byte a;
-    public boolean b;
-    public boolean c;
-    public Path d;
-    public RectF e;
+    public n28(int i, String str, cp5 cp5Var) {
+        super(i, str);
+        this.b = cp5Var;
+    }
 }

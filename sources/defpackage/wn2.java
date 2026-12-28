@@ -1,128 +1,259 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class wn2 extends raf {
-    public final boolean l;
-    public final ArrayList m;
-    public final zvd n;
-    public a67 o;
-    public un2 p;
-    public vn2 q;
-    public long r;
-    public long s;
+import java.util.Arrays;
+public final class wn2 {
+    public static final wn2 h = new wn2(1, 2, 3, null, -1, -1);
+    public static final wn2 i = new wn2(1, 1, 2, null, -1, -1);
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final byte[] d;
+    public final int e;
+    public final int f;
+    public int g;
 
-    public wn2(x94 x94Var) {
-        super((kj0) x94Var.d);
-        this.o = new a67((z57) x94Var.e);
-        this.l = x94Var.b;
-        this.m = new ArrayList();
-        this.n = new zvd();
+    static {
+        String str = t7f.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
     }
 
-    @Override
-    public final void A(awd awdVar) {
-        if (this.q != null) {
-            return;
+    public wn2(int i2, int i3, int i4, byte[] bArr, int i5, int i6) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = bArr;
+        this.e = i5;
+        this.f = i6;
+    }
+
+    public static String b(int i2) {
+        if (i2 != -1) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    return emb.j(i2, "Undefined color range ");
+                }
+                return "Limited range";
+            }
+            return "Full range";
         }
-        C(awdVar);
+        return "Unset color range";
     }
 
-    public final void C(defpackage.awd r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wn2.C(awd):void");
+    public static String c(int i2) {
+        if (i2 != -1) {
+            if (i2 != 6) {
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        return emb.j(i2, "Undefined color space ");
+                    }
+                    return "BT601";
+                }
+                return "BT709";
+            }
+            return "BT2020";
+        }
+        return "Unset color space";
     }
 
-    @Override
-    public final boolean a(l67 l67Var) {
-        kj0 kj0Var = this.k;
-        if (kj0Var.a(l67Var)) {
-            if (!this.l && !kj0Var.i().e.equals(l67Var.e)) {
+    public static int d(int i2) {
+        if (i2 != 1) {
+            if (i2 != 2) {
+                if (i2 != 6) {
+                    if (i2 != 7) {
+                        if (i2 != 10) {
+                            return 1;
+                        }
+                        return 4;
+                    }
+                    return 18;
+                }
+                return 16;
+            }
+            return 13;
+        }
+        return 8;
+    }
+
+    public static String e(int i2) {
+        if (i2 != -1) {
+            if (i2 != 10) {
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        if (i2 != 3) {
+                            if (i2 != 6) {
+                                if (i2 != 7) {
+                                    return emb.j(i2, "Undefined color transfer ");
+                                }
+                                return "HLG";
+                            }
+                            return "ST2084 PQ";
+                        }
+                        return "SDR SMPTE 170M";
+                    }
+                    return "sRGB";
+                }
+                return "Linear";
+            }
+            return "Gamma 2.2";
+        }
+        return "Unset color transfer";
+    }
+
+    public static boolean g(wn2 wn2Var) {
+        if (wn2Var == null) {
+            return true;
+        }
+        int i2 = wn2Var.a;
+        if (i2 == -1 || i2 == 1 || i2 == 2) {
+            int i3 = wn2Var.b;
+            if (i3 == -1 || i3 == 2) {
+                int i4 = wn2Var.c;
+                if ((i4 == -1 || i4 == 3) && wn2Var.d == null) {
+                    int i5 = wn2Var.f;
+                    if (i5 == -1 || i5 == 8) {
+                        int i6 = wn2Var.e;
+                        if (i6 == -1 || i6 == 8) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
                 return false;
             }
+            return false;
+        }
+        return false;
+    }
+
+    public static boolean h(wn2 wn2Var) {
+        if (wn2Var != null) {
+            int i2 = wn2Var.c;
+            if (i2 == 7 || i2 == 6) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static int i(int i2) {
+        if (i2 == 1) {
+            return 1;
+        }
+        if (i2 == 9) {
+            return 6;
+        }
+        if (i2 != 4 && i2 != 5 && i2 != 6 && i2 != 7) {
+            return -1;
+        }
+        return 2;
+    }
+
+    public static int j(int i2) {
+        if (i2 != 1) {
+            if (i2 != 4) {
+                if (i2 != 13) {
+                    if (i2 == 16) {
+                        return 6;
+                    }
+                    if (i2 == 18) {
+                        return 7;
+                    }
+                    if (i2 != 6 && i2 != 7) {
+                        return -1;
+                    }
+                    return 3;
+                }
+                return 2;
+            }
+            return 10;
+        }
+        return 3;
+    }
+
+    public final vn2 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.e = this.d;
+        obj.d = this.e;
+        obj.f = this.f;
+        return obj;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && wn2.class == obj.getClass()) {
+            wn2 wn2Var = (wn2) obj;
+            if (this.a == wn2Var.a && this.b == wn2Var.b && this.c == wn2Var.c && Arrays.equals(this.d, wn2Var.d) && this.e == wn2Var.e && this.f == wn2Var.f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean f() {
+        if (this.a != -1 && this.b != -1 && this.c != -1) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final c77 c(xc7 xc7Var, t63 t63Var, long j) {
-        tn2 tn2Var = new tn2(this.k.c(xc7Var, t63Var, j), !this.o.g, this.r, this.s, this.l);
-        this.m.add(tn2Var);
-        return tn2Var;
+    public final int hashCode() {
+        int i2 = this.g;
+        if (i2 == 0) {
+            int hashCode = ((((Arrays.hashCode(this.d) + ((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31)) * 31) + this.e) * 31) + this.f;
+            this.g = hashCode;
+            return hashCode;
+        }
+        return i2;
     }
 
-    @Override
-    public final void k() {
-        vn2 vn2Var = this.q;
-        if (vn2Var == null) {
-            super.k();
-            return;
+    public final String toString() {
+        boolean z;
+        String str;
+        StringBuilder sb = new StringBuilder("ColorInfo(");
+        sb.append(c(this.a));
+        sb.append(", ");
+        sb.append(b(this.b));
+        sb.append(", ");
+        sb.append(e(this.c));
+        sb.append(", ");
+        if (this.d != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw vn2Var;
-    }
-
-    @Override
-    public final void o(c77 c77Var) {
-        ArrayList arrayList = this.m;
-        i4h.q(arrayList.remove(c77Var));
-        this.k.o(((tn2) c77Var).a);
-        if (arrayList.isEmpty() && !this.o.e) {
-            un2 un2Var = this.p;
-            un2Var.getClass();
-            C(un2Var.e);
+        sb.append(z);
+        sb.append(", ");
+        String str2 = "NA";
+        int i2 = this.e;
+        if (i2 == -1) {
+            str = "NA";
+        } else {
+            str = mq1.o(i2, "bit Luma");
         }
-    }
-
-    @Override
-    public final void q() {
-        super.q();
-        this.q = null;
-        this.p = null;
-    }
-
-    @Override
-    public final void t(l67 l67Var) {
-        un2 un2Var;
-        un2 un2Var2;
-        long j;
-        boolean z = this.l;
-        if (z) {
-            a67 a67Var = this.o;
-            this.o = l67Var.e;
-            if (this.p != null) {
-                ArrayList arrayList = this.m;
-                if (!arrayList.isEmpty() && (un2Var2 = this.p) != null && !this.o.e) {
-                    long j2 = 0;
-                    long j3 = un2Var2.e.m(0, this.n, 0L).k;
-                    if (a67Var.f) {
-                        j = -j3;
-                    } else {
-                        j = 0;
-                    }
-                    a67 a67Var2 = this.o;
-                    if (a67Var2.f) {
-                        j2 = j3;
-                    }
-                    long j4 = this.r;
-                    long j5 = a67Var2.b;
-                    long j6 = (((j + j2) + j5) - a67Var.b) + j4;
-                    this.r = j6;
-                    long j7 = a67Var2.d;
-                    long j8 = Long.MIN_VALUE;
-                    if (j7 != Long.MIN_VALUE) {
-                        j8 = (j6 + j7) - j5;
-                    }
-                    this.s = j8;
-                    int size = arrayList.size();
-                    for (int i = 0; i < size; i++) {
-                        ((tn2) arrayList.get(i)).b(this.r, this.s);
-                    }
-                }
-            }
+        sb.append(str);
+        sb.append(", ");
+        int i3 = this.f;
+        if (i3 != -1) {
+            str2 = mq1.o(i3, "bit Chroma");
         }
-        un2 un2Var3 = this.p;
-        super.t(l67Var);
-        if (z && (un2Var = this.p) != null && un2Var == un2Var3) {
-            C(un2Var.e);
-        }
+        return h50.k(sb, str2, ")");
     }
 }

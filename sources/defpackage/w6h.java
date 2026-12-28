@@ -1,6 +1,17 @@
 package defpackage;
+public final class w6h implements mz7 {
+    public static final w6h a = new Object();
 
-import android.content.SharedPreferences;
-public abstract class w6h {
-    public static SharedPreferences a;
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

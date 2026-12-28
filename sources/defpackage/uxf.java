@@ -1,17 +1,58 @@
 package defpackage;
-public final class uxf implements t68 {
-    public static final uxf a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, new djf(1)));
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+public final class uxf extends wxf {
+    public final RenderNode e;
+    public Bitmap f;
+    public Paint g;
+    public Rect h;
+
+    public uxf(int i, int i2, int i3, int i4, String str) {
+        super(i, i2, i3, i4);
+        RenderNode renderNode = new RenderNode(str);
+        this.e = renderNode;
+        renderNode.setPosition(i, i2, i3, i4);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final Canvas a() {
+        return this.e.beginRecording(this.c - this.a, this.d - this.b);
+    }
+
+    @Override
+    public final void b() {
+        this.e.discardDisplayList();
+    }
+
+    @Override
+    public final void c(android.graphics.Canvas r28, float r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uxf.c(android.graphics.Canvas, float):void");
+    }
+
+    @Override
+    public final void d() {
+        this.e.endRecording();
+    }
+
+    @Override
+    public final boolean e() {
+        return this.e.hasDisplayList();
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        long j = this.c - this.a;
+        long j2 = this.d - this.b;
+        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new ClassCastException();
+        this.e.setUseCompositingLayer(z, null);
     }
 }

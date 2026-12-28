@@ -1,16 +1,32 @@
 package defpackage;
-public final class oha extends pha {
-    public final long d;
-    public final long e;
 
-    public oha(dk9 dk9Var, long j, long j2, long j3, long j4) {
-        super(dk9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+import j$.util.Objects;
+import java.util.HashSet;
+public final class oha {
+    public static final oha b = new oha(new HashSet());
+    public static final String c;
+    public final pv5 a;
+
+    static {
+        String str = t7f.a;
+        c = "0";
     }
 
-    @Override
-    public final pha a() {
-        return new oha(this.a, this.b, 0L, this.d, this.e);
+    public oha(HashSet hashSet) {
+        this.a = pv5.q(hashSet);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof oha)) {
+            return false;
+        }
+        return this.a.equals(((oha) obj).a);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 }

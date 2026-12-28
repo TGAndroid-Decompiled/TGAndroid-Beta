@@ -1,36 +1,20 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class h74 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final j94 c;
+import java.util.regex.Pattern;
+public final class h74 extends mw5 {
+    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
 
-    public h74(j94 j94Var, boolean z, byte b) {
-        this.a = b;
-        this.c = j94Var;
-        this.b = z;
+    @Override
+    public final wp6 b() {
+        String a = a(e);
+        if (a != null) {
+            return e(qo5.a(a));
+        }
+        return null;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        j94 j94Var = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    j94Var.y.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    j94Var.H.setVisibility(4);
-                    return;
-                }
-                return;
-        }
+    public final char c() {
+        return '&';
     }
 }

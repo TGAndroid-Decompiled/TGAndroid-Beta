@@ -1,3 +1,8 @@
 package defpackage;
-public interface x7h {
+public abstract class x7h {
+    public static final int a = 0;
+
+    static {
+        kch kchVar = kch.c;
+    }
 }

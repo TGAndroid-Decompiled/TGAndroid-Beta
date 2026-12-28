@@ -1,28 +1,41 @@
 package defpackage;
-public final class t61 implements Runnable {
-    public final byte a;
-    public final a71 b;
 
-    public t61(a71 a71Var, byte b) {
+import android.animation.ValueAnimator;
+public final class t61 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final v61 b;
+
+    public t61(v61 v61Var, byte b) {
         this.a = b;
-        this.b = a71Var;
+        this.b = v61Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        a71 a71Var = this.b;
+        v61 v61Var = this.b;
         switch (b) {
             case 0:
-                a71Var.r0();
+                v61Var.a0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                v61Var.invalidate();
                 return;
             case 1:
-                a71Var.v0();
+                v61Var.g0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v61Var.invalidate();
+                return;
+            case 2:
+                v61Var.T = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v61Var.invalidate();
+                return;
+            case 3:
+                v61Var.getClass();
+                v61Var.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v61Var.invalidate();
                 return;
             default:
-                t61 t61Var = a71Var.e;
-                an.r(t61Var);
-                an.i3(t61Var, 5000L);
+                v61Var.getClass();
+                v61Var.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v61Var.invalidate();
                 return;
         }
     }

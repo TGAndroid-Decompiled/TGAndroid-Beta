@@ -1,35 +1,23 @@
 package defpackage;
-public final class wtb implements Runnable {
-    public final byte a;
-    public final lvb b;
-    public final boolean c;
 
-    public wtb(lvb lvbVar, boolean z, byte b) {
-        this.a = b;
-        this.b = lvbVar;
-        this.c = z;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class wtb extends esb {
+    public boolean new_value;
+
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionToggleAntiSpam";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        lvb lvbVar = this.b;
-        switch (b) {
-            case 0:
-                lvbVar.V = null;
-                lvbVar.e = false;
-                lvbVar.p(z);
-                return;
-            case 1:
-                lvbVar.d(z);
-                return;
-            default:
-                if (!z) {
-                    lvbVar.N0.b(false, false);
-                    return;
-                }
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.new_value = inputSerializedData.readBool(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1693675004);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

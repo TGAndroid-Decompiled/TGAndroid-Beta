@@ -1,114 +1,178 @@
 package defpackage;
-public final class fc9 {
-    public final double a;
-    public int b;
-    public int i;
-    public boolean j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float o;
-    public float p;
-    public boolean q;
-    public double r;
-    public double s;
-    public int t;
-    public int u;
-    public double v;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class fc9 extends FrameLayout implements tie {
+    public final Paint a;
+    private Path b;
+    public final RectF c;
+    public final float d;
+    public final cg0 e;
+    public final ImageView f;
+    public final TextView h;
+    public final View n;
+    public float r;
+    public final Drawable s;
     public int w;
-    public float[] x;
-    public double y;
-    public double[] c = new double[1024];
-    public float[] d = new float[1024];
-    public float[] e = new float[1024];
-    public float[] f = new float[1024];
-    public float[] g = new float[1024];
-    public float[] h = new float[1024];
-    public double z = Double.NEGATIVE_INFINITY;
-    public final double[] A = new double[3];
-    public final float[] B = new float[3];
+    public id9 x;
 
-    public fc9(double d) {
-        this.a = d;
+    public fc9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = nm.M(32.0f);
+        View view = new View(context);
+        this.n = view;
+        addView(view, nqh.c(-1.0f, -1));
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        Drawable mutate = context.getDrawable(2131232341).mutate();
+        this.s = mutate;
+        imageView.setImageDrawable(mutate);
+        addView(imageView, nqh.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        cg0 cg0Var = new cg0(context);
+        this.e = cg0Var;
+        addView(cg0Var, nqh.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.h = textView;
+        textView.setImportantForAccessibility(2);
+        textView.setTextColor(aje.v0(null, aje.h8, false));
+        textView.setTypeface(nm.o());
+        addView(textView, nqh.i(-1.0f, -2.0f, 8388627, 40.0f, 0.0f, 8.0f, 0.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(nm.M(1.0f));
+        setWillNotDraw(false);
+        setOutlineProgress(this.r);
     }
 
-    public static float a(float[] fArr, double d) {
-        int i;
-        int floor = (int) Math.floor(d);
-        if (floor >= 0 && (i = floor + 1) < fArr.length) {
-            float f = (float) (d - floor);
-            return (fArr[i] * f) + ((1.0f - f) * fArr[floor]);
-        }
-        return 0.0f;
-    }
-
-    public static double e(double d) {
-        double min = Math.min(d / 0.08d, 1.0d);
-        double d2 = min * min;
-        return Math.exp((-Math.max(d - 0.08d, 0.0d)) / 0.28d) * (3.0d - (min * 2.0d)) * d2;
-    }
-
-    public static float g(float f, float f2, double d, double d2, double d3) {
-        float exp = (float) (1.0d - Math.exp((-1.0d) / (d * d3)));
-        float exp2 = (float) (1.0d - Math.exp((-1.0d) / (d2 * d3)));
-        float f3 = f2 - f;
-        if (f2 <= f) {
-            exp = exp2;
-        }
-        return (f3 * exp) + f;
-    }
-
-    public final int b(double d) {
-        int i = this.b;
-        if (i != 0) {
-            int i2 = 0;
-            if (d >= this.c[0]) {
-                int i3 = i - 1;
-                while (i2 < i3) {
-                    int i4 = ((i2 + i3) + 1) / 2;
-                    if (this.c[i4] <= d) {
-                        i2 = i4;
-                    } else {
-                        i3 = i4 - 1;
-                    }
+    public final void a(int i, TLRPC.ReactionCount reactionCount) {
+        int i2 = reactionCount.count;
+        this.w = i2;
+        this.h.setText(ki6.S(null, i2));
+        id9 e = id9.e(reactionCount.reaction);
+        this.x = e;
+        String str = e.f;
+        ImageView imageView = this.f;
+        cg0 cg0Var = this.e;
+        if (str != null) {
+            ArrayList arrayList = sy6.e0(i).h;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                dqb dqbVar = (dqb) obj;
+                if (dqbVar.reaction.equals(this.x.f)) {
+                    cg0Var.o(yt5.b(dqbVar.center_icon), "40_40_lastreactframe", "webp", at3.f(dqbVar.static_icon, aje.U6, 1.0f, null), dqbVar);
+                    cg0Var.setVisibility(0);
+                    imageView.setVisibility(8);
+                    return;
                 }
-                return i2;
             }
-            return -1;
-        }
-        return -1;
-    }
-
-    public final int c(double d) {
-        return this.t + ((int) Math.floor(((d - this.s) / this.r) + 1.0E-9d));
-    }
-
-    public final boolean d(double r23, defpackage.ec9 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fc9.d(double, ec9):boolean");
-    }
-
-    public final void f() {
-        if (!this.j) {
             return;
         }
-        while (true) {
-            int i = this.i;
-            if (i < this.b) {
-                float f = this.o;
-                float f2 = this.d[i];
-                float f3 = this.k;
-                this.o = g(f, Math.min(Math.max((f2 - f3) / Math.max(this.l - f3, 0.001f), 0.0f), 1.0f), 0.02d, 0.18d, this.a);
-                float f4 = this.p;
-                float f5 = this.e[i];
-                float f6 = this.m;
-                float g = g(f4, Math.min(Math.max((f5 - f6) / Math.max(this.n - f6, 0.001f), 0.0f), 1.0f), 0.05d, 0.4d, this.a);
-                this.p = g;
-                this.g[i] = this.o;
-                this.h[i] = g;
-                this.i++;
-            } else {
-                return;
+        cg0Var.setAnimatedEmojiDrawable(new cn(0, i, this.x.g));
+        cg0Var.setVisibility(0);
+        imageView.setVisibility(8);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.nk));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        float f = this.d;
+        canvas.drawRoundRect(rectF, f, f, this.a);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+        accessibilityNodeInfo.setClickable(true);
+        if (this.r > 0.5d) {
+            accessibilityNodeInfo.setSelected(true);
+        }
+        id9 id9Var = this.x;
+        int i = this.w;
+        if (id9Var != null) {
+            accessibilityNodeInfo.setText(ki6.G(i, "AccDescrNumberOfPeopleReactions", id9Var));
+        } else {
+            accessibilityNodeInfo.setText(ki6.G(i, "ReactionsCount", new Object[0]));
+        }
+    }
+
+    public void setCounter(int i) {
+        this.w = i;
+        this.h.setText(ki6.S(null, i));
+        this.f.setVisibility(0);
+        this.e.setVisibility(8);
+    }
+
+    public void setOutlineProgress(float f) {
+        this.r = f;
+        int i = aje.lk;
+        int v0 = aje.v0(null, i, false);
+        int p = ro2.p(aje.v0(null, i, false), 16);
+        int i2 = aje.ok;
+        int f2 = ro2.f(f, aje.v0(null, aje.nk, false), aje.v0(null, i2, false));
+        this.a.setColor(ro2.f(f, p, v0));
+        this.h.setTextColor(f2);
+        this.s.setColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.MULTIPLY));
+        int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        float f3 = this.d;
+        View view = this.n;
+        if (i3 == 0) {
+            int i4 = (int) f3;
+            int p2 = ro2.p(aje.v0(null, i2, false), 76);
+            cke.R(view, aje.h0(i4, i4, i4, i4, 0, p2, p2), null, cke.g(i2, 76), null);
+        } else if (f == 0.0f) {
+            int i5 = (int) f3;
+            int p3 = ro2.p(v0, 76);
+            cke.R(view, aje.h0(i5, i5, i5, i5, 0, p3, p3), null, cke.g(i, 76), null);
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        TextView textView;
+        Drawable drawable;
+        Paint paint = this.a;
+        if (paint != null && (textView = this.h) != null && (drawable = this.s) != null) {
+            try {
+                int v0 = aje.v0(null, aje.lk, false);
+                int p = ro2.p(v0, 16);
+                int f = ro2.f(this.r, aje.v0(null, aje.nk, false), aje.v0(null, aje.ok, false));
+                paint.setColor(ro2.f(this.r, p, v0));
+                if (textView.getCurrentTextColor() != f) {
+                    textView.setTextColor(f);
+                    drawable.setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.MULTIPLY));
+                }
+                invalidate();
+            } catch (Exception e) {
+                tg4.g(e, true);
             }
         }
     }

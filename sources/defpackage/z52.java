@@ -1,34 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class z52 implements e62 {
-    public final byte a;
-    public final TLRPC.User b;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class z52 implements TextureView.SurfaceTextureListener {
+    public final TextureView.SurfaceTextureListener a;
+    public final a62 b;
 
-    public z52(TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = user;
+    public z52(a62 a62Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = a62Var;
+        this.a = surfaceTextureListener;
     }
 
     @Override
-    public final String run() {
-        wn8 g;
-        StringBuilder sb;
-        String str;
-        byte b = this.a;
-        TLRPC.User user = this.b;
-        switch (b) {
-            case 0:
-                g = wn8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
-            default:
-                g = wn8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
         }
-        return ayb.k(sb, str, g);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        a62 a62Var = this.b;
+        if (a62Var.V && c65.f().a) {
+            a62Var.o();
+        }
     }
 }

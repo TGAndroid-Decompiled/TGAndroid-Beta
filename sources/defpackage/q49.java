@@ -1,403 +1,142 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacySettingsActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.ProxyListActivity;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.StickersActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.UserInfoActivity;
-import org.telegram.ui.UsersSelectActivity;
-public final class q49 extends d6 {
-    public final byte a;
-    public final Object b;
+import android.net.Uri;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+public final class q49 implements jh6 {
+    public final t49 H;
+    public final Uri b;
+    public final cab c;
+    public final w37 d;
+    public final t49 e;
+    public final qt2 f;
+    public volatile boolean n;
+    public long s;
+    public axe x;
+    public boolean y;
+    public final o31 h = new Object();
+    public boolean r = true;
+    public final long a = eh6.h.getAndIncrement();
+    public n93 w = b(0, null);
 
-    public q49(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public q49(t49 t49Var, Uri uri, h93 h93Var, w37 w37Var, t49 t49Var2, qt2 qt2Var) {
+        this.H = t49Var;
+        this.b = uri;
+        this.c = new cab(h93Var);
+        this.d = w37Var;
+        this.e = t49Var2;
+        this.f = qt2Var;
     }
 
     @Override
-    public final void b(int i) {
-        a79 a79Var;
-        a aVar;
-        a aVar2;
-        int intValue;
-        String str;
-        String str2;
-        String str3;
-        byte b = this.a;
-        d6 d6Var = null;
-        boolean z = true;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (i == -1) {
-                    ((PrivacySettingsActivity) obj).finishFragment();
+    public final void a() {
+        z83 z83Var;
+        wb4 wb4Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
+            try {
+                long j = this.h.a;
+                n93 b = b(j, str);
+                this.w = b;
+                long open = this.c.open(b);
+                if (this.n) {
                     return;
                 }
-                return;
-            case 1:
-                if (i == -1) {
-                    ((u49) obj).finishFragment();
-                    return;
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                if (list != null && !list.isEmpty()) {
+                    str = (String) list.get(0);
+                } else {
+                    str = null;
                 }
-                return;
-            case 2:
-                if (i == -1) {
-                    ((y49) obj).a(false, false);
-                    return;
+                if (open != -1) {
+                    open += j;
+                    t49 t49Var = this.H;
+                    t49Var.L.post(new n49(t49Var, (byte) 0));
                 }
-                return;
-            case 3:
-                if (i == -1) {
-                    ((sqe) obj).a(false, false);
-                    return;
+                long j2 = open;
+                this.H.N = fs5.d(this.c.a.getResponseHeaders());
+                cab cabVar = this.c;
+                fs5 fs5Var = this.H.N;
+                if (fs5Var != null && (i = fs5Var.f) != -1) {
+                    z83Var = new ds5(cabVar, i, this);
+                    axe z = this.H.z(new s49(0, true));
+                    this.x = z;
+                    z.g(t49.p0);
+                } else {
+                    z83Var = cabVar;
                 }
-                return;
-            case 4:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                if (i == 1592593678) {
-                    a79 a79Var2 = profileActivity.R;
-                    if (a79Var2 != null) {
-                        uya uyaVar = a79Var2.O;
-                        if (uyaVar != null && uyaVar.h()) {
-                            uyaVar.j();
+                this.d.S(z83Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.H.N != null && (wb4Var = (wb4) this.d.c) != null) {
+                    wb4 a = wb4Var.a();
+                    if (a instanceof co7) {
+                        ((co7) a).t = true;
+                    }
+                }
+                if (this.r) {
+                    w37 w37Var = this.d;
+                    long j3 = this.s;
+                    wb4 wb4Var2 = (wb4) w37Var.c;
+                    wb4Var2.getClass();
+                    wb4Var2.d(j, j3);
+                    this.r = false;
+                }
+                while (i2 == 0 && !this.n) {
+                    try {
+                        this.f.a();
+                        w37 w37Var2 = this.d;
+                        o31 o31Var = this.h;
+                        wb4 wb4Var3 = (wb4) w37Var2.c;
+                        wb4Var3.getClass();
+                        sd3 sd3Var = (sd3) w37Var2.d;
+                        sd3Var.getClass();
+                        i2 = wb4Var3.b(sd3Var, o31Var);
+                        long K = this.d.K();
+                        if (K > this.H.s + j) {
+                            this.f.d();
+                            t49 t49Var2 = this.H;
+                            t49Var2.L.post(t49Var2.K);
+                            j = K;
                         }
-                        xya xyaVar = a79Var2.P;
-                        if (xyaVar != null && xyaVar.f) {
-                            a79Var2.w1(true);
-                            return;
-                        }
-                        return;
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
                     }
-                    return;
-                } else if (i != -1) {
-                    aVar = ((e) profileActivity).actionBar;
-                    if (aVar != null) {
-                        aVar2 = ((e) profileActivity).actionBar;
-                        d6Var = aVar2.getActionBarMenuOnItemClick();
-                    }
-                    if (d6Var != null) {
-                        d6Var.b(i);
-                        return;
-                    }
-                    return;
-                } else {
-                    a79 a79Var3 = profileActivity.R;
-                    if (a79Var3 == null || !a79Var3.E(true)) {
-                        if (!profileActivity.M0 && (a79Var = profileActivity.R) != null && a79Var.u0()) {
-                            profileActivity.onBackPressed(true);
-                            return;
-                        } else if (profileActivity.M0) {
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("chat_id", profileActivity.i1);
-                            bundle.putLong("user_id", profileActivity.h1);
-                            profileActivity.presentFragment(new hh9(bundle));
-                            return;
-                        } else {
-                            profileActivity.finishFragment();
-                            return;
-                        }
-                    }
-                    return;
                 }
-            case 5:
-                if (i == -1) {
-                    ((ProxyListActivity) obj).finishFragment();
-                    return;
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.K() != -1) {
+                    this.h.a = this.d.K();
                 }
-                return;
-            case 6:
-                df9 df9Var = (df9) obj;
-                boolean z2 = df9Var.M;
-                oxa oxaVar = df9Var.N;
-                if (i == -1) {
-                    df9Var.finishFragment();
-                    return;
-                } else if (i == 1 && df9Var.getParentActivity() != null) {
-                    mj6 a = ye9.a();
-                    a.o(df9Var.w);
-                    String obj2 = df9Var.a[0].getText().toString();
-                    String str4 = "";
-                    if (obj2 == null) {
-                        obj2 = "";
-                    }
-                    a.c = obj2;
-                    if (df9Var.w == 3) {
-                        intValue = 0;
-                    } else {
-                        intValue = Utilities.z(df9Var.a[1].getText().toString()).intValue();
-                    }
-                    a.b = intValue;
-                    if (df9Var.w != 1) {
-                        str = "";
-                    } else {
-                        str = df9Var.a[2].getText().toString();
-                    }
-                    if (str == null) {
-                        str = "";
-                    }
-                    a.d = str;
-                    if (df9Var.w != 1) {
-                        str2 = "";
-                    } else {
-                        str2 = df9Var.a[3].getText().toString();
-                    }
-                    if (str2 == null) {
-                        str2 = "";
-                    }
-                    a.e = str2;
-                    if (df9Var.w == 1) {
-                        str3 = "";
-                    } else {
-                        str3 = df9Var.a[4].getText().toString();
-                    }
-                    if (str3 != null) {
-                        str4 = str3;
-                    }
-                    a.f = str4;
-                    oxaVar.a = a.c();
-                    SharedPreferences g1 = kq7.g1();
-                    SharedPreferences.Editor edit = g1.edit();
-                    if (z2) {
-                        pxa.a(oxaVar);
-                        pxa.x1 = oxaVar;
-                        edit.putBoolean("proxy_enabled", true);
-                    } else {
-                        z = g1.getBoolean("proxy_enabled", false);
-                        pxa.A();
-                    }
-                    if (z2 || pxa.x1 == oxaVar) {
-                        oxaVar.a.i(edit);
-                        ConnectionsManager.setProxySettings(z, oxaVar.a);
-                    }
-                    edit.commit();
-                    e38.e().k(287, new Object[0]);
-                    df9Var.finishFragment();
-                    return;
-                } else {
-                    return;
+                ggh.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.K() != -1) {
+                    this.h.a = this.d.K();
                 }
-            case 7:
-                li9 li9Var = (li9) obj;
-                ArrayList arrayList = li9Var.b;
-                if (i == -1) {
-                    if (arrayList.isEmpty()) {
-                        li9Var.finishFragment();
-                        return;
-                    } else {
-                        li9Var.m0();
-                        return;
-                    }
-                } else if (i == 1) {
-                    if (arrayList.size() == 1) {
-                        int intValue2 = ((Integer) arrayList.get(0)).intValue();
-                        oi9 c = pi9.f(li9.h0(li9Var)).c(intValue2);
-                        if (c != null) {
-                            li9.p0(li9Var.getParentActivity(), li9.i0(li9Var), null, c, li9.j0(li9Var), new dt0(this, intValue2, (byte) 4));
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                } else if (i == 2) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, li9Var.getResourceProvider(), li9Var.getParentActivity());
-                    String G = qo6.G(arrayList.size(), "BusinessRepliesDeleteTitle", new Object[0]);
-                    df dfVar = alertDialog$Builder.a;
-                    dfVar.V = G;
-                    dfVar.X = qo6.G(arrayList.size(), "BusinessRepliesDeleteMessage", new Object[0]);
-                    alertDialog$Builder.j(qo6.M0(2131745885, null), new ha8(this, (byte) 29));
-                    alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-                    li9Var.showDialog(dfVar);
-                    return;
-                } else {
-                    return;
-                }
-            case 8:
-                if (i == -1) {
-                    ((am9) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 9:
-                if (i == -1) {
-                    ((uu9) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 10:
-                if (i == -1) {
-                    ((mv9) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 11:
-                if (i == -1) {
-                    ((z6a) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 12:
-                if (i == -1) {
-                    ((SaveToGallerySettingsActivity) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 13:
-                if (i == -1) {
-                    ((SecretMediaViewer) obj).c(true, false);
-                    return;
-                }
-                return;
-            case 14:
-                if (i == -1) {
-                    ((SessionsActivity) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 15:
-                jua juaVar = (jua) obj;
-                if (i == -1) {
-                    if (juaVar.R) {
-                        Bundle bundle2 = new Bundle();
-                        bundle2.putLong("user_id", juaVar.getUserConfig().e());
-                        bundle2.putBoolean("immediate", true);
-                        juaVar.presentFragment(new hh9(bundle2));
-                        return;
-                    }
-                    juaVar.finishFragment();
-                    return;
-                } else if (i == 2) {
-                    juaVar.s0(new e(null));
-                    return;
-                } else {
-                    return;
-                }
-            case 16:
-                ((bxa) obj).onBackPressed();
-                return;
-            case 17:
-                if (i == -1) {
-                    ((elb) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 18:
-                StickersActivity stickersActivity = (StickersActivity) obj;
-                if (i == -1) {
-                    if (stickersActivity.onBackPressed(true)) {
-                        stickersActivity.finishFragment();
-                        return;
-                    }
-                    return;
-                }
-                stickersActivity.w0(i);
-                return;
-            case 19:
-                if (i == -1) {
-                    ((dzb) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 20:
-                tud tudVar = (tud) obj;
-                if (i == -1) {
-                    tudVar.finishFragment();
-                    return;
-                } else if (i == 1) {
-                    tudVar.m0();
-                    return;
-                } else {
-                    return;
-                }
-            case 21:
-                if (i == -1) {
-                    ((axd) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 22:
-                if (i == -1) {
-                    ((d1e) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 23:
-                if (i == -1) {
-                    ((a4e) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 24:
-                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj;
-                if (i == -1) {
-                    if (twoStepVerificationActivity.b0 >= 0) {
-                        twoStepVerificationActivity.K0();
-                        return;
-                    } else {
-                        twoStepVerificationActivity.finishFragment();
-                        return;
-                    }
-                } else if (i == 1) {
-                    twoStepVerificationActivity.G0();
-                    return;
-                } else {
-                    return;
-                }
-            case 25:
-                if (i == -1) {
-                    ((yde) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 26:
-                if (i == 1) {
-                    ((iee) obj).dismiss();
-                    return;
-                }
-                return;
-            case 27:
-                UserInfoActivity userInfoActivity = (UserInfoActivity) obj;
-                if (i == -1) {
-                    if (userInfoActivity.onBackPressed(true)) {
-                        userInfoActivity.finishFragment();
-                        return;
-                    }
-                    return;
-                } else if (i == 1) {
-                    userInfoActivity.p0(true);
-                    return;
-                } else {
-                    return;
-                }
-            case 28:
-                if (i == -1) {
-                    ((sge) obj).dismiss();
-                    return;
-                }
-                return;
-            default:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
-                if (i == -1) {
-                    usersSelectActivity.finishFragment();
-                    return;
-                } else if (i == 1) {
-                    usersSelectActivity.k0();
-                    return;
-                } else {
-                    return;
-                }
+                ggh.a(this.c);
+            }
         }
+    }
+
+    public final n93 b(long j, String str) {
+        Map map = t49.o0;
+        if (str != null && !str.startsWith("W/")) {
+            wq wqVar = new wq(4);
+            wqVar.y(map.entrySet());
+            wqVar.x("If-Range", str);
+            map = wqVar.e();
+        }
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.H.r;
+        Uri uri = this.b;
+        evh.l(uri, "The uri must be set.");
+        return new n93(uri, 1, null, map, j, -1L, str2, 6);
+    }
+
+    @Override
+    public final void e() {
+        this.n = true;
     }
 }

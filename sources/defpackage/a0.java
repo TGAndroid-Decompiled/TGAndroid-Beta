@@ -3,7 +3,6 @@ package defpackage;
 import android.view.View;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.tl.TL_aicompose;
 public final class a0 implements View.OnClickListener {
     public final byte a;
     public final e0 b;
@@ -22,20 +21,20 @@ public final class a0 implements View.OnClickListener {
                 e0Var.dismiss();
                 return;
             default:
-                TL_aicompose.AiComposeTone aiComposeTone = e0Var.R1;
-                if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
+                lpb lpbVar = e0Var.R1;
+                if (lpbVar instanceof npb) {
                     int i = e0Var.b2 + 1;
                     e0Var.b2 = i;
-                    j1c[] j1cVarArr = e0Var.c2;
-                    if (i >= j1cVarArr.length) {
+                    mpb[] mpbVarArr = e0Var.c2;
+                    if (i >= mpbVarArr.length) {
                         e0Var.b2 = 0;
                         i = 0;
                     }
-                    if (j1cVarArr[i] == null) {
+                    if (mpbVarArr[i] == null) {
                         ?? tLMethod = new TLMethod();
-                        tLMethod.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
+                        tLMethod.tone = ozh.b(lpbVar);
                         tLMethod.num = i;
-                        ConnectionsManager.getInstance(e0Var.a).sendRequestTyped(tLMethod, new oc((byte) 0), new c0(e0Var, i, (byte) 0));
+                        ConnectionsManager.getInstance(e0Var.a).sendRequestTyped(tLMethod, new lc((byte) 0), new c0(e0Var, i, (byte) 0));
                     }
                     e0Var.a2.O(true);
                     return;

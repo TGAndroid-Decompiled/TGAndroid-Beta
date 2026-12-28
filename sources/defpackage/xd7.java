@@ -1,17 +1,190 @@
 package defpackage;
+
+import android.media.MediaMetadataRetriever;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class xd7 implements Runnable {
     public final byte a;
     public final Object b;
-    public final Object c;
+    public final long c;
+    public final int d;
+    public final Object e;
 
-    public xd7(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public xd7(fy1 fy1Var, int i, MediaMetadataRetriever mediaMetadataRetriever, long j) {
+        this.a = (byte) 21;
+        this.b = fy1Var;
+        this.d = i;
+        this.e = mediaMetadataRetriever;
+        this.c = j;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd7.a():void");
+    }
+
+    private final void b() {
+        tub R;
+        qzc k0;
+        vfa vfaVar = (vfa) this.b;
+        byte[] bArr = (byte[]) this.e;
+        StringBuilder sb = new StringBuilder();
+        long j = this.c;
+        sb.append(j);
+        sb.append("_");
+        int i = this.d;
+        sb.append(i);
+        sb.append("_");
+        sb.append(Utilities.f(bArr));
+        sb.append("_0");
+        String sb2 = sb.toString();
+        vfaVar.r.put(sb2, Boolean.TRUE);
+        HashMap hashMap = vfaVar.s;
+        List list = (List) hashMap.get(j + "_" + i);
+        if (list == null) {
+            list = new ArrayList();
+            hashMap.put(j + "_" + i, list);
+        }
+        list.add(sb2);
+        if (fj3.D(j)) {
+            if (vfaVar.getMessagesController().b2(Long.valueOf(j)) == null && (k0 = vfaVar.getMessagesStorage().k0(j)) != null) {
+                vfaVar.getMessagesController().p4(k0, true, false);
+            }
+        } else {
+            long j2 = -j;
+            if (vfaVar.getMessagesController().O0(Long.valueOf(j2)) == null && (R = vfaVar.getMessagesStorage().R(j2)) != null) {
+                vfaVar.getMessagesController().h4(R, true);
+            }
+        }
+        ?? tLMethod = new TLMethod();
+        tLMethod.peer = vfaVar.getMessagesController().n1(j);
+        tLMethod.msg_id = i;
+        tLMethod.game = false;
+        if (bArr != null) {
+            tLMethod.data = bArr;
+        }
+        vfaVar.getConnectionsManager().sendRequest(tLMethod, new zv8(vfaVar, sb2, list, (byte) 11), 2);
+        vfaVar.getMessagesController().w3(j, i, i, 0, false, 0L, 0, true, 0);
+    }
+
+    private final void c() {
+        dfe dfeVar = (dfe) this.b;
+        xl7 xl7Var = (xl7) this.e;
+        long j = this.c;
+        int i = this.d;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        try {
+            SQLiteDatabase sQLiteDatabase = xl7Var.b;
+            Locale locale = Locale.US;
+            SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data, mid FROM media_v4 WHERE uid = " + j + " AND +mid > 0 AND type = 4 ORDER BY date DESC, mid DESC", new Object[0]);
+            while (queryFinalized.next()) {
+                NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                if (byteBufferValue != null) {
+                    TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                    TLdeserialize.readAttachPath(byteBufferValue, b6f.h(i).n);
+                    byteBufferValue.reuse();
+                    if (xa7.X3(TLdeserialize)) {
+                        TLdeserialize.id = queryFinalized.intValue(1);
+                        TLdeserialize.dialog_id = j;
+                        xa7 xa7Var = new xa7(i, TLdeserialize, false, true);
+                        arrayList.add(xa7Var);
+                        arrayList2.add(new MediaSessionCompat$QueueItem(null, new MediaDescriptionCompat(j + "_" + arrayList.size(), xa7Var.D1(true), xa7Var.B1(true), null, null, null, null, null), arrayList2.size()));
+                    }
+                }
+            }
+            queryFinalized.dispose();
+            Collections.reverse(arrayList);
+            Collections.reverse(arrayList2);
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+        nm.h3(new v00(dfeVar, i, j, arrayList, arrayList2, (byte) 13));
+    }
+
+    private final void d() {
+        i0f i0fVar = (i0f) this.b;
+        xa7 xa7Var = (xa7) this.e;
+        xa7Var.k.originalLanguage = "und";
+        i0fVar.getMessagesStorage().d2(this.c, xa7Var.k);
+        i0fVar.y.remove(Integer.valueOf(this.d));
+    }
+
+    private final void e() {
+        fy1 fy1Var = (fy1) this.b;
+        int i = this.d;
+        MediaMetadataRetriever mediaMetadataRetriever = (MediaMetadataRetriever) this.e;
+        long j = this.c;
+        if (i != fy1Var.k0) {
+            try {
+                mediaMetadataRetriever.release();
+                return;
+            } catch (Exception unused) {
+                return;
+            }
+        }
+        synchronized (odf.m0) {
+            fy1Var.r = mediaMetadataRetriever;
+        }
+        if (j > 0) {
+            fy1Var.a = j;
+        }
+        fy1Var.invalidate();
     }
 
     @Override
     public final void run() {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.xd7.run():void");
+    }
+
+    public xd7(xl7 xl7Var, int i, long j, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = xl7Var;
+        this.d = i;
+        this.c = j;
+        this.e = tLObject;
+    }
+
+    public xd7(Object obj, long j, int i, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = j;
+        this.d = i;
+        this.e = obj2;
+    }
+
+    public xd7(Object obj, long j, Object obj2, int i, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = j;
+        this.e = obj2;
+        this.d = i;
+    }
+
+    public xd7(Object obj, Object obj2, int i, long j, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.e = obj2;
+        this.d = i;
+        this.c = j;
+    }
+
+    public xd7(Object obj, Object obj2, long j, int i, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.e = obj2;
+        this.c = j;
+        this.d = i;
     }
 }

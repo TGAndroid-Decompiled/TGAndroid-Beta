@@ -1,48 +1,29 @@
 package defpackage;
-public final class nvd {
-    public static final mvd Companion = new Object();
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public nvd(int i, long j, long j2, long j3) {
-        if (1 == (i & 1)) {
-            this.a = j;
-            this.b = (i & 2) == 0 ? j * 1000 : j2;
-            if ((i & 4) == 0) {
-                this.c = j / 1000;
-                return;
-            } else {
-                this.c = j3;
-                return;
-            }
-        }
-        e4h.a(i, 1, lvd.a.d());
-        throw null;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class nvd extends TLMethod {
+    public long chat_id;
+    public int fwd_limit;
+    public b9c user_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return kcd.a(inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof nvd) && this.a == ((nvd) obj).a) {
-            return true;
-        }
-        return false;
+    @Override
+    public final String getName() {
+        return "messages.addChatUser";
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public nvd(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-876162809);
+        outputSerializedData.writeInt64(this.chat_id);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.fwd_limit);
     }
 }

@@ -1,66 +1,85 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 public final class b9a extends FrameLayout {
-    public final xse a;
-    public boolean b;
-    public boolean c;
-    public final long d;
-    public final ak7 e;
-    public final c9a f;
+    public final TextView a;
+    public final sa9 b;
+    public final ImageView c;
+    public float d;
+    public ValueAnimator e;
+    public final v9a f;
 
-    public b9a(c9a c9aVar, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.f = c9aVar;
-        this.c = true;
-        this.d = SystemClock.elapsedRealtime();
-        this.e = new ak7(this, (byte) 24);
-        setBackgroundColor(-16777216);
-        jc1 jc1Var = new jc1(launchActivity);
-        addView(jc1Var, tzg.c(-1.0f, -1));
-        xse xseVar = new xse(launchActivity, false, false, false, false);
-        this.a = xseVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        wse wseVar = xseVar.d;
-        wseVar.setScalingType(scalingType);
-        xseVar.e0 = (byte) 0;
-        wseVar.setRotateTextureWithScreen(true);
-        wseVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        View view = xseVar.h;
-        if (view != null) {
-            view.setVisibility(8);
+    public b9a(v9a v9aVar, Context context, boolean z) {
+        super(context);
+        int i;
+        this.f = v9aVar;
+        LinearLayout j = g59.j(context, 0);
+        if (z) {
+            i = 3;
+        } else {
+            i = 17;
         }
-        addView(xseVar, tzg.c(-1.0f, -1));
-        wg2 d = c9a.d();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (d != null && sharedInstance != null && sharedInstance.getChat() != null) {
-            sharedInstance.getAccount();
-            jc1Var.a(sharedInstance.getChat());
-        }
+        addView(j, nqh.e(-2, -2, i));
+        ?? imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.f(2131624327, 20, 20, null);
+        int i2 = aje.Ff;
+        wie wieVar = v9aVar.d1;
+        cke.s(imageView, i2, wieVar, PorterDuff.Mode.SRC_ATOP);
+        j.addView((View) imageView, nqh.o(20, 20));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        cke.X(textView, i2, wieVar);
+        textView.setTypeface(nm.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        j.addView(textView, nqh.r(-2, -2, 17));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setImageResource(2131232111);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        cke.s(imageView2, aje.Hf, wieVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView2, nqh.e(24, 24, 21));
     }
 
-    public final void a() {
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        b(z);
+    }
+
+    public final void b(boolean z) {
         float f;
-        boolean a = this.f.b.a(this.d);
-        if (this.c == a) {
-            return;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.e = null;
         }
-        this.c = a;
-        xse xseVar = this.a;
-        xseVar.animate().cancel();
-        ViewPropertyAnimator animate = xseVar.animate();
-        if (a) {
+        if (z) {
             f = 1.0f;
         } else {
             f = 0.0f;
         }
-        g19.t(animate, f, 200L);
+        this.d = f;
+        float M = (1.0f - this.d) * nm.M(-8.0f);
+        sa9 sa9Var = this.b;
+        sa9Var.setTranslationX(M);
+        this.a.setTranslationX((1.0f - this.d) * nm.M(-8.0f));
+        sa9Var.setAlpha(this.d);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), 1073741824));
     }
 }

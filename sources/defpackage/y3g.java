@@ -1,98 +1,42 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class y3g extends AbstractList implements weg {
-    public boolean a;
-
-    public y3g(boolean z) {
-        this.a = z;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class y3g extends p75 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
+        if (queryLocalInterface instanceof i5g) {
+            return (i5g) queryLocalInterface;
+        }
+        return new o1g(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        c();
-        return super.addAll(i, collection);
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        yaf.a();
+    public final sc4[] f() {
+        return kgg.c;
     }
 
     @Override
-    public final void clear() {
-        c();
-        super.clear();
+    public final int i() {
+        return 253600000;
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.notification.service.START";
+    }
+
+    @Override
+    public final boolean p() {
         return true;
-    }
-
-    @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public abstract Object remove(int i);
-
-    @Override
-    public final boolean remove(Object obj) {
-        c();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        c();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        c();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        c();
-        return super.addAll(collection);
     }
 }

@@ -1,62 +1,63 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class hhb implements View.OnClickListener {
-    public final byte a = 0;
-    public final boolean[] b;
-    public final jhe c;
-    public final z71 d;
-    public final EditTextBoldCursor e;
-    public final d01[] f;
+public final class hhb extends lff {
+    public final byte a;
+    public final Context b;
+    public final cib c;
 
-    public hhb(boolean[] zArr, jhe jheVar, z71 z71Var, EditTextBoldCursor editTextBoldCursor, d01[] d01VarArr) {
-        this.b = zArr;
-        this.c = jheVar;
-        this.d = z71Var;
-        this.e = editTextBoldCursor;
-        this.f = d01VarArr;
+    public hhb(cib cibVar, Context context, byte b) {
+        this.a = b;
+        this.c = cibVar;
+        this.b = context;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        long j = 0;
-        d01[] d01VarArr = this.f;
-        EditTextBoldCursor editTextBoldCursor = this.e;
-        z71 z71Var = this.d;
-        jhe jheVar = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
             case 0:
-                if (!zArr[0]) {
-                    String obj = editTextBoldCursor.getText().toString();
-                    zArr[0] = true;
-                    z71Var.setLoading(true);
-                    if (!TextUtils.isEmpty(obj)) {
-                        j = Long.parseLong(obj);
-                    }
-                    jheVar.a(Long.valueOf(j), new jhb(editTextBoldCursor, d01VarArr, (byte) 2));
-                    return;
-                }
+                ((xhb) view).b(i2);
                 return;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    z71Var.setLoading(true);
-                    jheVar.a(0L, new kta(zArr, editTextBoldCursor, d01VarArr, (byte) 22));
-                    return;
-                }
+                ((xhb) view).b(i2);
                 return;
         }
     }
 
-    public hhb(boolean[] zArr, jhe jheVar, EditTextBoldCursor editTextBoldCursor, z71 z71Var, d01[] d01VarArr) {
-        this.b = zArr;
-        this.c = jheVar;
-        this.e = editTextBoldCursor;
-        this.d = z71Var;
-        this.f = d01VarArr;
+    @Override
+    public final View d(int i) {
+        byte b = this.a;
+        Context context = this.b;
+        cib cibVar = this.c;
+        switch (b) {
+            case 0:
+                return new xhb(cibVar, context);
+            default:
+                return new xhb(cibVar, context);
+        }
+    }
+
+    @Override
+    public final int e() {
+        switch (this.a) {
+            case 0:
+                return 2;
+            default:
+                return 1;
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    return 0;
+                }
+                return this.c.F1;
+            default:
+                return 5;
+        }
     }
 }

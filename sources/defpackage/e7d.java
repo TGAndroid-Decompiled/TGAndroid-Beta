@@ -1,42 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class e7d extends TLMethod {
-    public ArrayList<Integer> id;
-    public boolean increment;
-    public TLRPC.InputPeer peer;
-
+public final class e7d extends c7d {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1228606141 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.views = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (mmc) TLObject.TLdeserialize("messages.messageViews", tLObject, inputSerializedData, i, z);
+    public final String getName() {
+        return "contacts.blockedSlice";
     }
 
     @Override
-    public final String getName() {
-        return "messages.getMessagesViews";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.blocked = Vector.deserialize(inputSerializedData, new y6d((byte) 2), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1468322785);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
-        outputSerializedData.writeBool(this.increment);
+        outputSerializedData.writeInt32(-513392236);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.blocked);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,37 +1,61 @@
 package defpackage;
-public final class uje {
-    public static final uje e = new uje(-1, -1, -1, -1);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
 
-    public uje(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+public final class uje extends AnimatorListenerAdapter {
+    public final byte a;
+    public final vje b;
+
+    public uje(vje vjeVar, byte b) {
+        this.a = b;
+        this.b = vjeVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof uje) {
-                uje ujeVar = (uje) obj;
-                if (this.a == ujeVar.a && this.b == ujeVar.b && this.c == ujeVar.c && this.d == ujeVar.d) {
-                    return true;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vje vjeVar = this.b;
+        switch (b) {
+            case 0:
+                if (vjeVar.H == animator) {
+                    vjeVar.H = null;
+                    Bitmap bitmap = vjeVar.n;
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        vjeVar.n = null;
+                    }
+                    if (vjeVar.w >= 0) {
+                        vjeVar.w = -1;
+                        vjeVar.requestLayout();
+                    }
+                    vjeVar.invalidate();
+                    return;
                 }
-                return false;
-            }
-            return false;
+                return;
+            default:
+                if (vjeVar.h == animator) {
+                    vjeVar.h = null;
+                    ule uleVar = vjeVar.a;
+                    if (uleVar.J != null) {
+                        uleVar.J = null;
+                        vf0 vf0Var = uleVar.b;
+                        if (vf0Var != null) {
+                            vf0Var.dispose();
+                            uleVar.b = null;
+                        }
+                        uleVar.d = null;
+                        uleVar.h = false;
+                        uleVar.invalidate();
+                    }
+                    if (vjeVar.w >= 0) {
+                        vjeVar.w = -1;
+                        vjeVar.requestLayout();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((((((((((((((((((217 + this.a) * 31) + 1) * 31) - 1) * 31) - 1) * 31) + 1065353216) * 31) - 1) * 31) - 1) * 961) + this.b) * 31) + this.c) * 31) + this.d;
-    }
-
-    public final String toString() {
-        return "VideoEncoderSettings{bitrate=" + this.a + ", bitrateMode=1, profile=-1, level=-1, iFrameIntervalSeconds=1.0, operatingRate=-1, priority=-1, repeatPreviousFrameIntervalUs=-1, maxBFrames=" + this.b + ", numNonBidirectionalTemporalLayers=" + this.c + ", numBidirectionalTemporalLayers=" + this.d + '}';
     }
 }

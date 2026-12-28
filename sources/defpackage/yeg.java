@@ -1,17 +1,10 @@
 package defpackage;
-public final class yeg implements t68 {
-    public static final yeg a = new Object();
-
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class yeg {
+    public static final byte[] a = {48, 49, 53, 0};
+    public static final byte[] b = {48, 49, 48, 0};
+    public static final byte[] c = {48, 48, 57, 0};
+    public static final byte[] d = {48, 48, 53, 0};
+    public static final byte[] e = {48, 48, 49, 0};
+    public static final byte[] f = {48, 48, 49, 0};
+    public static final byte[] g = {48, 48, 50, 0};
 }

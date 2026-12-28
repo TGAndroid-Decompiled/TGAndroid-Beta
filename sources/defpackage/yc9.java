@@ -1,101 +1,68 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import java.io.File;
-import java.io.IOException;
-public abstract class yc9 {
-    public static final zu9 a = new Object();
-    public static final Object b = new Object();
-    public static sr5 c = null;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class yc9 extends FrameLayout {
+    public final an a;
+    public final zc9 b;
 
-    public static long a(Context context) {
-        PackageManager packageManager = context.getApplicationContext().getPackageManager();
-        if (Build.VERSION.SDK_INT >= 33) {
-            return wc9.a(packageManager, context).lastUpdateTime;
-        }
-        return packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
+    public yc9(zc9 zc9Var, Context context) {
+        super(context);
+        this.b = zc9Var;
+        TextView k = g59.k(context, 1, 16.0f);
+        cke.X(k, aje.A6, zc9Var.getResourceProvider());
+        k.setText(ki6.M0(2131751273, null));
+        addView(k, nqh.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new an(nm.M(24.0f), this);
     }
 
-    public static sr5 b() {
-        ?? obj = new Object();
-        c = obj;
-        a.k(obj);
-        return c;
-    }
-
-    public static void c(Context context, boolean z) {
-        boolean z2;
-        boolean z3;
-        xc9 a2;
-        int i;
-        if (z || c == null) {
-            synchronized (b) {
-                if (!z) {
-                    if (c != null) {
-                        return;
-                    }
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 28 && i2 != 30) {
-                    File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
-                    long length = file.length();
-                    int i3 = 0;
-                    if (file.exists() && length > 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
-                    long length2 = file2.length();
-                    if (file2.exists() && length2 > 0) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    try {
-                        long a3 = a(context);
-                        File file3 = new File(context.getFilesDir(), "profileInstalled");
-                        if (file3.exists()) {
-                            try {
-                                a2 = xc9.a(file3);
-                            } catch (IOException unused) {
-                                b();
-                                return;
-                            }
-                        } else {
-                            a2 = null;
-                        }
-                        if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
-                            i3 = i;
-                        } else if (z2) {
-                            i3 = 1;
-                        } else if (z3) {
-                            i3 = 2;
-                        }
-                        if (z && z3 && i3 != 1) {
-                            i3 = 2;
-                        }
-                        if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
-                            i3 = 3;
-                        }
-                        xc9 xc9Var = new xc9(1, i3, a3, length2);
-                        if (a2 == null || !a2.equals(xc9Var)) {
-                            try {
-                                xc9Var.b(file3);
-                            } catch (IOException unused2) {
-                            }
-                        }
-                        b();
-                        return;
-                    } catch (PackageManager.NameNotFoundException unused3) {
-                        b();
-                        return;
-                    }
-                }
-                b();
+    public final void a(boolean z) {
+        zc9 zc9Var = this.b;
+        String T = sy6.e0(zc9.k0(zc9Var)).T();
+        an anVar = this.a;
+        if (T != null && T.startsWith("animated_")) {
+            try {
+                anVar.j(Long.parseLong(T.substring(9)), z);
+                return;
+            } catch (Exception unused) {
             }
         }
+        dqb dqbVar = (dqb) sy6.e0(zc9.l0(zc9Var)).r.get(T);
+        if (dqbVar != null) {
+            anVar.i(dqbVar.static_icon, z);
+        }
+    }
+
+    public final void b() {
+        int width = getWidth();
+        an anVar = this.a;
+        anVar.setBounds((width - anVar.s) - nm.M(21.0f), (getHeight() - anVar.s) / 2, getWidth() - nm.M(21.0f), (getHeight() + anVar.s) / 2);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        b();
+        this.a.draw(canvas);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), 1073741824));
     }
 }

@@ -1,24 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import org.telegram.ui.ActionBar.e;
-public abstract class et0 {
-    public static void a(e eVar, int i, TLRPC.User user) {
-        if (eVar != null && user != null) {
-            String r = zfe.r(user);
-            if (user.bot && user.bot_can_edit) {
-                String M0 = qo6.M0(2131753006, null);
-                String M02 = qo6.M0(2131748816, null);
-                dt0 dt0Var = new dt0(i, user, (byte) 0);
-                b85 b85Var = b85.r2;
-                ?? obj = new Object();
-                obj.a = M0;
-                obj.b = M02;
-                obj.c = dt0Var;
-                b85.b1(eVar, false, null, obj);
-                return;
-            }
-            x51.b0(eVar).t(an.X2(qo6.a0(null, null, 2131753007, r)), null).j();
-        }
+public final class et0 extends d01 {
+    public final int R1;
+    public final String S1;
+    public o4f T1;
+
+    public et0(e eVar, String str, mg2 mg2Var) {
+        super(eVar, true, false, eVar.getResourceProvider());
+        new FrameLayout(getContext());
+        new ImageView(getContext());
+        this.R1 = eVar.getCurrentAccount();
+        this.S1 = str;
+        S0();
+        this.t1 = 0.6f;
+        this.w1 = true;
+        this.x1 = true;
+        D();
+        P0();
+        kf9 kf9Var = this.m1;
+        int i = this.v0;
+        kf9Var.setPadding(i, 0, i, 0);
+        this.m1.setOnItemClickListener(new k0(this, mg2Var, (byte) 3));
+    }
+
+    @Override
+    public final jf9 C0(kf9 kf9Var) {
+        o4f o4fVar = new o4f(kf9Var, getContext(), this.R1, 0, false, new lr0(this, (byte) 1), this.K0);
+        this.T1 = o4fVar;
+        o4fVar.r = false;
+        return o4fVar;
+    }
+
+    @Override
+    public final CharSequence F0() {
+        return this.S1;
     }
 }

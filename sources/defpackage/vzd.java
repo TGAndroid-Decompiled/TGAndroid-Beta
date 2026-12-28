@@ -1,48 +1,48 @@
 package defpackage;
-public enum vzd extends u0e {
-    public vzd() {
-        super("CommentEnd", 48);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class vzd extends TLMethod {
+    public boolean exclude_pinned;
+    private int flags;
+    public long hash;
+    public int limit;
+    public int offset_date;
+    public int offset_id;
+    public p5c offset_peer;
+    public p5c parent_peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return hdd.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        uxd uxdVar = eydVar.n;
-        char d = in1Var.d();
-        tzd tzdVar = u0e.n0;
-        if (d != 0) {
-            if (d != '!') {
-                if (d != '-') {
-                    pyd pydVar = u0e.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            eydVar.m(this);
-                            StringBuilder sb = uxdVar.e;
-                            sb.append("--");
-                            sb.append(d);
-                            eydVar.c = tzdVar;
-                            return;
-                        }
-                        eydVar.l(this);
-                        eydVar.i();
-                        eydVar.c = pydVar;
-                        return;
-                    }
-                    eydVar.i();
-                    eydVar.c = pydVar;
-                    return;
-                }
-                eydVar.m(this);
-                uxdVar.e.append('-');
-                return;
-            }
-            eydVar.m(this);
-            eydVar.c = u0e.q0;
-            return;
+    public final String getName() {
+        return "messages.getSavedDialogs";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(512883865);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_pinned);
+        this.flags = flag;
+        if (this.parent_peer == null) {
+            z = false;
         }
-        eydVar.m(this);
-        StringBuilder sb2 = uxdVar.e;
-        sb2.append("--");
-        sb2.append((char) 65533);
-        eydVar.c = tzdVar;
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.offset_date);
+        outputSerializedData.writeInt32(this.offset_id);
+        this.offset_peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,121 +1,78 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
-import android.util.Log;
-import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.iid.FirebaseInstanceIdReceiver;
-import java.lang.ref.SoftReference;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.logging.Level;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 public final class p6 implements Runnable {
-    public final byte a = 1;
-    public final boolean b;
-    public final Object c;
+    public final byte a;
+    public boolean b;
+    public Object c;
     public final Object d;
-    public final Object e;
 
-    public p6(FirebaseInstanceIdReceiver firebaseInstanceIdReceiver, Intent intent, Context context, boolean z, BroadcastReceiver.PendingResult pendingResult) {
-        this.c = intent;
-        this.d = context;
+    public p6(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = obj2;
         this.b = z;
-        this.e = pendingResult;
     }
 
     @Override
     public final void run() {
-        Intent intent;
-        int i;
-        Executor executor = null;
+        int i = 0;
         switch (this.a) {
             case 0:
-                ActionBarLayout actionBarLayout = (ActionBarLayout) this.e;
+                ActionBarLayout actionBarLayout = (ActionBarLayout) this.d;
                 if (actionBarLayout.e == this) {
                     actionBarLayout.e = null;
-                    e eVar = (e) this.c;
-                    if (eVar != null) {
-                        eVar.onTransitionAnimationStart(false, false);
-                    }
-                    ((e) this.d).onTransitionAnimationStart(true, false);
+                    ((e) this.c).onTransitionAnimationStart(true, false);
                     actionBarLayout.g0(true, true, this.b);
                     return;
                 }
                 return;
+            case 1:
+                qc2 qc2Var = (qc2) this.d;
+                ArrayList arrayList = (ArrayList) this.c;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    pe3 pe3Var = (pe3) obj;
+                    qc2Var.S(pe3Var.a, pe3Var, this.b);
+                }
+                arrayList.clear();
+                qc2Var.u.remove(arrayList);
+                return;
             default:
-                Intent intent2 = (Intent) this.c;
-                Context context = (Context) this.d;
-                boolean z = this.b;
-                BroadcastReceiver.PendingResult pendingResult = (BroadcastReceiver.PendingResult) this.e;
                 try {
-                    Parcelable parcelableExtra = intent2.getParcelableExtra("wrapped_intent");
-                    if (parcelableExtra instanceof Intent) {
-                        intent = (Intent) parcelableExtra;
-                    } else {
-                        intent = null;
-                    }
-                    if (intent != null) {
-                        i = FirebaseInstanceIdReceiver.a(intent);
-                    } else {
-                        int i2 = 500;
-                        if (intent2.getExtras() != null) {
-                            eo2 eo2Var = new eo2(intent2);
-                            CountDownLatch countDownLatch = new CountDownLatch(1);
-                            synchronized (FirebaseInstanceIdReceiver.class) {
-                                SoftReference softReference = FirebaseInstanceIdReceiver.b;
-                                if (softReference != null) {
-                                    executor = (Executor) softReference.get();
-                                }
-                                if (executor == null) {
-                                    ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new f68("pscm-ack-executor"));
-                                    threadPoolExecutor.allowCoreThreadTimeOut(true);
-                                    executor = Executors.unconfigurableExecutorService(threadPoolExecutor);
-                                    FirebaseInstanceIdReceiver.b = new SoftReference(executor);
-                                }
-                            }
-                            executor.execute(new q12(context, eo2Var, countDownLatch, false, (byte) 8));
-                            try {
-                                i2 = ((Integer) Tasks.await(new sa7(context, (byte) 1).D(intent2))).intValue();
-                            } catch (InterruptedException | ExecutionException e) {
-                                Log.e("FirebaseMessaging", "Failed to send message to service.", e);
-                            }
-                            try {
-                                if (!countDownLatch.await(1000L, TimeUnit.MILLISECONDS)) {
-                                    Log.w("CloudMessagingReceiver", "Message ack timed out");
-                                }
-                            } catch (InterruptedException e2) {
-                                Log.w("CloudMessagingReceiver", "Message ack failed: ".concat(e2.toString()));
-                            }
+                    ((jr7) this.d).a.bind(new InetSocketAddress(61578));
+                    this.b = true;
+                    do {
+                        try {
+                            Socket accept = ((jr7) this.d).a.accept();
+                            accept.setSoTimeout(5000);
+                            InputStream inputStream = accept.getInputStream();
+                            jr7 jr7Var = (jr7) this.d;
+                            jr7Var.c.F(new dr7(jr7Var, inputStream, accept));
+                        } catch (IOException e) {
+                            jr7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
                         }
-                        i = i2;
-                    }
-                    if (z && pendingResult != null) {
-                        pendingResult.setResultCode(i);
-                    }
-                    if (pendingResult != null) {
-                        return;
-                    }
+                    } while (!((jr7) this.d).a.isClosed());
                     return;
-                } finally {
-                    if (pendingResult != null) {
-                        pendingResult.finish();
-                    }
+                } catch (IOException e2) {
+                    this.c = e2;
+                    return;
                 }
         }
     }
 
-    public p6(ActionBarLayout actionBarLayout, e eVar, e eVar2, boolean z) {
-        this.e = actionBarLayout;
-        this.c = eVar;
-        this.d = eVar2;
-        this.b = z;
+    public p6(jr7 jr7Var) {
+        this.a = (byte) 2;
+        this.d = jr7Var;
+        this.b = false;
     }
 }

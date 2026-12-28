@@ -1,22 +1,28 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-public enum m1c implements TLEnum {
-    attachMenuPeerTypeBotPM(-1020528102),
-    attachMenuPeerTypeBroadcast(2080104188),
-    attachMenuPeerTypeChat(84480319),
-    attachMenuPeerTypePM(-247016673),
-    attachMenuPeerTypeSameBotPM(2104224014);
-    
-    private final int constructor;
+import org.telegram.tgnet.TLObject;
+public final class m1c extends TLObject {
+    public static final int a = 0;
+    public long client_id;
+    public long user_id;
 
-    m1c(int i) {
-        this.constructor = i;
+    @Override
+    public final String getName() {
+        return "importedContact";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.client_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(-1052885936);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt64(this.client_id);
     }
 }

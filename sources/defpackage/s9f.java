@@ -1,31 +1,26 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public final class s9f extends r9f {
-    public static final w9f s;
+import org.telegram.messenger.video.VideoAds;
+public final class s9f implements Runnable {
+    public final byte a;
+    public final VideoAds b;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        s = w9f.h(null, windowInsets);
-    }
-
-    public s9f(w9f w9fVar, WindowInsets windowInsets) {
-        super(w9fVar, windowInsets);
+    public s9f(VideoAds videoAds, byte b) {
+        this.a = b;
+        this.b = videoAds;
     }
 
     @Override
-    public t26 f(int i) {
-        return t26.c(this.c.getInsets(v9f.a(i)));
-    }
-
-    @Override
-    public t26 g(int i) {
-        return t26.c(this.c.getInsetsIgnoringVisibility(v9f.a(i)));
-    }
-
-    @Override
-    public boolean p(int i) {
-        return this.c.isVisible(v9f.a(i));
+    public final void run() {
+        byte b = this.a;
+        VideoAds videoAds = this.b;
+        switch (b) {
+            case 0:
+                VideoAds.k(videoAds);
+                return;
+            default:
+                VideoAds.p(videoAds);
+                return;
+        }
     }
 }

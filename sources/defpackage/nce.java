@@ -1,29 +1,33 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-public final class nce extends URLSpan {
-    public final gqd a;
-
-    public nce(String str, gqd gqdVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = gqdVar;
-    }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class nce extends TLMethod {
+    public String client_id;
+    public long session_id;
 
     @Override
-    public final void onClick(View view) {
-        g31.r(view.getContext(), Uri.parse(getURL()), true, true);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        gqd gqdVar = this.a;
-        if (gqdVar != null) {
-            gqdVar.a(textPaint);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1271436947 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
-        textPaint.setUnderlineText(true);
+        return (ijd) TLObject.TLdeserialize("wallet.tonConnectChallenge", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "wallet.tonConnectRegisterKey";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(864800540);
+        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeString(this.client_id);
     }
 }

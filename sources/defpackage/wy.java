@@ -1,11 +1,10 @@
 package defpackage;
+public interface wy {
+    int b(i50 i50Var);
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class wy extends TL_iv.PageBlock {
-    public final ArrayList a = new ArrayList();
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+    hv5 e();
+
+    void release();
+
+    void start();
 }

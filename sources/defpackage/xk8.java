@@ -1,137 +1,82 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.Rect;
+import android.webkit.CookieManager;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class xk8 extends FrameLayout {
-    public int H;
-    public int I;
-    public hk8 J;
-    public eo0 K;
-    public eo0 L;
-    public boolean M;
-    private Path N;
-    public int O;
-    public final cw a;
-    public final xh6 b;
-    public final jt c;
-    public int d;
-    public final go e;
-    public final ArrayList f;
-    public jk8 h;
-    public final RectF n;
-    public final RectF r;
-    public final RectF s;
-    public final Paint w;
-    public final Paint x;
-    public int y;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class xk8 extends zl8 {
+    public final Rect Q;
+    public final PhotoViewer R;
 
-    public xk8(Context context, krd krdVar) {
+    public xk8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, a8 a8Var) {
         super(context);
-        this.f = new ArrayList();
-        this.n = new RectF();
-        this.r = new RectF();
-        this.s = new RectF();
-        this.w = new Paint(1);
-        this.x = new Paint(1);
-        this.N = new Path();
-        this.O = Integer.MIN_VALUE;
-        cw cwVar = new cw(this, context, krdVar, (byte) 28);
-        this.a = cwVar;
-        cwVar.setClipToPadding(false);
-        cwVar.setClipChildren(false);
-        cwVar.setPadding(an.M(4.0f), an.M(4.0f), an.M(4.0f), an.M(4.0f));
-        cwVar.setOverScrollMode(2);
-        cwVar.setHorizontalScrollBarEnabled(false);
-        cwVar.setItemAnimator(null);
-        xh6 xh6Var = new xh6(0, false);
-        this.b = xh6Var;
-        cwVar.setLayoutManager(xh6Var);
-        jt jtVar = new jt(this, (byte) 6);
-        this.c = jtVar;
-        cwVar.setAdapter(jtVar);
-        cwVar.setOnItemClickListener(new uo4(this, (byte) 19));
-        addView(cwVar, tzg.e(-1, -1, 119));
-        setHorizontalScrollBarEnabled(false);
-        setClipToPadding(false);
-        setClipChildren(false);
-        this.e = new go(cwVar, 0L, 320L, d93.h);
+        this.R = photoViewer;
+        this.a = b6f.w0;
+        this.w = new ArrayList();
+        this.P = new hh8(this, (byte) 16);
+        this.b = photoViewer2;
+        this.r = a8Var;
+        cz3 cz3Var = new cz3(this, context, context, (byte) 1);
+        this.f = cz3Var;
+        cz3Var.getSettings().setJavaScriptEnabled(true);
+        cz3Var.getSettings().setDomStorageEnabled(true);
+        cz3Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        cz3Var.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(cz3Var, true);
+        cz3Var.setWebViewClient(new bw(this, (byte) 2));
+        addView(cz3Var, nqh.e(-1, -1, 51));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(17);
+        linearLayout.setVisibility(8);
+        addView(linearLayout, nqh.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 16.0f);
+        cke.X(textView, aje.s6, null);
+        textView.setGravity(17);
+        linearLayout.addView(textView, nqh.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        int i = aje.h6;
+        cke.X(textView2, i, null);
+        textView2.setPadding(nm.M(12.0f), nm.M(8.0f), nm.M(12.0f), nm.M(8.0f));
+        int i2 = sie.a;
+        textView2.setBackground(sie.d(0, sie.b(aje.v0(null, i, false)), 12.0f));
+        textView2.setVisibility(8);
+        linearLayout.addView(textView2, nqh.t(-2, -2, 1, 0, 8, 0, 0));
+        ub ubVar = new ub((byte) 29, context, this);
+        this.h = ubVar;
+        ubVar.setBackgroundColor(-16777216);
+        ubVar.setVisibility(4);
+        addView(ubVar, nqh.c(-1.0f, -1));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.n = radialProgressView;
+        radialProgressView.setVisibility(4);
+        addView(radialProgressView, nqh.e(-2, -2, 17));
+        this.Q = new Rect();
     }
 
-    public final void a(int i, boolean z) {
-        int i2 = this.d;
-        this.d = i;
-        if (!z) {
-            this.e.f(true, i);
+    public final void i(Canvas canvas, int i, int i2) {
+        Bitmap m = this.R.E4.m();
+        if (m != null) {
+            float min = Math.min(i / m.getWidth(), i2 / m.getHeight());
+            int width = (int) (m.getWidth() * min);
+            int height = (int) (m.getHeight() * min);
+            int i3 = (i2 - height) / 2;
+            int i4 = (i - width) / 2;
+            Rect rect = this.Q;
+            rect.set(i4, i3, width + i4, height + i3);
+            canvas.drawBitmap(m, (Rect) null, rect, (Paint) null);
         }
-        b(i2);
-        if (i != i2) {
-            b(i);
-        }
-        ArrayList arrayList = this.f;
-        boolean isEmpty = arrayList.isEmpty();
-        cw cwVar = this.a;
-        if (!isEmpty) {
-            int j = Utilities.j(i, arrayList.size() - 1, 0);
-            if (z) {
-                cwVar.E0(j);
-            } else {
-                cwVar.B0(j);
-            }
-        }
-        cwVar.invalidate();
-    }
-
-    public final void b(int i) {
-        int i2;
-        View m = this.b.m(i);
-        if (m instanceof TextView) {
-            TextView textView = (TextView) m;
-            if (i == this.d) {
-                i2 = this.I;
-            } else {
-                i2 = this.H;
-            }
-            textView.setTextColor(i2);
-            m.invalidate();
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        eo0 eo0Var;
-        sx3.g(this.K, 0, 0, getWidth(), getHeight());
-        sx3.g(this.L, 0, 0, getWidth(), getHeight());
-        if (this.M) {
-            eo0Var = this.L;
-        } else {
-            eo0Var = this.K;
-        }
-        eo0Var.draw(canvas);
-        canvas.save();
-        canvas.clipPath(this.N);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = an.M(3.0f);
-        this.N.rewind();
-        float f = M;
-        this.N.addRoundRect(f, f, i - M, i2 - M, an.M(18.0f) - M, an.M(18.0f) - M, Path.Direction.CW);
     }
 }

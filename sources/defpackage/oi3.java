@@ -1,20 +1,32 @@
 package defpackage;
-public final class oi3 extends xq {
-    public final byte c;
 
-    @Override
-    public final int h(int i, int i2) {
-        switch (this.c) {
-            case 1:
-                return i % i2;
-            default:
-                return super.h(i, i2);
-        }
+import android.animation.ValueAnimator;
+public final class oi3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final xi3 b;
+
+    public oi3(xi3 xi3Var, byte b) {
+        this.a = b;
+        this.b = xi3Var;
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        return 1;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xi3 xi3Var = this.b;
+        switch (b) {
+            case 0:
+                xi3Var.Z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi3Var.invalidate();
+                return;
+            case 1:
+                xi3Var.a4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi3Var.invalidate();
+                return;
+            default:
+                xi3Var.C4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi3Var.invalidate();
+                return;
+        }
     }
 }

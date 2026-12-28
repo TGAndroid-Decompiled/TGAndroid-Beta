@@ -1,16 +1,45 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class iie extends ImageReceiver {
-    public final jie Q1;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.view.View;
+import java.util.ArrayList;
+public final class iie {
+    public final View a;
+    public final ArrayList b;
+    public final Runnable c;
+    public Runnable d;
+    public final Bitmap e;
+    public final Matrix f;
+    public float g;
 
-    public iie(jie jieVar) {
-        super(null);
-        this.Q1 = jieVar;
+    public iie(View view, Runnable runnable) {
+        this.g = 1.0f;
+        this.a = view;
+        this.b = null;
+        this.c = null;
+        this.d = runnable;
+        this.e = null;
+        this.f = null;
     }
 
-    @Override
-    public final void invalidate() {
-        this.Q1.invalidate();
+    public iie(ArrayList arrayList, up1 up1Var) {
+        this.g = 1.0f;
+        this.a = null;
+        this.b = arrayList;
+        this.c = null;
+        this.d = up1Var;
+        this.e = null;
+        this.f = null;
+    }
+
+    public iie(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        this.g = 1.0f;
+        this.a = null;
+        this.b = null;
+        this.c = runnable;
+        this.d = runnable2;
+        this.f = matrix;
+        this.e = bitmap;
     }
 }

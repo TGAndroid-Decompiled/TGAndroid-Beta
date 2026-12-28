@@ -1,28 +1,15 @@
 package defpackage;
+public final class lag {
+    public static final lag a;
+    public static final lag[] b;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class lag implements IInterface {
-    public final IBinder a;
-
-    public lag(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new lag[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public static lag[] values() {
+        return (lag[]) b.clone();
     }
 }

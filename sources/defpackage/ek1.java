@@ -1,106 +1,89 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class ek1 extends View {
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.ConnectionsManager;
+public final class ek1 implements Runnable {
     public final byte a;
-    public final Canvas b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final Paint f;
-    public final Bitmap h;
-    public final Paint n;
-    public final float r;
-    public final float s;
-    public final e w;
+    public final yk1 b;
+    public final int c;
 
-    public ek1(e eVar, Activity activity, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5, byte b) {
-        super(activity);
+    public ek1(yk1 yk1Var, int i, byte b) {
         this.a = b;
-        this.w = eVar;
-        this.b = canvas;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = paint;
-        this.h = bitmap;
-        this.n = paint2;
-        this.r = f4;
-        this.s = f5;
+        this.b = yk1Var;
+        this.c = i;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void run() {
+        long f;
+        boolean z;
+        String H;
         byte b = this.a;
-        float f = this.s;
-        float f2 = this.r;
-        Bitmap bitmap = this.h;
-        Paint paint = this.f;
-        Canvas canvas2 = this.b;
-        e eVar = this.w;
-        float f3 = this.c;
-        float f4 = this.d;
-        float f5 = this.e;
-        Paint paint2 = this.n;
+        int i = this.c;
+        yk1 yk1Var = this.b;
         switch (b) {
             case 0:
-                super.onDraw(canvas);
-                uk1 uk1Var = (uk1) eVar;
-                boolean z = uk1Var.N;
-                float f6 = uk1Var.r0;
-                if (z) {
-                    if (f6 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f6, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f6) * f5, paint2);
-                }
-                canvas.save();
-                canvas.translate(f2, f);
-                uk1Var.P.draw(canvas);
-                canvas.restore();
+                e21.u(yk1Var.getContext(), ki6.M0(i, null));
                 return;
             case 1:
-                super.onDraw(canvas);
-                yk8 yk8Var = (yk8) eVar;
-                boolean z2 = yk8Var.W;
-                float f7 = yk8Var.c0;
-                if (z2) {
-                    if (f7 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f7, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
+                ek1 ek1Var = yk1Var.i1;
+                wc wcVar = yk1Var.R0;
+                n41.e();
+                if (yk1Var.G0.amount < gj7.w1(i).r4.G2.f()) {
+                    yk1Var.P0 = true;
+                    f = yk1Var.G0.amount;
+                    yk1Var.Q0 = f;
                 } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f7) * f5, paint2);
+                    yk1Var.P0 = false;
+                    f = gj7.w1(i).r4.G2.f();
+                    yk1Var.Q0 = f;
                 }
-                canvas.save();
-                canvas.translate(f2, f);
-                yk8Var.O.draw(canvas);
-                canvas.restore();
+                yk1Var.O0 = true;
+                wcVar.setText(Long.toString(f));
+                wcVar.setSelection(wcVar.getText().length());
+                yk1Var.O0 = false;
+                nm.r(ek1Var);
+                ek1Var.run();
                 return;
             default:
-                super.onDraw(canvas);
-                jud judVar = (jud) eVar;
-                boolean a = judVar.a.a();
-                float f8 = judVar.n2;
-                if (a) {
-                    if (f8 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f8, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
+                ek1 ek1Var2 = yk1Var.i1;
+                int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+                nk1 nk1Var = yk1Var.J0;
+                if (yk1Var.Q0 <= 0 && yk1Var.E0 <= currentTime) {
+                    z = false;
                 } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f8) * f5, paint2);
+                    z = true;
                 }
-                canvas.save();
-                canvas.translate(f2, f);
-                judVar.T1.draw(canvas);
-                canvas.restore();
+                nk1Var.setEnabled(z);
+                if (currentTime < yk1Var.E0) {
+                    nk1Var.i(ki6.M0(2131748001, null), true, true);
+                    if (yk1Var.h1 == null) {
+                        yk1Var.h1 = new SpannableStringBuilder("l");
+                        so2 so2Var = new so2(2131231990, 0);
+                        so2Var.n = 1;
+                        yk1Var.h1.setSpan(so2Var, 0, 1, 33);
+                    }
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append((CharSequence) yk1Var.h1).append((CharSequence) ru0.F0(yk1Var.E0 - currentTime));
+                    nk1Var.g(spannableStringBuilder, true);
+                    n41 n41Var = yk1Var.S0;
+                    if (n41Var != null) {
+                        s31 s31Var = n41Var.e;
+                        if ((s31Var instanceof u31) && s31Var.isAttachedToWindow()) {
+                            g59.q(null, null, 2131752895, new Object[]{ru0.F0(yk1Var.E0 - currentTime)}, ((u31) yk1Var.S0.e).b);
+                        }
+                    }
+                    nm.r(ek1Var2);
+                    nm.i3(ek1Var2, 1000L);
+                    return;
+                }
+                nk1Var.g(null, true);
+                if (yk1Var.P0) {
+                    H = ki6.M0(2131748002, null);
+                } else {
+                    H = ki6.H(' ', "MonetizationStarsWithdraw", (int) yk1Var.Q0);
+                }
+                nk1Var.i(s7b.h1(false, H, yk1Var.K0), true, true);
                 return;
         }
     }

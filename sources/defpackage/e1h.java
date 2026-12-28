@@ -1,11 +1,17 @@
 package defpackage;
+public final class e1h implements mz7 {
+    public static final e1h a = new Object();
 
-import java.util.List;
-import java.util.RandomAccess;
-public interface e1h extends List, RandomAccess {
-    e1h zza(int i);
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
+    }
 
-    boolean zza();
-
-    void zzb();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

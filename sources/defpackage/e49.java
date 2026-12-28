@@ -1,28 +1,29 @@
 package defpackage;
 
-import org.telegram.ui.PrivacyControlActivity;
-public final class e49 implements ve {
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+public final class e49 implements Runnable {
     public final byte a;
-    public final PrivacyControlActivity b;
+    public final e b;
+    public final TL_wallet.card c;
 
-    public e49(PrivacyControlActivity privacyControlActivity, byte b) {
+    public e49(e eVar, TL_wallet.card cardVar, byte b) {
         this.a = b;
-        this.b = privacyControlActivity;
+        this.b = eVar;
+        this.c = cardVar;
     }
 
     @Override
-    public final void o(df dfVar, int i) {
+    public final void run() {
         byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
+        TL_wallet.card cardVar = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                privacyControlActivity.R0();
-                return;
-            case 1:
-                privacyControlActivity.finishFragment();
+                eVar.presentFragment(new nrf(eVar.getCurrentAccount(), cardVar.address));
                 return;
             default:
-                privacyControlActivity.finishFragment();
+                eVar.presentFragment(new nrf(eVar.getCurrentAccount(), cardVar.address));
                 return;
         }
     }

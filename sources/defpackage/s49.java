@@ -1,44 +1,28 @@
 package defpackage;
+public final class s49 {
+    public final int a;
+    public final boolean b;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Iterator;
-public final class s49 implements g45, eo9, qo5 {
-    public final u49 a;
-
-    public s49(u49 u49Var) {
-        this.a = u49Var;
+    public s49(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override
-    public final void a(ArrayList arrayList, boolean z, boolean z2) {
-        Iterator it = arrayList.iterator();
-        if (!it.hasNext()) {
-            this.a.i0();
-        } else {
-            Long l = (Long) it.next();
-            throw null;
-        }
-    }
-
-    @Override
-    public final boolean e(int i, View view) {
-        u49 u49Var = this.a;
-        if (i >= u49Var.r && i < u49Var.s) {
-            if (u49Var.H) {
-                u49Var.h0(Long.valueOf(u49Var.getMessagesController().C0.keyAt(i - u49Var.r)), view);
-                return true;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && s49.class == obj.getClass()) {
+                s49 s49Var = (s49) obj;
+                if (this.a == s49Var.a && this.b == s49Var.b) {
+                    return true;
+                }
+                return false;
             }
-            throw null;
+            return false;
         }
-        return false;
+        return true;
     }
 
-    @Override
-    public final Object k(Object obj) {
-        if (((Integer) obj).intValue() != this.a.x) {
-            return null;
-        }
-        return Integer.valueOf(ord.q1(0.12f, ord.v0(null, ord.j7, false)));
+    public final int hashCode() {
+        return (this.a * 31) + (this.b ? 1 : 0);
     }
 }

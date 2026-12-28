@@ -1,15 +1,10 @@
 package defpackage;
-public final class rp7 implements Runnable {
-    public final byte a;
-    public final tp7 b;
 
-    public rp7(tp7 tp7Var, byte b) {
-        this.a = b;
-        this.b = tp7Var;
-    }
-
+import java.io.Serializable;
+import java.util.ArrayList;
+public final class rp7 implements qnb, Serializable {
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rp7.run():void");
+    public final Object get() {
+        return new ArrayList(2);
     }
 }

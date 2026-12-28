@@ -1,48 +1,68 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLObject;
-public final class b56 implements qhe {
+import android.widget.FrameLayout;
+public final class b56 implements ew3 {
     public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+    public final FrameLayout b;
+    public final boolean c;
 
-    public b56(kq7 kq7Var, df dfVar, rx1 rx1Var, ro1 ro1Var, long j, b10 b10Var) {
-        this.a = (byte) 1;
-        this.d = kq7Var;
-        this.b = dfVar;
-        this.e = rx1Var;
-        this.f = ro1Var;
-        this.c = j;
-        this.g = b10Var;
+    public b56(FrameLayout frameLayout, boolean z, byte b) {
+        this.a = b;
+        this.b = frameLayout;
+        this.c = z;
     }
 
     @Override
-    public final void a(java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b56.a(java.lang.Object):void");
-    }
-
-    public b56(geb gebVar, boolean[] zArr, df dfVar, b85 b85Var, long j, qoc qocVar) {
-        this.a = (byte) 2;
-        this.d = gebVar;
-        this.e = zArr;
-        this.b = dfVar;
-        this.f = b85Var;
-        this.c = j;
-        this.g = qocVar;
-    }
-
-    public b56(KeyEvent.Callback callback, Object obj, Object obj2, long j, TLObject tLObject, TLObject tLObject2, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = obj;
-        this.e = obj2;
-        this.c = j;
-        this.f = tLObject;
-        this.g = tLObject2;
+    public final void a(xxa xxaVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        int i = 8;
+        boolean z2 = this.c;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                t56 t56Var = (t56) frameLayout;
+                r48 r48Var = t56Var.Z0;
+                if (xxaVar == t56Var.k1) {
+                    t56Var.k1 = null;
+                    if (!z2) {
+                        r48Var.setVisibility(8);
+                    }
+                    r48Var.setMaskProvider(null);
+                    return;
+                }
+                return;
+            case 1:
+                t56 t56Var2 = (t56) frameLayout;
+                g56 g56Var = t56Var2.l1;
+                if (xxaVar == t56Var2.r1) {
+                    t56Var2.r1 = null;
+                    if (!z2) {
+                        g56Var.setVisibility(8);
+                        nf8.e(t56Var2.u1).g();
+                        g56Var.getAdapter().f();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                f87 f87Var = (f87) frameLayout;
+                if (!z) {
+                    f87Var.P = null;
+                    if (!z2) {
+                        i = 0;
+                    }
+                    f87Var.setVisibility(i);
+                    if (f87Var.S && z2) {
+                        f87Var.S = false;
+                        f87Var.b.setLayoutManager(f87Var.getNeededLayoutManager());
+                        f87Var.N = true;
+                        f87Var.o(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

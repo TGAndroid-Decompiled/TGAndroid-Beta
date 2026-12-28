@@ -1,10 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface tp3 {
-    boolean I();
+import org.telegram.ui.Dictation.DictationAsr;
+public final class tp3 implements up3 {
+    public long a;
 
-    boolean s(zp3 zp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u3e u3eVar);
+    @Override
+    public final int c(int i, int i2, float[] fArr) {
+        int nativeDecodeRead;
+        long j = this.a;
+        if (j != 0) {
+            nativeDecodeRead = DictationAsr.nativeDecodeRead(j, fArr, i, i2);
+            return Math.max(0, nativeDecodeRead);
+        }
+        return 0;
+    }
 
-    boolean w(zp3 zp3Var);
+    @Override
+    public final synchronized void close() {
+        long j = this.a;
+        if (j != 0) {
+            DictationAsr.nativeDecodeClose(j);
+            this.a = 0L;
+        }
+    }
 }

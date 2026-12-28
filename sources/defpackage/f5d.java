@@ -2,35 +2,21 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class f5d extends TLMethod {
-    public TLRPC.InputPeer peer;
+public abstract class f5d extends TLObject {
+    public ArrayList<qzc> users = new ArrayList<>();
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1231326505 != i) {
-            tLObject = null;
+    public static f5d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject f5dVar;
+        if (i != -1040948989) {
+            if (i != 1822232318) {
+                f5dVar = null;
+            } else {
+                f5dVar = new g5d();
+            }
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.admins = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
+            f5dVar = new f5d();
         }
-        return (alc) TLObject.TLdeserialize("messages.chatAdminsWithInvites", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.getAdminsWithInvites";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(958457583);
-        this.peer.serializeToStream(outputSerializedData);
+        return (f5d) TLObject.TLdeserialize("aicompose.Tones", f5dVar, inputSerializedData, i, z);
     }
 }

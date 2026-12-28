@@ -1,34 +1,20 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class fhf extends c4 {
-    public static final Parcelable.Creator<fhf> CREATOR = new klf((byte) 16);
-    public final String a;
+import org.webrtc.RendererCommon;
+public final class fhf implements RendererCommon.RendererEvents {
+    public final lhf a;
 
-    public fhf(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof fhf)) {
-            return false;
-        }
-        return pg1.d(this.a, ((fhf) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public fhf(lhf lhfVar) {
+        this.a = lhfVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.s(parcel, r);
+    public final void onFirstFrameRendered() {
+        nm.h3(new ehf(this, (byte) 0));
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        nm.h3(new u0b((byte) 12));
     }
 }

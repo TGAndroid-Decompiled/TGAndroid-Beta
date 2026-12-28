@@ -1,134 +1,53 @@
 package defpackage;
 
-import android.view.SurfaceView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class dwb extends VideoPlayerHolderBase {
-    public boolean a;
-    public final ewb b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class dwb extends TLObject {
+    public String about;
+    public boolean can_refulfill_subscription;
+    public boolean channel;
+    public tub chat;
+    public int color;
+    public int expires;
+    public boolean fake;
+    public boolean megagroup;
+    public ArrayList<qzc> participants = new ArrayList<>();
+    public int participants_count;
+    public TLRPC.Photo photo;
+    public boolean request_needed;
+    public boolean scam;
+    public long subscription_form_id;
+    public rqc subscription_pricing;
+    public String title;
+    public boolean verified;
 
-    public dwb(ewb ewbVar, SurfaceView surfaceView, wvb wvbVar) {
-        this.b = ewbVar;
-        if (ewbVar.a) {
-            with(surfaceView);
-        } else {
-            with(wvbVar);
+    public static dwb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject dwbVar;
+        switch (i) {
+            case -840897472:
+                dwbVar = new dwb();
+                break;
+            case -26920803:
+                dwbVar = new dwb();
+                break;
+            case 806110401:
+                dwbVar = new TLRPC.TL_chatInvite_layer165();
+                break;
+            case 1516793212:
+                dwbVar = new dwb();
+                break;
+            case 1553807106:
+                dwbVar = new dwb();
+                break;
+            case 1634294960:
+                dwbVar = new dwb();
+                break;
+            default:
+                dwbVar = null;
+                break;
         }
-    }
-
-    @Override
-    public final boolean needRepeat() {
-        return this.b.p1;
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        ewb ewbVar = this.b;
-        s50 s50Var = ewbVar.J0;
-        if (s50Var != null) {
-            s50Var.a = true;
-            this.firstFrameRendered = true;
-            s50Var.m();
-            if (this.paused && ewbVar.G0 != null) {
-                prepareStub();
-            }
-        }
-    }
-
-    @Override
-    public final void onStateChanged(boolean z, int i) {
-        if (i == 3 || i == 2) {
-            if (this.firstFrameRendered && i == 2) {
-                this.a = true;
-                an.h3(new Runnable(this) {
-                    public final dwb b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        byte b = r2;
-                        dwb dwbVar = this.b;
-                        switch (b) {
-                            case 0:
-                                fn8 x = dwbVar.b.x();
-                                if (x != null) {
-                                    en8 en8Var = x.s1;
-                                    if (en8Var.a != null) {
-                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
-                                        sb.append(x.getCurrentPeer());
-                                        sb.append(" storyId=");
-                                        w50.q(en8Var.a.id, sb);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                fn8 x2 = dwbVar.b.x();
-                                if (x2 != null) {
-                                    en8 en8Var2 = x2.s1;
-                                    if (en8Var2.a != null) {
-                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
-                                        sb2.append(x2.getCurrentPeer());
-                                        sb2.append(" storyId=");
-                                        w50.q(en8Var2.a.id, sb2);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            }
-            if (this.a && i == 3) {
-                this.a = false;
-                an.h3(new Runnable(this) {
-                    public final dwb b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        byte b = r2;
-                        dwb dwbVar = this.b;
-                        switch (b) {
-                            case 0:
-                                fn8 x = dwbVar.b.x();
-                                if (x != null) {
-                                    en8 en8Var = x.s1;
-                                    if (en8Var.a != null) {
-                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
-                                        sb.append(x.getCurrentPeer());
-                                        sb.append(" storyId=");
-                                        w50.q(en8Var.a.id, sb);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                fn8 x2 = dwbVar.b.x();
-                                if (x2 != null) {
-                                    en8 en8Var2 = x2.s1;
-                                    if (en8Var2.a != null) {
-                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
-                                        sb2.append(x2.getCurrentPeer());
-                                        sb2.append(" storyId=");
-                                        w50.q(en8Var2.a.id, sb2);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            }
-        }
+        return (dwb) TLObject.TLdeserialize("ChatInvite", dwbVar, inputSerializedData, i, z);
     }
 }

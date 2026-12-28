@@ -2,39 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class k5c extends TLObject {
-    public byte[] body;
-    public byte[] challenge_answer;
-    public ogc proof;
-    public long session_id;
+public final class k5c extends i5c {
+    public byte[] attestation_object;
+    public vxb client_data;
 
     @Override
     public final String getName() {
-        return "inputTonConnectOauthSession";
+        return "inputPasskeyResponseRegister";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject tLObject;
-        this.session_id = inputSerializedData.readInt64(z);
-        this.challenge_answer = inputSerializedData.readByteArray(z);
-        this.body = inputSerializedData.readByteArray(z);
-        int readInt32 = inputSerializedData.readInt32(z);
-        if (1622985485 != readInt32) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        this.proof = (ogc) TLObject.TLdeserialize("walletOwnershipProof", tLObject, inputSerializedData, readInt32, z);
+        this.client_data = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.attestation_object = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1654613710);
-        outputSerializedData.writeInt64(this.session_id);
-        outputSerializedData.writeByteArray(this.challenge_answer);
-        outputSerializedData.writeByteArray(this.body);
-        this.proof.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1046713180);
+        this.client_data.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.attestation_object);
     }
 }

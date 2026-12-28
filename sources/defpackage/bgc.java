@@ -1,23 +1,62 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class bgc extends x9c {
-    public long query_id;
+public final class bgc extends agc {
+    public final byte a;
 
-    @Override
-    public final String getName() {
-        return "updateWebViewResultSent";
+    public bgc(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.query_id = inputSerializedData.readInt64(z);
+    public final String getName() {
+        switch (this.a) {
+            case 0:
+                return "inputMessagesFilterChatPhotos";
+            case 1:
+                return "inputMessagesFilterContacts";
+            case 2:
+                return "inputMessagesFilterEmpty";
+            case 3:
+                return "inputMessagesFilterGeo";
+            case 4:
+                return "inputMessagesFilterMyMentions";
+            case 5:
+                return "inputMessagesFilterPinned";
+            case 6:
+                return "inputMessagesFilterRoundVideo";
+            default:
+                return "inputMessagesFilterVoice";
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(361936797);
-        outputSerializedData.writeInt64(this.query_id);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(975236280);
+                return;
+            case 1:
+                outputSerializedData.writeInt32(-530392189);
+                return;
+            case 2:
+                outputSerializedData.writeInt32(1474492012);
+                return;
+            case 3:
+                outputSerializedData.writeInt32(-419271411);
+                return;
+            case 4:
+                outputSerializedData.writeInt32(-1040652646);
+                return;
+            case 5:
+                outputSerializedData.writeInt32(464520273);
+                return;
+            case 6:
+                outputSerializedData.writeInt32(-1253451181);
+                return;
+            default:
+                outputSerializedData.writeInt32(1358283666);
+                return;
+        }
     }
 }

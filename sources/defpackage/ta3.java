@@ -1,54 +1,66 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public final class ta3 extends ua3 {
-    public final byte g;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class ta3 implements ve9, re {
+    public final xa3 a;
 
-    public ta3() {
-        this.g = (byte) 0;
-        this.b.put(ord.X5, -14537933);
-        this.b.put(ord.b5, -14537933);
-        this.b.put(ord.U6, -13616313);
-        this.b.put(ord.Y6, -14142917);
-        this.b.put(ord.Z6, -8090220);
-        this.b.put(ord.Li, -14142917);
-        this.b.put(ord.A8, -13616313);
-        this.b.put(ord.B8, -14733761);
-        this.b.put(ord.z8, -1);
-        this.b.put(ord.y8, -1);
-        this.b.put(ord.oj, -231982259);
-        this.b.put(ord.p6, -11683585);
-        this.b.put(ord.o6, -10637330);
-        this.b.put(ord.Q6, -12692893);
-        this.b.put(ord.c7, -15033089);
+    public ta3(xa3 xa3Var) {
+        this.a = xa3Var;
     }
 
     @Override
-    public final void k() {
-        byte b = this.g;
-        SparseIntArray sparseIntArray = this.b;
-        switch (b) {
-            case 1:
-                sparseIntArray.put(ord.X6, 352321535);
-                return;
-            case 2:
-                sparseIntArray.append(ord.b5, -14671840);
-                return;
-            case 3:
-                int i = ord.U6;
-                int i2 = ord.b5;
-                sparseIntArray.put(i, h(i2));
-                sparseIntArray.put(ord.X6, -15264235);
-                sparseIntArray.put(ord.Ie, ord.q1(0.45f, -1));
-                sparseIntArray.put(ord.c5, 352321535);
-                sparseIntArray.put(ord.tf, h(i2));
-                return;
-            default:
-                return;
+    public final int run() {
+        xa3 xa3Var = this.a;
+        ArrayList arrayList = xa3Var.n3;
+        int i = 0;
+        while (true) {
+            if (i < arrayList.size()) {
+                if (((sa3) arrayList.get(i)).a == 5) {
+                    break;
+                }
+                i++;
+            } else {
+                i = -1;
+                break;
+            }
         }
+        if (i < 0) {
+            return -1;
+        }
+        xa3Var.k3.g1(i, nm.M(60.0f));
+        return i;
     }
 
-    public ta3(byte b) {
-        this.g = b;
+    @Override
+    public final void u(ze zeVar, int i) {
+        int i2;
+        int i3;
+        int i4;
+        xa3 xa3Var = this.a;
+        ab3 ab3Var = xa3Var.z3;
+        ArrayList arrayList = xa3Var.q3;
+        arrayList.clear();
+        int i5 = 0;
+        while (true) {
+            wa3[] wa3VarArr = xa3Var.r3;
+            if (i5 >= wa3VarArr.length) {
+                i2 = ((e) ab3Var).currentAccount;
+                bab.c(i2).l(0);
+                i3 = ((e) ab3Var).currentAccount;
+                bab.c(i3).l(1);
+                i4 = ((e) ab3Var).currentAccount;
+                bab.c(i4).l(2);
+                xa3Var.i3 = true;
+                xa3Var.L1();
+                xa3Var.M1(true);
+                return;
+            }
+            wa3 wa3Var = wa3VarArr[i5];
+            if (wa3Var.c > 0) {
+                arrayList.add(Integer.valueOf(wa3Var.d));
+            }
+            i5++;
+        }
     }
 }

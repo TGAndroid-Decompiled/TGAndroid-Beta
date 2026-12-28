@@ -1,14 +1,30 @@
 package defpackage;
+public final class h11 {
+    public final byte a = 1;
+    public int b;
+    public long c;
+    public int d;
 
-import java.nio.channels.WritableByteChannel;
-public interface h11 {
-    void getBox(WritableByteChannel writableByteChannel);
+    public h11(long j, int i, int i2) {
+        this.c = j;
+        this.b = i;
+        this.d = i2;
+    }
 
-    g03 getParent();
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("part{");
+                sb.append(this.c);
+                sb.append(", ch=");
+                sb.append(this.b);
+                sb.append(", q=");
+                return emb.k(sb, this.d, "}");
+            default:
+                return super.toString();
+        }
+    }
 
-    long getSize();
-
-    String getType();
-
-    void setParent(g03 g03Var);
+    public h11() {
+    }
 }

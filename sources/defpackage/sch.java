@@ -1,12 +1,9 @@
 package defpackage;
 public abstract class sch {
-    public static int a(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+    public static final Object a(Object obj) {
+        if (obj instanceof ur2) {
+            return gwh.a(((ur2) obj).a);
         }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+        return obj;
     }
 }

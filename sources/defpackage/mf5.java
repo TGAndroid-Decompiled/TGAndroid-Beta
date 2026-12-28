@@ -1,145 +1,33 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.app.KeyguardManager;
 import android.content.DialogInterface;
-import android.content.Intent;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.ui.LaunchActivity;
-public final class mf5 {
-    public final CountDownLatch a = new CountDownLatch(1);
-    public volatile boolean b;
-    public String c;
-    public String d;
-    public LaunchActivity e;
-    public boolean f;
-    public int g;
-    public CancellationSignal h;
-    public AlertDialog i;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class mf5 implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final ze b;
+    public final EditTextBoldCursor c;
+    public final Object d;
 
-    public final void a() {
-        if (!this.f && f()) {
-            this.f = true;
-            e();
-            try {
-                KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
-                Intent intent = null;
-                if (keyguardManager != null) {
-                    intent = keyguardManager.createConfirmDeviceCredentialIntent(qo6.M0(2131742330, null), null);
-                }
-                if (intent == null) {
-                    c("AUTH_UNAVAILABLE");
-                    return;
-                }
-                int i = zvg.a;
-                int i2 = i + 1;
-                zvg.a = i2;
-                this.g = i;
-                if (i2 > 22399) {
-                    zvg.a = 22336;
-                }
-                this.e.startActivityForResult(intent, i);
-            } catch (Exception e) {
-                mk4.g(e, true);
-                c("AUTH_UNAVAILABLE");
-            }
-        }
+    public mf5(Object obj, ze zeVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = zeVar;
+        this.c = editTextBoldCursor;
     }
 
-    public final void b() {
-        FingerprintManager fingerprintManager = (FingerprintManager) this.e.getSystemService("fingerprint");
-        if (fingerprintManager != null && fingerprintManager.isHardwareDetected() && fingerprintManager.hasEnrolledFingerprints()) {
-            this.h = new CancellationSignal();
-            this.i = new AlertDialog.Builder(this.e).setTitle(qo6.M0(2131742330, null)).setMessage(qo6.M0(2131742349, null)).setNegativeButton(qo6.M0(2131752532, null), new DialogInterface.OnClickListener(this) {
-                public final mf5 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    mf5 mf5Var = this.b;
-                    switch (b) {
-                        case 0:
-                            mf5Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            mf5Var.a();
-                            return;
-                    }
-                }
-            }).setPositiveButton(qo6.M0(2131742311, null), new DialogInterface.OnClickListener(this) {
-                public final mf5 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    mf5 mf5Var = this.b;
-                    switch (b) {
-                        case 0:
-                            mf5Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            mf5Var.a();
-                            return;
-                    }
-                }
-            }).setOnCancelListener(new tu0(this, (byte) 10)).show();
-            fingerprintManager.authenticate(null, this.h, 0, new lf5(this), new Handler(Looper.getMainLooper()));
-            return;
+    @Override
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        ze zeVar = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ((rf5) obj).b.g1(null, zeVar, editTextBoldCursor, true);
+                return;
+            default:
+                ((nf5) obj).q1.b.g1(null, zeVar, editTextBoldCursor, true);
+                return;
         }
-        a();
-    }
-
-    public final void c(String str) {
-        CountDownLatch countDownLatch = this.a;
-        if (countDownLatch.getCount() == 0) {
-            return;
-        }
-        this.c = str;
-        countDownLatch.countDown();
-    }
-
-    public final void d() {
-        this.h = new CancellationSignal();
-        new BiometricPrompt.Builder(this.e).setTitle(qo6.M0(2131742330, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new kf5(this));
-    }
-
-    public final void e() {
-        try {
-            CancellationSignal cancellationSignal = this.h;
-            if (cancellationSignal != null) {
-                cancellationSignal.cancel();
-            }
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-        try {
-            AlertDialog alertDialog = this.i;
-            if (alertDialog != null) {
-                alertDialog.dismiss();
-            }
-        } catch (Exception e2) {
-            mk4.g(e2, true);
-        }
-        this.i = null;
-    }
-
-    public final boolean f() {
-        if (!this.b && this.a.getCount() != 0) {
-            return true;
-        }
-        return false;
     }
 }

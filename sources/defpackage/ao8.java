@@ -1,128 +1,102 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public final class ao8 extends FrameLayout {
-    public final RectF a;
-    public boolean b;
-    public final Activity c;
-    public final io8 d;
-
-    public ao8(io8 io8Var, Activity activity, Activity activity2) {
-        super(activity);
-        this.d = io8Var;
-        this.c = activity2;
-        this.a = new RectF();
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+import java.util.List;
+public abstract class ao8 {
+    public static void a(PlaybackState.Builder builder, PlaybackState.CustomAction customAction) {
+        builder.addCustomAction(customAction);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        io8 io8Var = this.d;
-        Paint paint = io8Var.t1;
-        int i = io8Var.u1 - io8Var.u0;
-        int M = an.M(30.0f) + getMeasuredHeight() + io8Var.u0;
-        float M2 = an.M(12.0f);
-        int i2 = io8Var.u0;
-        if (i + i2 < M2) {
-            f = 1.0f - Math.min(1.0f, ((M2 - i) - i2) / M2);
-        } else {
-            f = 1.0f;
-        }
-        int i3 = an.m;
-        int i4 = i + i3;
-        io8Var.t0.setBounds(0, i4, getMeasuredWidth(), M - i3);
-        io8Var.t0.draw(canvas);
-        if (f != 1.0f) {
-            paint.setColor(ord.u0(ord.b5, io8Var.K0));
-            int i5 = io8Var.u0 + i4;
-            RectF rectF = this.a;
-            rectF.set(io8Var.v0, io8Var.u0 + i4, getMeasuredWidth() - io8Var.v0, an.M(24.0f) + i5);
-            float f2 = M2 * f;
-            canvas.drawRoundRect(rectF, f2, f2, paint);
-        }
-        int u0 = ord.u0(ord.b5, io8Var.K0);
-        paint.setColor(Color.argb((int) (io8Var.n1.getAlpha() * 255.0f), (int) (Color.red(u0) * 0.8f), (int) (Color.green(u0) * 0.8f), (int) (Color.blue(u0) * 0.8f)));
-        canvas.drawRect(io8Var.v0, 0.0f, getMeasuredWidth() - io8Var.v0, an.m, paint);
+    public static PlaybackState.CustomAction b(PlaybackState.CustomAction.Builder builder) {
+        return builder.build();
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            io8 io8Var = this.d;
-            if (io8Var.u1 != 0 && motionEvent.getY() < io8Var.u1 && io8Var.n1.getAlpha() == 0.0f) {
-                io8Var.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
+    public static PlaybackState c(PlaybackState.Builder builder) {
+        return builder.build();
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        io8 io8Var = this.d;
-        io8Var.s1 = true;
-        super.onLayout(z, i, i2, i3, i4);
-        io8Var.s1 = false;
-        io8Var.A0(false);
+    public static PlaybackState.Builder d() {
+        return new PlaybackState.Builder();
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i2);
-        this.b = true;
-        io8 io8Var = this.d;
-        bo8 bo8Var = io8Var.l1;
-        int i4 = io8Var.v0;
-        setPadding(i4, an.m, i4, 0);
-        this.b = false;
-        int paddingTop = size - getPaddingTop();
-        View.MeasureSpec.getSize(i);
-        ((FrameLayout.LayoutParams) io8Var.o1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
-        this.b = true;
-        int M = an.M(80.0f);
-        zo4 zo4Var = io8Var.k1;
-        int i5 = ((io8) zo4Var.b).x1;
-        for (int i6 = 0; i6 < i5; i6++) {
-            ViewGroup E = zo4Var.E(this.c, i6);
-            E.measure(i, 0);
-            M += E.getMeasuredHeight();
-        }
-        if (M < paddingTop) {
-            i3 = paddingTop - M;
-        } else {
-            i3 = paddingTop / 5;
-        }
-        if (bo8Var.getPaddingTop() != i3) {
-            bo8Var.getPaddingTop();
-            bo8Var.setPadding(0, i3, 0, 0);
-        }
-        this.b = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+    public static PlaybackState.CustomAction.Builder e(String str, CharSequence charSequence, int i) {
+        return new PlaybackState.CustomAction.Builder(str, charSequence, i);
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.d.L && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public static String f(PlaybackState.CustomAction customAction) {
+        return customAction.getAction();
     }
 
-    @Override
-    public final void requestLayout() {
-        if (this.b) {
-            return;
-        }
-        super.requestLayout();
+    public static long g(PlaybackState playbackState) {
+        return playbackState.getActions();
+    }
+
+    public static long h(PlaybackState playbackState) {
+        return playbackState.getActiveQueueItemId();
+    }
+
+    public static long i(PlaybackState playbackState) {
+        return playbackState.getBufferedPosition();
+    }
+
+    public static List<PlaybackState.CustomAction> j(PlaybackState playbackState) {
+        return playbackState.getCustomActions();
+    }
+
+    public static CharSequence k(PlaybackState playbackState) {
+        return playbackState.getErrorMessage();
+    }
+
+    public static Bundle l(PlaybackState.CustomAction customAction) {
+        return customAction.getExtras();
+    }
+
+    public static int m(PlaybackState.CustomAction customAction) {
+        return customAction.getIcon();
+    }
+
+    public static long n(PlaybackState playbackState) {
+        return playbackState.getLastPositionUpdateTime();
+    }
+
+    public static CharSequence o(PlaybackState.CustomAction customAction) {
+        return customAction.getName();
+    }
+
+    public static float p(PlaybackState playbackState) {
+        return playbackState.getPlaybackSpeed();
+    }
+
+    public static long q(PlaybackState playbackState) {
+        return playbackState.getPosition();
+    }
+
+    public static int r(PlaybackState playbackState) {
+        return playbackState.getState();
+    }
+
+    public static void s(PlaybackState.Builder builder, long j) {
+        builder.setActions(j);
+    }
+
+    public static void t(PlaybackState.Builder builder, long j) {
+        builder.setActiveQueueItemId(j);
+    }
+
+    public static void u(PlaybackState.Builder builder, long j) {
+        builder.setBufferedPosition(j);
+    }
+
+    public static void v(PlaybackState.Builder builder, CharSequence charSequence) {
+        builder.setErrorMessage(charSequence);
+    }
+
+    public static void w(PlaybackState.CustomAction.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
+    }
+
+    public static void x(PlaybackState.Builder builder, int i, long j, float f, long j2) {
+        builder.setState(i, j, f, j2);
     }
 }

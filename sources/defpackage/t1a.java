@@ -1,236 +1,181 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.OverScroller;
-import org.telegram.tgnet.tl.TL_iv;
-public final class t1a extends i1a {
-    public final TL_iv.pageBlockMath c0;
-    public final Bitmap d0;
-    public final int e0;
-    public final int f0;
-    public final int g0;
-    public final int h0;
-    public final int i0;
-    public int j0;
-    public float k0;
-    public int l0;
-    public boolean m0;
-    public int n0;
-    public final Paint o0;
-    public int p0;
-    public int q0;
-    public VelocityTracker r0;
-    public OverScroller s0;
-    public final ak7 t0;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcelable;
+import android.util.Size;
+import android.util.SizeF;
+import android.util.SparseArray;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class t1a {
+    public static final Class[] f = {Boolean.TYPE, boolean[].class, Double.TYPE, double[].class, Integer.TYPE, int[].class, Long.TYPE, long[].class, String.class, String[].class, Binder.class, Bundle.class, Byte.TYPE, byte[].class, Character.TYPE, char[].class, CharSequence.class, CharSequence[].class, ArrayList.class, Float.TYPE, float[].class, Parcelable.class, Parcelable[].class, Serializable.class, Short.TYPE, short[].class, SparseArray.class, Size.class, SizeF.class};
+    public final LinkedHashMap a;
+    public final LinkedHashMap b;
+    public final LinkedHashMap c;
+    public final LinkedHashMap d;
+    public final z1a e;
 
-    public t1a(m2a m2aVar, Rect rect, int i, TL_iv.pageBlockMath pageblockmath) {
-        super(m2aVar, rect, i);
-        mc6 mc6Var;
-        this.o0 = new Paint(3);
-        this.t0 = new ak7(this, (byte) 19);
-        this.c0 = pageblockmath;
-        int i2 = this.c;
-        this.g0 = i2;
-        if (!TextUtils.isEmpty(pageblockmath.source)) {
-            mc6Var = mc6.a(pageblockmath.source, an.M(m2aVar.M + 4), false);
-        } else {
-            mc6Var = null;
-        }
-        if (mc6Var != null) {
-            this.d0 = mc6Var.a;
-            this.e0 = mc6Var.b;
-            this.f0 = mc6Var.c;
-        }
-        int M = this.e0 + (an.M(0.0f) << 1);
-        this.h0 = M;
-        this.i0 = Math.max(0, M - i2);
+    public t1a(HashMap hashMap) {
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        this.a = linkedHashMap;
+        this.b = new LinkedHashMap();
+        this.c = new LinkedHashMap();
+        this.d = new LinkedHashMap();
+        this.e = new ds2(this, (byte) 3);
+        linkedHashMap.putAll(hashMap);
     }
 
-    @Override
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.f0 + (an.M(8.0f) << 1) + rect.bottom;
-    }
-
-    @Override
-    public final int K() {
-        return L();
-    }
-
-    @Override
-    public final int L() {
-        Rect rect = this.b;
-        return Math.min(this.g0, this.h0) + rect.left + rect.right;
-    }
-
-    @Override
-    public final boolean Q() {
-        if (!this.m0) {
-            OverScroller overScroller = this.s0;
-            if (overScroller == null || overScroller.isFinished()) {
-                return false;
+    public static final Bundle a(t1a t1aVar) {
+        Map map;
+        LinkedHashMap linkedHashMap = t1aVar.a;
+        LinkedHashMap linkedHashMap2 = t1aVar.b;
+        linkedHashMap2.getClass();
+        int size = linkedHashMap2.size();
+        if (size != 0) {
+            if (size != 1) {
+                map = new LinkedHashMap(linkedHashMap2);
+            } else {
+                Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
+                map = Collections.singletonMap(entry.getKey(), entry.getValue());
+                map.getClass();
             }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        int i;
-        float f;
-        Canvas canvas2;
-        int i2;
-        int i3;
-        Bitmap bitmap = this.d0;
-        if (bitmap == null) {
-            return;
-        }
-        m2a m2aVar = this.a;
-        boolean D = m2aVar.D();
-        t63 t63Var = m2aVar.z;
-        if (D) {
-            i = ord.Qc;
         } else {
-            i = ord.Pc;
+            map = d64.a;
         }
-        int u0 = ord.u0(i, m2aVar.D);
-        Paint paint = this.o0;
-        paint.setColor(u0);
-        int M = this.f0 + (an.M(8.0f) << 1);
-        int i4 = this.i0;
-        Rect rect = this.b;
-        if (i4 > 0) {
-            f = 0.0f;
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(-m2aVar.S, 0.0f, ((m2aVar.C + m2aVar.T) - rect.left) - rect.right, M, 255, 31);
-            canvas2.save();
-            canvas2.translate(an.M(0.0f) - this.j0, an.M(8.0f));
-        } else {
-            f = 0.0f;
-            canvas2 = canvas;
-            canvas2.save();
-            canvas2.translate(((m2aVar.C / 2.0f) - rect.left) - (this.e0 / 2.0f), an.M(8.0f));
-        }
-        float f2 = f;
-        canvas2.drawBitmap(bitmap, f2, f2, paint);
-        if (i4 > 0) {
-            canvas2.restore();
-            RectF rectF = an.P;
-            float f3 = M;
-            rectF.set(-m2aVar.S, f2, an.M(12.0f) + i2, f3);
-            t63Var.l(canvas2, rectF, 0, 1.0f);
-            rectF.set(i3 - an.M(12.0f), f2, ((m2aVar.C + m2aVar.T) - rect.left) - rect.right, f3);
-            t63Var.l(canvas2, rectF, 2, 1.0f);
-        }
-        canvas2.restore();
-    }
-
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View view;
-        int i = 0;
-        int i2 = this.i0;
-        if (i2 > 0) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked == 0) {
-                if (this.n0 == 0 && (view = this.b0) != null) {
-                    ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
-                    this.n0 = viewConfiguration.getScaledTouchSlop();
-                    this.p0 = viewConfiguration.getScaledMinimumFlingVelocity();
-                    this.q0 = viewConfiguration.getScaledMaximumFlingVelocity();
+        Iterator it = map.entrySet().iterator();
+        while (true) {
+            hq7 hq7Var = null;
+            int i = 0;
+            if (it.hasNext()) {
+                Map.Entry entry2 = (Map.Entry) it.next();
+                String str = (String) entry2.getKey();
+                Bundle c = ((z1a) entry2.getValue()).c();
+                str.getClass();
+                if (c != null) {
+                    while (i < 29) {
+                        Class cls = f[i];
+                        cls.getClass();
+                        if (!cls.isInstance(c)) {
+                            i++;
+                        }
+                    }
+                    Class<?> cls2 = c.getClass();
+                    throw new IllegalArgumentException("Can't put value with type " + cls2 + " into saved state");
                 }
-                OverScroller overScroller = this.s0;
-                if (overScroller == null && this.b0 != null) {
-                    overScroller = new OverScroller(this.b0.getContext());
-                    this.s0 = overScroller;
+                Object obj = t1aVar.c.get(str);
+                if (obj instanceof hq7) {
+                    hq7Var = (hq7) obj;
                 }
-                if (overScroller != null && !overScroller.isFinished()) {
-                    this.s0.forceFinished(true);
-                }
-                this.k0 = motionEvent.getX();
-                this.l0 = this.j0;
-                this.m0 = false;
-                VelocityTracker velocityTracker2 = this.r0;
-                if (velocityTracker2 == null) {
-                    this.r0 = VelocityTracker.obtain();
+                if (hq7Var != null) {
+                    hq7Var.i(c);
                 } else {
-                    velocityTracker2.clear();
+                    linkedHashMap.put(str, c);
                 }
-                this.r0.addMovement(motionEvent);
-                return true;
-            } else if (actionMasked == 2) {
-                VelocityTracker velocityTracker3 = this.r0;
-                if (velocityTracker3 != null) {
-                    velocityTracker3.addMovement(motionEvent);
+                p8b p8bVar = (p8b) t1aVar.d.get(str);
+                if (p8bVar != null) {
+                    p8bVar.b(c);
                 }
-                float x = motionEvent.getX() - this.k0;
-                if (!this.m0 && Math.abs(x) > this.n0) {
-                    this.m0 = true;
-                    b0(true);
+            } else {
+                Set<String> keySet = linkedHashMap.keySet();
+                ArrayList arrayList = new ArrayList(keySet.size());
+                ArrayList arrayList2 = new ArrayList(arrayList.size());
+                for (String str2 : keySet) {
+                    arrayList.add(str2);
+                    arrayList2.add(linkedHashMap.get(str2));
                 }
-                if (this.m0) {
-                    int i3 = (int) (this.l0 - x);
-                    if (i3 >= 0) {
-                        i = i3;
-                    }
-                    if (i <= i2) {
-                        i2 = i;
-                    }
-                    if (i2 != this.j0) {
-                        this.j0 = i2;
-                        View view2 = this.b0;
-                        if (view2 != null) {
-                            view2.invalidate();
-                            return true;
+                m68[] m68VarArr = {new m68("keys", arrayList), new m68("values", arrayList2)};
+                Bundle bundle = new Bundle(2);
+                while (i < 2) {
+                    m68 m68Var = m68VarArr[i];
+                    String str3 = (String) m68Var.a;
+                    Object obj2 = m68Var.b;
+                    if (obj2 == null) {
+                        bundle.putString(str3, null);
+                    } else if (obj2 instanceof Boolean) {
+                        bundle.putBoolean(str3, ((Boolean) obj2).booleanValue());
+                    } else if (obj2 instanceof Byte) {
+                        bundle.putByte(str3, ((Number) obj2).byteValue());
+                    } else if (obj2 instanceof Character) {
+                        bundle.putChar(str3, ((Character) obj2).charValue());
+                    } else if (obj2 instanceof Double) {
+                        bundle.putDouble(str3, ((Number) obj2).doubleValue());
+                    } else if (obj2 instanceof Float) {
+                        bundle.putFloat(str3, ((Number) obj2).floatValue());
+                    } else if (obj2 instanceof Integer) {
+                        bundle.putInt(str3, ((Number) obj2).intValue());
+                    } else if (obj2 instanceof Long) {
+                        bundle.putLong(str3, ((Number) obj2).longValue());
+                    } else if (obj2 instanceof Short) {
+                        bundle.putShort(str3, ((Number) obj2).shortValue());
+                    } else if (obj2 instanceof Bundle) {
+                        bundle.putBundle(str3, (Bundle) obj2);
+                    } else if (obj2 instanceof CharSequence) {
+                        bundle.putCharSequence(str3, (CharSequence) obj2);
+                    } else if (obj2 instanceof Parcelable) {
+                        bundle.putParcelable(str3, (Parcelable) obj2);
+                    } else if (obj2 instanceof boolean[]) {
+                        bundle.putBooleanArray(str3, (boolean[]) obj2);
+                    } else if (obj2 instanceof byte[]) {
+                        bundle.putByteArray(str3, (byte[]) obj2);
+                    } else if (obj2 instanceof char[]) {
+                        bundle.putCharArray(str3, (char[]) obj2);
+                    } else if (obj2 instanceof double[]) {
+                        bundle.putDoubleArray(str3, (double[]) obj2);
+                    } else if (obj2 instanceof float[]) {
+                        bundle.putFloatArray(str3, (float[]) obj2);
+                    } else if (obj2 instanceof int[]) {
+                        bundle.putIntArray(str3, (int[]) obj2);
+                    } else if (obj2 instanceof long[]) {
+                        bundle.putLongArray(str3, (long[]) obj2);
+                    } else if (obj2 instanceof short[]) {
+                        bundle.putShortArray(str3, (short[]) obj2);
+                    } else if (obj2 instanceof Object[]) {
+                        Class<?> componentType = obj2.getClass().getComponentType();
+                        componentType.getClass();
+                        if (Parcelable.class.isAssignableFrom(componentType)) {
+                            bundle.putParcelableArray(str3, (Parcelable[]) obj2);
+                        } else if (String.class.isAssignableFrom(componentType)) {
+                            bundle.putStringArray(str3, (String[]) obj2);
+                        } else if (CharSequence.class.isAssignableFrom(componentType)) {
+                            bundle.putCharSequenceArray(str3, (CharSequence[]) obj2);
+                        } else if (Serializable.class.isAssignableFrom(componentType)) {
+                            bundle.putSerializable(str3, (Serializable) obj2);
+                        } else {
+                            String canonicalName = componentType.getCanonicalName();
+                            throw new IllegalArgumentException("Illegal value array type " + canonicalName + " for key \"" + str3 + '\"');
                         }
+                    } else if (obj2 instanceof Serializable) {
+                        bundle.putSerializable(str3, (Serializable) obj2);
+                    } else if (obj2 instanceof IBinder) {
+                        bundle.putBinder(str3, (IBinder) obj2);
+                    } else if (obj2 instanceof Size) {
+                        bundle.putSize(str3, (Size) obj2);
+                    } else if (obj2 instanceof SizeF) {
+                        bundle.putSizeF(str3, (SizeF) obj2);
+                    } else {
+                        String canonicalName2 = obj2.getClass().getCanonicalName();
+                        throw new IllegalArgumentException("Illegal value type " + canonicalName2 + " for key \"" + str3 + '\"');
                     }
-                    return true;
+                    i++;
                 }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                boolean z = this.m0;
-                this.m0 = false;
-                if (z) {
-                    b0(false);
-                    if (actionMasked == 1 && (velocityTracker = this.r0) != null && this.s0 != null && this.b0 != null) {
-                        velocityTracker.addMovement(motionEvent);
-                        this.r0.computeCurrentVelocity(1000, this.q0);
-                        float f = -this.r0.getXVelocity();
-                        if (Math.abs(f) > this.p0) {
-                            this.s0.fling(this.j0, 0, (int) f, 0, 0, this.i0, 0, 0);
-                            this.b0.postOnAnimation(this.t0);
-                        }
-                    }
-                }
-                VelocityTracker velocityTracker4 = this.r0;
-                if (velocityTracker4 != null) {
-                    velocityTracker4.recycle();
-                    this.r0 = null;
-                }
-                if (z || actionMasked == 1) {
-                    return true;
-                }
+                return bundle;
             }
         }
-        return false;
     }
 
-    @Override
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        TL_iv.pageBlockMath pageblockmath = this.c0;
-        if (pageblockmath != null && !TextUtils.isEmpty(pageblockmath.source)) {
-            spannableStringBuilder.append((CharSequence) pageblockmath.source);
-        }
+    public t1a() {
+        this.a = new LinkedHashMap();
+        this.b = new LinkedHashMap();
+        this.c = new LinkedHashMap();
+        this.d = new LinkedHashMap();
+        this.e = new ds2(this, (byte) 3);
     }
 }

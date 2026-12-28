@@ -1,29 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class cmc extends bmc {
-    public long hash;
-    public ArrayList<TLRPC.StickerSetCovered> sets;
+public final class cmc extends TLObject {
+    public static final int a = 0;
+    public int count;
+    public int flags;
+    public TLRPC.Reaction reaction;
+    public String title;
 
     @Override
     public final String getName() {
-        return "messages.foundStickerSets";
+        return "savedReactionTag";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.sets = Vector.deserialize(inputSerializedData, new fjc((byte) 7), z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.reaction = TLRPC.Reaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        this.count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1963942446);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.sets);
+        outputSerializedData.writeInt32(-881854424);
+        outputSerializedData.writeInt32(this.flags);
+        this.reaction.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
+        }
+        outputSerializedData.writeInt32(this.count);
     }
 }

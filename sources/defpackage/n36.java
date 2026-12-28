@@ -1,7 +1,8 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public abstract class n36 extends FrameLayout {
-    public abstract void setImageReceiver(ImageReceiver imageReceiver);
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface n36 {
+    String discriminator();
 }

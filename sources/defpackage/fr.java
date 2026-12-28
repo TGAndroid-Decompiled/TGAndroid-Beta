@@ -1,8 +1,26 @@
 package defpackage;
-public final class fr {
-    public final gr a;
+public final class fr extends nt4 {
+    public final or s;
+    public final rr w;
 
-    public fr(gr grVar) {
-        this.a = grVar;
+    public fr(rr rrVar, rr rrVar2, or orVar) {
+        super(rrVar2);
+        this.w = rrVar;
+        this.s = orVar;
+    }
+
+    @Override
+    public final csa b() {
+        return this.s;
+    }
+
+    @Override
+    public final boolean c() {
+        rr rrVar = this.w;
+        if (!rrVar.getInternalPopup().a()) {
+            rrVar.f.n(ir.b(rrVar), ir.a(rrVar));
+            return true;
+        }
+        return true;
     }
 }

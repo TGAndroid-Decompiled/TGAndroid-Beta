@@ -1,32 +1,16 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.List;
 public abstract class rrh {
-    public static final nrh a = new Object();
-    public static final prh b = new Object();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) zsh.g(obj, j);
-        if (list instanceof lrh) {
-            unmodifiableList = ((lrh) list).zzd();
-        } else if (!nrh.c.isAssignableFrom(list.getClass())) {
-            if ((list instanceof ish) && (list instanceof wqh)) {
-                dph dphVar = (dph) ((wqh) list);
-                boolean z = dphVar.a;
-                if (z && z) {
-                    dphVar.a = false;
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        } else {
+    public static void a(long j, String str) {
+        if (j >= 0) {
             return;
         }
-        zsh.i(obj, j, unmodifiableList);
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
     }
 
-    public abstract void b(long j, Object obj, Object obj2);
+    public static void b(boolean z) {
+        if (z) {
+            return;
+        }
+        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+    }
 }

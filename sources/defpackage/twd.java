@@ -1,27 +1,28 @@
 package defpackage;
-public class twd {
-    public final String c;
-    public int d;
-    public final uwd e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
 
-    public twd(uwd uwdVar, String str) {
-        this.e = uwdVar;
-        this.c = str;
-        uwdVar.a++;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class twd extends TLMethod {
+    public String about;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public String toString() {
-        String q;
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        if (this.b < 0) {
-            q = "not done";
-        } else {
-            q = qz6.q(new StringBuilder(), this.b - this.a, "ms");
-        }
-        sb.append(q);
-        return sb.toString();
+    @Override
+    public final String getName() {
+        return "messages.editChatAbout";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-554301545);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.about);
     }
 }

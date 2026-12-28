@@ -1,195 +1,91 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class jb6 implements k84 {
-    public final rb6 a;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Path;
+public class jb6 {
+    public final cm1 a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Path e;
+    public final Path f;
+    public final Path g;
+    public ValueAnimator h;
+    public ValueAnimator i;
+    public int j;
+    public final float[] k;
+    public final float[] l;
+    public int m;
+    public boolean n;
+    public float o;
+    public final wie p;
 
-    public jb6(rb6 rb6Var) {
-        this.a = rb6Var;
-    }
-
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        c14 editText = ((hpd) this.a.w0).getEditText();
-        if (editText == null || editText.length() == 0) {
-            return false;
+    public jb6(cm1 cm1Var, boolean z, wie wieVar) {
+        int i;
+        int i2;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = new Path();
+        this.f = new Path();
+        this.g = new Path();
+        this.n = true;
+        this.o = 1.0f;
+        this.p = wieVar;
+        this.a = cm1Var;
+        paint2.setStrokeWidth(nm.O(2.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        if (!nh0.E1) {
+            paint2.setStrokeJoin(Paint.Join.ROUND);
         }
-        editText.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
+        paint2.setColor(cm1Var.h);
+        paint.setStrokeWidth(nm.O(1.0f));
+        paint.setStyle(style);
+        paint.setColor(cm1Var.h);
+        paint3.setStrokeWidth(nm.O(10.0f));
+        paint3.setStyle(style);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setColor(cm1Var.h);
+        long[] jArr = cm1Var.a;
+        int length = jArr.length;
+        if (z) {
+            i = length << 3;
+        } else {
+            i = length << 2;
+        }
+        this.k = new float[i];
+        int length2 = jArr.length;
+        if (z) {
+            i2 = length2 << 3;
+        } else {
+            i2 = length2 << 2;
+        }
+        this.l = new float[i2];
     }
 
-    @Override
-    public final void m(String str) {
-        hpd hpdVar;
-        c14 editText;
-        m24[] m24VarArr;
-        db4 db4Var = this.a.w0;
-        if (!(db4Var instanceof hpd) || (editText = (hpdVar = (hpd) db4Var).getEditText()) == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = p24.m(str, hpdVar.getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (m24VarArr = (m24[]) ((Spanned) m).getSpans(0, m.length(), m24.class)) != null) {
-                for (m24 m24Var : m24VarArr) {
-                    m24Var.b = 0.85f;
-                }
-            }
-            editText.setText(editText.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void n() {
-        rb6 rb6Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rb6Var.v1, rb6Var.getContext());
-        String M0 = qo6.M0(2131751991, null);
-        df dfVar = alertDialog$Builder.a;
-        dfVar.V = M0;
-        dfVar.X = qo6.M0(2131751992, null);
-        alertDialog$Builder.j(qo6.M0(2131752022, null), new t55(this, (byte) 23));
-        alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        ao aoVar;
-        c14 editText = ((hpd) this.a.w0).getEditText();
-        if (editText == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                aoVar = new ao(document, editText.getPaint().getFontMetricsInt());
+    public void a() {
+        int i;
+        cm1 cm1Var = this.a;
+        int i2 = cm1Var.g;
+        wie wieVar = this.p;
+        if (i2 >= 0 && aje.e1(i2)) {
+            i = aje.u0(cm1Var.g, wieVar);
+            this.m = i;
+        } else {
+            if (ro2.h(aje.u0(aje.X5, wieVar)) < 0.5d) {
+                i = cm1Var.i;
             } else {
-                aoVar = new ao(j, editText.getPaint().getFontMetricsInt());
+                i = cm1Var.h;
             }
-            spannableString.setSpan(aoVar, 0, spannableString.length(), 33);
-            editText.setText(editText.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            mk4.g(e, true);
+            this.m = i;
         }
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void g(nae naeVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void j(int i) {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, rh7 rh7Var, boolean z, int i) {
+        this.c.setColor(i);
+        this.b.setColor(this.m);
+        this.d.setColor(this.m);
     }
 }

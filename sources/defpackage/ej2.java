@@ -1,62 +1,123 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class ej2 implements a07 {
-    public long a;
-    public long b;
-    public boolean c;
-    public Object d;
-    public Object e;
+import android.util.Log;
+import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.cast.MediaInfo;
+public final class ej2 extends zh9 {
+    public final ai9 a;
+    public final hia b;
+    public final cf1 c;
+    public kj2 d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+
+    public ej2(cf1 cf1Var, hia hiaVar, ai9 ai9Var) {
+        this.c = cf1Var;
+        this.b = hiaVar;
+        this.a = ai9Var;
+    }
 
     @Override
-    public final void a(jw8 jw8Var) {
-        if (this.c) {
-            b(o());
-        }
-        this.e = jw8Var;
+    public final void a() {
+        Log.d("CAST_CLIENT", "onAdBreakStatusUpdated " + this.c.a());
     }
 
-    public final void b(long j) {
-        this.a = j;
-        if (this.c) {
-            ((y0c) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
+    @Override
+    public final void b(MediaError mediaError) {
+        int i;
+        StringBuilder sb = new StringBuilder("onMediaError ");
+        sb.append(this.c.a());
+        sb.append(" ");
+        Integer num = mediaError.c;
+        sb.append(num);
+        sb.append(" ");
+        sb.append(mediaError.b);
+        Log.d("CAST_CLIENT", sb.toString());
+        if (num != null) {
+            i = num.intValue();
+        } else {
+            i = -1;
         }
+        this.e = i;
     }
 
+    @Override
     public final void c() {
-        if (!this.c) {
-            ((y0c) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-            this.c = true;
-        }
+        Log.d("CAST_CLIENT", "onMetadataUpdated " + this.c.a());
     }
 
     @Override
-    public final jw8 k() {
-        return (jw8) this.e;
+    public final void d() {
+        Log.d("CAST_CLIENT", "onPreloadStatusUpdated " + this.c.a());
     }
 
     @Override
-    public final long o() {
-        long j;
-        long j2 = this.a;
-        if (this.c) {
-            ((y0c) this.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-            jw8 jw8Var = (jw8) this.e;
-            if (jw8Var.a == 1.0f) {
-                j = ghe.X(elapsedRealtime);
-            } else {
-                j = elapsedRealtime * jw8Var.c;
+    public final void e() {
+        Log.d("CAST_CLIENT", "onQueueStatusUpdated " + this.c.a());
+    }
+
+    @Override
+    public final void f() {
+        Log.d("CAST_CLIENT", "onSendingRemoteMediaRequest " + this.c.a());
+    }
+
+    @Override
+    public final void g() {
+        Log.d("CAST_CLIENT", "onStatusUpdated " + this.c.a());
+        int b = this.a.b();
+        if (b != this.f) {
+            Log.d("CAST_CLIENT", "idleReason " + b);
+            this.f = b;
+            if (b == 2) {
+                this.b.b(true);
+            } else if (b == 4) {
+                int i = this.e;
+                if (i == 104) {
+                    q(true);
+                } else if (i == 102) {
+                    q(false);
+                }
             }
-            return j + j2;
         }
-        return j2;
     }
 
-    @Override
-    public final boolean q() {
-        return false;
+    public final void p() {
+        jj2 jj2Var;
+        this.e = -1;
+        if (this.d == null) {
+            this.d = null;
+            return;
+        }
+        String h = hj2.h();
+        if (this.g < this.d.a.size()) {
+            jj2Var = this.d.b(this.g);
+        } else {
+            jj2Var = hj2.l;
+        }
+        sz6 sz6Var = new sz6(new MediaInfo(hj2.i(h, jj2Var.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, jj2Var.a, jj2Var.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
+        dvh.e("Must be called from the main thread.");
+        ai9 ai9Var = this.a;
+        if (!ai9Var.w()) {
+            ai9.t();
+        } else {
+            ai9.x(new xbg(ai9Var, sz6Var, (byte) 1));
+        }
+    }
+
+    public final void q(boolean z) {
+        if (z) {
+            this.g++;
+        } else {
+            int i = this.h + 1;
+            this.h = i;
+            if (i > 3) {
+                this.h = 0;
+                this.g++;
+            }
+        }
+        Log.e("CAST_CLIENT", "next attempt " + this.e + " " + this.g + " " + this.h);
+        p();
     }
 }

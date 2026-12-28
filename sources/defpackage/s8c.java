@@ -2,33 +2,31 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class s8c extends TLObject {
-    public static final int a = 0;
-    private int flags;
-    public TLRPC.Peer peer;
-    public boolean premium_required;
+public final class s8c extends m8c {
+    public long amount;
+    public String currency;
+    public long stars;
+    public b9c user_id;
 
     @Override
     public final String getName() {
-        return "sendAsPeer";
+        return "inputStorePaymentStarsGift";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.premium_required = TLObject.hasFlag(readInt32, 1);
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_id = b9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.stars = inputSerializedData.readInt64(z);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1206095820);
-        int flag = TLObject.setFlag(this.flags, 1, this.premium_required);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(494149367);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.stars);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

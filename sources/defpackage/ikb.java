@@ -1,12 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class ikb extends hlb {
+import android.content.Context;
+public final class ikb extends hp5 {
+    public final qkb a;
+
+    public ikb(qkb qkbVar, Context context) {
+        super(context);
+        this.a = qkbVar;
+    }
+
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(ord.v0(null, ord.X5, false));
+    public final void invalidate() {
+        super.invalidate();
+        d50 d50Var = this.a.J0;
+        if (d50Var != null) {
+            d50Var.m();
         }
-        super.onDraw(canvas);
     }
 }

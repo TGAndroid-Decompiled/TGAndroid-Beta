@@ -1,5 +1,19 @@
 package defpackage;
+public abstract class f27 {
+    public abstract void f(int i);
 
-import android.support.v4.media.session.a;
-public final class f27 extends a {
+    public void h(int i) {
+        g();
+    }
+
+    public abstract void i(int i);
+
+    public void d() {
+    }
+
+    public void e() {
+    }
+
+    public void g() {
+    }
 }

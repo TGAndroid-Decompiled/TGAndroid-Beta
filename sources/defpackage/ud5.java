@@ -1,75 +1,155 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
-public final class ud5 implements Runnable {
-    public final byte a;
-    public final jhe b;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ud5 implements zf9 {
+    public final kf9 a;
+    public final td5 b;
+    public final float c;
+    public float h;
+    public float i;
+    public int l;
+    public int m;
+    public byte e = 0;
+    public int f = -1;
+    public int g = -1;
+    public final long[] j = new long[6];
+    public final float[] k = new float[6];
+    public final float d = nm.M(48.0f);
 
-    public ud5(c cVar, jhe jheVar) {
-        this.a = (byte) 0;
-        this.b = jheVar;
+    public ud5(kf9 kf9Var, td5 td5Var) {
+        this.a = kf9Var;
+        this.b = td5Var;
+        this.c = ViewConfiguration.get(kf9Var.getContext()).getScaledTouchSlop();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        jhe jheVar = this.b;
-        switch (b) {
-            case 0:
-                c.o("getSecretPhrase: password request closed without a result");
-                jheVar.a(null, "WALLET_SEND_CANCELLED");
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        ViewParent parent;
+        td5 td5Var = this.b;
+        sd5 sd5Var = td5Var.b;
+        byte b = this.e;
+        if ((b == 1 || b == 2) && (parent = this.a.getParent()) != null) {
+            parent.requestDisallowInterceptTouchEvent(true);
+        }
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 1) {
+            if (actionMasked != 2) {
+                if (actionMasked != 3) {
+                    if (actionMasked == 6) {
+                        int pointerId = motionEvent.getPointerId(motionEvent.getActionIndex());
+                        if (pointerId == this.f || pointerId == this.g) {
+                            e();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+            } else {
+                byte b2 = this.e;
+                if (b2 == 1 || b2 == 2) {
+                    int findPointerIndex = motionEvent.findPointerIndex(this.f);
+                    int findPointerIndex2 = motionEvent.findPointerIndex(this.g);
+                    if (findPointerIndex >= 0 && findPointerIndex2 >= 0) {
+                        float hypot = (float) Math.hypot(motionEvent.getX(findPointerIndex) - motionEvent.getX(findPointerIndex2), motionEvent.getY(findPointerIndex) - motionEvent.getY(findPointerIndex2));
+                        float x = (motionEvent.getX(findPointerIndex2) + motionEvent.getX(findPointerIndex)) / 2.0f;
+                        float y = (motionEvent.getY(findPointerIndex2) + motionEvent.getY(findPointerIndex)) / 2.0f;
+                        byte b3 = this.e;
+                        float f = this.d;
+                        if (b3 == 1) {
+                            if (Math.abs(hypot - this.h) > Math.max(this.c, this.h * 0.04f)) {
+                                if (td5Var.e == 0 && sd5Var.K(y) && td5Var.b(x, y)) {
+                                    this.e = (byte) 2;
+                                    this.i = Math.max(hypot, f);
+                                    this.l = 0;
+                                    this.m = 0;
+                                    d(0.0f);
+                                    return;
+                                }
+                                this.e = (byte) 3;
+                                return;
+                            }
+                            return;
+                        }
+                        float max = Math.max(hypot, f) / this.i;
+                        d((float) Math.log(max));
+                        if (td5Var.e == 1) {
+                            vd5 vd5Var = td5Var.c;
+                            vd5Var.r = x;
+                            vd5Var.s = y;
+                            td5Var.o(true, td5Var.i * max);
+                            return;
+                        }
+                        return;
+                    }
+                    e();
+                    return;
+                }
                 return;
-            case 1:
-                jheVar.a(null, "CANCELLED");
-                return;
-            case 2:
-                jheVar.a(null, "EMPTY");
-                return;
-            case 3:
-                jheVar.a(Boolean.FALSE, null);
-                return;
-            case 4:
-                jheVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                return;
-            case 5:
-                jheVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                return;
-            case 6:
-                mk4.b("StarsController.buy onCanceled");
-                an.h3(new ud5(jheVar, (byte) 3));
-                return;
-            case 7:
-                jheVar.a(null, Boolean.FALSE);
-                return;
-            case 8:
-                jheVar.a(null, "Wallet engine is closed");
-                return;
-            case 9:
-                jheVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 10:
-                jheVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 11:
-                jheVar.a(null, "Recovery phrase is required");
-                return;
-            case 12:
-                jheVar.a(null, "Transaction hash is required");
-                return;
-            case 13:
-                jheVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 14:
-                jheVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            default:
-                jheVar.a(null, "NO_WALLET_ENGINE");
-                return;
+            }
+        }
+        e();
+        if (td5Var.e == 0) {
+            sd5Var.E();
         }
     }
 
-    public ud5(jhe jheVar, byte b) {
-        this.a = b;
-        this.b = jheVar;
+    @Override
+    public final boolean b(androidx.recyclerview.widget.RecyclerView r7, android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ud5.b(androidx.recyclerview.widget.RecyclerView, android.view.MotionEvent):boolean");
+    }
+
+    public final void d(float f) {
+        this.j[this.m] = System.nanoTime();
+        int i = this.m;
+        this.k[i] = f;
+        this.m = (i + 1) % 6;
+        this.l = Math.min(6, this.l + 1);
+    }
+
+    public final void e() {
+        vd5 vd5Var;
+        byte b = this.e;
+        if (b == 1) {
+            this.e = (byte) 3;
+        } else if (b == 2) {
+            this.e = (byte) 3;
+            this.g = -1;
+            this.f = -1;
+            float f = 0.0f;
+            if (this.l >= 2) {
+                int i = (this.m + 5) % 6;
+                long[] jArr = this.j;
+                long j = jArr[i];
+                int i2 = i;
+                int i3 = 1;
+                while (i3 < this.l) {
+                    int i4 = ((i - i3) + 6) % 6;
+                    if (j - jArr[i4] > 100000000) {
+                        break;
+                    }
+                    i3++;
+                    i2 = i4;
+                }
+                long j2 = j - jArr[i2];
+                if (j2 >= 8000000 && System.nanoTime() - j <= 100000000) {
+                    float[] fArr = this.k;
+                    f = (fArr[i] - fArr[i2]) / (((float) j2) / 1.0E9f);
+                }
+            }
+            td5 td5Var = this.b;
+            if (td5Var.e != 1) {
+                return;
+            }
+            float max = Math.max(-0.4f, Math.min(0.4f, f * 0.12f));
+            td5Var.l(td5Var.c.j((float) (Math.exp(max) * vd5Var.B)));
+        }
+    }
+
+    @Override
+    public final void c(boolean z) {
     }
 }

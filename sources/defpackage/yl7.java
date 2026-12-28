@@ -1,45 +1,198 @@
 package defpackage;
-public final class yl7 implements Runnable {
-    public final byte a;
-    public final kq7 b;
-    public final ib4 c;
 
-    public yl7(kq7 kq7Var, ib4 ib4Var, byte b) {
+import android.app.NotificationChannel;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.graphics.fonts.Font;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class yl7 implements dye, hs5, CallAudioDevice.SamplesCallback, mn0, re, bh3, cua, dua, n48, du5, sy7 {
+    public final byte a;
+
+    public yl7(byte b) {
         this.a = b;
-        this.b = kq7Var;
-        this.c = ib4Var;
+    }
+
+    public static NotificationChannel f(Object obj) {
+        return (NotificationChannel) obj;
+    }
+
+    public static Font h(Object obj) {
+        return (Font) obj;
+    }
+
+    public static void i(int i, String str) {
+        throw new IllegalArgumentException(str + i);
+    }
+
+    public static void j(Object obj) {
+        throw new AssertionError(obj);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ib4 ib4Var = this.c;
-        kq7 kq7Var = this.b;
-        switch (b) {
-            case 0:
-                fv6 fv6Var = ib4Var.c;
-                int m = fv6Var.m();
-                for (int i = 0; i < m; i++) {
-                    kq7Var.getNotificationCenter().k(52, Long.valueOf(fv6Var.j(i)), fv6Var.n(i), Boolean.FALSE);
+    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        pa9 x;
+        if (z && !z2 && (x = imageReceiver.x()) != null) {
+            x.start();
+        }
+    }
+
+    @Override
+    public final Typeface a() {
+        switch (this.a) {
+            case 22:
+                return nm.r1("fonts/rmedium.ttf");
+            case 23:
+                return nm.r1("fonts/rmediumitalic.ttf");
+            case 24:
+                return Typeface.create("serif", 1);
+            case 25:
+                return nm.r1("fonts/rcondensedbold.ttf");
+            case 26:
+                return nm.r1("fonts/rmono.ttf");
+            default:
+                return nm.r1("fonts/mw_bold.ttf");
+        }
+    }
+
+    @Override
+    public final Object apply(Object obj) {
+        dm7 dm7Var = (dm7) obj;
+        dm7Var.getClass();
+        j59 j59Var = a59.a;
+        j59Var.getClass();
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        try {
+            j59Var.b(dm7Var, byteArrayOutputStream);
+        } catch (IOException unused) {
+        }
+        return byteArrayOutputStream.toByteArray();
+    }
+
+    @Override
+    public final String b(int i) {
+        if (i == 0) {
+            return ki6.M0(2131753753, null);
+        }
+        if (i == 1) {
+            return ki6.a0("AutoLockInTime", null, 2131753752, ki6.G(1, "Minutes", new Object[0]));
+        }
+        if (i == 2) {
+            return ki6.a0("AutoLockInTime", null, 2131753752, ki6.G(5, "Minutes", new Object[0]));
+        }
+        if (i == 3) {
+            return ki6.a0("AutoLockInTime", null, 2131753752, ki6.G(1, "Hours", new Object[0]));
+        }
+        if (i == 4) {
+            return ki6.a0("AutoLockInTime", null, 2131753752, ki6.G(5, "Hours", new Object[0]));
+        }
+        return "";
+    }
+
+    @Override
+    public final void c(Object obj, float f) {
+        f38 f38Var = (f38) obj;
+        switch (this.a) {
+            case 16:
+                f38Var.f = f;
+                if (!f38Var.H || f38Var.J) {
+                    f38Var.c.setStrokeWidth(nm.V1(f38Var.w, f38Var.x, f));
+                    f38Var.f();
                 }
+                f38Var.invalidate();
                 return;
-            case 1:
-                fv6 fv6Var2 = ib4Var.c;
-                int m2 = fv6Var2.m();
-                for (int i2 = 0; i2 < m2; i2++) {
-                    kq7Var.getNotificationCenter().k(52, Long.valueOf(fv6Var2.j(i2)), fv6Var2.n(i2), Boolean.FALSE);
+            case 17:
+            default:
+                f38Var.s = f;
+                f38Var.f();
+                return;
+            case 18:
+                f38Var.n = f;
+                if (!f38Var.H || f38Var.J) {
+                    f38Var.f();
                 }
+                f38Var.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean d(int i, int i2, int i3, int i4, int i5) {
+        if (i2 != 67 || i3 != 79 || i4 != 77 || (i5 != 77 && i != 2)) {
+            if (i2 == 77 && i3 == 76 && i4 == 76) {
+                if (i5 == 84 || i == 2) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int e(wie wieVar, boolean z) {
+        boolean e = crh.e(262144);
+        float f = 0.85f;
+        if (z) {
+            if (!e) {
+                f = 0.76f;
+            }
+        } else if (e) {
+            f = 0.9f;
+        }
+        return ksg.n(f, aje.u0(aje.X5, wieVar), aje.u0(aje.Il, wieVar));
+    }
+
+    @Override
+    public final float get(Object obj) {
+        f38 f38Var = (f38) obj;
+        switch (this.a) {
+            case 15:
+                return f38Var.f;
+            case 16:
+            default:
+                return f38Var.s;
+            case 17:
+                return f38Var.n;
+        }
+    }
+
+    @Override
+    public final void onSamples(byte[] bArr, int i, int i2) {
+        NativeInstance.b(i, i2, bArr);
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        switch (this.a) {
+            case 12:
+                zeVar.dismiss();
                 return;
             default:
-                fv6 fv6Var3 = ib4Var.c;
-                if (!fv6Var3.i()) {
-                    int m3 = fv6Var3.m();
-                    for (int i3 = 0; i3 < m3; i3++) {
-                        kq7Var.getNotificationCenter().k(1, Long.valueOf(fv6Var3.j(i3)), fv6Var3.n(i3), Boolean.FALSE, 0);
-                    }
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(new cof());
                     return;
                 }
                 return;
         }
+    }
+
+    @Override
+    public final void g(n59 n59Var) {
+    }
+
+    @Override
+    public final void p(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void J(int i, Drawable drawable) {
     }
 }

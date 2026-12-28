@@ -1,14 +1,12 @@
 package defpackage;
-public abstract class iqh {
-    public static final hqh a = new Object();
-    public static final hqh b;
+public final class iqh {
+    public final khh a;
+    public final nih b;
+    public final iph c;
 
-    static {
-        hqh hqhVar = null;
-        try {
-            hqhVar = (hqh) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = hqhVar;
+    public iqh(y7g y7gVar) {
+        this.a = (khh) y7gVar.b;
+        this.b = (nih) y7gVar.c;
+        this.c = (iph) y7gVar.d;
     }
 }

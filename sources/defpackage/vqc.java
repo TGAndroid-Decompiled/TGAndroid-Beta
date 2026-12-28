@@ -1,46 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class vqc extends TLObject {
-    private int flags;
-    public ArrayList<TL_wallet.nftItem> items;
-    public String next_offset;
+public abstract class vqc extends TLObject {
+    public cic peer;
 
-    @Override
-    public final String getName() {
-        return "wallet.nftItems";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.items = Vector.deserialize(inputSerializedData, new npc((byte) 10), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
+    public static vqc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1779253276:
+                tLObject = new TLObject();
+                break;
+            case -1269320843:
+                tLObject = new TLObject();
+                break;
+            case -670195363:
+                tLObject = new TLObject();
+                break;
+            case -382740222:
+                tLObject = new TLObject();
+                break;
+            case -110658899:
+                tLObject = new TLObject();
+                break;
+            case 621656824:
+                tLObject = new TLObject();
+                break;
+            case 1617438738:
+                tLObject = new TLObject();
+                break;
+            case 2069236235:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(2035107951);
-        int i = this.flags;
-        if (this.next_offset != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        Vector.serialize(outputSerializedData, this.items);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
+        return (vqc) TLObject.TLdeserialize("StarsTransactionPeer", tLObject, inputSerializedData, i, z);
     }
 }

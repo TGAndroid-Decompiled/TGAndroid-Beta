@@ -1,41 +1,35 @@
 package defpackage;
-public final class d32 implements Runnable {
-    public final byte a;
-    public final t42 b;
-    public final boolean c;
 
-    public d32(t42 t42Var, boolean z, byte b) {
-        this.a = b;
-        this.b = t42Var;
-        this.c = z;
+import android.content.Context;
+import android.view.View;
+public final class d32 extends c3f {
+    static {
+        c3f.h(new c3f());
+    }
+
+    public static d3f i(CharSequence charSequence, String str) {
+        d3f M = d3f.M(d32.class);
+        M.m = str;
+        M.n = charSequence;
+        return M;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        t42 t42Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    t42Var.F0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 1:
-                if (!z) {
-                    t42Var.H0.setVisibility(8);
-                    return;
-                }
-                return;
-            default:
-                if (z) {
-                    t42Var.E2.setVisibility(4);
-                    return;
-                } else {
-                    t42Var.getClass();
-                    return;
-                }
-        }
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        e32 e32Var = (e32) view;
+        CharSequence charSequence = d3fVar.m;
+        CharSequence charSequence2 = d3fVar.n;
+        e32Var.b.setText(charSequence);
+        e32Var.c.setText(charSequence2);
+    }
+
+    @Override
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new e32(context, wieVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

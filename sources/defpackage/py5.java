@@ -1,16 +1,33 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class py5 extends gu7 implements oy5 {
-    public final ig4 f;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class py5 {
+    public static final Charset a;
+    public static final byte[] b;
 
-    public py5(wv6 wv6Var, Executor executor, ig4 ig4Var) {
-        super(wv6Var, executor);
-        this.f = ig4Var;
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new nm2(bArr, 0, 0, false).e(0);
+        } catch (dz5 e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override
-    public final ig4[] a() {
-        return new ig4[]{this.f};
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        i1g.h(str);
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

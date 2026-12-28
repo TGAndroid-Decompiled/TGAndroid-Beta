@@ -2,22 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class v4c extends t4c {
-    public String slug;
+public final class v4c extends l4c {
+    public String hash;
+    public p5c peer;
 
     @Override
     public final String getName() {
-        return "inputSavedStarGiftSlug";
+        return "inputInvoiceStarGiftPrepaidUpgrade";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.slug = inputSerializedData.readString(z);
+        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.hash = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(545636920);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(-1710536520);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.hash);
     }
 }

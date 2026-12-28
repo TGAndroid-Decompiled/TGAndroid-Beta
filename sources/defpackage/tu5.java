@@ -1,70 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-public abstract class tu5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
-
-    public static void a() {
-        i13 i13Var = nz5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) i13Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            i13Var.c = null;
+import java.util.Set;
+public final class tu5 extends wq {
+    public final nh9 D() {
+        if (this.b == 0) {
+            return nh9.r;
         }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
+        return new nh9(this.b, (Object[]) this.c);
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
-        }
-        return b;
+    public final void E(Object obj, Object obj2) {
+        super.x(obj, obj2);
     }
 
-    public static boolean c(View... viewArr) {
-        boolean z;
-        Boolean bool = h;
-        if (bool == null) {
-            if (pxa.o() != 2) {
-                z = true;
-            } else {
-                z = false;
-            }
-            bool = Boolean.valueOf(z);
-            h = bool;
-        }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
+    public final void F(Set set) {
+        super.y(set);
     }
 
-    public static boolean d() {
-        if (!b && !e && !g) {
-            return false;
-        }
-        return true;
+    @Override
+    public final hv5 e() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
+    }
+
+    @Override
+    public final wq x(Object obj, Object obj2) {
+        super.x(obj, obj2);
+        return this;
+    }
+
+    @Override
+    public final wq y(Set set) {
+        super.y(set);
+        return this;
     }
 }

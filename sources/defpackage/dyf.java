@@ -1,17 +1,29 @@
 package defpackage;
-public final class dyf implements t68 {
-    public static final dyf a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
-    }
+import java.util.ArrayList;
+public final class dyf {
+    public final ArrayList a = new ArrayList();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final synchronized boolean a(int i, int i2, boolean z) {
+        int i3 = 0;
+        while (true) {
+            if (i3 >= this.a.size()) {
+                break;
+            }
+            int[] iArr = (int[]) this.a.get(i3);
+            if (iArr[0] != i) {
+                i3++;
+            } else if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
+                return false;
+            } else {
+                this.a.remove(i3);
+            }
         }
-        throw new ClassCastException();
+        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
+        while (this.a.size() > 4) {
+            ArrayList arrayList = this.a;
+            arrayList.remove(arrayList.size() - 1);
+        }
+        return true;
     }
 }

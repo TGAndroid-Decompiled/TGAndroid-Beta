@@ -1,151 +1,103 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class h77 extends c4 {
-    public static final Parcelable.Creator<h77> CREATOR = new gsf((byte) 14);
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public g77 e;
-    public int f;
-    public ArrayList h;
-    public int n;
-    public long r;
-    public boolean s;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.KeyEvent;
+import android.view.View;
+public final class h77 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final float c;
+    public final KeyEvent.Callback d;
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            if (!TextUtils.isEmpty(this.a)) {
-                jSONObject.put("id", this.a);
-            }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("entity", this.b);
-            }
-            switch (this.c) {
-                case 1:
-                    jSONObject.put("queueType", "ALBUM");
-                    break;
-                case 2:
-                    jSONObject.put("queueType", "PLAYLIST");
-                    break;
-                case 3:
-                    jSONObject.put("queueType", "AUDIOBOOK");
-                    break;
-                case 4:
-                    jSONObject.put("queueType", "RADIO_STATION");
-                    break;
-                case 5:
-                    jSONObject.put("queueType", "PODCAST_SERIES");
-                    break;
-                case 6:
-                    jSONObject.put("queueType", "TV_SERIES");
-                    break;
-                case 7:
-                    jSONObject.put("queueType", "VIDEO_PLAYLIST");
-                    break;
-                case 8:
-                    jSONObject.put("queueType", "LIVE_TV");
-                    break;
-                case 9:
-                    jSONObject.put("queueType", "MOVIE");
-                    break;
-            }
-            if (!TextUtils.isEmpty(this.d)) {
-                jSONObject.put("name", this.d);
-            }
-            g77 g77Var = this.e;
-            if (g77Var != null) {
-                jSONObject.put("containerMetadata", g77Var.b());
-            }
-            String b = f1h.b(Integer.valueOf(this.f));
-            if (b != null) {
-                jSONObject.put("repeatMode", b);
-            }
-            ArrayList arrayList = this.h;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.h;
-                int size = arrayList2.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray.put(((i77) obj).d());
-                }
-                jSONObject.put("items", jSONArray);
-            }
-            jSONObject.put("startIndex", this.n);
-            long j = this.r;
-            if (j != -1) {
-                Pattern pattern = pg1.a;
-                jSONObject.put("startTime", j / 1000.0d);
-            }
-            jSONObject.put("shuffle", this.s);
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof h77) {
-                h77 h77Var = (h77) obj;
-                if (TextUtils.equals(this.a, h77Var.a) && TextUtils.equals(this.b, h77Var.b) && this.c == h77Var.c && TextUtils.equals(this.d, h77Var.d) && a3h.a(this.e, h77Var.e) && this.f == h77Var.f && a3h.a(this.h, h77Var.h) && this.n == h77Var.n && this.r == h77Var.r && this.s == h77Var.s) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c), this.d, this.e, Integer.valueOf(this.f), this.h, Integer.valueOf(this.n), Long.valueOf(this.r), Boolean.valueOf(this.s)});
+    public h77(KeyEvent.Callback callback, boolean z, float f, byte b) {
+        this.a = b;
+        this.d = callback;
+        this.b = z;
+        this.c = f;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        List unmodifiableList;
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.l(parcel, 3, this.b);
-        int i2 = this.c;
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        g6h.l(parcel, 5, this.d);
-        g6h.k(parcel, 6, this.e, i);
-        int i3 = this.f;
-        g6h.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        ArrayList arrayList = this.h;
-        if (arrayList == null) {
-            unmodifiableList = null;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        byte b = this.a;
+        boolean z = this.b;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (!z) {
+                    super/*android.app.Dialog*/.dismiss();
+                    return;
+                }
+                return;
+            default:
+                b3a b3aVar = (b3a) callback;
+                oje ojeVar = b3aVar.e;
+                b3aVar.l0 = null;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                b3aVar.m0 = f;
+                for (int i = 0; i < ojeVar.getChildCount(); i++) {
+                    ojeVar.getChildAt(i).invalidate();
+                }
+                ojeVar.invalidate();
+                b3aVar.p();
+                if (!z) {
+                    float childCount = b3aVar.o0 * ojeVar.getChildCount();
+                    float f2 = this.c;
+                    float scrollX = (b3aVar.getScrollX() + f2) / (b3aVar.n0 * ojeVar.getChildCount());
+                    float measuredWidth = (childCount - b3aVar.getMeasuredWidth()) / childCount;
+                    if (scrollX > measuredWidth) {
+                        f2 = 0.0f;
+                        scrollX = measuredWidth;
+                    }
+                    float f3 = childCount * scrollX;
+                    if (f3 - f2 < 0.0f) {
+                        f3 = f2;
+                    }
+                    b3aVar.p0 = (b3aVar.getScrollX() + f2) - f3;
+                    int i2 = (int) (f3 - f2);
+                    b3aVar.q0 = i2;
+                    if (i2 < 0) {
+                        b3aVar.q0 = 0;
+                    }
+                    for (int i3 = 0; i3 < ojeVar.getChildCount(); i3++) {
+                        View childAt = ojeVar.getChildAt(i3);
+                        if (childAt instanceof wbb) {
+                            ((wbb) childAt).setExpanded(false);
+                        }
+                        childAt.getLayoutParams().width = nm.M(33.0f);
+                    }
+                    b3aVar.k0 = false;
+                    b3aVar.getLayoutParams().height = nm.M(36.0f);
+                    ojeVar.requestLayout();
+                    return;
+                }
+                return;
         }
-        g6h.p(parcel, 8, unmodifiableList);
-        int i4 = this.n;
-        g6h.q(parcel, 9, 4);
-        parcel.writeInt(i4);
-        long j = this.r;
-        g6h.q(parcel, 10, 8);
-        parcel.writeLong(j);
-        boolean z = this.s;
-        g6h.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        g6h.s(parcel, r);
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                super.onAnimationStart(animator);
+                i77 i77Var = ((j77) this.d).H;
+                i77Var.setVisibility(0);
+                if (this.b) {
+                    float f = this.c;
+                    i77Var.setScaleX(f);
+                    i77Var.setScaleY(f);
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

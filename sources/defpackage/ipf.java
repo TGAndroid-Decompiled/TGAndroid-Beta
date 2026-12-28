@@ -1,30 +1,37 @@
 package defpackage;
 
-import android.util.Log;
+import org.telegram.ui.Wallet.WalletEngine2;
 public final class ipf implements Runnable {
     public final byte a;
-    public final wpf b;
+    public final WalletEngine2 b;
+    public final w7f c;
+    public final fce d;
+    public final String e;
 
-    public ipf(wpf wpfVar, byte b) {
+    public ipf(WalletEngine2 walletEngine2, w7f w7fVar, fce fceVar, String str, byte b) {
         this.a = b;
-        this.b = wpfVar;
+        this.b = walletEngine2;
+        this.c = w7fVar;
+        this.d = fceVar;
+        this.e = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        wpf wpfVar = this.b;
+        String str = this.e;
+        fce fceVar = this.d;
+        w7f w7fVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                lr6 lr6Var = wpf.i;
-                Log.i(lr6Var.a, lr6Var.d("transfer with type = %d has timed out", Integer.valueOf(wpfVar.e)));
-                wpfVar.b(101);
+                walletEngine2.lambda$prepareTonConnectTransfer$4(w7fVar, fceVar, str);
+                return;
+            case 1:
+                walletEngine2.lambda$prepareTonConnectTransferPair$7(w7fVar, fceVar, str);
                 return;
             default:
-                rff rffVar = new rff(wpfVar, (byte) 3);
-                psa psaVar = wpfVar.f;
-                g4h.h(psaVar);
-                psaVar.a(rffVar);
+                walletEngine2.lambda$prepareSendNFT$28(w7fVar, fceVar, str);
                 return;
         }
     }

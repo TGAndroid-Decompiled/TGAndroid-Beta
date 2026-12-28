@@ -1,69 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class tfh {
-    public static frf k;
-    public static final esf l;
-    public final String a;
-    public final String b;
-    public final hfh c;
-    public final x1b d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new esf(objArr);
-    }
-
-    public tfh(Context context, x1b x1bVar, hfh hfhVar) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = sr2.a(context);
-        this.d = x1bVar;
-        this.c = hfhVar;
-        ihh.V3();
-        this.g = "play-services-mlkit-image-labeling";
-        xv6.G();
-        this.e = xv6.K(new ku7(this, (byte) 7));
-        xv6.G();
-        x1bVar.getClass();
-        this.f = xv6.K(new b9h(x1bVar, (byte) 2));
-        esf esfVar = l;
-        if (esfVar.containsKey("play-services-mlkit-image-labeling")) {
-            i = lz3.d(context, (String) esfVar.get("play-services-mlkit-image-labeling"), false);
-        } else {
-            i = -1;
+import android.hardware.biometrics.BiometricPrompt;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import android.security.keystore.KeyGenParameterSpec;
+import android.util.Log;
+import java.io.IOException;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.security.Signature;
+import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.Mac;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.SecretKey;
+public abstract class tfh {
+    public static fl0 a() {
+        try {
+            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+            keyStore.load(null);
+            KeyGenParameterSpec.Builder b = e63.b("androidxBiometric", 3);
+            e63.d(b);
+            e63.e(b);
+            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+            e63.c(keyGenerator, e63.a(b));
+            keyGenerator.generateKey();
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+            cipher.init(1, (SecretKey) keyStore.getKey("androidxBiometric", null));
+            return new fl0(cipher);
+        } catch (IOException | InvalidAlgorithmParameterException | InvalidKeyException | KeyStoreException | NoSuchAlgorithmException | NoSuchProviderException | UnrecoverableKeyException | CertificateException | NoSuchPaddingException e) {
+            Log.w("CryptoObjectUtils", "Failed to create fake crypto object.", e);
+            return null;
         }
-        this.h = i;
     }
 
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final String b() {
-        Task task = this.e;
-        if (task.isSuccessful()) {
-            return (String) task.getResult();
+    public static BiometricPrompt.CryptoObject b(fl0 fl0Var) {
+        IdentityCredential identityCredential;
+        if (fl0Var == null) {
+            return null;
         }
-        return sf6.c.a(this.g);
-    }
-
-    public final boolean c(y4h y4hVar, long j) {
-        HashMap hashMap = this.i;
-        if (hashMap.get(y4hVar) == null || j - ((Long) hashMap.get(y4hVar)).longValue() > 30000) {
-            return true;
+        Cipher cipher = fl0Var.b;
+        if (cipher != null) {
+            return f63.b(cipher);
         }
-        return false;
+        Signature signature = fl0Var.a;
+        if (signature != null) {
+            return f63.a(signature);
+        }
+        Mac mac = fl0Var.c;
+        if (mac != null) {
+            return f63.c(mac);
+        }
+        if (Build.VERSION.SDK_INT < 30 || (identityCredential = fl0Var.d) == null) {
+            return null;
+        }
+        return g63.a(identityCredential);
     }
 }

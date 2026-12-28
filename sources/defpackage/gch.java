@@ -1,21 +1,44 @@
 package defpackage;
-
-import android.os.Bundle;
-import java.util.ArrayList;
 public abstract class gch {
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            zbf zbfVar = (zbf) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", zbfVar.a);
-            bundle.putLong("event_timestamp", zbfVar.b);
-            arrayList2.add(bundle);
+    public static Object a(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            if (i <= 256) {
+                return new byte[i];
+            }
+            if (i <= 65536) {
+                return new short[i];
+            }
+            return new int[i];
         }
-        return arrayList2;
+        ji6.l(emb.j(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
+    }
+
+    public static int b(int i, int i2, int i3) {
+        return (i & (~i3)) | (i2 & i3);
+    }
+
+    public static int c(java.lang.Object r9, java.lang.Object r10, int r11, java.lang.Object r12, int[] r13, java.lang.Object[] r14, java.lang.Object[] r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gch.c(java.lang.Object, java.lang.Object, int, java.lang.Object, int[], java.lang.Object[], java.lang.Object[]):int");
+    }
+
+    public static int d(int i, Object obj) {
+        if (obj instanceof byte[]) {
+            return ((byte[]) obj)[i] & 255;
+        }
+        if (obj instanceof short[]) {
+            return ((short[]) obj)[i] & 65535;
+        }
+        return ((int[]) obj)[i];
+    }
+
+    public static void e(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
+        }
     }
 }

@@ -1,190 +1,112 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class vla extends i9 {
-    public final wla c;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
+public final class vla extends FrameLayout {
+    public final byte a;
+    public final rma b;
 
-    public vla(wla wlaVar, Context context, ua3 ua3Var) {
-        super(context, ua3Var, false);
-        this.c = wlaVar;
+    public vla(rma rmaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = rmaVar;
     }
 
     @Override
-    public final void j(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        boolean z;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundColor(gr2.f(0.18f, -16777216, -1));
-        wla wlaVar = this.c;
-        ema emaVar = wlaVar.y;
-        dma dmaVar = emaVar.I;
-        if (dmaVar != null && dmaVar.f) {
-            z = true;
-        } else {
-            z = false;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                rma rmaVar = this.b;
+                in0 in0Var = rmaVar.Q2;
+                in0Var.setBounds(0, (int) rmaVar.o2, getMeasuredWidth(), getMeasuredHeight());
+                in0Var.draw(canvas);
+                canvas.save();
+                canvas.clipRect(0.0f, rmaVar.o2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        if (z) {
-            i = 2131231935;
-        } else if (emaVar.S.a) {
-            i = 2131231930;
-        } else {
-            i = 2131231929;
-        }
-        int i5 = i;
-        if (z) {
-            i2 = 2131744816;
-        } else {
-            i2 = 2131744817;
-        }
-        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, i5, qo6.M0(i2, null), false, emaVar.s);
-        if (!emaVar.S.a) {
-            c.setAlpha(0.5f);
-        }
-        c.setOnClickListener(new View.OnClickListener(this) {
-            public final vla b;
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                vla vlaVar = this.b;
-                switch (b) {
-                    case 0:
-                        ema emaVar2 = vlaVar.c.y;
-                        sla slaVar = emaVar2.S;
-                        if (!slaVar.a) {
-                            sla slaVar2 = emaVar2.Q;
-                            if (slaVar2 != null) {
-                                slaVar.a = true;
-                                slaVar2.a = true;
-                            } else {
-                                slaVar.a = true;
-                            }
-                            emaVar2.g(true);
-                            emaVar2.e();
-                            emaVar2.R.a(emaVar2);
-                        }
-                        vla vlaVar2 = emaVar2.f;
-                        if (vlaVar2 != null) {
-                            vlaVar2.a();
-                            return;
-                        }
-                        return;
-                    default:
-                        ema emaVar3 = vlaVar.c.y;
-                        sla slaVar3 = emaVar3.S;
-                        if (slaVar3.a) {
-                            sla slaVar4 = emaVar3.Q;
-                            if (slaVar4 != null) {
-                                slaVar3.a = false;
-                                slaVar4.a = false;
-                            } else {
-                                slaVar3.a = false;
-                            }
-                            emaVar3.g(true);
-                            emaVar3.e();
-                            emaVar3.R.a(emaVar3);
-                        }
-                        vla vlaVar3 = emaVar3.f;
-                        if (vlaVar3 != null) {
-                            vlaVar3.a();
-                            return;
-                        }
-                        return;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                rma rmaVar = this.b;
+                vla vlaVar = rmaVar.l1;
+                float f = rmaVar.p2;
+                if (f != 0.0f && f != vlaVar.getTop() + rmaVar.p2) {
+                    ValueAnimator valueAnimator = rmaVar.q2;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    float top = rmaVar.p2 - (vlaVar.getTop() + rmaVar.o2);
+                    rmaVar.o2 = top;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
+                    rmaVar.q2 = ofFloat;
+                    ofFloat.addUpdateListener(new k6a(this, (byte) 9));
+                    rmaVar.q2.setInterpolator(h63.f);
+                    rmaVar.q2.setDuration(200L);
+                    rmaVar.q2.start();
+                    rmaVar.p2 = 0.0f;
                 }
-            }
-        });
-        if (!emaVar.S.a) {
-            i3 = 2131231933;
-        } else {
-            i3 = 2131231932;
+                rmaVar.M1[1].setTranslationY((-(vlaVar.getMeasuredHeight() - nm.M(48.0f))) + rmaVar.o2 + rmaVar.n2 + ((1.0f - getAlpha()) * (vlaVar.getMeasuredHeight() - nm.M(48.0f))));
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, i3, qo6.M0(2131744815, null), false, emaVar.s);
-        if (emaVar.S.a) {
-            c2.setAlpha(0.5f);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(ki6.G(this.b.O1.m(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
         }
-        c2.setOnClickListener(new View.OnClickListener(this) {
-            public final vla b;
+    }
 
-            {
-                this.b = this;
-            }
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
 
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                vla vlaVar = this.b;
-                switch (b) {
-                    case 0:
-                        ema emaVar2 = vlaVar.c.y;
-                        sla slaVar = emaVar2.S;
-                        if (!slaVar.a) {
-                            sla slaVar2 = emaVar2.Q;
-                            if (slaVar2 != null) {
-                                slaVar.a = true;
-                                slaVar2.a = true;
-                            } else {
-                                slaVar.a = true;
-                            }
-                            emaVar2.g(true);
-                            emaVar2.e();
-                            emaVar2.R.a(emaVar2);
-                        }
-                        vla vlaVar2 = emaVar2.f;
-                        if (vlaVar2 != null) {
-                            vlaVar2.a();
-                            return;
-                        }
-                        return;
-                    default:
-                        ema emaVar3 = vlaVar.c.y;
-                        sla slaVar3 = emaVar3.S;
-                        if (slaVar3.a) {
-                            sla slaVar4 = emaVar3.Q;
-                            if (slaVar4 != null) {
-                                slaVar3.a = false;
-                                slaVar4.a = false;
-                            } else {
-                                slaVar3.a = false;
-                            }
-                            emaVar3.g(true);
-                            emaVar3.e();
-                            emaVar3.R.a(emaVar3);
-                        }
-                        vla vlaVar3 = emaVar3.f;
-                        if (vlaVar3 != null) {
-                            vlaVar3.a();
-                            return;
-                        }
-                        return;
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                if (i != 0) {
+                    this.b.M1[1].setTranslationY(0.0f);
+                    return;
                 }
-            }
-        });
-        View l8Var = new l8(ord.B8, emaVar.s, wlaVar.getContext());
-        l8Var.setTag(2131296439, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, tzg.o(-1, 8));
-        if (z) {
-            i4 = 2131743952;
-        } else {
-            i4 = 2131743895;
+                return;
+            default:
+                super.setVisibility(i);
+                return;
         }
-        String M0 = qo6.M0(i4, null);
-        ua3 ua3Var = emaVar.s;
-        TextView textView = new TextView(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
-        textView.setTextSize(1, 13.0f);
-        qsd.X(textView, ord.d5, ua3Var);
-        textView.setPadding(an.M(13.0f), an.M(8.0f), an.M(13.0f), an.M(8.0f));
-        textView.setText(M0);
-        textView.setTag(2131296439, 1);
-        textView.setMaxWidth(an.M(200.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, tzg.o(-1, -2));
     }
 }

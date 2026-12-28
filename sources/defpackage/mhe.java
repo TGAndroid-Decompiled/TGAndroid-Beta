@@ -1,6 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.text.Layout;
 public interface mhe {
-    void g(Object obj, TLRPC.Document document, Boolean bool);
+    Layout a();
+
+    Rect c();
+
+    CharSequence getPrefix();
+
+    int getRow();
+
+    CharSequence getText();
+
+    int getX();
+
+    int getY();
 }

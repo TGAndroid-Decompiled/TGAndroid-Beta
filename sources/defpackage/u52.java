@@ -1,24 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class u52 extends yh6 {
-    public final v52 r;
+import android.location.Location;
+public final class u52 implements ov2 {
+    public final byte a;
+    public final a62 b;
 
-    public u52(v52 v52Var, Context context) {
-        super(context);
-        this.r = v52Var;
+    public u52(a62 a62Var, byte b) {
+        this.a = b;
+        this.b = a62Var;
     }
 
     @Override
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        g62 g62Var = (g62) this.r.V;
-        return de9.f(8.0f, g62Var.O.getPaddingTop() - g62Var.d.W.c, k);
-    }
-
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final void accept(Object obj) {
+        byte b = this.a;
+        a62 a62Var = this.b;
+        switch (b) {
+            case 0:
+                a62Var.i0((j85) obj);
+                return;
+            default:
+                a62Var.p0((Location) obj);
+                return;
+        }
     }
 }

@@ -1,223 +1,126 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Paint;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class y12 extends View {
-    public qj9 H;
-    public final float[] I;
-    public boolean J;
-    public ValueAnimator K;
-    public long L;
-    public final Paint M;
-    public long N;
-    public final ChatActivityEnterView O;
-    public float a;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import org.telegram.ui.ActionBar.e;
+public final class y12 implements TextWatcher {
+    public boolean a;
     public boolean b;
-    public boolean c;
-    public final qj9 d;
-    public boolean e;
-    public boolean f;
-    public long h;
-    public boolean n;
-    public long r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+    public final e c;
+    public final v22 d;
 
-    public y12(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.O = chatActivityEnterView;
-        this.h = -1L;
-        this.I = new float[3];
-        this.L = -1L;
-        this.M = new Paint(1);
-        qj9 qj9Var = new qj9(2131623975, an.M(28.0f), an.M(28.0f), false, null);
-        this.d = qj9Var;
-        qj9Var.q0 = true;
-        h();
+    public y12(v22 v22Var, e eVar) {
+        this.d = v22Var;
+        this.c = eVar;
     }
 
-    public static float a(long j) {
-        return (((float) Math.cos((((float) (j % 1300)) / 1300.0f) * 3.141592653589793d * 2.0d)) * 0.5f) + 0.5f;
-    }
-
-    public final void b() {
-        this.c = true;
-        this.N = SystemClock.uptimeMillis();
-        qj9 qj9Var = this.d;
-        qj9Var.P(true, 0.0f);
-        if (this.b) {
-            qj9Var.start();
-        }
-    }
-
-    public final void c() {
-        f();
-        ValueAnimator valueAnimator = this.K;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 900.0f);
-        this.K = ofFloat;
-        ofFloat.setDuration(900L);
-        this.K.setInterpolator(new LinearInterpolator());
-        this.K.addUpdateListener(new vu1(this, (byte) 1));
-        this.K.start();
-    }
-
-    public final void d() {
-        ChatActivityEnterView chatActivityEnterView = this.O;
-        chatActivityEnterView.o4.setColor(chatActivityEnterView.M0(ord.Uf));
-        this.a = 1.0f;
-        System.currentTimeMillis();
-        this.L = -1L;
-        this.h = -1L;
-        this.c = false;
-        this.d.stop();
-        this.n = false;
-        this.y = 0.0f;
-        this.x = 0.0f;
-        this.w = 0.0f;
-        ValueAnimator valueAnimator = this.K;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        invalidate();
-    }
-
-    public final void e(boolean z) {
-        if (this.J == z) {
-            return;
-        }
-        this.J = z;
-        if (z) {
-            i();
-        }
-        invalidate();
-    }
-
-    public final void f() {
-        float f;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        if (!this.c && !this.e) {
-            if (this.f) {
-                f = this.a;
-            } else {
-                long j = this.L;
-                if (j < 0) {
-                    j = uptimeMillis;
-                }
-                f = a(uptimeMillis - j);
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3;
+        v22 v22Var = this.d;
+        wie wieVar = v22Var.a;
+        vo voVar = v22Var.D0;
+        x12 x12Var = v22Var.b2;
+        int i2 = v22Var.Q2;
+        vo voVar2 = v22Var.E0;
+        if (this.b != TextUtils.isEmpty(editable)) {
+            j22 j22Var = v22Var.K1;
+            if (j22Var != null) {
+                j22Var.O(j22Var.getSelectedItemsCount());
             }
+            this.b = !this.b;
+        }
+        boolean z4 = false;
+        if (this.a) {
+            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                editable.removeSpan(imageSpan);
+            }
+            nz3.l(editable, x12Var.getEditText().getPaint().getFontMetricsInt(), false);
+            this.a = false;
+        }
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        v22Var.P0 = codePointCount;
+        fo0 fo0Var = v22Var.y0;
+        if (codePointCount > 0) {
+            z = true;
         } else {
-            f = 1.0f;
+            z = false;
         }
-        this.s = an.V1(0.85f, 1.0f, f) * an.M(5.0f);
-        this.n = true;
-        if (this.J) {
-            uptimeMillis -= 240;
+        fo0Var.a(z, true);
+        int i3 = v22Var.O0;
+        if (i3 > 0 && (i = i3 - v22Var.P0) <= 100) {
+            if (i < -9999) {
+                i = -9999;
+            }
+            long j = i;
+            String E = ki6.E(j, ',');
+            if (voVar2.getVisibility() == 0) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            voVar2.c(E, z3, true);
+            if (voVar2.getVisibility() != 0) {
+                voVar2.setVisibility(0);
+                voVar2.setAlpha(0.0f);
+                voVar2.setScaleX(0.5f);
+                voVar2.setScaleY(0.5f);
+            }
+            voVar2.animate().setListener(null).cancel();
+            voVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+            if (i < 0) {
+                cke.U(voVar2, aje.j7, wieVar);
+                z2 = false;
+            } else {
+                cke.U(voVar2, aje.s6, wieVar);
+                z2 = true;
+            }
+            voVar.c(ki6.E(j, ','), false, true);
+            voVar.setAlpha(1.0f);
+        } else {
+            voVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new sz0(this, (byte) 16));
+            voVar.setAlpha(0.0f);
+            z2 = true;
         }
-        this.r = uptimeMillis;
-        this.y = 0.0f;
-        this.x = 0.0f;
-        this.w = 0.0f;
-        this.c = false;
-        this.d.stop();
-        i().P(true, 0.0f);
-        invalidate();
-    }
-
-    public final float g() {
-        float i = (1.0f - Utilities.i(this.x / 0.8f, 1.0f, 0.0f)) * this.w;
-        return ayb.B(i, 2.0f, 3.0f, 12.0f * i * i);
-    }
-
-    public final void h() {
-        int i = ord.Uf;
-        float f = ChatActivityEnterView.s9;
-        ChatActivityEnterView chatActivityEnterView = this.O;
-        int M0 = chatActivityEnterView.M0(i);
-        int M02 = chatActivityEnterView.M0(ord.De);
-        int M03 = chatActivityEnterView.M0(ord.Pf);
-        chatActivityEnterView.o4.setColor(M0);
-        qj9 qj9Var = this.d;
-        qj9Var.d0 = true;
-        qj9Var.M(M03, "Cup Red");
-        qj9Var.M(M03, "Box Red");
-        qj9Var.M(M03, "Cup Grey");
-        qj9Var.M(M03, "Box Grey");
-        qj9Var.M(M03, "Box_Grey 2");
-        qj9Var.M(M03, "Line 1");
-        qj9Var.M(M03, "Line 2");
-        qj9Var.M(M03, "Line 3");
-        qj9Var.M(M02, "Line 1 Dup");
-        qj9Var.M(M02, "Line 2 Dup");
-        qj9Var.M(M02, "Line 3 Dup");
-        qj9Var.j();
-        ColorMatrix colorMatrix = new ColorMatrix();
-        colorMatrix.setSaturation(0.0f);
-        qj9Var.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-    }
-
-    public final qj9 i() {
-        if (this.H == null) {
-            qj9 qj9Var = new qj9(2131623977, an.M(28.0f), an.M(28.0f), false, null);
-            this.H = qj9Var;
-            qj9Var.F(true);
-            this.H.q0 = false;
-            int i = ord.Pf;
-            float f = ChatActivityEnterView.s9;
-            int M0 = this.O.M0(i);
-            qj9 qj9Var2 = this.H;
-            qj9Var2.d0 = true;
-            qj9Var2.M(M0, "Cup Grey");
-            this.H.M(M0, "Box_Grey 2");
-            this.H.M(M0, "Box Grey");
-            this.H.j();
-            this.H.N(this);
-            this.H.P(true, 0.0f);
+        if (v22Var.g2 != z2) {
+            v22Var.g2 = z2;
+            v22Var.U1.invalidate();
         }
-        return this.H;
+        if (!v22Var.l3 && !gj7.w1(i2).T3() && !b6f.h(i2).p() && v22Var.P0 > gj7.w1(i2).r4.w1.f() && v22Var.P0 < gj7.w1(i2).r4.x1.f()) {
+            v22Var.l3 = true;
+            v22Var.b1(this.c);
+        }
+        if (v22Var.k1) {
+            if (x12Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(x12Var.getText().toString().trim())) {
+                z4 = true;
+            }
+            v22Var.Z0(z4);
+        }
+        v22Var.O(true);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b = true;
-        boolean z = this.c;
-        qj9 qj9Var = this.d;
-        if (z) {
-            qj9Var.start();
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i3 - i2 >= 1) {
+            this.a = true;
         }
-        qj9Var.N(this);
+        v22 v22Var = this.d;
+        if (v22Var.J4 == null) {
+            v22Var.T();
+        }
+        if (v22Var.J4.getAdapter() != null) {
+            v22Var.J4.setReversed(true);
+            v22Var.J4.getAdapter().U(charSequence, v22Var.b2.getEditText().getSelectionStart(), null, false, false);
+            v22Var.l1();
+        }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b = false;
-        qj9 qj9Var = this.d;
-        qj9Var.stop();
-        qj9Var.N(null);
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y12.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.d.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

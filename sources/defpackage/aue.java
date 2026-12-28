@@ -1,20 +1,17 @@
 package defpackage;
-public final class aue {
-    public String a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public boolean m;
-    public float n;
-    public float o;
-    public int p;
-    public boolean q;
+public final class aue extends m16 {
+    public final uue W;
+
+    public aue(uue uueVar, tue tueVar) {
+        super(tueVar);
+        this.W = uueVar;
+    }
+
+    @Override
+    public final boolean r() {
+        if (this.W.y > 0) {
+            return true;
+        }
+        return false;
+    }
 }

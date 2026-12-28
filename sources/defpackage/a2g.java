@@ -1,15 +1,39 @@
 package defpackage;
-public abstract class a2g {
-    public static final u1g a;
-    public static final u1g b;
+public final class a2g implements e2g {
+    public static final Object c = new Object();
+    public volatile b2g a;
+    public volatile Object b;
 
-    static {
-        u1g u1gVar = null;
-        try {
-            u1gVar = (u1g) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public static a2g b(b2g b2gVar) {
+        if (b2gVar instanceof a2g) {
+            return (a2g) b2gVar;
         }
-        a = u1gVar;
-        b = new Object();
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = b2gVar;
+        return obj;
+    }
+
+    @Override
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.a();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
+                }
+            }
+            return obj;
+        }
+        return obj2;
     }
 }

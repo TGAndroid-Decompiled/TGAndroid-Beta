@@ -1,39 +1,35 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class oq1 implements qhe {
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
+public final class oq1 implements Runnable {
     public final byte a;
-    public final long b;
-    public final long c;
-    public final Long d;
-    public final Object e;
+    public final yv1 b;
 
-    public oq1(Object obj, long j, long j2, Long l, byte b) {
+    public oq1(yv1 yv1Var, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = j;
-        this.c = j2;
-        this.d = l;
+        this.b = yv1Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        int i;
+    public final void run() {
+        a12 a12Var;
+        FrameLayout frameLayout;
         byte b = this.a;
-        Object obj2 = this.e;
+        yv1 yv1Var = this.b;
         switch (b) {
             case 0:
-                ((rx1) obj2).da(this.b, this.c, this.d, (Boolean) obj);
+                if (yv1Var.h3 == this && (a12Var = yv1Var.f1) != null && (frameLayout = yv1Var.g3) != null) {
+                    a12Var.j(frameLayout, false, true);
+                    return;
+                }
                 return;
             default:
-                Boolean bool = (Boolean) obj;
-                i = ((e) ((it1) obj2).b).currentAccount;
-                boolean z = false;
-                sgb v = sgb.v(i, false);
-                if (this.d.longValue() > 0 && bool.booleanValue()) {
-                    z = true;
+                AnimatorSet animatorSet = yv1Var.Ea;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    yv1Var.Ea.start();
+                    return;
                 }
-                v.h0(this.b, this.c, z, true);
                 return;
         }
     }

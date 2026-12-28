@@ -1,17 +1,42 @@
 package defpackage;
-public enum wzd extends u0e {
-    public wzd() {
-        super("CharacterReferenceInRcdata", 3);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class wzd extends TLMethod {
+    private int flags;
+    public ArrayList<p5c> ids = new ArrayList<>();
+    public p5c parent_peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return hdd.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        int[] c = eydVar.c(null, false);
-        if (c == null) {
-            eydVar.f('&');
+    public final String getName() {
+        return "messages.getSavedDialogsByID";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1869585558);
+        int i = this.flags;
+        if (this.parent_peer != null) {
+            z = true;
         } else {
-            eydVar.h(new String(c, 0, c.length));
+            z = false;
         }
-        eydVar.c = u0e.c;
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
+        }
+        Vector.serialize(outputSerializedData, this.ids);
     }
 }

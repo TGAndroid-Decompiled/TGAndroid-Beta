@@ -1,24 +1,25 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
-public final class vnd extends c4 {
-    public static final Parcelable.Creator<vnd> CREATOR = new bdf((byte) 0);
-    public final int a;
-    public List b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class vnd extends TLMethod {
+    public String provider;
 
-    public vnd(int i, List list) {
-        this.a = i;
-        this.b = list;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return e5d.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.p(parcel, 2, this.b);
-        g6h.s(parcel, r);
+    public final String getName() {
+        return "agent.disconnect";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1698892007);
+        outputSerializedData.writeString(this.provider);
     }
 }

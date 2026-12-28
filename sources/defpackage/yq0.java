@@ -1,21 +1,13 @@
 package defpackage;
 
-import android.content.Context;
-public final class yq0 extends ow6 {
-    public final byte n;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class yq0 extends LinearLayout {
+    public TextView a;
+    public yb b;
+    public String c;
 
-    public yq0(Context context, krd krdVar, byte b) {
-        super(context, krdVar);
-        this.n = b;
-    }
-
-    @Override
-    public final int getFullHeight() {
-        switch (this.n) {
-            case 0:
-                return an.M(50.0f);
-            default:
-                return an.M(50.0f);
-        }
+    public String getCommand() {
+        return this.c;
     }
 }

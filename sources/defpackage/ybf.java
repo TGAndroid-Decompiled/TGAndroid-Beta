@@ -1,29 +1,46 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ybf {
-    public static final int a = 0;
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+public final class ybf implements h93 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
 
-    static {
-        ybf.class.getClassLoader();
+    public ybf(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final void addTransferListener(yxe yxeVar) {
+        this.a.addTransferListener(yxeVar);
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(ayb.i(dataAvail, "Parcel data not fully consumed, unread size: "));
+    @Override
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(n93 n93Var) {
+        m93 a = n93Var.a();
+        a.e = n93Var.e + this.b;
+        return this.a.open(a.a());
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
     }
 }

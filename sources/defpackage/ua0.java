@@ -1,175 +1,80 @@
 package defpackage;
-public final class ua0 extends s43 {
-    public final String b;
-    public final String c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final fb0 k;
-    public final ab0 l;
-    public final xa0 m;
 
-    public ua0(String str, String str2, int i, String str3, String str4, String str5, String str6, String str7, String str8, fb0 fb0Var, ab0 ab0Var, xa0 xa0Var) {
-        this.b = str;
-        this.c = str2;
-        this.d = i;
-        this.e = str3;
-        this.f = str4;
-        this.g = str5;
-        this.h = str6;
-        this.i = str7;
-        this.j = str8;
-        this.k = fb0Var;
-        this.l = ab0Var;
-        this.m = xa0Var;
+import java.util.Collections;
+import java.util.List;
+public final class ua0 implements wy {
+    public byte a;
+    public long b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+
+    public final va0 a() {
+        String str;
+        xa0 xa0Var;
+        hb0 hb0Var;
+        if (this.a == 1 && (str = (String) this.c) != null && (xa0Var = (xa0) this.d) != null && (hb0Var = (hb0) this.e) != null) {
+            return new va0(this.b, str, xa0Var, hb0Var, (ib0) this.f, (mb0) this.g);
+        }
+        StringBuilder sb = new StringBuilder();
+        if ((this.a & 1) == 0) {
+            sb.append(" timestamp");
+        }
+        if (((String) this.c) == null) {
+            sb.append(" type");
+        }
+        if (((xa0) this.d) == null) {
+            sb.append(" app");
+        }
+        if (((hb0) this.e) == null) {
+            sb.append(" device");
+        }
+        vce.b(du2.o("Missing required properties:", sb));
+        return null;
     }
 
-    public final ta0 a() {
-        ?? obj = new Object();
-        obj.a = this.b;
-        obj.b = this.c;
-        obj.c = this.d;
-        obj.d = this.e;
-        obj.e = this.f;
-        obj.f = this.g;
-        obj.g = this.h;
-        obj.h = this.i;
-        obj.i = this.j;
-        obj.j = this.k;
-        obj.k = this.l;
-        obj.l = this.m;
-        obj.m = (byte) 1;
-        return obj;
+    @Override
+    public final int b(i50 i50Var) {
+        if (this.a == 2) {
+            long j = this.b / 1000;
+            i50Var.a = t7f.b0(Math.min(((ea4) this.f).k(), j), j);
+        }
+        return this.a;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof s43) {
-                ua0 ua0Var = (ua0) ((s43) obj);
-                if (this.b.equals(ua0Var.b) && this.c.equals(ua0Var.c) && this.d == ua0Var.d && this.e.equals(ua0Var.e)) {
-                    String str = ua0Var.f;
-                    String str2 = this.f;
-                    if (str2 == null) {
-                        if (str != null) {
-                            return false;
-                        }
-                    } else if (!str2.equals(str)) {
-                        return false;
-                    }
-                    String str3 = ua0Var.g;
-                    String str4 = this.g;
-                    if (str4 == null) {
-                        if (str3 != null) {
-                            return false;
-                        }
-                    } else if (!str4.equals(str3)) {
-                        return false;
-                    }
-                    String str5 = ua0Var.h;
-                    String str6 = this.h;
-                    if (str6 == null) {
-                        if (str5 != null) {
-                            return false;
-                        }
-                    } else if (!str6.equals(str5)) {
-                        return false;
-                    }
-                    if (this.i.equals(ua0Var.i) && this.j.equals(ua0Var.j)) {
-                        fb0 fb0Var = ua0Var.k;
-                        fb0 fb0Var2 = this.k;
-                        if (fb0Var2 == null) {
-                            if (fb0Var != null) {
-                                return false;
-                            }
-                        } else if (!fb0Var2.equals(fb0Var)) {
-                            return false;
-                        }
-                        ab0 ab0Var = ua0Var.l;
-                        ab0 ab0Var2 = this.l;
-                        if (ab0Var2 == null) {
-                            if (ab0Var != null) {
-                                return false;
-                            }
-                        } else if (!ab0Var2.equals(ab0Var)) {
-                            return false;
-                        }
-                        xa0 xa0Var = ua0Var.m;
-                        xa0 xa0Var2 = this.m;
-                        if (xa0Var2 == null) {
-                            if (xa0Var == null) {
-                                return true;
-                            }
-                            return false;
-                        } else if (xa0Var2.equals(xa0Var)) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final hv5 e() {
+        wq wqVar = new wq(4);
+        w37 w37Var = (w37) this.e;
+        String str = (String) w37Var.c;
+        if (str != null) {
+            wqVar.x(1, str);
         }
-        return true;
+        String str2 = (String) w37Var.d;
+        if (str2 != null) {
+            wqVar.x(2, str2);
+        }
+        return wqVar.d(true);
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
-        int hashCode5;
-        int hashCode6 = (((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d) * 1000003) ^ this.e.hashCode()) * 1000003;
-        int i = 0;
-        String str = this.f;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int i2 = (hashCode6 ^ hashCode) * 1000003;
-        String str2 = this.g;
-        if (str2 == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str2.hashCode();
-        }
-        int i3 = (i2 ^ hashCode2) * 1000003;
-        String str3 = this.h;
-        if (str3 == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = str3.hashCode();
-        }
-        int hashCode7 = (((((i3 ^ hashCode3) * 1000003) ^ this.i.hashCode()) * 1000003) ^ this.j.hashCode()) * 1000003;
-        fb0 fb0Var = this.k;
-        if (fb0Var == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = fb0Var.hashCode();
-        }
-        int i4 = (hashCode7 ^ hashCode4) * 1000003;
-        ab0 ab0Var = this.l;
-        if (ab0Var == null) {
-            hashCode5 = 0;
-        } else {
-            hashCode5 = ab0Var.hashCode();
-        }
-        int i5 = (i4 ^ hashCode5) * 1000003;
-        xa0 xa0Var = this.m;
-        if (xa0Var != null) {
-            i = xa0Var.hashCode();
-        }
-        return i5 ^ i;
+    @Override
+    public final void release() {
+        ((ea4) this.f).h1();
+        this.a = (byte) 0;
     }
 
-    public final String toString() {
-        return "CrashlyticsReport{sdkVersion=" + this.b + ", gmpAppId=" + this.c + ", platform=" + this.d + ", installationUuid=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ", appQualitySessionId=" + this.h + ", buildVersion=" + this.i + ", displayVersion=" + this.j + ", session=" + this.k + ", ndkPayload=" + this.l + ", appExitInfo=" + this.m + "}";
+    @Override
+    public final void start() {
+        ea4 ea4Var = (ea4) this.f;
+        ri0 d = ((af3) this.g).d(((jy3) this.d).a);
+        ea4Var.B1();
+        List singletonList = Collections.singletonList(d);
+        ea4Var.B1();
+        ea4Var.B1();
+        ea4Var.p1(-1, -9223372036854775807L, singletonList, true);
+        ea4Var.a();
+        this.a = (byte) 1;
     }
 }

@@ -1,27 +1,70 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class dab extends wde {
-    public final iab T;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+public final class dab {
+    public final an a;
+    public vo2 b;
 
-    public dab(iab iabVar, oo9 oo9Var, Context context, int i, hz8 hz8Var, krd krdVar) {
-        super(oo9Var, context, i, 0, true, hz8Var, krdVar);
-        this.T = iabVar;
+    public dab(int i, View view) {
+        this.a = new an(nm.M(i), view);
     }
 
-    @Override
-    public final void t(pp9 pp9Var, int i) {
-        super.t(pp9Var, i);
-        View view = pp9Var.a;
-        if (!(view instanceof gab)) {
-            return;
+    public final an a(qzc qzcVar, tub tubVar, int i, boolean z) {
+        an anVar = this.a;
+        if (tubVar != null) {
+            if (tubVar.verified) {
+                vo2 vo2Var = this.b;
+                if (vo2Var == null) {
+                    vo2Var = new vo2(aje.c1, aje.g1);
+                }
+                this.b = vo2Var;
+                anVar.g(vo2Var, z);
+                anVar.k(null);
+                return anVar;
+            } else if (fj3.f(tubVar.emoji_status) != 0) {
+                anVar.j(fj3.f(tubVar.emoji_status), z);
+                anVar.k(Integer.valueOf(i));
+                return anVar;
+            }
         }
-        gab gabVar = (gab) view;
-        eab eabVar = gabVar.w;
-        boolean W0 = this.T.W0(eabVar);
-        gabVar.c.f(W0, false);
-        gabVar.r.a(W0, false);
-        gabVar.setOnClickListener(new n69(this, eabVar, (byte) 19));
+        if (qzcVar != null) {
+            if (qzcVar.verified) {
+                vo2 vo2Var2 = this.b;
+                if (vo2Var2 == null) {
+                    vo2Var2 = new vo2(aje.c1, aje.g1);
+                }
+                this.b = vo2Var2;
+                anVar.g(vo2Var2, z);
+                anVar.k(null);
+                return anVar;
+            } else if (fj3.f(qzcVar.emoji_status) != 0) {
+                anVar.j(fj3.f(qzcVar.emoji_status), z);
+                anVar.k(Integer.valueOf(i));
+                return anVar;
+            } else if (qzcVar.premium) {
+                anVar.g(pt8.d().e, z);
+                anVar.k(Integer.valueOf(i));
+                return anVar;
+            }
+        }
+        anVar.g(null, z);
+        anVar.k(null);
+        return anVar;
+    }
+
+    public final an b(TLObject tLObject, int i, boolean z) {
+        if (tLObject instanceof qzc) {
+            return a((qzc) tLObject, null, i, z);
+        }
+        if (tLObject instanceof tub) {
+            return a(null, (tub) tLObject, i, z);
+        }
+        return a(null, null, i, z);
+    }
+
+    public dab(FrameLayout frameLayout) {
+        this(18, frameLayout);
     }
 }

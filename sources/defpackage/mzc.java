@@ -1,28 +1,26 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mzc extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public TLRPC.InputStickerSet stickerset;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "channels.setStickers";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-359881479);
-        this.channel.serializeToStream(outputSerializedData);
-        this.stickerset.serializeToStream(outputSerializedData);
+public abstract class mzc extends TLObject {
+    public static mzc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1445536993) {
+            if (i != -1110810265) {
+                if (i != 1648005024) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.match_codes = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (mzc) TLObject.TLdeserialize("UrlAuthResult", tLObject, inputSerializedData, i, z);
     }
 }

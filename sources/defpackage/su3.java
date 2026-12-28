@@ -1,22 +1,45 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class su3 extends CharacterStyle implements UpdateAppearance {
-    public long a;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+public abstract class su3 {
+    public static final int[] a = {16842912};
+    public static final int[] b = new int[0];
 
-    public final float a(long j) {
-        long j2 = this.a;
-        if (j2 == 0) {
-            return 0.5f;
+    public static void a(Drawable drawable) {
+        String name = drawable.getClass().getName();
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29 && i < 31 && "android.graphics.drawable.ColorStateListDrawable".equals(name)) {
+            int[] state = drawable.getState();
+            if (state != null && state.length != 0) {
+                drawable.setState(b);
+            } else {
+                drawable.setState(a);
+            }
+            drawable.setState(state);
         }
-        return (wu3.b(Math.max(0.0f, Math.min(1.0f, ((float) (j - j2)) / 300.0f))) * 0.5f) + 0.5f;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
+    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
+        if (i != 3) {
+            if (i != 5) {
+                if (i != 9) {
+                    switch (i) {
+                        case 14:
+                            return PorterDuff.Mode.MULTIPLY;
+                        case 15:
+                            return PorterDuff.Mode.SCREEN;
+                        case 16:
+                            return PorterDuff.Mode.ADD;
+                        default:
+                            return mode;
+                    }
+                }
+                return PorterDuff.Mode.SRC_ATOP;
+            }
+            return PorterDuff.Mode.SRC_IN;
+        }
+        return PorterDuff.Mode.SRC_OVER;
     }
 }

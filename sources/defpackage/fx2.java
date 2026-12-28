@@ -1,20 +1,31 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
-public final class fx2 extends gv6 {
-    public final TimeUnit j;
+import android.database.ContentObserver;
+import org.telegram.messenger.Utilities;
+public final class fx2 extends ContentObserver {
+    public final sd a;
+    public final hx2 b;
 
-    public fx2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {
-        super(str, longSupplier, 0L, Long.MAX_VALUE, i);
-        this.j = timeUnit;
+    public fx2(hx2 hx2Var) {
+        super(null);
+        this.b = hx2Var;
+        this.a = new sd((byte) 25);
     }
 
-    public final long g(TimeUnit timeUnit) {
-        return timeUnit.convert(f(), this.j);
+    @Override
+    public final boolean deliverSelfNotifications() {
+        return false;
     }
 
-    public final String toString() {
-        return this.a + "=" + f() + " " + this.j;
+    @Override
+    public final void onChange(boolean z) {
+        super.onChange(z);
+        synchronized (this.b.f) {
+            if (this.b.d) {
+                return;
+            }
+            Utilities.e.a(this.a);
+            Utilities.e.c(this.a, 500L);
+        }
     }
 }

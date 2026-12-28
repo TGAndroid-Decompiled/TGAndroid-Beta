@@ -1,141 +1,49 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class no6 {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public boolean g;
-    public int h;
-    public int i;
-    public boolean j;
-    public int k;
+import org.telegram.ui.Components.RadialProgressView;
+public final class no6 implements Runnable {
+    public final byte a;
+    public final ae3 b;
+    public final eo6 c;
 
-    public static no6 a(String str) {
-        String str2;
-        String str3;
-        no6 no6Var = null;
-        no6Var = null;
-        no6Var = null;
-        if (str != null && str.length() != 0) {
-            String[] split = str.split("\\|");
-            if (split.length >= 4) {
-                ?? obj = new Object();
-                boolean z = false;
-                obj.a = split[0];
-                obj.b = split[1];
-                obj.c = split[2].toLowerCase();
-                obj.d = split[3];
-                if (split.length >= 5) {
-                    obj.h = Utilities.z(split[4]).intValue();
-                }
-                if (split.length >= 6) {
-                    str2 = split[5];
-                } else {
-                    str2 = "";
-                }
-                obj.e = str2;
-                if (split.length >= 7) {
-                    str3 = split[6];
-                } else {
-                    str3 = obj.c;
-                }
-                obj.f = str3;
-                if (split.length >= 8) {
-                    if (Utilities.z(split[7]).intValue() == 1) {
-                        z = true;
-                    }
-                    obj.g = z;
-                }
-                if (split.length >= 9) {
-                    obj.i = Utilities.z(split[8]).intValue();
-                }
-                if (split.length >= 10) {
-                    obj.k = Utilities.z(split[9]).intValue();
-                } else {
-                    obj.k = Integer.MAX_VALUE;
-                }
-                boolean isEmpty = TextUtils.isEmpty(obj.e);
-                no6Var = obj;
-                if (!isEmpty) {
-                    obj.e = obj.e.replace("-", "_");
-                    no6Var = obj;
-                }
-            }
-        }
-        return no6Var;
+    public no6(byte b, ae3 ae3Var, eo6 eo6Var) {
+        this.a = b;
+        this.b = ae3Var;
+        this.c = eo6Var;
     }
 
-    public final String b() {
-        if (this.d != null && !i() && !j()) {
-            return "local_" + this.c;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        eo6 eo6Var = this.c;
+        ae3 ae3Var = this.b;
+        switch (b) {
+            case 0:
+                int i = eo6.J;
+                eo6Var.a();
+                nm.i3(new no6((byte) 1, ae3Var, eo6Var), 150L);
+                return;
+            default:
+                oo6 oo6Var = (oo6) ae3Var.b;
+                oo6Var.h(null);
+                RadialProgressView radialProgressView = oo6Var.m0.R.d;
+                RadialProgressView radialProgressView2 = eo6Var.h.d;
+                radialProgressView.getClass();
+                radialProgressView.a = radialProgressView2.a;
+                radialProgressView.b = radialProgressView2.b;
+                radialProgressView.L = radialProgressView2.L;
+                radialProgressView.M = radialProgressView2.M;
+                radialProgressView.N = radialProgressView2.N;
+                radialProgressView.c = radialProgressView2.c;
+                radialProgressView.n = radialProgressView2.n;
+                radialProgressView.e = radialProgressView2.e;
+                radialProgressView.H = radialProgressView2.H;
+                radialProgressView.J = radialProgressView2.J;
+                radialProgressView.K = radialProgressView2.K;
+                radialProgressView.d = radialProgressView2.d;
+                radialProgressView.I = radialProgressView2.I;
+                radialProgressView.b(85L);
+                return;
         }
-        boolean j = j();
-        String str = this.c;
-        if (j) {
-            return w50.i("unofficial_", str);
-        }
-        return str;
-    }
-
-    public final String c() {
-        return this.c.replace("_", "-");
-    }
-
-    public final File d() {
-        if (j()) {
-            return new File(a.h(), w50.k(new StringBuilder("unofficial_base_"), this.c, ".xml"));
-        }
-        return null;
-    }
-
-    public final File e() {
-        if (i()) {
-            return new File(a.h(), w50.k(new StringBuilder("remote_"), this.c, ".xml"));
-        }
-        if (j()) {
-            return new File(a.h(), w50.k(new StringBuilder("unofficial_"), this.c, ".xml"));
-        }
-        if (!TextUtils.isEmpty(this.d)) {
-            return new File(this.d);
-        }
-        return null;
-    }
-
-    public final String f() {
-        String str = this.e;
-        if (str == null) {
-            str = "";
-        }
-        TextUtils.isEmpty(this.f);
-        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
-    }
-
-    public final boolean g() {
-        if (j() && !TextUtils.isEmpty(this.e) && !this.e.equals(this.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean h() {
-        if (!TextUtils.isEmpty(this.d) && !i() && !j()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean i() {
-        return "remote".equals(this.d);
-    }
-
-    public final boolean j() {
-        return "unofficial".equals(this.d);
     }
 }

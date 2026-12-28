@@ -1,28 +1,40 @@
 package defpackage;
+public final class cc0 {
+    public final String a;
+    public final String b;
 
-import java.util.List;
-public final class cc0 extends n43 {
-    public final List a;
-
-    public cc0(List list) {
-        this.a = list;
+    public cc0(String str, String str2) {
+        this.a = str;
+        if (str2 != null) {
+            this.b = str2;
+        } else {
+            i1g.h("Null version");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (obj != this) {
+            if (obj instanceof cc0) {
+                cc0 cc0Var = (cc0) obj;
+                if (this.a.equals(cc0Var.a) && this.b.equals(cc0Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        if (obj instanceof n43) {
-            return this.a.equals(((cc0) ((n43) obj)).a);
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "RolloutsState{rolloutAssignments=" + this.a + "}";
+        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        sb.append(this.a);
+        sb.append(", version=");
+        return h50.k(sb, this.b, "}");
     }
 }

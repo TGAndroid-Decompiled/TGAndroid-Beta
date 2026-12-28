@@ -1,108 +1,37 @@
 package defpackage;
+public final class rf4 implements Runnable {
+    public final byte a;
+    public final zf4 b;
+    public final int c;
 
-import android.content.Context;
-import android.util.Log;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-public final class rf4 {
-    public static rf4 e;
-    public boolean a = false;
-    public boolean b = true;
-    public boolean c = false;
-    public Object d;
-
-    public rf4(Context context) {
-        this.d = context;
-    }
-
-    public static rf4 c() {
-        rf4 rf4Var = e;
-        if (rf4Var == null) {
-            ?? obj = new Object();
-            e = obj;
-            return obj;
-        }
-        return rf4Var;
-    }
-
-    public final sf4 a() {
-        boolean z;
-        ?? obj = new Object();
-        boolean z2 = this.c;
-        obj.a = z2 ? 1 : 0;
-        boolean z3 = this.a;
-        obj.b = z3 ? 1 : 0;
-        boolean z4 = false;
-        obj.c = 0;
-        obj.d = false;
-        obj.e = this.b;
-        obj.f = -1.0f;
-        if (!z2 && z3) {
-            Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
-            z = false;
-        } else {
-            z = true;
-        }
-        if (obj.b == 2 && obj.c == 1) {
-            Log.e("FaceDetector", "Classification is not supported with contour.");
-        } else {
-            z4 = z;
-        }
-        if (z4) {
-            return new sf4(new knf((Context) this.d, (oag) obj));
-        }
-        po6.j("Invalid build options");
-        return null;
-    }
-
-    public final e5f b(String str) {
-        d();
-        e5f e5fVar = (e5f) ((HashMap) this.d).get(str);
-        if (e5fVar == null) {
-            return null;
-        }
-        e5fVar.a = Math.max(e5fVar.a, System.currentTimeMillis());
-        e();
-        return e5fVar;
-    }
-
-    public final void d() {
-        if (!this.a && !this.b) {
-            this.b = true;
-            if (((HashMap) this.d) == null) {
-                this.d = new HashMap();
-            }
-            Utilities.e.b(new b5f(this, (byte) 1));
-        }
-    }
-
-    public final void e() {
-        an.r(new b5f(this, (byte) 0));
-        if (this.c) {
-            return;
-        }
-        b5f b5fVar = new b5f(this, (byte) 0);
-        boolean z = a41.a;
-        an.i3(b5fVar, 1000L);
-    }
-
-    public final void f(int i) {
-        if (i != 0 && i != 1 && i != 2) {
-            StringBuilder sb = new StringBuilder(34);
-            sb.append("Invalid landmark type: ");
-            sb.append(i);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        this.a = i;
-    }
-
-    public final void g(int i) {
-        if (i != 0 && i != 1 && i != 2) {
-            StringBuilder sb = new StringBuilder(25);
-            sb.append("Invalid mode: ");
-            sb.append(i);
-            throw new IllegalArgumentException(sb.toString());
-        }
+    public rf4(zf4 zf4Var, int i, byte b) {
+        this.a = b;
+        this.b = zf4Var;
         this.c = i;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        zf4 zf4Var = this.b;
+        switch (b) {
+            case 0:
+                mg4 mg4Var = zf4Var.f0;
+                if (mg4Var != null) {
+                    mg4Var.b(zf4Var, i);
+                }
+                zf4Var.i();
+                return;
+            case 1:
+                zf4Var.C0.add(Integer.valueOf(i));
+                return;
+            case 2:
+                zf4Var.C0.remove(Integer.valueOf(i));
+                return;
+            default:
+                zf4Var.C0.remove(Integer.valueOf(i));
+                return;
+        }
     }
 }

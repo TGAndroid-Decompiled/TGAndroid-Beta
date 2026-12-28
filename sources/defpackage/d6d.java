@@ -2,32 +2,30 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class d6d extends TLMethod {
-    public int from_version;
-    public String lang_code;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        y2c y2cVar;
-        if (1556570557 != i) {
-            y2cVar = null;
-        } else {
-            y2cVar = new y2c();
-        }
-        return (y2c) TLObject.TLdeserialize("emojiKeywordsDifference", y2cVar, inputSerializedData, i, z);
-    }
+public final class d6d extends s5d {
+    private int flags;
 
     @Override
     public final String getName() {
-        return "messages.getEmojiKeywordsDifference";
+        return "auth.sentCodeTypeSmsWord";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.beginning = inputSerializedData.readString(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(352892591);
-        outputSerializedData.writeString(this.lang_code);
-        outputSerializedData.writeInt32(this.from_version);
+        outputSerializedData.writeInt32(-1542017919);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.beginning);
+        }
     }
 }

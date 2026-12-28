@@ -1,12 +1,17 @@
 package defpackage;
+public final class y2h implements mz7 {
+    public static final y2h a = new Object();
 
-import java.util.List;
-public interface y2h extends List {
-    Object e(int i);
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
+    }
 
-    void f(mug mugVar);
-
-    List zzd();
-
-    y2h zze();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,46 +1,32 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class c1e extends no9 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public b1e e;
-    public int f;
-    public final d1e h;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class c1e extends TLMethod {
+    public boolean good;
+    public int msg_id;
+    public p5c peer;
+    public long transcription_id;
 
-    public c1e(d1e d1eVar) {
-        this.h = d1eVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final boolean D(pp9 pp9Var) {
-        return true;
+    public final String getName() {
+        return "messages.rateTranscribedAudio";
     }
 
     @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(pp9 pp9Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        dp5 dp5Var = (dp5) pp9Var.a;
-        String str2 = chat.title;
-        boolean z = true;
-        if (i == arrayList.size() - 1) {
-            z = false;
-        }
-        dp5Var.e(chat, str2, str, z);
-        dp5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
-    }
-
-    @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        return new pp9(new dp5(viewGroup.getContext(), 1, 0, false));
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2132608815);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt64(this.transcription_id);
+        outputSerializedData.writeBool(this.good);
     }
 }

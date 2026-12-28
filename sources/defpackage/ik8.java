@@ -1,60 +1,81 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class ik8 extends oo9 {
-    public final boolean i3;
-    public final rk8 j3;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import org.telegram.messenger.video.VideoFramesRewinder;
+import org.telegram.messenger.video.VideoPlayerRewinder;
+import org.telegram.ui.PhotoViewer;
+public final class ik8 extends VideoPlayerRewinder {
+    public final PhotoViewer a;
 
-    public ik8(rk8 rk8Var, Context context, krd krdVar, int i) {
-        super(context, krdVar);
-        this.j3 = rk8Var;
-        this.i3 = i;
+    public ik8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
+        super(videoFramesRewinder);
+        this.a = photoViewer;
     }
 
     @Override
-    public final Integer d1(int i) {
-        rk8 rk8Var = this.j3;
-        if ((i >= rk8Var.f0 && i < rk8Var.g0) || (i >= rk8Var.h0 && i < rk8Var.i0)) {
-            return 0;
-        }
-        return super.d1(i);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        rk8 rk8Var = this.j3;
-        xk8 xk8Var = rk8Var.I;
-        if (rk8Var.K && xk8Var != null && rk8Var.J != null) {
-            int save = canvas.save();
-            canvas.translate(xk8Var.getLeft() + rk8Var.J.getLeft(), rk8Var.J.getTop());
-            xk8Var.draw(canvas);
-            canvas.restoreToCount(save);
+    public final void onRewindCanceled() {
+        oq4 oq4Var;
+        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+        Drawable[] drawableArr = PhotoViewer.i9;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.i1(obtain);
+        photoViewer.D1.d(false);
+        xm8 xm8Var = photoViewer.Z8;
+        if (xm8Var != null && (oq4Var = xm8Var.e) != null) {
+            oq4Var.J.d(false);
         }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        jgb jgbVar;
-        super.onLayout(z, i, i2, i3, i4);
-        rk8 rk8Var = this.j3;
-        rk8Var.h();
-        if (rk8Var.O != null) {
-            if (rk8Var.N != null && rk8Var.b()) {
-                rk8Var.N.q(false);
-                return;
+    public final void onRewindStart(boolean z) {
+        oq4 oq4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.D1.c(false);
+        boolean z2 = !z;
+        photoViewer.D1.b(z2);
+        photoViewer.D1.d(true);
+        photoViewer.i0.invalidate();
+        xm8 xm8Var = photoViewer.Z8;
+        if (xm8Var != null && (oq4Var = xm8Var.e) != null) {
+            jaf jafVar = oq4Var.J;
+            jafVar.c(false);
+            jafVar.b(z2);
+            jafVar.d(true);
+            zc zcVar = oq4Var.r;
+            if (zcVar != null) {
+                zcVar.invalidate();
             }
-            return;
+            gq4 gq4Var = oq4Var.p;
+            if (gq4Var != null) {
+                gq4Var.invalidate();
+            }
         }
-        yk8 yk8Var = rk8Var.t0;
-        if (this.i3) {
-            jgbVar = yk8Var.c;
-        } else {
-            jgbVar = yk8Var.b;
+    }
+
+    @Override
+    public final void updateRewindProgressUi(long j, float f, boolean z) {
+        oq4 oq4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.D1.e(Math.abs(j));
+        if (z) {
+            photoViewer.t3.h(false, f);
+            photoViewer.u3.invalidate();
         }
-        if (jgbVar != null && rk8Var.b()) {
-            jgbVar.a();
+        xm8 xm8Var = photoViewer.Z8;
+        if (xm8Var != null && (oq4Var = xm8Var.e) != null) {
+            oq4Var.J.e(0L);
+            if (z) {
+                oq4Var.M = f;
+                zc zcVar = oq4Var.r;
+                if (zcVar != null) {
+                    zcVar.invalidate();
+                }
+                gq4 gq4Var = oq4Var.p;
+                if (gq4Var != null) {
+                    gq4Var.invalidate();
+                }
+            }
         }
     }
 }

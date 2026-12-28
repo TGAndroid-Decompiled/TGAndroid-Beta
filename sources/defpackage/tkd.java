@@ -5,27 +5,39 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class tkd extends TLMethod {
-    public long session_id;
+    public boolean compare_sound;
+    public boolean compare_stories;
+    private int flags;
+    public c5c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1478780131 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (s9c) TLObject.TLdeserialize("tonConnectNextEventId", tLObject, inputSerializedData, i, z);
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.tonConnectNextEventId";
+        return "account.getNotifyExceptions";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2002612804);
-        outputSerializedData.writeInt64(this.session_id);
+        boolean z;
+        outputSerializedData.writeInt32(1398240377);
+        int flag = TLObject.setFlag(this.flags, 2, this.compare_sound);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.compare_stories);
+        this.flags = flag2;
+        if (this.peer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag3 = TLObject.setFlag(flag2, 1, z);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
     }
 }

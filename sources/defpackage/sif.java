@@ -1,58 +1,42 @@
 package defpackage;
-public final class sif extends cjf {
-    public final transient cjf r;
 
-    public sif(cjf cjfVar) {
-        super((byte) 3);
-        this.r = cjfVar;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+public final class sif implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
+    public final VoIPService a;
+
+    public sif(VoIPService voIPService) {
+        this.a = voIPService;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        this.a.lambda$createGroupInstance$77(z, z2);
     }
 
     @Override
-    public final Object get(int i) {
-        cjf cjfVar = this.r;
-        iih.a(i, cjfVar.size());
-        return cjfVar.get((cjfVar.size() - 1) - i);
+    public final void onMediaStateUpdated(int i, int i2) {
+        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
     }
 
     @Override
-    public final int indexOf(Object obj) {
-        cjf cjfVar = this.r;
-        int lastIndexOf = cjfVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
-        }
-        return (cjfVar.size() - 1) - lastIndexOf;
+    public final void onSignalBarsUpdated(int i) {
+        this.a.onSignalBarCountChanged(i);
     }
 
     @Override
-    public final int lastIndexOf(Object obj) {
-        cjf cjfVar = this.r;
-        int indexOf = cjfVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
-        }
-        return (cjfVar.size() - 1) - indexOf;
+    public final void onSignalingData(byte[] bArr) {
+        this.a.onSignalingData(bArr);
     }
 
     @Override
-    public final int size() {
-        return this.r.size();
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.onConnectionStateChanged(i, z);
     }
 
     @Override
-    public final cjf y() {
-        return this.r;
-    }
-
-    @Override
-    public final cjf subList(int i, int i2) {
-        cjf cjfVar = this.r;
-        iih.b(i, i2, cjfVar.size());
-        return cjfVar.subList(cjfVar.size() - i2, cjfVar.size() - i).y();
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
     }
 }

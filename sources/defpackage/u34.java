@@ -1,68 +1,66 @@
 package defpackage;
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.net.Socket;
-import java.util.ArrayDeque;
-import java.util.TimerTask;
-public final class u34 extends TimerTask {
-    public final byte a;
-    public final Object b;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
+public final class u34 extends d1f {
+    public final t54 b;
 
-    public u34(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public u34(t54 t54Var) {
+        this.b = t54Var;
     }
 
     @Override
-    public final void run() {
-        BasePendingResult basePendingResult;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new g24(this, (byte) 6));
-                return;
-            case 1:
-                if (((ys6) obj).R != null) {
-                    an.h3(new m46(this, (byte) 19));
-                    return;
-                }
-                return;
-            case 2:
-                an.h3(new s28(this, (byte) 16));
-                return;
-            case 3:
-                try {
-                    Socket socket = ((pm9) obj).a.a.g;
-                    if (socket != null) {
-                        socket.close();
-                        return;
-                    }
-                    return;
-                } catch (Throwable unused) {
-                    return;
-                }
-            default:
-                y57 y57Var = (y57) obj;
-                ArrayDeque arrayDeque = (ArrayDeque) y57Var.h;
-                if (!arrayDeque.isEmpty() && ((BasePendingResult) y57Var.k) == null && y57Var.a != 0) {
-                    fr9 fr9Var = (fr9) y57Var.c;
-                    int[] e = pg1.e(arrayDeque);
-                    fr9Var.getClass();
-                    g4h.e("Must be called from the main thread.");
-                    if (!fr9Var.w()) {
-                        basePendingResult = fr9.t();
-                    } else {
-                        plf plfVar = new plf(fr9Var, e);
-                        fr9.x(plfVar);
-                        basePendingResult = plfVar;
-                    }
-                    y57Var.k = basePendingResult;
-                    basePendingResult.i(new ehh(y57Var, (byte) 1));
-                    arrayDeque.clear();
-                    return;
-                }
-                return;
+    public final boolean a() {
+        return this.b.x1.b();
+    }
+
+    @Override
+    public final String[] b() {
+        return this.b.a1;
+    }
+
+    @Override
+    public final boolean c() {
+        return this.b.x1.e();
+    }
+
+    @Override
+    public final boolean d(qx qxVar, MotionEvent motionEvent) {
+        my2 e = my2.e();
+        t54 t54Var = this.b;
+        t54Var.getMeasuredHeight();
+        return e.h(motionEvent, qxVar, t54Var.j2, t54Var.d2);
+    }
+
+    @Override
+    public final boolean e(qx qxVar, i79 i79Var, MotionEvent motionEvent) {
+        my2 e = my2.e();
+        t54 t54Var = this.b;
+        t54Var.getMeasuredHeight();
+        return e.i(motionEvent, qxVar, i79Var, t54Var.j2, t54Var.d2);
+    }
+
+    @Override
+    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
+        this.b.x1.w(null, document, null, obj, null, z, i);
+    }
+
+    @Override
+    public final void g(rrc rrcVar, boolean z) {
+        t54 t54Var = this.b;
+        t54Var.x1.m(rrcVar);
+        if (z) {
+            t54Var.X(true);
         }
+    }
+
+    @Override
+    public final void h(rrc rrcVar) {
+        this.b.x1.z(rrcVar);
+    }
+
+    @Override
+    public final void i(String[] strArr) {
+        this.b.a1 = strArr;
     }
 }

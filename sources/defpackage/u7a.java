@@ -1,19 +1,16 @@
 package defpackage;
+public final class u7a extends v7a {
+    public final long d;
+    public final long e;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.VideoFrame;
-public final class u7a extends VoIPService.ProxyVideoSink {
-    public final x7a a;
-
-    public u7a(x7a x7aVar) {
-        this.a = x7aVar;
+    public u7a(cb9 cb9Var, long j, long j2, long j3, long j4) {
+        super(cb9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
     }
 
     @Override
-    public final synchronized void onFrame(VideoFrame videoFrame) {
-        super.onFrame(videoFrame);
-        if (this.a.r) {
-            an.h3(new ay9(this, (byte) 11));
-        }
+    public final v7a a() {
+        return new u7a(this.a, this.b, 0L, this.d, this.e);
     }
 }

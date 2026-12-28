@@ -1,52 +1,21 @@
 package defpackage;
+public final class wh4 extends vy2 {
+    public yh4 a;
+    public eh4 b;
+    public boolean c;
+    public Object d;
+    public final yh4 e;
+    public int f;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class wh4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final float a;
-
-    public wh4(float f) {
-        this.a = f;
+    public wh4(yh4 yh4Var, vy2 vy2Var) {
+        super(vy2Var);
+        this.e = yh4Var;
     }
 
     @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= an.M(10.0f);
-                fontMetricsInt.top -= an.M(10.0f);
-            }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = an.M(10.0f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = an.M(10.0f) + fontMetricsInt.bottom;
-            }
-        }
-    }
-
-    @Override
-    public final int getLeadingMargin(boolean z) {
-        return an.M(2.0f);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(this.a);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(this.a);
-        textPaint.setTextScaleX(1.0f);
-    }
-
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.a(null, this);
     }
 }

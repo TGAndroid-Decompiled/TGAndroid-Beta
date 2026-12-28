@@ -1,8 +1,7 @@
 package defpackage;
+
+import android.os.Handler;
 public final class av3 {
-    public int a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
+    public Handler a;
+    public cv3 b;
 }

@@ -1,35 +1,26 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class kmd extends ViewGroup.MarginLayoutParams {
-    public mmd a;
-    public mmd b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class kmd extends TLMethod {
+    public kpb ttl;
 
-    public kmd() {
-        super(-2, -2);
-        mmd mmdVar = mmd.e;
-        this.a = mmdVar;
-        this.b = mmdVar;
-        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
-        this.a = mmdVar;
-        this.b = mmdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || kmd.class != obj.getClass()) {
-            return false;
-        }
-        kmd kmdVar = (kmd) obj;
-        if (this.b.equals(kmdVar.b) && this.a.equals(kmdVar.a)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final String getName() {
+        return "account.setAccountTTL";
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(608323678);
+        this.ttl.serializeToStream(outputSerializedData);
     }
 }

@@ -3,26 +3,31 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class r8c extends TLObject {
-    public byte[] hash;
-    public TLRPC.SecureValueType type;
+public final class r8c extends m8c {
+    private int flags;
+    public boolean restore;
+    public boolean upgrade;
 
     @Override
     public final String getName() {
-        return "secureValueHash";
+        return "inputStorePaymentPremiumSubscription";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.type = TLRPC.SecureValueType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.hash = inputSerializedData.readByteArray(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.restore = TLObject.hasFlag(readInt32, 1);
+        this.upgrade = TLObject.hasFlag(this.flags, 2);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-316748368);
-        this.type.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.hash);
+        outputSerializedData.writeInt32(-1502273946);
+        int flag = TLObject.setFlag(this.flags, 1, this.restore);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.upgrade);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

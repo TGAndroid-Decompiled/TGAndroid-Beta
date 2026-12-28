@@ -1,62 +1,69 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class v06 implements Serializable {
-    public static final v06 c = new v06(0, new long[0]);
-    public final long[] a;
-    public final int b;
+import android.view.View;
+public final class v06 implements View.OnClickListener {
+    public final byte a;
+    public final g16 b;
+    public final Runnable c;
 
-    public v06(int i, long[] jArr) {
-        this.a = jArr;
-        this.b = i;
+    public v06(g16 g16Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = g16Var;
+        this.c = runnable;
     }
 
-    public final long a(int i) {
-        i4h.j(i, this.b);
-        return this.a[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof v06) {
-                v06 v06Var = (v06) obj;
-                int i = v06Var.b;
-                int i2 = this.b;
-                if (i2 == i) {
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        if (a(i3) == v06Var.a(i3)) {
-                        }
-                    }
-                    return true;
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        g16 g16Var = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                if (g16Var.Q) {
+                    g16Var.v();
+                    return;
                 }
-            }
-            return false;
+                return;
+            case 1:
+                g16Var.v();
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    int i = -g16Var.R;
+                    g16Var.R = i;
+                    nm.F3(i, view, null);
+                    oy0.APP_ERROR.a();
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (g16Var.Q) {
+                    g16Var.v();
+                    return;
+                }
+                return;
+            case 4:
+                runnable.run();
+                if (g16Var.Q) {
+                    g16Var.v();
+                    return;
+                }
+                return;
+            default:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (g16Var.Q) {
+                    g16Var.v();
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + q0h.b(this.a[i2]);
-        }
-        return i;
-    }
-
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        long[] jArr = this.a;
-        sb.append(jArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(jArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
     }
 }

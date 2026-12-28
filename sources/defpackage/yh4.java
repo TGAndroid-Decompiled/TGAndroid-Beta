@@ -1,50 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
-public final class yh4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class yh4 implements ml2 {
+    public final File a;
+    public final yga b;
+    public final ny5 c;
+    public final uh4 d;
+    public final AtomicBoolean e;
+    public final oq7 f;
 
-    public yh4(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = obj2;
+    public yh4(File file, yga ygaVar, ny5 ny5Var, uh4 uh4Var) {
+        ygaVar.getClass();
+        ny5Var.getClass();
+        this.a = file;
+        this.b = ygaVar;
+        this.c = ny5Var;
+        this.d = uh4Var;
+        this.e = new AtomicBoolean(false);
+        this.f = new oq7();
+    }
+
+    public final java.lang.Object a(defpackage.x93 r8, defpackage.vy2 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yh4.a(x93, vy2):java.lang.Object");
+    }
+
+    public final java.lang.Object b(defpackage.na3 r10, defpackage.vy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yh4.b(na3, vy2):java.lang.Object");
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.c;
-        int i = this.b;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                fi4 fi4Var = (fi4) obj2;
-                fi4Var.K = i;
-                fi4Var.L = 0.0f;
-                ((g24) obj).run();
-                for (int i2 = 0; i2 < fi4Var.getChildCount(); i2++) {
-                    fi4Var.getChildAt(i2).setAlpha(0.0f);
-                    fi4Var.getChildAt(i2).setTranslationY(an.M(6.0f));
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                fi4Var.N = ofFloat;
-                ofFloat.addUpdateListener(new gh4(this, (byte) 3));
-                ofFloat.addListener(new qi2(this, (byte) 27));
-                ofFloat.setDuration(360L);
-                ofFloat.setInterpolator(d93.h);
-                ofFloat.start();
-                return;
-            default:
-                jr jrVar = (jr) obj2;
-                ((oo9) jrVar.d).scrollBy(0, i - ((int[]) obj)[0]);
-                jrVar.c = null;
-                return;
-        }
+    public final void close() {
+        this.e.set(true);
+        this.d.invoke();
     }
 }

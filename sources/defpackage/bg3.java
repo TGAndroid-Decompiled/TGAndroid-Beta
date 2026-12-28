@@ -1,167 +1,194 @@
 package defpackage;
 
-import android.os.Build;
 import android.os.Bundle;
-import android.view.Choreographer;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.EglBase;
-import org.webrtc.EglBase10Impl;
-import org.webrtc.EglBase14Impl;
-import org.webrtc.EglRenderer;
-public final class bg3 implements Runnable {
-    public final byte a;
-    public final Object b;
+import android.os.Parcelable;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Map;
+public final class bg3 extends fxe {
+    public static final bg3 F0 = new bg3(new ag3());
+    public static final String G0;
+    public static final String H0;
+    public static final String I0;
+    public static final String J0;
+    public static final String K0;
+    public static final String L0;
+    public static final String M0;
+    public static final String N0;
+    public static final String O0;
+    public static final String P0;
+    public static final String Q0;
+    public static final String R0;
+    public static final String S0;
+    public static final String T0;
+    public static final String U0;
+    public static final String V0;
+    public static final String W0;
+    public static final String X0;
+    public static final String Y0;
+    public final boolean A0;
+    public final boolean B0;
+    public final boolean C0;
+    public final SparseArray D0;
+    public final SparseBooleanArray E0;
+    public final boolean w0;
+    public final boolean x0;
+    public final boolean y0;
+    public final boolean z0;
 
-    public bg3(rj3 rj3Var, qj3 qj3Var) {
-        this.a = (byte) 3;
-        this.b = rj3Var;
+    static {
+        String str = t7f.a;
+        G0 = "rs";
+        H0 = "rt";
+        I0 = "ru";
+        J0 = "rv";
+        K0 = "rw";
+        L0 = "rx";
+        M0 = "ry";
+        N0 = "rz";
+        O0 = "s0";
+        P0 = "s1";
+        Q0 = "s2";
+        R0 = "s3";
+        S0 = "s4";
+        T0 = "s5";
+        U0 = "s6";
+        V0 = "s7";
+        W0 = "s8";
+        X0 = "s9";
+        Y0 = "sa";
+    }
+
+    public bg3(ag3 ag3Var) {
+        super(ag3Var);
+        this.w0 = ag3Var.J;
+        this.x0 = ag3Var.K;
+        this.y0 = ag3Var.L;
+        this.z0 = ag3Var.M;
+        this.A0 = ag3Var.N;
+        this.B0 = ag3Var.O;
+        this.C0 = ag3Var.P;
+        this.D0 = ag3Var.Q;
+        this.E0 = ag3Var.R;
     }
 
     @Override
-    public final void run() {
-        q7b q7bVar;
-        de4 de4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                cg3 cg3Var = (cg3) obj;
-                if (!cg3Var.c) {
-                    zx3 zx3Var = cg3Var.b;
-                    if (zx3Var != null) {
-                        zx3Var.c(cg3Var.a);
+    public final exe a() {
+        return new ag3(this);
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle c = super.c();
+        c.putBoolean(G0, this.w0);
+        c.putBoolean(H0, false);
+        c.putBoolean(I0, this.x0);
+        c.putBoolean(U0, false);
+        c.putBoolean(J0, this.y0);
+        c.putBoolean(K0, false);
+        c.putBoolean(L0, false);
+        c.putBoolean(M0, false);
+        c.putBoolean(V0, false);
+        c.putBoolean(Y0, this.z0);
+        c.putBoolean(W0, this.A0);
+        c.putBoolean(N0, this.B0);
+        c.putBoolean(O0, false);
+        c.putBoolean(P0, this.C0);
+        c.putBoolean(X0, false);
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        SparseArray sparseArray = new SparseArray();
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray2 = this.D0;
+            if (i < sparseArray2.size()) {
+                int keyAt = sparseArray2.keyAt(i);
+                for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
+                    if (entry.getValue() == null) {
+                        arrayList2.add((xwe) entry.getKey());
+                        arrayList.add(Integer.valueOf(keyAt));
+                    } else {
+                        wte.g();
+                        return null;
                     }
-                    cg3Var.d.y.remove(cg3Var);
-                    cg3Var.c = true;
-                    return;
                 }
-                return;
-            case 1:
-                ((zf3) obj).c(null);
-                return;
-            case 2:
-                bj3 bj3Var = (bj3) obj;
-                if (bj3Var.g.A0 && Build.VERSION.SDK_INT >= 32 && (q7bVar = bj3Var.i) != null && q7bVar.b && (de4Var = bj3Var.a) != null) {
-                    de4Var.h.c(10, null).b();
-                    return;
+                c.putIntArray(Q0, eph.f(arrayList));
+                c.putParcelableArrayList(R0, v41.e(arrayList2, new g51((byte) 5)));
+                SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
+                if (sparseArray.size() <= 0) {
+                    c.putSparseParcelableArray(S0, sparseArray3);
+                    i++;
+                } else {
+                    sparseArray.keyAt(0);
+                    du2.u(sparseArray.valueAt(0));
+                    throw null;
                 }
-                return;
-            case 3:
-                ((rj3) obj).h.i0();
-                return;
-            case 4:
-                ((ike) obj).q0();
-                return;
-            case 5:
-                ((vj3) obj).i.u0();
-                return;
-            case 6:
-                d01[] d01VarArr = (d01[]) obj;
-                d01 d01Var = d01VarArr[0];
-                if (d01Var != null) {
-                    d01Var.dismiss();
-                    d01VarArr[0] = null;
-                    return;
+            } else {
+                SparseBooleanArray sparseBooleanArray = this.E0;
+                int[] iArr = new int[sparseBooleanArray.size()];
+                for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
+                    iArr[i2] = sparseBooleanArray.keyAt(i2);
                 }
-                return;
-            case 7:
-                cx3 q = cx3.q(((k5) obj).a);
-                q.getMessagesStorage().a.b(new yw3(q, (byte) 0));
-                return;
-            case 8:
-                ((yq3) obj).updateColors();
-                return;
-            case 9:
-                ((hde) obj).updateColors();
-                return;
-            case 10:
-                ((o9) obj).updateColors();
-                return;
-            case 11:
-                ((zp3) ((sk2) obj).b).j0.setAlpha(1.0f);
-                return;
-            case 12:
-                Bundle bundle = new Bundle();
-                zp3 zp3Var = ((kp3) obj).a;
-                bundle.putLong("user_id", mfe.h(zp3.M0(zp3Var)).e());
-                bundle.putBoolean("my_profile", true);
-                zp3Var.presentFragment(new ProfileActivity(bundle, null));
-                return;
-            case 13:
-                zp3 zp3Var2 = ((np3) obj).L0;
-                zp3Var2.showDialog(new w19((e) zp3Var2, 9, true));
-                zp3Var2.D0.setIsEditing(false);
-                zp3Var2.l5(false);
-                return;
-            case 14:
-                zp3 zp3Var3 = ((qp3) obj).b;
-                zp3Var3.D0.setIsEditing(true);
-                zp3Var3.l5(true);
-                return;
-            case 15:
-                aq3 aq3Var = (aq3) obj;
-                bp0 bp0Var = aq3Var.a;
-                bp0Var.a(!bp0Var.f, true);
-                an.i3(aq3Var.f, 3000L);
-                return;
-            case 16:
-                ((ffa) obj).W(false);
-                return;
-            case 17:
-                es3 es3Var = ((cs3) obj).d;
-                es3Var.s = false;
-                es3Var.w = null;
-                Choreographer.getInstance().removeFrameCallback(es3Var);
-                es3Var.J = 0L;
-                uye uyeVar = (uye) es3Var;
-                vye vyeVar = uyeVar.P;
-                if (vyeVar.d == uyeVar) {
-                    vyeVar.h();
-                    return;
-                }
-                return;
-            case 18:
-                ((gs3) obj).d(null, null);
-                return;
-            case 19:
-                an.J3((p02) obj);
-                return;
-            case 20:
-                ((mx3) obj).a(false);
-                return;
-            case 21:
-                ((xz3) obj).a();
-                return;
-            case 22:
-                an.x1(((ana) obj).b.getEditText());
-                return;
-            case 23:
-                ((b14) obj).e();
-                return;
-            case 24:
-                ((j14) obj).removeSelfFromStack();
-                return;
-            case 25:
-                EglBase10Impl.EglConnection.b((EglBase10Impl.EglConnection) obj);
-                return;
-            case 26:
-                EglBase14Impl.EglConnection.a((EglBase14Impl.EglConnection) obj);
-                return;
-            case 27:
-                EglRenderer.h((EglRenderer) obj);
-                return;
-            case 28:
-                ((EglBase.EglConnection) obj).release();
-                return;
-            default:
-                g31.u(((i24) ((pw) obj).b).getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                return;
+                c.putIntArray(T0, iArr);
+                return c;
+            }
         }
     }
 
-    public bg3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && bg3.class == obj.getClass()) {
+                bg3 bg3Var = (bg3) obj;
+                if (super.equals(bg3Var) && this.w0 == bg3Var.w0 && this.x0 == bg3Var.x0 && this.y0 == bg3Var.y0 && this.z0 == bg3Var.z0 && this.A0 == bg3Var.A0 && this.B0 == bg3Var.B0 && this.C0 == bg3Var.C0) {
+                    SparseBooleanArray sparseBooleanArray = bg3Var.E0;
+                    SparseBooleanArray sparseBooleanArray2 = this.E0;
+                    int size = sparseBooleanArray2.size();
+                    if (sparseBooleanArray.size() == size) {
+                        int i = 0;
+                        while (true) {
+                            if (i < size) {
+                                if (sparseBooleanArray.indexOfKey(sparseBooleanArray2.keyAt(i)) < 0) {
+                                    break;
+                                }
+                                i++;
+                            } else {
+                                SparseArray sparseArray = bg3Var.D0;
+                                SparseArray sparseArray2 = this.D0;
+                                int size2 = sparseArray2.size();
+                                if (sparseArray.size() == size2) {
+                                    for (int i2 = 0; i2 < size2; i2++) {
+                                        int indexOfKey = sparseArray.indexOfKey(sparseArray2.keyAt(i2));
+                                        if (indexOfKey >= 0) {
+                                            Map map = (Map) sparseArray2.valueAt(i2);
+                                            Map map2 = (Map) sparseArray.valueAt(indexOfKey);
+                                            if (map2.size() == map.size()) {
+                                                for (Map.Entry entry : map.entrySet()) {
+                                                    xwe xweVar = (xwe) entry.getKey();
+                                                    if (map2.containsKey(xweVar)) {
+                                                        if (!Objects.equals(entry.getValue(), map2.get(xweVar))) {
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (((((((((((((((super.hashCode() + 31) * 31) + (this.w0 ? 1 : 0)) * 961) + (this.x0 ? 1 : 0)) * 961) + (this.y0 ? 1 : 0)) * 28629151) + (this.z0 ? 1 : 0)) * 31) + (this.A0 ? 1 : 0)) * 31) + (this.B0 ? 1 : 0)) * 961) + (this.C0 ? 1 : 0)) * 31;
     }
 }

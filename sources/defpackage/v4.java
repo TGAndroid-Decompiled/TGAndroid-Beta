@@ -293,7 +293,7 @@ public final class v4 {
         sb.append("; boundsInScreen: " + rect);
         int i = Build.VERSION.SDK_INT;
         if (i >= 34) {
-            u4.h(accessibilityNodeInfo, rect);
+            u4.k(accessibilityNodeInfo, rect);
         } else {
             Rect rect2 = (Rect) accessibilityNodeInfo.getExtras().getParcelable("androidx.view.accessibility.AccessibilityNodeInfoCompat.BOUNDS_IN_WINDOW_KEY");
             if (rect2 != null) {
@@ -313,7 +313,7 @@ public final class v4 {
         sb.append(accessibilityNodeInfo.getMaxTextLength());
         sb.append("; stateDescription: ");
         if (i >= 30) {
-            charSequence = y2b.m(accessibilityNodeInfo);
+            charSequence = asa.m(accessibilityNodeInfo);
         } else {
             charSequence = accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY");
         }
@@ -331,7 +331,7 @@ public final class v4 {
         sb.append(accessibilityNodeInfo.getViewIdResourceName());
         sb.append("; uniqueId: ");
         if (i >= 33) {
-            string = t4.h(accessibilityNodeInfo);
+            string = t4.i(accessibilityNodeInfo);
         } else {
             string = accessibilityNodeInfo.getExtras().getString("androidx.view.accessibility.AccessibilityNodeInfoCompat.UNIQUE_ID_KEY");
         }
@@ -361,7 +361,7 @@ public final class v4 {
         sb.append("; scrollable: " + accessibilityNodeInfo.isScrollable());
         sb.append("; containerTitle: ");
         if (i >= 34) {
-            charSequence3 = u4.i(accessibilityNodeInfo);
+            charSequence3 = u4.l(accessibilityNodeInfo);
         } else {
             charSequence3 = accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.CONTAINER_TITLE_KEY");
         }
@@ -379,14 +379,14 @@ public final class v4 {
         sb.append(accessibilityNodeInfo.isVisibleToUser());
         sb.append("; isTextSelectable: ");
         if (i >= 33) {
-            f = t4.i(accessibilityNodeInfo);
+            f = t4.k(accessibilityNodeInfo);
         } else {
             f = f(8388608);
         }
         sb.append(f);
         sb.append("; accessibilityDataSensitive: ");
         if (i >= 34) {
-            f2 = u4.l(accessibilityNodeInfo);
+            f2 = u4.p(accessibilityNodeInfo);
         } else {
             f2 = f(64);
         }

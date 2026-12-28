@@ -1,105 +1,73 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-public final class bqb {
-    public final int a;
-    public final he b;
-    public final dd5 c;
-    public int d;
-    public int e;
-    public final en f;
-    public final en g;
-    public boolean h;
-    public aq7 i;
-    public int j;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class bqb extends TLObject {
+    public boolean audio_preload_next;
+    public boolean disabled;
+    public long file_size_max;
+    private int flags;
+    public int large_queue_active_operations_max;
+    public boolean phonecalls_less_data;
+    public int photo_size_max;
+    public int small_queue_active_operations_max;
+    public boolean stories_preload;
+    public boolean video_preload_large;
+    public long video_size_max;
+    public int video_upload_maxbitrate;
 
-    public bqb(View view) {
-        he heVar = new he(view, (byte) 5);
-        this.a = mfe.w0;
-        this.b = heVar;
-        d93 d93Var = d93.h;
-        this.f = new en(heVar, 350L, d93Var);
-        this.g = new en(heVar, 350L, d93Var);
-        dd5 dd5Var = new dd5();
-        this.c = dd5Var;
-        dd5Var.a = true;
-        dd5Var.b = true;
-        b(false);
-        float O = an.O(2.0f);
-        Paint paint = dd5Var.c;
-        paint.setStrokeWidth(O);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public static bqb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1163561432 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (bqb) TLObject.TLdeserialize("autoDownloadSettings", tLObject, inputSerializedData, i, z);
     }
 
-    public final Paint a(RectF rectF) {
-        int m;
-        int n;
-        int i = this.j;
-        int i2 = qsd.b;
-        en enVar = this.g;
-        en enVar2 = this.f;
-        if (i != i2) {
-            this.j = i2;
-            try {
-                if (this.h) {
-                    m = ord.v0(null, ord.Qk, false);
-                    n = ord.v0(null, ord.Rk, false);
-                } else {
-                    aq7 aq7Var = this.i;
-                    if (aq7Var != null) {
-                        m = aq7Var.m(ord.I.o());
-                        n = this.i.n(ord.I.o());
-                    }
-                }
-                if (m != this.d || n != this.e) {
-                    this.d = m;
-                    this.e = n;
-                    enVar2.a(m, true);
-                    enVar.a(n, true);
-                }
-            } catch (Exception e) {
-                mk4.g(e, true);
-            }
-        }
-        int a = enVar2.a(this.d, false);
-        int a2 = enVar.a(this.e, false);
-        dd5 dd5Var = this.c;
-        dd5Var.d(a, a2, 0, 0);
-        dd5Var.b(rectF.left, rectF.top, rectF.right, rectF.bottom);
-        return dd5Var.c;
+    @Override
+    public final String getName() {
+        return "autoDownloadSettings";
     }
 
-    public final void b(boolean z) {
-        this.h = true;
-        this.i = null;
-        this.j = qsd.b;
-        d(ord.v0(null, ord.Qk, false), ord.v0(null, ord.Rk, false), z);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.disabled = TLObject.hasFlag(readInt32, 1);
+        this.video_preload_large = TLObject.hasFlag(this.flags, 2);
+        this.audio_preload_next = TLObject.hasFlag(this.flags, 4);
+        this.phonecalls_less_data = TLObject.hasFlag(this.flags, 8);
+        this.stories_preload = TLObject.hasFlag(this.flags, 16);
+        this.photo_size_max = inputSerializedData.readInt32(z);
+        this.video_size_max = inputSerializedData.readInt64(z);
+        this.file_size_max = inputSerializedData.readInt64(z);
+        this.video_upload_maxbitrate = inputSerializedData.readInt32(z);
+        this.small_queue_active_operations_max = inputSerializedData.readInt32(z);
+        this.large_queue_active_operations_max = inputSerializedData.readInt32(z);
     }
 
-    public final void c(aq7 aq7Var, boolean z) {
-        this.i = aq7Var;
-        this.j = qsd.b;
-        if (aq7Var != null) {
-            this.h = false;
-            d(aq7Var.m(ord.I.o()), aq7Var.n(ord.I.o()), z);
-            return;
-        }
-        b(z);
-    }
-
-    public final void d(int i, int i2, boolean z) {
-        this.d = i;
-        this.e = i2;
-        if (!z) {
-            this.f.a(i, true);
-            this.g.a(i2, true);
-        }
-        he heVar = this.b;
-        if (heVar != null) {
-            heVar.run();
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1163561432);
+        int flag = TLObject.setFlag(this.flags, 1, this.disabled);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.video_preload_large);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.audio_preload_next);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.phonecalls_less_data);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.stories_preload);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        outputSerializedData.writeInt32(this.photo_size_max);
+        outputSerializedData.writeInt64(this.video_size_max);
+        outputSerializedData.writeInt64(this.file_size_max);
+        outputSerializedData.writeInt32(this.video_upload_maxbitrate);
+        outputSerializedData.writeInt32(this.small_queue_active_operations_max);
+        outputSerializedData.writeInt32(this.large_queue_active_operations_max);
     }
 }

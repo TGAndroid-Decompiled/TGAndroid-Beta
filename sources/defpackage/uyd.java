@@ -1,38 +1,25 @@
 package defpackage;
-public enum uyd extends u0e {
-    public uyd() {
-        super("ScriptDataEscapedDashDash", 23);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class uyd extends TLMethod {
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return qzc.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.j()) {
-            eydVar.l(this);
-            eydVar.c = u0e.a;
-            return;
-        }
-        char d = in1Var.d();
-        syd sydVar = u0e.O;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != '>') {
-                        eydVar.f(d);
-                        eydVar.c = sydVar;
-                        return;
-                    }
-                    eydVar.f(d);
-                    eydVar.c = u0e.f;
-                    return;
-                }
-                eydVar.c = u0e.R;
-                return;
-            }
-            eydVar.f(d);
-            return;
-        }
-        eydVar.m(this);
-        eydVar.f((char) 65533);
-        eydVar.c = sydVar;
+    public final String getName() {
+        return "messages.getFutureChatCreatorAfterLeave";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(998051494);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

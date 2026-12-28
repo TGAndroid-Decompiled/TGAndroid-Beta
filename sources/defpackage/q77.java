@@ -1,57 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import java.util.ArrayList;
-public final class q77 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class q77 implements Runnable {
+    public final String a;
+    public final String b;
+    public final gj7 c;
+    public final xl7 d;
+    public final x77 e;
 
-    public q77(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
-        this.b = uyf.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = uyf.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = uyf.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = uyf.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    public q77(x77 x77Var, String str, String str2, gj7 gj7Var, xl7 xl7Var) {
+        this.e = x77Var;
+        this.a = str;
+        this.b = str2;
+        this.c = gj7Var;
+        this.d = xl7Var;
     }
 
     @Override
-    public final boolean areAllItemsEnabled() {
-        return false;
-    }
-
-    @Override
-    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q77.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
-    }
-
-    @Override
-    public final boolean isEnabled(int i) {
-        return ((l97) getItem(i)).g;
-    }
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        l97 l97Var = (l97) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(2131296543);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
+    public final void run() {
+        x77 x77Var = this.e;
+        if (x77Var.C0 == this) {
+            x77Var.C0 = null;
+            qzc qzcVar = x77Var.A0;
+            if (qzcVar == null && !x77Var.z0) {
+                String str = this.b;
+                x77Var.u0 = str;
+                gj7 gj7Var = this.c;
+                TLObject g2 = gj7Var.g2(str);
+                if (g2 instanceof qzc) {
+                    x77Var.R((qzc) g2);
+                    return;
+                }
+                ?? tLMethod = new TLMethod();
+                tLMethod.username = x77Var.u0;
+                x77Var.x0 = ConnectionsManager.getInstance(x77Var.f).sendRequest(tLMethod, new rv0((Object) this, str, (Object) gj7Var, (Object) this.d, (byte) 9));
+            } else if (x77Var.z0) {
+            } else {
+                x77Var.T(true, qzcVar, this.a, "");
+            }
         }
-        l97Var.l();
     }
 }

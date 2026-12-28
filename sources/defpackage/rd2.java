@@ -1,39 +1,41 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class rd2 extends ac2 {
-    @Override
-    public ImageReceiver getAvatarImage() {
-        return null;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.GradientDrawable;
+import android.text.StaticLayout;
+public final class rd2 {
+    public final od2 a;
+    public GradientDrawable b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public StaticLayout h;
+    public StaticLayout i;
+    public int j;
+    public float k;
+    public int l;
+    public int m;
+    public int n;
+    public int o = 45;
+    public LinearGradient p;
+    public wn7 q;
+    public int r;
+    public qh6 s;
+    private Path t;
+    public Paint u;
+    public boolean v;
+    public l61 w;
+    public wu9 x;
+
+    public rd2(od2 od2Var) {
+        this.a = od2Var;
     }
 
-    @Override
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override
-    public nh7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override
-    public xd2 getItemType() {
-        return xd2.H;
-    }
-
-    @Override
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override
-    public final s71 l0() {
-        return new j55(this, getCurrentAccount(), getResourcesProvider());
+    public final void a(android.graphics.Canvas r60, float r61) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rd2.a(android.graphics.Canvas, float):void");
     }
 }

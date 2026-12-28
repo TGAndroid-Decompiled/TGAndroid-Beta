@@ -1,24 +1,34 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class g4g extends c4 {
-    public static final Parcelable.Creator<g4g> CREATOR = new n1g((byte) 10);
-    public final int a;
-    public final boolean b;
+import j$.util.Objects;
+import java.util.Set;
+public final class g4g implements fi0 {
+    public final p75 a;
+    public final tp b;
+    public jp5 c;
+    public Set d;
+    public boolean e;
+    public final z75 f;
 
-    public g4g(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public g4g(z75 z75Var, p75 p75Var, tp tpVar) {
+        Objects.requireNonNull(z75Var);
+        this.f = z75Var;
+        this.c = null;
+        this.d = null;
+        this.e = false;
+        this.a = p75Var;
+        this.b = tpVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        g6h.s(parcel, r);
+    public final void a(vu2 vu2Var) {
+        this.f.y.post(new zx4((Object) this, (Object) vu2Var, false, (byte) 15));
+    }
+
+    public final void b(vu2 vu2Var) {
+        e4g e4gVar = (e4g) this.f.s.get(this.b);
+        if (e4gVar != null) {
+            e4gVar.k(vu2Var);
+        }
     }
 }

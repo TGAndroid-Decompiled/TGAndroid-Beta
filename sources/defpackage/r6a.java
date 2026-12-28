@@ -1,22 +1,20 @@
 package defpackage;
-public final class r6a {
-    public static final r6a a;
-    public static final r6a b;
-    public static final r6a[] c;
 
-    static {
-        ?? r0 = new Enum("FRONT", 0);
-        a = r0;
-        ?? r1 = new Enum("BACK", 1);
-        b = r1;
-        c = new r6a[]{r0, r1};
-    }
+import org.telegram.tgnet.TLObject;
+public final class r6a extends TLObject {
+    public final s6a a;
+    public final rmc b;
+    public final String c;
+    public y3c d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
 
-    public static r6a valueOf(String str) {
-        return (r6a) Enum.valueOf(r6a.class, str);
-    }
-
-    public static r6a[] values() {
-        return (r6a[]) c.clone();
+    public r6a(s6a s6aVar, rmc rmcVar, String str, byte[] bArr, byte[] bArr2) {
+        this.a = s6aVar;
+        this.b = rmcVar;
+        this.c = str;
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

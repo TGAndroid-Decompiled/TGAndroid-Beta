@@ -1,50 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-public final class q52 extends j2f {
-    public final byte x;
-    public final no9 y;
-
-    public q52(c11 c11Var, Context context) {
-        super(context, 1);
-        this.x = (byte) 0;
-        this.y = c11Var;
-    }
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.PopupNotificationActivity;
+public final class q52 implements View.OnTouchListener {
+    public final byte a;
 
     @Override
-    public final void a(int i, Object obj) {
-        byte b = this.x;
-        no9 no9Var = this.y;
-        switch (b) {
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                gy2 gy2Var = ((r52) ((c11) no9Var).f).R;
-                if (gy2Var != null) {
-                    gy2Var.accept(obj);
-                    return;
-                }
-                return;
             case 1:
-                ((i3f) no9Var).d.N0(this, obj, i);
-                return;
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+                return true;
+            case 17:
+                int i = PopupNotificationActivity.f0;
+                return true;
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+                return true;
             default:
-                ((j3f) no9Var).I.presentFragment(new jud(obj, null, true));
-                return;
+                int i2 = UndoView.m0;
+                return true;
         }
-    }
-
-    @Override
-    public final boolean b(Object obj, int i) {
-        switch (this.x) {
-            case 1:
-                return ((i3f) this.y).d.O0(this, obj, i);
-            default:
-                return super.b(obj, i);
-        }
-    }
-
-    public q52(no9 no9Var, Context context, byte b) {
-        super(context, 5);
-        this.x = b;
-        this.y = no9Var;
     }
 }

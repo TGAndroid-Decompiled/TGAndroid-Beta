@@ -1,46 +1,37 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public abstract class u9f {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 4) {
-                            if (i3 != 8) {
-                                if (i3 != 16) {
-                                    if (i3 != 32) {
-                                        if (i3 != 64) {
-                                            if (i3 == 128) {
-                                                statusBars = WindowInsets.Type.displayCutout();
-                                            }
-                                        } else {
-                                            statusBars = WindowInsets.Type.tappableElement();
-                                        }
-                                    } else {
-                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
-                                    }
-                                } else {
-                                    statusBars = WindowInsets.Type.systemGestures();
-                                }
-                            } else {
-                                statusBars = WindowInsets.Type.ime();
-                            }
-                        } else {
-                            statusBars = WindowInsets.Type.captionBar();
-                        }
-                    } else {
-                        statusBars = WindowInsets.Type.navigationBars();
-                    }
-                } else {
-                    statusBars = WindowInsets.Type.statusBars();
-                }
-                i2 |= statusBars;
-            }
+import org.telegram.messenger.voip.VideoCapturerDevice;
+public final class u9f implements Runnable {
+    public final byte a = 0;
+    public final VideoCapturerDevice b;
+    public final long c;
+    public final int d;
+
+    public u9f(VideoCapturerDevice videoCapturerDevice, int i, long j) {
+        this.b = videoCapturerDevice;
+        this.d = i;
+        this.c = j;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                VideoCapturerDevice.j(videoCapturerDevice, i, j);
+                return;
+            default:
+                VideoCapturerDevice.i(videoCapturerDevice, i, j);
+                return;
         }
-        return i2;
+    }
+
+    public u9f(VideoCapturerDevice videoCapturerDevice, long j, int i) {
+        this.b = videoCapturerDevice;
+        this.c = j;
+        this.d = i;
     }
 }

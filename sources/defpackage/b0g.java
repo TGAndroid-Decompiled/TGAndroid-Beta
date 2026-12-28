@@ -1,45 +1,36 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class b0g {
-    public static int a(am0 am0Var, zl0 zl0Var) {
-        byte b = am0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (zl0Var != null) {
-            return 15;
-        }
-        return 255;
+import android.view.View;
+import android.view.WindowInsets;
+public class b0g extends a0g {
+    public static final g0g r;
+
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = g0g.h(null, windowInsets);
     }
 
-    public static boolean b(int i) {
-        if ((i & 32768) != 0) {
-            return true;
-        }
-        return false;
+    public b0g(g0g g0gVar, WindowInsets windowInsets) {
+        super(g0gVar, windowInsets);
     }
 
-    public static boolean c(int i) {
-        if (i != 15 && i != 255) {
-            if (i != 32768) {
-                if (i != 32783) {
-                    if (i != 33023 && i != 0) {
-                        return false;
-                    }
-                    return true;
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 28 && i2 <= 29) {
-                    return false;
-                }
-                return true;
-            } else if (Build.VERSION.SDK_INT < 30) {
-                return false;
-            } else {
-                return true;
-            }
-        }
-        return true;
+    @Override
+    public dx5 f(int i) {
+        return dx5.c(this.c.getInsets(e0g.a(i)));
+    }
+
+    @Override
+    public dx5 g(int i) {
+        return dx5.c(this.c.getInsetsIgnoringVisibility(e0g.a(i)));
+    }
+
+    @Override
+    public boolean p(int i) {
+        return this.c.isVisible(e0g.a(i));
+    }
+
+    @Override
+    public final void d(View view) {
     }
 }

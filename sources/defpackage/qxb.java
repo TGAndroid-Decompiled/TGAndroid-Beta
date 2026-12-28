@@ -1,45 +1,55 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class qxb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public long d;
-    public final ic0 e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class qxb extends TLObject {
+    public static final int a = 0;
+    public long bot_id;
+    public int commission_permille;
+    public int date;
+    public int duration_months;
+    private int flags;
+    public long participants;
+    public long revenue;
+    public boolean revoked;
+    public String url;
 
-    public qxb(ic0 ic0Var, int i) {
-        this.e = ic0Var;
-        this.a = i;
+    @Override
+    public final String getName() {
+        return "connectedBotStarRef";
     }
 
-    public final void a() {
-        ic0 ic0Var = this.e;
-        a1c a1cVar = (a1c) ic0Var.f;
-        td4 td4Var = (td4) ic0Var.a;
-        int v0 = td4Var.v0();
-        if (td4Var.s() && td4Var.h() != 1 && td4Var.h() != 4 && v0 != 0 && v0 != 1) {
-            ((y0c) ic0Var.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            boolean z = this.c;
-            int i = this.a;
-            if (z && this.b == v0) {
-                if (elapsedRealtime - this.d >= i) {
-                    ((nd4) ic0Var.c).a.w1(new cd4(2, new rxb(4, i), 1003));
-                    return;
-                }
-                return;
-            }
-            this.c = true;
-            this.d = elapsedRealtime;
-            this.b = v0;
-            a1cVar.i(4);
-            a1cVar.k(4, i);
-            return;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.revoked = TLObject.hasFlag(readInt32, 2);
+        this.url = inputSerializedData.readString(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.commission_permille = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.duration_months = inputSerializedData.readInt32(z);
         }
-        if (this.c) {
-            a1cVar.i(4);
+        this.participants = inputSerializedData.readInt64(z);
+        this.revenue = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(429997937);
+        int flag = TLObject.setFlag(this.flags, 2, this.revoked);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeInt32(this.commission_permille);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.duration_months);
         }
-        this.c = false;
+        outputSerializedData.writeInt64(this.participants);
+        outputSerializedData.writeInt64(this.revenue);
     }
 }

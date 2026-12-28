@@ -1,21 +1,46 @@
 package defpackage;
-public final class ga0 implements t68 {
-    public static final ga0 a = new Object();
-    public static final cj4 b = cj4.c("rolloutId");
-    public static final cj4 c = cj4.c("parameterKey");
-    public static final cj4 d = cj4.c("parameterValue");
-    public static final cj4 e = cj4.c("variantId");
-    public static final cj4 f = cj4.c("templateVersion");
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        f4a f4aVar = (f4a) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, ((cd0) f4aVar).b);
-        cd0 cd0Var = (cd0) f4aVar;
-        u68Var.a(c, cd0Var.c);
-        u68Var.a(d, cd0Var.d);
-        u68Var.a(e, cd0Var.e);
-        u68Var.g(f, cd0Var.f);
+import java.util.List;
+public final class ga0 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public long e;
+    public long f;
+    public long g;
+    public String h;
+    public List i;
+    public byte j;
+
+    public final ha0 a() {
+        String str;
+        if (this.j == 63 && (str = this.b) != null) {
+            return new ha0(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
+        }
+        StringBuilder sb = new StringBuilder();
+        if ((this.j & 1) == 0) {
+            sb.append(" pid");
+        }
+        if (this.b == null) {
+            sb.append(" processName");
+        }
+        if ((this.j & 2) == 0) {
+            sb.append(" reasonCode");
+        }
+        if ((this.j & 4) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.j & 8) == 0) {
+            sb.append(" pss");
+        }
+        if ((this.j & 16) == 0) {
+            sb.append(" rss");
+        }
+        if ((this.j & 32) == 0) {
+            sb.append(" timestamp");
+        }
+        vce.b(du2.o("Missing required properties:", sb));
+        return null;
     }
 }

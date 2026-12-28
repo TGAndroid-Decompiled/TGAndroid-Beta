@@ -1,510 +1,378 @@
 package defpackage;
 
-import android.content.ClipboardManager;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableString;
+import android.text.Editable;
 import android.text.TextUtils;
-import android.text.style.ForegroundColorSpan;
-import android.view.View;
-import android.widget.EditText;
-import android.widget.FrameLayout;
+import android.text.TextWatcher;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.PopupWindow;
-import android.widget.TextView;
 import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.UsersSelectActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
-public final class e2f extends FrameLayout {
-    public final Rect H;
-    public final Rect I;
-    public final int[] J;
-    public final int[] K;
-    public final ig5 L;
-    public final pe M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public final TextView[] R;
-    public final EditText a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
-    public final krd e;
-    public Runnable f;
-    public Runnable h;
-    public Runnable n;
-    public Runnable r;
-    public PopupWindow s;
-    public boolean w;
-    public LinearLayout x;
-    public ImageView y;
+import org.telegram.ui.k;
+import org.telegram.ui.l;
+public final class e2f implements TextWatcher {
+    public final byte a;
+    public final Object b;
 
-    public e2f(int i, krd krdVar, Context context, boolean z) {
-        super(context);
-        float f;
-        this.H = new Rect();
-        this.I = new Rect();
-        this.J = new int[2];
-        this.K = new int[2];
-        this.L = new ig5(this, (byte) 4);
-        this.M = new pe(this, (byte) 4);
-        this.R = new TextView[3];
-        this.e = krdVar;
-        int M = an.M(16.0f);
-        int i2 = ord.U6;
-        Drawable Z = ord.Z(M, ord.q1(0.5f, ord.u0(i2, krdVar)));
-        msd K = qsd.K(0.5f, i2);
-        setBackground(Z);
-        qsd.j(this, Z, K, null, krdVar);
-        setPadding(an.M(20.0f), 0, an.M(11.0f), 0);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(15.0f);
-        textView.setGravity(17);
-        textView.setIncludeFontPadding(false);
-        textView.setText((i + 1) + ".");
-        qsd.X(textView, ord.u6, krdVar);
-        addView(textView, tzg.d(22, -2.0f, 16, 0.0f, 0.0f, 8.0f, 0.0f));
-        setClipChildren(false);
-        EditText editText = new EditText(context);
-        this.a = editText;
-        editText.setTextSize(16.0f);
-        editText.setGravity(16);
-        editText.setBackground(null);
-        editText.setPadding(0, an.M(15.0f), 0, an.M(15.0f));
-        editText.setIncludeFontPadding(false);
-        editText.setSingleLine(true);
-        editText.setImeOptions(5);
-        editText.setTypeface(Typeface.DEFAULT);
-        qsd.D(editText, ord.t6, krdVar);
-        qsd.X(editText, ord.A6, krdVar);
-        editText.setHint("");
-        editText.setOnFocusChangeListener(new lv0(this, (byte) 21));
-        editText.addTextChangedListener(new w0f(this, (byte) 3));
-        if (z) {
-            f = 64.0f;
-        } else {
-            f = 8.0f;
-        }
-        addView(editText, tzg.d(-1, -1.0f, 16, 30.0f, 0.0f, f, 0.0f));
-        editText.setOnEditorActionListener(new vbe(this, (byte) 5));
-        FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, tzg.e(-2, -2, 21));
-        if (z) {
-            TextView textView2 = new TextView(context);
-            this.c = textView2;
-            textView2.setTextSize(14.0f);
-            textView2.setTypeface(an.o());
-            textView2.setGravity(17);
-            g19.y(textView2, ord.k6, krdVar, null, 2131742478);
-            textView2.setPadding(an.M(12.0f), an.M(6.0f), an.M(12.0f), an.M(6.0f));
-            int M2 = an.M(28.0f);
-            int i3 = ord.X5;
-            ShapeDrawable Z2 = ord.Z(M2, ord.u0(i3, krdVar));
-            msd M3 = qsd.M(i3);
-            textView2.setBackground(Z2);
-            qsd.j(textView2, Z2, M3, null, krdVar);
-            textView2.setOnClickListener(new View.OnClickListener(this) {
-                public final e2f b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view) {
-                    CharSequence text;
-                    byte b = r2;
-                    e2f e2fVar = this.b;
-                    switch (b) {
-                        case 0:
-                            EditText editText2 = e2fVar.a;
-                            try {
-                                ClipboardManager clipboardManager = (ClipboardManager) e2fVar.getContext().getSystemService("clipboard");
-                                if (clipboardManager != null && clipboardManager.hasPrimaryClip() && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() > 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                                    editText2.setText(text.toString().trim());
-                                    editText2.setSelection(editText2.getText().length());
-                                    Runnable runnable = e2fVar.h;
-                                    if (runnable != null) {
-                                        runnable.run();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            } catch (Exception unused) {
-                                return;
-                            }
-                        default:
-                            EditText editText3 = e2fVar.a;
-                            editText3.setText("");
-                            editText3.setSelection(0);
-                            return;
-                    }
-                }
-            });
-            frameLayout.addView(textView2, tzg.e(-2, -2, 17));
-        } else {
-            this.c = null;
-        }
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        qsd.s(imageView, ord.s6, krdVar, PorterDuff.Mode.SRC_IN);
-        imageView.setImageResource(2131231250);
-        int i4 = ord.c6;
-        e4a d0 = ord.d0(ord.u0(i4, krdVar), 3, -1);
-        msd M4 = qsd.M(i4);
-        imageView.setBackground(d0);
-        qsd.j(imageView, d0, null, M4, krdVar);
-        imageView.setVisibility(8);
-        imageView.setFocusable(false);
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final e2f b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                CharSequence text;
-                byte b = r2;
-                e2f e2fVar = this.b;
-                switch (b) {
-                    case 0:
-                        EditText editText2 = e2fVar.a;
-                        try {
-                            ClipboardManager clipboardManager = (ClipboardManager) e2fVar.getContext().getSystemService("clipboard");
-                            if (clipboardManager != null && clipboardManager.hasPrimaryClip() && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() > 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                                editText2.setText(text.toString().trim());
-                                editText2.setSelection(editText2.getText().length());
-                                Runnable runnable = e2fVar.h;
-                                if (runnable != null) {
-                                    runnable.run();
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        } catch (Exception unused) {
-                            return;
-                        }
-                    default:
-                        EditText editText3 = e2fVar.a;
-                        editText3.setText("");
-                        editText3.setSelection(0);
-                        return;
-                }
-            }
-        });
-        frameLayout.addView(imageView, tzg.e(28, 28, 17));
-        e();
-        d();
+    public e2f(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        PopupWindow popupWindow = this.s;
-        if (popupWindow != null && popupWindow.isShowing()) {
-            this.s.dismiss();
-        }
-    }
-
-    public final boolean b() {
-        String lowerCase = this.a.getText().toString().trim().toLowerCase();
-        if (lowerCase.isEmpty()) {
-            return true;
-        }
-        for (String str : WalletEngine2.getMnemonicWordlist()) {
-            if (str.equals(lowerCase)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void c() {
-        int i;
-        int height;
-        float f;
-        Rect rect = this.H;
-        getWindowVisibleDisplayFrame(rect);
-        int[] iArr = this.J;
-        getLocationOnScreen(iArr);
-        int[] iArr2 = this.K;
-        getLocationInWindow(iArr2);
-        Rect rect2 = this.I;
-        if (!getLocalVisibleRect(rect2)) {
-            a();
-            return;
-        }
-        rect2.offset(iArr[0], iArr[1]);
-        if (!Rect.intersects(rect2, rect)) {
-            a();
-            return;
-        }
-        LinearLayout linearLayout = (LinearLayout) this.s.getContentView();
-        linearLayout.measure(View.MeasureSpec.makeMeasureSpec(Math.min(an.M(260.0f), rect.width()), Integer.MIN_VALUE), 0);
-        int measuredWidth = linearLayout.getMeasuredWidth();
-        int measuredHeight = linearLayout.getMeasuredHeight();
-        int M = an.M(9.0f);
-        if (getHeight() + iArr[1] + M + measuredHeight > rect.bottom) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        if (i != 0 && (iArr[1] - M) - measuredHeight < rect.top) {
-            a();
-            return;
-        }
-        if (linearLayout.indexOfChild(this.y) != i) {
-            linearLayout.removeView(this.y);
-            linearLayout.addView(this.y, i);
-            ImageView imageView = this.y;
-            if (i != 0) {
-                f = 180.0f;
-            } else {
-                f = 0.0f;
-            }
-            imageView.setRotation(f);
-        }
-        int max = Math.max(rect.left, Math.min(((getWidth() - measuredWidth) / 2) + iArr[0], rect.right - measuredWidth));
-        if (i != 0) {
-            height = (iArr[1] - M) - measuredHeight;
-        } else {
-            height = getHeight() + iArr[1] + M;
-        }
-        int i2 = (max + iArr2[0]) - iArr[0];
-        int i3 = (height + iArr2[1]) - iArr[1];
-        if (this.s.isShowing()) {
-            if (this.N != i2 || this.O != i3 || this.P != measuredWidth || this.Q != measuredHeight) {
-                this.s.update(i2, i3, measuredWidth, measuredHeight);
-            }
-        } else {
-            this.s.setWidth(measuredWidth);
-            this.s.setHeight(measuredHeight);
-            this.s.showAtLocation(this, 51, i2, i3);
-            getViewTreeObserver().addOnGlobalLayoutListener(this.L);
-            getViewTreeObserver().addOnScrollChangedListener(this.M);
-        }
-        this.N = i2;
-        this.O = i3;
-        this.P = measuredWidth;
-        this.Q = measuredHeight;
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e2f.d():void");
-    }
-
-    public final void e() {
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        int b;
+        sc8 sc8Var;
+        String str;
         boolean z;
-        int i;
-        if (!this.w && this.a.getText().length() <= 0) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (this.w) {
-            i = ord.k7;
-        } else if (z) {
-            i = ord.A6;
-        } else {
-            i = ord.u6;
-        }
-        qsd.X(this.b, i, this.e);
-    }
-
-    public final void f(String str) {
-        String[] mnemonicWordlist;
-        ShapeDrawable shapeDrawable;
-        int i;
-        if (this.a.hasFocus() && !TextUtils.isEmpty(str) && str.length() >= 1 && WalletEngine2.getMnemonicWordlist().length != 0) {
-            ArrayList arrayList = new ArrayList();
-            for (String str2 : WalletEngine2.getMnemonicWordlist()) {
-                if (str2.startsWith(str) && !str2.equals(str)) {
-                    arrayList.add(str2);
-                    if (arrayList.size() >= 3) {
-                        break;
-                    }
+        boolean z2;
+        boolean z3;
+        byte b2 = this.a;
+        String str2 = null;
+        boolean z4 = false;
+        Object obj = this.b;
+        switch (b2) {
+            case 0:
+                pta ptaVar = ((TwoStepVerificationActivity) obj).c;
+                if (editable.length() > 0) {
+                    z4 = true;
                 }
-            }
-            if (arrayList.isEmpty()) {
-                a();
+                ptaVar.a(z4, true);
                 return;
-            }
-            Context context = getContext();
-            PopupWindow popupWindow = this.s;
-            TextView[] textViewArr = this.R;
-            if (popupWindow == null) {
-                PopupWindow popupWindow2 = new PopupWindow(context);
-                this.s = popupWindow2;
-                popupWindow2.setOutsideTouchable(false);
-                this.s.setFocusable(false);
-                this.s.setInputMethodMode(1);
-                this.s.setBackgroundDrawable(null);
-                this.s.setElevation(an.M(8.0f));
-                LinearLayout linearLayout = new LinearLayout(context);
-                linearLayout.setOrientation(1);
-                linearLayout.setClipToPadding(false);
-                ImageView imageView = new ImageView(context);
-                this.y = imageView;
-                imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-                this.y.setColorFilter(new PorterDuffColorFilter(-872415232, PorterDuff.Mode.SRC_IN));
-                this.y.setImageResource(2131232881);
-                linearLayout.addView(this.y, tzg.t(18, 9, 1, 0, 0, 0, 0));
-                LinearLayout linearLayout2 = new LinearLayout(context);
-                this.x = linearLayout2;
-                linearLayout2.setOrientation(0);
-                this.x.setGravity(16);
-                this.x.setPadding(an.M(3.0f), an.M(3.0f), an.M(3.0f), an.M(3.0f));
-                this.x.setClipToPadding(false);
-                GradientDrawable gradientDrawable = new GradientDrawable();
-                gradientDrawable.setColor(-872415232);
-                gradientDrawable.setCornerRadius(an.M(8.0f));
-                this.x.setBackground(gradientDrawable);
-                for (int i2 = 0; i2 < 3; i2++) {
-                    TextView textView = new TextView(context);
-                    textView.setTextSize(14.0f);
-                    textView.setTypeface(an.r1("fonts/rmedium.ttf"));
-                    textView.setGravity(17);
-                    textView.setIncludeFontPadding(false);
-                    textView.setSingleLine(true);
-                    textView.setEllipsize(TextUtils.TruncateAt.END);
-                    textView.setMaxWidth(an.M(140.0f));
-                    textView.setPadding(an.M(14.0f), an.M(9.0f), an.M(14.0f), an.M(9.0f));
-                    textView.setVisibility(8);
-                    textView.setOnClickListener(new d2f(this, i2, (byte) 0));
-                    textViewArr[i2] = textView;
-                    LinearLayout linearLayout3 = this.x;
-                    if (i2 == 0) {
-                        i = 0;
-                    } else {
-                        i = 12;
-                    }
-                    linearLayout3.addView(textView, tzg.t(-2, -2, 16, i, 0, 0, 0));
-                }
-                linearLayout.addView(this.x, tzg.o(-2, -2));
-                this.s.setContentView(linearLayout);
-                this.s.setWidth(-2);
-                this.s.setHeight(-2);
-                this.s.setOnDismissListener(new z6(this, (byte) 7));
-            }
-            for (int i3 = 0; i3 < 3; i3++) {
-                TextView textView2 = textViewArr[i3];
-                if (i3 < arrayList.size()) {
-                    String str3 = (String) arrayList.get(i3);
-                    SpannableString spannableString = new SpannableString(str3);
-                    int min = Math.min(str.length(), str3.length());
-                    spannableString.setSpan(new ForegroundColorSpan(-4539718), 0, min, 33);
-                    spannableString.setSpan(new ForegroundColorSpan(-1), min, str3.length(), 33);
-                    textView2.setText(spannableString);
-                    if (i3 == 0) {
-                        shapeDrawable = ord.Z(an.M(5.0f), 452984831);
-                    } else {
-                        shapeDrawable = null;
-                    }
-                    textView2.setBackground(shapeDrawable);
-                    textView2.setVisibility(0);
+            case 1:
+                j7f j7fVar = (j7f) obj;
+                String obj2 = j7fVar.O.getText().toString();
+                k7f k7fVar = j7fVar.P;
+                if (k7fVar.m1.getAdapter() == null) {
+                    b = 0;
                 } else {
-                    textView2.setText("");
-                    textView2.setBackground(null);
-                    textView2.setVisibility(8);
+                    b = k7fVar.m1.getAdapter().b();
                 }
-            }
-            c();
-            return;
+                k7fVar.C0(obj2);
+                if (TextUtils.isEmpty(obj2) && (sc8Var = k7fVar.m1) != null) {
+                    of9 adapter = sc8Var.getAdapter();
+                    jf9 jf9Var = k7fVar.o1;
+                    if (adapter != jf9Var) {
+                        sc8 sc8Var2 = k7fVar.m1;
+                        sc8Var2.a2 = false;
+                        sc8Var2.b2 = false;
+                        sc8Var2.setAdapter(jf9Var);
+                        sc8 sc8Var3 = k7fVar.m1;
+                        sc8Var3.a2 = true;
+                        sc8Var3.b2 = false;
+                        if (b == 0) {
+                            k7fVar.F0(0);
+                        }
+                    }
+                }
+                k7fVar.t1.setVisibility(0);
+                return;
+            case 2:
+                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
+                if (usersSelectActivity.c.length() != 0) {
+                    o7f o7fVar = usersSelectActivity.h;
+                    boolean z5 = o7fVar.n;
+                    if (!z5) {
+                        usersSelectActivity.R = true;
+                        usersSelectActivity.Q = true;
+                        if (!z5) {
+                            o7fVar.n = true;
+                            o7fVar.f();
+                        }
+                        usersSelectActivity.d.setFastScrollVisible(false);
+                        usersSelectActivity.d.setVerticalScrollBarEnabled(true);
+                        usersSelectActivity.f.d.setText(ki6.M0(2131747736, null));
+                    }
+                    usersSelectActivity.f.e(true, true);
+                    usersSelectActivity.h.L(usersSelectActivity.c.getText().toString());
+                    return;
+                }
+                usersSelectActivity.R = false;
+                usersSelectActivity.Q = false;
+                o7f o7fVar2 = usersSelectActivity.h;
+                if (o7fVar2.n) {
+                    o7fVar2.n = false;
+                    o7fVar2.f();
+                }
+                usersSelectActivity.h.L(null);
+                usersSelectActivity.d.setFastScrollVisible(true);
+                usersSelectActivity.d.setVerticalScrollBarEnabled(false);
+                usersSelectActivity.f.d.setText(ki6.M0(2131747792, null));
+                return;
+            case 3:
+                ykf ykfVar = (ykf) obj;
+                ykfVar.n = editable.toString();
+                nkf nkfVar = ykfVar.R;
+                if (nkfVar != null) {
+                    nkfVar.invalidate();
+                    return;
+                }
+                return;
+            case 4:
+                return;
+            case 5:
+                ((nrf) obj).K0();
+                return;
+            case 6:
+                final wrf wrfVar = (wrf) obj;
+                ArrayList arrayList = wrfVar.w;
+                arrayList.clear();
+                final String trim = editable.toString().trim();
+                Runnable runnable = wrfVar.O;
+                if (runnable != null) {
+                    nm.r(runnable);
+                    wrfVar.O = null;
+                }
+                if (wrfVar.I != 0) {
+                    wrfVar.getConnectionsManager().cancelRequest(wrfVar.I, true);
+                    wrfVar.I = 0;
+                }
+                if (WalletEngine2.isValidRecipientAddress(trim)) {
+                    str = trim;
+                } else {
+                    str = null;
+                }
+                wrfVar.y = str;
+                if (str == null && trim != null && trim.length() <= 126) {
+                    String lowerCase = trim.toLowerCase(Locale.ROOT);
+                    if (lowerCase.matches("[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*\\.ton")) {
+                        str2 = lowerCase;
+                    }
+                }
+                wrfVar.H = str2;
+                final int i = wrfVar.N + 1;
+                wrfVar.N = i;
+                if (!TextUtils.isEmpty(trim) && wrfVar.y == null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                wrfVar.P = z;
+                wrfVar.x.g(null, true, false, false, false, 0L, false, 0, i);
+                v61 v61Var = wrfVar.d0;
+                if (v61Var != null) {
+                    if (wrfVar.y != null) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    v61Var.setEnabled(z2);
+                }
+                if (!TextUtils.isEmpty(trim) && wrfVar.y == null && wrfVar.H == null) {
+                    wrfVar.r0(trim);
+                    Runnable runnable2 = new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b3 = r4;
+                            wrf wrfVar2 = wrfVar;
+                            switch (b3) {
+                                case 0:
+                                    wrfVar2.o0(i, trim);
+                                    return;
+                                default:
+                                    wrfVar2.O = null;
+                                    v3a v3aVar = wrfVar2.x;
+                                    int i2 = i;
+                                    v3aVar.h(trim, true, false, false, false, false, 0L, false, 0, i2, 0L, new u7f(wrfVar2, i2, (byte) 7));
+                                    return;
+                            }
+                        }
+                    };
+                    wrfVar.O = runnable2;
+                    nm.i3(runnable2, 300L);
+                } else {
+                    arrayList.clear();
+                    wrfVar.a.j3.O(true);
+                    final String str3 = wrfVar.H;
+                    if (str3 != null) {
+                        Runnable runnable3 = new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b3 = r4;
+                                wrf wrfVar2 = wrfVar;
+                                switch (b3) {
+                                    case 0:
+                                        wrfVar2.o0(i, str3);
+                                        return;
+                                    default:
+                                        wrfVar2.O = null;
+                                        v3a v3aVar = wrfVar2.x;
+                                        int i2 = i;
+                                        v3aVar.h(str3, true, false, false, false, false, 0L, false, 0, i2, 0L, new u7f(wrfVar2, i2, (byte) 7));
+                                        return;
+                                }
+                            }
+                        };
+                        wrfVar.O = runnable3;
+                        nm.i3(runnable3, 300L);
+                    }
+                }
+                wrfVar.x0(true);
+                return;
+            case 7:
+                dsf dsfVar = (dsf) obj;
+                if (dsfVar.N && !TextUtils.equals(editable, dsfVar.O)) {
+                    dsfVar.N = false;
+                }
+                dsfVar.z0();
+                return;
+            case 8:
+                psf psfVar = (psf) obj;
+                if (psfVar.w && !editable.toString().trim().toLowerCase().matches(".*\\s+.*") && psfVar.b()) {
+                    psfVar.setError(false);
+                }
+                psfVar.e();
+                psfVar.d();
+                if (psfVar.a.hasFocus()) {
+                    psfVar.f(editable.toString().trim().toLowerCase());
+                }
+                Runnable runnable4 = psfVar.f;
+                if (runnable4 != null) {
+                    runnable4.run();
+                    return;
+                }
+                return;
+            default:
+                fv fvVar = (fv) obj;
+                ImageView imageView = fvVar.N;
+                if (editable.length() > 0 && fvVar.a0) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                nm.U3(imageView, z3, true);
+                String obj3 = editable.toString();
+                l lVar = fvVar.F0;
+                String lowerCase2 = obj3.toLowerCase();
+                ll7 ll7Var = lVar.a1;
+                if (ll7Var != null) {
+                    nm.r(ll7Var);
+                    lVar.a1 = null;
+                }
+                if (TextUtils.isEmpty(lowerCase2)) {
+                    lVar.I.clear();
+                    lVar.J = lowerCase2;
+                    lVar.y0[0].c.H.clear();
+                    lVar.b0(false);
+                    boolean e = lVar.y0[0].e();
+                    k[] kVarArr = lVar.y0;
+                    if (e) {
+                        if (kVarArr[0].getWebView() != null) {
+                            cx0 webView = lVar.y0[0].getWebView();
+                            webView.M = new ju(lVar, (byte) 7);
+                            webView.findAllAsync("");
+                            lVar.f0();
+                        }
+                    } else {
+                        kVarArr[0].b.n1();
+                        lVar.U(0);
+                    }
+                    lVar.b1 = -1;
+                    return;
+                }
+                int i2 = lVar.b1 + 1;
+                lVar.b1 = i2;
+                if (lVar.y0[0].e()) {
+                    lVar.b0(true);
+                    if (lVar.y0[0].getWebView() != null) {
+                        cx0 webView2 = lVar.y0[0].getWebView();
+                        webView2.M = new ju(lVar, (byte) 7);
+                        webView2.findAllAsync(lowerCase2);
+                        lVar.f0();
+                        return;
+                    }
+                    return;
+                }
+                ll7 ll7Var2 = new ll7(lVar, lowerCase2, i2, (byte) 3);
+                lVar.a1 = ll7Var2;
+                nm.i3(ll7Var2, 400L);
+                return;
         }
-        a();
-    }
-
-    public String getWord() {
-        return this.a.getText().toString().trim();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        a();
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(an.M(256.0f), View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), i2);
-    }
-
-    public void setError(boolean z) {
-        if (this.w != z) {
-            this.w = z;
-            ImageView imageView = this.d;
-            EditText editText = this.a;
-            krd krdVar = this.e;
-            if (z) {
-                int M = an.M(16.0f);
-                int i = ord.l7;
-                ShapeDrawable Z = ord.Z(M, ord.q1(0.24f, ord.u0(i, krdVar)));
-                msd K = qsd.K(0.24f, i);
-                setBackground(Z);
-                qsd.j(this, Z, K, null, krdVar);
-                int i2 = ord.k7;
-                qsd.X(this.b, i2, krdVar);
-                qsd.X(editText, i2, krdVar);
-                if (imageView != null) {
-                    qsd.s(imageView, i2, krdVar, PorterDuff.Mode.SRC_IN);
-                }
-                an.G3(this);
-            } else {
-                int M2 = an.M(16.0f);
-                int i3 = ord.U6;
-                ShapeDrawable Z2 = ord.Z(M2, ord.q1(0.5f, ord.u0(i3, krdVar)));
-                msd K2 = qsd.K(0.5f, i3);
-                setBackground(Z2);
-                qsd.j(this, Z2, K2, null, krdVar);
-                qsd.X(editText, ord.A6, krdVar);
-                if (imageView != null) {
-                    qsd.s(imageView, ord.s6, krdVar, PorterDuff.Mode.SRC_IN);
-                }
-                e();
-                d();
-            }
-            Runnable runnable = this.n;
-            if (runnable != null) {
-                runnable.run();
-            }
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                return;
+            case 4:
+                ((omf) this.b).a(charSequence.toString());
+                return;
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            default:
+                return;
         }
     }
 
-    public void setOnErrorClearListener(Runnable runnable) {
-        this.n = runnable;
+    private final void a(Editable editable) {
     }
 
-    public void setOnNextListener(Runnable runnable) {
-        this.r = runnable;
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    public void setOnPasteListener(Runnable runnable) {
-        this.h = runnable;
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    public void setOnTextChangedListener(Runnable runnable) {
-        this.f = runnable;
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    public void setText(String str) {
-        EditText editText = this.a;
-        editText.setText(str);
-        editText.setSelection(str.length());
-        setError(false);
-        e();
-        d();
-        a();
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void g(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void h(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void i(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void j(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void k(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void l(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void m(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void n(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void o(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void p(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void q(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void r(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void s(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void t(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

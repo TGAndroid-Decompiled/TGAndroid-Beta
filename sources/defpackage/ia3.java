@@ -1,106 +1,53 @@
 package defpackage;
+public final class ia3 extends dob implements kx4 {
+    public final byte a;
+    public byte b;
+    public boolean c;
+    public final oa3 d;
+    public final int e;
+    public Object f;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import com.google.android.gms.common.api.Status;
-public final class ia3 extends Binder implements IInterface {
-    public final byte a = 1;
-    public final Object b;
-
-    public ia3(vqh vqhVar) {
-        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
-        this.b = new Handler(Looper.getMainLooper());
+    public ia3(oa3 oa3Var, int i, uy2 uy2Var, byte b) {
+        super(2, uy2Var);
+        this.a = b;
+        this.d = oa3Var;
+        this.e = i;
     }
 
     @Override
-    public final IBinder asBinder() {
+    public final uy2 create(Object obj, uy2 uy2Var) {
         byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        switch (this.a) {
+        int i = this.e;
+        oa3 oa3Var = this.d;
+        switch (b) {
             case 0:
-                Handler handler = (Handler) this.b;
-                Bundle bundle = null;
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            if (i != 5) {
-                                if (i != 1598968902) {
-                                    return super.onTransact(i, parcel, parcel2, i2);
-                                }
-                                parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
-                                return true;
-                            }
-                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                            String readString = parcel.readString();
-                            if (parcel.readInt() != 0) {
-                                bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                            }
-                            handler.post(new px(this, readString, bundle, (byte) 5));
-                            parcel2.writeNoException();
-                            return true;
-                        }
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        if (parcel.readInt() != 0) {
-                            bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                        }
-                        handler.post(new px(this, bundle, (byte) 4));
-                        parcel2.writeNoException();
-                        return true;
-                    }
-                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                    String readString2 = parcel.readString();
-                    if (parcel.readInt() != 0) {
-                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                    }
-                    handler.post(new px(this, readString2, bundle, (byte) 3));
-                    parcel2.writeNoException();
-                    return true;
-                }
-                parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                int readInt = parcel.readInt();
-                if (parcel.readInt() != 0) {
-                    bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                }
-                handler.post(new px(this, readInt, bundle));
-                parcel2.writeNoException();
-                return true;
+                ia3 ia3Var = new ia3(oa3Var, i, uy2Var, (byte) 0);
+                ia3Var.c = ((Boolean) obj).booleanValue();
+                return ia3Var;
             default:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 4) {
-                            return false;
-                        }
-                        qgh qghVar = (qgh) nsf.a(parcel, qgh.CREATOR);
-                        return true;
-                    }
-                    Status status = (Status) nsf.a(parcel, Status.CREATOR);
-                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) nsf.a(parcel, ParcelFileDescriptor.CREATOR);
-                    return true;
-                }
-                ((alh) this.b).a((Status) nsf.a(parcel, Status.CREATOR));
-                return true;
+                ia3 ia3Var2 = new ia3(oa3Var, i, uy2Var, (byte) 1);
+                ia3Var2.c = ((Boolean) obj).booleanValue();
+                return ia3Var2;
         }
     }
 
-    public ia3(alh alhVar) {
-        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = alhVar;
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        j4f j4fVar = j4f.a;
+        Boolean bool = (Boolean) obj;
+        bool.booleanValue();
+        uy2 uy2Var = (uy2) obj2;
+        switch (b) {
+            case 0:
+                return ((ia3) create(bool, uy2Var)).invokeSuspend(j4fVar);
+            default:
+                return ((ia3) create(bool, uy2Var)).invokeSuspend(j4fVar);
+        }
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ia3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

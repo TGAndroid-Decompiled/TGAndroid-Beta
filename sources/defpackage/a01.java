@@ -1,48 +1,86 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class a01 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final b01 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+public final class a01 extends a {
+    public final byte L1;
+    public final Object M1;
+    public final dz0 N1;
 
-    public a01(b01 b01Var, byte b) {
-        this.a = b;
-        this.b = b01Var;
+    public a01(dz0 dz0Var, Context context, Object obj, byte b) {
+        super(context, null);
+        this.L1 = b;
+        this.N1 = dz0Var;
+        this.M1 = obj;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        b01 b01Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = b01Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    b01Var.h = null;
-                }
-                e38.e().k(102, 512);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.L1) {
             case 1:
-                b01Var.H = 0.0f;
-                d01 d01Var = b01Var.K;
-                d01Var.b.setTranslationX(0.0f);
-                d01Var.c.invalidate();
-                return;
-            case 2:
-                d01 d01Var2 = b01Var.K;
-                d01Var2.P0 = true;
-                d01Var2.b.setTranslationX(b01Var.getMeasuredWidth());
-                d01Var2.dismiss();
-                d01Var2.c.invalidate();
+                bj2 bj2Var = (bj2) this.M1;
+                super.dispatchDraw(canvas);
+                if (getAdditionalSubtitleTextView().getVisibility() == 0) {
+                    canvas.save();
+                    canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - nm.M(1.0f));
+                    bj2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+                    bj2Var.draw(canvas);
+                    canvas.restore();
+                    invalidate();
+                    return;
+                }
                 return;
             default:
-                d01 d01Var3 = b01Var.K;
-                d01Var3.b.setTranslationY(0.0f);
-                d01Var3.b0();
-                d01Var3.k0(d01Var3.b.getTranslationY());
-                b01Var.invalidate();
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.L1) {
+            case 0:
+                d01 d01Var = (d01) this.N1;
+                if (d01Var.E1 && d01Var.F1) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.L1) {
+            case 0:
+                if (getAlpha() != f) {
+                    super.setAlpha(f);
+                    ((zua) this.M1).invalidate();
+                    return;
+                }
+                return;
+            default:
+                if (getAlpha() != f) {
+                    super.setAlpha(f);
+                    ((mg5) this.N1).b.invalidate();
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void setTag(Object obj) {
+        switch (this.L1) {
+            case 0:
+                super.setTag(obj);
+                ((d01) this.N1).R0();
+                return;
+            default:
+                super.setTag(obj);
                 return;
         }
     }

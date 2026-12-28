@@ -1,47 +1,60 @@
 package defpackage;
-public final class idb {
+
+import java.util.HashMap;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class idb implements d8f {
     public final byte a;
-    public final byte b;
-    public float c;
+    public final deb b;
 
-    public idb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public idb(deb debVar, byte b) {
+        this.a = b;
+        this.b = debVar;
     }
 
-    public final float a(int i) {
-        byte b = this.b;
-        byte b2 = this.a;
-        if (b == i) {
-            if (b2 == i) {
-                return 1.0f;
-            }
-            return this.c;
-        } else if (b2 == i) {
-            return 1.0f - this.c;
-        } else {
-            return 0.0f;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        deb debVar = this.b;
+        switch (b) {
+            case 0:
+                wdb wdbVar = (wdb) obj;
+                HashMap hashMap = debVar.H;
+                byte b2 = wdbVar.e;
+                int i = wdbVar.f;
+                long j = wdbVar.d;
+                if (b2 == 0 && i > 0) {
+                    HashMap hashMap2 = (HashMap) hashMap.get(Long.valueOf(j));
+                    if (hashMap2 != null) {
+                        hashMap2.remove(Integer.valueOf(i));
+                        if (hashMap2.isEmpty()) {
+                            hashMap.remove(Long.valueOf(j));
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                HashMap hashMap3 = debVar.G[b2];
+                if (hashMap3 != null) {
+                    hashMap3.remove(Long.valueOf(j));
+                    return;
+                }
+                return;
+            case 1:
+                debVar.f = (LongSparseIntArray) obj;
+                return;
+            default:
+                phd phdVar = (phd) obj;
+                debVar.n = false;
+                if (phdVar != null) {
+                    debVar.a0(phdVar, false, true, false);
+                    debVar.S(false);
+                    debVar.S(true);
+                    return;
+                }
+                debVar.p();
+                debVar.V();
+                return;
         }
-    }
-
-    public final boolean b(int i) {
-        if (this.a != i && this.b != i) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean c(int i) {
-        if (this.b == i) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d(int i) {
-        if (this.b == i) {
-            return true;
-        }
-        return false;
     }
 }

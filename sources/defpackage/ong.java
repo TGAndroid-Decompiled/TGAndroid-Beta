@@ -1,20 +1,4 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ong extends c4 {
-    public static final Parcelable.Creator<ong> CREATOR = new mag((byte) 18);
-    public final int a;
-
-    public ong(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        g6h.s(parcel, r);
-    }
+public abstract class ong {
+    public static final sc4[] a = {new sc4("name_ulr_private", 1), new sc4("name_sleep_segment_request", 1), new sc4("get_last_activity_feature_id", 1), new sc4("support_context_feature_id", 1), new sc4("get_current_location", 2), new sc4("get_last_location_with_request", 1), new sc4("set_mock_mode_with_callback", 1), new sc4("set_mock_location_with_callback", 1), new sc4("inject_location_with_callback", 1), new sc4("location_updates_with_callback", 1), new sc4("use_safe_parcelable_in_intents", 1)};
 }

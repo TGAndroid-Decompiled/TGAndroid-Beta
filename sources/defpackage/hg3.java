@@ -1,73 +1,44 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.media.MediaCodecInfo;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class hg3 implements jg3, Continuation, NativeLifecycleLock.NativePointerCallable, srb {
-    public final byte a;
-    public final String b;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+public final class hg3 {
+    public final String a;
+    public final i75 b;
 
-    public hg3(jq2 jq2Var, String str) {
-        this.a = (byte) 3;
-        this.b = str;
+    public hg3(Set set, i75 i75Var) {
+        this.a = b(set);
+        this.b = i75Var;
     }
 
-    @Override
-    public final int a(MediaCodecInfo mediaCodecInfo) {
-        ku kuVar = ka4.a;
-        MediaCodecInfo.EncoderCapabilities encoderCapabilities = mediaCodecInfo.getCapabilitiesForType(this.b).getEncoderCapabilities();
-        encoderCapabilities.getClass();
-        if (encoderCapabilities.isBitrateModeSupported(1)) {
-            return 0;
+    public static String b(Set set) {
+        StringBuilder sb = new StringBuilder();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            cc0 cc0Var = (cc0) it.next();
+            sb.append(cc0Var.a);
+            sb.append('/');
+            sb.append(cc0Var.b);
+            if (it.hasNext()) {
+                sb.append(' ');
+            }
         }
-        return Integer.MAX_VALUE;
+        return sb.toString();
     }
 
-    @Override
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
-    }
-
-    @Override
-    public final Bitmap i(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 2:
-                if (task.isSuccessful()) {
-                    String str2 = (String) task.getResult();
-                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
-                        return str;
-                    }
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                throw new ExecutionException(task.getException());
-            default:
-                if (!task.isSuccessful()) {
-                    return Tasks.forException(jq2.m(task));
-                }
-                return Tasks.forResult(new Pair((String) task.getResult(), str));
+    public final String a() {
+        Set unmodifiableSet;
+        i75 i75Var = this.b;
+        synchronized (((HashSet) i75Var.b)) {
+            unmodifiableSet = DesugarCollections.unmodifiableSet((HashSet) i75Var.b);
         }
-    }
-
-    public hg3(String str, byte b) {
-        this.a = b;
-        this.b = str;
+        boolean isEmpty = unmodifiableSet.isEmpty();
+        String str = this.a;
+        if (isEmpty) {
+            return str;
+        }
+        return str + ' ' + b(i75Var.B());
     }
 }

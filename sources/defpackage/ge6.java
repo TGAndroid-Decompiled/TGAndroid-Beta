@@ -1,57 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class ge6 implements qhe {
-    public final byte a;
-    public final LaunchActivity b;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import java.util.ArrayList;
+public final class ge6 extends BaseAdapter {
+    public int a = -1;
+    public final he6 b;
 
-    public ge6(LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = launchActivity;
+    public ge6(he6 he6Var) {
+        this.b = he6Var;
+        a();
+    }
+
+    public final void a() {
+        j87 j87Var = this.b.c;
+        n87 n87Var = j87Var.v;
+        if (n87Var != null) {
+            j87Var.i();
+            ArrayList arrayList = j87Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((n87) arrayList.get(i)) == n87Var) {
+                    this.a = i;
+                    return;
+                }
+            }
+        }
+        this.a = -1;
     }
 
     @Override
-    public final void a(Object obj) {
-        e lastFragment;
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.User user = (TLRPC.User) obj;
-                String str = LaunchActivity.I1;
-                kq7.w1(launchActivity.S).N3(null, user, null, 0, null, false, false);
-                return;
-            default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                String str2 = LaunchActivity.I1;
-                if (launchActivity.s0 != null && booleanValue && il6.c() < 100 && (lastFragment = launchActivity.s0.getLastFragment()) != null && !(lastFragment instanceof ql6)) {
-                    int b2 = il6.b();
-                    x51 b0 = x51.b0(lastFragment);
-                    vj0 vj0Var = new vj0(b2 / 100.0f, lastFragment.getThemedColor(ord.S5));
-                    String M0 = qo6.M0(2131748354, null);
-                    String a0 = qo6.a0("LowPowerEnabledSubtitle", null, 2131748355, String.format("%d%%", Integer.valueOf(b2)));
-                    String M02 = qo6.M0(2131751358, null);
-                    vc6 vc6Var = new vc6(launchActivity, (byte) 10);
-                    b0.getClass();
-                    Context X = b0.X();
-                    krd krdVar = b0.c;
-                    n51 n51Var = new n51(X, krdVar);
-                    n51Var.a.setImageDrawable(vj0Var);
-                    n51Var.b.setText(M0);
-                    n51Var.c.setText(a0);
-                    o51 o51Var = new o51(krdVar, b0.X(), true);
-                    o51Var.e(M02);
-                    o51Var.b = vc6Var;
-                    n51Var.setButton(o51Var);
-                    q51 b3 = b0.b(n51Var, 2750);
-                    b3.j = 5000;
-                    b3.j();
-                    return;
-                }
-                return;
+    public final n87 getItem(int i) {
+        j87 j87Var = this.b.c;
+        j87Var.i();
+        ArrayList arrayList = j87Var.j;
+        int i2 = this.a;
+        if (i2 >= 0 && i >= i2) {
+            i++;
         }
+        return (n87) arrayList.get(i);
+    }
+
+    @Override
+    public final int getCount() {
+        j87 j87Var = this.b.c;
+        j87Var.i();
+        int size = j87Var.j.size();
+        if (this.a < 0) {
+            return size;
+        }
+        return size - 1;
+    }
+
+    @Override
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        if (view == null) {
+            view = this.b.b.inflate(2131492880, viewGroup, false);
+        }
+        ((f97) view).a(getItem(i));
+        return view;
+    }
+
+    @Override
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

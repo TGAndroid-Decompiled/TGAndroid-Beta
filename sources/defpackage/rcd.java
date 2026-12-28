@@ -1,28 +1,33 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class rcd extends TLMethod {
-    public TLRPC.InputStorePaymentPurpose purpose;
-    public l2c receipt;
+import org.telegram.tgnet.Vector;
+public class rcd extends pcd {
+    public static final int constructor = 494135274;
+    public ArrayList<TLRPC.TL_forumTopic> topics = new ArrayList<>();
 
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    public String getName() {
+        return "messages.messages";
     }
 
     @Override
-    public final String getName() {
-        return "payments.assignPlayMarketTransaction";
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.messages = Vector.deserialize(inputSerializedData, new wbe((byte) 23), z);
+        this.topics = Vector.deserialize(inputSerializedData, new y6d((byte) 28), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-537046829);
-        this.receipt.serializeToStream(outputSerializedData);
-        this.purpose.serializeToStream(outputSerializedData);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(494135274);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.topics);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

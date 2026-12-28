@@ -1,6 +1,11 @@
 package defpackage;
-
-import java.io.Serializable;
-public final class oth extends hth implements Serializable, fpf {
-    public transient wt2 c;
+public abstract class oth {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                i1g.h(emb.j(i2, "at index "));
+                return;
+            }
+        }
+    }
 }

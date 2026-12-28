@@ -1,60 +1,104 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.util.Log;
-public final class bv9 {
-    public final byte a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+public final class bv9 extends eab {
+    public float d;
+    public final Paint f;
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public int e = 1;
 
-    public bv9(byte b) {
-        this.a = b;
+    public bv9(boolean z) {
+        if (z) {
+            this.f = new Paint(1);
+        }
     }
 
-    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
-        switch (this.a) {
-            case 0:
-                String classAttribute = attributeSet.getClassAttribute();
-                if (classAttribute == null) {
-                    return null;
-                }
-                try {
-                    Drawable drawable = (Drawable) bv9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
-                    eu2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
-                    return drawable;
-                } catch (Exception e) {
-                    Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
-                    return null;
-                }
-            case 1:
-                try {
-                    return xo.c(context, context.getResources(), xmlResourceParser, attributeSet, theme);
-                } catch (Exception e2) {
-                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
-                    return null;
-                }
-            case 2:
-                try {
-                    Resources resources = context.getResources();
-                    mp mpVar = new mp(context);
-                    mpVar.inflate(resources, xmlResourceParser, attributeSet, theme);
-                    return mpVar;
-                } catch (Exception e3) {
-                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
-                    return null;
-                }
-            default:
-                try {
-                    Resources resources2 = context.getResources();
-                    sie sieVar = new sie();
-                    sieVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
-                    return sieVar;
-                } catch (Exception e4) {
-                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
-                    return null;
-                }
+    @Override
+    public final void b(int i) {
+        Paint paint = this.f;
+        if (paint != null) {
+            paint.setColor(i);
         }
+    }
+
+    @Override
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        Paint paint = this.f;
+        if (paint == null) {
+            paint = aje.a2;
+        }
+        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
+        float M = nm.M(6.0f);
+        if (this.a) {
+            f = 8.0f;
+        } else {
+            f = 9.0f;
+        }
+        canvas.drawCircle(M, nm.M(f), nm.M(4.0f), paint);
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f2 = this.d;
+            int i = this.e;
+            float f3 = (((float) (i * j)) / 400.0f) + f2;
+            this.d = f3;
+            if (i > 0 && f3 >= 1.0f) {
+                this.e = -1;
+                this.d = 1.0f;
+            } else if (i < 0 && f3 <= 0.0f) {
+                this.e = 1;
+                this.d = 0.0f;
+            }
+            a();
+        }
+    }
+
+    @Override
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return nm.M(10.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return nm.M(12.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

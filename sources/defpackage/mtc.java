@@ -2,26 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class mtc extends TLMethod {
-    public TL_account.inputSimStatus status;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class mtc extends zsc {
+    public int available_min_id;
+    public long channel_id;
 
     @Override
     public final String getName() {
-        return "account.reportSimStatus";
+        return "updateChannelAvailableMessages";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.available_min_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(579297278);
-        this.status.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1304443240);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt32(this.available_min_id);
     }
 }

@@ -1,54 +1,33 @@
 package defpackage;
-
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.ThreadFactory;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.utils.twidget.WidgetEngineService;
-public final class o50 implements ThreadFactory {
+public final class o50 implements Runnable {
     public final byte a;
+    public final v37 b;
+    public final g8h c;
 
-    public o50(byte b) {
+    public o50(v37 v37Var, g8h g8hVar, byte b) {
         this.a = b;
+        this.b = v37Var;
+        this.c = g8hVar;
     }
 
     @Override
-    public final Thread newThread(Runnable runnable) {
-        Thread lambda$new$0;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        g8h g8hVar = this.c;
+        v37 v37Var = this.b;
+        switch (b) {
             case 0:
-                return new Thread(runnable, "AudioRecorderFiles");
-            case 1:
-                return new Thread(runnable, "AudioRecorderOutput");
-            case 2:
-                ExecutorService executorService = DictationLid.a;
-                return new Thread(runnable, "DictationLid");
-            case 3:
-                return new Thread(runnable, "GramWalletStorage");
-            case 4:
-                Thread thread = new Thread(runnable, "PrismaHighlight");
-                thread.setDaemon(true);
-                return thread;
-            case 5:
-                return new Thread(runnable, "Lottie-" + qj9.R0.getAndIncrement());
-            case 6:
-                return new Thread(runnable, "LottieLow-" + qj9.S0.getAndIncrement());
-            case 7:
-                return new Thread(runnable, "RoundVideoFiles");
-            case 8:
-                return new Thread(runnable, "RoundVideoOutput");
-            case 9:
-                lambda$new$0 = WalletEngine2.lambda$new$0(runnable);
-                return lambda$new$0;
-            case 10:
-                String str = WidgetEngineService.b;
-                Thread thread2 = new Thread(runnable, "widget-engine-destroy");
-                thread2.setDaemon(true);
-                return thread2;
+                String str = t7f.a;
+                ic3 ic3Var = ((y94) ((q50) v37Var.c)).a.s;
+                al U = ic3Var.U();
+                ic3Var.V(U, 1032, new hc3(U, g8hVar, (byte) 11));
+                return;
             default:
-                Thread thread3 = new Thread(runnable, "widget-sandbox-io");
-                thread3.setDaemon(true);
-                return thread3;
+                String str2 = t7f.a;
+                ic3 ic3Var2 = ((y94) ((q50) v37Var.c)).a.s;
+                al U2 = ic3Var2.U();
+                ic3Var2.V(U2, 1031, new ec3(U2, g8hVar, (byte) 24));
+                return;
         }
     }
 }

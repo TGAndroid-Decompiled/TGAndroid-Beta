@@ -50,7 +50,7 @@ public final class c {
     public final ArrayList K;
     public final List L;
     public String M;
-    public final od5 N;
+    public final l95 N;
     public final HashMap O;
     public final HashMap P;
     public final HashMap Q;
@@ -59,20 +59,20 @@ public final class c {
     public HashMap T;
     public final int a;
     public WalletEngine2 b;
-    public hf5 c;
+    public db5 c;
     public String d;
-    public TL_wallet.WalletState e;
-    public ufc f;
-    public final wg5 g;
-    public final l93 h;
+    public a2d e;
+    public wyc f;
+    public final sc5 g;
+    public final p63 h;
     public Boolean i;
     public String j;
     public long k;
     public boolean l;
     public boolean m;
     public b n;
-    public me5 o;
-    public rf5 t;
+    public ja5 o;
+    public nb5 t;
     public String v;
     public String z;
     public final ArrayList p = new ArrayList();
@@ -83,7 +83,7 @@ public final class c {
     public final ArrayList w = new ArrayList();
     public final ArrayList x = new ArrayList();
     public final ArrayList y = new ArrayList();
-    public final od5 C = new Runnable(this) {
+    public final l95 C = new Runnable(this) {
         public final c b;
 
         {
@@ -92,7 +92,7 @@ public final class c {
 
         @Override
         public final void run() {
-            me5 me5Var;
+            ja5 ja5Var;
             byte b = r2;
             int i = 0;
             c cVar = this.b;
@@ -102,8 +102,8 @@ public final class c {
                     cVar.Z();
                     return;
                 case 1:
-                    if ((!TextUtils.isEmpty(cVar.z) || !TextUtils.isEmpty(cVar.A)) && (me5Var = cVar.o) != null && cVar.n != null) {
-                        ArrayList arrayList = me5Var.b;
+                    if ((!TextUtils.isEmpty(cVar.z) || !TextUtils.isEmpty(cVar.A)) && (ja5Var = cVar.o) != null && cVar.n != null) {
+                        ArrayList arrayList = ja5Var.b;
                         int size = arrayList.size();
                         int i2 = 0;
                         while (true) {
@@ -131,26 +131,26 @@ public final class c {
                     int i3 = cVar.B;
                     long[] jArr = c.V;
                     if (i3 < 7) {
-                        od5 od5Var = cVar.C;
+                        l95 l95Var = cVar.C;
                         cVar.B = i3 + 1;
-                        an.i3(od5Var, jArr[i3]);
+                        nm.i3(l95Var, jArr[i3]);
                         return;
                     }
                     return;
                 case 2:
-                    rf5 rf5Var = cVar.t;
-                    if (rf5Var != null && rf5Var.d) {
+                    nb5 nb5Var = cVar.t;
+                    if (nb5Var != null && nb5Var.d) {
                         cVar.O();
                         return;
                     }
                     return;
                 default:
                     int i4 = cVar.a;
-                    me5 me5Var2 = cVar.o;
-                    if (me5Var2 != null) {
-                        me5Var2.d();
+                    ja5 ja5Var2 = cVar.o;
+                    if (ja5Var2 != null) {
+                        ja5Var2.d();
                     }
-                    sgb.v(i4, false).M(mfe.h(i4).e());
+                    o5b.v(i4, false).M(b6f.h(i4).e());
                     return;
             }
         }
@@ -159,7 +159,7 @@ public final class c {
     public int E = -1;
     public int G = 0;
     public final HashSet H = new HashSet();
-    public final od5 I = new Runnable(this) {
+    public final l95 I = new Runnable(this) {
         public final c b;
 
         {
@@ -168,7 +168,7 @@ public final class c {
 
         @Override
         public final void run() {
-            me5 me5Var;
+            ja5 ja5Var;
             byte b = r2;
             int i = 0;
             c cVar = this.b;
@@ -178,8 +178,8 @@ public final class c {
                     cVar.Z();
                     return;
                 case 1:
-                    if ((!TextUtils.isEmpty(cVar.z) || !TextUtils.isEmpty(cVar.A)) && (me5Var = cVar.o) != null && cVar.n != null) {
-                        ArrayList arrayList = me5Var.b;
+                    if ((!TextUtils.isEmpty(cVar.z) || !TextUtils.isEmpty(cVar.A)) && (ja5Var = cVar.o) != null && cVar.n != null) {
+                        ArrayList arrayList = ja5Var.b;
                         int size = arrayList.size();
                         int i2 = 0;
                         while (true) {
@@ -207,31 +207,31 @@ public final class c {
                     int i3 = cVar.B;
                     long[] jArr = c.V;
                     if (i3 < 7) {
-                        od5 od5Var = cVar.C;
+                        l95 l95Var = cVar.C;
                         cVar.B = i3 + 1;
-                        an.i3(od5Var, jArr[i3]);
+                        nm.i3(l95Var, jArr[i3]);
                         return;
                     }
                     return;
                 case 2:
-                    rf5 rf5Var = cVar.t;
-                    if (rf5Var != null && rf5Var.d) {
+                    nb5 nb5Var = cVar.t;
+                    if (nb5Var != null && nb5Var.d) {
                         cVar.O();
                         return;
                     }
                     return;
                 default:
                     int i4 = cVar.a;
-                    me5 me5Var2 = cVar.o;
-                    if (me5Var2 != null) {
-                        me5Var2.d();
+                    ja5 ja5Var2 = cVar.o;
+                    if (ja5Var2 != null) {
+                        ja5Var2.d();
                     }
-                    sgb.v(i4, false).M(mfe.h(i4).e());
+                    o5b.v(i4, false).M(b6f.h(i4).e());
                     return;
             }
         }
     };
-    public final od5 J = new Runnable(this) {
+    public final l95 J = new Runnable(this) {
         public final c b;
 
         {
@@ -240,7 +240,7 @@ public final class c {
 
         @Override
         public final void run() {
-            me5 me5Var;
+            ja5 ja5Var;
             byte b = r2;
             int i = 0;
             c cVar = this.b;
@@ -250,8 +250,8 @@ public final class c {
                     cVar.Z();
                     return;
                 case 1:
-                    if ((!TextUtils.isEmpty(cVar.z) || !TextUtils.isEmpty(cVar.A)) && (me5Var = cVar.o) != null && cVar.n != null) {
-                        ArrayList arrayList = me5Var.b;
+                    if ((!TextUtils.isEmpty(cVar.z) || !TextUtils.isEmpty(cVar.A)) && (ja5Var = cVar.o) != null && cVar.n != null) {
+                        ArrayList arrayList = ja5Var.b;
                         int size = arrayList.size();
                         int i2 = 0;
                         while (true) {
@@ -279,26 +279,26 @@ public final class c {
                     int i3 = cVar.B;
                     long[] jArr = c.V;
                     if (i3 < 7) {
-                        od5 od5Var = cVar.C;
+                        l95 l95Var = cVar.C;
                         cVar.B = i3 + 1;
-                        an.i3(od5Var, jArr[i3]);
+                        nm.i3(l95Var, jArr[i3]);
                         return;
                     }
                     return;
                 case 2:
-                    rf5 rf5Var = cVar.t;
-                    if (rf5Var != null && rf5Var.d) {
+                    nb5 nb5Var = cVar.t;
+                    if (nb5Var != null && nb5Var.d) {
                         cVar.O();
                         return;
                     }
                     return;
                 default:
                     int i4 = cVar.a;
-                    me5 me5Var2 = cVar.o;
-                    if (me5Var2 != null) {
-                        me5Var2.d();
+                    ja5 ja5Var2 = cVar.o;
+                    if (ja5Var2 != null) {
+                        ja5Var2.d();
                     }
-                    sgb.v(i4, false).M(mfe.h(i4).e());
+                    o5b.v(i4, false).M(b6f.h(i4).e());
                     return;
             }
         }
@@ -319,7 +319,7 @@ public final class c {
 
             @Override
             public final void run() {
-                me5 me5Var;
+                ja5 ja5Var;
                 byte b = r2;
                 int i2 = 0;
                 c cVar = this.b;
@@ -329,8 +329,8 @@ public final class c {
                         cVar.Z();
                         return;
                     case 1:
-                        if ((!TextUtils.isEmpty(cVar.z) || !TextUtils.isEmpty(cVar.A)) && (me5Var = cVar.o) != null && cVar.n != null) {
-                            ArrayList arrayList2 = me5Var.b;
+                        if ((!TextUtils.isEmpty(cVar.z) || !TextUtils.isEmpty(cVar.A)) && (ja5Var = cVar.o) != null && cVar.n != null) {
+                            ArrayList arrayList2 = ja5Var.b;
                             int size = arrayList2.size();
                             int i22 = 0;
                             while (true) {
@@ -358,26 +358,26 @@ public final class c {
                         int i3 = cVar.B;
                         long[] jArr = c.V;
                         if (i3 < 7) {
-                            od5 od5Var = cVar.C;
+                            l95 l95Var = cVar.C;
                             cVar.B = i3 + 1;
-                            an.i3(od5Var, jArr[i3]);
+                            nm.i3(l95Var, jArr[i3]);
                             return;
                         }
                         return;
                     case 2:
-                        rf5 rf5Var = cVar.t;
-                        if (rf5Var != null && rf5Var.d) {
+                        nb5 nb5Var = cVar.t;
+                        if (nb5Var != null && nb5Var.d) {
                             cVar.O();
                             return;
                         }
                         return;
                     default:
                         int i4 = cVar.a;
-                        me5 me5Var2 = cVar.o;
-                        if (me5Var2 != null) {
-                            me5Var2.d();
+                        ja5 ja5Var2 = cVar.o;
+                        if (ja5Var2 != null) {
+                            ja5Var2.d();
                         }
-                        sgb.v(i4, false).M(mfe.h(i4).e());
+                        o5b.v(i4, false).M(b6f.h(i4).e());
                         return;
                 }
             }
@@ -392,27 +392,27 @@ public final class c {
         } catch (Exception e) {
             p("failed to load prefs", e);
         }
-        this.h = new l93(this);
+        this.h = new p63(this);
         o0();
         n0();
         V("requesting has walt balance");
-        this.F = ConnectionsManager.getInstance(this.a).sendRequestTyped(new asc((byte) 28), new oc((byte) 0), new pd5(this, (byte) 0));
-        this.g = new wg5(this);
-        od5 od5Var = this.N;
-        Object obj = hf5.g;
-        synchronized (hf5.class) {
-            Iterator it = hf5.j.iterator();
+        this.F = ConnectionsManager.getInstance(this.a).sendRequestTyped(new wxd((byte) 11), new lc((byte) 0), new m95(this, (byte) 0));
+        this.g = new sc5(this);
+        l95 l95Var = this.N;
+        Object obj = db5.g;
+        synchronized (db5.class) {
+            Iterator it = db5.j.iterator();
             while (it.hasNext()) {
                 WeakReference weakReference = (WeakReference) it.next();
                 Runnable runnable = (Runnable) weakReference.get();
                 if (runnable == null) {
-                    hf5.j.remove(weakReference);
-                } else if (runnable == od5Var) {
+                    db5.j.remove(weakReference);
+                } else if (runnable == l95Var) {
                     z = true;
                 }
             }
-            if (od5Var != null && !z) {
-                hf5.j.add(new WeakReference(od5Var));
+            if (l95Var != null && !z) {
+                db5.j.add(new WeakReference(l95Var));
             }
         }
         m0();
@@ -512,21 +512,21 @@ public final class c {
         return cVar2;
     }
 
-    public static yec I(TLRPC.Updates updates) {
-        if (updates != null) {
-            x9c x9cVar = updates.update;
-            if (x9cVar instanceof yec) {
-                return (yec) x9cVar;
+    public static ayc I(ezc ezcVar) {
+        if (ezcVar != null) {
+            zsc zscVar = ezcVar.update;
+            if (zscVar instanceof ayc) {
+                return (ayc) zscVar;
             }
-            ArrayList<x9c> arrayList = updates.updates;
+            ArrayList<zsc> arrayList = ezcVar.updates;
             int size = arrayList.size();
             int i = 0;
             while (i < size) {
-                x9c x9cVar2 = arrayList.get(i);
+                zsc zscVar2 = arrayList.get(i);
                 i++;
-                x9c x9cVar3 = x9cVar2;
-                if (x9cVar3 instanceof yec) {
-                    return (yec) x9cVar3;
+                zsc zscVar3 = zscVar2;
+                if (zscVar3 instanceof ayc) {
+                    return (ayc) zscVar3;
                 }
             }
             return null;
@@ -580,19 +580,19 @@ public final class c {
     }
 
     public static void V(String str) {
-        mk4.b("[gram-wallet] ".concat(str));
+        tg4.b("[gram-wallet] ".concat(str));
     }
 
-    public static boolean W(vh7 vh7Var, TL_wallet.walletTransaction wallettransaction) {
-        if (vh7Var != null && vh7Var.k != null && wallettransaction != null && vh7Var.a4()) {
-            TLRPC.Message message = vh7Var.k;
-            TLRPC.MessageAction messageAction = message.action;
-            if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
-                TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageAction;
+    public static boolean W(xa7 xa7Var, TL_wallet.walletTransaction wallettransaction) {
+        if (xa7Var != null && xa7Var.k != null && wallettransaction != null && xa7Var.b4()) {
+            TLRPC.Message message = xa7Var.k;
+            ibc ibcVar = message.action;
+            if (ibcVar instanceof ucc) {
+                ucc uccVar = (ucc) ibcVar;
                 long j = wallettransaction.random_id;
                 if (j == 0 || message.random_id != j) {
-                    if (wallettransaction.localMessageId == 0 || vh7Var.i1() != wallettransaction.localMessageId) {
-                        if (!TextUtils.isEmpty(wallettransaction.id) && TextUtils.equals(wallettransaction.id, tL_messageActionGramTransfer.transaction_id)) {
+                    if (wallettransaction.localMessageId == 0 || xa7Var.j1() != wallettransaction.localMessageId) {
+                        if (!TextUtils.isEmpty(wallettransaction.id) && TextUtils.equals(wallettransaction.id, uccVar.transaction_id)) {
                             return true;
                         }
                     } else {
@@ -636,7 +636,7 @@ public final class c {
             boolean z = false;
             int i = 0;
             for (byte b : bArr) {
-                if (re5.f(b)) {
+                if (oa5.f(b)) {
                     if (i > 0) {
                         z = true;
                     } else {
@@ -668,11 +668,11 @@ public final class c {
         }
     }
 
-    public static TL_wallet.WalletTransactionPeer i(TLRPC.User user, String str, String str2) {
+    public static TL_wallet.WalletTransactionPeer i(qzc qzcVar, String str, String str2) {
         TL_wallet.WalletTransactionPeer wallettransactionpeeraddress;
-        if (user != null) {
+        if (qzcVar != null) {
             wallettransactionpeeraddress = new TL_wallet.walletTransactionPeerUser();
-            wallettransactionpeeraddress.user_id = user.id;
+            wallettransactionpeeraddress.user_id = qzcVar.id;
         } else {
             wallettransactionpeeraddress = new TL_wallet.walletTransactionPeerAddress();
         }
@@ -681,17 +681,17 @@ public final class c {
         return wallettransactionpeeraddress;
     }
 
-    public static vg5 j0(pe5 pe5Var) {
+    public static rc5 j0(ma5 ma5Var) {
         boolean z;
         JSONArray jSONArray = new JSONArray();
-        List<pe5> list = pe5Var.g;
+        List<ma5> list = ma5Var.g;
         if (list == null) {
-            list = Collections.singletonList(pe5Var);
+            list = Collections.singletonList(ma5Var);
         }
-        for (pe5 pe5Var2 : list) {
-            int i = pe5Var2.e;
-            byte[] bArr = pe5Var2.d;
-            String str = pe5Var2.a;
+        for (ma5 ma5Var2 : list) {
+            int i = ma5Var2.e;
+            byte[] bArr = ma5Var2.d;
+            String str = ma5Var2.a;
             if (i == 3) {
                 if (str.indexOf(58) >= 0) {
                     if (bArr == null) {
@@ -701,8 +701,8 @@ public final class c {
                     }
                     str = l0(str, z);
                 }
-                JSONObject put = new JSONObject().put("address", str).put("amount", Long.toString(pe5Var2.b));
-                byte[] bArr2 = pe5Var2.c;
+                JSONObject put = new JSONObject().put("address", str).put("amount", Long.toString(ma5Var2.b));
+                byte[] bArr2 = ma5Var2.c;
                 if (bArr2 != null && bArr2.length > 0) {
                     put.put("payload", Base64.encodeToString(bArr2, 2));
                 }
@@ -711,23 +711,23 @@ public final class c {
                 }
                 jSONArray.put(put);
             } else {
-                po6.j("WALLET_UNSUPPORTED_SEND_MODE");
+                ji6.l("WALLET_UNSUPPORTED_SEND_MODE");
                 return null;
             }
         }
-        return new vg5(new JSONObject().put("messages", jSONArray));
+        return new rc5(new JSONObject().put("messages", jSONArray));
     }
 
-    public static vg5 k(qoc qocVar) {
+    public static rc5 k(rfd rfdVar) {
         JSONObject jSONObject = new JSONObject();
         JSONArray jSONArray = new JSONArray();
         JSONObject jSONObject2 = new JSONObject();
-        int indexOf = qocVar.nft_address.indexOf(58);
-        String str = qocVar.nft_address;
+        int indexOf = rfdVar.nft_address.indexOf(58);
+        String str = rfdVar.nft_address;
         if (indexOf >= 0) {
             str = l0(str, true);
         }
-        return new vg5(jSONObject.put("messages", jSONArray.put(jSONObject2.put("address", str).put("amount", Long.toString(qocVar.amount)).put("payload", Base64.encodeToString(qocVar.payload, 2)))));
+        return new rc5(jSONObject.put("messages", jSONArray.put(jSONObject2.put("address", str).put("amount", Long.toString(rfdVar.amount)).put("payload", Base64.encodeToString(rfdVar.payload, 2)))));
     }
 
     public static String l0(String str, boolean z) {
@@ -774,11 +774,11 @@ public final class c {
     }
 
     public static void o(String str) {
-        mk4.d("[gram-wallet] ".concat(str));
+        tg4.d("[gram-wallet] ".concat(str));
     }
 
     public static void p(String str, Throwable th) {
-        mk4.e("[gram-wallet] ".concat(str), th);
+        tg4.e("[gram-wallet] ".concat(str), th);
     }
 
     public static void q(ArrayList arrayList) {
@@ -817,7 +817,7 @@ public final class c {
     public static SpannableStringBuilder r(String str, CharSequence charSequence, int i) {
         long abs;
         String replace = charSequence.toString().replace((char) 8211, '-');
-        String M0 = qo6.M0(i, null);
+        String M0 = ki6.M0(i, null);
         if (replace.indexOf(46) < 0) {
             try {
                 long parseLong = Long.parseLong(replace);
@@ -826,11 +826,11 @@ public final class c {
                 } else {
                     abs = Math.abs(parseLong % 100) + 100;
                 }
-                M0 = qo6.J0((int) abs, str);
+                M0 = ki6.J0((int) abs, str);
             } catch (NumberFormatException unused) {
             }
         }
-        return an.L2(M0, charSequence, "%1$s");
+        return nm.L2(M0, charSequence, "%1$s");
     }
 
     public static SpannableStringBuilder t(long j, boolean z) {
@@ -852,7 +852,7 @@ public final class c {
 
     public static String u(long j, boolean z) {
         if ((j > -10000000 && j < 10000000) || z) {
-            return wib.S0(j);
+            return s7b.S0(j);
         }
         DecimalFormat decimalFormat = X;
         if (decimalFormat == null) {
@@ -921,7 +921,7 @@ public final class c {
                 throw e;
             }
         }
-        po6.j("INVALID_MNEMONIC_BACKUP_SIZE");
+        ji6.l("INVALID_MNEMONIC_BACKUP_SIZE");
         return null;
     }
 
@@ -934,29 +934,29 @@ public final class c {
     }
 
     public final String A() {
-        TL_wallet.WalletState walletState = this.e;
-        if (!(walletState instanceof TL_wallet.TL_walletState)) {
+        a2d a2dVar = this.e;
+        if (!(a2dVar instanceof b2d)) {
             return null;
         }
-        return ((TL_wallet.TL_walletState) walletState).address;
+        return ((b2d) a2dVar).address;
     }
 
-    public final ke5 B(final String str, bx0 bx0Var) {
+    public final ha5 B(final String str, bw0 bw0Var) {
         HashMap hashMap = this.R;
-        ke5 ke5Var = (ke5) hashMap.get(str);
+        ha5 ha5Var = (ha5) hashMap.get(str);
         int i = this.a;
-        if (ke5Var != null) {
-            boolean z = ke5Var.e;
+        if (ha5Var != null) {
+            boolean z = ha5Var.e;
             if (!z) {
-                if (bx0Var != null) {
-                    ke5Var.f.add(bx0Var);
+                if (bw0Var != null) {
+                    ha5Var.f.add(bw0Var);
                 }
                 return null;
-            } else if (z && ConnectionsManager.getInstance(i).getCurrentTime() < ke5Var.d + 300) {
-                if (bx0Var != null) {
-                    bx0Var.a(ke5Var);
+            } else if (z && ConnectionsManager.getInstance(i).getCurrentTime() < ha5Var.d + 300) {
+                if (bw0Var != null) {
+                    bw0Var.a(ha5Var);
                 }
-                return ke5Var;
+                return ha5Var;
             }
         }
         final ?? obj = new Object();
@@ -965,11 +965,11 @@ public final class c {
         obj.f = arrayList;
         obj.a = str;
         obj.d = ConnectionsManager.getInstance(i).getCurrentTime();
-        if (bx0Var != null) {
-            arrayList.add(bx0Var);
+        if (bw0Var != null) {
+            arrayList.add(bw0Var);
         }
         hashMap.put(str, obj);
-        Utilities.B(new jn4(this, str, (Object) obj, (byte) 12), new qhe(this) {
+        Utilities.C(new rj4(this, str, (Object) obj, (byte) 12), new d8f(this) {
             public final c b;
 
             {
@@ -990,17 +990,17 @@ public final class c {
                         tLMethod.query = sb.toString();
                         c cVar = this.b;
                         int i2 = cVar.a;
-                        ConnectionsManager.getInstance(i2).sendRequestTyped(tLMethod, new oc((byte) 0), new ex0(cVar, obj, str2, runnable, (byte) 2), kq7.w1(i2).x3, 0);
+                        ConnectionsManager.getInstance(i2).sendRequestTyped(tLMethod, new lc((byte) 0), new ew0(cVar, obj, str2, runnable, (byte) 2), gj7.w1(i2).x3, 0);
                         return;
                     default:
                         c cVar2 = this.b;
-                        ke5 ke5Var2 = obj;
+                        ha5 ha5Var2 = obj;
                         String str3 = str;
-                        cVar2.r0(new bx0(cVar2, ke5Var2, str3, (Runnable) obj2, (byte) 12), str3);
+                        cVar2.r0(new bw0(cVar2, ha5Var2, str3, (Runnable) obj2, (byte) 12), str3);
                         return;
                 }
             }
-        }, new qhe(this) {
+        }, new d8f(this) {
             public final c b;
 
             {
@@ -1021,13 +1021,13 @@ public final class c {
                         tLMethod.query = sb.toString();
                         c cVar = this.b;
                         int i2 = cVar.a;
-                        ConnectionsManager.getInstance(i2).sendRequestTyped(tLMethod, new oc((byte) 0), new ex0(cVar, obj, str2, runnable, (byte) 2), kq7.w1(i2).x3, 0);
+                        ConnectionsManager.getInstance(i2).sendRequestTyped(tLMethod, new lc((byte) 0), new ew0(cVar, obj, str2, runnable, (byte) 2), gj7.w1(i2).x3, 0);
                         return;
                     default:
                         c cVar2 = this.b;
-                        ke5 ke5Var2 = obj;
+                        ha5 ha5Var2 = obj;
                         String str3 = str;
-                        cVar2.r0(new bx0(cVar2, ke5Var2, str3, (Runnable) obj2, (byte) 12), str3);
+                        cVar2.r0(new bw0(cVar2, ha5Var2, str3, (Runnable) obj2, (byte) 12), str3);
                         return;
                 }
             }
@@ -1036,63 +1036,63 @@ public final class c {
     }
 
     public final long C() {
-        TL_wallet.WalletState walletState = this.e;
-        if (!(walletState instanceof TL_wallet.TL_walletState)) {
+        a2d a2dVar = this.e;
+        if (!(a2dVar instanceof b2d)) {
             return 0L;
         }
-        return ((TL_wallet.TL_walletState) walletState).balance;
+        return ((b2d) a2dVar).balance;
     }
 
-    public final me5 D() {
-        me5 me5Var = this.o;
-        if (me5Var == null) {
-            me5 me5Var2 = new me5(this);
-            this.o = me5Var2;
-            return me5Var2;
+    public final ja5 D() {
+        ja5 ja5Var = this.o;
+        if (ja5Var == null) {
+            ja5 ja5Var2 = new ja5(this);
+            this.o = ja5Var2;
+            return ja5Var2;
         }
-        return me5Var;
+        return ja5Var;
     }
 
-    public final void F0(ke5 ke5Var) {
-        if (ke5Var != null) {
+    public final void F0(ha5 ha5Var) {
+        if (ha5Var != null) {
             ArrayList arrayList = this.K;
             int size = arrayList.size();
             int i = 0;
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                qe5 qe5Var = (qe5) obj;
-                if (TextUtils.equals(qe5Var.a, ke5Var.a)) {
-                    qe5Var.c = ke5Var.b;
+                na5 na5Var = (na5) obj;
+                if (TextUtils.equals(na5Var.a, ha5Var.a)) {
+                    na5Var.c = ha5Var.b;
                     boolean z = true;
-                    qe5Var.d = !ke5Var.e;
-                    byte[] bArr = ke5Var.c;
-                    if (bArr == null || bArr.length <= 0 || qe5Var.f.f(bArr)) {
+                    na5Var.d = !ha5Var.e;
+                    byte[] bArr = ha5Var.c;
+                    if (bArr == null || bArr.length <= 0 || na5Var.f.f(bArr)) {
                         z = false;
                     }
-                    qe5Var.e = z;
+                    na5Var.e = z;
                 }
             }
         }
     }
 
     public final byte[] G() {
-        TL_wallet.WalletState walletState = this.e;
-        if (!(walletState instanceof TL_wallet.TL_walletState)) {
+        a2d a2dVar = this.e;
+        if (!(a2dVar instanceof b2d)) {
             return null;
         }
-        return ((TL_wallet.TL_walletState) walletState).public_key;
+        return ((b2d) a2dVar).public_key;
     }
 
-    public final void G0(TL_wallet.WalletState walletState) {
+    public final void G0(a2d a2dVar) {
         boolean z;
         b bVar;
-        if (walletState != null) {
-            if (walletState instanceof TL_wallet.TL_walletState) {
-                TL_wallet.WalletState walletState2 = this.e;
-                if (!(walletState2 instanceof TL_wallet.TL_walletState) || ((TL_wallet.TL_walletState) walletState2).balance != ((TL_wallet.TL_walletState) walletState).balance) {
+        if (a2dVar != null) {
+            if (a2dVar instanceof b2d) {
+                a2d a2dVar2 = this.e;
+                if (!(a2dVar2 instanceof b2d) || ((b2d) a2dVar2).balance != ((b2d) a2dVar).balance) {
                     z = true;
-                    this.e = walletState;
+                    this.e = a2dVar;
                     b0();
                     Z();
                     s0();
@@ -1103,7 +1103,7 @@ public final class c {
                 }
             }
             z = false;
-            this.e = walletState;
+            this.e = a2dVar;
             b0();
             Z();
             s0();
@@ -1112,9 +1112,9 @@ public final class c {
         }
     }
 
-    public final void H(boolean z, boolean z2, boolean z3, jhe jheVar) {
+    public final void H(boolean z, boolean z2, boolean z3, w7f w7fVar) {
         V("getSecretPhrase: whenReady...");
-        H0(new mz2(this, jheVar, z3, z, z2, (byte) 2));
+        H0(new sw2(this, w7fVar, z3, z, z2, (byte) 2));
     }
 
     public final void H0(Runnable runnable) {
@@ -1165,22 +1165,22 @@ public final class c {
         return false;
     }
 
-    public final void M(boolean z, boolean z2, re5 re5Var, qhe qheVar) {
+    public final void M(boolean z, boolean z2, oa5 oa5Var, d8f d8fVar) {
         try {
-            if (!WalletEngine2.isTgWalletSecretPhrase(re5Var)) {
-                qheVar.a("WRONG_CONTRACT");
+            if (!WalletEngine2.isTgWalletSecretPhrase(oa5Var)) {
+                d8fVar.a("WRONG_CONTRACT");
                 return;
             }
         } catch (Exception unused) {
         }
         try {
-            byte[] secretPhraseToPublicKey = WalletEngine2.secretPhraseToPublicKey(re5Var);
-            byte[] secretPhraseToAnchorPublicKey = WalletEngine2.secretPhraseToAnchorPublicKey(re5Var);
-            re5 b = re5Var.b();
+            byte[] secretPhraseToPublicKey = WalletEngine2.secretPhraseToPublicKey(oa5Var);
+            byte[] secretPhraseToAnchorPublicKey = WalletEngine2.secretPhraseToAnchorPublicKey(oa5Var);
+            oa5 b = oa5Var.b();
             V("import wallet: requesting proof challenge");
-            zh8.a(this.a, null, new ex0(this, b, qheVar, secretPhraseToAnchorPublicKey, (byte) 3), null, null, new yy1(this, qheVar, secretPhraseToPublicKey, b, (byte) 1), z, z2, new x94(new lb5(b, (byte) 2), (ud5) null));
+            ba8.a(this.a, null, new ew0(this, b, d8fVar, secretPhraseToAnchorPublicKey, (byte) 3), null, null, new ex1(this, d8fVar, secretPhraseToPublicKey, b, (byte) 1), z, z2, new h64(new r45(b, (byte) 4), (q95) null));
         } catch (Exception unused2) {
-            qheVar.a("INVALID_PHRASE");
+            d8fVar.a("INVALID_PHRASE");
         }
     }
 
@@ -1196,15 +1196,15 @@ public final class c {
     }
 
     public final boolean Q() {
-        ufc ufcVar = this.f;
-        if (ufcVar != null && ufcVar.available && ufcVar.left > 0 && !TextUtils.isEmpty(ufcVar.relayer_address)) {
+        wyc wycVar = this.f;
+        if (wycVar != null && wycVar.available && wycVar.left > 0 && !TextUtils.isEmpty(wycVar.relayer_address)) {
             return true;
         }
         return false;
     }
 
     public final boolean R() {
-        if ((this.e instanceof TL_wallet.TL_walletState) && this.b != null && this.c != null) {
+        if ((this.e instanceof b2d) && this.b != null && this.c != null) {
             return true;
         }
         return false;
@@ -1253,14 +1253,14 @@ public final class c {
     }
 
     public final boolean Y() {
-        if (this.m && !pxa.q.isEmpty()) {
+        if (this.m && !fna.q.isEmpty()) {
             return true;
         }
         return false;
     }
 
     public final void Z() {
-        e38.f(this.a).k(e38.i4, this);
+        yv7.f(this.a).k(yv7.i4, this);
     }
 
     public final void a0(JSONObject jSONObject) {
@@ -1298,20 +1298,20 @@ public final class c {
         HashSet hashSet2;
         JSONObject optJSONObject;
         JSONObject jSONObject2 = jSONObject;
-        rf5 rf5Var = this.t;
-        if (rf5Var != null && TextUtils.equals(rf5Var.b, A())) {
+        nb5 nb5Var = this.t;
+        if (nb5Var != null && TextUtils.equals(nb5Var.b, A())) {
             String optString2 = jSONObject2.optString("type");
             String str12 = "finality";
             String optString3 = jSONObject2.optString("finality");
             V("streaming " + optString2 + ", finality: " + optString3);
-            if ("account_state_change".equals(optString2) && "finalized".equals(optString3) && (this.e instanceof TL_wallet.TL_walletState) && (optJSONObject = jSONObject2.optJSONObject("state")) != null) {
+            if ("account_state_change".equals(optString2) && "finalized".equals(optString3) && (this.e instanceof b2d) && (optJSONObject = jSONObject2.optJSONObject("state")) != null) {
                 try {
                     long parseLong = Long.parseLong(optJSONObject.getString("balance"));
-                    if (parseLong >= 0 && ((TL_wallet.TL_walletState) this.e).balance != parseLong) {
+                    if (parseLong >= 0 && ((b2d) this.e).balance != parseLong) {
                         V("streaming updates balance to " + parseLong);
                         this.k = System.currentTimeMillis();
                         this.l = true;
-                        ((TL_wallet.TL_walletState) this.e).balance = parseLong;
+                        ((b2d) this.e).balance = parseLong;
                         b0();
                         Z();
                         b bVar = this.n;
@@ -1491,9 +1491,9 @@ public final class c {
                                                 wallettransaction3.failed = false;
                                                 wallettransaction3.phase = f2.phase;
                                                 arrayList4.remove(wallettransaction3);
-                                                ve5 ve5Var = (ve5) cVar2.u.remove(wallettransaction3);
-                                                if (ve5Var != null) {
-                                                    ve5Var.c();
+                                                sa5 sa5Var = (sa5) cVar2.u.remove(wallettransaction3);
+                                                if (sa5Var != null) {
+                                                    sa5Var.c();
                                                 }
                                             } else {
                                                 i10 = i11;
@@ -1611,7 +1611,7 @@ public final class c {
                                             str9 = str16;
                                             hashMap3.put(k, jSONObject2.optString(str9));
                                         }
-                                        StringBuilder l = w50.l("stream inserted ", k);
+                                        StringBuilder l = h50.l("stream inserted ", k);
                                         String str17 = wallettransaction4.id;
                                         if (str17 != null && !TextUtils.equals(str17, k)) {
                                             str10 = " as " + wallettransaction4.id;
@@ -1631,12 +1631,12 @@ public final class c {
                                             String str19 = walletTransactionPeer2.domain;
                                             hashMap = hashMap3;
                                             cVar = cVar2;
-                                            cVar.p0(new ex0((Object) bVar2, wallettransaction4.id, (Object) str18, (Object) str19, (byte) 7), str18);
+                                            cVar.q0(new ew0((Object) bVar2, wallettransaction4.id, (Object) str18, (Object) str19, (byte) 7), str18);
                                         }
                                         if (wallettransaction14 == null && A0(wallettransaction4)) {
-                                            od5 od5Var = cVar.J;
-                                            an.r(od5Var);
-                                            an.i3(od5Var, 300L);
+                                            l95 l95Var = cVar.J;
+                                            nm.r(l95Var);
+                                            nm.i3(l95Var, 300L);
                                         }
                                         z = true;
                                         i9 = i + 1;
@@ -1715,30 +1715,30 @@ public final class c {
                     return;
                 }
             }
-            od5 od5Var2 = this.I;
-            an.r(od5Var2);
-            an.i3(od5Var2, 250L);
+            l95 l95Var2 = this.I;
+            nm.r(l95Var2);
+            nm.i3(l95Var2, 250L);
         }
     }
 
     public final void b0() {
         byte[] bArr;
         String str;
-        TL_wallet.WalletState walletState = this.e;
-        if (walletState instanceof TL_wallet.TL_walletState) {
-            TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState;
-            str = tL_walletState.address;
-            bArr = tL_walletState.public_key;
+        a2d a2dVar = this.e;
+        if (a2dVar instanceof b2d) {
+            b2d b2dVar = (b2d) a2dVar;
+            str = b2dVar.address;
+            bArr = b2dVar.public_key;
         } else {
             bArr = null;
             str = null;
         }
-        hf5 hf5Var = this.c;
-        if (hf5Var != null && !TextUtils.equals(hf5Var.c, str)) {
+        db5 db5Var = this.c;
+        if (db5Var != null && !TextUtils.equals(db5Var.c, str)) {
             if (str == null) {
                 V("received empty state, leaving wallet storage of " + this.c.c);
             } else {
-                StringBuilder p = g19.p("received new state of ", str, ", leaving wallet storage of ");
+                StringBuilder p = vs8.p("received new state of ", str, ", leaving wallet storage of ");
                 p.append(this.c.c);
                 V(p.toString());
             }
@@ -1746,13 +1746,13 @@ public final class c {
         }
         if (!TextUtils.isEmpty(str) && this.c == null) {
             V("setting up wallet storage of " + str);
-            this.c = new hf5(this.a, org.telegram.messenger.a.b, str);
+            this.c = new db5(this.a, org.telegram.messenger.a.b, str);
             V("storage public keys = " + this.c.n().length);
         }
-        me5 me5Var = this.o;
-        if (me5Var != null && !TextUtils.equals(me5Var.e, str)) {
-            me5Var.e = str;
-            me5Var.b();
+        ja5 ja5Var = this.o;
+        if (ja5Var != null && !TextUtils.equals(ja5Var.e, str)) {
+            ja5Var.e = str;
+            ja5Var.b();
         }
         if (this.b != null && !TextUtils.equals(this.d, str)) {
             this.b.close();
@@ -1776,7 +1776,7 @@ public final class c {
             }
         }
         int i2 = 0;
-        if ((this.e instanceof TL_wallet.TL_walletState) && this.b != null) {
+        if ((this.e instanceof b2d) && this.b != null) {
             ArrayList arrayList = this.x;
             int size = arrayList.size();
             int i3 = 0;
@@ -1785,12 +1785,12 @@ public final class c {
                 i3++;
                 Runnable runnable = (Runnable) ((WeakReference) obj).get();
                 if (runnable != null) {
-                    an.h3(runnable);
+                    nm.h3(runnable);
                 }
             }
             this.x.clear();
         }
-        if ((this.e instanceof TL_wallet.TL_walletState) && this.b != null && this.f != null) {
+        if ((this.e instanceof b2d) && this.b != null && this.f != null) {
             ArrayList arrayList2 = this.y;
             int size2 = arrayList2.size();
             while (i2 < size2) {
@@ -1798,7 +1798,7 @@ public final class c {
                 i2++;
                 Runnable runnable2 = (Runnable) ((WeakReference) obj2).get();
                 if (runnable2 != null) {
-                    an.h3(runnable2);
+                    nm.h3(runnable2);
                 }
             }
             this.y.clear();
@@ -1811,7 +1811,7 @@ public final class c {
 
     public final void c(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
         boolean z;
-        me5 me5Var;
+        ja5 ja5Var;
         TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
         boolean z2 = false;
         if ((walletTransactionPeer instanceof TL_wallet.walletTransactionPeerStaking) && !(wallettransaction2.peer instanceof TL_wallet.walletTransactionPeerStaking)) {
@@ -1864,14 +1864,14 @@ public final class c {
             }
         }
         h(wallettransaction, !wallettransaction2.failed, wallettransaction2.tx_hash);
-        if (wallettransaction.nft != null && (me5Var = this.o) != null) {
-            me5Var.i(wallettransaction);
+        if (wallettransaction.nft != null && (ja5Var = this.o) != null) {
+            ja5Var.i(wallettransaction);
             this.o.d();
         }
     }
 
-    public final void c0(yec yecVar) {
-        String str = yecVar.msg_hash;
+    public final void c0(ayc aycVar) {
+        String str = aycVar.msg_hash;
         if (!TextUtils.isEmpty(str) && B0(str) != null) {
             ArrayList arrayList = this.p;
             ArrayList arrayList2 = new ArrayList(arrayList);
@@ -1882,16 +1882,16 @@ public final class c {
                 i++;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
                 String str2 = wallettransaction.messageHash;
-                String str3 = yecVar.msg_hash;
+                String str3 = aycVar.msg_hash;
                 if (!TextUtils.isEmpty(str2) && !TextUtils.isEmpty(str3) && t0(str2, str3)) {
-                    d(wallettransaction, yecVar);
+                    d(wallettransaction, aycVar);
                     return;
                 }
             }
-            TL_wallet.walletTransaction wallettransaction2 = yecVar.transaction;
+            TL_wallet.walletTransaction wallettransaction2 = aycVar.transaction;
             if (wallettransaction2 != null) {
-                wallettransaction2.messageHash = yecVar.msg_hash;
-                wallettransaction2.gasless = yecVar.gasless;
+                wallettransaction2.messageHash = aycVar.msg_hash;
+                wallettransaction2.gasless = aycVar.gasless;
                 wallettransaction2.pending = false;
                 arrayList.add(0, wallettransaction2);
                 J().l();
@@ -1900,10 +1900,10 @@ public final class c {
         }
     }
 
-    public final void d(TL_wallet.walletTransaction wallettransaction, yec yecVar) {
-        wallettransaction.messageHash = yecVar.msg_hash;
-        wallettransaction.gasless = yecVar.gasless;
-        TL_wallet.walletTransaction wallettransaction2 = yecVar.transaction;
+    public final void d(TL_wallet.walletTransaction wallettransaction, ayc aycVar) {
+        wallettransaction.messageHash = aycVar.msg_hash;
+        wallettransaction.gasless = aycVar.gasless;
+        TL_wallet.walletTransaction wallettransaction2 = aycVar.transaction;
         if (wallettransaction2 != null) {
             c(wallettransaction, wallettransaction2);
         } else {
@@ -1911,21 +1911,21 @@ public final class c {
         }
     }
 
-    public final void d0(ufc ufcVar) {
-        this.f = ufcVar;
+    public final void d0(wyc wycVar) {
+        this.f = wycVar;
         b0();
         Z();
     }
 
     public final boolean e() {
-        TL_wallet.WalletState walletState = this.e;
-        if (!(walletState instanceof TL_wallet.TL_walletState)) {
+        a2d a2dVar = this.e;
+        if (!(a2dVar instanceof b2d)) {
             return false;
         }
-        TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState;
-        if (!tL_walletState.backup_enabled) {
-            hf5 hf5Var = this.c;
-            if (hf5Var == null || !hf5Var.f(tL_walletState.public_key)) {
+        b2d b2dVar = (b2d) a2dVar;
+        if (!b2dVar.backup_enabled) {
+            db5 db5Var = this.c;
+            if (db5Var == null || !db5Var.f(b2dVar.public_key)) {
                 return false;
             }
             return true;
@@ -1933,18 +1933,18 @@ public final class c {
         return true;
     }
 
-    public final void e0(vfc vfcVar) {
-        G0(vfcVar.state);
+    public final void e0(xyc xycVar) {
+        G0(xycVar.state);
     }
 
     public final boolean f() {
-        hf5 hf5Var;
-        TL_wallet.WalletState walletState = this.e;
-        if (!(walletState instanceof TL_wallet.TL_walletState)) {
+        db5 db5Var;
+        a2d a2dVar = this.e;
+        if (!(a2dVar instanceof b2d)) {
             return false;
         }
-        TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState;
-        if (tL_walletState.backup_enabled || ((hf5Var = this.c) != null && hf5Var.f(tL_walletState.public_key))) {
+        b2d b2dVar = (b2d) a2dVar;
+        if (b2dVar.backup_enabled || ((db5Var = this.c) != null && db5Var.f(b2dVar.public_key))) {
             return false;
         }
         return true;
@@ -1959,9 +1959,9 @@ public final class c {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            re5 re5Var = ((a) obj).b;
-            if (re5Var != null) {
-                re5Var.close();
+            oa5 oa5Var = ((a) obj).b;
+            if (oa5Var != null) {
+                oa5Var.close();
             }
         }
         arrayList.clear();
@@ -2023,8 +2023,8 @@ public final class c {
                 Object obj = arrayList.get(i);
                 i++;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                if (!wallettransaction.pending || !TextUtils.equals(((ve5) hashMap.get(wallettransaction)).b, wallettransaction.messageHash)) {
-                    ((ve5) hashMap.remove(wallettransaction)).c();
+                if (!wallettransaction.pending || !TextUtils.equals(((sa5) hashMap.get(wallettransaction)).b, wallettransaction.messageHash)) {
+                    ((sa5) hashMap.remove(wallettransaction)).c();
                 }
             }
             ArrayList arrayList2 = this.p;
@@ -2037,14 +2037,14 @@ public final class c {
                 if (wallettransaction2.pending && !TextUtils.isEmpty(wallettransaction2.messageHash) && !hashMap.containsKey(wallettransaction2)) {
                     String str = wallettransaction2.messageHash;
                     String A = A();
-                    ve5 ve5Var = new ve5(this.a, str, A, new qd5(this, wallettransaction2), new qd5(this, wallettransaction2));
-                    hashMap.put(wallettransaction2, ve5Var);
-                    if (!ve5Var.f && !TextUtils.isEmpty(str)) {
-                        ve5Var.f = true;
-                        ve5Var.h = 0;
-                        ve5Var.b();
+                    sa5 sa5Var = new sa5(this.a, str, A, new n95(this, wallettransaction2), new n95(this, wallettransaction2));
+                    hashMap.put(wallettransaction2, sa5Var);
+                    if (!sa5Var.f && !TextUtils.isEmpty(str)) {
+                        sa5Var.f = true;
+                        sa5Var.h = 0;
+                        sa5Var.b();
                         if (!TextUtils.isEmpty(A)) {
-                            an.i3(ve5Var.m, 8000L);
+                            nm.i3(sa5Var.m, 8000L);
                         }
                     }
                 }
@@ -2057,43 +2057,43 @@ public final class c {
         } else {
             z = false;
         }
-        rf5 rf5Var = this.t;
-        if (rf5Var != null && rf5Var.d) {
+        nb5 nb5Var = this.t;
+        if (nb5Var != null && nb5Var.d) {
             z2 = true;
         } else {
             z2 = false;
         }
-        if (z2 != z || (z2 && rf5Var != null && !TextUtils.equals(rf5Var.b, A()))) {
-            rf5 rf5Var2 = this.t;
+        if (z2 != z || (z2 && nb5Var != null && !TextUtils.equals(nb5Var.b, A()))) {
+            nb5 nb5Var2 = this.t;
             if (z) {
-                if (rf5Var2 != null && !TextUtils.equals(rf5Var2.b, A())) {
+                if (nb5Var2 != null && !TextUtils.equals(nb5Var2.b, A())) {
                     this.t.h();
                     this.t = null;
                 }
-                rf5 rf5Var3 = this.t;
-                if (rf5Var3 == null) {
-                    rf5Var3 = new rf5(this.a, A(), this);
-                    this.t = rf5Var3;
+                nb5 nb5Var3 = this.t;
+                if (nb5Var3 == null) {
+                    nb5Var3 = new nb5(this.a, A(), this);
+                    this.t = nb5Var3;
                 }
-                boolean z3 = rf5Var3.d;
+                boolean z3 = nb5Var3.d;
                 if (!z3) {
-                    String str2 = rf5Var3.b;
+                    String str2 = nb5Var3.b;
                     if (!z3 && !TextUtils.isEmpty(str2)) {
-                        rf5Var3.d("starting; address=" + str2);
-                        rf5Var3.d = true;
-                        rf5Var3.j = 0;
-                        rf5Var3.e();
+                        nb5Var3.d("starting; address=" + str2);
+                        nb5Var3.d = true;
+                        nb5Var3.j = 0;
+                        nb5Var3.e();
                         return;
                     }
-                    rf5Var3.d("start ignored: running=" + rf5Var3.d + ", emptyAddress=" + TextUtils.isEmpty(str2));
+                    nb5Var3.d("start ignored: running=" + nb5Var3.d + ", emptyAddress=" + TextUtils.isEmpty(str2));
                     return;
                 }
                 return;
             }
-            if (rf5Var2 != null) {
-                rf5Var2.h();
+            if (nb5Var2 != null) {
+                nb5Var2.h();
             }
-            an.r(this.I);
+            nm.r(this.I);
         }
     }
 
@@ -2129,17 +2129,17 @@ public final class c {
                 if (z) {
                     aVar.a();
                 } else {
-                    re5 re5Var = aVar.b;
-                    if (re5Var != null) {
-                        re5Var.close();
+                    oa5 oa5Var = aVar.b;
+                    if (oa5Var != null) {
+                        oa5Var.close();
                     }
                 }
                 arrayList.remove(aVar);
             }
         }
-        qhe qheVar = (qhe) this.q.remove(wallettransaction);
-        if (qheVar != null) {
-            qheVar.a(Boolean.valueOf(z));
+        d8f d8fVar = (d8f) this.q.remove(wallettransaction);
+        if (d8fVar != null) {
+            d8fVar.a(Boolean.valueOf(z));
         }
         V("completed pending transaction: msg_hash=" + wallettransaction.messageHash + ", body_hash=" + wallettransaction.gaslessMessageBodyHash + ", transaction_id=" + wallettransaction.id + ", tx_hash=" + wallettransaction.tx_hash + ", success=" + z);
         J.l();
@@ -2176,23 +2176,23 @@ public final class c {
         return nftitem2;
     }
 
-    public final void j(TLRPC.User user, TL_wallet.nftItem nftitem, qoc qocVar, qhe qheVar, qhe qheVar2) {
+    public final void j(qzc qzcVar, TL_wallet.nftItem nftitem, rfd rfdVar, d8f d8fVar, d8f d8fVar2) {
         String message;
-        ee5 ee5Var;
+        aa5 aa5Var;
         try {
-            int indexOf = qocVar.nft_address.indexOf(58);
-            String str = qocVar.nft_address;
+            int indexOf = rfdVar.nft_address.indexOf(58);
+            String str = rfdVar.nft_address;
             if (indexOf >= 0) {
                 str = l0(str, true);
             }
             String str2 = str;
-            vg5 k = k(qocVar);
-            if (qheVar2 == null) {
-                ee5Var = null;
+            rc5 k = k(rfdVar);
+            if (d8fVar2 == null) {
+                aa5Var = null;
             } else {
-                ee5Var = new ee5(this, qheVar2, (byte) 0);
+                aa5Var = new aa5(this, d8fVar2, (byte) 0);
             }
-            v0(user, str2, 0L, null, null, nftitem, null, qheVar, ee5Var, k, null, null);
+            v0(qzcVar, str2, 0L, null, null, nftitem, null, d8fVar, aa5Var, k, null, null);
         } catch (Exception e) {
             p("depositNFT: invalid payload", e);
             if (e.getMessage() == null) {
@@ -2200,44 +2200,44 @@ public final class c {
             } else {
                 message = e.getMessage();
             }
-            qheVar.a(message);
+            d8fVar.a(message);
         }
     }
 
-    public final void k0(re5 re5Var, boolean z, jhe jheVar) {
-        re5 b = re5Var.b();
+    public final void k0(oa5 oa5Var, boolean z, w7f w7fVar) {
+        oa5 b = oa5Var.b();
         V("requesting proof challenge");
-        ConnectionsManager.getInstance(this.a).sendRequestTyped(new skd((byte) 1), new oc((byte) 0), new ce5(this, b, jheVar, z, (byte) 0));
+        ConnectionsManager.getInstance(this.a).sendRequestTyped(new wxd((byte) 13), new lc((byte) 0), new z95(this, b, w7fVar, z, (byte) 0));
     }
 
-    public final Runnable l(qoc qocVar, jhe jheVar) {
+    public final Runnable l(rfd rfdVar, w7f w7fVar) {
         try {
             boolean[] zArr = new boolean[1];
-            H0(new wd5(this, zArr, jheVar, k(qocVar), (byte) 1));
-            return new jp1(zArr, (byte) 4);
+            H0(new t95(this, zArr, w7fVar, k(rfdVar), (byte) 1));
+            return new yn1(zArr, (byte) 4);
         } catch (Exception e) {
             p("emulateDepositNFT: invalid payload", e);
-            an.h3(new vd5(jheVar, e, (byte) 1));
-            return new wd((byte) 10);
+            nm.h3(new s95(w7fVar, e, (byte) 1));
+            return new sd((byte) 10);
         }
     }
 
-    public final Runnable m(pe5 pe5Var, jhe jheVar) {
+    public final Runnable m(ma5 ma5Var, w7f w7fVar) {
         try {
             boolean[] zArr = new boolean[1];
-            H0(new wd5(this, zArr, jheVar, j0(pe5Var), (byte) 0));
-            return new jp1(zArr, (byte) 3);
+            H0(new t95(this, zArr, w7fVar, j0(ma5Var), (byte) 0));
+            return new yn1(zArr, (byte) 3);
         } catch (Exception e) {
             p("emulatePreparedMessage: invalid message", e);
-            an.h3(new vd5(jheVar, e, (byte) 0));
-            return new wd((byte) 10);
+            nm.h3(new s95(w7fVar, e, (byte) 0));
+            return new sd((byte) 10);
         }
     }
 
     public final void m0() {
         int i;
         this.M = A();
-        ArrayList o = hf5.o(org.telegram.messenger.a.b, mfe.h(this.a).e());
+        ArrayList o = db5.o(org.telegram.messenger.a.b, b6f.h(this.a).e());
         o.remove(this.M);
         HashMap hashMap = new HashMap();
         ArrayList arrayList = this.K;
@@ -2246,8 +2246,8 @@ public final class c {
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            qe5 qe5Var = (qe5) obj;
-            hashMap.put(qe5Var.a, qe5Var);
+            na5 na5Var = (na5) obj;
+            hashMap.put(na5Var.a, na5Var);
         }
         this.K.clear();
         int size2 = o.size();
@@ -2256,84 +2256,84 @@ public final class c {
             Object obj2 = o.get(i3);
             i3++;
             String str = (String) obj2;
-            qe5 qe5Var2 = (qe5) hashMap.get(str);
-            if (qe5Var2 == null) {
-                qe5Var2 = new qe5(new hf5(this.a, org.telegram.messenger.a.b, str));
+            na5 na5Var2 = (na5) hashMap.get(str);
+            if (na5Var2 == null) {
+                na5Var2 = new na5(new db5(this.a, org.telegram.messenger.a.b, str));
             }
-            hf5 hf5Var = qe5Var2.f;
-            synchronized (hf5.g) {
+            db5 db5Var = na5Var2.f;
+            synchronized (db5.g) {
                 try {
-                    i = hf5Var.s().a;
+                    i = db5Var.s().a;
                 } catch (Exception e) {
-                    hf5Var.m(e);
+                    db5Var.m(e);
                     i = 0;
                 }
             }
-            qe5Var2.b = i;
-            this.K.add(qe5Var2);
+            na5Var2.b = i;
+            this.K.add(na5Var2);
             B(str, null);
-            F0((ke5) this.R.get(str));
+            F0((ha5) this.R.get(str));
         }
-        Collections.sort(this.K, new v43((byte) 24));
+        Collections.sort(this.K, new a23((byte) 25));
     }
 
-    public final lb5 n(String str, long j, String str2, byte[] bArr, jhe jheVar) {
-        he5 he5Var = new he5(this, str, j, str2, bArr, jheVar);
-        H0(he5Var);
-        return new lb5(he5Var, (byte) 1);
+    public final r45 n(String str, long j, String str2, byte[] bArr, w7f w7fVar) {
+        ea5 ea5Var = new ea5(this, str, j, str2, bArr, w7fVar);
+        H0(ea5Var);
+        return new r45(ea5Var, (byte) 3);
     }
 
     public final void n0() {
         V("requesting gasless info");
-        this.E = ConnectionsManager.getInstance(this.a).sendRequestTyped(new TLMethod(), new oc((byte) 0), new pd5(this, (byte) 2));
+        this.E = ConnectionsManager.getInstance(this.a).sendRequestTyped(new wxd((byte) 12), new lc((byte) 0), new m95(this, (byte) 2));
     }
 
     public final void o0() {
         V("requesting state");
-        this.D = ConnectionsManager.getInstance(this.a).sendRequestTyped(new TLMethod(), new oc((byte) 0), new pd5(this, (byte) 1));
+        this.D = ConnectionsManager.getInstance(this.a).sendRequestTyped(new wxd((byte) 14), new lc((byte) 0), new m95(this, (byte) 1));
     }
 
-    public final void p0(jhe jheVar, String str) {
+    public final void p0(qzc qzcVar, w7f w7fVar) {
+        if (qzcVar == null) {
+            w7fVar.a(null, null);
+            return;
+        }
+        Long valueOf = Long.valueOf(qzcVar.id);
+        HashMap hashMap = this.P;
+        if (hashMap.containsKey(valueOf)) {
+            w7fVar.a((d2d) hashMap.get(Long.valueOf(qzcVar.id)), null);
+            return;
+        }
+        dce dceVar = new dce();
+        dceVar.force = true;
+        ArrayList<b9c> arrayList = dceVar.id;
+        int i = this.a;
+        arrayList.add(gj7.w1(i).u1(qzcVar));
+        ConnectionsManager.getInstance(i).sendRequestTyped(dceVar, new lc((byte) 0), new p(this, w7fVar, qzcVar, (byte) 13));
+    }
+
+    public final void q0(w7f w7fVar, String str) {
         if (str == null) {
-            jheVar.a(null, null);
+            w7fVar.a(null, null);
             return;
         }
         HashMap hashMap = this.Q;
         if (hashMap.containsKey(str)) {
-            jheVar.a((TL_wallet.walletUserAddress) hashMap.get(str), null);
+            w7fVar.a((d2d) hashMap.get(str), null);
             return;
         }
-        jkd jkdVar = new jkd();
-        jkdVar.addresses.add(str);
-        ConnectionsManager.getInstance(this.a).sendRequestTyped(jkdVar, new oc((byte) 0), new o(this, str, jheVar, (byte) 12));
+        dce dceVar = new dce();
+        dceVar.addresses.add(str);
+        ConnectionsManager.getInstance(this.a).sendRequestTyped(dceVar, new lc((byte) 0), new p(this, str, w7fVar, (byte) 12));
     }
 
-    public final void q0(TLRPC.User user, jhe jheVar) {
-        if (user == null) {
-            jheVar.a(null, null);
-            return;
-        }
-        Long valueOf = Long.valueOf(user.id);
-        HashMap hashMap = this.P;
-        if (hashMap.containsKey(valueOf)) {
-            jheVar.a((TL_wallet.walletUserAddress) hashMap.get(Long.valueOf(user.id)), null);
-            return;
-        }
-        jkd jkdVar = new jkd();
-        jkdVar.force = true;
-        ArrayList<TLRPC.InputUser> arrayList = jkdVar.id;
-        int i = this.a;
-        arrayList.add(kq7.w1(i).u1(user));
-        ConnectionsManager.getInstance(i).sendRequestTyped(jkdVar, new oc((byte) 0), new o(this, jheVar, user, (byte) 13));
-    }
-
-    public final void r0(qhe qheVar, String str) {
+    public final void r0(d8f d8fVar, String str) {
         JSONObject jSONObject;
         ?? tLMethod = new TLMethod();
         tLMethod.post = true;
         tLMethod.endpoint = "/api/v2/runGetMethod";
         JSONArray jSONArray = new JSONArray();
-        boolean z = hy0.U0;
+        boolean z = hx0.U0;
         try {
             jSONObject = new JSONObject();
             jSONObject.put("address", str);
@@ -2344,7 +2344,7 @@ public final class c {
         }
         tLMethod.payload = jSONObject.toString();
         int i = this.a;
-        ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod, new oc((byte) 0), new vi2(this, str, qheVar), kq7.w1(i).x3, 0);
+        ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod, new lc((byte) 0), new jg2(this, str, d8fVar), gj7.w1(i).x3, 0);
     }
 
     public final CharSequence s(long j, boolean z) {
@@ -2354,7 +2354,7 @@ public final class c {
         char charAt;
         String r;
         String g = this.h.g();
-        TL_wallet.currencyRate j2 = this.h.j();
+        uxb j2 = this.h.j();
         String str = "";
         if (j2 != null) {
             String str2 = j2.symbol;
@@ -2366,7 +2366,7 @@ public final class c {
             int i2 = j2.exp;
             double d = j2.rate;
             if (d > 0.0d && !Double.isNaN(d) && !Double.isInfinite(d)) {
-                double d2 = d * kq7.w1(this.a).r4.k.i;
+                double d2 = d * gj7.w1(this.a).r4.k.i;
                 int min = Math.min(i2, 20);
                 boolean z5 = false;
                 int max = Math.max(0, min);
@@ -2416,9 +2416,9 @@ public final class c {
                     str = " ";
                 }
                 if (z2) {
-                    r = kl4.r(g, str, format);
+                    r = rh4.r(g, str, format);
                 } else {
-                    r = kl4.r(format, str, g);
+                    r = rh4.r(format, str, g);
                 }
                 if (z5) {
                     r = "-".concat(r);
@@ -2426,7 +2426,7 @@ public final class c {
                 int indexOf = r.indexOf(8387);
                 if (indexOf >= 0) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(r);
-                    spannableStringBuilder.setSpan(new ice(an.r1("fonts/gram.ttf")), indexOf, indexOf + 1, 33);
+                    spannableStringBuilder.setSpan(new a3f(nm.r1("fonts/gram.ttf")), indexOf, indexOf + 1, 33);
                     return spannableStringBuilder;
                 }
                 return r;
@@ -2448,33 +2448,33 @@ public final class c {
         }
     }
 
-    public final void u0(TLRPC.User user, String str, long j, String str2, byte[] bArr, TL_wallet.nftItem nftitem, String str3, qhe qheVar, qhe qheVar2) {
-        v0(user, str, j, str2, bArr, nftitem, str3, qheVar, qheVar2, null, null, null);
+    public final void u0(qzc qzcVar, String str, long j, String str2, byte[] bArr, TL_wallet.nftItem nftitem, String str3, d8f d8fVar, d8f d8fVar2) {
+        v0(qzcVar, str, j, str2, bArr, nftitem, str3, d8fVar, d8fVar2, null, null, null);
     }
 
-    public final void v0(TLRPC.User user, String str, long j, String str2, byte[] bArr, TL_wallet.nftItem nftitem, String str3, qhe qheVar, qhe qheVar2, vg5 vg5Var, vg5 vg5Var2, pe5 pe5Var) {
+    public final void v0(qzc qzcVar, String str, long j, String str2, byte[] bArr, TL_wallet.nftItem nftitem, String str3, d8f d8fVar, d8f d8fVar2, rc5 rc5Var, rc5 rc5Var2, ma5 ma5Var) {
         String A = A();
         V("send to " + str + ", amount " + j + ", when ready...");
-        H0(new rd5(this, str, qheVar, nftitem, A, str2, bArr, j, pe5Var, vg5Var, user, str3, qheVar2, vg5Var2, (byte) 0));
+        H0(new o95(this, str, d8fVar, nftitem, A, str2, bArr, j, ma5Var, rc5Var, qzcVar, str3, d8fVar2, rc5Var2, (byte) 0));
     }
 
-    public final void w0(pe5 pe5Var, qhe qheVar, qhe qheVar2, Runnable runnable) {
+    public final void w0(ma5 ma5Var, d8f d8fVar, d8f d8fVar2, Runnable runnable) {
         String message;
-        vg5 j0;
+        rc5 j0;
         try {
-            vg5 j02 = j0(pe5Var);
-            String str = ((ug5) j02.b.get(0)).a;
-            pe5 pe5Var2 = pe5Var.f;
-            if (pe5Var2 != null) {
+            rc5 j02 = j0(ma5Var);
+            String str = ((qc5) j02.b.get(0)).a;
+            ma5 ma5Var2 = ma5Var.f;
+            if (ma5Var2 != null) {
                 try {
-                    j0 = j0(pe5Var2);
+                    j0 = j0(ma5Var2);
                 } catch (Exception e) {
                     p("sendPreparedMessage: invalid gasless message, sending the normal one", e);
                 }
-                v0(null, str, pe5Var.b, null, null, null, null, qheVar, new vo7(this, qheVar2, runnable, (byte) 21), j02, j0, pe5Var);
+                v0(null, str, ma5Var.b, null, null, null, null, d8fVar, new sh7(this, d8fVar2, runnable, (byte) 21), j02, j0, ma5Var);
             }
             j0 = null;
-            v0(null, str, pe5Var.b, null, null, null, null, qheVar, new vo7(this, qheVar2, runnable, (byte) 21), j02, j0, pe5Var);
+            v0(null, str, ma5Var.b, null, null, null, null, d8fVar, new sh7(this, d8fVar2, runnable, (byte) 21), j02, j0, ma5Var);
         } catch (Exception e2) {
             p("sendPreparedMessage: invalid message", e2);
             if (e2.getMessage() == null) {
@@ -2482,14 +2482,14 @@ public final class c {
             } else {
                 message = e2.getMessage();
             }
-            qheVar.a(message);
+            d8fVar.a(message);
         }
     }
 
     public final void y0() {
         HashMap hashMap = this.u;
-        for (ve5 ve5Var : hashMap.values()) {
-            ve5Var.c();
+        for (sa5 sa5Var : hashMap.values()) {
+            sa5Var.c();
         }
         hashMap.clear();
     }

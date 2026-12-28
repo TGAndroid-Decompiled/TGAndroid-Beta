@@ -1,184 +1,71 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class o85 extends Drawable {
-    public static v85 G = new v85();
-    public int A;
-    public Integer B;
-    public long C;
-    public Bitmap D;
-    public Paint E;
-    public int F;
-    public final View a;
-    public final krd b;
-    public final Paint c;
-    public final Paint d;
-    public final RectF e;
-    private final Path f;
-    public final boolean g;
-    public TL_stars.starGiftAttributeBackdrop h;
-    public int i;
-    public RadialGradient j;
-    public final Matrix k;
-    public final n85 l;
-    public int[] m;
-    public LinearGradient n;
-    private final Path o;
-    public final Matrix p;
-    public boolean q;
-    public final Paint r;
-    public final go s;
-    public float t;
-    public boolean u;
-    public int v;
-    public boolean w;
-    public boolean x;
-    public int y;
-    public float z;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class o85 {
+    public static boolean b = false;
+    public static boolean c = false;
+    public static final int e = 0;
+    public static final AtomicBoolean a = new AtomicBoolean();
+    public static final AtomicBoolean d = new AtomicBoolean();
 
-    public o85(krd krdVar, View view, boolean z) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new RectF();
-        this.f = new Path();
-        this.k = new Matrix();
-        this.o = new Path();
-        this.p = new Matrix();
-        Paint paint3 = new Paint(1);
-        this.r = paint3;
-        this.s = new go(new bp4(this, (byte) 27), 320L, d93.h);
-        this.t = an.M(11.0f);
-        this.w = true;
-        this.x = false;
-        int i = ord.X5;
-        this.A = i;
-        this.a = view;
-        this.b = krdVar;
-        n85 n85Var = new n85(this, view, an.M(28.0f));
-        this.l = n85Var;
-        view.addOnAttachStateChangeListener(new ke(this, (byte) 10));
-        if (view.isAttachedToWindow()) {
-            n85Var.a();
+    public static int a(Context context) {
+        try {
+            return context.getPackageManager().getPackageInfo("com.google.android.gms", 0).versionCode;
+        } catch (PackageManager.NameNotFoundException unused) {
+            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
+            return 0;
         }
-        this.g = z;
-        int u0 = ord.u0(i, krdVar);
-        this.y = u0;
-        paint.setColor(u0);
-        a(z);
-        Paint.Style style = Paint.Style.STROKE;
-        paint3.setStyle(style);
-        paint2.setStyle(style);
     }
 
-    public final void a(boolean z) {
+    public static boolean b(Context context) {
         int i;
-        if (z) {
-            i = ord.u0(ord.U5, this.b);
-        } else {
-            i = 0;
+        try {
+            if (!c) {
+                cl0 a2 = a1g.a(context);
+                if (Build.VERSION.SDK_INT >= 28) {
+                    i = 134217792;
+                } else {
+                    i = 64;
+                }
+                PackageInfo a3 = a2.a(i, "com.google.android.gms");
+                s85.a(context);
+                if (a3 != null && !s85.b(a3, false) && s85.b(a3, true)) {
+                    b = true;
+                } else {
+                    b = false;
+                }
+            }
+        } catch (PackageManager.NameNotFoundException e2) {
+            Log.w("GooglePlayServicesUtil", "Cannot find Google Play services package name.", e2);
+        } finally {
+            c = true;
         }
-        if (this.u == z && (!z || this.v == i)) {
-            return;
+        if (!b && "user".equals(Build.TYPE)) {
+            return false;
         }
-        this.u = z;
-        Paint paint = this.c;
-        if (z) {
-            this.v = i;
-            paint.setShadowLayer(an.M(1.66f), 0.0f, an.M(0.33f), i);
-            return;
-        }
-        paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
-    }
-
-    public final void b(android.graphics.Canvas r34, float r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o85.b(android.graphics.Canvas, float):void");
-    }
-
-    public final void c() {
-        this.a.invalidate();
-        if (getCallback() != null) {
-            getCallback().invalidateDrawable(this);
-        }
-    }
-
-    public final void d(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        if (this.h != stargiftattributebackdrop) {
-            this.j = null;
-        }
-        this.h = stargiftattributebackdrop;
-        c();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        b(canvas, 0.0f);
-    }
-
-    public final void e(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.C = 0L;
-        n85 n85Var = this.l;
-        if (stargiftattributepattern == null) {
-            n85Var.g(null, false);
-            return;
-        }
-        n85Var.i(stargiftattributepattern.document, false);
-        TLRPC.Document document = stargiftattributepattern.document;
-        if (document != null) {
-            this.C = document.id;
-        }
-    }
-
-    public final void f(boolean z, boolean z2) {
-        if (this.q == z) {
-            return;
-        }
-        this.q = z;
-        if (!z2) {
-            this.s.a(z);
-        }
-        c();
-    }
-
-    public final void g(int[] iArr) {
-        if (this.m == iArr) {
-            return;
-        }
-        this.m = iArr;
-        this.n = null;
-        c();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final boolean getPadding(Rect rect) {
-        rect.set(an.M(3.33f), an.M(4.0f), an.M(3.33f), an.M(4.0f));
         return true;
     }
 
-    @Override
-    public final void setAlpha(int i) {
+    public static int c(android.content.Context r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o85.c(android.content.Context, int):int");
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public static boolean d(Context context) {
+        try {
+            for (PackageInstaller.SessionInfo sessionInfo : context.getPackageManager().getPackageInstaller().getAllSessions()) {
+                if ("com.google.android.gms".equals(sessionInfo.getAppPackageName())) {
+                    return true;
+                }
+            }
+            return context.getPackageManager().getApplicationInfo("com.google.android.gms", 8192).enabled;
+        } catch (PackageManager.NameNotFoundException | Exception unused) {
+            return false;
+        }
     }
 }

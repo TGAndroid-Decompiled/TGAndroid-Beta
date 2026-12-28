@@ -1,60 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public interface kx0 {
-    ou0 A();
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+public final class kx0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ny0 b;
+    public final int c;
+    public final int d;
 
-    void a();
+    public kx0(ny0 ny0Var, int i, int i2, byte b) {
+        this.a = b;
+        this.b = ny0Var;
+        this.c = i;
+        this.d = i2;
+    }
 
-    void b();
-
-    void c();
-
-    void d(TLRPC.Document document);
-
-    void e(String str);
-
-    void f(ArrayList arrayList);
-
-    String g(boolean z, boolean z2);
-
-    boolean h();
-
-    void i(boolean z);
-
-    void j();
-
-    void k(boolean z);
-
-    void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2);
-
-    void m(int i);
-
-    void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject);
-
-    void o(int i, boolean z);
-
-    void p(boolean z);
-
-    void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4);
-
-    void r(int i);
-
-    void s();
-
-    void t(boolean z);
-
-    void u(int i, int i2, boolean z);
-
-    void v(TLRPC.User user, String str, ArrayList arrayList);
-
-    void w(boolean z);
-
-    void x(int i);
-
-    void y(boolean z);
-
-    void z();
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        boolean z;
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        ny0 ny0Var = this.b;
+        switch (b) {
+            case 0:
+                Paint paint = ny0Var.U;
+                paint.setColor(ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                ny0Var.F();
+                ny0Var.f.invalidate();
+                lx lxVar = ny0Var.c1;
+                if (lxVar != null) {
+                    if (nm.B(paint.getColor()) <= 0.721f) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    lxVar.b(z, false);
+                    ny0Var.c1.setBackgroundColor(paint.getColor());
+                }
+                ny0Var.K();
+                return;
+            default:
+                ny0Var.W = ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                ny0Var.h();
+                return;
+        }
+    }
 }

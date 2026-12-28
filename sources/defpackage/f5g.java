@@ -1,64 +1,93 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class f5g extends ebf {
-    public final inf Z() {
-        inf ebfVar;
-        Parcel Q = Q(R(), 4);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        if (readStrongBinder == null) {
-            ebfVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate");
-            if (queryLocalInterface instanceof inf) {
-                ebfVar = (inf) queryLocalInterface;
-            } else {
-                ebfVar = new ebf(readStrongBinder, "com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate", (byte) 6);
-            }
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Map;
+public final class f5g extends m4g {
+    public final yee b;
+    public final TaskCompletionSource c;
+    public final kl2 d;
+
+    public f5g(int i, yee yeeVar, TaskCompletionSource taskCompletionSource, kl2 kl2Var) {
+        super(i);
+        this.c = taskCompletionSource;
+        this.b = yeeVar;
+        this.d = kl2Var;
+        if (i == 2 && yeeVar.b) {
+            ji6.l("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
+            throw null;
         }
-        Q.recycle();
-        return ebfVar;
     }
 
-    public final e8h a0(v68 v68Var) {
-        e8h ebfVar;
-        Parcel R = R();
-        qsf.c(R, v68Var);
-        R.writeInt(0);
-        Parcel Q = Q(R, 3);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        if (readStrongBinder == null) {
-            ebfVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
-            if (queryLocalInterface instanceof e8h) {
-                ebfVar = (e8h) queryLocalInterface;
-            } else {
-                ebfVar = new ebf(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
-            }
+    @Override
+    public final void a(Status status) {
+        Exception a;
+        switch (this.d.a) {
+            case 14:
+                a = bpg.a(status);
+                break;
+            default:
+                int i = status.a;
+                int i2 = status.a;
+                String str = status.b;
+                if (i == 8) {
+                    if (str == null) {
+                        str = bch.a(i2);
+                    }
+                    a = new y50(str);
+                    break;
+                } else {
+                    if (str == null) {
+                        str = bch.a(i2);
+                    }
+                    a = new y50(str);
+                    break;
+                }
         }
-        Q.recycle();
-        return ebfVar;
+        this.c.trySetException(a);
     }
 
-    public final jtg b0() {
-        jtg ebfVar;
-        Parcel Q = Q(R(), 5);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        int i = wng.b;
-        if (readStrongBinder == null) {
-            ebfVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate");
-            if (queryLocalInterface instanceof jtg) {
-                ebfVar = (jtg) queryLocalInterface;
-            } else {
-                ebfVar = new ebf(readStrongBinder, "com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate", (byte) 6);
-            }
+    @Override
+    public final void b(RuntimeException runtimeException) {
+        this.c.trySetException(runtimeException);
+    }
+
+    @Override
+    public final void c(cj9 cj9Var, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        TaskCompletionSource taskCompletionSource = this.c;
+        ((Map) cj9Var.c).put(taskCompletionSource, valueOf);
+        taskCompletionSource.getTask().addOnCompleteListener(new ck9(cj9Var, taskCompletionSource));
+    }
+
+    @Override
+    public final void d(e4g e4gVar) {
+        TaskCompletionSource taskCompletionSource = this.c;
+        try {
+            this.b.c(e4gVar.b, taskCompletionSource);
+        } catch (DeadObjectException e) {
+            throw e;
+        } catch (RemoteException e2) {
+            a(h5g.e(e2));
+        } catch (RuntimeException e3) {
+            taskCompletionSource.trySetException(e3);
         }
-        Q.recycle();
-        return ebfVar;
+    }
+
+    @Override
+    public final sc4[] f(e4g e4gVar) {
+        return this.b.a;
+    }
+
+    @Override
+    public final boolean g(e4g e4gVar) {
+        return this.b.b;
+    }
+
+    @Override
+    public final int h(e4g e4gVar) {
+        return this.b.c;
     }
 }

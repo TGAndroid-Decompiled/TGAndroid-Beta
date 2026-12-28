@@ -1,37 +1,18 @@
 package defpackage;
 
-import java.io.PrintStream;
-public abstract class bcg {
-    public static final ueh a;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class bcg extends c4 {
+    public static final Parcelable.Creator<bcg> CREATOR = new sbg((byte) 4);
+    public String a;
+    public Bundle b;
 
-    static {
-        ueh vbgVar;
-        Integer num = null;
-        try {
-            try {
-                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-            } catch (Exception e) {
-                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
-                e.printStackTrace(System.err);
-            }
-            if (num != null && num.intValue() >= 19) {
-                vbgVar = new vbg((byte) 1);
-            } else if (!Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic")) {
-                vbgVar = new rcg();
-            } else {
-                vbgVar = new vbg((byte) 0);
-            }
-        } catch (Throwable th) {
-            PrintStream printStream = System.err;
-            String name = vbg.class.getName();
-            StringBuilder sb = new StringBuilder(name.length() + 133);
-            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
-            sb.append(name);
-            sb.append("will be used. The error is: ");
-            printStream.println(sb.toString());
-            th.printStackTrace(System.err);
-            vbgVar = new vbg((byte) 0);
-        }
-        a = vbgVar;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.b(parcel, 3, this.b);
+        wwh.s(parcel, r);
     }
 }

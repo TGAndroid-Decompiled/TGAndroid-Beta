@@ -1,27 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class m8d extends TLMethod {
-    public long hash;
-    public int limit;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return tmc.a(inputSerializedData, i, z);
-    }
-
+public final class m8d extends k8d {
     @Override
     public final String getName() {
-        return "messages.getTopReactions";
+        return "help.appConfigNotModified";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1149164102);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(2094949405);
     }
 }

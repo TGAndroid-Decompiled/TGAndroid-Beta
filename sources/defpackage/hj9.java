@@ -1,6 +1,20 @@
 package defpackage;
-public abstract class hj9 {
-    public static final int[] a = {16843036, 16843156, 16843157, 16843158, 16843532, 16843533};
-    public static final int[] b = {16842960, 16843161};
-    public static final int[] c = {16843161, 16843849, 16843850, 16843851};
+public final class hj9 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final boolean e;
+
+    public hj9(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+    }
+
+    public hj9(float f, float f2, float f3, float f4, int i) {
+        this(f, f2, f3, f4);
+        this.e = true;
+    }
 }

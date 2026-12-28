@@ -1,12 +1,12 @@
 package defpackage;
-public interface b46 {
-    Object a(kd3 kd3Var);
+public interface b46 extends z36, lx4 {
+    boolean isExternal();
 
-    Object b(p13 p13Var);
+    boolean isInfix();
 
-    Object c(w05 w05Var, p13 p13Var);
+    boolean isInline();
 
-    cv4 d();
+    boolean isOperator();
 
-    Object e(k15 k15Var, p13 p13Var);
+    boolean isSuspend();
 }

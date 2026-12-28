@@ -1,25 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class hae implements ynb {
-    public final nae a;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class hae extends TLMethod {
+    public long hash;
+    public p5c peer;
 
-    public hae(nae naeVar) {
-        this.a = naeVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1013417414) {
+            if (i != 1448008427) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.albums = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (lhd) TLObject.TLdeserialize("stories.Albums", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean b() {
-        return this.a.b.a();
+    public final String getName() {
+        return "stories.getAlbums";
     }
 
     @Override
-    public final boolean d() {
-        return this.a.b.c();
-    }
-
-    @Override
-    public final void e(TLRPC.Document document, String str, Object obj, rh7 rh7Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(632548039);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

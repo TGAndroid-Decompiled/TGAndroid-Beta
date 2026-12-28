@@ -1,42 +1,43 @@
 package defpackage;
 
 import android.content.Context;
-public final class cjb extends kjb {
-    public final boolean q0;
-    public final int r0;
-    public final njb s0;
+import org.telegram.messenger.Utilities;
+public final class cjb extends pv3 {
+    public final xjb f0;
 
-    public cjb(njb njbVar, Context context, krd krdVar, boolean z, int i) {
-        super(context, krdVar);
-        this.s0 = njbVar;
-        this.q0 = z;
-        this.r0 = i;
+    public cjb(xjb xjbVar, Context context, boolean z) {
+        super(context, z);
+        this.f0 = xjbVar;
     }
 
     @Override
-    public final void e(int i) {
-        long j = i;
-        njb njbVar = this.s0;
-        njbVar.E0(j);
-        z71 z71Var = njbVar.v1;
-        if (z71Var != null) {
-            z71Var.i(wib.h1(false, qo6.a0(null, null, 2131744500, qo6.E(j, ',')), njbVar.L1), true, true);
-        }
-        if (this.q0) {
-            om6 om6Var = njbVar.z1;
-            om6Var.g = j;
-            njbVar.A1.set(om6Var);
-            int i2 = this.r0;
-            f(gs5.b(i2, i, 3), gs5.b(i2, i, 4), true);
+    public final void k0(boolean z) {
+        xjb xjbVar = this.f0;
+        xjbVar.s1.b(xjbVar.g1.getText());
+        xjbVar.s1.a(false, z, xjbVar.o0);
+    }
+
+    @Override
+    public final void receivedAmplitude(double d) {
+        de9 de9Var = this.f0.S0;
+        if (de9Var != null) {
+            de9Var.k0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
     }
 
     @Override
-    public final void setValue(int i) {
-        super.setValue(i);
-        if (this.q0) {
-            int i2 = this.r0;
-            f(gs5.b(i2, i, 3), gs5.b(i2, i, 4), true);
+    public final void toggleDual() {
+        int i;
+        super.toggleDual();
+        xjb xjbVar = this.f0;
+        xjbVar.J0.setValue(isDual());
+        soe soeVar = xjbVar.J0;
+        if (isDual()) {
+            i = 2131754882;
+        } else {
+            i = 2131754883;
         }
+        soeVar.setContentDescription(ki6.M0(i, null));
+        xjbVar.e0(xjbVar.B());
     }
 }

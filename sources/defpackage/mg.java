@@ -1,31 +1,26 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class mg implements Runnable {
+import android.content.DialogInterface;
+import android.widget.EditText;
+public final class mg implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final cl b;
-    public final df c;
-    public final e d;
+    public final EditText b;
 
-    public mg(cl clVar, df dfVar, e eVar, byte b) {
+    public mg(EditText editText, byte b) {
         this.a = b;
-        this.b = clVar;
-        this.c = dfVar;
-        this.d = eVar;
+        this.b = editText;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        e eVar = this.d;
-        df dfVar = this.c;
-        cl clVar = this.b;
+        EditText editText = this.b;
         switch (b) {
             case 0:
-                an.h3(new mg(clVar, dfVar, eVar, (byte) 1));
+                nm.x1(editText);
                 return;
             default:
-                dl.b0(clVar, dfVar, eVar);
+                nm.x1(editText);
                 return;
         }
     }

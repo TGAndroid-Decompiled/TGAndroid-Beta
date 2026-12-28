@@ -1,10 +1,23 @@
 package defpackage;
-public final class uvd {
-    public final long a;
-    public final long b;
 
-    public uvd(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class uvd extends TLMethod {
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.clearAllDrafts";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2119757468);
     }
 }

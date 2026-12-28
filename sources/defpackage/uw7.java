@@ -1,22 +1,29 @@
 package defpackage;
 
-import android.os.FileObserver;
-import java.util.LinkedHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
-public final class uw7 extends FileObserver {
-    public static final Object b = new Object();
-    public static final LinkedHashMap c = new LinkedHashMap();
-    public final CopyOnWriteArrayList a;
+import android.os.Bundle;
+public abstract class uw7 {
+    public lw7 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
 
-    public uw7(String str) {
-        super(str, 128);
-        this.a = new CopyOnWriteArrayList();
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
+        }
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        }
     }
 
-    @Override
-    public final void onEvent(int i, String str) {
-        for (w05 w05Var : this.a) {
-            w05Var.invoke(str);
-        }
+    public abstract void b(h51 h51Var);
+
+    public String c() {
+        return null;
     }
 }

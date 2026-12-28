@@ -1,96 +1,175 @@
 package defpackage;
 
-import java.lang.reflect.Method;
-import java.util.HashMap;
-import java.util.Map;
-public final class vm2 {
-    public static final vm2 c = new vm2();
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+public final class vm2 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Path d;
+    public final float[] e;
+    public final boolean f;
 
-    public static void b(HashMap hashMap, um2 um2Var, vf6 vf6Var, Class cls) {
-        vf6 vf6Var2 = (vf6) hashMap.get(um2Var);
-        if (vf6Var2 != null) {
-            if (vf6Var == vf6Var2) {
-                return;
+    public vm2(um2 um2Var, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        um2 um2Var2 = um2Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        Path path = new Path();
+        this.d = path;
+        this.e = new float[8];
+        this.f = z;
+        paint.setColor(-1);
+        float O = nm.O(13.333333f);
+        float O2 = nm.O(18.666666f);
+        float O3 = nm.O(3.0f);
+        float O4 = nm.O(10.0f);
+        float O5 = nm.O(15.333333f);
+        float O6 = nm.O(1.0f);
+        float f4 = 1.33f;
+        float O7 = nm.O(1.33f);
+        path.setFillType(Path.FillType.EVEN_ODD);
+        RectF rectF = nm.P;
+        float f5 = 2.0f;
+        rectF.set((-O) / 2.0f, (-O2) / 2.0f, O / 2.0f, O2 / 2.0f);
+        path.addRoundRect(rectF, O3, O3, Path.Direction.CW);
+        ArrayList arrayList = um2Var2.e;
+        int i = um2Var2.c;
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            int i4 = i3 + 1;
+            tm2 tm2Var = (tm2) obj;
+            int[] iArr = um2Var2.d;
+            float f6 = f4;
+            int i5 = tm2Var.c;
+            int i6 = tm2Var.b;
+            int i7 = iArr[i5];
+            float f7 = f5;
+            int i8 = i7 - 1;
+            float max = (O4 - (Math.max(i2, i8) * O7)) / i7;
+            int i9 = i - 1;
+            int i10 = i2;
+            float max2 = (O5 - (Math.max(i2, i9) * O7)) / i;
+            RectF rectF2 = nm.P;
+            ArrayList arrayList2 = arrayList;
+            float f8 = (-O4) / f7;
+            int i11 = i;
+            float f9 = i6;
+            float f10 = f9 * O7;
+            int i12 = size;
+            float f11 = (-O5) / f7;
+            float f12 = O4;
+            float f13 = i5;
+            float f14 = f13 * O7;
+            float f15 = O5;
+            float f16 = O6;
+            rectF2.set(f10 + (max * f9) + f8, f14 + (max2 * f13) + f11, du2.i(max, i6 + 1, f8, f10), du2.i(max2, i5 + 1, f11, f14));
+            float[] fArr = this.e;
+            float f17 = 0.0f;
+            if (i6 == 0 && i5 == 0) {
+                f = f16;
+            } else {
+                f = 0.0f;
             }
-            String name = um2Var.b.getName();
-            String name2 = cls.getName();
-            throw new IllegalArgumentException("Method " + name + " in " + name2 + " already declared with different @OnLifecycleEvent value: previous value " + vf6Var2 + ", new value " + vf6Var);
+            fArr[1] = f;
+            fArr[i10] = f;
+            if (i6 == i8 && i5 == 0) {
+                f2 = f16;
+            } else {
+                f2 = 0.0f;
+            }
+            fArr[3] = f2;
+            fArr[2] = f2;
+            if (i6 == i8 && i5 == i9) {
+                f3 = f16;
+            } else {
+                f3 = 0.0f;
+            }
+            fArr[5] = f3;
+            fArr[4] = f3;
+            if (i6 == 0 && i5 == i9) {
+                f17 = f16;
+            }
+            fArr[7] = f17;
+            fArr[6] = f17;
+            this.d.addRoundRect(rectF2, fArr, Path.Direction.CW);
+            um2Var2 = um2Var;
+            f4 = f6;
+            f5 = f7;
+            i2 = i10;
+            arrayList = arrayList2;
+            i = i11;
+            i3 = i4;
+            size = i12;
+            O4 = f12;
+            O6 = f16;
+            O5 = f15;
         }
-        hashMap.put(um2Var, vf6Var);
+        Paint paint2 = this.b;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        this.b.setStrokeWidth(nm.M(3.33f));
+        this.b.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        this.c.setStyle(style);
+        this.c.setStrokeWidth(nm.M(f4));
+        this.c.setColor(-1);
+        this.c.setStrokeCap(Paint.Cap.ROUND);
+        this.c.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    public final tm2 a(Class cls, Method[] methodArr) {
-        Class<?>[] interfaces;
-        int i;
-        Class superclass = cls.getSuperclass();
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = this.a;
-        if (superclass != null) {
-            tm2 tm2Var = (tm2) hashMap2.get(superclass);
-            if (tm2Var == null) {
-                tm2Var = a(superclass, null);
-            }
-            hashMap.putAll(tm2Var.b);
+    @Override
+    public final void draw(Canvas canvas) {
+        boolean z = this.f;
+        if (z) {
+            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, 255, 31);
+        } else {
+            canvas.save();
         }
-        for (Class<?> cls2 : cls.getInterfaces()) {
-            tm2 tm2Var2 = (tm2) hashMap2.get(cls2);
-            if (tm2Var2 == null) {
-                tm2Var2 = a(cls2, null);
-            }
-            for (Map.Entry entry : tm2Var2.b.entrySet()) {
-                b(hashMap, (um2) entry.getKey(), (vf6) entry.getValue(), cls);
-            }
+        canvas.translate(getBounds().centerX(), getBounds().centerY());
+        canvas.drawPath(this.d, this.a);
+        if (z) {
+            canvas.drawLine(-nm.M(8.66f), -nm.M(8.66f), nm.M(8.66f), nm.M(8.66f), this.b);
+            canvas.drawLine(-nm.M(8.66f), -nm.M(8.66f), nm.M(8.66f), nm.M(8.66f), this.c);
         }
-        if (methodArr == null) {
-            try {
-                methodArr = cls.getDeclaredMethods();
-            } catch (NoClassDefFoundError e) {
-                throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e);
-            }
-        }
-        boolean z = false;
-        for (Method method : methodArr) {
-            j88 j88Var = (j88) method.getAnnotation(j88.class);
-            if (j88Var != null) {
-                Class<?>[] parameterTypes = method.getParameterTypes();
-                if (parameterTypes.length > 0) {
-                    if (fg6.class.isAssignableFrom(parameterTypes[0])) {
-                        i = 1;
-                    } else {
-                        po6.j("invalid parameter type. Must be one and instanceof LifecycleOwner");
-                        return null;
-                    }
-                } else {
-                    i = 0;
-                }
-                vf6 value = j88Var.value();
-                if (parameterTypes.length > 1) {
-                    if (vf6.class.isAssignableFrom(parameterTypes[1])) {
-                        if (value == vf6.ON_ANY) {
-                            i = 2;
-                        } else {
-                            po6.j("Second arg is supported only for ON_ANY value");
-                            return null;
-                        }
-                    } else {
-                        po6.j("invalid parameter type. second arg must be an event");
-                        return null;
-                    }
-                }
-                if (parameterTypes.length <= 2) {
-                    b(hashMap, new um2(i, method), value, cls);
-                    z = true;
-                } else {
-                    po6.j("cannot have more than 2 params");
-                    return null;
-                }
-            }
-        }
-        tm2 tm2Var3 = new tm2(hashMap);
-        hashMap2.put(cls, tm2Var3);
-        this.b.put(cls, Boolean.valueOf(z));
-        return tm2Var3;
+        canvas.restore();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return nm.M(32.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return nm.M(32.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

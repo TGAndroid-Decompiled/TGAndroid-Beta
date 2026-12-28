@@ -1,30 +1,21 @@
 package defpackage;
+public final class woe extends j16 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-public final class woe extends AnimatorListenerAdapter {
-    public boolean a;
-    public final View b;
-    public final float c;
-    public final fpe d;
-
-    public woe(fpe fpeVar, View view, float f) {
-        this.d = fpeVar;
-        this.b = view;
-        this.c = f;
+    public woe() {
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        super.onAnimationCancel(animator);
-        this.a = true;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        if (!this.a) {
-            this.d.F(this.b, this.c);
-        }
+    public final j16 s() {
+        j16.t(this.e);
+        j16.t(this.f);
+        j16.t(this.g);
+        return this;
     }
 }

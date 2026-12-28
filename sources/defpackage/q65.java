@@ -1,24 +1,17 @@
 package defpackage;
-public final class q65 implements gz3 {
-    public final byte a;
-    public final t65 b;
 
-    public q65(t65 t65Var, byte b) {
-        this.a = b;
-        this.b = t65Var;
-    }
+import android.graphics.Bitmap;
+import android.graphics.NinePatch;
+public final class q65 {
+    public final NinePatch a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
 
-    @Override
-    public final void a(z8b z8bVar, float f, float f2) {
-        byte b = this.a;
-        t65 t65Var = this.b;
-        switch (b) {
-            case 0:
-                t65Var.b(f / 1000.0f);
-                return;
-            default:
-                t65Var.b(Math.max(0.0f, f / 1000.0f));
-                return;
-        }
+    public q65(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
+        this.a = ninePatch;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
     }
 }

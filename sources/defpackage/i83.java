@@ -1,188 +1,375 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.BubbleActivity;
-public final class i83 extends View {
-    public final Paint a;
-    private final Path b;
-    public final RectF c;
-    public final j83 d;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+public final class i83 extends ri0 {
+    public final HashMap A;
+    public dv5 B;
+    public si6 C;
+    public final Uri D;
+    public h93 E;
+    public w37 F;
+    public yxe G;
+    public IOException H;
+    public Handler I;
+    public z73 J;
+    public boolean K;
+    public long L;
+    public long M;
+    public long N;
+    public int O;
+    public long P;
+    public int Q;
+    public nz6 R;
+    public hz6 S;
+    public final boolean i;
+    public final f93 j;
+    public final v37 k;
+    public final gn7 l;
+    public final ev3 m;
+    public final k4i n;
+    public final fha o;
+    public final short p;
+    public final int q;
+    public final wq r;
+    public final d78 s;
+    public final pp6 t;
+    public final Object u;
+    public final SparseArray v;
+    public final e83 w;
+    public final e83 x;
+    public final i75 y;
+    public final mh6 z;
 
-    public i83(j83 j83Var, Context context) {
-        super(context);
-        this.d = j83Var;
-        this.a = new Paint(1);
-        this.b = new Path();
-        this.c = new RectF();
+    static {
+        oz6.a("media3.exoplayer.dash");
     }
 
-    private float getContainerHeight() {
-        int i;
-        boolean z = getContext() instanceof BubbleActivity;
-        b83 b83Var = this.d.h;
-        float f = b83Var.I;
-        if (!z) {
-            i = an.m;
-        } else {
-            i = 0;
+    public i83(nz6 nz6Var, f93 f93Var, d78 d78Var, v37 v37Var, gn7 gn7Var, ev3 ev3Var, k4i k4iVar, long j, long j2) {
+        this.R = nz6Var;
+        this.S = nz6Var.c;
+        Uri uri = nz6Var.b.a;
+        this.D = uri;
+        this.J = null;
+        this.j = f93Var;
+        this.s = d78Var;
+        this.k = v37Var;
+        this.m = ev3Var;
+        this.n = k4iVar;
+        this.p = (int) j;
+        this.q = (int) j2;
+        this.l = gn7Var;
+        this.o = new fha((byte) 3);
+        this.i = false;
+        this.r = b(null);
+        this.u = new Object();
+        this.B = dv5.u(new si6(uri));
+        this.A = new HashMap();
+        this.v = new SparseArray();
+        this.y = new i75(this, (byte) 28);
+        this.P = -9223372036854775807L;
+        this.N = -9223372036854775807L;
+        this.t = new pp6(this, (byte) 27);
+        this.z = new u6g(this);
+        this.w = new Runnable(this) {
+            public final i83 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                i83 i83Var = this.b;
+                switch (b) {
+                    case 0:
+                        i83Var.D();
+                        return;
+                    default:
+                        try {
+                            i83Var.z(false);
+                            return;
+                        } catch (Exception e) {
+                            i83Var.H = new IOException(e);
+                            return;
+                        }
+                }
+            }
+        };
+        this.x = new Runnable(this) {
+            public final i83 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                i83 i83Var = this.b;
+                switch (b) {
+                    case 0:
+                        i83Var.D();
+                        return;
+                    default:
+                        try {
+                            i83Var.z(false);
+                            return;
+                        } catch (Exception e) {
+                            i83Var.H = new IOException(e);
+                            return;
+                        }
+                }
+            }
+        };
+    }
+
+    public static boolean v(if8 if8Var) {
+        List list = if8Var.c;
+        for (int i = 0; i < list.size(); i++) {
+            int i2 = ((ga) list.get(i)).b;
+            if (i2 == 1 || i2 == 2) {
+                return true;
+            }
         }
-        float f2 = f + i;
-        return ((getHeight() - f2) - b83Var.H) - an.M(32.0f);
+        return false;
     }
 
-    private float getContainerWidth() {
-        return getWidth() - an.M(32.0f);
+    public final void A(i5 i5Var, d78 d78Var) {
+        h93 h93Var = this.E;
+        Uri parse = Uri.parse(i5Var.c);
+        Map map = Collections.EMPTY_MAP;
+        evh.l(parse, "The uri must be set.");
+        this.F.q0(new e78(h93Var, new n93(parse, 1, null, map, 0L, -1L, null, 1), 5, d78Var), new f83(this), 1);
+    }
+
+    public final si6 B() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        HashMap hashMap = this.A;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            if (((Long) ((Map.Entry) it.next()).getValue()).longValue() <= elapsedRealtime) {
+                it.remove();
+            }
+        }
+        si6 si6Var = this.C;
+        if (si6Var != null && !hashMap.containsKey(si6Var.b)) {
+            for (int i = 0; i < this.B.size(); i++) {
+                si6 si6Var2 = (si6) this.B.get(i);
+                if (si6Var2.b.equals(this.C.b)) {
+                    this.C = si6Var2;
+                    return si6Var2;
+                }
+            }
+        }
+        si6 si6Var3 = (si6) this.B.get(0);
+        si6Var3.getClass();
+        long j = Long.MAX_VALUE;
+        for (int i2 = 0; i2 < this.B.size(); i2++) {
+            si6 si6Var4 = (si6) this.B.get(i2);
+            Long l = (Long) hashMap.get(si6Var4.b);
+            if (l == null) {
+                this.C = si6Var4;
+                return si6Var4;
+            }
+            if (l.longValue() < j) {
+                j = l.longValue();
+                si6Var3 = si6Var4;
+            }
+        }
+        this.C = si6Var3;
+        return si6Var3;
+    }
+
+    public final synchronized void C(hz6 hz6Var) {
+        this.S = hz6Var;
+    }
+
+    public final void D() {
+        si6 B;
+        this.I.removeCallbacks(this.w);
+        if (this.F.Q()) {
+            return;
+        }
+        if (this.F.T()) {
+            this.K = true;
+            return;
+        }
+        synchronized (this.u) {
+            B = B();
+        }
+        Uri uri = B.a;
+        this.K = false;
+        Map map = Collections.EMPTY_MAP;
+        evh.l(uri, "The uri must be set.");
+        e78 e78Var = new e78(this.E, new n93(uri, 1, null, map, 0L, -1L, null, 1), 4, this.s);
+        pp6 pp6Var = this.t;
+        this.n.getClass();
+        this.F.q0(e78Var, pp6Var, 3);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        int currentWidth;
-        int currentHeight;
-        float V1;
-        float V12;
-        boolean z;
-        l17 l17Var;
-        float f;
-        float f2;
-        nq8 nq8Var;
-        float f3;
-        float f4;
-        j83 j83Var = this.d;
-        b83 b83Var = j83Var.h;
-        int[] iArr = j83Var.y;
-        bvb bvbVar = j83Var.a;
-        if (j83Var.b == null) {
+    public final boolean a(nz6 nz6Var) {
+        iz6 iz6Var = i().b;
+        iz6Var.getClass();
+        iz6 iz6Var2 = nz6Var.b;
+        if (iz6Var2 != null && iz6Var2.a.equals(iz6Var.a) && iz6Var2.e.equals(iz6Var.e) && Objects.equals(iz6Var2.c, iz6Var.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final f07 c(a67 a67Var, bl2 bl2Var, long j) {
+        int intValue = ((Integer) a67Var.a).intValue() - this.Q;
+        wq b = b(a67Var);
+        bv3 bv3Var = new bv3(this.d.c, 0, a67Var);
+        int i = this.Q + intValue;
+        z73 z73Var = this.J;
+        yxe yxeVar = this.G;
+        long j2 = this.N;
+        uo8 uo8Var = this.g;
+        uo8Var.getClass();
+        d83 d83Var = new d83(i, z73Var, this.o, intValue, this.k, yxeVar, this.m, bv3Var, this.n, b, j2, this.z, bl2Var, this.l, this.y, uo8Var);
+        this.v.put(i, d83Var);
+        return d83Var;
+    }
+
+    @Override
+    public final synchronized nz6 i() {
+        return this.R;
+    }
+
+    @Override
+    public final void k() {
+        this.z.e();
+    }
+
+    @Override
+    public final void m(yxe yxeVar) {
+        this.G = yxeVar;
+        Looper myLooper = Looper.myLooper();
+        uo8 uo8Var = this.g;
+        uo8Var.getClass();
+        ev3 ev3Var = this.m;
+        ev3Var.o(myLooper, uo8Var);
+        ev3Var.a();
+        if (this.i) {
+            z(false);
             return;
         }
-        canvas.save();
-        Paint paint = this.a;
-        paint.setColor(-16777216);
-        paint.setAlpha((int) (j83Var.s * 255.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-        if (j83Var.s < 1.0f) {
-            this.b.rewind();
-            RectF rectF = this.c;
-            rectF.set(0.0f, 0.0f, bvbVar.getWidth(), bvbVar.getHeight());
-            int[] iArr2 = j83Var.x;
-            rectF.offset(iArr2[0], iArr2[1]);
-            RectF rectF2 = an.P;
-            rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-            an.Z1(j83Var.s, rectF, rectF2, rectF);
-            float Y1 = an.Y1(j83Var.s, an.M(12.0f), 0);
-            this.b.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
-            canvas.clipPath(this.b);
+        this.E = this.j.createDataSource();
+        this.F = new w37("DashMediaSource");
+        this.I = t7f.r(null);
+        D();
+    }
+
+    @Override
+    public final void o(f07 f07Var) {
+        d83 d83Var = (d83) f07Var;
+        so8 so8Var = d83Var.y;
+        so8Var.r = true;
+        so8Var.d.removeCallbacksAndMessages(null);
+        for (qj2 qj2Var : d83Var.L) {
+            qj2Var.D(d83Var);
         }
-        float f5 = j83Var.s;
-        float f6 = 1.0f - f5;
-        int[] iArr3 = j83Var.w;
-        canvas.translate((-iArr3[0]) * f6, (-iArr3[1]) * f6);
-        int i2 = (f6 > 0.0f ? 1 : (f6 == 0.0f ? 0 : -1));
-        if (i2 > 0) {
-            if (j83Var.I) {
-                j83Var.b.getLocationOnScreen(iArr);
-            }
-            canvas.translate(iArr[0] * f6, iArr[1] * f6);
-            l17 l17Var2 = j83Var.b.M0;
-            if (l17Var2 != null) {
-                f4 = l17Var2.e;
-                f3 = l17Var2.f;
-            } else {
-                f3 = 1.0f;
-                f4 = 1.0f;
-            }
-            float V13 = an.V1(1.0f, (j83Var.b.getScaleX() * (nq8Var.getWidth() / f4)) / bvbVar.getWidth(), f6);
-            canvas.scale(V13, V13);
-            canvas.rotate(j83Var.b.getRotation() * f6);
-            canvas.translate(((j83Var.b.getContentWidth() * f4) / 2.0f) * f6, ((j83Var.b.getContentHeight() * f3) / 2.0f) * f6);
+        d83Var.K = null;
+        this.v.remove(d83Var.a);
+    }
+
+    @Override
+    public final void q() {
+        this.K = false;
+        this.E = null;
+        w37 w37Var = this.F;
+        if (w37Var != null) {
+            w37Var.Y(null);
+            this.F = null;
         }
-        boolean z2 = getContext() instanceof BubbleActivity;
-        float f7 = b83Var.I;
-        if (!z2) {
-            i = an.m;
-        } else {
-            i = 0;
+        C(i().c);
+        this.L = 0L;
+        this.M = 0L;
+        synchronized (this.u) {
+            this.B = dv5.u(new si6(this.D));
+            this.A.clear();
+            this.C = null;
         }
-        canvas.translate(((getContainerWidth() / 2.0f) + an.M(16.0f)) * f5, (((getContainerHeight() + an.M(32.0f)) / 2.0f) + f7 + i) * f5);
-        if (i2 > 0) {
-            float contentWidth = j83Var.b.getContentWidth();
-            float contentHeight = j83Var.b.getContentHeight();
-            l17 l17Var3 = j83Var.b.M0;
-            if (l17Var3 != null) {
-                f2 = l17Var3.e;
-                f = l17Var3.f;
-            } else {
-                f = 1.0f;
-                f2 = 1.0f;
-            }
-            float V14 = (an.V1(1.0f, f2, f6) * contentWidth) / 2.0f;
-            float V15 = (an.V1(1.0f, f, f6) * contentHeight) / 2.0f;
-            float V16 = an.V1(1.0f, 4.0f, f5);
-            canvas.clipRect((-V14) * V16, (-V15) * V16, V14 * V16, V15 * V16);
+        this.H = null;
+        Handler handler = this.I;
+        if (handler != null) {
+            handler.removeCallbacksAndMessages(null);
+            this.I = null;
         }
-        currentWidth = j83Var.getCurrentWidth();
-        n83 n83Var = j83Var.H;
-        currentHeight = j83Var.getCurrentHeight();
-        int i3 = n83Var.i;
-        if (i3 == 90 || i3 == 270) {
-            currentHeight = currentWidth;
-            currentWidth = currentHeight;
+        this.N = -9223372036854775807L;
+        this.O = 0;
+        this.P = -9223372036854775807L;
+        this.v.clear();
+        fha fhaVar = this.o;
+        ((HashMap) fhaVar.b).clear();
+        ((HashMap) fhaVar.c).clear();
+        ((HashMap) fhaVar.d).clear();
+        this.m.release();
+    }
+
+    @Override
+    public final synchronized void t(nz6 nz6Var) {
+        this.R = nz6Var;
+        this.S = nz6Var.c;
+    }
+
+    public final synchronized hz6 u() {
+        return this.S;
+    }
+
+    public final void w() {
+        boolean z;
+        w37 w37Var;
+        w37 w37Var2 = this.F;
+        f83 f83Var = new f83(this);
+        synchronized (qfg.b) {
+            z = qfg.c;
+            w37Var = w37Var2;
         }
-        float z3 = kl4.z(n83Var.l, 1.0f, f6, 1.0f);
-        float f8 = currentWidth;
-        float containerWidth = getContainerWidth() / f8;
-        float f9 = currentHeight;
-        if (containerWidth * f9 > getContainerHeight()) {
-            containerWidth = getContainerHeight() / f9;
+        if (z) {
+            f83Var.a();
+            return;
         }
-        canvas.translate(n83Var.d * 1.0f, n83Var.e * 1.0f);
-        float f10 = (n83Var.f / z3) * containerWidth;
-        nq8 nq8Var2 = j83Var.b;
-        if (nq8Var2 != null && (l17Var = nq8Var2.M0) != null) {
-            V1 = an.V1(l17Var.c, f10, f5);
-        } else {
-            V1 = an.V1(1.0f, f10, f5);
+        if (w37Var2 == null) {
+            w37Var = new w37("SntpClient");
         }
-        canvas.scale(V1, V1);
-        canvas.translate(n83Var.b * f8 * 1.0f, n83Var.c * f9 * 1.0f);
-        float f11 = j83Var.d.f(false, i3) + j83Var.b.getOrientation() + n83Var.g;
-        l17 l17Var4 = j83Var.b.M0;
-        if (l17Var4 == null) {
-            V12 = an.V1(0.0f, f11, j83Var.s);
-        } else {
-            V12 = an.V1(l17Var4.d + l17Var4.k, f11, j83Var.s);
-        }
-        canvas.rotate(V12);
-        canvas.rotate(j83Var.b.getOrientation());
-        go goVar = j83Var.c;
-        if (j83Var.I) {
-            l17 l17Var5 = j83Var.b.M0;
-            if (l17Var5 != null && l17Var5.l) {
-                z = true;
-            }
-            z = false;
-        } else {
-            s83 s83Var = b83Var.P;
-            if (s83Var != null) {
-                z = s83Var.j;
-            }
-            z = false;
-        }
-        canvas.scale(an.V1(1.0f, -1.0f, goVar.e(z)), 1.0f);
-        canvas.translate((-j83Var.b.getContentWidth()) / 2.0f, (-j83Var.b.getContentHeight()) / 2.0f);
-        nq8 nq8Var3 = j83Var.b;
-        Paint paint2 = nq8Var3.K0;
-        Bitmap bitmap = nq8Var3.F0;
-        if (bitmap != null) {
-            paint2.setAlpha(255);
-            canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-        }
-        canvas.restore();
+        w37Var.q0(new Object(), new q19(f83Var, (byte) 15), 1);
+    }
+
+    public final void x(e78 e78Var, long j, long j2) {
+        dh6 dh6Var = new dh6(e78Var.a, e78Var.b, j);
+        cab cabVar = e78Var.d;
+        dh6Var.d = cabVar.c;
+        dh6Var.e = cabVar.d;
+        dh6Var.f = j2;
+        dh6Var.g = cabVar.b;
+        eh6 eh6Var = new eh6(dh6Var);
+        this.n.getClass();
+        this.r.o(eh6Var, e78Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+    }
+
+    public final void y(IOException iOException) {
+        cdg.e("DashMediaSource", "Failed to resolve time offset.", iOException);
+        this.N = System.currentTimeMillis() - SystemClock.elapsedRealtime();
+        z(true);
+    }
+
+    public final void z(boolean r43) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i83.z(boolean):void");
     }
 }

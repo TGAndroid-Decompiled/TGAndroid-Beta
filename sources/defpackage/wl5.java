@@ -1,83 +1,29 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public abstract class wl5 extends FrameLayout {
-    public int a;
-    public wn5 b;
-    public pm5 c;
-    public xg2 d;
-    public boolean e;
-    public final boolean f;
+public final class wl5 extends j3b {
+    public final yl5 r;
 
-    public wl5(Context context, boolean z) {
+    public wl5(yl5 yl5Var, Context context) {
         super(context);
-        this.f = z;
-    }
-
-    public float getItemHeight() {
-        int measuredHeight;
-        wn5 wn5Var = this.b;
-        if (wn5Var != null) {
-            measuredHeight = wn5Var.F();
-        } else {
-            measuredHeight = getMeasuredHeight();
-        }
-        return measuredHeight;
-    }
-
-    public xg2 getParticipant() {
-        return this.d;
-    }
-
-    public pm5 getRenderer() {
-        return this.c;
+        this.r = yl5Var;
     }
 
     @Override
-    public void onAttachedToWindow() {
+    public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.e = true;
+        this.r.b.setPaused(false);
     }
 
     @Override
-    public void onDetachedFromWindow() {
+    public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.e = false;
+        this.r.b.setPaused(true);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        float f;
-        int i3;
-        float f2;
-        if (this.f) {
-            ((View) getParent()).getMeasuredWidth();
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), 1073741824));
-            return;
-        }
-        if (pl5.t5) {
-            f = 3.0f;
-        } else {
-            f = 2.0f;
-        }
-        int M = an.q.x - (an.M(14.0f) << 1);
-        if (pl5.t5) {
-            i3 = -an.M(90.0f);
-        } else {
-            i3 = 0;
-        }
-        float f3 = M + i3;
-        if (pl5.u5) {
-            f2 = f3 / 2.0f;
-        } else {
-            f2 = f3 / f;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f2 + an.M(4.0f)), 1073741824));
-    }
-
-    public void setRenderer(pm5 pm5Var) {
-        this.c = pm5Var;
+        super.onMeasure(i, i2);
+        this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - nm.M(52.0f));
     }
 }

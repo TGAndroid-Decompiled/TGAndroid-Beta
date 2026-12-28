@@ -1,104 +1,42 @@
 package defpackage;
+public final class ob0 extends u13 {
+    public final int a;
+    public final String b;
+    public final String c;
+    public final boolean d;
 
-import java.util.List;
-public final class ob0 extends g43 {
-    public final List a;
-    public final qb0 b;
-    public final s33 c;
-    public final x33 d;
-    public final rb0 e;
-    public final List f;
-
-    public ob0(List list, qb0 qb0Var, s33 s33Var, x33 x33Var, rb0 rb0Var, List list2) {
-        this.a = list;
-        this.b = qb0Var;
-        this.c = s33Var;
-        this.d = x33Var;
-        this.e = rb0Var;
-        this.f = list2;
+    public ob0(int i, String str, String str2, boolean z) {
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = z;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof g43) {
-                g43 g43Var = (g43) obj;
-                List list = this.a;
-                if (list == null) {
-                    if (((ob0) g43Var).a != null) {
-                        return false;
-                    }
-                } else if (!list.equals(((ob0) g43Var).a)) {
-                    return false;
-                }
-                qb0 qb0Var = this.b;
-                if (qb0Var == null) {
-                    if (((ob0) g43Var).b != null) {
-                        return false;
-                    }
-                } else if (!qb0Var.equals(((ob0) g43Var).b)) {
-                    return false;
-                }
-                s33 s33Var = this.c;
-                if (s33Var == null) {
-                    if (((ob0) g43Var).c != null) {
-                        return false;
-                    }
-                } else if (!s33Var.equals(((ob0) g43Var).c)) {
-                    return false;
-                }
-                x33 x33Var = this.d;
-                if (x33Var == null) {
-                    if (((ob0) g43Var).d != null) {
-                        return false;
-                    }
-                } else if (!x33Var.equals(((ob0) g43Var).d)) {
-                    return false;
-                }
-                ob0 ob0Var = (ob0) g43Var;
-                if (this.e.equals(ob0Var.e) && this.f.equals(ob0Var.f)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof u13) {
+            ob0 ob0Var = (ob0) ((u13) obj);
+            if (this.a == ob0Var.a && this.b.equals(ob0Var.b) && this.c.equals(ob0Var.c) && this.d == ob0Var.d) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int i = 0;
-        List list = this.a;
-        if (list == null) {
-            hashCode = 0;
+        int i;
+        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
+        if (this.d) {
+            i = 1231;
         } else {
-            hashCode = list.hashCode();
+            i = 1237;
         }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        qb0 qb0Var = this.b;
-        if (qb0Var == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = qb0Var.hashCode();
-        }
-        int i3 = (i2 ^ hashCode2) * 1000003;
-        s33 s33Var = this.c;
-        if (s33Var == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = s33Var.hashCode();
-        }
-        int i4 = (i3 ^ hashCode3) * 1000003;
-        x33 x33Var = this.d;
-        if (x33Var != null) {
-            i = x33Var.hashCode();
-        }
-        return ((((i4 ^ i) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
+        return hashCode ^ i;
     }
 
     public final String toString() {
-        return "Execution{threads=" + this.a + ", exception=" + this.b + ", appExitInfo=" + this.c + ", profilingManagerInfo=" + this.d + ", signal=" + this.e + ", binaries=" + this.f + "}";
+        return "OperatingSystem{platform=" + this.a + ", version=" + this.b + ", buildVersion=" + this.c + ", jailbroken=" + this.d + "}";
     }
 }

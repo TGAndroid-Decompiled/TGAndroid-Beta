@@ -1,166 +1,97 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-public final class xq2 extends xoe {
-    public final byte a;
-    public final Object b;
+public final class xq2 extends c3f {
+    static {
+        c3f.h(new c3f());
+    }
 
-    public xq2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static d3f i(mi7 mi7Var, ti3 ti3Var) {
+        long j;
+        qzc qzcVar = mi7Var.c;
+        if (qzcVar != null) {
+            d3f M = d3f.M(xq2.class);
+            long j2 = qzcVar.id;
+            M.C = j2;
+            M.d = (int) (j2 ^ (j2 >>> 32));
+            M.H = qzcVar;
+            M.I = ti3Var;
+            return M;
+        }
+        tub tubVar = mi7Var.b;
+        d3f M2 = d3f.M(xq2.class);
+        if (tubVar != null) {
+            j = -tubVar.id;
+        } else {
+            j = 0;
+        }
+        M2.C = j;
+        M2.d = (int) (j ^ (j >>> 32));
+        M2.H = tubVar;
+        M2.I = ti3Var;
+        return M2;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        boolean z;
-        switch (this.a) {
-            case 0:
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        xi3 xi3Var = (xi3) view;
+        xi3Var.setDialogCellDelegate((ti3) d3fVar.I);
+        Object obj = d3fVar.H;
+        boolean z2 = true;
+        if (obj instanceof tub) {
+            tub tubVar = (tub) obj;
+            xi3Var.T0 = pe2.e0(b6f.w0, tubVar);
+            yxb U0 = gj7.w1(b6f.w0).U0(-tubVar.id);
+            if (U0 != null) {
+                z2 = false;
+            }
+            xi3Var.S0 = z2;
+            if (U0 != null) {
+                xi3Var.setCustomMessageWithoutRebuild(null);
+                xi3Var.e0(U0, 0, 0);
                 return;
-            case 1:
-                ((gt2) view).getClass();
+            }
+            xi3Var.setCustomMessageWithoutRebuild(ki6.G(tubVar.participants_count, "Members", new Object[0]));
+            xi3Var.d0(-tubVar.id, null, 0, false, false);
+        } else if (obj instanceof qzc) {
+            qzc qzcVar = (qzc) obj;
+            xi3Var.T0 = pe2.f0(b6f.w0, qzcVar);
+            yxb U02 = gj7.w1(b6f.w0).U0(qzcVar.id);
+            if (U02 != null) {
+                z2 = false;
+            }
+            xi3Var.S0 = z2;
+            if (U02 != null) {
+                xi3Var.setCustomMessageWithoutRebuild(null);
+                xi3Var.e0(U02, 0, 0);
                 return;
-            case 2:
-                ud3 ud3Var = (ud3) view;
-                ud3Var.j3 = i;
-                ud3Var.q3.clear();
-                if (ud3Var.I1(6) + ud3Var.K1(6) <= 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                ud3Var.x3 = z;
-                ud3Var.L1();
-                ud3Var.M1(false);
-                ud3Var.B0(0);
-                return;
-            case 3:
-            default:
-                return;
+            }
+            xi3Var.setCustomMessageWithoutRebuild(ki6.M0(2131753111, null));
+            xi3Var.d0(qzcVar.id, null, 0, false, false);
         }
     }
 
     @Override
-    public final View d(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                zk2 zk2Var = (zk2) obj;
-                if (i != 1) {
-                    if (i != 2) {
-                        return (ar2) zk2Var.b;
-                    }
-                    return (dr2) zk2Var.d;
-                }
-                return (zq2) zk2Var.c;
-            case 1:
-                it2 it2Var = (it2) obj;
-                if (i == 2) {
-                    return it2Var.v1;
-                }
-                if (i == 0) {
-                    return it2Var.t1;
-                }
-                return it2Var.u1;
-            case 2:
-                xd3 xd3Var = (xd3) obj;
-                ud3 ud3Var = new ud3(xd3Var, xd3Var.getParentActivity());
-                xd3Var.e.add(ud3Var);
-                return ud3Var;
-            case 3:
-                return (View) ((uy7) obj).l1.get(i);
-            default:
-                yk8 yk8Var = (yk8) obj;
-                if (i == 1) {
-                    return yk8Var.h;
-                }
-                if (i == 0) {
-                    return yk8Var.n;
-                }
-                return null;
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        if (d3fVar.d == d3fVar2.d) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final int e() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return 3;
-            case 1:
-                if (!((it2) obj).G1) {
-                    return 3;
-                }
-                return 1;
-            case 2:
-                return 4;
-            case 3:
-                return ((uy7) obj).l1.size();
-            default:
-                return 2;
-        }
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        xi3 xi3Var = new xi3(null, context, false, i, wieVar);
+        xi3Var.R0 = true;
+        return xi3Var;
     }
 
     @Override
-    public final CharSequence g(int i) {
-        switch (this.a) {
-            case 0:
-                if (i != 1) {
-                    if (i != 2) {
-                        return qo6.M0(2131747234, null).toUpperCase();
-                    }
-                    return qo6.M0(2131747233, null).toUpperCase();
-                }
-                return qo6.M0(2131747228, null).toUpperCase();
-            case 1:
-            default:
-                return super.g(i);
-            case 2:
-                if (i != 0) {
-                    if (i != 1) {
-                        if (i != 2) {
-                            if (i != 3) {
-                                return "";
-                            }
-                            return qo6.M0(2131747929, null);
-                        }
-                        return qo6.M0(2131747927, null);
-                    }
-                    return qo6.M0(2131747930, null);
-                }
-                return qo6.M0(2131747931, null);
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        if (d3fVar.d == d3fVar2.d) {
+            return true;
         }
-    }
-
-    @Override
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                return i;
-            case 1:
-                if (((it2) this.b).G1 || i == 2) {
-                    return 2;
-                }
-                if (i == 0) {
-                    return 0;
-                }
-                return 1;
-            case 2:
-            default:
-                return super.h(i);
-            case 3:
-            case 4:
-                return i;
-        }
-    }
-
-    private final void i(View view, int i, int i2) {
-    }
-
-    private final void j(View view, int i, int i2) {
-    }
-
-    private final void k(View view, int i, int i2) {
+        return false;
     }
 }

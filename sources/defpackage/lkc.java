@@ -1,22 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class lkc extends TLObject {
-    public static lkc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != 16313608) {
-            if (i != 732034510) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.colors = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (lkc) TLObject.TLdeserialize("help.PeerColors", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public final class lkc extends kkc {
+    @Override
+    public final String getName() {
+        return "privacyValueAllowAll";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1698855810);
     }
 }

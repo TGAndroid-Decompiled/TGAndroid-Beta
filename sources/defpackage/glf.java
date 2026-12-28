@@ -1,6 +1,14 @@
 package defpackage;
-public interface glf {
-    void l(String str, long j, long j2, long j3);
+public final class glf {
+    public static final String b;
+    public final String a;
 
-    void x(String str, long j, int i, s8f s8fVar, long j2, long j3);
+    static {
+        String str = t7f.a;
+        b = "0";
+    }
+
+    public glf(String str) {
+        this.a = str;
+    }
 }

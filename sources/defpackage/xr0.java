@@ -1,61 +1,85 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-public final class xr0 extends no9 {
-    public ArrayList c;
-    public ArrayList d;
-    public ArrayList e;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.messenger.support.LongSparseLongArray;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class xr0 extends ph0 {
+    public static volatile xr0[] b = new xr0[4];
+    public final LongSparseLongArray a;
 
-    @Override
-    public final boolean D(pp9 pp9Var) {
-        return true;
+    public xr0(int i) {
+        super(i);
+        this.a = new LongSparseLongArray();
     }
 
-    public final void E(fv6 fv6Var) {
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        ArrayList arrayList2 = this.d;
-        arrayList2.clear();
-        ArrayList arrayList3 = this.e;
-        arrayList3.clear();
-        for (int i = 0; i < fv6Var.m(); i++) {
-            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) fv6Var.n(i);
-            for (int i2 = 0; i2 < botInfo.commands.size(); i2++) {
-                TLRPC.BotCommand botCommand = botInfo.commands.get(i2);
-                if (botCommand != null && botCommand.command != null) {
-                    arrayList.add("/" + botCommand.command);
-                    arrayList2.add(botCommand.description);
-                    arrayList3.add(Boolean.valueOf(botCommand.ephemeral));
+    public static xr0 b(int i) {
+        xr0 xr0Var;
+        xr0 xr0Var2 = b[i];
+        if (xr0Var2 == null) {
+            synchronized (sr0.class) {
+                xr0Var = b[i];
+                if (xr0Var == null) {
+                    xr0[] xr0VarArr = b;
+                    xr0 xr0Var3 = new xr0(i);
+                    xr0VarArr[i] = xr0Var3;
+                    xr0Var = xr0Var3;
+                }
+            }
+            return xr0Var;
+        }
+        return xr0Var2;
+    }
+
+    public final void a(long j, long j2, fac facVar) {
+        this.a.get(j2, 0L);
+        getNotificationCenter().k(yv7.Z5, new wr0(j, facVar));
+        HashSet hashSet = ny0.e1;
+        if (hashSet != null) {
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                ny0 ny0Var = (ny0) it.next();
+                zwf zwfVar = ny0Var.A0;
+                if (zwfVar != null && zwfVar.g == 5) {
+                    long j3 = zwfVar.b;
+                    if (j3 == j || j3 == 0) {
+                        TLObject tLObject = zwfVar.q;
+                        if ((tLObject instanceof s2d) && ((s2d) tLObject).query_id == j2) {
+                            ny0Var.m(false);
+                            return;
+                        }
+                    }
                 }
             }
         }
-        f();
     }
 
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(pp9 pp9Var, int i) {
-        wr0 wr0Var = (wr0) pp9Var.a;
-        String str = (String) this.c.get(i);
-        if (((Boolean) this.e.get(i)).booleanValue()) {
-            hr2 hr2Var = new hr2(2131231955, 0);
-            hr2Var.a(ord.u6);
-            hr2Var.n = 1;
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-            spannableStringBuilder.append((CharSequence) " *");
-            spannableStringBuilder.setSpan(hr2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-            wr0Var.a.setText(spannableStringBuilder);
-        } else {
-            wr0Var.a.setText(str);
+    public final void c(long j, long j2, long j3, boolean z) {
+        e R;
+        if (LaunchActivity.N1 == null || (R = LaunchActivity.R()) == null) {
+            return;
         }
-        wr0Var.b.setText((CharSequence) this.d.get(i));
-        wr0Var.c = str;
+        qzc b2 = getMessagesController().b2(Long.valueOf(j2));
+        if (!z) {
+            if (!nxh.b(this.currentAccount, j2) && !getMessagesController().Y3.contains(Long.valueOf(j2))) {
+                qk.m(R, b2, new vr0(this, j, j2, j3), new sd((byte) 10));
+                return;
+            } else {
+                c(j, j2, j3, true);
+                return;
+            }
+        }
+        this.a.put(j3, j2);
+        e R2 = LaunchActivity.R();
+        zwf b3 = zwf.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
+        b3.d = j3;
+        ny0 ny0Var = new ny0(LaunchActivity.N1, null);
+        ny0Var.B(false);
+        ny0Var.F0 = true;
+        ny0Var.p0 = LaunchActivity.N1;
+        ny0Var.x(R2, b3);
+        ny0Var.show();
     }
 }

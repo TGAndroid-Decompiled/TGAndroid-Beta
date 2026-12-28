@@ -1,142 +1,169 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.text.SpannableString;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-public final class rk9 extends FrameLayout {
-    public final it4 a;
-    public final TextView b;
-    public final bf0 c;
-    public final ImageView d;
-    public final vg0 e;
-    public final int f;
-    public boolean h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final vh7 s;
-    public int w;
-    public gy2 x;
+import android.widget.LinearLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Wallet.c;
+public final class rk9 extends FrameLayout implements uv7, jta {
+    public final int a;
+    public final LinearLayout b;
+    public final vo c;
+    public final vo d;
+    public final so2[] e;
+    public final so2[] f;
+    public SpannableString h;
+    public long n;
+    public long r;
+    public long s;
+    public boolean w;
 
-    public rk9(Context context, int i, vh7 vh7Var) {
+    public rk9(int i, wie wieVar, Context context) {
         super(context);
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        this.f = i;
-        this.s = vh7Var;
-        it4 it4Var = new it4(context, null);
-        this.a = it4Var;
-        it4Var.e(ord.A8, ord.c6, -1);
-        it4Var.setViewType(13);
-        it4Var.setIsSingleCell(false);
-        addView(it4Var, tzg.c(-1.0f, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        qsd.X(textView, ord.y8, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, tzg.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
-        bf0 bf0Var = new bf0(context, false);
-        this.c = bf0Var;
-        bf0Var.setStyle(11);
-        bf0Var.setAvatarsTextSize(an.M(22.0f));
-        addView(bf0Var, tzg.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        addView(imageView, tzg.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(2131232338).mutate();
-        qsd.x(this, mutate, ord.z8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        imageView.setVisibility(8);
-        vg0 vg0Var = new vg0(context);
-        this.e = vg0Var;
-        addView(vg0Var, tzg.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        textView.setAlpha(0.0f);
-        bf0Var.setAlpha(0.0f);
-        setBackground(ord.L0(false));
+        this.e = new so2[1];
+        this.f = new so2[1];
+        this.n = -1L;
+        this.a = i;
+        int M = nm.M(6.0f);
+        setPadding(M, M, M, M);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(21);
+        linearLayout.setPadding(nm.M(13.0f), 0, nm.M(14.0f), 0);
+        addView(linearLayout, nqh.c(-1.0f, -2));
+        vo a = a(context, wieVar);
+        this.c = a;
+        linearLayout.addView(a, nqh.r(-2, 18, 5));
+        vo a2 = a(context, wieVar);
+        this.d = a2;
+        linearLayout.addView(a2, nqh.r(-2, 18, 5));
+        b(false);
     }
 
-    public final void a() {
-        int i = this.f;
-        kq7 w1 = kq7.w1(i);
-        ?? tLMethod = new TLMethod();
-        vh7 vh7Var = this.s;
-        tLMethod.peer = w1.n1(vh7.E0(vh7Var.k));
-        tLMethod.id = vh7Var.i1();
-        tLMethod.limit = 3;
-        tLMethod.reaction = null;
-        tLMethod.offset = null;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new lk5(this, (byte) 23), 64);
+    public static vo a(Context context, wie wieVar) {
+        vo voVar = new vo(context, false, true, false);
+        voVar.n = true;
+        voVar.setOnWidthUpdatedListener(new mo(voVar, (byte) 1));
+        voVar.setTypeface(nm.o());
+        voVar.setTextSize(nm.M(14.0f));
+        voVar.setGravity(5);
+        cke.U(voVar, aje.A6, wieVar);
+        return voVar;
     }
 
-    public List<qk9> getSeenUsers() {
-        return this.n;
+    public final void b(boolean z) {
+        o5b o5bVar;
+        uk ukVar;
+        boolean z2;
+        boolean z3;
+        int i = this.a;
+        o5b v = o5b.v(i, false);
+        o5b v2 = o5b.v(i, true);
+        long j = v.m().amount;
+        uk p = v2.p();
+        long j2 = 0;
+        if (k95.c(i)) {
+            o5bVar = v2;
+            ukVar = uk.j(Math.max(0L, c.F(i).C()) + p.b, vk.b);
+        } else {
+            o5bVar = v2;
+            ukVar = p;
+        }
+        boolean z4 = v.e;
+        vo voVar = this.d;
+        vo voVar2 = this.c;
+        if (z4 && o5bVar.e) {
+            this.r = Math.max(0L, p.b);
+            if (k95.c(i)) {
+                j2 = Math.max(0L, c.F(i).C());
+            }
+            this.s = j2;
+            voVar2.c(s7b.j1(false, "⭐️".concat(ki6.E(j, ' ')), 0.7f, this.e), z, true);
+            if (ukVar.l()) {
+                voVar.setVisibility(8);
+            } else {
+                voVar.setVisibility(0);
+                String concat = "⭐️".concat(ukVar.o(2).d());
+                so2[] so2VarArr = this.f;
+                voVar.c(s7b.j1(true, concat, 0.7f, so2VarArr), z, true);
+                so2 so2Var = so2VarArr[0];
+                if (so2Var != null) {
+                    so2Var.a(aje.Rl);
+                }
+            }
+            this.n = j;
+            return;
+        }
+        if (this.h == null) {
+            SpannableString spannableString = new SpannableString("x");
+            this.h = spannableString;
+            z2 = false;
+            z3 = true;
+            spannableString.setSpan(new th6(nm.M(48.0f), voVar2), 0, 1, 33);
+        } else {
+            z2 = false;
+            z3 = true;
+        }
+        voVar2.c(this.h, z2, z3);
+        voVar.setVisibility(8);
+        this.n = -1L;
+        this.s = 0L;
+        this.r = 0L;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != yv7.E3 && i != yv7.i4) {
+            return;
+        }
+        b(true);
+    }
+
+    public View getContent() {
+        return this.b;
     }
 
     @Override
     public final void onAttachedToWindow() {
-        long j;
         super.onAttachedToWindow();
-        int i = this.f;
-        kq7 w1 = kq7.w1(i);
-        vh7 vh7Var = this.s;
-        TLRPC.Chat O0 = w1.O0(Long.valueOf(vh7Var.y0()));
-        TLRPC.ChatFull P0 = w1.P0(vh7Var.y0());
-        if (O0 != null && vh7Var.a4() && vh7Var.B4() && !vh7Var.k3() && !vh7Var.z4() && !vh7Var.y4() && !vh7Var.k.media_unread && !vh7Var.R4() && ConnectionsManager.getInstance(i).getCurrentTime() - vh7Var.k.date < 604800 && ((yg2.n0(O0) || !yg2.T(O0)) && P0 != null && P0.participants_count <= kq7.w1(i).r4.e1.f() && !(vh7Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
-            ?? tLMethod = new TLMethod();
-            tLMethod.msg_id = vh7Var.i1();
-            tLMethod.peer = kq7.w1(i).n1(vh7.E0(vh7Var.k));
-            TLRPC.Peer peer = vh7Var.k.from_id;
-            if (peer != null) {
-                j = peer.user_id;
-            } else {
-                j = 0;
+        b(false);
+        int i = this.a;
+        yv7.f(i).a(this, yv7.E3);
+        yv7.f(i).a(this, yv7.i4);
+        if (k95.c(i) && c.F(i).A() == null) {
+            c.F(i).O();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.a;
+        yv7.f(i).n(this, yv7.E3);
+        yv7.f(i).n(this, yv7.i4);
+    }
+
+    public void setSearchCloseMorph(float f) {
+        boolean z;
+        this.b.setAlpha(1.0f - Utilities.l(2.0f * f));
+        int i = 0;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.w != z && getBackground() != null) {
+            this.w = z;
+            Drawable background = getBackground();
+            if (!z) {
+                i = 255;
             }
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod, new zl7(this, j, O0, (byte) 14), 64);
-            return;
+            background.setAlpha(i);
+            invalidate();
         }
-        a();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.w;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-        }
-        it4 it4Var = this.a;
-        if (it4Var.getVisibility() == 0) {
-            this.h = true;
-            it4Var.setVisibility(8);
-            super.onMeasure(i, i2);
-            it4Var.getLayoutParams().width = getMeasuredWidth();
-            it4Var.setVisibility(0);
-            this.h = false;
-            super.onMeasure(i, i2);
-            return;
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setSeenCallback(gy2 gy2Var) {
-        this.x = gy2Var;
     }
 }

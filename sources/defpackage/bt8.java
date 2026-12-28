@@ -1,85 +1,70 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Bitmap;
+import android.text.SpannableStringBuilder;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.ui.PhotoViewer;
-public final class bt8 extends rb6 {
-    public boolean X1;
-    public final PhotoViewer Y1;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class bt8 extends FrameLayout {
+    public final byte a = 1;
+    public final ct8 b;
 
-    public bt8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, l17 l17Var, qq8 qq8Var, krd krdVar) {
-        super(context, activity, i, bitmap, bitmap2, i2, arrayList, l17Var, qq8Var, krdVar);
-        this.Y1 = photoViewer;
+    public bt8(Context context, wie wieVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        addView(linearLayout, nqh.e(-1, -2, 80));
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(context);
+        cke.Y(textView, cke.g(aje.A6, 100), wieVar);
+        textView.setTextSize(1, 13.0f);
+        g59.p(textView, 17, null, 2131743305);
+        linearLayout.addView(textView, nqh.t(-1, -2, 0, 16, 17, 17, 16));
+        ct8 ct8Var = new ct8(wieVar, context, false);
+        this.b = ct8Var;
+        String M0 = ki6.M0(2131743306, null);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "d ").setSpan(new so2(0, context.getDrawable(2131232324)), 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) M0);
+        ct8Var.n.setText(spannableStringBuilder);
+        linearLayout.addView(ct8Var, nqh.t(-1, 48, 0, 16, 0, 16, 16));
     }
 
     @Override
-    public final FrameLayout getCaptionsBulletinContainer() {
-        return this.Y1.i0;
-    }
-
-    @Override
-    public final long getCaptionsTrimEnd() {
-        PhotoViewer photoViewer = this.Y1;
-        es8 es8Var = photoViewer.c8;
-        if (es8Var == null) {
-            return 0L;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        CharSequence charSequence;
+        at8 at8Var;
+        at8 at8Var2;
+        switch (this.a) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName("android.widget.Button");
+                ct8 ct8Var = this.b;
+                if (ct8Var.w && (at8Var2 = ct8Var.r) != null) {
+                    charSequence = at8Var2.getText();
+                } else {
+                    charSequence = null;
+                }
+                if (charSequence == null && (at8Var = ct8Var.n) != null) {
+                    charSequence = at8Var.getText();
+                }
+                if (charSequence != null) {
+                    accessibilityNodeInfo.setText(charSequence);
+                    if (getContentDescription() == null) {
+                        accessibilityNodeInfo.setContentDescription(charSequence);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
         }
-        return es8Var.getRightProgress() * ((float) photoViewer.A0());
     }
 
-    @Override
-    public final long getCaptionsTrimStart() {
-        PhotoViewer photoViewer = this.Y1;
-        es8 es8Var = photoViewer.c8;
-        if (es8Var == null) {
-            return 0L;
-        }
-        return es8Var.getLeftProgress() * ((float) photoViewer.A0());
-    }
-
-    @Override
-    public final File getCaptionsVideoFile() {
-        int i;
-        PhotoViewer photoViewer = this.Y1;
-        if (photoViewer.v1 && photoViewer.g5 != null && (i = photoViewer.g2) != 1 && i != 11) {
-            return new File(photoViewer.g5);
-        }
-        return null;
-    }
-
-    @Override
-    public final long getCaptionsVideoPosition() {
-        rle rleVar = this.Y1.J2;
-        if (rleVar != null) {
-            return rleVar.S();
-        }
-        return 0L;
-    }
-
-    @Override
-    public final int getPKeyboardHeight() {
-        ka6 ka6Var = this.Y1.O1;
-        if (ka6Var != null) {
-            return ka6Var.l;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void l0(boolean z) {
-        PhotoViewer photoViewer = this.Y1;
-        if (photoViewer.J2 != null) {
-            photoViewer.K2 = false;
-            photoViewer.n();
-            if (z) {
-                photoViewer.J2.f0();
-            } else if (!photoViewer.U0()) {
-                photoViewer.J2.g0();
-            }
-        }
+    public bt8(ct8 ct8Var, Context context) {
+        super(context);
+        this.b = ct8Var;
     }
 }

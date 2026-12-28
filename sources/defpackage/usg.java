@@ -1,11 +1,17 @@
 package defpackage;
-public final class usg {
-    public static final jka a;
+public final class usg implements mz7 {
+    public static final usg a = new Object();
 
     static {
-        int i = luf.r;
-        Object[] objArr = txf.I;
-        new xyf("FIDO");
-        a = new jka(Boolean.FALSE);
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

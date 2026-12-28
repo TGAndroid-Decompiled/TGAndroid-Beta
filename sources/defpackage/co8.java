@@ -1,18 +1,41 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.a;
-public final class co8 extends a {
-    public final io8 L1;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+public final class co8 implements Parcelable {
+    public static final Parcelable.Creator<co8> CREATOR = new r37((byte) 11);
+    public final String a;
+    public final CharSequence b;
+    public final int c;
+    public final Bundle d;
 
-    public co8(io8 io8Var, Activity activity) {
-        super(activity, null);
-        this.L1 = io8Var;
+    public co8(Parcel parcel) {
+        String readString = parcel.readString();
+        readString.getClass();
+        this.a = readString;
+        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
+        charSequence.getClass();
+        this.b = charSequence;
+        this.c = parcel.readInt();
+        this.d = parcel.readBundle(v37.class.getClassLoader());
     }
 
     @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.L1.b.invalidate();
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        TextUtils.writeToParcel(this.b, parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeBundle(this.d);
     }
 }

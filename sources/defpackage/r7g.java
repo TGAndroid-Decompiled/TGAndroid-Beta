@@ -1,17 +1,53 @@
 package defpackage;
-public final class r7g implements t68 {
-    public static final r7g a = new Object();
+
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
+public abstract class r7g {
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
     static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)), 4)), 5)));
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = !z;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            boolean z = b;
+            if (!z) {
+                UserManager userManager = a;
+                if (userManager == null) {
+                    synchronized (r7g.class) {
+                        userManager = a;
+                        if (userManager == null) {
+                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                            a = userManager2;
+                            if (userManager2 == null) {
+                                b = true;
+                                z = true;
+                            } else {
+                                userManager = userManager2;
+                            }
+                        }
+                    }
+                }
+                z = userManager.isUserUnlocked();
+                b = z;
+                if (z) {
+                    a = null;
+                }
+            }
+            if (!z) {
+                return true;
+            }
+            return false;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

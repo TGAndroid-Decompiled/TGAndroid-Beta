@@ -1,21 +1,44 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class yl extends kr6 {
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class yl extends CharacterStyle {
     public final byte a;
-    public Object b;
+    public int b;
+
+    public yl() {
+        this.a = (byte) 2;
+        this.b = 0;
+    }
 
     @Override
-    public final void b(String str) {
+    public final void updateDrawState(TextPaint textPaint) {
         switch (this.a) {
             case 0:
-                Log.d("isoparser", ((String) this.b) + ":" + str);
+                textPaint.setUnderlineText(false);
+                textPaint.setTypeface(nm.o());
+                textPaint.setColor(this.b);
+                return;
+            case 1:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(this.b);
+                return;
+            case 2:
+                textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
                 return;
             default:
-                ((Logger) this.b).log(Level.FINE, str);
+                textPaint.setColor(aje.q1(textPaint.getAlpha() / 255.0f, this.b));
                 return;
         }
+    }
+
+    public yl(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
+
+    public yl(byte b, int i, boolean z) {
+        this.a = b;
+        this.b = i;
     }
 }

@@ -1,3 +1,13 @@
 package defpackage;
-public interface kl {
+public final class kl extends c2 implements fz2 {
+    private volatile Object _preHandler;
+
+    public kl() {
+        super(gn7.a);
+        this._preHandler = this;
+    }
+
+    public final void d(java.lang.Throwable r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kl.d(java.lang.Throwable):void");
+    }
 }

@@ -1,28 +1,17 @@
 package defpackage;
+public final class ci7 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final e c;
 
-import android.content.Context;
-import android.view.View;
-public final class ci7 extends xoe {
-    public final Context a;
-    public final xi7 b;
-
-    public ci7(xi7 xi7Var, Context context) {
-        this.b = xi7Var;
-        this.a = context;
+    public ci7(int i, e eVar, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = eVar;
     }
 
     @Override
-    public final View d(int i) {
-        return new ri7(this.b, this.a, i);
-    }
-
-    @Override
-    public final int e() {
-        return this.b.e.a.size();
-    }
-
-    @Override
-    public final int h(int i) {
-        return ((ui7) this.b.e.a.get(i)).a;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ci7.run():void");
     }
 }

@@ -1,71 +1,17 @@
 package defpackage;
+public final class oeb implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class oeb extends ik9 {
-    public static final String d;
-    public static final String e;
-    public final int b;
-    public final float c;
-
-    static {
-        String str = ghe.a;
-        d = "1";
-        e = "2";
-    }
-
-    public oeb(int i, float f) {
-        boolean z;
-        boolean z2 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.e("maxStars must be a positive integer", z);
-        if (f >= 0.0f && f <= i) {
-            z2 = true;
-        }
-        i4h.e("starRating is out of range [0, maxStars]", z2);
-        this.b = i;
-        this.c = f;
+    public oeb(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final boolean b() {
-        if (this.c != -1.0f) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(ik9.a, 2);
-        bundle.putInt(d, this.b);
-        bundle.putFloat(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof oeb)) {
-            return false;
-        }
-        oeb oebVar = (oeb) obj;
-        if (this.b != oebVar.b || this.c != oebVar.c) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
-    }
-
-    public oeb(int i) {
-        i4h.e("maxStars must be a positive integer", i > 0);
-        this.b = i;
-        this.c = -1.0f;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oeb.run():void");
     }
 }

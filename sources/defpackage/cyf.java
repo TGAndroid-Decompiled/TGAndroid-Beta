@@ -1,50 +1,124 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.location.LocationAvailability;
-import com.google.android.gms.location.LocationResult;
-public final class cyf extends dbf implements tmh {
-    public static final int c = 0;
-    public final rz b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class cyf {
+    public long A;
+    public boolean B;
+    public boolean C;
+    public int D;
+    public int E;
+    public int F;
+    public int G;
+    public double H;
+    public double I;
+    public double J;
+    public long K;
+    public boolean L;
+    public int M;
+    public boolean N;
+    public final Runnable O;
+    public final String a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+    public final boolean i;
+    public final boolean j;
+    public final boolean k;
+    public final long l;
+    public final String m;
+    public final long n;
+    public final boolean o;
+    public lt0 p;
+    public String q;
+    public String r;
+    public long s;
+    public TLRPC.TL_messageMediaWidget t;
+    public String u;
+    public lyf v;
+    public ku9 w;
+    public final ArrayList x;
+    public ku9 y;
+    public int z;
 
-    public cyf(rz rzVar) {
-        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
-        this.b = rzVar;
-    }
-
-    public final void T() {
-        this.b.j().a(new tee(this, (byte) 10));
-    }
-
-    public final void U(al6 al6Var) {
-        rz rzVar = this.b;
-        synchronized (rzVar) {
-            al6 al6Var2 = (al6) rzVar.c;
-            if (al6Var2 != al6Var) {
-                al6Var2.b = null;
-                rzVar.c = al6Var;
-            }
+    public cyf(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
+        boolean z2;
+        boolean z3;
+        this.x = new ArrayList();
+        this.O = new uvf(this, (byte) 2);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.n = j2;
+        this.e = Math.max(0, tL_messageMediaWidget.width);
+        this.f = Math.max(0, tL_messageMediaWidget.height);
+        this.g = tL_messageMediaWidget.payload;
+        this.k = z;
+        boolean z4 = true;
+        if (!z && tL_messageMediaWidget.is_copy) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-    }
-
-    @Override
-    public final boolean e(Parcel parcel, int i) {
-        rz rzVar = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    return false;
+        this.h = z2;
+        if (!z && tL_messageMediaWidget.can_query && i2 > 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.i = z3;
+        this.j = (z || !tL_messageMediaWidget.background_query || i2 <= 0) ? false : z4;
+        this.l = tL_messageMediaWidget.widget_id;
+        String str2 = null;
+        if (!z && !z2) {
+            if (fj3.D(j)) {
+                str2 = "private";
+            } else {
+                tub O0 = gj7.w1(i).O0(Long.valueOf(-j));
+                if (O0 != null) {
+                    str2 = !pe2.T(O0) ? "group" : O0.megagroup ? "supergroup" : "channel";
                 }
-                T();
-                return true;
             }
-            LocationAvailability locationAvailability = (LocationAvailability) psf.a(parcel, LocationAvailability.CREATOR);
-            psf.b(parcel);
-            rzVar.j().a(new q7f((byte) 2));
-            return true;
         }
-        psf.b(parcel);
-        rzVar.j().a(new tgf((LocationResult) psf.a(parcel, LocationResult.CREATOR), (byte) 2));
-        return true;
+        this.m = str2;
+        this.t = tL_messageMediaWidget;
+        this.q = fyf.C(tL_messageMediaWidget.chat_data);
+        this.r = fyf.C(tL_messageMediaWidget.public_data);
+        this.s = tL_messageMediaWidget.public_data_hash;
+        this.o = false;
+    }
+
+    public final String a() {
+        long j = this.c;
+        return fyf.B(this.b, this.d, j);
+    }
+
+    public cyf(String str, int i, long j, nrb nrbVar) {
+        this.x = new ArrayList();
+        this.O = new uvf(this, (byte) 2);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = 0;
+        this.n = j;
+        this.e = 0;
+        this.f = 0;
+        this.g = nrbVar.payload;
+        this.k = false;
+        this.h = false;
+        this.i = nrbVar.can_query;
+        this.j = nrbVar.background_query;
+        this.l = 0L;
+        this.m = null;
+        this.t = null;
+        this.q = fyf.C(nrbVar.chat_data);
+        this.r = fyf.C(nrbVar.public_data);
+        this.s = nrbVar.public_data_hash;
+        this.o = true;
     }
 }

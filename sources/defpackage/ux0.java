@@ -1,25 +1,28 @@
 package defpackage;
-public final class ux0 implements qhe {
-    public final byte a;
-    public final o04 b;
 
-    public ux0(o04 o04Var, byte b) {
+import android.view.View;
+import android.view.WindowInsets;
+import org.telegram.ui.SecretMediaViewer;
+public final class ux0 implements View.OnApplyWindowInsetsListener {
+    public final byte a;
+    public final Object b;
+
+    public ux0(Object obj, byte b) {
         this.a = b;
-        this.b = o04Var;
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
         byte b = this.a;
-        o04 o04Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                an.x1(o04Var);
-                an.i3((Runnable) obj, 80L);
-                return;
+                return ((ny0) obj).r(view, windowInsets);
+            case 1:
+                return ((dz0) obj).R(windowInsets);
             default:
-                o04Var.I(((Integer) obj).intValue());
-                return;
+                return ((SecretMediaViewer) obj).f(windowInsets);
         }
     }
 }

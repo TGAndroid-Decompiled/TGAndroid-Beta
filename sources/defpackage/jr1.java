@@ -1,29 +1,28 @@
 package defpackage;
-public final class jr1 implements Runnable {
-    public final byte a;
-    public final e10 b;
 
-    public jr1(e10 e10Var, byte b) {
-        this.a = b;
-        this.b = e10Var;
+import org.telegram.ui.ActionBar.e;
+public final class jr1 implements uv7 {
+    public final int a;
+    public final qv6 b;
+    public final yv1 c;
+    public final yv1 d;
+
+    public jr1(yv1 yv1Var, int i, qv6 qv6Var, yv1 yv1Var2) {
+        this.d = yv1Var;
+        this.a = i;
+        this.b = qv6Var;
+        this.c = yv1Var2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e10 e10Var = this.b;
-        switch (b) {
-            case 0:
-                an.J3(e10Var);
-                return;
-            default:
-                tx8 tx8Var = (tx8) e10Var.j2;
-                wf2 wf2Var = tx8Var.n;
-                if (wf2Var != null && wf2Var.getDelegate() != null) {
-                    tx8Var.n.getDelegate().l1(tx8Var.n, false);
-                    return;
-                }
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3;
+        int i4 = yv7.C;
+        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
+            this.b.run();
+            nm.i3(new ir1(this.c, i, i2, objArr, (byte) 0), 50L);
+            i3 = ((e) this.d).currentAccount;
+            yv7.f(i3).n(this, i4);
         }
     }
 }

@@ -1,146 +1,67 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class l17 extends TLObject {
-    public Matrix B;
-    public boolean C;
-    public float a;
-    public float b;
-    public float d;
-    public int i;
-    public int j;
-    public int k;
-    public boolean l;
-    public float m;
-    public float o;
-    public Matrix r;
-    public int s;
-    public int t;
-    public boolean u;
-    public float v;
-    public int z;
-    public float c = 1.0f;
-    public float e = 1.0f;
-    public float f = 1.0f;
+import android.os.Bundle;
+public final class l17 {
+    public final Bundle a;
+    public i27 b;
 
-    public final l17 clone() {
-        l17 l17Var = new l17();
-        l17Var.a = this.a;
-        l17Var.b = this.b;
-        l17Var.c = this.c;
-        l17Var.d = this.d;
-        l17Var.e = this.e;
-        l17Var.f = this.f;
-        l17Var.i = this.i;
-        l17Var.j = this.j;
-        l17Var.k = this.k;
-        l17Var.l = this.l;
-        l17Var.m = this.m;
-        l17Var.o = this.o;
-        l17Var.r = this.r;
-        l17Var.s = this.s;
-        l17Var.t = this.t;
-        l17Var.u = this.u;
-        l17Var.v = this.v;
-        l17Var.z = this.z;
-        l17Var.C = this.C;
-        l17Var.B = this.B;
-        return l17Var;
+    public l17(i27 i27Var, boolean z) {
+        if (i27Var != null) {
+            Bundle bundle = new Bundle();
+            this.a = bundle;
+            this.b = i27Var;
+            bundle.putBundle("selector", i27Var.a);
+            bundle.putBoolean("activeScan", z);
+            return;
+        }
+        ji6.l("selector must not be null");
+        throw null;
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            i27 b = i27.b(this.a.getBundle("selector"));
+            this.b = b;
+            if (b == null) {
+                this.b = i27.c;
+            }
+        }
     }
 
     public final boolean b() {
-        Matrix matrix = this.r;
-        if (matrix == null || matrix.isIdentity()) {
-            Matrix matrix2 = this.B;
-            if ((matrix2 == null || matrix2.isIdentity()) && this.e == 1.0f && this.f == 1.0f && this.c == 1.0f && this.d == 0.0f && this.i == 0 && this.j == 0 && this.k == 0 && !this.l && this.m == 0.0f && this.o == 0.0f && this.s == 0 && this.t == 0 && !this.u && this.v == 0.0f) {
+        return this.a.getBoolean("activeScan");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof l17) {
+            l17 l17Var = (l17) obj;
+            a();
+            i27 i27Var = this.b;
+            l17Var.a();
+            if (i27Var.equals(l17Var.b) && b() == l17Var.b()) {
                 return true;
             }
-            return false;
         }
         return false;
     }
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readFloat(z);
-        this.b = inputSerializedData.readFloat(z);
-        this.c = inputSerializedData.readFloat(z);
-        this.d = inputSerializedData.readFloat(z);
-        this.e = inputSerializedData.readFloat(z);
-        this.f = inputSerializedData.readFloat(z);
-        this.i = inputSerializedData.readInt32(z);
-        this.j = inputSerializedData.readInt32(z);
-        this.k = inputSerializedData.readInt32(z);
-        this.l = inputSerializedData.readBool(z);
-        this.m = inputSerializedData.readFloat(z);
-        this.o = inputSerializedData.readFloat(z);
-        float[] fArr = new float[9];
-        for (int i = 0; i < 9; i++) {
-            fArr[i] = inputSerializedData.readFloat(z);
-        }
-        Matrix matrix = new Matrix();
-        this.r = matrix;
-        matrix.setValues(fArr);
-        this.s = inputSerializedData.readInt32(z);
-        this.t = inputSerializedData.readInt32(z);
-        this.u = inputSerializedData.readBool(z);
-        this.v = inputSerializedData.readFloat(z);
-        if (inputSerializedData.readInt32(z) == 178403937) {
-            for (int i2 = 0; i2 < 9; i2++) {
-                fArr[i2] = inputSerializedData.readFloat(z);
-            }
-            Matrix matrix2 = new Matrix();
-            this.B = matrix2;
-            matrix2.setValues(fArr);
-        }
-        this.C = inputSerializedData.readBool(z);
-        this.z = inputSerializedData.readInt32(z);
+    public final int hashCode() {
+        a();
+        return this.b.hashCode() ^ b();
     }
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1151577037);
-        outputSerializedData.writeFloat(this.a);
-        outputSerializedData.writeFloat(this.b);
-        outputSerializedData.writeFloat(this.c);
-        outputSerializedData.writeFloat(this.d);
-        outputSerializedData.writeFloat(this.e);
-        outputSerializedData.writeFloat(this.f);
-        outputSerializedData.writeInt32(this.i);
-        outputSerializedData.writeInt32(this.j);
-        outputSerializedData.writeInt32(this.k);
-        outputSerializedData.writeBool(this.l);
-        outputSerializedData.writeFloat(this.m);
-        outputSerializedData.writeFloat(this.o);
-        float[] fArr = new float[9];
-        Matrix matrix = this.r;
-        if (matrix != null) {
-            matrix.getValues(fArr);
-        } else {
-            for (int i = 0; i < 9; i++) {
-                fArr[i] = 0.0f;
-            }
-        }
-        for (int i2 = 0; i2 < 9; i2++) {
-            outputSerializedData.writeFloat(fArr[i2]);
-        }
-        outputSerializedData.writeInt32(this.s);
-        outputSerializedData.writeInt32(this.t);
-        outputSerializedData.writeBool(this.u);
-        outputSerializedData.writeFloat(this.v);
-        if (this.B == null) {
-            outputSerializedData.writeInt32(1450380236);
-        } else {
-            outputSerializedData.writeInt32(178403937);
-            this.B.getValues(fArr);
-            for (int i3 = 0; i3 < 9; i3++) {
-                outputSerializedData.writeFloat(fArr[i3]);
-            }
-        }
-        outputSerializedData.writeBool(this.C);
-        outputSerializedData.writeInt32(this.z);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
+        a();
+        sb.append(this.b);
+        sb.append(", activeScan=");
+        sb.append(b());
+        sb.append(", isValid=");
+        a();
+        i27 i27Var = this.b;
+        i27Var.a();
+        sb.append(!i27Var.b.contains(null));
+        sb.append(" }");
+        return sb.toString();
     }
 }

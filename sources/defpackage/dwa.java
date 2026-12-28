@@ -1,34 +1,64 @@
 package defpackage;
-public final class dwa extends xq {
-    public final byte c;
-    public final bxa d;
 
-    public dwa(bxa bxaVar, byte b) {
-        this.c = b;
-        this.d = bxaVar;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.inputmethod.InputMethodManager;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class dwa extends ph8 {
+    public View c;
+
+    @Override
+    public final void a2() {
+        WindowInsetsController windowInsetsController;
+        View view = this.c;
+        if (view != null) {
+            windowInsetsController = view.getWindowInsetsController();
+        } else {
+            windowInsetsController = null;
+        }
+        if (windowInsetsController != null) {
+            final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() {
+                @Override
+                public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
+                    boolean z;
+                    AtomicBoolean atomicBoolean2 = atomicBoolean;
+                    if ((i & 8) != 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    atomicBoolean2.set(z);
+                }
+            };
+            windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+            if (!atomicBoolean.get() && view != null) {
+                ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
+            }
+            windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+            windowInsetsController.hide(WindowInsets.Type.ime());
+            return;
+        }
+        super.a2();
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        bxa bxaVar = this.d;
-        switch (b) {
-            case 0:
-                if (i != 0) {
-                    return 1;
-                }
-                return bxaVar.B1.J;
-            case 1:
-                ywa ywaVar = bxaVar.G1;
-                if (i != ywaVar.x && i != ywaVar.y && i != ywaVar.H && i != ywaVar.J && ywaVar.d(i) != 0) {
-                    return 1;
-                }
-                return 4;
-            default:
-                if (i != 0) {
-                    return 1;
-                }
-                return bxaVar.C1.J;
+    public final void y2() {
+        WindowInsetsController windowInsetsController;
+        View view = this.c;
+        if (view != null && Build.VERSION.SDK_INT < 33) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
         }
+        if (view != null) {
+            windowInsetsController = view.getWindowInsetsController();
+        } else {
+            windowInsetsController = null;
+        }
+        if (windowInsetsController != null) {
+            windowInsetsController.show(WindowInsets.Type.ime());
+        }
+        super.y2();
     }
 }

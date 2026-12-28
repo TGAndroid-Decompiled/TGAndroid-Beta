@@ -2,67 +2,117 @@ package defpackage;
 
 import java.util.Arrays;
 import java.util.Set;
-import java.util.SortedSet;
-public abstract class u6h {
-    public static boolean a(Set set, Object obj) {
-        if (set != obj) {
-            if (obj instanceof Set) {
-                Set set2 = (Set) obj;
-                try {
-                    if (set.size() == set2.size()) {
-                        if (set.containsAll(set2)) {
-                            return true;
+public abstract class u6h extends u1g implements Set, j$.util.Set {
+    public static final int r = 0;
+    public transient y5h n;
+
+    public static int y(int i) {
+        int max = Math.max(i, 2);
+        if (max < 751619276) {
+            int highestOneBit = Integer.highestOneBit(max - 1);
+            do {
+                highestOneBit <<= 1;
+            } while (highestOneBit * 0.7d < max);
+            return highestOneBit;
+        } else if (max < 1073741824) {
+            return 1073741824;
+        } else {
+            ji6.l("collection too large");
+            return 0;
+        }
+    }
+
+    public static u6h z(int i, Object... objArr) {
+        if (i != 0) {
+            if (i != 1) {
+                int y = y(i);
+                Object[] objArr2 = new Object[y];
+                int i2 = y - 1;
+                int i3 = 0;
+                int i4 = 0;
+                for (int i5 = 0; i5 < i; i5++) {
+                    Object obj = objArr[i5];
+                    if (obj != null) {
+                        int hashCode = obj.hashCode();
+                        int a = m6i.a(hashCode);
+                        while (true) {
+                            int i6 = a & i2;
+                            Object obj2 = objArr2[i6];
+                            if (obj2 == null) {
+                                objArr[i4] = obj;
+                                objArr2[i6] = obj;
+                                i3 += hashCode;
+                                i4++;
+                                break;
+                            } else if (!obj2.equals(obj)) {
+                                a++;
+                            }
                         }
-                        return false;
+                    } else {
+                        i1g.h(emb.j(i5, "at index "));
+                        return null;
                     }
-                    return false;
-                } catch (ClassCastException | NullPointerException unused) {
-                    return false;
                 }
+                Arrays.fill(objArr, i4, i, (Object) null);
+                if (i4 == 1) {
+                    Object obj3 = objArr[0];
+                    obj3.getClass();
+                    return new u9h(obj3);
+                }
+                if (y(i4) < y / 2) {
+                    return z(i4, objArr);
+                }
+                int length = objArr.length;
+                if (i4 < (length >> 1) + (length >> 2)) {
+                    objArr = Arrays.copyOf(objArr, i4);
+                }
+                return new i9h(i3, i2, i4, objArr, objArr2);
             }
+            Object obj4 = objArr[0];
+            obj4.getClass();
+            return new u9h(obj4);
+        }
+        return i9h.J;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof u6h) && (this instanceof i9h) && (((u6h) obj) instanceof i9h) && hashCode() != obj.hashCode()) {
             return false;
         }
-        return true;
-    }
-
-    public static tta b(Set set, n09 n09Var) {
-        if (set instanceof SortedSet) {
-            SortedSet sortedSet = (SortedSet) set;
-            if (sortedSet instanceof tta) {
-                tta ttaVar = (tta) sortedSet;
-                n09 n09Var2 = ttaVar.b;
-                n09Var2.getClass();
-                return new tta((SortedSet) ttaVar.a, new o09(Arrays.asList(n09Var2, n09Var)));
-            }
-            return new tta(sortedSet, n09Var);
-        } else if (set instanceof tta) {
-            tta ttaVar2 = (tta) set;
-            n09 n09Var3 = ttaVar2.b;
-            n09Var3.getClass();
-            return new tta(ttaVar2.a, new o09(Arrays.asList(n09Var3, n09Var)));
-        } else {
-            set.getClass();
-            return new tta(set, n09Var);
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
-    public static int c(Set set) {
+    @Override
+    public int hashCode() {
         int i;
         int i2 = 0;
-        for (Object obj : set) {
+        for (Object obj : this) {
             if (obj != null) {
                 i = obj.hashCode();
             } else {
                 i = 0;
             }
-            i2 = ~(~(i2 + i));
+            i2 += i;
         }
         return i2;
-    }
-
-    public static sta d(f16 f16Var, f16 f16Var2) {
-        i4h.l(f16Var, "set1");
-        i4h.l(f16Var2, "set2");
-        return new sta(f16Var, f16Var2, (byte) 0);
     }
 }

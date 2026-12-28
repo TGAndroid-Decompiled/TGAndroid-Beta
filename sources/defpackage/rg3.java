@@ -1,13 +1,35 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class rg3 {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final TextPaint a;
+import java.util.concurrent.CountDownLatch;
+public final class rg3 implements paf {
+    public final byte a;
+    public final Object b;
 
-    public rg3() {
-        TextPaint textPaint = new TextPaint();
-        this.a = textPaint;
-        textPaint.setTextSize(10.0f);
+    public rg3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((CountDownLatch) obj).countDown();
+                return;
+            case 1:
+                gxe gxeVar = ((pfe) obj).d;
+                gxeVar.getClass();
+                gxeVar.v();
+                mb3.c();
+                return;
+            case 2:
+                ((gxe) obj).C();
+                return;
+            default:
+                ((vs2) obj).e();
+                return;
+        }
     }
 }

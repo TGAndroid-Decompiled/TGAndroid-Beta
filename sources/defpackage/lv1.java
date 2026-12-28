@@ -1,45 +1,57 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class lv1 extends st8 {
-    public final ArrayList a;
-    public final boolean[] b;
-    public final rx1 c;
+import android.view.View;
+public final class lv1 extends awh {
+    public xa7 a;
+    public int b = 0;
+    public boolean c = true;
+    public int d = 0;
+    public int e;
+    public boolean f;
+    public int g;
+    public final yv1 h;
 
-    public lv1(rx1 rx1Var, ArrayList arrayList, boolean[] zArr) {
-        this.c = rx1Var;
-        this.a = arrayList;
-        this.b = zArr;
+    public lv1(yv1 yv1Var) {
+        this.h = yv1Var;
     }
 
     @Override
-    public final void L(int i, sje sjeVar, boolean z, int i2, int i3, boolean z2) {
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (!this.b[size]) {
-                arrayList.remove(size);
+    public final void a() {
+        xa7 xa7Var = this.a;
+        yv1 yv1Var = this.h;
+        ku1 ku1Var = yv1Var.H0;
+        if (xa7Var != null) {
+            ku1Var.O();
+            int indexOf = yv1Var.R6.indexOf(this.a) + yv1Var.H0.N;
+            if (indexOf >= 0) {
+                yv1Var.G0.h1(indexOf, (int) ((this.e + this.g) - yv1Var.Y9), this.f);
             }
+        } else {
+            ku1Var.O();
+            yv1Var.G0.h1(this.b, this.d, this.c);
         }
-        this.c.Nb(i2, arrayList, z, z2);
+        this.a = null;
+        yv1Var.F3 = true;
+        yv1Var.Zd(false);
+        nm.h3(new ep1(this, (byte) 12));
     }
 
     @Override
-    public final boolean T() {
-        return false;
+    public final void c() {
+        yv1 yv1Var = this.h;
+        yv1Var.ra = yv1Var.getNotificationCenter().p(yv1.ee, yv1Var.ra, true);
+        zs1 zs1Var = yv1Var.fb;
+        if (zs1Var.n) {
+            zs1Var.e();
+        }
     }
 
     @Override
-    public final qz5 k(int i) {
-        return null;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int D(int i, sje sjeVar) {
-        return i;
+    public final void d(View view) {
+        if (view instanceof od2) {
+            od2 od2Var = (od2) view;
+            od2Var.setDelegate(null);
+            od2Var.setResourcesProvider(null);
+        }
     }
 }

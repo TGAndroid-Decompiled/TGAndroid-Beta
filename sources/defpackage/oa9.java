@@ -1,78 +1,181 @@
 package defpackage;
-public final class oa9 {
-    public final double[] a = new double[16];
-    public final double[] b = new double[16];
-    public final double[] c = new double[16];
-    public final double[] d = new double[16];
-    public final double[] e = new double[16];
-    public final double[] f = new double[16];
-    public final double[] g = new double[16];
-    public final double[] h = new double[16];
-    public final double[] i = new double[16];
-    public final double[] j = new double[16];
-    public final boolean[] k = new boolean[16];
-    public final boolean[] l = new boolean[16];
-    public final double[] m = new double[16];
-    public final double[] n = new double[16];
-    public boolean o;
-    public double p;
-    public double q;
-    public double r;
-    public double s;
-    public double t;
-    public double u;
-    public double v;
-    public long w;
 
-    public oa9(long j) {
-        boolean z;
-        double a;
-        double d;
-        boolean z2;
-        this.w = j;
-        for (int i = 0; i < 16; i++) {
-            double a2 = a() * 2.0d * 3.141592653589793d;
-            double sqrt = (Math.sqrt(a()) * 0.62d) + 0.15d;
-            boolean z3 = true;
-            if (a() < 0.3d) {
-                z = true;
-            } else {
-                z = false;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.RLottieNative;
+public class oa9 extends pa9 {
+    public volatile RLottieNative W0;
+    public boolean X0;
+    public boolean Y0;
+    public volatile boolean Z0;
+    public boolean a1;
+    public final int b1;
+    public int c1;
+
+    public oa9(String str, int i, int i2) {
+        super(i, i2);
+        String str2;
+        this.b1 = -1;
+        this.N = (byte) 1;
+        if ("🎲".equals(str)) {
+            str2 = nm.z2(null, 2131623999);
+            this.b1 = 60;
+        } else if ("🎯".equals(str)) {
+            str2 = nm.z2(null, 2131623996);
+        } else {
+            str2 = null;
+        }
+        getPaint().setFlags(2);
+        if (TextUtils.isEmpty(str2)) {
+            return;
+        }
+        this.o0 = RLottieNative.b(str2, this.e, null, null);
+    }
+
+    @Override
+    public void d() {
+        byte b = this.N;
+        if (b == 1) {
+            int i = this.e0 + 1;
+            int i2 = this.b1;
+            if (i2 == -1) {
+                i2 = this.e[0];
             }
-            this.a[i] = Math.cos(a2) * sqrt;
-            this.b[i] = Math.sin(a2) * sqrt;
-            double[] dArr = this.e;
-            if (z) {
-                a = a() * 0.03d;
-                d = 0.085d;
-            } else {
-                a = a() * 0.025d;
-                d = 0.055d;
+            if (i < i2) {
+                this.e0 = i;
+                return;
             }
-            dArr[i] = a + d;
-            this.f[i] = a() * 2.0d * 3.141592653589793d;
-            this.g[i] = (a() - 0.5d) * 0.9d;
-            this.h[i] = (a() - 0.5d) * 0.5d;
-            this.i[i] = (a() * 0.5d) + 0.5d;
-            boolean[] zArr = this.k;
-            if (i % 3 != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
+            this.e0 = 0;
+            this.R = false;
+            if (this.W0 != null) {
+                this.N = (byte) 2;
             }
-            zArr[i] = z2;
-            this.j[i] = z ? 1.3d : 0.9d;
-            boolean[] zArr2 = this.l;
-            if (i % 2 != 0) {
-                z3 = false;
+            if (this.H) {
+                this.y = null;
+                this.H = false;
             }
-            zArr2[i] = z3;
+        } else if (b == 2) {
+            int i3 = this.e0 + 1;
+            if (i3 < this.c1) {
+                this.e0 = i3;
+                return;
+            }
+            this.R = true;
+            this.Q++;
         }
     }
 
-    public final double a() {
-        long j = (this.w * 6364136223846793005L) + 1442695040888963407L;
-        this.w = j;
-        return (j >>> 11) / 9.007199254740992E15d;
+    @Override
+    public int e() {
+        if (this.n0) {
+            return 3;
+        }
+        if (this.o0 == null || (this.N == 2 && this.W0 == null)) {
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public void l() {
+        if (this.Z) {
+            i();
+            if (this.T == null && this.o0 != null) {
+                z(true);
+            }
+        }
+        if (this.o0 == null && this.W0 == null && this.D0 == null) {
+            A();
+            return;
+        }
+        this.X = true;
+        if (!r()) {
+            stop();
+        }
+        if (this.m0) {
+            E();
+        }
+    }
+
+    @Override
+    public final boolean s() {
+        return this.a1;
+    }
+
+    @Override
+    public final boolean v() {
+        return false;
+    }
+
+    @Override
+    public int x(Bitmap bitmap, boolean z) {
+        RLottieNative rLottieNative;
+        byte b = this.N;
+        if (b == 1) {
+            rLottieNative = this.o0;
+        } else if (b == 2) {
+            rLottieNative = this.W0;
+            if (this.Z0) {
+                this.e0 = this.c1 - 1;
+            }
+        } else {
+            rLottieNative = this.o0;
+        }
+        if (rLottieNative.c(this.e0, bitmap, z) < 0) {
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public void y(boolean z) {
+        this.m0 = false;
+        this.n0 = true;
+        i();
+        g();
+        if (!this.a1 && !this.X0) {
+            if (this.T == null && !this.z0) {
+                z(z);
+                fm0 fm0Var = this.D0;
+                if (fm0Var != null) {
+                    RandomAccessFile randomAccessFile = fm0Var.s;
+                    if (randomAccessFile != null) {
+                        try {
+                            randomAccessFile.close();
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                        fm0Var.s = null;
+                    }
+                    fm0Var.r = true;
+                    this.D0 = null;
+                }
+                A();
+                return;
+            }
+            this.Z = true;
+            return;
+        }
+        this.Y0 = true;
+    }
+
+    @Override
+    public final void z(boolean z) {
+        RLottieNative rLottieNative = this.o0;
+        RLottieNative rLottieNative2 = this.W0;
+        this.o0 = null;
+        this.W0 = null;
+        if (rLottieNative == null && rLottieNative2 == null) {
+            return;
+        }
+        e89 e89Var = new e89(rLottieNative, rLottieNative2, (byte) 9);
+        if (z) {
+            ks3.a(e89Var);
+        } else {
+            Utilities.e.b(e89Var);
+        }
     }
 }

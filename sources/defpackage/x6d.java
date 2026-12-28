@@ -1,29 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class x6d extends TLMethod {
-    public ArrayList<Long> roots;
-    public int version;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 24));
-    }
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class x6d extends TLObject {
+    public zxb filter;
+    public TL_chatlists.TL_exportedChatlistInvite invite;
 
     @Override
     public final String getName() {
-        return "messages.getMapPacks";
+        return "chatlists.exportedChatlistInvite";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.filter = zxb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.invite = TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-530863222);
-        outputSerializedData.writeInt32(this.version);
-        Vector.serializeLong(outputSerializedData, this.roots);
+        outputSerializedData.writeInt32(283567014);
+        this.filter.serializeToStream(outputSerializedData);
+        this.invite.serializeToStream(outputSerializedData);
     }
 }

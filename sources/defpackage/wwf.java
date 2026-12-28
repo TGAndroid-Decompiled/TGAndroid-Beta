@@ -1,17 +1,29 @@
 package defpackage;
-public final class wwf implements t68 {
-    public static final wwf a = new Object();
+
+import java.lang.reflect.InvocationTargetException;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+public abstract class wwf {
+    public static final ywf a;
 
     static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+        ywf dm5Var;
+        try {
+            dm5Var = new x6b((WebViewProviderFactoryBoundaryInterface) f01.a(WebViewProviderFactoryBoundaryInterface.class, o2i.a()), (byte) 10);
+        } catch (ClassNotFoundException unused) {
+            dm5Var = new dm5((byte) 2);
+        } catch (IllegalAccessException e) {
+            e = e;
+            wte.l(e);
+            return;
+        } catch (NoSuchMethodException e2) {
+            e = e2;
+            wte.l(e);
+            return;
+        } catch (InvocationTargetException e3) {
+            e = e3;
+            wte.l(e);
+            return;
         }
-        throw new ClassCastException();
+        a = dm5Var;
     }
 }

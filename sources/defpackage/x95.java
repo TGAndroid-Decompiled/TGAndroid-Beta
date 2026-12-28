@@ -1,28 +1,24 @@
 package defpackage;
-public final class x95 implements noe {
-    public int a;
-    public final z64 b;
-    public final ea5 c;
+public final class x95 implements w7f {
+    public final byte a;
+    public final w7f b;
 
-    public x95(ea5 ea5Var, z64 z64Var) {
-        this.c = ea5Var;
-        this.b = z64Var;
-        this.a = z64Var.getScrollX();
+    public x95(w7f w7fVar, byte b) {
+        this.a = b;
+        this.b = w7fVar;
     }
 
     @Override
-    public final void b(float f, int i, int i2) {
-        int scrollX = this.b.getScrollX();
-        this.c.h(scrollX - this.a, 0);
-        this.a = scrollX;
-    }
-
-    @Override
-    public final void c(int i) {
-        this.c.g++;
-    }
-
-    @Override
-    public final void a(int i) {
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        w7f w7fVar = this.b;
+        switch (b) {
+            case 0:
+                w7fVar.a((oa5) obj, (String) obj2);
+                return;
+            default:
+                w7fVar.a((Long) obj, (Boolean) obj2);
+                return;
+        }
     }
 }

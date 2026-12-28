@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class q26 {
+public final class q26 extends l26 {
+    @Override
+    public final boolean k() {
+        return false;
+    }
 }

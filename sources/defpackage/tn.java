@@ -1,118 +1,83 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.view.View;
-import android.view.WindowManager;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.s;
-public final class tn implements ValueAnimator.AnimatorUpdateListener {
+import java.util.Map;
+import java.util.function.ToIntFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+public final class tn implements ToIntFunction {
     public final byte a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final Object f;
 
-    public tn(Object obj, float f, float f2, float f3, float f4, byte b) {
+    public tn(byte b) {
         this.a = b;
-        this.f = obj;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        ChatActivityEnterView chatActivityEnterView;
-        float max;
-        byte b = this.a;
-        float f = this.e;
-        float f2 = this.d;
-        float f3 = this.c;
-        float f4 = this.b;
-        Object obj = this.f;
-        switch (b) {
+    public final int applyAsInt(Object obj) {
+        switch (this.a) {
             case 0:
-                ao aoVar = (ao) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aoVar.lastDrawnCy = an.V1(f4, f3, floatValue);
-                aoVar.lastDrawnCx = an.V1(f2, f, floatValue);
-                return;
+                return ((un) obj).d;
             case 1:
-                un1 un1Var = (un1) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                un1Var.k = kl4.z(f3, f4, floatValue2, f4);
-                un1Var.l = kl4.z(f, f2, floatValue2, f2);
-                un1Var.a.a(f3, f, false);
-                return;
+                return ((un) obj).e;
             case 2:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a25 a25Var = ((es3) ((ds3) obj).b).a;
-                a25Var.d = kl4.z(f3, f4, floatValue3, f4);
-                a25Var.i = kl4.z(f, f2, floatValue3, f2);
-                return;
+                return ((em0) obj).a;
             case 3:
-                s sVar = (s) obj;
-                csd csdVar = sVar.K;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view = sVar.O2;
-                view.setAlpha(((f3 - f4) * floatValue4) + f4);
-                sVar.y.setFlashK(view.getAlpha());
-                ChatActivityEnterView.s9 = view.getAlpha();
-                WeakReference weakReference = ChatActivityEnterView.t9;
-                if (weakReference != null) {
-                    chatActivityEnterView = (ChatActivityEnterView) weakReference.get();
-                } else {
-                    chatActivityEnterView = null;
+                return ((xa7) obj).j1();
+            case 4:
+                return -((TLRPC.TL_forumTopic) obj).top_message;
+            case 5:
+                return ((c15) obj).e.bid_date;
+            case 6:
+                return ((String) ((Map.Entry) obj).getKey()).hashCode();
+            case 7:
+                wo5 wo5Var = (wo5) obj;
+                return wo5Var.d - wo5Var.b;
+            case 8:
+                return Integer.parseInt((String) obj);
+            case 9:
+                return ((TLRPC.Message) obj).id;
+            case 10:
+                return ((TLRPC.Message) obj).id;
+            case 11:
+                kfc kfcVar = (kfc) obj;
+                int i = kfcVar.date;
+                if (i <= 0 || kfcVar.reaction != null) {
+                    return Integer.MIN_VALUE;
                 }
-                if (chatActivityEnterView != null) {
-                    chatActivityEnterView.U2();
+                return -i;
+            case 12:
+                kfc kfcVar2 = (kfc) obj;
+                int i2 = kfcVar2.date;
+                if (i2 <= 0 || kfcVar2.reaction != null) {
+                    return Integer.MIN_VALUE;
                 }
-                for (int i = 0; i < csdVar.getChildCount(); i++) {
-                    View childAt = csdVar.getChildAt(i);
-                    if (childAt.getBackground() instanceof eo0) {
-                        ((eo0) childAt.getBackground()).updateColors();
-                    }
-                    childAt.invalidate();
+                return -i2;
+            case 13:
+                return -((zrc) obj).date;
+            case 14:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 15:
+                if (!((TL_stars.StarGift) obj).birthday) {
+                    return 0;
                 }
-                eo0 eo0Var = sVar.P2;
-                if (eo0Var != null) {
-                    eo0Var.updateColors();
+                return -1;
+            case 16:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 17:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 18:
+                if (!((TL_stars.StarGift) obj).birthday) {
+                    return 0;
                 }
-                sVar.R1.invalidate();
-                Activity parentActivity = sVar.f.getParentActivity();
-                if (parentActivity != null) {
-                    WindowManager.LayoutParams attributes = parentActivity.getWindow().getAttributes();
-                    int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-                    if (i2 < 0 && floatValue4 >= 1.0f) {
-                        max = -1.0f;
-                    } else {
-                        if (i2 < 0) {
-                            f2 = f;
-                        }
-                        max = Math.max(0.01f, ((f2 - f) * floatValue4) + f);
-                    }
-                    attributes.screenBrightness = max;
-                    parentActivity.getWindow().setAttributes(attributes);
-                    return;
-                }
-                return;
+                return -1;
+            case 19:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 20:
+                return ((TL_stories.StoryItem) obj).date;
+            case 21:
+                return -((TL_stories.StoryItem) h50.g(1, ((nic) obj).stories)).date;
             default:
-                ve1 ve1Var = (ve1) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                c6a c6aVar = ve1Var.a;
-                c6aVar.setScaleX(an.V1(f4, f3, floatValue5));
-                c6aVar.setScaleY(an.V1(f4, f3, floatValue5));
-                c6aVar.setTranslationX(f2 * floatValue5);
-                c6aVar.setTranslationY(f * floatValue5);
-                float f5 = 1.0f - floatValue5;
-                c6aVar.setAlpha(f5);
-                ve1Var.s = f5;
-                ve1Var.invalidate();
-                return;
+                return ((Integer) ((Object[]) obj)[1]).intValue();
         }
     }
 }

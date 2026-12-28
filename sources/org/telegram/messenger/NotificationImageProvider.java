@@ -12,7 +12,7 @@ import java.io.FileNotFoundException;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-public class NotificationImageProvider extends ContentProvider implements a38 {
+public class NotificationImageProvider extends ContentProvider implements uv7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -26,7 +26,7 @@ public class NotificationImageProvider extends ContentProvider implements a38 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.a2) {
+        if (i == yv7.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -57,8 +57,8 @@ public class NotificationImageProvider extends ContentProvider implements a38 {
 
     @Override
     public final boolean onCreate() {
-        for (int i = 0; i < mfe.c(); i++) {
-            e38.f(i).a(this, e38.a2);
+        for (int i = 0; i < b6f.c(); i++) {
+            yv7.f(i).a(this, yv7.a2);
         }
         return true;
     }
@@ -86,7 +86,7 @@ public class NotificationImageProvider extends ContentProvider implements a38 {
                 String queryParameter2 = uri.getQueryParameter("fallback");
                 File file = new File(queryParameter);
                 a.v();
-                if (!an.K1(Uri.fromFile(file), 0)) {
+                if (!nm.K1(Uri.fromFile(file), 0)) {
                     if (!file.exists()) {
                         Long l = (Long) this.c.get(str3);
                         if (l != null) {
@@ -99,12 +99,12 @@ public class NotificationImageProvider extends ContentProvider implements a38 {
                         }
                         while (!file.exists()) {
                             if (System.currentTimeMillis() - currentTimeMillis >= 3000) {
-                                if (a41.a) {
-                                    mk4.l("Waiting for " + str3 + " to download timed out");
+                                if (y21.a) {
+                                    tg4.l("Waiting for " + str3 + " to download timed out");
                                 }
                                 if (!TextUtils.isEmpty(queryParameter2)) {
                                     File file2 = new File(queryParameter2);
-                                    if (!an.K1(Uri.fromFile(file2), 0)) {
+                                    if (!nm.K1(Uri.fromFile(file2), 0)) {
                                         return ParcelFileDescriptor.open(file2, 268435456);
                                     }
                                     throw new SecurityException("trying to read internal file");
@@ -119,7 +119,7 @@ public class NotificationImageProvider extends ContentProvider implements a38 {
                                 }
                             }
                         }
-                        if (an.K1(Uri.fromFile(file), 0)) {
+                        if (nm.K1(Uri.fromFile(file), 0)) {
                             throw new SecurityException("trying to read internal file");
                         }
                     }
@@ -139,8 +139,8 @@ public class NotificationImageProvider extends ContentProvider implements a38 {
 
     @Override
     public final void shutdown() {
-        for (int i = 0; i < mfe.c(); i++) {
-            e38.f(i).n(this, e38.a2);
+        for (int i = 0; i < b6f.c(); i++) {
+            yv7.f(i).n(this, yv7.a2);
         }
     }
 

@@ -1,44 +1,43 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class soh extends foh implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class soh extends q4i {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
 
-    public soh(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public soh(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
     @Override
-    public final void close() {
-        a3.j(this);
+    public final void a(z1i z1iVar, z1i z1iVar2) {
+        this.b.lazySet(z1iVar, z1iVar2);
     }
 
     @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        woh wohVar = new woh(Executors.callable(runnable, null));
-        return new hoh(wohVar, this.b.schedule(wohVar, j, timeUnit));
+    public final void b(z1i z1iVar, Thread thread) {
+        this.a.lazySet(z1iVar, thread);
     }
 
     @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        roh rohVar = new roh(runnable);
-        return new hoh(rohVar, this.b.scheduleAtFixedRate(rohVar, j, j2, timeUnit));
+    public final boolean c(a7i a7iVar, heh hehVar, heh hehVar2) {
+        return m8i.a(this.d, a7iVar, hehVar, hehVar2);
     }
 
     @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        roh rohVar = new roh(runnable);
-        return new hoh(rohVar, this.b.scheduleWithFixedDelay(rohVar, j, j2, timeUnit));
+    public final boolean d(a7i a7iVar, Object obj, Object obj2) {
+        return m8i.a(this.e, a7iVar, obj, obj2);
     }
 
     @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        woh wohVar = new woh(callable);
-        return new hoh(wohVar, this.b.schedule(wohVar, j, timeUnit));
+    public final boolean e(a7i a7iVar, z1i z1iVar, z1i z1iVar2) {
+        return m8i.a(this.c, a7iVar, z1iVar, z1iVar2);
     }
 }

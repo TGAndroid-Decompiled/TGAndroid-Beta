@@ -1,50 +1,21 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.Parcel;
-public final class bv5 implements dv5 {
-    public IBinder a;
-
-    public final boolean a(ia3 ia3Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeStrongBinder(ia3Var);
-            boolean z = false;
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-            if (obtain2.readInt() != 0) {
-                z = true;
-            }
-            return z;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
+public final class bv5 extends wu5 {
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final xu5 a(Object obj) {
+        c(obj);
+        return this;
     }
 
-    public final boolean b() {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeLong(0L);
-            boolean z = false;
-            this.a.transact(2, obtain, obtain2, 0);
-            obtain2.readException();
-            if (obtain2.readInt() != 0) {
-                z = true;
-            }
-            return z;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    public final void f(Object... objArr) {
+        int length = objArr.length;
+        oth.a(length, objArr);
+        e(length);
+        System.arraycopy(objArr, 0, this.a, this.b, length);
+        this.b += length;
+    }
+
+    public final oh9 g() {
+        this.c = true;
+        return dv5.o(this.b, this.a);
     }
 }

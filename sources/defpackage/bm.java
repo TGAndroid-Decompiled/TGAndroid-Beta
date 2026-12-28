@@ -1,12 +1,29 @@
 package defpackage;
 
-import android.text.util.Linkify;
-public final class bm implements Linkify.MatchFilter {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+public final class bm extends AnimatorListenerAdapter {
+    public final byte a;
+    public final View b;
+
+    public bm(View view, byte b) {
+        this.a = b;
+        this.b = view;
+    }
+
     @Override
-    public final boolean acceptMatch(CharSequence charSequence, int i, int i2) {
-        if (i == 0 || charSequence.charAt(i - 1) != '@') {
-            return true;
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.setTranslationX(0.0f);
+                return;
+            case 1:
+                nm.F2(this.b);
+                return;
+            default:
+                nm.F2(this.b);
+                return;
         }
-        return false;
     }
 }

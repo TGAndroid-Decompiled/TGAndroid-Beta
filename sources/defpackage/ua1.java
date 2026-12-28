@@ -2,321 +2,167 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.style.ImageSpan;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import java.io.File;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-public abstract class ua1 extends FrameLayout implements hrd, ez7 {
-    public static final int K = 0;
-    public boolean H;
-    public final jb I;
-    public ja1 J;
-    public final yf0 a;
-    public final ArrayList b;
-    public final FrameLayout c;
-    public final epe d;
-    public final e e;
-    public final ArrayList f;
-    public ba1 h;
-    public final fpe n;
-    public final sa1[] r;
-    public ia1 s;
-    public int w;
-    public final k3b x;
-    public int y;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ua1 extends c3f {
+    public static final int b = 0;
 
-    public ua1(Context context, e eVar, ea5 ea5Var, k3b k3bVar) {
-        super(context);
-        fpe ro9Var;
-        float f;
-        this.b = new ArrayList();
-        this.f = new ArrayList();
-        sa1[] sa1VarArr = new sa1[5];
-        this.r = sa1VarArr;
-        this.I = new jb(this, (byte) 1);
-        this.e = eVar;
-        this.x = k3bVar;
-        if (k3bVar != null) {
-            setClipChildren(false);
-            setClipToPadding(false);
-        }
-        sa1VarArr[0] = new sa1(qo6.M0(2131750719, null), 0, new ka1(this));
-        sa1VarArr[1] = new sa1(qo6.M0(2131748290, null), 1, new pa1(this));
-        sa1VarArr[2] = new sa1(qo6.M0(2131744970, null), 2, new ma1(this));
-        sa1VarArr[3] = new sa1(qo6.M0(2131747953, null), 3, new ra1(this));
-        int i = 0;
-        while (true) {
-            sa1[] sa1VarArr2 = this.r;
-            if (i >= sa1VarArr2.length) {
-                break;
-            }
-            sa1 sa1Var = sa1VarArr2[i];
-            if (sa1Var != null) {
-                this.f.add(i, sa1Var);
-            }
-            i++;
-        }
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        if (k3bVar == null) {
-            ro9Var = new fpe(getContext(), null);
-        } else {
-            ro9Var = new ro9(context, eVar.getResourceProvider(), k3bVar);
-        }
-        this.n = ro9Var;
-        ro9Var.setAllowDisallowInterceptTouch(false);
-        if (ea5Var != null) {
-            ea5Var.c(ro9Var);
-        }
-        if (ea5Var == null && k3bVar == null) {
-            f = 48.0f;
-        } else {
-            f = 0.0f;
-        }
-        addView(ro9Var, tzg.d(-1, -1.0f, 48, 0.0f, f, 0.0f, 0.0f));
-        epe k = ro9Var.k(ea5Var != null ? -2 : 3, true);
-        this.d = k;
-        frameLayout.addView(k, tzg.c(48.0f, -1));
-        if (ea5Var != null) {
-            frameLayout.setPadding(an.M(4.0f), an.M(4.0f), an.M(4.0f), an.M(4.0f));
-        }
-        addView(frameLayout, tzg.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
-        ro9Var.setAdapter(new fa1(this, context, ea5Var, eVar, k3bVar));
-        LinearLayout linearLayout = new LinearLayout(context);
-        qsd.h(ord.X5, null, linearLayout);
-        linearLayout.setAlpha(0.0f);
-        linearLayout.setClickable(true);
-        addView(linearLayout, tzg.c(48.0f, -1));
-        an.Y3(linearLayout, false, 1.0f, true, false);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        yf0 yf0Var = new yf0(true);
-        this.a = yf0Var;
-        imageView.setImageDrawable(yf0Var);
-        int i2 = ord.s8;
-        yf0Var.a(ord.v0(null, i2, false));
-        int i3 = ord.t8;
-        e4a d0 = ord.d0(ord.v0(null, i3, false), 1, -1);
-        msd M = qsd.M(i3);
-        imageView.setBackground(d0);
-        qsd.j(imageView, d0, null, M, null);
-        imageView.setContentDescription(qo6.M0(2131751964, null));
-        linearLayout.addView(imageView, new LinearLayout.LayoutParams(an.M(54.0f), -1));
-        this.b.add(imageView);
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final ua1 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                ua1 ua1Var = this.b;
-                switch (b) {
-                    case 0:
-                        ua1Var.J.l0();
-                        return;
-                    default:
-                        ua1Var.J.clear();
-                        return;
-                }
-            }
-        });
-        ip ipVar = new ip(context, true, true, true);
-        ipVar.setTextSize(an.M(18.0f));
-        ipVar.setTypeface(an.o());
-        qsd.U(ipVar, i2, null);
-        linearLayout.addView(ipVar, tzg.m(1.0f, 0, -1, 18, 0, 0));
-        this.b.add(ipVar);
-        t7 t7Var = new t7(context, null, ord.v0(null, i3, false), ord.v0(null, i2, false), false, null);
-        t7Var.setIcon(2131232107);
-        if (t7Var.getBackground() != null) {
-            Drawable background = t7Var.getBackground();
-            msd M2 = qsd.M(i3);
-            t7Var.setBackground(background);
-            qsd.j(t7Var, background, null, M2, null);
-        }
-        if (t7Var.getIconView() != null) {
-            qsd.s(t7Var.getIconView(), i2, null, PorterDuff.Mode.SRC_IN);
-        }
-        t7Var.setContentDescription(qo6.M0(2131751521, null));
-        t7Var.setDuplicateParentStateEnabled(false);
-        linearLayout.addView(t7Var, new LinearLayout.LayoutParams(an.M(54.0f), -1));
-        this.b.add(t7Var);
-        t7Var.setOnClickListener(new View.OnClickListener(this) {
-            public final ua1 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                ua1 ua1Var = this.b;
-                switch (b) {
-                    case 0:
-                        ua1Var.J.l0();
-                        return;
-                    default:
-                        ua1Var.J.clear();
-                        return;
-                }
-            }
-        });
+    static {
+        c3f.h(new c3f());
     }
 
-    public final oo9 a(View view) {
-        if (view == null) {
-            return null;
+    @Override
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        int i;
+        String str;
+        byte b2;
+        boolean z2;
+        SpannableString spannableString;
+        int i2;
+        boolean z3;
+        ?? r12;
+        int i3;
+        wa1 wa1Var = (wa1) d3fVar.H;
+        va1 va1Var = (va1) view;
+        View.OnClickListener onClickListener = d3fVar.E;
+        int i4 = va1Var.a;
+        ie0 ie0Var = va1Var.b;
+        t39 t39Var = va1Var.d;
+        ImageView imageView = va1Var.c;
+        boolean z4 = wa1Var.e;
+        ArrayList arrayList = wa1Var.c;
+        ArrayList arrayList2 = wa1Var.b;
+        if (z4) {
+            i = 2131231928;
+        } else {
+            i = 2131231784;
         }
-        if (view instanceof ta1) {
-            return ((ta1) view).a;
+        imageView.setImageResource(i);
+        TLRPC.Message message = (TLRPC.Message) arrayList.get(0);
+        if (ki6.a0) {
+            str = "\u202b";
+        } else {
+            str = "";
         }
-        return (oo9) view;
-    }
-
-    public final void b(aa1 aa1Var, la1 la1Var) {
-        boolean z;
-        oo9 listView = getListView();
-        if (la1Var.e == 2) {
-            if (listView.getAdapter() instanceof ma1) {
-                ma1 ma1Var = (ma1) listView.getAdapter();
-                PhotoViewer s0 = PhotoViewer.s0();
-                e eVar = this.e;
-                s0.U1(null, eVar, null);
-                ia1 ia1Var = this.s;
-                if (ia1Var == null) {
-                    ia1Var = new ia1(this);
-                    this.s = ia1Var;
-                }
-                ia1Var.a = listView;
-                File file = aa1Var.a;
-                File file2 = aa1Var.a;
-                String lowerCase = file.getName().toLowerCase();
-                if (!file.getName().endsWith("mp4") && !file.getName().endsWith(".jpg") && !lowerCase.endsWith(".jpeg") && !lowerCase.endsWith(".png") && !lowerCase.endsWith(".gif")) {
-                    an.w2(file2, file2.getName(), null, eVar.getParentActivity(), null, false);
-                } else {
-                    ArrayList arrayList = new ArrayList();
-                    String path = file2.getPath();
-                    if (aa1Var.d == 1) {
-                        z = true;
-                    } else {
-                        z = false;
+        if (arrayList.size() == 1) {
+            StringBuilder l = h50.l(str, "  ");
+            b2 = 1;
+            l.append(ki6.t(message.date));
+            spannableString = new SpannableString(l.toString());
+            z2 = false;
+        } else {
+            b2 = 1;
+            z2 = false;
+            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), ki6.t(message.date)));
+        }
+        byte b3 = wa1Var.d;
+        Object obj = null;
+        if (b3 != 0) {
+            if (b3 != b2) {
+                if (b3 != 2) {
+                    if (b3 == 3) {
+                        Drawable mutate = va1Var.getContext().getResources().getDrawable(2131231948).mutate();
+                        boolean z5 = z2;
+                        mutate.setBounds(z5 ? 1 : 0, z5 ? 1 : 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                        mutate.setColorFilter(new PorterDuffColorFilter(aje.v0(null, aje.l7, z5), PorterDuff.Mode.MULTIPLY));
+                        spannableString.setSpan(new ImageSpan(mutate, z5 ? 1 : 0), str.length(), str.length() + 1, 33);
                     }
-                    arrayList.add(new t17(0, path, 0, z, 0, 0));
-                    PhotoViewer.s0().p1(arrayList, 0, -1, false, this.s, null);
-                }
-            } else {
-                return;
-            }
-        }
-        if (la1Var.e == 3) {
-            if (MediaController.x().H(aa1Var.f)) {
-                if (!MediaController.x().G()) {
-                    MediaController.x().P(aa1Var.f, true);
-                    return;
                 } else {
-                    MediaController.x().Q(aa1Var.f);
-                    return;
+                    Drawable mutate2 = va1Var.getContext().getResources().getDrawable(2131231946).mutate();
+                    mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+                    mutate2.setColorFilter(new PorterDuffColorFilter(aje.v0(null, aje.l7, false), PorterDuff.Mode.MULTIPLY));
+                    spannableString.setSpan(new ImageSpan(mutate2, 0), str.length(), str.length() + 1, 33);
                 }
-            }
-            MediaController.x().Q(aa1Var.f);
-        }
-    }
-
-    public final void c(na1 na1Var, pa1 pa1Var, oo9 oo9Var) {
-        ArrayList arrayList = pa1Var.e;
-        PhotoViewer.s0().U1(null, this.e, null);
-        ia1 ia1Var = this.s;
-        if (ia1Var == null) {
-            ia1Var = new ia1(this);
-            this.s = ia1Var;
-        }
-        ia1Var.a = oo9Var;
-        if (arrayList.indexOf(na1Var) >= 0) {
-            PhotoViewer.s0().p1(pa1Var.r, arrayList.indexOf(na1Var), -1, false, this.s, null);
-        }
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ua1.d():void");
-    }
-
-    public final void e() {
-        int i = 0;
-        while (true) {
-            fpe fpeVar = this.n;
-            if (i < fpeVar.getViewPages().length) {
-                oo9 a = a(fpeVar.getViewPages()[i]);
-                if (a != null) {
-                    an.a4(a);
-                }
-                i++;
             } else {
-                return;
+                if (va1Var.h == null) {
+                    Drawable mutate3 = va1Var.getContext().getResources().getDrawable(2131231946).mutate();
+                    i3 = 0;
+                    mutate3.setBounds(0, 0, mutate3.getIntrinsicWidth(), mutate3.getIntrinsicHeight());
+                    cke.x(t39Var, mutate3, aje.u6, null, PorterDuff.Mode.MULTIPLY);
+                    va1Var.h = mutate3;
+                } else {
+                    i3 = 0;
+                }
+                spannableString.setSpan(new ImageSpan(va1Var.h, i3), str.length(), str.length() + 1, 33);
             }
+            obj = null;
+        } else {
+            if (va1Var.f == null) {
+                Drawable mutate4 = va1Var.getContext().getResources().getDrawable(2131231948).mutate();
+                i2 = 0;
+                mutate4.setBounds(0, 0, mutate4.getIntrinsicWidth(), mutate4.getIntrinsicHeight());
+                obj = null;
+                cke.x(t39Var, mutate4, aje.u6, null, PorterDuff.Mode.MULTIPLY);
+                va1Var.f = mutate4;
+            } else {
+                i2 = 0;
+                obj = null;
+            }
+            spannableString.setSpan(new ImageSpan(va1Var.f, i2), str.length(), str.length() + 1, 33);
         }
-    }
-
-    public oo9 getListView() {
-        return a(this.n.getCurrentView());
-    }
-
-    public fpe getViewPager() {
-        return this.n;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.I);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        getViewTreeObserver().removeOnPreDrawListener(this.I);
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
-    }
-
-    public void setCacheModel(ba1 ba1Var) {
-        this.h = ba1Var;
-        d();
-    }
-
-    public void setDelegate(ja1 ja1Var) {
-        this.J = ja1Var;
-    }
-
-    public void setTargetTabsPosition(int i) {
-        this.y = i;
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.a(ord.v0(null, ord.s8, false));
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
+        if (wa1Var.a != 0) {
+            StringBuilder sb = new StringBuilder();
+            for (int i5 = 0; i5 < Math.min(3, arrayList2.size()); i5++) {
+                if (i5 > 0) {
+                    sb.append(", ");
+                }
+                sb.append(fj3.t((TLObject) arrayList2.get(i5)));
+            }
+            if (arrayList2.size() > 3) {
+                sb.append(" ");
+                r12 = 0;
+                sb.append(ki6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
+            } else {
+                r12 = 0;
+            }
+            ArrayList arrayList3 = new ArrayList(arrayList2);
+            arrayList3.add(b6f.h(i4).f());
+            t39Var.setAllowEmojiStatus(r12);
+            t39 t39Var2 = va1Var.d;
+            if (!arrayList2.isEmpty()) {
+                obj = arrayList2.get(r12);
+            }
+            t39Var2.w(obj, null, sb.toString(), spannableString, false, false);
+            ie0Var.setVisibility(r12);
+            t39Var.n.f();
+            t39Var.e = true;
+            int min = Math.min(3, arrayList3.size());
+            for (int i6 = 0; i6 < min; i6++) {
+                ie0Var.b(i6, i4, (TLObject) arrayList3.get(i6));
+            }
+            z3 = false;
+            ie0Var.a(false);
+        } else {
+            SpannableString spannableString2 = spannableString;
+            z3 = false;
+            t39Var.setAllowEmojiStatus(true);
+            t39 t39Var3 = va1Var.d;
+            if (!arrayList2.isEmpty()) {
+                obj = arrayList2.get(0);
+            }
+            t39Var3.w(obj, null, null, spannableString2, false, false);
+            ie0Var.setVisibility(8);
+            t39Var.e = false;
         }
+        imageView.setTag(wa1Var);
+        imageView.setOnClickListener(onClickListener);
+        boolean z6 = d3fVar.e;
+        ji2 ji2Var = va1Var.e;
+        if (ji2Var == null) {
+            return;
+        }
+        ji2Var.a(z6, z3);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new va1(context, i);
     }
 }

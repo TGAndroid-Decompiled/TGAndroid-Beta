@@ -1,44 +1,88 @@
 package defpackage;
 
-import android.os.Build;
-public final class e00 extends u8f {
-    public final m00 g;
+import java.util.Map;
+public final class e00 implements Map.Entry, Cloneable {
+    public String a;
+    public String b;
+    public f00 c;
 
-    public e00(m00 m00Var, j00 j00Var) {
-        super(j00Var);
-        this.g = m00Var;
-    }
-
-    @Override
-    public final void b(h9f h9fVar) {
-        if ((h9fVar.a.c() & 8) != 0) {
-            m00 m00Var = this.g;
-            m00Var.X = false;
-            m00Var.b.removeCallbacks(m00Var.Y);
-        }
-        super.b(h9fVar);
-    }
-
-    @Override
-    public final void c(h9f h9fVar) {
-        m00 m00Var = this.g;
-        c00 c00Var = m00Var.Y;
-        j00 j00Var = m00Var.b;
-        if (Build.VERSION.SDK_INT >= 30 && (h9fVar.a.c() & 8) != 0) {
-            m00Var.X = true;
-            j00Var.removeCallbacks(c00Var);
-            j00Var.postDelayed(c00Var, 150L);
+    public final Object clone() {
+        try {
+            return (e00) super.clone();
+        } catch (CloneNotSupportedException e) {
+            wte.l(e);
+            return null;
         }
     }
 
     @Override
-    public final x5b e(h9f h9fVar, x5b x5bVar) {
-        if ((h9fVar.a.c() & 8) != 0) {
-            m00 m00Var = this.g;
-            m00Var.X = false;
-            m00Var.b.removeCallbacks(m00Var.Y);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        super.e(h9fVar, x5bVar);
-        return x5bVar;
+        if (obj != null && e00.class == obj.getClass()) {
+            e00 e00Var = (e00) obj;
+            String str = this.a;
+            String str2 = e00Var.a;
+            if (str == null ? str2 != null : !str.equals(str2)) {
+                return false;
+            }
+            String str3 = this.b;
+            String str4 = e00Var.b;
+            if (str3 != null) {
+                return str3.equals(str4);
+            }
+            if (str4 == null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i;
+        String str = this.a;
+        int i2 = 0;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = i * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return i3 + i2;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        String str;
+        String str2 = (String) obj;
+        f00 f00Var = this.c;
+        String str3 = this.a;
+        int c = f00Var.c(str3);
+        String str4 = "";
+        if (c != -1 && (str = f00Var.c[c]) != null) {
+            str4 = str;
+        }
+        int c2 = f00Var.c(str3);
+        if (c2 != -1) {
+            f00Var.c[c2] = str2;
+        }
+        this.b = str2;
+        return str4;
     }
 }

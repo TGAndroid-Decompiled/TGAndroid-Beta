@@ -1,28 +1,34 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class xsc extends TLMethod {
-    public String format;
-    public h5c theme;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class xsc extends TLObject {
+    public static final int a = 0;
+    public TLRPC.Document document;
+    public ArrayList<String> languages = new ArrayList<>();
+    public int version;
 
     @Override
     public final String getName() {
-        return "account.getTheme";
+        return "transcriptionModel";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.languages = Vector.deserializeString(inputSerializedData, z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(978872812);
-        outputSerializedData.writeString(this.format);
-        this.theme.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(12676885);
+        this.document.serializeToStream(outputSerializedData);
+        Vector.serializeString(outputSerializedData, this.languages);
+        outputSerializedData.writeInt32(this.version);
     }
 }

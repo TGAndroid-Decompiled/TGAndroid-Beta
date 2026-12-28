@@ -1,43 +1,34 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
-public final class nk6 implements AdapterView.OnItemSelectedListener {
+import org.telegram.messenger.LocationSharingService;
+import org.telegram.messenger.Utilities;
+public final class nk6 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final LocationSharingService b;
 
-    public nk6(Object obj, byte b) {
+    public nk6(LocationSharingService locationSharingService, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = locationSharingService;
     }
 
     @Override
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        ly3 ly3Var;
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        LocationSharingService locationSharingService = this.b;
         switch (b) {
             case 0:
-                if (i != -1 && (ly3Var = ((sk6) obj).c) != null) {
-                    ly3Var.setListSelectionHidden(false);
-                    return;
-                }
+                int i = LocationSharingService.d;
+                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
+                Utilities.d.b(new wq3((byte) 25));
                 return;
             default:
-                ((SearchView) obj).n(i);
-                return;
+                if (LocationSharingService.a().isEmpty()) {
+                    locationSharingService.stopSelf();
+                    return;
+                } else {
+                    locationSharingService.c(true);
+                    return;
+                }
         }
-    }
-
-    @Override
-    public final void onNothingSelected(AdapterView adapterView) {
-        byte b = this.a;
-    }
-
-    private final void a(AdapterView adapterView) {
-    }
-
-    private final void b(AdapterView adapterView) {
     }
 }

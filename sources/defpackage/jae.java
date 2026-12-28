@@ -1,23 +1,27 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class jae implements ValueAnimator.AnimatorUpdateListener {
-    public int a = 0;
-    public final int b;
-    public final nae c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class jae extends TLMethod {
+    public ArrayList<p5c> id;
 
-    public jae(nae naeVar, int i) {
-        this.c = naeVar;
-        this.b = i;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 28));
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
-        nae naeVar = this.c;
-        naeVar.R = true;
-        naeVar.n.scrollBy(0, floatValue - this.a);
-        naeVar.R = false;
-        this.a = floatValue;
+    public final String getName() {
+        return "stories.getPeerMaxIDs";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2018087280);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

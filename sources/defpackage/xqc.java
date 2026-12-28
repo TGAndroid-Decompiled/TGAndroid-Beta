@@ -1,29 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class xqc extends TLObject {
-    public ArrayList<Integer> dcs;
-    public String token;
-
+public final class xqc extends vqc {
     @Override
     public final String getName() {
-        return "wallet.secretPhraseParts";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.token = inputSerializedData.readString(z);
-        this.dcs = Vector.deserializeInt(inputSerializedData, z);
+        return "starsTransactionPeerAPI";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-422514943);
-        outputSerializedData.writeString(this.token);
-        Vector.serializeInt(outputSerializedData, this.dcs);
+        outputSerializedData.writeInt32(-110658899);
     }
 }

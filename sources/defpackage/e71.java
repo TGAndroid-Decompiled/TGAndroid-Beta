@@ -1,71 +1,44 @@
 package defpackage;
+public final class e71 extends g71 {
+    public final int e;
+    public final int f;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class e71 extends EditTextBoldCursor {
-    public final en Q1;
-    public int R1;
-    public final hp S1;
-    public final krd T1;
-
-    public e71(Activity activity, krd krdVar) {
-        super(activity);
-        this.T1 = krdVar;
-        this.Q1 = new en(this);
-        hp hpVar = new hp(false, true, true);
-        this.S1 = hpVar;
-        hpVar.n(0.2f, 160L, d93.h);
-        hpVar.w(an.M(15.33f));
-        hpVar.setCallback(this);
-        hpVar.b = 5;
+    public e71(byte[] bArr, int i, int i2) {
+        super(bArr);
+        g71.g(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.R1 < 0) {
-            i = ord.j7;
-        } else {
-            i = ord.J5;
-        }
-        int a = this.Q1.a(ord.u0(i, this.T1), false);
-        hp hpVar = this.S1;
-        hpVar.u(a);
-        hpVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hpVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(36.0f), 1073741824));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        hp hpVar = this.S1;
-        if (hpVar != null) {
-            this.R1 = 32 - charSequence.length();
-            hpVar.a();
-            if (this.R1 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.R1);
+    public final byte c(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(emb.j(i, "Index < 0: "));
             }
-            hpVar.t(valueOf, true, true);
+            throw new ArrayIndexOutOfBoundsException(h50.h(i, i2, "Index > length: ", ", "));
         }
+        return this.b[this.e + i];
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.S1 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void k(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.e, bArr, 0, i);
+    }
+
+    @Override
+    public final int l() {
+        return this.e;
+    }
+
+    @Override
+    public final byte m(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int size() {
+        return this.f;
     }
 }

@@ -1,73 +1,35 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.XmlResourceParser;
-import android.util.Xml;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuInflater;
-import java.io.IOException;
-import org.xmlpull.v1.XmlPullParserException;
-public final class vzb extends MenuInflater {
-    public static final Class[] e;
-    public static final Class[] f;
-    public final Object[] a;
-    public final Object[] b;
-    public final Context c;
-    public Object d;
-
-    static {
-        Class[] clsArr = {Context.class};
-        e = clsArr;
-        f = clsArr;
-    }
-
-    public vzb(Context context) {
-        super(context);
-        this.c = context;
-        Object[] objArr = {context};
-        this.a = objArr;
-        this.b = objArr;
-    }
-
-    public static Object a(Object obj) {
-        if (obj instanceof Activity) {
-            return obj;
-        }
-        if (obj instanceof ContextWrapper) {
-            return a(((ContextWrapper) obj).getBaseContext());
-        }
-        return obj;
-    }
-
-    public final void b(android.content.res.XmlResourceParser r17, android.util.AttributeSet r18, android.view.Menu r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vzb.b(android.content.res.XmlResourceParser, android.util.AttributeSet, android.view.Menu):void");
-    }
-
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class vzb extends uzb {
     @Override
-    public final void inflate(int i, Menu menu) {
-        if (!(menu instanceof hf7)) {
-            super.inflate(i, menu);
-            return;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = (inputSerializedData.readInt32(z) & (-32161)) | 512;
+        this.flags = readInt32;
+        this.out = TLObject.hasFlag(readInt32, 1);
+        this.id = inputSerializedData.readInt32(z);
+        this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.receiver_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
         }
-        XmlResourceParser xmlResourceParser = null;
-        try {
-            try {
-                xmlResourceParser = this.c.getResources().getLayout(i);
-                b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
-                xmlResourceParser.close();
-            } catch (IOException e2) {
-                throw new InflateException("Error inflating menu XML", e2);
-            } catch (XmlPullParserException e3) {
-                throw new InflateException("Error inflating menu XML", e3);
-            }
-        } catch (Throwable th) {
-            if (xmlResourceParser != null) {
-                xmlResourceParser.close();
-            }
-            throw th;
+        this.date = inputSerializedData.readInt32(z);
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 }

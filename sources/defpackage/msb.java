@@ -1,41 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.tl.TL_stories;
-public final class msb extends FrameLayout {
-    public final TL_stories.MediaArea a;
-    public final oq6 b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class msb extends esb {
+    public long new_value;
+    public long prev_value;
 
-    public msb(Context context, oq6 oq6Var, TL_stories.MediaArea mediaArea) {
-        super(context);
-        this.a = mediaArea;
-        this.b = oq6Var;
-        addView(oq6Var);
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionChangeLinkedChat";
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        oq6 oq6Var = this.b;
-        oq6Var.measure(i, i2);
-        int measuredWidth = (oq6Var.getMeasuredWidth() - oq6Var.getPaddingLeft()) - oq6Var.getPaddingRight();
-        int measuredHeight = (oq6Var.getMeasuredHeight() - oq6Var.getPaddingTop()) - oq6Var.getPaddingBottom();
-        float f = measuredWidth;
-        float f2 = f / 2.0f;
-        oq6Var.setPivotX(oq6Var.getPaddingLeft() + f2);
-        float f3 = measuredHeight;
-        float f4 = f3 / 2.0f;
-        oq6Var.setPivotY(oq6Var.getPaddingTop() + f4);
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        float f5 = size;
-        float f6 = size2;
-        float min = Math.min(f5 / f, f6 / f3);
-        oq6Var.setTranslationX((f5 / 2.0f) - (f2 + oq6Var.getPaddingLeft()));
-        oq6Var.setTranslationY((f6 / 2.0f) - (f4 + oq6Var.getPaddingTop()));
-        oq6Var.setScaleX(min);
-        oq6Var.setScaleY(min);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = inputSerializedData.readInt64(z);
+        this.new_value = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(84703944);
+        outputSerializedData.writeInt64(this.prev_value);
+        outputSerializedData.writeInt64(this.new_value);
     }
 }

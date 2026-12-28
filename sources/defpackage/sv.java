@@ -1,99 +1,66 @@
 package defpackage;
 
 import android.view.View;
-public final class sv extends f31 {
-    public final byte d = 1;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.l;
+public final class sv extends of9 {
+    public final vv c;
 
-    public sv(bx1 bx1Var, vh7 vh7Var, wf2 wf2Var) {
-        this.g = bx1Var;
-        this.e = vh7Var;
-        this.f = wf2Var;
+    public sv(vv vvVar) {
+        this.c = vvVar;
     }
 
     @Override
-    public final void b() {
-        switch (this.d) {
-            case 0:
-                zu5 zu5Var = (zu5) this.e;
-                zu5Var.c.m(zu5Var.w, true);
-                View view = zu5Var.s;
-                if (view != null) {
-                    view.invalidate();
-                }
-                c(false);
-                return;
-            default:
-                super.b();
-                return;
+    public final int b() {
+        TL_iv.pageBlockCollage pageblockcollage = this.c.s;
+        if (pageblockcollage == null) {
+            return 0;
         }
+        return pageblockcollage.items.size();
     }
 
     @Override
-    public final void c(boolean z) {
-        switch (this.d) {
-            case 1:
-                if (!z) {
-                    an.i3(new vr1(((bx1) this.g).a, (byte) 9), 250L);
-                    return;
-                }
-                return;
-            default:
-                super.c(z);
-                return;
+    public final int d(int i) {
+        ArrayList<TL_iv.PageBlock> arrayList = this.c.s.items;
+        if (!(arrayList.get((arrayList.size() - i) - 1) instanceof TL_iv.pageBlockPhoto)) {
+            return 1;
         }
+        return 0;
     }
 
     @Override
-    public final void d() {
-        View view;
-        byte b = this.d;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.g;
-        switch (b) {
-            case 0:
-                qj6 qj6Var = (qj6) obj3;
-                zu5 zu5Var = (zu5) obj2;
-                zu5Var.getClass();
-                mj6 mj6Var = zu5Var.c;
-                yx yxVar = (yx) obj;
-                if (yxVar != null) {
-                    view = yxVar.b;
-                } else {
-                    view = null;
-                }
-                zu5Var.s = view;
-                epd epdVar = (epd) qj6Var.i;
-                mj6Var.m(zu5Var.w, true);
-                if (yxVar != null) {
-                    zu5Var.w = mj6.j(yxVar.d, qj6Var.i, 0.0f);
-                    int v0 = ord.v0(null, ord.we, false);
-                    zu5Var.w.h(ord.q1(0.8f, v0), ord.q1(1.3f, v0), ord.q1(1.0f, v0), ord.q1(4.0f, v0));
-                    zu5Var.w.x.setStrokeWidth(an.O(1.25f));
-                    mj6Var.b(zu5Var.w, yxVar);
-                }
-                View view2 = zu5Var.s;
-                if (view2 != null) {
-                    view2.invalidate();
-                }
-                super.d();
-                return;
-            default:
-                rx1 rx1Var = ((bx1) obj3).a;
-                rx1Var.Gc = ((vh7) obj2).i1();
-                rx1Var.Hc = 0;
-                rx1Var.Ic = null;
-                ((wf2) obj).invalidate();
-                return;
+    public final void t(kg9 kg9Var, int i) {
+        vv vvVar = this.c;
+        uv uvVar = vvVar.w;
+        ArrayList<TL_iv.PageBlock> arrayList = vvVar.s.items;
+        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
+        int i2 = kg9Var.f;
+        View view = kg9Var.a;
+        if (i2 != 0) {
+            gx gxVar = (gx) view;
+            gxVar.a0 = (oa7) uvVar.b.get(pageBlock);
+            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
+            gxVar.b(pageblockvideo, (hx) vvVar.y.H.f(pageblockvideo.video_id), false, true);
+            return;
         }
+        lw lwVar = (lw) view;
+        lwVar.V = (oa7) uvVar.b.get(pageBlock);
+        lwVar.a((TL_iv.pageBlockPhoto) pageBlock, vvVar.x.I.cached_page, false, true);
     }
 
-    public sv(zu5 zu5Var, yx yxVar, qj6 qj6Var) {
-        this.e = zu5Var;
-        this.f = yxVar;
-        this.g = qj6Var;
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View lwVar;
+        vv vvVar = this.c;
+        my myVar = vvVar.x;
+        l lVar = vvVar.y;
+        if (i != 0) {
+            lwVar = new gx(vvVar.getContext(), lVar, myVar, 2);
+        } else {
+            lwVar = new lw(vvVar.getContext(), lVar, myVar, 2);
+        }
+        return new kg9(lwVar);
     }
 }

@@ -1,55 +1,94 @@
 package defpackage;
 
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class l49 implements qhe {
-    public final byte a;
-    public final m49 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.Button;
+public final class l49 extends Button {
+    public final RectF a;
+    public final Paint b;
+    public boolean c;
+    public float d;
+    public long e;
+    public int f;
 
-    public l49(m49 m49Var, byte b) {
-        this.a = b;
-        this.b = m49Var;
+    public l49(Context context) {
+        super(context);
+        setAllCaps(false);
+        setTextSize(1, 14.0f);
+        setTypeface(nm.o());
+        setOutlineProvider(null);
+        t1i.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
+        int M = nm.M(60.0f);
+        setMinWidth(M);
+        setMinimumWidth(M);
+        this.a = new RectF();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(nm.M(2.0f));
+    }
+
+    public final void a(boolean z, boolean z2) {
+        float f;
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                this.d = f;
+            }
+            this.e = System.currentTimeMillis();
+            invalidate();
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        int i;
-        int i2;
-        byte b = this.a;
-        m49 m49Var = this.b;
-        switch (b) {
-            case 0:
-                PrivacyControlActivity privacyControlActivity = m49Var.d;
-                privacyControlActivity.Q = ((Integer) obj).intValue();
-                an.Z3(privacyControlActivity.o0, privacyControlActivity.c);
-                privacyControlActivity.W0();
-                return;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                ?? tLMethod = new TLMethod();
-                tLMethod.birthday = tL_birthday2;
-                PrivacyControlActivity privacyControlActivity2 = m49Var.d;
-                TLRPC.UserFull c2 = privacyControlActivity2.getMessagesController().c2(privacyControlActivity2.getUserConfig().e());
-                if (c2 != null) {
-                    tL_birthday = c2.birthday;
-                    c2.flags2 |= 32;
-                    c2.birthday = tL_birthday2;
-                    privacyControlActivity2.getMessagesStorage().q2(c2, false);
-                } else {
-                    tL_birthday = null;
-                }
-                privacyControlActivity2.getMessagesController().n2();
-                privacyControlActivity2.getConnectionsManager().sendRequest(tLMethod, new ui8(m49Var, c2, tL_birthday, (byte) 3), 1024);
-                i = ((e) privacyControlActivity2).currentAccount;
-                kq7.w1(i).C4(0L, "BIRTHDAY_SETUP");
-                i2 = ((e) privacyControlActivity2).currentAccount;
-                e38.f(i2).k(319, new Object[0]);
-                privacyControlActivity2.Y0(true);
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (!this.c && this.d == 0.0f) {
+            return;
         }
+        int measuredWidth = getMeasuredWidth() - nm.M(11.0f);
+        RectF rectF = this.a;
+        rectF.set(measuredWidth, nm.M(3.0f), nm.M(8.0f) + measuredWidth, nm.M(11.0f));
+        int min = Math.min(255, (int) (this.d * 255.0f));
+        Paint paint = this.b;
+        paint.setAlpha(min);
+        canvas.drawArc(rectF, this.f, 220.0f, false, paint);
+        long currentTimeMillis = System.currentTimeMillis();
+        if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
+            long j = currentTimeMillis - this.e;
+            int i = (int) (this.f + (((float) (360 * j)) / 2000.0f));
+            this.f = i - ((i / 360) * 360);
+            boolean z = this.c;
+            float f = this.d;
+            if (z) {
+                if (f < 1.0f) {
+                    float f2 = (((float) j) / 200.0f) + f;
+                    this.d = f2;
+                    if (f2 > 1.0f) {
+                        this.d = 1.0f;
+                    }
+                }
+            } else if (f > 0.0f) {
+                float f3 = f - (((float) j) / 200.0f);
+                this.d = f3;
+                if (f3 < 0.0f) {
+                    this.d = 0.0f;
+                }
+            }
+        }
+        this.e = currentTimeMillis;
+        postInvalidateOnAnimation();
+    }
+
+    public void setProgressColor(int i) {
+        this.b.setColor(i);
     }
 }

@@ -1,48 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class gt1 implements ts7 {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
+import android.animation.LayoutTransition;
+import android.view.View;
+import android.view.ViewGroup;
+public final class gt1 implements LayoutTransition.TransitionListener {
+    public ec a;
+    public int b;
+    public final r6 c;
+    public final yv1 d;
 
-    public gt1(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    public gt1(yv1 yv1Var, r6 r6Var) {
+        this.d = yv1Var;
+        this.c = r6Var;
     }
 
     @Override
-    public final void a(int i) {
-        w51 w51Var;
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                rx1 rx1Var = ((it1) obj).b;
-                if (i > 0 && rx1Var.getParentActivity() != null) {
-                    x51 b0 = x51.b0(rx1Var);
-                    if (this.b) {
-                        w51Var = w51.K;
-                    } else {
-                        w51Var = w51.M;
-                    }
-                    b0.m(w51Var, i, 0, 0, rx1Var.Na).j();
-                    return;
-                }
-                return;
-            default:
-                ht1 ht1Var = (ht1) obj;
-                rx1 rx1Var2 = ht1Var.b.b;
-                if (i >= 50) {
-                    TLRPC.Chat chat = rx1Var2.e;
-                    TLRPC.User user = rx1Var2.f;
-                    boolean z = this.b;
-                    dl.r(rx1Var2, true, chat, user, false, false, false, z, new ue1(ht1Var, z));
-                    return;
-                }
-                rx1Var2.Sa(rx1Var2.w4, true);
-                return;
+    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        int i2 = this.b - 1;
+        this.b = i2;
+        if (i2 == 0 && this.a != null) {
+            this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
+            this.a = null;
         }
+    }
+
+    @Override
+    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
+        if (this.b == 0 && this.a == null) {
+            this.a = new ec(this, (byte) 3);
+            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
+        }
+        this.b++;
     }
 }

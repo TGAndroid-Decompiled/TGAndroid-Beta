@@ -1,30 +1,26 @@
 package defpackage;
-public final class fwf extends jee {
-    public static final Object c = new Object();
-    public Object b;
+public final class fwf implements Runnable {
+    public final byte a;
+    public final iwf b;
 
-    public fwf(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    public fwf(iwf iwfVar, byte b) {
+        this.a = b;
+        this.b = iwfVar;
+    }
+
+    private final void a() {
+        iwf iwfVar = this.b;
+        iwfVar.g();
+        synchronized (iwfVar.a) {
+            if (iwfVar.u) {
+                return;
+            }
+            nm.i3(new fwf(iwfVar, (byte) 2), 1000L);
+        }
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        ye5.p();
-        return null;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fwf.run():void");
     }
 }

@@ -1,65 +1,39 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
-public final class pk extends pce {
-    public final byte e;
-    public Object f;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public class pk extends EditTextBoldCursor implements tie {
+    public boolean Q1;
+    public int R1;
+    public wie S1;
+    public int T1;
 
-    public pk(Object obj, byte b) {
-        super("@stickers", (gqd) null);
-        this.e = b;
-        this.f = obj;
+    public final void B(int i, wie wieVar) {
+        this.Q1 = true;
+        this.R1 = i;
+        this.S1 = wieVar;
+        int u0 = aje.u0(i, wieVar);
+        this.T1 = u0;
+        setCursorColor(u0);
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        switch (this.e) {
-            case 0:
-                ((e) this.f).dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 1:
-                pp5 pp5Var = ((np5) this.f).d;
-                i = ((e) pp5Var).currentAccount;
-                kq7.w1(i).O3("stickers", pp5Var, 1, null);
-                return;
-            case 2:
-                ((ch8) this.f).a.dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 3:
-                StickersActivity stickersActivity = (StickersActivity) this.f;
-                kq7.w1(StickersActivity.j0(stickersActivity)).O3("stickers", stickersActivity, 3, null);
-                return;
-            case 4:
-                bob bobVar = (bob) this.f;
-                kq7.w1(bobVar.a).O3(getURL(), bobVar.E1, 1, null);
-                bobVar.dismiss();
-                return;
-            default:
-                an.g(getURL());
-                x51.b0((h71) this.f).k(false).j();
-                return;
+    public final void addColorKeys(HashSet hashSet) {
+        if (this.Q1) {
+            hashSet.add(Integer.valueOf(this.R1));
         }
     }
 
-    public pk(byte b, Object obj, String str) {
-        super(str, (gqd) null);
-        this.e = b;
-        this.f = obj;
-    }
-
-    public pk(String str, gqd gqdVar) {
-        super(str, gqdVar);
-        this.e = (byte) 5;
-    }
-
-    public pk(String str, e eVar) {
-        super(str, (gqd) null);
-        this.e = (byte) 0;
-        this.f = eVar;
+    @Override
+    public final void updateColors() {
+        int u0;
+        try {
+            if (this.Q1 && (u0 = aje.u0(this.R1, this.S1)) != this.T1) {
+                this.T1 = u0;
+                setCursorColor(u0);
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
     }
 }

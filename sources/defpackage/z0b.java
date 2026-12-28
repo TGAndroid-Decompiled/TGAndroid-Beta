@@ -1,652 +1,505 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.text.style.CharacterStyle;
 import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-public final class z0b implements pf2 {
-    public final int a;
-    public final krd b;
-    public final b1b c;
+import org.telegram.tgnet.tl.TL_stars;
+public final class z0b implements w7f {
+    public final byte a;
+    public final c3b b;
+    public final TL_stars.TL_starGiftUnique c;
 
-    public z0b(b1b b1bVar, int i, krd krdVar) {
-        this.c = b1bVar;
-        this.a = i;
-        this.b = krdVar;
-    }
-
-    public static TLRPC.TL_message a(TLRPC.Message message) {
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = message.id;
-        tL_message.from_id = message.from_id;
-        tL_message.from_boosts_applied = message.from_boosts_applied;
-        tL_message.peer_id = message.peer_id;
-        tL_message.saved_peer_id = message.saved_peer_id;
-        tL_message.date = message.date;
-        tL_message.expire_date = message.expire_date;
-        tL_message.action = message.action;
-        tL_message.message = message.message;
-        tL_message.flags = message.flags;
-        tL_message.flags2 = message.flags2;
-        tL_message.mentioned = message.mentioned;
-        tL_message.media_unread = message.media_unread;
-        tL_message.out = message.out;
-        tL_message.unread = message.unread;
-        tL_message.entities = message.entities;
-        tL_message.via_bot_name = message.via_bot_name;
-        tL_message.reply_markup = message.reply_markup;
-        tL_message.views = message.views;
-        tL_message.forwards = message.forwards;
-        tL_message.replies = message.replies;
-        tL_message.edit_date = message.edit_date;
-        tL_message.silent = message.silent;
-        tL_message.post = message.post;
-        tL_message.from_scheduled = message.from_scheduled;
-        tL_message.legacy = message.legacy;
-        tL_message.edit_hide = message.edit_hide;
-        tL_message.pinned = message.pinned;
-        tL_message.fwd_from = message.fwd_from;
-        tL_message.via_bot_id = message.via_bot_id;
-        tL_message.via_business_bot_id = message.via_business_bot_id;
-        tL_message.reply_to = message.reply_to;
-        tL_message.post_author = message.post_author;
-        tL_message.grouped_id = message.grouped_id;
-        tL_message.reactions = message.reactions;
-        tL_message.restriction_reason = message.restriction_reason;
-        tL_message.ttl_period = message.ttl_period;
-        tL_message.quick_reply_shortcut_id = message.quick_reply_shortcut_id;
-        tL_message.effect = message.effect;
-        tL_message.noforwards = message.noforwards;
-        tL_message.invert_media = message.invert_media;
-        tL_message.offline = message.offline;
-        tL_message.factcheck = message.factcheck;
-        tL_message.send_state = message.send_state;
-        tL_message.fwd_msg_id = message.fwd_msg_id;
-        tL_message.params = message.params;
-        tL_message.random_id = message.random_id;
-        tL_message.local_id = message.local_id;
-        tL_message.dialog_id = message.dialog_id;
-        tL_message.ttl = message.ttl;
-        tL_message.destroyTime = message.destroyTime;
-        tL_message.destroyTimeMillis = message.destroyTimeMillis;
-        tL_message.layer = message.layer;
-        tL_message.seq_in = message.seq_in;
-        tL_message.seq_out = message.seq_out;
-        tL_message.with_my_score = message.with_my_score;
-        tL_message.replyMessage = message.replyMessage;
-        tL_message.reqId = message.reqId;
-        tL_message.realId = message.realId;
-        tL_message.stickerVerified = message.stickerVerified;
-        tL_message.isThreadMessage = message.isThreadMessage;
-        tL_message.voiceTranscription = message.voiceTranscription;
-        tL_message.voiceTranscriptionOpen = message.voiceTranscriptionOpen;
-        tL_message.voiceTranscriptionRated = message.voiceTranscriptionRated;
-        tL_message.voiceTranscriptionFinal = message.voiceTranscriptionFinal;
-        tL_message.voiceTranscriptionForce = message.voiceTranscriptionForce;
-        tL_message.voiceTranscriptionId = message.voiceTranscriptionId;
-        tL_message.premiumEffectWasPlayed = message.premiumEffectWasPlayed;
-        tL_message.originalLanguage = message.originalLanguage;
-        tL_message.translatedToLanguage = message.translatedToLanguage;
-        tL_message.translatedText = message.translatedText;
-        tL_message.replyStory = message.replyStory;
-        tL_message.quick_reply_shortcut = message.quick_reply_shortcut;
-        return tL_message;
+    public z0b(c3b c3bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = c3bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override
-    public final boolean B1(ao aoVar) {
-        return false;
-    }
-
-    @Override
-    public final boolean J() {
-        return false;
-    }
-
-    @Override
-    public final yu8 K1() {
-        return null;
-    }
-
-    @Override
-    public final boolean L() {
-        return false;
-    }
-
-    @Override
-    public final boolean M1(long j) {
-        return false;
-    }
-
-    @Override
-    public final int O() {
-        return 0;
-    }
-
-    @Override
-    public final boolean O0(wf2 wf2Var, q9c q9cVar) {
-        return false;
-    }
-
-    @Override
-    public final String P0(wf2 wf2Var) {
-        return null;
-    }
-
-    @Override
-    public final int Q(wf2 wf2Var) {
-        return 0;
-    }
-
-    @Override
-    public final boolean R0(wf2 wf2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override
-    public final boolean S1(vh7 vh7Var) {
-        return true;
-    }
-
-    @Override
-    public final by1 T() {
-        return null;
-    }
-
-    @Override
-    public final boolean W1(wf2 wf2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override
-    public final boolean Y1(wf2 wf2Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean a0() {
-        return false;
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final CharacterStyle b0(wf2 wf2Var) {
-        return null;
-    }
-
-    @Override
-    public final void b1(wf2 wf2Var, ArrayList arrayList, int i, int i2, int i3) {
-        wpa.B(this.a).v0(wf2Var.getMessageObject(), arrayList, null);
-    }
-
-    @Override
-    public final boolean d0() {
-        return true;
-    }
-
-    @Override
-    public final boolean h1(wf2 wf2Var, q9c q9cVar, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override
-    public final boolean i2(int i) {
-        return false;
-    }
-
-    @Override
-    public final boolean j1(vh7 vh7Var) {
-        return xr1.a(vh7Var);
-    }
-
-    @Override
-    public final boolean j2(wf2 wf2Var, vh7 vh7Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean k0(wf2 wf2Var, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean k1(wf2 wf2Var, int i) {
-        return false;
-    }
-
-    @Override
-    public final rpd l2() {
-        return null;
-    }
-
-    @Override
-    public final boolean o0(wf2 wf2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override
-    public final void q(wf2 wf2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-        int i2;
-        TLRPC.Message message;
-        int i3;
-        TLRPC.Document document;
-        TLRPC.PollResults pollResults;
-        TLRPC.MessageMedia messageMedia2;
-        TLRPC.Document document2;
-        TLRPC.Document document3;
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        s1b s1bVar = this.c.s;
-        vh7 messageObject = wf2Var.getMessageObject();
-        TLRPC.MessageMedia q1 = vh7.q1(messageObject);
-        if (messageMedia != null && messageObject != null && (q1 instanceof TLRPC.TL_messageMediaPoll)) {
-            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) q1;
-            TLRPC.GeoPoint geoPoint = messageMedia.geo;
-            krd krdVar = this.b;
-            int i4 = this.a;
-            int i5 = 0;
-            if (geoPoint != null) {
-                if (an.L1(s1bVar.k1)) {
-                    xp6 xp6Var = new xp6(3);
-                    xp6Var.setResourceProvider(krdVar);
-                    TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                    tL_message.local_id = -1;
-                    tL_message.peer_id = kq7.w1(i4).C1(s1bVar.c1);
-                    TLRPC.TL_messageMediaGeo tL_messageMediaGeo = new TLRPC.TL_messageMediaGeo();
-                    tL_messageMediaGeo.geo = messageMedia.geo;
-                    String str = messageMedia.address;
-                    if (str == null) {
-                        if (pollAnswer != null && (tL_textWithEntities = pollAnswer.text) != null) {
-                            str = tL_textWithEntities.text;
+    public final void a(Object obj, Object obj2) {
+        TL_stars.StarGift starGift;
+        switch (this.a) {
+            case 0:
+                final uk ukVar = (uk) obj;
+                final Runnable runnable = (Runnable) obj2;
+                TL_stars.StarsAmount q = ukVar.q();
+                ?? tLMethod = new TLMethod();
+                final c3b c3bVar = this.b;
+                tLMethod.stargift = c3bVar.t1();
+                tLMethod.resell_amount = q;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(c3bVar.a);
+                final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+                connectionsManager.sendRequest(tLMethod, new RequestDelegate() {
+                    @Override
+                    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+                        switch (r5) {
+                            case 0:
+                                boolean z = tLObject instanceof ezc;
+                                final c3b c3bVar2 = c3bVar;
+                                final Runnable runnable2 = runnable;
+                                if (z) {
+                                    gj7.w1(c3bVar2.a).f4((ezc) tLObject, false);
+                                    final TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                                    final uk ukVar2 = ukVar;
+                                    nm.h3(new Runnable() {
+                                        @Override
+                                        public final void run() {
+                                            boolean z2;
+                                            byte b = r5;
+                                            vk vkVar = vk.a;
+                                            vk vkVar2 = vk.b;
+                                            Runnable runnable3 = runnable2;
+                                            uk ukVar3 = ukVar2;
+                                            TL_stars.TL_starGiftUnique tL_starGiftUnique3 = tL_starGiftUnique2;
+                                            c3b c3bVar3 = c3bVar2;
+                                            boolean z3 = false;
+                                            switch (b) {
+                                                case 0:
+                                                    tL_starGiftUnique3.flags |= 16;
+                                                    if (ukVar3.a == vkVar2) {
+                                                        z3 = true;
+                                                    }
+                                                    tL_starGiftUnique3.resale_ton_only = z3;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList = new ArrayList<>();
+                                                    tL_starGiftUnique3.resell_amount = arrayList;
+                                                    arrayList.add(ukVar3.e(vkVar).q());
+                                                    tL_starGiftUnique3.resell_amount.add(ukVar3.e(vkVar2).q());
+                                                    c3bVar3.Z1.setResellPrice(ukVar3);
+                                                    h29 h29Var = c3bVar3.o3;
+                                                    if (h29Var != null) {
+                                                        h29Var.run();
+                                                    }
+                                                    if (runnable3 != null) {
+                                                        runnable3.run();
+                                                        return;
+                                                    }
+                                                    return;
+                                                default:
+                                                    tL_starGiftUnique3.flags |= 16;
+                                                    if (ukVar3.a == vkVar2) {
+                                                        z2 = true;
+                                                    } else {
+                                                        z2 = false;
+                                                    }
+                                                    tL_starGiftUnique3.resale_ton_only = z2;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList2 = new ArrayList<>();
+                                                    tL_starGiftUnique3.resell_amount = arrayList2;
+                                                    arrayList2.add(ukVar3.e(vkVar).q());
+                                                    tL_starGiftUnique3.resell_amount.add(ukVar3.e(vkVar2).q());
+                                                    c3bVar3.Z1.setResellPrice(ukVar3);
+                                                    h29 h29Var2 = c3bVar3.o3;
+                                                    if (h29Var2 != null) {
+                                                        h29Var2.run();
+                                                    }
+                                                    if (runnable3 != null) {
+                                                        runnable3.run();
+                                                    }
+                                                    c3bVar3.i().Q(2131623990, 36, ki6.a0(null, null, 2131749899, c3bVar3.r1())).j();
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                } else if (tL_error != null) {
+                                    nm.h3(new Runnable() {
+                                        @Override
+                                        public final void run() {
+                                            byte b = r4;
+                                            Runnable runnable3 = runnable2;
+                                            TLRPC.TL_error tL_error2 = tL_error;
+                                            c3b c3bVar3 = c3bVar2;
+                                            switch (b) {
+                                                case 0:
+                                                    c3bVar3.i().g0(tL_error2, false);
+                                                    if (runnable3 != null) {
+                                                        runnable3.run();
+                                                        return;
+                                                    }
+                                                    return;
+                                                default:
+                                                    c3bVar3.i().g0(tL_error2, false);
+                                                    if (runnable3 != null) {
+                                                        runnable3.run();
+                                                        return;
+                                                    }
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                boolean z2 = tLObject instanceof ezc;
+                                final c3b c3bVar3 = c3bVar;
+                                final Runnable runnable3 = runnable;
+                                if (z2) {
+                                    gj7.w1(c3bVar3.a).f4((ezc) tLObject, false);
+                                    final TL_stars.TL_starGiftUnique tL_starGiftUnique3 = tL_starGiftUnique;
+                                    final uk ukVar3 = ukVar;
+                                    nm.h3(new Runnable() {
+                                        @Override
+                                        public final void run() {
+                                            boolean z22;
+                                            byte b = r5;
+                                            vk vkVar = vk.a;
+                                            vk vkVar2 = vk.b;
+                                            Runnable runnable32 = runnable3;
+                                            uk ukVar32 = ukVar3;
+                                            TL_stars.TL_starGiftUnique tL_starGiftUnique32 = tL_starGiftUnique3;
+                                            c3b c3bVar32 = c3bVar3;
+                                            boolean z3 = false;
+                                            switch (b) {
+                                                case 0:
+                                                    tL_starGiftUnique32.flags |= 16;
+                                                    if (ukVar32.a == vkVar2) {
+                                                        z3 = true;
+                                                    }
+                                                    tL_starGiftUnique32.resale_ton_only = z3;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList = new ArrayList<>();
+                                                    tL_starGiftUnique32.resell_amount = arrayList;
+                                                    arrayList.add(ukVar32.e(vkVar).q());
+                                                    tL_starGiftUnique32.resell_amount.add(ukVar32.e(vkVar2).q());
+                                                    c3bVar32.Z1.setResellPrice(ukVar32);
+                                                    h29 h29Var = c3bVar32.o3;
+                                                    if (h29Var != null) {
+                                                        h29Var.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                        return;
+                                                    }
+                                                    return;
+                                                default:
+                                                    tL_starGiftUnique32.flags |= 16;
+                                                    if (ukVar32.a == vkVar2) {
+                                                        z22 = true;
+                                                    } else {
+                                                        z22 = false;
+                                                    }
+                                                    tL_starGiftUnique32.resale_ton_only = z22;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList2 = new ArrayList<>();
+                                                    tL_starGiftUnique32.resell_amount = arrayList2;
+                                                    arrayList2.add(ukVar32.e(vkVar).q());
+                                                    tL_starGiftUnique32.resell_amount.add(ukVar32.e(vkVar2).q());
+                                                    c3bVar32.Z1.setResellPrice(ukVar32);
+                                                    h29 h29Var2 = c3bVar32.o3;
+                                                    if (h29Var2 != null) {
+                                                        h29Var2.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                    }
+                                                    c3bVar32.i().Q(2131623990, 36, ki6.a0(null, null, 2131749899, c3bVar32.r1())).j();
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                } else if (tL_error != null) {
+                                    if (tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
+                                        nm.h3(new eoa(c3bVar3, Long.parseLong(tL_error.text.substring(26)), runnable3, (byte) 2));
+                                        return;
+                                    } else {
+                                        nm.h3(new Runnable() {
+                                            @Override
+                                            public final void run() {
+                                                byte b = r4;
+                                                Runnable runnable32 = runnable3;
+                                                TLRPC.TL_error tL_error2 = tL_error;
+                                                c3b c3bVar32 = c3bVar3;
+                                                switch (b) {
+                                                    case 0:
+                                                        c3bVar32.i().g0(tL_error2, false);
+                                                        if (runnable32 != null) {
+                                                            runnable32.run();
+                                                            return;
+                                                        }
+                                                        return;
+                                                    default:
+                                                        c3bVar32.i().g0(tL_error2, false);
+                                                        if (runnable32 != null) {
+                                                            runnable32.run();
+                                                            return;
+                                                        }
+                                                        return;
+                                                }
+                                            }
+                                        });
+                                        return;
+                                    }
+                                } else {
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 1:
+                d8f d8fVar = (d8f) obj;
+                Boolean bool = (Boolean) obj2;
+                c3b c3bVar2 = this.b;
+                ml9 ml9Var = c3bVar2.X2;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.c;
+                if (ml9Var == null) {
+                    ml9 ml9Var2 = new ml9(c3bVar2.a, tL_starGiftUnique2.gift_id);
+                    c3bVar2.X2 = ml9Var2;
+                    ml9Var2.a();
+                }
+                HashSet hashSet = new HashSet();
+                int i = 0;
+                while (true) {
+                    z1b[] z1bVarArr = c3bVar2.Z1.Q.n;
+                    if (i < z1bVarArr.length) {
+                        TL_stars.StarGift starGift2 = z1bVarArr[i].r;
+                        if (starGift2 != null) {
+                            starGift = starGift2;
                         } else {
-                            str = "";
+                            starGift = null;
+                        }
+                        if (starGift != null) {
+                            if (starGift2 == null) {
+                                starGift2 = null;
+                            }
+                            hashSet.add(Long.valueOf(starGift2.id));
+                        }
+                        i++;
+                    } else {
+                        nl9 nl9Var = new nl9(c3bVar2.getContext(), tL_starGiftUnique2.title, c3bVar2.X2);
+                        nl9Var.e2.addAll(hashSet);
+                        nl9Var.g2.O(true);
+                        nl9Var.f2 = bool.booleanValue();
+                        nl9Var.Y1.set(nm.X2(ki6.G(4 - hashSet.size(), "GiftCraftSelect", new Object[0])));
+                        nl9Var.c2 = new z72(d8fVar, (byte) 4);
+                        nl9Var.d2 = new qp1(c3bVar2, d8fVar, (byte) 2);
+                        nl9Var.a2 = new sza(c3bVar2, (byte) 1);
+                        nl9Var.b2 = new lza(c3bVar2, (byte) 5);
+                        nl9Var.show();
+                        return;
+                    }
+                }
+            default:
+                final uk ukVar2 = (uk) obj;
+                final Runnable runnable2 = (Runnable) obj2;
+                TL_stars.StarsAmount q2 = ukVar2.q();
+                ?? tLMethod2 = new TLMethod();
+                final c3b c3bVar3 = this.b;
+                tLMethod2.stargift = c3bVar3.t1();
+                tLMethod2.resell_amount = q2;
+                ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(c3bVar3.a);
+                final TL_stars.TL_starGiftUnique tL_starGiftUnique3 = this.c;
+                connectionsManager2.sendRequest(tLMethod2, new RequestDelegate() {
+                    @Override
+                    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+                        switch (r5) {
+                            case 0:
+                                boolean z = tLObject instanceof ezc;
+                                final c3b c3bVar22 = c3bVar3;
+                                final Runnable runnable22 = runnable2;
+                                if (z) {
+                                    gj7.w1(c3bVar22.a).f4((ezc) tLObject, false);
+                                    final TL_stars.TL_starGiftUnique tL_starGiftUnique22 = tL_starGiftUnique3;
+                                    final uk ukVar22 = ukVar2;
+                                    nm.h3(new Runnable() {
+                                        @Override
+                                        public final void run() {
+                                            boolean z22;
+                                            byte b = r5;
+                                            vk vkVar = vk.a;
+                                            vk vkVar2 = vk.b;
+                                            Runnable runnable32 = runnable22;
+                                            uk ukVar32 = ukVar22;
+                                            TL_stars.TL_starGiftUnique tL_starGiftUnique32 = tL_starGiftUnique22;
+                                            c3b c3bVar32 = c3bVar22;
+                                            boolean z3 = false;
+                                            switch (b) {
+                                                case 0:
+                                                    tL_starGiftUnique32.flags |= 16;
+                                                    if (ukVar32.a == vkVar2) {
+                                                        z3 = true;
+                                                    }
+                                                    tL_starGiftUnique32.resale_ton_only = z3;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList = new ArrayList<>();
+                                                    tL_starGiftUnique32.resell_amount = arrayList;
+                                                    arrayList.add(ukVar32.e(vkVar).q());
+                                                    tL_starGiftUnique32.resell_amount.add(ukVar32.e(vkVar2).q());
+                                                    c3bVar32.Z1.setResellPrice(ukVar32);
+                                                    h29 h29Var = c3bVar32.o3;
+                                                    if (h29Var != null) {
+                                                        h29Var.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                        return;
+                                                    }
+                                                    return;
+                                                default:
+                                                    tL_starGiftUnique32.flags |= 16;
+                                                    if (ukVar32.a == vkVar2) {
+                                                        z22 = true;
+                                                    } else {
+                                                        z22 = false;
+                                                    }
+                                                    tL_starGiftUnique32.resale_ton_only = z22;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList2 = new ArrayList<>();
+                                                    tL_starGiftUnique32.resell_amount = arrayList2;
+                                                    arrayList2.add(ukVar32.e(vkVar).q());
+                                                    tL_starGiftUnique32.resell_amount.add(ukVar32.e(vkVar2).q());
+                                                    c3bVar32.Z1.setResellPrice(ukVar32);
+                                                    h29 h29Var2 = c3bVar32.o3;
+                                                    if (h29Var2 != null) {
+                                                        h29Var2.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                    }
+                                                    c3bVar32.i().Q(2131623990, 36, ki6.a0(null, null, 2131749899, c3bVar32.r1())).j();
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                } else if (tL_error != null) {
+                                    nm.h3(new Runnable() {
+                                        @Override
+                                        public final void run() {
+                                            byte b = r4;
+                                            Runnable runnable32 = runnable22;
+                                            TLRPC.TL_error tL_error2 = tL_error;
+                                            c3b c3bVar32 = c3bVar22;
+                                            switch (b) {
+                                                case 0:
+                                                    c3bVar32.i().g0(tL_error2, false);
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                        return;
+                                                    }
+                                                    return;
+                                                default:
+                                                    c3bVar32.i().g0(tL_error2, false);
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                        return;
+                                                    }
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                boolean z2 = tLObject instanceof ezc;
+                                final c3b c3bVar32 = c3bVar3;
+                                final Runnable runnable3 = runnable2;
+                                if (z2) {
+                                    gj7.w1(c3bVar32.a).f4((ezc) tLObject, false);
+                                    final TL_stars.TL_starGiftUnique tL_starGiftUnique32 = tL_starGiftUnique3;
+                                    final uk ukVar3 = ukVar2;
+                                    nm.h3(new Runnable() {
+                                        @Override
+                                        public final void run() {
+                                            boolean z22;
+                                            byte b = r5;
+                                            vk vkVar = vk.a;
+                                            vk vkVar2 = vk.b;
+                                            Runnable runnable32 = runnable3;
+                                            uk ukVar32 = ukVar3;
+                                            TL_stars.TL_starGiftUnique tL_starGiftUnique322 = tL_starGiftUnique32;
+                                            c3b c3bVar322 = c3bVar32;
+                                            boolean z3 = false;
+                                            switch (b) {
+                                                case 0:
+                                                    tL_starGiftUnique322.flags |= 16;
+                                                    if (ukVar32.a == vkVar2) {
+                                                        z3 = true;
+                                                    }
+                                                    tL_starGiftUnique322.resale_ton_only = z3;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList = new ArrayList<>();
+                                                    tL_starGiftUnique322.resell_amount = arrayList;
+                                                    arrayList.add(ukVar32.e(vkVar).q());
+                                                    tL_starGiftUnique322.resell_amount.add(ukVar32.e(vkVar2).q());
+                                                    c3bVar322.Z1.setResellPrice(ukVar32);
+                                                    h29 h29Var = c3bVar322.o3;
+                                                    if (h29Var != null) {
+                                                        h29Var.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                        return;
+                                                    }
+                                                    return;
+                                                default:
+                                                    tL_starGiftUnique322.flags |= 16;
+                                                    if (ukVar32.a == vkVar2) {
+                                                        z22 = true;
+                                                    } else {
+                                                        z22 = false;
+                                                    }
+                                                    tL_starGiftUnique322.resale_ton_only = z22;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList2 = new ArrayList<>();
+                                                    tL_starGiftUnique322.resell_amount = arrayList2;
+                                                    arrayList2.add(ukVar32.e(vkVar).q());
+                                                    tL_starGiftUnique322.resell_amount.add(ukVar32.e(vkVar2).q());
+                                                    c3bVar322.Z1.setResellPrice(ukVar32);
+                                                    h29 h29Var2 = c3bVar322.o3;
+                                                    if (h29Var2 != null) {
+                                                        h29Var2.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                    }
+                                                    c3bVar322.i().Q(2131623990, 36, ki6.a0(null, null, 2131749899, c3bVar322.r1())).j();
+                                                    return;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                } else if (tL_error != null) {
+                                    if (tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
+                                        nm.h3(new eoa(c3bVar32, Long.parseLong(tL_error.text.substring(26)), runnable3, (byte) 2));
+                                        return;
+                                    } else {
+                                        nm.h3(new Runnable() {
+                                            @Override
+                                            public final void run() {
+                                                byte b = r4;
+                                                Runnable runnable32 = runnable3;
+                                                TLRPC.TL_error tL_error2 = tL_error;
+                                                c3b c3bVar322 = c3bVar32;
+                                                switch (b) {
+                                                    case 0:
+                                                        c3bVar322.i().g0(tL_error2, false);
+                                                        if (runnable32 != null) {
+                                                            runnable32.run();
+                                                            return;
+                                                        }
+                                                        return;
+                                                    default:
+                                                        c3bVar322.i().g0(tL_error2, false);
+                                                        if (runnable32 != null) {
+                                                            runnable32.run();
+                                                            return;
+                                                        }
+                                                        return;
+                                                }
+                                            }
+                                        });
+                                        return;
+                                    }
+                                } else {
+                                    return;
+                                }
                         }
                     }
-                    tL_messageMediaGeo.address = str;
-                    tL_message.media = tL_messageMediaGeo;
-                    xp6Var.Y0 = false;
-                    xp6Var.O0(new vh7(mfe.w0, tL_message, false, false));
-                    s1bVar.k1.presentFragment(xp6Var);
-                }
-            } else if (vh7.X2(messageMedia.document)) {
-                h13.e().m(s1bVar.k1.getParentActivity());
-                h13.e().l(new u0b(this, tL_messageMediaPoll, pollAnswer, wf2Var));
-                h13 e = h13.e();
-                TLRPC.Document document4 = messageMedia.document;
-                if (vh7.R2(document4)) {
-                    i5 = 2;
-                }
-                e.j(document4, null, "", null, null, i5, false, wf2Var.getMessageObject(), this.b, 200);
-            } else {
-                TLRPC.Message message2 = messageObject.k;
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                TLRPC.MessageMedia messageMedia3 = tL_messageMediaPoll.attached_media;
-                if (messageMedia3 != null && messageMedia3.geo == null && ((document3 = messageMedia3.document) == null || vh7.W4(document3))) {
-                    if (messageMedia3 == messageMedia) {
-                        i2 = arrayList2.size();
-                    } else {
-                        i2 = -1;
-                    }
-                    TLRPC.TL_message a = a(message2);
-                    a.media = messageMedia3;
-                    arrayList2.add(new vh7(i4, a, false, true));
-                    arrayList.add(-2);
-                } else {
-                    i2 = -1;
-                }
-                if (messageObject.L0 && (pollResults = tL_messageMediaPoll.results) != null && (messageMedia2 = pollResults.solution_media) != null && messageMedia2.geo == null && ((document2 = messageMedia2.document) == null || vh7.W4(document2))) {
-                    if (messageMedia2 == messageMedia) {
-                        i2 = arrayList2.size();
-                    }
-                    TLRPC.TL_message a2 = a(message2);
-                    a2.media = messageMedia2;
-                    TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
-                    a2.message = pollResults2.solution;
-                    a2.entities = pollResults2.solution_entities;
-                    arrayList2.add(new vh7(i4, a2, false, true));
-                    arrayList.add(-3);
-                }
-                int i6 = i4;
-                fxd.b(tL_messageMediaPoll.poll, mfe.h(i4).e());
-                TLRPC.Poll poll = tL_messageMediaPoll.poll;
-                ArrayList<TLRPC.PollAnswer> arrayList3 = poll.shuffled_answers;
-                if (arrayList3 == null) {
-                    arrayList3 = poll.answers;
-                }
-                int i7 = 0;
-                while (i7 < arrayList3.size()) {
-                    TLRPC.PollAnswer pollAnswer2 = arrayList3.get(i7);
-                    TLRPC.MessageMedia messageMedia4 = pollAnswer2.media;
-                    if (messageMedia4 != null && messageMedia4.geo == null && ((document = messageMedia4.document) == null || vh7.W4(document))) {
-                        if (pollAnswer2.unshuffled_index == i) {
-                            i2 = arrayList2.size();
-                        }
-                        TLRPC.TL_message a3 = a(message2);
-                        a3.media = messageMedia4;
-                        TLRPC.TL_textWithEntities tL_textWithEntities2 = pollAnswer2.text;
-                        a3.message = tL_textWithEntities2.text;
-                        a3.entities = tL_textWithEntities2.entities;
-                        i3 = i6;
-                        message = message2;
-                        arrayList2.add(new vh7(i3, a3, false, true));
-                        arrayList.add(Integer.valueOf(pollAnswer2.unshuffled_index));
-                    } else {
-                        int i8 = i6;
-                        message = message2;
-                        i3 = i8;
-                    }
-                    i7++;
-                    message2 = message;
-                    i6 = i3;
-                }
-                if (i2 > -1 && !arrayList2.isEmpty()) {
-                    messageObject.s0 = arrayList;
-                    PhotoViewer.s0().U1(null, s1bVar.k1, krdVar);
-                    PhotoViewer.s0().o1(arrayList2, i2, s1bVar.c1, 0L, 0L, new y0b(this));
-                }
-            }
+                });
+                return;
         }
-    }
-
-    @Override
-    public final boolean r0(wf2 wf2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override
-    public final void r1(wf2 wf2Var, int i) {
-        if (i == 80) {
-            e eVar = this.c.s.k1;
-            vh7 messageObject = wf2Var.getMessageObject();
-            po poVar = sz8.K1;
-            if (eVar != null && eVar.getParentActivity() != null) {
-                eVar.showDialog(new sz8(eVar.getContext(), eVar.getCurrentAccount(), messageObject, eVar.getResourceProvider()));
-            }
-        }
-    }
-
-    @Override
-    public final String u(long j) {
-        return null;
-    }
-
-    @Override
-    public final boolean u0(wf2 wf2Var) {
-        return false;
-    }
-
-    @Override
-    public final int v0() {
-        return 0;
-    }
-
-    @Override
-    public final void v1(wf2 wf2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        g31.u(wf2Var.getContext(), str);
-    }
-
-    @Override
-    public final boolean x1() {
-        return false;
-    }
-
-    @Override
-    public final boolean y0(long j) {
-        return false;
-    }
-
-    @Override
-    public final void A1() {
-    }
-
-    @Override
-    public final void S0() {
-    }
-
-    @Override
-    public final void d2() {
-    }
-
-    @Override
-    public final void j() {
-    }
-
-    @Override
-    public final void k2() {
-    }
-
-    @Override
-    public final void q0() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void B(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void D0(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void F(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void H1(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void J1(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void L0(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void P(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void P1(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void Q0(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void R(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void T0(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void U(vh7 vh7Var) {
-    }
-
-    @Override
-    public final void W0(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void Z(int i) {
-    }
-
-    @Override
-    public final void Z0(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void e0(vh7 vh7Var) {
-    }
-
-    @Override
-    public final void e2(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void f0(String str) {
-    }
-
-    @Override
-    public final void g1(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void i0(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void m1(sh7 sh7Var) {
-    }
-
-    @Override
-    public final void m2(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void n(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void w1(wf2 wf2Var) {
-    }
-
-    @Override
-    public final void B0(wf2 wf2Var, boolean z) {
-    }
-
-    @Override
-    public final void I0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void L1(String str, String str2) {
-    }
-
-    @Override
-    public final void V(wf2 wf2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override
-    public final void V1(wf2 wf2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override
-    public final void W(wf2 wf2Var, vc8 vc8Var) {
-    }
-
-    @Override
-    public final void g0(wf2 wf2Var, int i) {
-    }
-
-    @Override
-    public final void l0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void l1(wf2 wf2Var, boolean z) {
-    }
-
-    @Override
-    public final void t0(wf2 wf2Var, long j) {
-    }
-
-    @Override
-    public final void y1(wf2 wf2Var, ct0 ct0Var) {
-    }
-
-    @Override
-    public final void E(wf2 wf2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override
-    public final void F1(wf2 wf2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override
-    public final void K(wf2 wf2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override
-    public final void M0(wf2 wf2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void c2(wf2 wf2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void f1(wf2 wf2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void h2(wf2 wf2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void n0(wf2 wf2Var, int i, int i2) {
-    }
-
-    @Override
-    public final void s1(wf2 wf2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void w(wf2 wf2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void A(wf2 wf2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override
-    public final void X(wf2 wf2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override
-    public final void p0(wf2 wf2Var, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void H(wf2 wf2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void U0(wf2 wf2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override
-    public final void U1(wf2 wf2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void u1(vh7 vh7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

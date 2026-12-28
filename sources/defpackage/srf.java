@@ -1,17 +1,34 @@
 package defpackage;
-public final class srf implements t68 {
-    public static final srf a = new Object();
+public final class srf implements d8f {
+    public final byte a;
+    public final wrf b;
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)));
+    public srf(wrf wrfVar, byte b) {
+        this.a = b;
+        this.b = wrfVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void a(Object obj) {
+        l7 l7Var;
+        byte b = this.a;
+        wrf wrfVar = this.b;
+        switch (b) {
+            case 0:
+                wrfVar.n0((String) obj);
+                return;
+            default:
+                qzc qzcVar = (qzc) obj;
+                if (!wrfVar.isFinished && (l7Var = wrfVar.R) != null) {
+                    if (qzcVar == null) {
+                        nm.h3(new trf(wrfVar, (byte) 1));
+                        return;
+                    }
+                    nm.x1(l7Var);
+                    wrfVar.u0(qzcVar, null);
+                    return;
+                }
+                return;
         }
-        throw new ClassCastException();
     }
 }

@@ -1,33 +1,11 @@
 package defpackage;
-public class fca extends b2 implements m23 {
-    public final p13 e;
 
-    public fca(p13 p13Var, c23 c23Var) {
-        super(c23Var, true);
-        this.e = p13Var;
-    }
+import android.content.Context;
+public final class fca extends cca {
+    public final gca g0;
 
-    @Override
-    public final boolean A() {
-        return true;
-    }
-
-    @Override
-    public void f(Object obj) {
-        ace.c(uxg.a(this.e), hlg.a(obj));
-    }
-
-    @Override
-    public void g(Object obj) {
-        this.e.resumeWith(hlg.a(obj));
-    }
-
-    @Override
-    public final m23 getCallerFrame() {
-        p13 p13Var = this.e;
-        if (p13Var instanceof m23) {
-            return (m23) p13Var;
-        }
-        return null;
+    public fca(gca gcaVar, qkb qkbVar, Context context, qba qbaVar, mo9 mo9Var) {
+        super(qkbVar, context, qbaVar, mo9Var);
+        this.g0 = gcaVar;
     }
 }

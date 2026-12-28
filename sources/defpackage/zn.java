@@ -1,85 +1,102 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.TextView;
-public class zn extends TextView {
-    public int a;
-    public PorterDuffColorFilter b;
-    public wn c;
+import android.graphics.RectF;
+public final class zn {
+    public final String a;
+    public final Class b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final RectF f;
+    public final boolean g;
+    public final float h;
+    public final float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public long n;
+    public long o;
+    public long p;
+    public xn[] q;
 
-    public zn(Context context) {
-        super(context);
-        this.a = 0;
+    public zn(String str, Class cls, int i, int i2, int i3, RectF rectF, boolean z) {
+        this.a = str;
+        this.b = cls;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = rectF;
+        this.g = z;
+        float f = 0.0f + rectF.left;
+        this.h = f;
+        float f2 = rectF.top;
+        this.i = f2;
+        this.j = f;
+        this.k = f2;
+        this.l = 1.0f;
+        this.m = 1.0f;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c = ao.update(this.a, this, this.c, getLayout());
+    public final boolean a(long j) {
+        if (this.q != null) {
+            if (j >= this.p) {
+                return false;
+            }
+            return true;
+        }
+        long j2 = this.o;
+        if (j2 <= 0 || j >= this.n + j2) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ao.release(this, this.c);
+    public final boolean b(zn znVar) {
+        String str = this.a;
+        Class cls = this.b;
+        if (cls == null && znVar.b == null) {
+            return str.equals(znVar.a);
+        }
+        if (cls != znVar.b) {
+            return false;
+        }
+        return str.equals(znVar.a);
     }
 
-    @Override
-    public void onDraw(Canvas canvas) {
+    public final float c(long j) {
         float f;
-        int paddingLeft;
-        Canvas canvas2;
-        super.onDraw(canvas);
-        if ((getGravity() & 16) != 0 && getLayout() != null) {
-            f = ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
+        float f2;
+        if (this.q != null) {
+            long j2 = this.p;
+            long j3 = this.n;
+            long j4 = j2 - j3;
+            if (j4 <= 0) {
+                return 1.0f;
+            }
+            if (j <= j3) {
+                return 0.0f;
+            }
+            if (j >= j2) {
+                return 1.0f;
+            }
+            f = (float) (j - j3);
+            f2 = (float) j4;
         } else {
-            f = 0.0f;
+            long j5 = this.o;
+            if (j5 <= 0) {
+                return 1.0f;
+            }
+            long j6 = this.n;
+            if (j <= j6) {
+                return 0.0f;
+            }
+            if (j >= j6 + j5) {
+                return 1.0f;
+            }
+            f = (float) (j - j6);
+            f2 = (float) j5;
         }
-        if (qo6.a0) {
-            paddingLeft = getPaddingRight();
-        } else {
-            paddingLeft = getPaddingLeft();
-        }
-        float f2 = paddingLeft;
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        if (i == 0 && f2 == 0.0f) {
-            canvas2 = canvas;
-        } else {
-            canvas.save();
-            canvas2 = canvas;
-            canvas2.translate(f2, f);
-        }
-        ao.drawAnimatedEmojis(canvas2, getLayout(), this.c, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.b);
-        if (i == 0 && f2 == 0.0f) {
-            return;
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = ao.update(this.a, this, this.c, getLayout());
-    }
-
-    public void setCacheType(int i) {
-        if (this.a == i) {
-            return;
-        }
-        this.a = i;
-        this.c = ao.update(i, this, this.c, getLayout());
-    }
-
-    public void setEmojiColor(int i) {
-        this.b = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        this.c = ao.update(this.a, this, this.c, getLayout());
+        return f / f2;
     }
 }

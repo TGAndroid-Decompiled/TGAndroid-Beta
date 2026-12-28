@@ -1,17 +1,45 @@
 package defpackage;
-public final class s6g implements t68 {
-    public static final s6g a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
+import j$.util.Objects;
+public final class s6g extends q6g {
+    public static final s6g w = new s6g(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient boolean s;
+
+    public s6g(int i, Object[] objArr) {
+        super((byte) 1);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        e3i.a(i, this.s ? 1 : 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int l(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        boolean z = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
+        return z ? 1 : 0;
+    }
+
+    @Override
+    public final int m() {
+        return this.s ? 1 : 0;
+    }
+
+    @Override
+    public final Object[] o() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s ? 1 : 0;
     }
 }

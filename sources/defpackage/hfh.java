@@ -1,26 +1,17 @@
 package defpackage;
+public final class hfh implements mz7 {
+    public static final hfh a = new Object();
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class hfh implements rfh {
-    public final ArrayList a;
-
-    public hfh(Context context, afh afhVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        afhVar.getClass();
-        arrayList.add(new kgh(context, afhVar));
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void a(rz rzVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((rfh) obj).a(rzVar);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

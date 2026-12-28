@@ -1,15 +1,11 @@
 package defpackage;
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class gzf extends PhantomReference {
-    public final Set a;
-    public final px b;
-
-    public gzf(xm2 xm2Var, ReferenceQueue referenceQueue, Set set, px pxVar) {
-        super(xm2Var, referenceQueue);
-        this.a = set;
-        this.b = pxVar;
+import android.view.KeyboardShortcutGroup;
+import android.view.Menu;
+import android.view.Window;
+import java.util.List;
+public abstract class gzf {
+    public static void a(Window.Callback callback, List<KeyboardShortcutGroup> list, Menu menu, int i) {
+        callback.onProvideKeyboardShortcuts(list, menu, i);
     }
 }

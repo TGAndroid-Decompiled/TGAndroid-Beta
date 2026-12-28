@@ -1,16 +1,24 @@
 package defpackage;
+public final class h95 implements Runnable {
+    public final byte a;
+    public final j95 b;
 
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-public interface h95 {
-    EGLSurface F(EGLContext eGLContext, EGLDisplay eGLDisplay);
+    public h95(j95 j95Var, byte b) {
+        this.a = b;
+        this.b = j95Var;
+    }
 
-    void H(EGLDisplay eGLDisplay);
-
-    EGLContext b(EGLDisplay eGLDisplay, int i, int[] iArr);
-
-    EGLSurface j(EGLDisplay eGLDisplay, Object obj, int i, boolean z);
-
-    o95 u(int i, int i2, int i3);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        j95 j95Var = this.b;
+        switch (b) {
+            case 0:
+                k95.d(j95Var);
+                return;
+            default:
+                k95.d(j95Var);
+                return;
+        }
+    }
 }

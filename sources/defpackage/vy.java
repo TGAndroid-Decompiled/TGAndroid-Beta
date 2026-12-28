@@ -1,13 +1,12 @@
 package defpackage;
+public interface vy {
+    void a(bb4 bb4Var);
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class vy extends TL_iv.PageBlock {
-    public boolean a;
-    public boolean b;
-    public wy c;
-    public TL_iv.PageBlock d;
-    public TL_iv.RichText e;
-    public String f;
-    public yx i;
-    public int j = Integer.MAX_VALUE;
+    void c(int i);
+
+    x0a d(dt4 dt4Var);
+
+    void f(long j);
+
+    boolean g(int i, dt4 dt4Var);
 }

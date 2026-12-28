@@ -1,69 +1,15 @@
 package defpackage;
+public final class su7 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class su7 extends bvg implements ScheduledFuture, xk6, Future {
-    public final t2 b;
-    public final ScheduledFuture c;
-
-    public su7(t2 t2Var, ScheduledFuture scheduledFuture) {
-        this.b = t2Var;
-        this.c = scheduledFuture;
+    public su7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        boolean e = e(z);
-        if (e) {
-            this.c.cancel(z);
-        }
-        return e;
-    }
-
-    @Override
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override
-    public final Object d() {
-        return this.b;
-    }
-
-    public final boolean e(boolean z) {
-        return this.b.cancel(z);
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.isCancelled();
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.su7.run():void");
     }
 }

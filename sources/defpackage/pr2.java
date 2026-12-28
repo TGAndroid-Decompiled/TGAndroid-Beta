@@ -1,22 +1,20 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.util.Collections;
-import java.util.Map;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import org.xmlpull.v1.XmlPullParser;
 public abstract class pr2 {
-    public static final Map a;
+    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+    }
 
-    static {
-        Map map;
-        try {
-            Field declaredField = fu5.class.getDeclaredField("a");
-            declaredField.setAccessible(true);
-            map = (Map) declaredField.get(null);
-        } catch (Throwable th) {
-            Map map2 = Collections.EMPTY_MAP;
-            th.printStackTrace();
-            map = map2;
-        }
-        a = map;
+    public static int b(TypedArray typedArray) {
+        return typedArray.getChangingConfigurations();
+    }
+
+    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
     }
 }

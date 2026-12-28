@@ -1,21 +1,29 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-public enum fgc implements TLEnum {
-    videoMessageShapeCircle(-350921608),
-    videoMessageShapeHeart(-613324265),
-    videoMessageShapeHexagon(1065266307),
-    videoMessageShapeSquircle(-405400550);
-    
-    private final int constructor;
+import org.telegram.tgnet.TLObject;
+public final class fgc extends agc {
+    private int flags;
+    public boolean missed;
 
-    fgc(int i) {
-        this.constructor = i;
+    @Override
+    public final String getName() {
+        return "inputMessagesFilterPhoneCalls";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.missed = TLObject.hasFlag(readInt32, 1);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(-2134272152);
+        int flag = TLObject.setFlag(this.flags, 1, this.missed);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

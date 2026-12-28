@@ -1,73 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.Build;
-import android.os.CancellationSignal;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
-public abstract class rq4 {
-    public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, qq4 qq4Var) {
-        ((FingerprintManager) obj).authenticate((FingerprintManager.CryptoObject) obj2, cancellationSignal, 0, qq4Var, null);
+import android.view.View;
+public final class rq4 implements View.OnClickListener {
+    public final byte a;
+    public final br4 b;
+
+    public rq4(br4 br4Var, byte b) {
+        this.a = b;
+        this.b = br4Var;
     }
 
-    public static FingerprintManager.CryptoObject b(Object obj) {
-        return ((FingerprintManager.AuthenticationResult) obj).getCryptoObject();
-    }
-
-    public static FingerprintManager c(Context context) {
-        int i = Build.VERSION.SDK_INT;
-        if (i == 23) {
-            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        br4 br4Var = this.b;
+        switch (b) {
+            case 0:
+                br4Var.f();
+                return;
+            case 1:
+                br4Var.f();
+                return;
+            default:
+                br4Var.f();
+                return;
         }
-        if (i > 23 && context.getPackageManager().hasSystemFeature("android.hardware.fingerprint")) {
-            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
-        }
-        return null;
-    }
-
-    public static boolean d(Object obj) {
-        return ((FingerprintManager) obj).hasEnrolledFingerprints();
-    }
-
-    public static boolean e(Object obj) {
-        return ((FingerprintManager) obj).isHardwareDetected();
-    }
-
-    public static t63 f(Object obj) {
-        FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
-        if (cryptoObject != null) {
-            if (cryptoObject.getCipher() != null) {
-                return new t63(cryptoObject.getCipher());
-            }
-            if (cryptoObject.getSignature() != null) {
-                return new t63(cryptoObject.getSignature());
-            }
-            if (cryptoObject.getMac() != null) {
-                return new t63(cryptoObject.getMac());
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static FingerprintManager.CryptoObject g(t63 t63Var) {
-        if (t63Var == null) {
-            return null;
-        }
-        Mac mac = (Mac) t63Var.d;
-        Signature signature = (Signature) t63Var.b;
-        Cipher cipher = (Cipher) t63Var.c;
-        if (cipher != null) {
-            return new FingerprintManager.CryptoObject(cipher);
-        }
-        if (signature != null) {
-            return new FingerprintManager.CryptoObject(signature);
-        }
-        if (mac == null) {
-            return null;
-        }
-        return new FingerprintManager.CryptoObject(mac);
     }
 }

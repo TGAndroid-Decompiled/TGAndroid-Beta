@@ -1,17 +1,26 @@
 package defpackage;
-public final class lf0 implements hf0 {
-    public final int a;
-    public final int b;
-    public final int c;
 
-    public lf0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class lf0 implements Parcelable {
+    public static final Parcelable.Creator<lf0> CREATOR = new x41((byte) 5);
+    public final ArrayList a;
+    public final ArrayList b;
+
+    public lf0(Parcel parcel) {
+        this.a = parcel.createStringArrayList();
+        this.b = parcel.createTypedArrayList(kf0.CREATOR);
     }
 
     @Override
-    public final int getType() {
-        return 1751742049;
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStringList(this.a);
+        parcel.writeTypedList(this.b);
     }
 }

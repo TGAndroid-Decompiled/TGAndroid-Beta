@@ -3,36 +3,40 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class z7d extends TLMethod {
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2069878259) {
-            if (i != -402498398) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.gifs = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (dnc) TLObject.TLdeserialize("messages.SavedGifs", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class z7d extends TLObject {
+    public ArrayList<tub> chats;
+    public int flags;
+    public ArrayList<h0c> items;
+    public long recommendation_id;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "messages.getSavedGifs";
+        return "feed.forYouFeed";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.items = Vector.deserialize(inputSerializedData, new y6d((byte) 9), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.recommendation_id = inputSerializedData.readInt64(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1559270965);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1096716611);
+        outputSerializedData.writeInt32(this.flags);
+        Vector.serialize(outputSerializedData, this.items);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.recommendation_id);
+        }
     }
 }

@@ -2,38 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hrc extends TLMethod {
-    public boolean call_requests_disabled;
-    public boolean confirmed;
-    public boolean encrypted_requests_disabled;
-    public int flags;
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class hrc extends grc {
+    private int flags;
+    public vxb json;
+    public String zoom_token;
 
     @Override
     public final String getName() {
-        return "account.changeAuthorizationSettings";
+        return "statsGraph";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.json = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.zoom_token = inputSerializedData.readString(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1089766498);
-        int flag = TLObject.setFlag(this.flags, 8, this.confirmed);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1901828938);
+        outputSerializedData.writeInt32(this.flags);
+        this.json.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeBool(this.encrypted_requests_disabled);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeBool(this.call_requests_disabled);
+            outputSerializedData.writeString(this.zoom_token);
         }
     }
 }

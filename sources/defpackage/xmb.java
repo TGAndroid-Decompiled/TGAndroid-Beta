@@ -1,57 +1,10 @@
 package defpackage;
+public interface xmb {
+    void l0(byte[] bArr, int i, int i2, wmb wmbVar, nv2 nv2Var);
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class xmb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final zmb c;
+    nmb q(int i, int i2, byte[] bArr);
 
-    public xmb(zmb zmbVar, boolean z, byte b) {
-        this.a = b;
-        this.c = zmbVar;
-        this.b = z;
-    }
+    int r0();
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zmb zmbVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    zmbVar.h.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    zmbVar.y.setVisibility(4);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        zmb zmbVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    zmbVar.h.setVisibility(0);
-                    return;
-                }
-                return;
-            default:
-                if (z) {
-                    zmbVar.y.setVisibility(0);
-                    return;
-                }
-                return;
-        }
-    }
+    void reset();
 }

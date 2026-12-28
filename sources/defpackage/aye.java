@@ -1,56 +1,61 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-public final class aye extends hr2 {
-    public final cye P;
+import j$.util.Objects;
+public final class aye {
+    public final int a;
+    public final String b;
+    public final String c;
+    public final int d;
 
-    public aye(cye cyeVar) {
-        super(2131232858, 0);
-        this.P = cyeVar;
+    public aye(int i, int i2, String str, String str2) {
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = i2;
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        cye cyeVar = this.P;
-        FrameLayout.LayoutParams layoutParams = cyeVar.U;
-        if (!cyeVar.n0) {
-            this.x = 1.0f;
-            if (cyeVar.a) {
-                float max = Math.max(0.0f, Math.min(1.0f, cyeVar.b0));
-                int i6 = (max > 0.0f ? 1 : (max == 0.0f ? 0 : -1));
-                if (i6 == 0) {
-                    float intrinsicWidth = this.c.getIntrinsicWidth() * cyeVar.b;
-                    float f2 = cyeVar.b;
-                    float intrinsicHeight = this.c.getIntrinsicHeight() * f2;
-                    float f3 = (f2 * f) + layoutParams.leftMargin;
-                    float height = ((cyeVar.R.getHeight() / 2.0f) - (intrinsicHeight / 2.0f)) + layoutParams.topMargin;
-                    cyeVar.f.set(f3, height, intrinsicWidth + f3, intrinsicHeight + height);
-                }
-                if (max < 1.0f) {
-                    if (cyeVar.m0 == null) {
-                        cyeVar.m0 = new lye(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
-                        cyeVar.n();
-                    }
-                    Drawable drawable = this.c;
-                    cyeVar.m0.setBounds(drawable.getBounds());
-                    lye lyeVar = cyeVar.m0;
-                    lyeVar.i = cyeVar.k0.c;
-                    this.c = lyeVar;
-                    this.d = false;
-                    this.x = 1.0f - max;
-                    super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                    this.c = drawable;
-                    this.d = true;
-                }
-                this.x = max;
-                if (i6 == 0) {
-                    return;
-                }
-            }
-            super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+    public final ur a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.c = this.b;
+        obj.d = this.c;
+        obj.b = this.d;
+        return obj;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof aye)) {
+            return false;
+        }
+        aye ayeVar = (aye) obj;
+        if (this.a == ayeVar.a && Objects.equals(this.b, ayeVar.b) && Objects.equals(this.c, ayeVar.c) && this.d == ayeVar.d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = this.a * 31;
+        int i3 = 0;
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i4 = (i2 + i) * 31;
+        String str2 = this.c;
+        if (str2 != null) {
+            i3 = str2.hashCode();
+        }
+        return ((i4 + i3) * 31) + this.d;
+    }
+
+    public final String toString() {
+        return "TransformationRequest{outputHeight=" + this.a + ", audioMimeType='" + this.b + "', videoMimeType='" + this.c + "', hdrMode=" + this.d + '}';
     }
 }

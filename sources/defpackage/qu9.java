@@ -1,46 +1,69 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class qu9 implements Runnable {
-    public final byte a = 1;
-    public final tu9 b;
-    public final TL_stars.TL_starGiftUnique c;
-    public final qhe[] d;
+import java.util.Iterator;
+public final class qu9 implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final ru9 e;
 
-    public qu9(tu9 tu9Var, TL_stars.TL_starGiftUnique tL_starGiftUnique, qhe[] qheVarArr) {
-        this.b = tu9Var;
-        this.c = tL_starGiftUnique;
-        this.d = qheVarArr;
+    public qu9(ru9 ru9Var) {
+        this.e = ru9Var;
+        this.c = ru9Var.d;
+        this.d = ru9Var.c;
+    }
+
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
+        }
+        ru9 ru9Var = this.e;
+        Object[] objArr = ru9Var.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % ru9Var.b;
+        this.c = i - 1;
+        return true;
     }
 
     @Override
-    public final void run() {
+    public final boolean hasNext() {
         byte b = this.a;
-        qhe[] qheVarArr = this.d;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        tu9 tu9Var = this.b;
-        switch (b) {
-            case 0:
-                ar1 ar1Var = tu9Var.d2;
-                if (ar1Var != null) {
-                    qheVarArr[0] = (qhe) ar1Var.a(tL_starGiftUnique);
-                }
-                tu9Var.dismiss();
-                return;
-            default:
-                tu9Var.S1.d.s(tL_starGiftUnique);
-                qhe qheVar = qheVarArr[0];
-                if (qheVar != null) {
-                    qheVar.a(Boolean.TRUE);
-                    return;
-                }
-                return;
+        if (b != 0) {
+            if (b == 1) {
+                return true;
+            }
+            if (b == 2) {
+                return false;
+            }
+            ji6.l("hasNext called when the iterator is in the FAILED state.");
+            return false;
+        }
+        return a();
+    }
+
+    @Override
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        } else if (b != 2 && a()) {
+            this.a = (byte) 0;
+            return this.b;
+        } else {
+            ua5.n();
+            return null;
         }
     }
 
-    public qu9(tu9 tu9Var, qhe[] qheVarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.b = tu9Var;
-        this.d = qheVarArr;
-        this.c = tL_starGiftUnique;
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

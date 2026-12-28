@@ -1,49 +1,40 @@
 package defpackage;
 
-import org.telegram.ui.o;
-public final class qv extends s1g {
-    public final byte a;
-    public final Object b;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class qv extends od5 {
+    public final vv S;
 
-    public qv(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public qv(vv vvVar) {
+        super(true);
+        this.S = vvVar;
     }
 
     @Override
-    public final void a() {
-        switch (this.a) {
-            case 3:
-                ((bxa) this.b).S1 = true;
-                return;
-            default:
-                return;
-        }
+    public final boolean x0() {
+        return false;
     }
 
     @Override
-    public final boolean b() {
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                o oVar = (o) obj;
-                qpd qpdVar = oVar.U0;
-                if (qpdVar == null || !qpdVar.w()) {
-                    return true;
+    public final boolean z1(int i) {
+        byte b;
+        vv vvVar = this.S;
+        ArrayList<TL_iv.PageBlock> arrayList = vvVar.s.items;
+        uv uvVar = vvVar.w;
+        oa7 oa7Var = (oa7) uvVar.b.get(arrayList.get((arrayList.size() - i) - 1));
+        if (oa7Var.a != oa7Var.b && (b = oa7Var.c) == oa7Var.d && b != 0) {
+            int size = uvVar.a.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                oa7 oa7Var2 = (oa7) uvVar.a.get(i2);
+                if (oa7Var2 != oa7Var) {
+                    byte b2 = oa7Var2.c;
+                    byte b3 = oa7Var.c;
+                    if (b2 <= b3 && oa7Var2.d >= b3) {
+                        return true;
+                    }
                 }
-                oVar.U0.e(false);
-                return false;
-            case 1:
-                z = ((tg5) obj).m;
-                break;
-            case 2:
-                z = ((jh5) obj).d;
-                break;
-            default:
-                return super.b();
+            }
         }
-        return !z;
+        return false;
     }
 }

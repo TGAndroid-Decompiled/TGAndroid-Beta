@@ -2,163 +2,87 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public class ro9 extends fpe {
-    public final k3b c0;
-    public boolean d0;
-    public View e0;
-    public View f0;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+public final class ro9 extends zua {
+    public boolean a0;
+    public final Paint b0;
+    private final Path c0;
+    public final RectF d0;
+    public final xo9 e0;
 
-    public ro9(Context context, krd krdVar, k3b k3bVar) {
-        super(context, krdVar);
-        this.c0 = k3bVar;
-        setClipChildren(false);
-        setClipToPadding(false);
+    public ro9(xo9 xo9Var, Context context) {
+        super(context, null);
+        this.e0 = xo9Var;
+        this.b0 = new Paint(1);
+        this.c0 = new Path();
+        this.d0 = new RectF();
     }
 
     @Override
-    public final void A(int i) {
-        k3b k3bVar = this.c0;
-        k3bVar.g("PAGER_TAB_END");
-        k3bVar.s();
-    }
-
-    @Override
-    public final boolean B(MotionEvent motionEvent) {
-        boolean z = this.L;
-        boolean B = super.B(motionEvent);
-        if (z && !this.L && motionEvent != null && motionEvent.getActionMasked() == 2) {
-            View[] viewPages = getViewPages();
-            View view = viewPages[0];
-            View view2 = viewPages[1];
-            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
-                this.e0 = view;
-                this.f0 = view2;
-                k3b k3bVar = this.c0;
-                k3bVar.g("PAGER_DRAG_ABORTED");
-                k3bVar.s();
+    public final void dispatchDraw(Canvas canvas) {
+        xo9 xo9Var = this.e0;
+        Rect rect = xo9Var.x;
+        int q1 = aje.q1(xo9Var.M, xo9Var.getThemedColor(aje.X5));
+        Paint paint = this.b0;
+        paint.setColor(q1);
+        if (xo9Var.I && xo9Var.y != null) {
+            RectF rectF = this.d0;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            rectF.inset(-nm.M(7.0f), -nm.M(7.0f));
+            float V1 = nm.V1(nm.O(22.0f), 0.0f, xo9Var.M);
+            nm.Z1(xo9Var.M, xo9Var.H, rectF, rectF);
+            rect.set(xo9Var.y.getBounds());
+            xo9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            xo9Var.y.s(V1);
+            xo9Var.y.setAlpha((int) ((1.0f - xo9Var.M) * 255.0f));
+            xo9Var.y.draw(canvas);
+            xo9Var.y.setBounds(rect);
+            rectF.inset(nm.M(7.0f), nm.M(7.0f));
+            canvas.drawRoundRect(rectF, V1, V1, paint);
+            if (xo9Var.w != null) {
+                canvas.save();
+                canvas.translate(nm.Y1(xo9Var.M, xo9Var.K[0], xo9Var.L[0]), nm.Y1(xo9Var.M, xo9Var.K[1], xo9Var.L[1]));
+                canvas.saveLayerAlpha(0.0f, 0.0f, xo9Var.w.getWidth(), xo9Var.w.getHeight(), (int) ((1.0f - xo9Var.M) * 255.0f), 31);
+                xo9Var.w.draw(canvas);
+                canvas.restore();
+                canvas.restore();
+                canvas.save();
+                canvas.translate(nm.V1(rectF.right, (xo9Var.C0.getX() + (xo9Var.e0.getX() + (xo9Var.d0.getX() + xo9Var.c0.getX()))) + xo9Var.C0.getWidth(), xo9Var.M) - xo9Var.w.s2.getWidth(), nm.V1(rectF.bottom, (xo9Var.C0.getY() + (xo9Var.e0.getY() + (xo9Var.d0.getY() + xo9Var.c0.getY()))) + xo9Var.C0.getHeight(), xo9Var.M) - xo9Var.w.s2.getHeight());
+                canvas.saveLayerAlpha(-nm.M(6.0f), -nm.M(6.0f), xo9Var.w.s2.getWidth(), xo9Var.w.s2.getHeight(), (int) ((1.0f - xo9Var.M) * 255.0f), 31);
+                xo9Var.w.s2.draw(canvas);
+                canvas.restore();
+                canvas.restore();
             }
-        }
-        return B;
-    }
-
-    @Override
-    public final void F(View view, float f) {
-        if (view.getTranslationX() == f) {
+            canvas.save();
+            super.dispatchDraw(canvas);
+            canvas.restore();
             return;
         }
-        super.F(view, f);
-        invalidate();
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        super.dispatchDraw(canvas);
     }
 
-    public final void L(View view) {
-        this.e0 = null;
-        this.f0 = null;
-        k3b k3bVar = this.c0;
-        k3bVar.f("PAGE_BOUND", view, 0, 0, true);
-        if (k3bVar.S == null) {
-            return;
-        }
-        if (k3bVar.h0) {
-            k3bVar.i("page_bound");
-        }
-        RecyclerView i = k3bVar.S.i(view);
-        k3bVar.b(i);
-        k3bVar.S.n(i);
-        k3bVar.s();
-    }
-
-    public final void M(MotionEvent motionEvent) {
-        String str;
-        if (motionEvent != null && motionEvent.getActionMasked() == 0) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            k3b k3bVar = this.c0;
-            boolean o = k3bVar.o(x, y);
-            this.d0 = o;
-            if (o) {
-                str = "PAGER_DOWN_COMMON";
-            } else {
-                str = "PAGER_DOWN_PAGE";
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        int action = keyEvent.getAction();
+        xo9 xo9Var = this.e0;
+        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
+            if (xo9Var.A0()) {
+                du2.v(null, 2131745564, new u41(xo9Var.b0, xo9Var.getResourceProvider()), 2131623990, 36);
+                return true;
             }
-            k3bVar.g(str);
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int save = canvas.save();
-        float x = view.getX();
-        k3b k3bVar = this.c0;
-        canvas.clipRect(x, -k3bVar.getTopBleed(), view.getX() + view.getWidth(), k3bVar.getBottomBleed() + getHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restoreToCount(save);
-        return drawChild;
-    }
-
-    @Override
-    public final boolean f(MotionEvent motionEvent) {
-        if (!this.d0 && this.c0.c()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth());
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        M(motionEvent);
-        if (!this.d0 && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        String str;
-        k3b k3bVar = this.c0;
-        if (motionEvent == null) {
-            k3bVar.g("PAGER_CANCEL_NULL");
-            this.d0 = false;
-            return B(null);
-        }
-        M(motionEvent);
-        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-            if (motionEvent.getActionMasked() == 1) {
-                str = "PAGER_UP";
-            } else {
-                str = "PAGER_CANCEL";
-            }
-            k3bVar.g(str);
-        }
-        if (this.d0 || !B(motionEvent)) {
-            return false;
+        } else if (!xo9Var.T.m3(keyEvent)) {
+            return super.dispatchKeyEvent(keyEvent);
         }
         return true;
     }
 
     @Override
-    public final void t() {
-        k3b k3bVar = this.c0;
-        k3bVar.g("PAGER_SCROLL_END");
-        k3bVar.s();
-    }
-
-    @Override
-    public final void u() {
-        this.e0 = null;
-        this.f0 = null;
-    }
-
-    @Override
-    public final void v(boolean z) {
-        this.c0.s();
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ro9.dispatchTouchEvent(android.view.MotionEvent):boolean");
     }
 }

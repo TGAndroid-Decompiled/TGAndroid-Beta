@@ -5,29 +5,21 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class ukd extends TLMethod {
-    public String client_id;
-    public long session_id;
+    public c5c peer;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1271436947 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (zqc) TLObject.TLdeserialize("wallet.tonConnectChallenge", tLObject, inputSerializedData, i, z);
+        return hic.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.tonConnectRegisterKey";
+        return "account.getNotifySettings";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(864800540);
-        outputSerializedData.writeInt64(this.session_id);
-        outputSerializedData.writeString(this.client_id);
+        outputSerializedData.writeInt32(313765169);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

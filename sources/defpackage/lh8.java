@@ -1,57 +1,64 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class lh8 implements TextWatcher {
-    public final int a;
-    public final nh8 b;
+import android.view.KeyEvent;
+import android.view.View;
+public final class lh8 implements re, ok, af9, k8 {
+    public final byte a;
+    public final sh8 b;
 
-    public lh8(nh8 nh8Var, int i) {
-        this.b = nh8Var;
-        this.a = i;
+    public lh8(sh8 sh8Var, byte b) {
+        this.a = b;
+        this.b = sh8Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        int length;
-        String code;
-        nh8 nh8Var = this.b;
-        if (!nh8Var.L && (length = editable.length()) >= 1) {
-            int i = this.a;
-            if (length > 1) {
-                String obj = editable.toString();
-                nh8Var.L = true;
-                for (int i2 = 0; i2 < Math.min(nh8Var.S - i, length); i2++) {
-                    if (i2 == 0) {
-                        editable.replace(0, length, obj.substring(i2, i2 + 1));
-                    } else {
-                        nh8Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
-                    }
-                }
-                nh8Var.L = false;
-            }
-            if (i != nh8Var.S - 1) {
-                int i3 = i + 1;
-                EditTextBoldCursor editTextBoldCursor = nh8Var.d[i3];
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                nh8Var.d[i3].requestFocus();
-            }
-            int i4 = nh8Var.S;
-            if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
-                code = nh8Var.getCode();
-                if (code.length() == nh8Var.S) {
-                    nh8Var.h(null);
-                }
-            }
+    public final void C(int i, int i2, boolean z) {
+        byte b = this.a;
+        sh8 sh8Var = this.b;
+        switch (b) {
+            case 1:
+                sh8Var.r0(i, z);
+                return;
+            default:
+                sh8Var.r0(i, z);
+                return;
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final boolean f(int i, View view) {
+        sh8 sh8Var = this.b;
+        if (sh8Var.c0) {
+            sh8Var.n0(view, sh8Var.N.e.get(i));
+            return true;
+        } else if (view instanceof lg8) {
+            og9 og9Var = sh8Var.Z;
+            boolean z = !((lg8) view).d();
+            sh8Var.b0 = z;
+            og9Var.d(i, view, z);
+            return false;
+        } else {
+            return false;
+        }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void n(KeyEvent keyEvent) {
+        sh8 sh8Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (sh8Var = this.b).q0) != null && m8Var.isShowing()) {
+            sh8Var.q0.d(true);
+        }
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        sh8 sh8Var = this.b;
+        rh8 rh8Var = sh8Var.x0;
+        if (rh8Var != null) {
+            rh8Var.b();
+        } else {
+            sh8Var.k0();
+        }
     }
 }

@@ -1,8 +1,24 @@
 package defpackage;
-public final class tj5 {
-    public final pl5 a;
 
-    public tj5(pl5 pl5Var) {
-        this.a = pl5Var;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class tj5 {
+    public ArrayList a;
+    public ArrayList b;
+    public HashMap c;
+    public int d;
+    public int e;
+    public int f;
+    public float g;
+    public short h;
+    public float i;
+
+    public final float a(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
+        }
+        return this.h / f;
     }
 }

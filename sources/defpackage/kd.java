@@ -1,19 +1,23 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Shader;
-public final class kd extends jd {
-    public final gva n;
-
-    public kd() {
-        super("uniform shader shaderPattern;\nuniform shader shaderGradient;\nhalf4 main(float2 p) {\n    return half4(shaderGradient.eval(p).rgb * shaderPattern.eval(p).a, 1.0);\n}\n");
-        this.n = new gva(Shader.TileMode.CLAMP);
-    }
+public final class kd extends fd {
+    public int n;
+    public int r;
+    public boolean s;
 
     @Override
-    public final void j0(Canvas canvas, m2f m2fVar) {
-        d(m2fVar);
-        c("shaderGradient", this.n, m2fVar.a(), m2fVar.c, b(m2fVar));
-        a(canvas, m2fVar);
+    public final void a0(Canvas canvas, xsf xsfVar) {
+        d(xsfVar);
+        int e = xsfVar.e();
+        if (!this.s || this.n != xsfVar.j || this.r != e) {
+            this.s = true;
+            int i = xsfVar.j;
+            this.n = i;
+            this.r = e;
+            this.b.setColorUniform("colorGradient", i);
+            this.b.setColorUniform("colorSoftLight", e);
+        }
+        a(canvas, xsfVar);
     }
 }

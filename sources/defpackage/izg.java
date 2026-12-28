@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class izg {
-    public static xne a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (xne) newInstance;
-        } catch (IllegalAccessException e) {
-            jv9.c("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            jv9.c("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            jv9.c("Cannot create an instance of ", cls, e3);
-            return null;
+public final class izg implements mz7 {
+    public static final izg a = new Object();
+
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

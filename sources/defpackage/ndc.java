@@ -1,25 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class ndc extends x9c {
-    public ArrayList<u6c> peers;
+import org.telegram.tgnet.TLObject;
+public final class ndc extends kdc {
+    public final byte a;
 
-    @Override
-    public final String getName() {
-        return "updatePeerLocated";
+    public ndc(byte b) {
+        this.a = b;
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peers = Vector.deserialize(inputSerializedData, new b1c((byte) 9), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1263546448);
-        Vector.serialize(outputSerializedData, this.peers);
+        switch (this.a) {
+            case 0:
+                this.currency = inputSerializedData.readString(z);
+                this.total_amount = inputSerializedData.readInt64(z);
+                return;
+            default:
+                int readInt32 = inputSerializedData.readInt32(z) & (-17);
+                this.flags = readInt32;
+                this.recurring_init = TLObject.hasFlag(readInt32, 4);
+                this.recurring_used = TLObject.hasFlag(this.flags, 8);
+                this.currency = inputSerializedData.readString(z);
+                this.total_amount = inputSerializedData.readInt64(z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.invoice_slug = inputSerializedData.readString(z);
+                    return;
+                }
+                return;
+        }
     }
 }

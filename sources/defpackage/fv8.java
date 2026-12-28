@@ -1,49 +1,28 @@
 package defpackage;
+public final class fv8 implements Runnable {
+    public final byte a;
+    public final kv8 b;
 
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.EglRenderer;
-import org.webrtc.GlRectDrawer;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class fv8 implements VideoSink {
-    public final EglRenderer a;
-    public SurfaceTexture b;
-    public boolean c;
-
-    public fv8(iv8 iv8Var) {
-        EglRenderer eglRenderer = new EglRenderer("pip-egl");
-        this.a = eglRenderer;
-        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
-        iv8Var.setSurfaceTextureListener(new l46(this, (byte) 1));
-        SurfaceTexture surfaceTexture = iv8Var.getSurfaceTexture();
-        if (surfaceTexture != null && iv8Var.a != null) {
-            int width = iv8Var.getWidth();
-            int height = iv8Var.getHeight();
-            if (!this.c && this.b != surfaceTexture) {
-                this.b = surfaceTexture;
-                if (width > 0 && height > 0) {
-                    eglRenderer.setLayoutAspectRatio(width / height);
-                }
-                eglRenderer.createEglSurface(surfaceTexture);
-            }
-        }
-    }
-
-    public final void a() {
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        this.a.release();
-        this.b = null;
+    public fv8(kv8 kv8Var, byte b) {
+        this.a = b;
+        this.b = kv8Var;
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        if (!this.c) {
-            this.a.onFrame(videoFrame);
+    public final void run() {
+        byte b = this.a;
+        kv8 kv8Var = this.b;
+        switch (b) {
+            case 0:
+                wl2 wl2Var = kv8Var.h;
+                if (wl2Var != null) {
+                    wl2Var.close();
+                    return;
+                }
+                return;
+            default:
+                kv8Var.a();
+                return;
         }
     }
 }

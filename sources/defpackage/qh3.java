@@ -1,103 +1,91 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Map;
-public final class qh3 {
-    public static final tq9 r;
-    public final zvd a;
-    public final xvd b;
-    public final uh0 c;
-    public final long d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final long h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final int l;
-    public final boolean m;
-    public final long n;
-    public final x06 o;
-    public final ConcurrentHashMap p;
-    public long q;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class qh3 implements Runnable {
+    public final byte a;
+    public final xh3 b;
 
-    static {
-        vv4 vv4Var = t06.b;
-        Object[] objArr = {"file", "content", "data", "android.resource", "rawresource", "asset"};
-        u2h.a(6, objArr);
-        r = t06.o(6, objArr);
+    public qh3(xh3 xh3Var, byte b) {
+        this.a = b;
+        this.b = xh3Var;
     }
 
-    public qh3(uh0 uh0Var, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z, Map map) {
-        a(i5, 0, "bufferForPlaybackMs", "0");
-        a(i6, 0, "bufferForPlaybackForLocalPlaybackMs", "0");
-        a(i7, 0, "bufferForPlaybackAfterRebufferMs", "0");
-        a(i8, 0, "bufferForPlaybackAfterRebufferForLocalPlaybackMs", "0");
-        a(i, i5, "minBufferMs", "bufferForPlaybackMs");
-        a(i2, i6, "minBufferForLocalPlaybackMs", "bufferForPlaybackForLocalPlaybackMs");
-        a(i, i7, "minBufferMs", "bufferForPlaybackAfterRebufferMs");
-        a(i2, i8, "minBufferForLocalPlaybackMs", "bufferForPlaybackAfterRebufferForLocalPlaybackMs");
-        a(i3, i, "maxBufferMs", "minBufferMs");
-        a(i4, i2, "maxBufferForLocalPlaybackMs", "minBufferForLocalPlaybackMs");
-        a(0, 0, "backBufferDurationMs", "0");
-        this.a = new zvd();
-        this.b = new xvd();
-        this.c = uh0Var;
-        this.d = ghe.X(i);
-        this.e = ghe.X(i2);
-        this.f = ghe.X(i3);
-        this.g = ghe.X(i4);
-        this.h = ghe.X(i5);
-        this.i = ghe.X(i6);
-        this.j = ghe.X(i7);
-        this.k = ghe.X(i8);
-        this.l = -1;
-        this.m = z;
-        this.n = ghe.X(0L);
-        this.p = new ConcurrentHashMap();
-        this.o = x06.b(map);
-        this.q = -1L;
-    }
-
-    public static void a(int i, int i2, String str, String str2) {
+    @Override
+    public final void run() {
+        Context context;
         boolean z;
-        if (i >= i2) {
-            z = true;
-        } else {
-            z = false;
+        CharSequence charSequence;
+        byte b = this.a;
+        xh3 xh3Var = this.b;
+        boolean z2 = false;
+        switch (b) {
+            case 0:
+                xh3Var.Z0(false);
+                return;
+            default:
+                Context context2 = xh3Var.getContext();
+                wie wieVar = xh3Var.K0;
+                int i = xh3Var.a;
+                long j = xh3Var.k2;
+                ArrayList<Long> arrayList = xh3Var.l2.joined_chat_ids;
+                rh3 rh3Var = new rh3(xh3Var, (byte) 5);
+                Pattern pattern = qk.a;
+                LinearLayout j2 = g59.j(context2, 1);
+                ze[] zeVarArr = new ze[1];
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, context2);
+                String M0 = ki6.M0(2131751882, null);
+                ze zeVar = alertDialog$Builder.a;
+                zeVar.V = M0;
+                zeVar.X = nm.X2(ki6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", fj3.r(i, j)));
+                alertDialog$Builder.j(ki6.M0(2131747396, null), null);
+                alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+                alertDialog$Builder.n(j2);
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Long l = arrayList.get(i2);
+                    i2++;
+                    Long l2 = l;
+                    ze zeVar2 = zeVar;
+                    long longValue = l2.longValue();
+                    tub O0 = gj7.w1(i).O0(l2);
+                    vub P0 = gj7.w1(i).P0(longValue);
+                    if (O0 == null) {
+                        zeVar = zeVar2;
+                    } else {
+                        u91 u91Var = new u91(wieVar, context2, z2);
+                        int i3 = size;
+                        ((TextView) u91Var.c).setText(fj3.l(O0));
+                        TextView textView = (TextView) u91Var.d;
+                        if (P0 != null) {
+                            context = context2;
+                            z = false;
+                            charSequence = ki6.G(P0.participants_count, "Members", new Object[0]);
+                        } else {
+                            context = context2;
+                            z = false;
+                            charSequence = null;
+                        }
+                        textView.setText(charSequence);
+                        ((cg0) u91Var.b).g(O0, new sd0(O0));
+                        u91Var.setBackground(aje.L0(z));
+                        u91Var.setOnClickListener(new uh(zeVarArr, rh3Var, longValue, (byte) 1));
+                        j2.addView(u91Var, nqh.o(-1, -2));
+                        zeVar = zeVar2;
+                        z2 = z;
+                        context2 = context;
+                        size = i3;
+                    }
+                }
+                ze zeVar3 = zeVar;
+                zeVarArr[z2 ? 1 : 0] = zeVar3;
+                zeVar3.show();
+                return;
         }
-        i4h.i(z, "%s cannot be less than %s", str, str2);
-    }
-
-    public final int b(ex8 ex8Var) {
-        int i;
-        ph3 ph3Var = (ph3) this.p.get(ex8Var);
-        ph3Var.getClass();
-        synchronized (ph3Var) {
-            i = ph3Var.d;
-        }
-        this.c.getClass();
-        return i << 16;
-    }
-
-    public final boolean c(defpackage.gn6 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qh3.c(gn6):boolean");
-    }
-
-    public final void d() {
-        boolean isEmpty = this.p.isEmpty();
-        uh0 uh0Var = this.c;
-        int i = 0;
-        if (isEmpty) {
-            synchronized (uh0Var) {
-                uh0Var.C(0);
-            }
-            return;
-        }
-        for (ph3 ph3Var : this.p.values()) {
-            i += ph3Var.c;
-        }
-        uh0Var.C(i);
     }
 }

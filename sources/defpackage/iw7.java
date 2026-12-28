@@ -1,25 +1,34 @@
 package defpackage;
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Set;
-public final class iw7 {
-    public final HashMap a = new HashMap();
-
-    public iw7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            hw7 hw7Var = (hw7) it.next();
-            hw7Var.getClass();
-            if (this.a.containsKey(qy5.class)) {
-                Integer num = (Integer) hashMap.get(qy5.class);
-                g4h.h(num);
-                if (num.intValue() <= 0) {
-                }
-            }
-            this.a.put(qy5.class, hw7Var.a);
-            hashMap.put(qy5.class, 0);
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
+public abstract class iw7 {
+    public static Notification.BubbleMetadata a(jw7 jw7Var) {
+        boolean z;
+        if (jw7Var == null) {
+            return null;
         }
+        PendingIntent pendingIntent = jw7Var.a;
+        IconCompat iconCompat = jw7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, wnh.a(iconCompat, null));
+        Notification.BubbleMetadata.Builder deleteIntent = builder.setDeleteIntent(null);
+        boolean z2 = true;
+        if ((jw7Var.d & 1) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
+        if ((jw7Var.d & 2) == 0) {
+            z2 = false;
+        }
+        autoExpandBubble.setSuppressNotification(z2);
+        int i = jw7Var.c;
+        if (i != 0) {
+            builder.setDesiredHeight(i);
+        }
+        return builder.build();
     }
 }

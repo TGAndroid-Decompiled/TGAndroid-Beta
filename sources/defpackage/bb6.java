@@ -1,145 +1,75 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class bb6 implements Runnable {
-    public final byte a;
-    public final rb6 b;
-    public final db4 c;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class bb6 extends FrameLayout {
+    public final ImageView a;
+    public final hua b;
+    public final fq0 c;
+    public final hua d;
+    public ab6 e;
+    public za6 f;
 
-    public bb6(rb6 rb6Var, db4 db4Var, byte b) {
-        this.a = b;
-        this.b = rb6Var;
-        this.c = db4Var;
+    public bb6(gb6 gb6Var, Context context, wie wieVar) {
+        super(context);
+        int i;
+        float f;
+        float f2;
+        int i2 = gb6.Q2;
+        int i3 = gb6Var.v0;
+        setPadding(i3, 0, i3, 0);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        cke.s(imageView, aje.uk, wieVar, PorterDuff.Mode.SRC_IN);
+        if (ki6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        addView(imageView, nqh.d(24, 24.0f, i | 16, 24.0f, 0.0f, 24.0f, 0.0f));
+        hua huaVar = new hua(context);
+        this.b = huaVar;
+        huaVar.setWidthWrapContent(true);
+        cke.W(huaVar, aje.d5, wieVar);
+        huaVar.setTextSize(14);
+        boolean z = ki6.a0;
+        int i4 = (z ? 5 : 3) | 16;
+        if (z) {
+            f = 30.0f;
+        } else {
+            f = 60.0f;
+        }
+        if (z) {
+            f2 = 60.0f;
+        } else {
+            f2 = 30.0f;
+        }
+        addView(huaVar, nqh.d(-2, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        hua huaVar2 = new hua(context);
+        this.d = huaVar2;
+        huaVar2.setTextColor(-1);
+        huaVar2.setWidthWrapContent(true);
+        huaVar2.setTypeface(nm.o());
+        huaVar2.setTextSize(14);
+        fq0 fq0Var = new fq0(this, context, wieVar);
+        this.c = fq0Var;
+        fq0Var.setWillNotDraw(false);
+        fq0Var.addView(huaVar2, nqh.e(-2, -2, 17));
+        addView(fq0Var, nqh.c(-1.0f, -1));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        final db4 db4Var = this.c;
-        final rb6 rb6Var = this.b;
-        switch (b) {
-            case 0:
-                rb6Var.n0(db4Var);
-                return;
-            case 1:
-                db4Var.m();
-                rb6Var.o0(db4Var, true);
-                return;
-            default:
-                LinearLayout linearLayout = new LinearLayout(rb6Var.getContext());
-                linearLayout.setOrientation(0);
-                TextView textView = new TextView(rb6Var.getContext());
-                int i = ord.y8;
-                ra6 ra6Var = rb6Var.v1;
-                qsd.X(textView, i, ra6Var);
-                textView.setBackground(ord.L0(false));
-                textView.setGravity(16);
-                textView.setPadding(an.M(16.0f), 0, an.M(14.0f), 0);
-                textView.setTextSize(1, 14.0f);
-                textView.setTag(0);
-                textView.setText(qo6.M0(2131747237, null));
-                TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                textView.setEllipsize(truncateAt);
-                textView.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public final void onClick(View view) {
-                        byte b2 = r3;
-                        db4 db4Var2 = db4Var;
-                        rb6 rb6Var2 = rb6Var;
-                        switch (b2) {
-                            case 0:
-                                rb6Var2.n0(db4Var2);
-                                o8 o8Var = rb6Var2.w1;
-                                if (o8Var != null && o8Var.isShowing()) {
-                                    rb6Var2.w1.d(true);
-                                    return;
-                                }
-                                return;
-                            default:
-                                ((fnb) db4Var2).r(true);
-                                o8 o8Var2 = rb6Var2.w1;
-                                if (o8Var2 != null && o8Var2.isShowing()) {
-                                    rb6Var2.w1.d(true);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                linearLayout.addView(textView, tzg.o(-2, 48));
-                if (db4Var instanceof hpd) {
-                    TextView textView2 = new TextView(rb6Var.getContext());
-                    qsd.X(textView2, i, ra6Var);
-                    textView2.setBackground(ord.L0(false));
-                    textView2.setGravity(16);
-                    textView2.setPadding(an.M(16.0f), 0, an.M(16.0f), 0);
-                    textView2.setTextSize(1, 14.0f);
-                    textView2.setEllipsize(truncateAt);
-                    textView2.setTag(1);
-                    textView2.setText(qo6.M0(2131747235, null));
-                    textView2.setOnClickListener(new qa6(rb6Var, (byte) 2));
-                    linearLayout.addView(textView2, tzg.o(-2, 48));
-                }
-                if (db4Var instanceof fnb) {
-                    TextView textView3 = new TextView(rb6Var.getContext());
-                    qsd.X(textView3, i, ra6Var);
-                    textView3.setBackgroundDrawable(ord.L0(false));
-                    textView3.setGravity(16);
-                    textView3.setEllipsize(truncateAt);
-                    textView3.setPadding(an.M(14.0f), 0, an.M(16.0f), 0);
-                    textView3.setTextSize(1, 14.0f);
-                    textView3.setTag(2);
-                    textView3.setText(qo6.M0(2131750608, null));
-                    textView3.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public final void onClick(View view) {
-                            byte b2 = r3;
-                            db4 db4Var2 = db4Var;
-                            rb6 rb6Var2 = rb6Var;
-                            switch (b2) {
-                                case 0:
-                                    rb6Var2.n0(db4Var2);
-                                    o8 o8Var = rb6Var2.w1;
-                                    if (o8Var != null && o8Var.isShowing()) {
-                                        rb6Var2.w1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    ((fnb) db4Var2).r(true);
-                                    o8 o8Var2 = rb6Var2.w1;
-                                    if (o8Var2 != null && o8Var2.isShowing()) {
-                                        rb6Var2.w1.d(true);
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    linearLayout.addView(textView3, tzg.o(-2, 48));
-                }
-                if (!(db4Var instanceof nq8) && !(db4Var instanceof jf1)) {
-                    TextView textView4 = new TextView(rb6Var.getContext());
-                    qsd.X(textView4, i, ra6Var);
-                    textView4.setBackgroundDrawable(ord.L0(false));
-                    textView4.setGravity(16);
-                    textView4.setEllipsize(truncateAt);
-                    textView4.setPadding(an.M(14.0f), 0, an.M(16.0f), 0);
-                    textView4.setTextSize(1, 14.0f);
-                    textView4.setTag(2);
-                    textView4.setText(qo6.M0(2131747236, null));
-                    textView4.setOnClickListener(new qa6(rb6Var, (byte) 3));
-                    linearLayout.addView(textView4, tzg.o(-2, 48));
-                }
-                rb6Var.x1.addView(linearLayout);
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) linearLayout.getLayoutParams();
-                layoutParams.width = -2;
-                layoutParams.height = -2;
-                linearLayout.setLayoutParams(layoutParams);
-                return;
+    public final void onMeasure(int i, int i2) {
+        float f;
+        if (this.f != null) {
+            f = 49.0f;
+        } else {
+            f = 36.0f;
         }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(f), 1073741824));
     }
 }

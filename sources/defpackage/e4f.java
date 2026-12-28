@@ -1,40 +1,32 @@
 package defpackage;
-public final class e4f implements Runnable {
-    public final byte a;
-    public final tv b;
 
-    public e4f(tv tvVar, byte b) {
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
+public final class e4f implements View.OnClickListener {
+    public final byte a;
+    public final UndoView b;
+
+    public e4f(UndoView undoView, byte b) {
         this.a = b;
-        this.b = tvVar;
+        this.b = undoView;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        tv tvVar = this.b;
+        UndoView undoView = this.b;
         switch (b) {
             case 0:
-                boolean z = tvVar.d0;
-                ad adVar = tvVar.f0;
-                if (z) {
-                    adVar.requestFocus();
-                    an.J3(adVar);
+                int i = UndoView.m0;
+                if (undoView.a()) {
+                    undoView.d(1, false);
                     return;
                 }
-                adVar.clearFocus();
-                an.x1(adVar);
                 return;
             default:
-                tvVar.E0 = true;
-                if (tvVar.getParent() != null) {
-                    tvVar.getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                try {
-                    tvVar.performHapticFeedback(0, 1);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
+                int i2 = UndoView.m0;
+                undoView.d(1, false);
+                return;
         }
     }
 }

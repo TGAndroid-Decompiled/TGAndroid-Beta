@@ -1,115 +1,83 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PointF;
+import android.view.View;
 import android.view.ViewGroup;
-public final class sj6 extends db4 {
-    public final hj6 v0;
-    public int w0;
-    public int x0;
-    public boolean y0;
-    public gj6 z0;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class sj6 extends oi0 {
+    public final Context x;
+    public final wie y;
 
-    public sj6(Context context, PointF pointF, int i, gj6 gj6Var, float f, int i2) {
-        super(context, pointF);
-        hj6 hj6Var = new hj6(context, f);
-        this.v0 = hj6Var;
-        hj6Var.setMaxWidth(i2);
-        this.z0 = gj6Var;
-        hj6Var.b(i, gj6Var, false);
-        m();
-        this.x0 = 3;
-        hj6Var.c(3, this.w0);
-        addView(hj6Var, tzg.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    public sj6(wie wieVar, Context context, boolean z, boolean z2) {
+        super(z, z2);
+        this.x = context;
+        this.y = wieVar;
+        new kp4(context, null).setIsSingleCell(true);
     }
 
-    @Override
-    public final cb4 a() {
-        return new rj6(this, getContext());
-    }
-
-    public int getColor() {
-        return this.w0;
-    }
-
-    @Override
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    public int getNextType() {
-        int i = this.x0 + 1;
-        if (i == 4) {
-            return !this.y0 ? 1 : 0;
+    public final TLRPC.TL_messageMediaVenue H(int i) {
+        int i2;
+        ArrayList arrayList = this.f;
+        if (!arrayList.isEmpty() && i - 1 >= 0 && i2 < arrayList.size()) {
+            return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
         }
-        return i;
+        return null;
     }
 
     @Override
-    public mn9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
+    public final int b() {
+        ArrayList arrayList = this.f;
+        if (arrayList.isEmpty()) {
+            if (this.w) {
+                return 3;
+            }
+            return 0;
         }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float M = (an.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float M2 = (an.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float u = de9.u(M, 2.0f, getPositionX(), scaleX);
-        return new mn9(u, de9.u(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + u) - u, M2 * scaleX);
+        return arrayList.size() + 1;
     }
 
     @Override
-    public float getStickyPaddingBottom() {
-        return this.v0.h;
+    public final int d(int i) {
+        if (i == 0 && !this.f.isEmpty()) {
+            return 1;
+        }
+        return 0;
     }
 
     @Override
-    public float getStickyPaddingLeft() {
-        return this.v0.f;
+    public final void t(kg9 kg9Var, int i) {
+        int i2;
+        int i3 = kg9Var.f;
+        View view = kg9Var.a;
+        boolean z = true;
+        if (i3 == 0) {
+            TLRPC.TL_messageMediaVenue H = H(i);
+            uj6 uj6Var = (uj6) view;
+            if (H != null) {
+                i2 = 2;
+            } else {
+                i2 = i;
+            }
+            if (i == b() - 1) {
+                z = false;
+            }
+            uj6Var.a(H, i2, z, false);
+        } else if (i3 == 1) {
+            ((id5) view).setText(ki6.M0(2131748391, null));
+        }
     }
 
     @Override
-    public float getStickyPaddingRight() {
-        return this.v0.f;
-    }
-
-    @Override
-    public float getStickyPaddingTop() {
-        return this.v0.h;
-    }
-
-    public int getType() {
-        return this.x0;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.y0 = true;
-        this.w0 = i;
-    }
-
-    public void setMaxWidth(int i) {
-        this.v0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.x0 = i;
-        this.v0.c(i, this.w0);
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View id5Var;
+        wie wieVar = this.y;
+        Context context = this.x;
+        if (i == 0) {
+            id5Var = new uj6(context, wieVar);
+        } else {
+            id5Var = new id5(context, wieVar);
+        }
+        return new kg9(id5Var);
     }
 }

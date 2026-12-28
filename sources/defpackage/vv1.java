@@ -1,18 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-public final class vv1 extends ir0 {
-    public final zv1 f;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class vv1 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final wn7 b;
 
-    public vv1(zv1 zv1Var, Context context, int i, krd krdVar) {
-        super(i, krdVar, context);
-        this.f = zv1Var;
+    public vv1(wn7 wn7Var, byte b) {
+        this.a = b;
+        this.b = wn7Var;
     }
 
     @Override
-    public final int getSideMenuWidth() {
-        rx1 rx1Var = this.f.U;
-        int i = rx1.Yd;
-        return rx1Var.x7();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wn7 wn7Var = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                wn7Var.u(1.0f);
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                wn7Var.u(1.0f);
+                return;
+        }
     }
 }

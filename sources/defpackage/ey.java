@@ -1,15 +1,13 @@
 package defpackage;
-public final class ey implements gy2 {
-    public final byte a;
-    public final Object b;
 
-    public ey(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void accept(java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ey.accept(java.lang.Object):void");
-    }
+import org.telegram.tgnet.tl.TL_iv;
+public final class ey extends TL_iv.PageBlock {
+    public boolean a;
+    public boolean b;
+    public fy c;
+    public TL_iv.PageBlock d;
+    public TL_iv.RichText e;
+    public String f;
+    public kx i;
+    public int j = Integer.MAX_VALUE;
 }

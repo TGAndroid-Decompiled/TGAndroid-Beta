@@ -1,25 +1,26 @@
 package defpackage;
-public final class fub implements Runnable {
-    public final byte a;
-    public final lvb b;
 
-    public fub(lvb lvbVar, byte b) {
-        this.a = b;
-        this.b = lvbVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class fub extends esb {
+    public int new_value;
+    public int prev_value;
+
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionToggleSlowMode";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        lvb lvbVar = this.b;
-        switch (b) {
-            case 0:
-                lvbVar.j0(false);
-                lvbVar.i2 = null;
-                return;
-            default:
-                lvbVar.T();
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = inputSerializedData.readInt32(z);
+        this.new_value = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1401984889);
+        outputSerializedData.writeInt32(this.prev_value);
+        outputSerializedData.writeInt32(this.new_value);
     }
 }

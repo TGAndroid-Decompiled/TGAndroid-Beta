@@ -1,122 +1,72 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-public final class x59 {
-    public byte a;
-    public final p71 b;
-    public final go e;
-    public Drawable i;
-    public Drawable j;
-    public qj9 k;
-    public eod l;
-    public wn6 r;
-    public boolean s;
-    public boolean t;
-    public int u;
-    public long w;
-    public short x;
-    public final a69 y;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public final Rect h = new Rect();
-    public float m = 1.0f;
-    public boolean n = false;
-    public boolean o = false;
-    public boolean p = false;
-    public final float q = 1.0f;
-    public short v = 0;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+public final class x59 implements uv7 {
+    public static final x59 c;
+    public static final List d;
+    public boolean a;
+    public qy8 b;
 
-    public x59(a69 a69Var, y59 y59Var) {
-        this.y = a69Var;
-        this.b = new p71(a69Var);
-        this.e = new go(a69Var, 0L, 250L, d93.f);
-        d(0, y59Var.b, y59Var.c);
-        c(qo6.M0(y59Var.a, null));
+    static {
+        ?? obj = new Object();
+        obj.b = new qy8(obj, (byte) 12);
+        c = obj;
+        d = Arrays.asList(5, 10, 15, 30, 60);
     }
 
     public final void a() {
-        float f = this.e.f(false, 1.0f);
-        if (f != 1.0f) {
-            RectF rectF = this.g;
-            float f2 = rectF.left;
-            RectF rectF2 = this.f;
-            float V1 = an.V1(f2, rectF2.left, f);
-            RectF rectF3 = this.d;
-            rectF3.left = V1;
-            rectF3.right = an.V1(rectF.right, rectF2.right, f);
-            return;
-        }
-        this.n = false;
-        if (this.o) {
-            this.p = true;
-        }
-    }
-
-    public final float b() {
-        boolean z = this.o;
-        go goVar = this.e;
-        if (z) {
-            return 1.0f - goVar.f(false, 1.0f);
-        }
-        if (!this.n) {
-            return 1.0f;
-        }
-        return goVar.f(false, 1.0f);
-    }
-
-    public final void c(String str) {
-        eod eodVar = new eod(str, 11.0f, an.o());
-        eodVar.l(3);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        eodVar.a();
-        this.l = eodVar;
-    }
-
-    public final void d(int i, int i2, int i3) {
-        Drawable drawable;
-        Drawable drawable2 = null;
-        a69 a69Var = this.y;
-        if (i != 0) {
-            qj9 qj9Var = new qj9(i, an.M(56.0f), an.M(56.0f), false, null);
-            qj9Var.N(a69Var);
-            qj9Var.start();
-            this.k = qj9Var;
-        } else {
-            this.k = null;
-        }
-        if (i2 != 0) {
-            drawable = a69Var.getResources().getDrawable(i2).mutate();
-        } else {
-            drawable = null;
-        }
-        this.i = drawable;
-        if (i3 != 0) {
-            drawable2 = a69Var.getResources().getDrawable(i3).mutate();
-        }
-        this.j = drawable2;
-        qj9 qj9Var2 = this.k;
-        Rect rect = this.h;
-        if (qj9Var2 != null) {
-            qj9Var2.setBounds(rect);
-        }
-        Drawable drawable3 = this.i;
-        if (drawable3 != null) {
-            drawable3.setBounds(rect);
-        }
-        Drawable drawable4 = this.j;
-        if (drawable4 != null) {
-            drawable4.setBounds(rect);
+        this.a = false;
+        if (fna.W0) {
+            ArrayList arrayList = new ArrayList(fna.v1);
+            Collections.sort(arrayList, new yk7((byte) 18));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ena enaVar = (ena) obj;
+                if (enaVar != fna.x1 && !enaVar.c && enaVar.d) {
+                    SharedPreferences.Editor edit = gj7.g1().edit();
+                    edit.putBoolean("proxy_enabled", true);
+                    enaVar.a.i(edit);
+                    edit.apply();
+                    fna.x1 = enaVar;
+                    yv7.e().k(yv7.J4, new Object[0]);
+                    yv7.e().k(yv7.L4, new Object[0]);
+                    ConnectionsManager.setProxySettings(true, fna.x1.a);
+                    return;
+                }
+            }
         }
     }
 
-    public x59(a69 a69Var) {
-        this.y = a69Var;
-        this.b = new p71(a69Var);
-        this.e = new go(a69Var, 0L, 250L, d93.f);
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        qy8 qy8Var = this.b;
+        if (i == yv7.K4) {
+            boolean z = fna.a;
+            if (gj7.g1().getBoolean("proxy_enabled", false) && fna.x1 != null && fna.W0 && fna.v1.size() > 1 && this.a) {
+                a();
+            }
+        } else if (i == yv7.J4) {
+            nm.r(qy8Var);
+        } else if (i == yv7.V1 && i2 == b6f.w0) {
+            boolean z2 = fna.a;
+            if (((gj7.g1().getBoolean("proxy_enabled", false) && fna.x1 != null) || fna.W0) && fna.v1.size() > 1) {
+                if (ConnectionsManager.getInstance(i2).getConnectionState() == 4) {
+                    if (!this.a) {
+                        nm.i3(qy8Var, ((Integer) d.get(fna.X0)).intValue() * 1000);
+                        return;
+                    }
+                    return;
+                }
+                nm.r(qy8Var);
+            }
+        }
     }
 }

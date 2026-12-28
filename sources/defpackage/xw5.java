@@ -1,23 +1,46 @@
 package defpackage;
-public final class xw5 {
-    public final nrd a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public boolean e;
-    public fi h;
-    public jx1 i;
-    public jx1 j;
-    public mx1 k;
-    public px1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
 
-    public xw5(nrd nrdVar, int i, boolean z, boolean z2) {
-        this.a = nrdVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
+import android.content.ClipDescription;
+import android.net.Uri;
+import android.view.inputmethod.InputContentInfo;
+public final class xw5 implements yw5 {
+    public final InputContentInfo a;
+
+    public xw5(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = new InputContentInfo(uri, clipDescription, uri2);
+    }
+
+    @Override
+    public final Uri a() {
+        return this.a.getContentUri();
+    }
+
+    @Override
+    public final void b() {
+        this.a.requestPermission();
+    }
+
+    @Override
+    public final Uri c() {
+        return this.a.getLinkUri();
+    }
+
+    @Override
+    public final Object d() {
+        return this.a;
+    }
+
+    @Override
+    public final void e() {
+        this.a.releasePermission();
+    }
+
+    @Override
+    public final ClipDescription getDescription() {
+        return this.a.getDescription();
+    }
+
+    public xw5(Object obj) {
+        this.a = (InputContentInfo) obj;
     }
 }

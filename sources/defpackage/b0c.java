@@ -1,23 +1,27 @@
 package defpackage;
-public abstract class b0c extends q13 implements u15 {
-    private final int arity;
 
-    public b0c(int i, p13 p13Var) {
-        super(p13Var);
-        this.arity = i;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class b0c extends TLObject {
+    public int expires;
+    public String url;
+
+    @Override
+    public final String getName() {
+        return "exportedContactToken";
     }
 
     @Override
-    public int getArity() {
-        return this.arity;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.expires = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public String toString() {
-        if (getCompletion() == null) {
-            cq9.a.getClass();
-            return dq9.a(this);
-        }
-        return super.toString();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1103040667);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

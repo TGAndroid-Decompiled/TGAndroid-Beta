@@ -1,19 +1,29 @@
 package defpackage;
-public enum we0 {
-    d(2131232281, "OPEN_PROFILE", "OpenProfile"),
-    e(2131232103, "OPEN_CHANNEL", "OpenChannel2"),
-    f(2131232128, "OPEN_GROUP", "OpenGroup2"),
-    h(2131232128, "SEND_MESSAGE", "SendMessage"),
-    n(2131232237, "MENTION", "Mention"),
-    r(2131232369, "SEARCH_MESSAGES", "AvatarPreviewSearchMessages");
-    
-    public final String a;
-    public final int b;
-    public final int c;
+public final class we0 implements hc1 {
+    public final ve0[] a;
 
-    we0(int i, String str, String str2) {
-        this.a = str2;
-        this.b = r2;
-        this.c = i;
+    public we0(ve0[] ve0VarArr) {
+        this.a = ve0VarArr;
+    }
+
+    @Override
+    public final void a(Throwable th) {
+        b();
+    }
+
+    public final void b() {
+        for (ve0 ve0Var : this.a) {
+            ts3 ts3Var = ve0Var.f;
+            if (ts3Var != null) {
+                ts3Var.dispose();
+            } else {
+                uy5.f("handle");
+                throw null;
+            }
+        }
+    }
+
+    public final String toString() {
+        return "DisposeHandlersOnCancel[" + this.a + ']';
     }
 }

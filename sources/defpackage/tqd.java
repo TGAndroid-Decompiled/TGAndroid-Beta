@@ -1,30 +1,38 @@
 package defpackage;
-public final class tqd implements Runnable {
-    public final byte a;
-    public final vqd b;
-    public final uqd c;
 
-    public tqd(vqd vqdVar, uqd uqdVar, byte b) {
-        this.a = b;
-        this.b = vqdVar;
-        this.c = uqdVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class tqd extends TLMethod {
+    public h2c channel;
+    private int flags;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return uad.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        uqd uqdVar = this.c;
-        vqd vqdVar = this.b;
-        switch (b) {
-            case 0:
-                vqdVar.a(uqdVar);
-                return;
-            case 1:
-                vqdVar.a(uqdVar);
-                return;
-            default:
-                vqdVar.a(uqdVar);
-                return;
+    public final String getName() {
+        return "channels.getChannelRecommendations";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(631707458);
+        int i = this.flags;
+        if (this.channel != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.channel.serializeToStream(outputSerializedData);
         }
     }
 }

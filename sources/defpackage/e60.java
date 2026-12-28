@@ -1,43 +1,47 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class e60 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final long c;
-    public final Object d;
-    public final Object e;
+import android.media.AudioTrack;
+public final class e60 {
+    public final d60 a;
+    public final int b;
+    public final pp6 c;
+    public byte d;
+    public long e;
+    public int f;
+    public long g;
+    public long h;
+    public long i;
 
-    public e60(Object obj, long j, long j2, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
-        this.e = obj2;
+    public e60(AudioTrack audioTrack, pp6 pp6Var) {
+        this.a = new d60(audioTrack);
+        this.b = audioTrack.getSampleRate();
+        this.c = pp6Var;
+        a(0);
     }
 
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e60.a():void");
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e60.run():void");
-    }
-
-    public e60(Object obj, long j, TLObject tLObject, long j2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.e = tLObject;
-        this.c = j2;
-    }
-
-    public e60(Object obj, Object obj2, long j, long j2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = j;
-        this.c = j2;
+    public final void a(int i) {
+        this.d = i;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2 && i != 3) {
+                    if (i == 4) {
+                        this.f = 500000;
+                        return;
+                    } else {
+                        vce.a();
+                        return;
+                    }
+                }
+                this.f = 10000000;
+                return;
+            }
+            this.f = 10000;
+            return;
+        }
+        this.g = 0L;
+        this.h = -1L;
+        this.i = -9223372036854775807L;
+        this.e = System.nanoTime() / 1000;
+        this.f = 10000;
     }
 }

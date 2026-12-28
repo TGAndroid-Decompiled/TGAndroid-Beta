@@ -1,28 +1,17 @@
 package defpackage;
+public final class b9h implements mz7 {
+    public static final b9h a = new Object();
 
-import java.util.concurrent.Callable;
-public final class b9h implements Callable {
-    public final byte a;
-    public final x1b b;
-
-    public b9h(x1b x1bVar, byte b) {
-        this.a = b;
-        this.b = x1bVar;
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
     }
 
     @Override
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return this.b.a();
-            case 1:
-                return this.b.a();
-            case 2:
-                return this.b.a();
-            case 3:
-                return this.b.a();
-            default:
-                return this.b.a();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

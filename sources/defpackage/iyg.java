@@ -1,3 +1,17 @@
 package defpackage;
-public final class iyg extends ebf implements c8h {
+public final class iyg implements mz7 {
+    public static final iyg a = new Object();
+
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

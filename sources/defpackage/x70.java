@@ -1,42 +1,14 @@
 package defpackage;
-
-import android.accounts.AbstractAccountAuthenticator;
-import android.accounts.Account;
-import android.accounts.AccountAuthenticatorResponse;
-import android.os.Bundle;
-public final class x70 extends AbstractAccountAuthenticator {
-    @Override
-    public final Bundle addAccount(AccountAuthenticatorResponse accountAuthenticatorResponse, String str, String str2, String[] strArr, Bundle bundle) {
-        return null;
-    }
+public final class x70 implements mz7 {
+    public static final x70 a = new Object();
+    public static final kf4 b = kf4.c("filename");
+    public static final kf4 c = kf4.c("contents");
 
     @Override
-    public final Bundle confirmCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, Bundle bundle) {
-        return null;
-    }
-
-    @Override
-    public final Bundle editProperties(AccountAuthenticatorResponse accountAuthenticatorResponse, String str) {
-        return null;
-    }
-
-    @Override
-    public final Bundle getAuthToken(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
-    }
-
-    @Override
-    public final String getAuthTokenLabel(String str) {
-        return null;
-    }
-
-    @Override
-    public final Bundle hasFeatures(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String[] strArr) {
-        return null;
-    }
-
-    @Override
-    public final Bundle updateCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
+    public final void a(Object obj, Object obj2) {
+        z03 z03Var = (z03) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, ((la0) z03Var).a);
+        nz7Var.a(c, ((la0) z03Var).b);
     }
 }

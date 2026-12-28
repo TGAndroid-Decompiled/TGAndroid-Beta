@@ -1,17 +1,15 @@
 package defpackage;
-public final class ixf implements t68 {
-    public static final ixf a = new Object();
+public final class ixf implements Comparable {
+    public final int a;
+    public final exf b;
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)));
+    public ixf(int i, exf exfVar) {
+        this.a = i;
+        this.b = exfVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.a, ((ixf) obj).a);
     }
 }

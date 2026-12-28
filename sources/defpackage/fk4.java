@@ -1,91 +1,108 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class fk4 {
-    public final Object a;
-    public final TLRPC.Document b;
-    public final String c;
-    public final byte d;
-    public final hk4 e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+public class fk4 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public int f;
+    public final int h;
+    public boolean n;
+    public int r;
+    public wie s;
+    public String w;
 
-    public fk4(hk4 hk4Var, Object obj, TLRPC.Document document, String str, int i) {
-        this.e = hk4Var;
-        this.a = obj;
-        this.b = document;
-        this.c = str;
-        this.d = i;
-    }
-
-    public final void a(defpackage.rj4 r14, long r15, long r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fk4.a(rj4, long, long):void");
-    }
-
-    public final void b(rj4 rj4Var, int i) {
-        int i2;
-        Object obj = this.a;
-        hk4 hk4Var = this.e;
-        ConcurrentHashMap concurrentHashMap = hk4Var.x;
-        String str = this.c;
-        concurrentHashMap.remove(str);
-        hk4.N.c(new p33(hk4Var, rj4Var.f1, rj4Var, (byte) 27), 0L);
-        xy5 xy5Var = hk4Var.I;
-        if (xy5Var != null) {
-            xy5Var.b.u.remove(str);
-            i2 = i;
-            an.h3(new us1(xy5Var, str, i2, xy5Var.a, (byte) 6));
+    public fk4(int i) {
+        float f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        this.h = i;
+        textPaint.setTypeface(nm.o());
+        paint.setStyle(Paint.Style.FILL);
+        if (i < 0) {
+            f = 12.0f;
         } else {
-            i2 = i;
+            f = i;
         }
-        if (this.b != null && (obj instanceof vh7) && i2 == 0) {
-            cx3 downloadController = hk4Var.getDownloadController();
-            vh7 vh7Var = (vh7) obj;
-            downloadController.getClass();
-            an.h3(new ps7(downloadController, vh7Var, i2, (byte) 22));
-            downloadController.getMessagesStorage().a.b(new xw3(downloadController, vh7Var, (byte) 0));
-        } else if (i2 == -1) {
-            LaunchActivity.E(2);
+        textPaint.setTextSize(nm.M(f));
+    }
+
+    public final void a() {
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(this.w, this.a, nm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineWidth(0);
+            this.e = this.c.getHeight();
         }
     }
 
-    public final void c(rj4 rj4Var, File file) {
-        Object obj = this.a;
-        hk4 hk4Var = this.e;
-        if (!rj4Var.z && rj4Var.A) {
-            hk4.N.c(new p33(hk4Var, rj4Var.f1, rj4Var, (byte) 27), 0L);
-            return;
+    @Override
+    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        a();
+        if (this.n) {
+            this.f = aje.u0(this.r, this.s);
         }
-        tk4 G = hk4.G(obj);
-        if (G != null) {
-            uk4 uk4Var = hk4Var.getFileLoader().d;
-            uk4Var.getClass();
-            if (file != null) {
-                uk4Var.i(new p33(uk4Var, file, G, (byte) 28));
-            }
+        int i7 = this.f;
+        if (i7 == 0) {
+            i7 = paint.getColor();
         }
-        if (obj instanceof vh7) {
-            vh7 vh7Var = (vh7) obj;
-            if (this.b != null && vh7Var.P) {
-                cx3 downloadController = hk4Var.getDownloadController();
-                downloadController.getClass();
-                if (vh7Var.I0() != null) {
-                    an.h3(new zw3(downloadController, vh7Var.I0(), vh7Var, (byte) 1));
-                }
-            }
+        Paint paint2 = this.b;
+        paint2.setColor(i7);
+        if (nm.B(i7) > 0.721f) {
+            i6 = -16777216;
+        } else {
+            i6 = -1;
         }
-        if (!rj4Var.z) {
-            hk4Var.x.remove(this.c);
-            xy5 xy5Var = hk4Var.I;
-            if (xy5Var != null) {
-                String str = this.c;
-                Object obj2 = this.a;
-                byte b = this.d;
-                xy5Var.b.u.remove(str);
-                an.h3(new j82(xy5Var, file, str, xy5Var.a, obj2, b));
-            }
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i6);
+        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
+        float M = f + nm.M(2.0f);
+        float M2 = (i4 - this.e) + nm.M(1.0f);
+        RectF rectF = nm.P;
+        rectF.set(M, M2, this.d + M, this.e + M2);
+        float M3 = nm.M(4.4f);
+        float M4 = nm.M(-4.0f);
+        if (this.h == 8) {
+            f2 = -3.66f;
+        } else {
+            f2 = -2.33f;
         }
-        hk4.N.c(new p33(hk4Var, rj4Var.f1, rj4Var, (byte) 27), 0L);
+        rectF.inset(M4, nm.M(f2));
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        canvas.save();
+        canvas.translate(M, M2);
+        this.c.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        a();
+        return (int) (nm.M(10.0f) + this.d);
+    }
+
+    public fk4() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        textPaint.setTypeface(nm.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(nm.M(10.0f));
     }
 }

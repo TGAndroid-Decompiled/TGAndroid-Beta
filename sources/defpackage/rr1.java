@@ -1,103 +1,188 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
+import android.app.Activity;
+import android.os.Bundle;
 import android.view.View;
-import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-public final class rr1 implements zs4, wu8, s78, ve, ud2 {
-    public final byte a;
-    public final rx1 b;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class rr1 implements ze9 {
+    public final yv1 a;
 
-    public rr1(rx1 rx1Var, byte b) {
-        this.a = b;
-        this.b = rx1Var;
+    public rr1(yv1 yv1Var) {
+        this.a = yv1Var;
     }
 
     @Override
-    public final w9f D1(View view, w9f w9fVar) {
-        rx1 rx1Var = this.b;
-        w9f a7 = rx1Var.a7(w9fVar);
-        t26 J0 = an.J0(a7, false);
-        int i = J0.a;
-        int i2 = J0.c;
-        if (rx1Var.Vb != i || rx1Var.Wb != i2) {
-            rx1Var.Vb = i;
-            rx1Var.Wb = i2;
-            rx1Var.q1.requestLayout();
-        }
-        rx1Var.w.j(a7);
-        me meVar = rx1Var.d4;
-        if (meVar != null) {
-            meVar.setPadding(i, 0, i2, 0);
-        }
-        rx1Var.G5();
-        rx1Var.K5();
-        rx1Var.X7();
-        boolean p = a7.a.p(8);
-        if (rx1Var.Ub != p) {
-            rx1Var.Ub = p;
-            rx1Var.q1.K();
-        }
-        zt1 zt1Var = rx1Var.J1;
-        if (zt1Var != null) {
-            sne.b(zt1Var, a7);
-        }
-        return w9f.b;
-    }
-
-    @Override
-    public final void a(TLRPC.Document document) {
-        byte b = this.a;
-        rx1 rx1Var = this.b;
-        switch (b) {
-            case 4:
-                rx1Var.C8(document);
-                return;
-            default:
-                rx1Var.D8(document);
-                return;
-        }
-    }
-
-    @Override
-    public final void b(float[] fArr) {
-        rx1 rx1Var = this.b;
-        fArr[1] = rx1Var.E0.getBottom() - rx1Var.kb;
-        fArr[0] = (rx1Var.E0.getTop() + rx1Var.Y9) - an.M(4.0f);
-    }
-
-    @Override
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        rx1 rx1Var = this.b;
-        switch (b) {
-            case 3:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    rx1Var.getParentActivity().startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
+    public final void e(float f, float f2, int i, View view) {
+        boolean z;
+        a aVar;
+        od2 od2Var;
+        xa7 messageObject;
+        xa7 messageObject2;
+        int i2;
+        wie wieVar;
+        yv1 yv1Var = this.a;
+        z = ((e) yv1Var).inPreviewMode;
+        if (!z) {
+            yv1Var.W4 = true;
+            boolean z2 = view instanceof om1;
+            if (z2 && (messageObject2 = ((om1) view).getMessageObject()) != null) {
+                ibc ibcVar = messageObject2.k.action;
+                if (ibcVar instanceof bfc) {
+                    bfc bfcVar = (bfc) ibcVar;
+                    if (bfcVar.expires > yv1Var.getConnectionsManager().getCurrentTime() && !messageObject2.a4() && xa7.E0(messageObject2.k) == 777000) {
+                        Activity parentActivity = yv1Var.getParentActivity();
+                        i2 = ((e) yv1Var).currentAccount;
+                        long j = bfcVar.session_id;
+                        int j1 = messageObject2.j1();
+                        wieVar = ((e) yv1Var).resourceProvider;
+                        sc5.q(parentActivity, i2, j, j1, wieVar, null);
+                        return;
+                    }
                     return;
                 }
-            default:
-                rx1Var.presentFragment(new ybe(6, null));
+            }
+            boolean z3 = false;
+            if (z2) {
+                om1 om1Var = (om1) view;
+                if (om1Var.getMessageObject().l0) {
+                    if (!yv1Var.yb) {
+                        Bundle bundle = new Bundle();
+                        int i3 = om1Var.getMessageObject().k.date;
+                        bundle.putLong("dialog_id", yv1Var.q6);
+                        bundle.putLong("topic_id", yv1Var.b());
+                        bundle.putInt("type", 0);
+                        da1 da1Var = new da1(0, i3, bundle);
+                        da1Var.R = yv1Var;
+                        yv1Var.presentFragment(da1Var);
+                        return;
+                    }
+                    return;
+                } else if (om1Var.getMessageObject() != null && (om1Var.getMessageObject().k.action instanceof jbc)) {
+                    yv1Var.getNotificationCenter().k(yv7.t3, Long.valueOf(yv1Var.q6));
+                    return;
+                }
+            }
+            if (z2) {
+                om1 om1Var2 = (om1) view;
+                if (om1Var2.getMessageObject() != null && (om1Var2.getMessageObject().k.action instanceof TLRPC.TL_messageActionSetSameChatWallPaper)) {
+                    nm.i3(new xe(this, om1Var2.getMessageObject().S1(), (byte) 17), 16L);
+                    return;
+                }
+            }
+            aVar = ((e) yv1Var).actionBar;
+            if (!aVar.D() && !yv1Var.m8()) {
+                if ((view instanceof od2) && (messageObject = (od2Var = (od2) view).getMessageObject()) != null && messageObject.D == 27) {
+                    messageObject.n6();
+                    messageObject.M1 = true;
+                    od2Var.N1();
+                    view.requestLayout();
+                    if (i >= 0) {
+                        yv1Var.H0.g(i);
+                        return;
+                    }
+                    return;
+                }
+                yv1Var.f6(view, true, false, f, f2, true, false, false);
                 return;
+            }
+            if (view instanceof od2) {
+                qu1 qu1Var = yv1Var.D9;
+                od2 od2Var2 = (od2) view;
+                if (qu1Var.y(od2Var2.getMessageObject())) {
+                    return;
+                }
+                z3 = !od2Var2.O2(f);
+            }
+            yv1Var.cb(view, f, f2, z3);
         }
     }
 
     @Override
-    public final boolean run() {
-        rx1 rx1Var = this.b;
-        if (rx1Var.h == null && !rx1Var.i8()) {
-            long a = rx1Var.a();
-            if (a != 777000 && a != 489000) {
-                return false;
+    public final void r(View view, float f, float f2) {
+        xa7 messageObject;
+        vub vubVar;
+        vub vubVar2;
+        yv1 yv1Var = this.a;
+        if (yv1Var.getParentActivity() != null && !yv1Var.C() && !yv1Var.f8() && !yv1Var.isInPreviewMode() && !yv1Var.l8()) {
+            if (view instanceof od2) {
+                messageObject = ((od2) view).getPrimaryMessageObject();
+            } else if (view instanceof om1) {
+                messageObject = ((om1) view).getMessageObject();
+                if (messageObject.l0) {
+                    return;
+                }
+            } else {
+                return;
             }
-            return true;
+            xa7 xa7Var = messageObject;
+            if (!(xa7Var.k instanceof TLRPC.TL_message_secret) && xa7Var.z() && !xa7Var.t3() && xa7Var.D != 27) {
+                tub tubVar = yv1Var.e;
+                if (tubVar == null || pe2.V(tubVar) || pe2.w(26, yv1Var.e)) {
+                    boolean z = false;
+                    ed9.b(false);
+                    String T = yv1Var.getMediaDataController().T();
+                    if (T.startsWith("animated_")) {
+                        if (yv1Var.q6 >= 0) {
+                            z = true;
+                        }
+                        if (!z && (vubVar2 = yv1Var.y8) != null) {
+                            z = pe2.w0(vubVar2, T);
+                        }
+                        if (z) {
+                            yv1Var.Hb(view, xa7Var, null, null, f, f2, id9.c(T), true, false, false, false);
+                            return;
+                        }
+                        return;
+                    }
+                    dqb dqbVar = (dqb) yv1Var.getMediaDataController().r.get(T);
+                    if (dqbVar != null && !xa7Var.D4()) {
+                        if (yv1Var.q6 >= 0) {
+                            z = true;
+                        }
+                        if (!z && (vubVar = yv1Var.y8) != null) {
+                            z = pe2.w0(vubVar, dqbVar.reaction);
+                        }
+                        if (z) {
+                            yv1Var.Hb(view, xa7Var, null, null, f, f2, id9.b(dqbVar), true, false, false, false);
+                        }
+                    }
+                }
+            }
         }
-        return true;
+    }
+
+    @Override
+    public final boolean z(View view) {
+        boolean z;
+        xa7 b;
+        a aVar;
+        vub vubVar;
+        yv1 yv1Var = this.a;
+        if (!yv1Var.l8() && (!(view instanceof od2) || !((od2) view).d3())) {
+            String T = yv1Var.getMediaDataController().T();
+            dqb dqbVar = (dqb) yv1Var.getMediaDataController().r.get(T);
+            if (dqbVar != null || (T != null && T.startsWith("animated_"))) {
+                if (yv1Var.q6 >= 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (!z && (vubVar = yv1Var.y8) != null) {
+                    if (dqbVar != null) {
+                        T = dqbVar.reaction;
+                    }
+                    z = pe2.w0(vubVar, T);
+                }
+                if (z && (b = hwg.b(view)) != null && !b.l0 && !b.A4() && b.z() && !b.l3()) {
+                    aVar = ((e) yv1Var).actionBar;
+                    if (!aVar.D() && !yv1Var.C() && !yv1Var.f8() && !b.D4()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

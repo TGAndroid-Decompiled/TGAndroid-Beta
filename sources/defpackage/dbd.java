@@ -3,40 +3,32 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class dbd extends TLMethod {
-    public boolean add_to_recent;
-    public boolean big;
-    public int flags;
-    public int msg_id;
-    public TLRPC.InputPeer peer;
-    public ArrayList<TLRPC.Reaction> reaction;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class dbd extends TLObject {
+    public ArrayList<zxb> filters;
+    private int flags;
+    public boolean tags_enabled;
 
     @Override
     public final String getName() {
-        return "messages.sendReaction";
+        return "messages.dialogFilters";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.tags_enabled = TLObject.hasFlag(readInt32, 1);
+        this.filters = Vector.deserialize(inputSerializedData, new y6d((byte) 23), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-754091820);
-        int flag = TLObject.setFlag(this.flags, 2, this.big);
+        outputSerializedData.writeInt32(718878489);
+        int flag = TLObject.setFlag(this.flags, 1, this.tags_enabled);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.add_to_recent);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serialize(outputSerializedData, this.reaction);
-        }
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.filters);
     }
 }

@@ -1,6 +1,7 @@
 package defpackage;
-public interface lle {
-    boolean d();
-
-    void m(boolean z, float[] fArr);
+public final class lle extends xa7 {
+    @Override
+    public final boolean z5() {
+        return false;
+    }
 }

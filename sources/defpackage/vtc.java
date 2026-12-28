@@ -2,33 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class vtc extends TLMethod {
-    private int flags;
-    public boolean high;
-    public boolean low;
-    public TLRPC.TL_autoDownloadSettings settings;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class vtc extends zsc {
+    public long chat_id;
 
     @Override
     public final String getName() {
-        return "account.saveAutoDownloadSettings";
+        return "updateChat";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1995661875);
-        int flag = TLObject.setFlag(this.flags, 1, this.low);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.high);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-124097970);
+        outputSerializedData.writeInt64(this.chat_id);
     }
 }

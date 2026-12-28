@@ -1,3 +1,4 @@
 package defpackage;
-public enum iaf extends jaf {
+public interface iaf {
+    void invalidate();
 }

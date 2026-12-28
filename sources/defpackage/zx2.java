@@ -1,73 +1,74 @@
 package defpackage;
-public class zx2 implements aha {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final long f;
-    public final boolean g;
-    public final boolean h;
 
-    public zx2(long j, long j2, int i, int i2, boolean z, boolean z2) {
-        this.a = j;
-        this.b = j2;
-        this.c = i2 == -1 ? 1 : i2;
-        this.e = i;
-        this.g = z;
-        this.h = z2;
-        if (j == -1) {
-            this.d = -1L;
-            this.f = -9223372036854775807L;
-            return;
-        }
-        long j3 = j - j2;
-        this.d = j3;
-        this.f = ((Math.max(0L, j3) << 3) * 1000000) / i;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+public final class zx2 implements c08, uc9 {
+    public final my2 a;
+
+    public zx2(my2 my2Var) {
+        this.a = my2Var;
     }
 
     @Override
-    public final boolean c() {
-        if (this.d == -1 && !this.g) {
-            return false;
+    public final void B(View view, id9 id9Var, boolean z, boolean z2) {
+        if (id9Var != null) {
+            my2 my2Var = this.a;
+            b73 reactionsWindow = my2Var.P.getReactionsWindow();
+            boolean contains = my2Var.o.contains(id9Var.f);
+            ArrayList arrayList = my2Var.o;
+            if (contains) {
+                if (arrayList.size() > 1) {
+                    my2Var.o.remove(id9Var.f);
+                } else {
+                    return;
+                }
+            } else {
+                arrayList.add(id9Var.f);
+                if (my2Var.o.size() > 7) {
+                    my2Var.o.remove(0);
+                }
+            }
+            my2Var.P.setSelectedEmojis(my2Var.o);
+            if (reactionsWindow != null) {
+                x63 x63Var = reactionsWindow.m;
+                my2Var.P.m(null, null, false);
+                if (x63Var != null) {
+                    x63Var.setSelectedReactions(my2Var.o);
+                    x63Var.setRecentReactions(my2Var.P.c0);
+                }
+                reactionsWindow.d();
+            }
         }
+    }
+
+    @Override
+    public final boolean J() {
         return true;
     }
 
     @Override
-    public final boolean d() {
-        return this.h;
+    public final boolean L() {
+        return false;
     }
 
     @Override
-    public zga e(long j) {
-        long j2 = this.d;
-        int i = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
-        long j3 = this.b;
-        if (i == 0 && !this.g) {
-            cha chaVar = new cha(0L, j3);
-            return new zga(chaVar, chaVar);
-        }
-        int i2 = this.e;
-        long j4 = this.c;
-        long j5 = (((i2 * j) / 8000000) / j4) * j4;
-        if (i != 0) {
-            j5 = Math.min(j5, j2 - j4);
-        }
-        long max = Math.max(j5, 0L) + j3;
-        long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i2;
-        cha chaVar2 = new cha(max2, max);
-        if (i != 0 && max2 < j) {
-            long j6 = max + j4;
-            if (j6 < this.a) {
-                return new zga(chaVar2, new cha(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
-            }
-        }
-        return new zga(chaVar2, chaVar2);
+    public final boolean n0() {
+        return false;
     }
 
     @Override
-    public long h() {
-        return this.f;
+    public final g0g q1(View view, g0g g0gVar) {
+        this.a.q = nm.J0(g0gVar, false);
+        return g0gVar;
+    }
+
+    @Override
+    public final void b0() {
+    }
+
+    @Override
+    public final void Z(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

@@ -1,48 +1,111 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class dd0 {
-    public final xn2 a;
-    public final HashMap b;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+public final class dd0 extends dz0 {
+    public final byte k1 = 1;
+    public e l1;
 
-    public dd0(xn2 xn2Var, HashMap hashMap) {
-        this.a = xn2Var;
-        this.b = hashMap;
+    public dd0(qd0 qd0Var, Activity activity) {
+        super(activity, true);
+        this.l1 = qd0Var;
     }
 
-    public final long a(q39 q39Var, long j, int i) {
-        long j2;
-        long t = j - this.a.t();
-        ed0 ed0Var = (ed0) this.b.get(q39Var);
-        long j3 = ed0Var.a;
-        int i2 = i - 1;
-        if (j3 > 1) {
-            j2 = j3;
-        } else {
-            j2 = 2;
-        }
-        return Math.min(Math.max((long) (Math.pow(3.0d, i2) * j3 * Math.max(1.0d, 9.210340371976184d / Math.log(j2 * i2))), t), ed0Var.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof dd0) {
-                dd0 dd0Var = (dd0) obj;
-                if (this.a.equals(dd0Var.a) && this.b.equals(dd0Var.b)) {
-                    return true;
-                }
+    @Override
+    public final boolean A() {
+        switch (this.k1) {
+            case 1:
                 return false;
-            }
-            return false;
+            default:
+                return super.A();
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    @Override
+    public final void C() {
+        switch (this.k1) {
+            case 0:
+                super.C();
+                qd0 qd0Var = (qd0) this.l1;
+                nm.a3(qd0Var.getParentActivity(), qd0Var.getClassGuid());
+                qd0Var.U = null;
+                return;
+            default:
+                super.C();
+                return;
+        }
     }
 
-    public final String toString() {
-        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
+    @Override
+    public final void dismiss() {
+        switch (this.k1) {
+            case 0:
+                super.dismiss();
+                qd0 qd0Var = (qd0) this.l1;
+                qd0Var.M.I1(qd0Var.h0);
+                qd0Var.f = true;
+                qd0Var.fragmentView.invalidate();
+                qd0Var.e.animate().setListener(new g0(this, (byte) 18)).alpha(0.0f).setDuration(200L).start();
+                return;
+            default:
+                super.dismiss();
+                FilesMigrationService.e = null;
+                return;
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        switch (this.k1) {
+            case 1:
+                return false;
+            default:
+                return super.z();
+        }
+    }
+
+    public final void z0() {
+        boolean z;
+        Activity parentActivity = ((zm3) this.l1).getParentActivity();
+        boolean z2 = false;
+        if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i = Build.VERSION.SDK_INT;
+        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
+            z2 = true;
+        }
+        if (z2 && z) {
+            boolean z3 = FilesMigrationService.c;
+            a.b.startService(new Intent(a.b, FilesMigrationService.class));
+            dismiss();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (!z2) {
+            if (i >= 33) {
+                arrayList.add("android.permission.READ_MEDIA_IMAGES");
+                arrayList.add("android.permission.READ_MEDIA_VIDEO");
+                arrayList.add("android.permission.READ_MEDIA_AUDIO");
+            } else {
+                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            }
+        }
+        if (!z) {
+            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
+        }
+        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
+    }
+
+    public dd0(Context context, boolean z) {
+        super(context, z);
     }
 }

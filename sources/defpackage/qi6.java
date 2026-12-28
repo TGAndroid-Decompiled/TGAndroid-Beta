@@ -1,28 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class qi6 extends t1 {
-    public final byte b = 1;
+import android.util.SparseArray;
+import j$.util.Comparator$CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+public final class qi6 {
+    public SparseArray a;
 
-    public qi6(Context context) {
-        super(context, (byte) 9);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
-            case 0:
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                invalidate();
-                return;
+    public final void a(HashMap hashMap) {
+        if (this.a == null) {
+            this.a = new SparseArray(hashMap.size());
+            ArrayList arrayList = new ArrayList(hashMap.entrySet());
+            Collections.sort(arrayList, Comparator$CC.comparingInt(new tn((byte) 6)));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                Map.Entry entry = (Map.Entry) obj;
+                this.a.append(((String) entry.getKey()).hashCode(), (String) entry.getValue());
+            }
+            return;
         }
-    }
-
-    public qi6(wi6 wi6Var, Context context) {
-        super(context, (byte) 9);
+        for (Map.Entry entry2 : hashMap.entrySet()) {
+            this.a.put(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
+        }
     }
 }

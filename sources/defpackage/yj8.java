@@ -1,76 +1,196 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class yj8 implements qhe {
-    public final byte a = 2;
-    public final Object b;
-    public final Object c;
-    public final long d;
-    public final Object e;
-    public final Object f;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.w;
+public final class yj8 extends id1 {
+    private final Path w1;
+    public final PhotoViewer x1;
 
-    public yj8(yk8 yk8Var, il ilVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, wj8 wj8Var) {
-        this.e = yk8Var;
-        this.b = ilVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.f = wj8Var;
+    public yj8(PhotoViewer photoViewer, Context context, w wVar, zua zuaVar, FrameLayout frameLayout, wie wieVar, tn0 tn0Var, hi8 hi8Var) {
+        super(context, wVar, zuaVar, frameLayout, wieVar, tn0Var, hi8Var);
+        this.x1 = photoViewer;
+        this.w1 = new Path();
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
-        Object obj5 = this.e;
-        switch (b) {
-            case 0:
-                ((yk8) obj5).O0((il) obj4, (TL_stars.TL_starGiftUnique) obj3, this.d, (wj8) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
-                return;
-            case 1:
-                tu9 tu9Var = (tu9) obj5;
-                il ilVar = (il) obj4;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
-                ((df) obj2).dismiss();
-                if (tL_payments_paymentFormStarGift != null) {
-                    jdb jdbVar = new jdb(ilVar, tL_payments_paymentFormStarGift);
-                    Context context = tu9Var.getContext();
-                    krd krdVar = tu9Var.K0;
-                    int i = tu9Var.a;
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(tL_starGiftUnique.title);
-                    sb.append(" #");
-                    String l = qz6.l(tL_starGiftUnique.num, ',', sb);
-                    long j = this.d;
-                    new ldb(context, krdVar, tL_starGiftUnique, jdbVar, i, j, l, true, new b55(tu9Var, tL_starGiftUnique, j, (byte) 5)).b();
-                    return;
-                }
-                return;
-            default:
-                long longValue = ((Long) obj3).longValue();
-                long j2 = this.d;
-                ((geb) obj5).i1(j2, (qoc) obj4, longValue, (f31) obj, (b85) obj2);
-                return;
+    public final void A() {
+        Drawable[] drawableArr = PhotoViewer.i9;
+        this.x1.w2();
+    }
+
+    @Override
+    public final void B() {
+        z();
+        zj8 zj8Var = this.x1.Z1;
+        if (zj8Var != null) {
+            zj8Var.z();
         }
     }
 
-    public yj8(tu9 tu9Var, df dfVar, il ilVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
-        this.e = tu9Var;
-        this.f = dfVar;
-        this.b = ilVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
+    @Override
+    public final boolean G() {
+        nl8 nl8Var = this.x1.d;
+        if (nl8Var != null && nl8Var.l()) {
+            return true;
+        }
+        return false;
     }
 
-    public yj8(geb gebVar, long j, qoc qocVar, Long l, b85 b85Var) {
-        this.e = gebVar;
-        this.d = j;
-        this.b = qocVar;
-        this.c = l;
-        this.f = b85Var;
+    public final void I() {
+        boolean z;
+        PhotoViewer photoViewer = this.x1;
+        nl8 nl8Var = photoViewer.d;
+        if (nl8Var != null && nl8Var.l() && (photoViewer.Y1.P.c() || (!photoViewer.v1 && !TextUtils.isEmpty(photoViewer.e0().getText())))) {
+            z = true;
+        } else {
+            z = false;
+        }
+        D(z, true);
+    }
+
+    @Override
+    public final boolean e() {
+        PhotoViewer photoViewer = this.x1;
+        n41 n41Var = photoViewer.w7;
+        if (n41Var != null && n41.x == n41Var) {
+            return false;
+        }
+        return photoViewer.d2(photoViewer.i0);
+    }
+
+    @Override
+    public final void h(xn0 xn0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
+        int i;
+        int i2;
+        canvas.save();
+        this.w1.rewind();
+        this.w1.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.w1);
+        PhotoViewer photoViewer = this.x1;
+        if (z2) {
+            canvas.translate(((-getX()) - photoViewer.b2.getX()) + f2, ((-getY()) - photoViewer.b2.getY()) + f3);
+        } else {
+            canvas.translate(f2, f3);
+        }
+        if (z) {
+            i = -8882056;
+        } else {
+            i = -14277082;
+        }
+        int q1 = aje.q1(1.0f, i);
+        boolean z3 = false;
+        if (z2) {
+            if (z) {
+                i2 = 0;
+            } else {
+                i2 = 855638016;
+            }
+        } else {
+            i2 = 1140850688;
+        }
+        int q12 = aje.q1(1.0f, i2);
+        boolean z4 = !z;
+        if (!z && z2) {
+            z3 = true;
+        }
+        photoViewer.P(canvas, xn0Var, q1, q12, false, z4, z3);
+        canvas.restore();
+    }
+
+    @Override
+    public final void invalidate() {
+        byte b;
+        if (fna.X && ((b = this.x1.p4) == 1 || b == 2 || b == 3)) {
+            return;
+        }
+        super.invalidate();
+    }
+
+    @Override
+    public final boolean l(float f, float f2) {
+        if (!this.s0 && this.x1.w4 != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence) {
+        super.setText(charSequence);
+        I();
+    }
+
+    @Override
+    public final void u(float f) {
+        int i;
+        int i2;
+        super.u(f);
+        PhotoViewer photoViewer = this.x1;
+        c7 c7Var = photoViewer.i1;
+        float f2 = 1.0f - f;
+        int i3 = 0;
+        if (c7Var.getTag() != null) {
+            i = 1;
+        } else {
+            i = 0;
+        }
+        c7Var.setAlpha(i * f2);
+        og6 og6Var = photoViewer.j1;
+        if (og6Var.getTag() != null) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        og6Var.setAlpha(i2 * f2);
+        FrameLayout frameLayout = photoViewer.b8;
+        if (frameLayout.getTag() != null) {
+            i3 = 1;
+        }
+        frameLayout.setAlpha(f2 * i3);
+    }
+
+    @Override
+    public final void w() {
+        this.Q.getAdapter().c = false;
+        this.Q.getAdapter().d = false;
+        this.Q.getAdapter().e = false;
+        PhotoViewer photoViewer = this.x1;
+        yv1 yv1Var = photoViewer.n4;
+        ad1 ad1Var = this.Q;
+        boolean z = true;
+        if (yv1Var != null) {
+            ad1Var.getAdapter().q0 = false;
+            this.Q.getAdapter().V(photoViewer.n4.y8);
+            x77 adapter = this.Q.getAdapter();
+            if (photoViewer.n4.e == null) {
+                z = false;
+            }
+            adapter.i0 = z;
+        } else {
+            ad1Var.getAdapter().q0 = true;
+            this.Q.getAdapter().V(null);
+            this.Q.getAdapter().i0 = false;
+        }
+        this.Q.getAdapter().j0 = false;
+    }
+
+    @Override
+    public final void x(int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj8.x(int):void");
+    }
+
+    @Override
+    public final void y() {
+        ad1 ad1Var = this.Q;
+        if (ad1Var != null) {
+            ad1Var.setTranslationY(((-getEditTextHeight()) - nm.M(14.0f)) - this.P.l);
+        }
     }
 }

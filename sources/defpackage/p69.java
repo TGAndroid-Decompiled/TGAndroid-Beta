@@ -1,36 +1,43 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class p69 implements View.OnClickListener {
-    public final byte a;
-    public final ProfileActivity b;
-    public final String c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class p69 implements Parcelable {
+    p69 EF5;
+    public static final p69[] a = {new Enum("PUBLIC_KEY", 0)};
+    public static final Parcelable.Creator<p69> CREATOR = new sbg((byte) 1);
 
-    public p69(ProfileActivity profileActivity, String str, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = str;
+    public static p69 a(String str) {
+        p69[] values;
+        for (p69 p69Var : values()) {
+            p69Var.getClass();
+            if (str.equals("public-key")) {
+                return p69Var;
+            }
+        }
+        throw new Exception(ss6.o("PublicKeyCredentialType ", str, " not supported"));
+    }
+
+    public static p69 valueOf(String str) {
+        return (p69) Enum.valueOf(p69.class, str);
+    }
+
+    public static p69[] values() {
+        return (p69[]) a.clone();
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        String str = this.c;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                Activity parentActivity = profileActivity.getParentActivity();
-                g31.u(parentActivity, "https://" + profileActivity.getMessagesController().S2 + "/nft/" + str);
-                return;
-            default:
-                RectF rectF2 = ProfileActivity.o7;
-                Activity parentActivity2 = profileActivity.getParentActivity();
-                g31.u(parentActivity2, "https://" + profileActivity.getMessagesController().S2 + "/nft/" + str);
-                return;
-        }
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return "public-key";
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString("public-key");
     }
 }

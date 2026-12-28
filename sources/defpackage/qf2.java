@@ -1,50 +1,46 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class qf2 {
-    public final boolean a;
-    public final ImageReceiver b;
-    public final je0 c;
-    public final RectF d;
-    public final p71 e;
-    public StaticLayout f;
-    public StaticLayout g;
-    public StaticLayout h;
-    public StaticLayout i;
-    public boolean j;
-    public int k;
-    public float l;
-    public int[] m;
-    public int[] n;
-    public boolean o;
-    public int p;
-    public int q;
-    public float r;
-    public e4a s;
-    public int t;
-    public wn6 u;
-    public boolean v;
-    public final float[] w;
-    public final wf2 x;
+public final class qf2 extends vc9 {
+    public float q1;
+    public long r1;
 
-    public qf2(wf2 wf2Var, boolean z) {
-        this.x = wf2Var;
-        ImageReceiver imageReceiver = new ImageReceiver(wf2Var);
-        this.b = imageReceiver;
-        this.c = new je0((krd) null);
-        this.d = new RectF();
-        this.e = new p71(wf2Var);
-        this.w = new float[8];
-        this.a = z;
-        imageReceiver.p0(an.M(16.0f) / 2);
-        if (wf2Var.R0) {
-            imageReceiver.H();
+    @Override
+    public final void draw(Canvas canvas) {
+        long min = Math.min(16L, System.currentTimeMillis() - this.r1);
+        this.r1 = System.currentTimeMillis();
+        RectF rectF = nm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.saveLayerAlpha(rectF, (int) (this.q1 * 255.0f), 31);
+        super.draw(canvas);
+        canvas.restore();
+        if (!isEnabled()) {
+            float f = this.q1;
+            if (f != 0.0f) {
+                this.q1 = mq1.v((float) min, 150.0f, f, 0.0f);
+                invalidate();
+                if (this.q1 == 0.0f) {
+                    setVisibility(8);
+                    return;
+                }
+                return;
+            }
+        }
+        if (isEnabled()) {
+            float f2 = this.q1;
+            if (f2 != 1.0f) {
+                this.q1 = ss6.B((float) min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
         }
     }
 
-    public final void a(java.lang.String r20, org.telegram.tgnet.TLObject r21, java.lang.CharSequence r22, android.text.TextPaint r23, java.lang.CharSequence r24, int r25, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qf2.a(java.lang.String, org.telegram.tgnet.TLObject, java.lang.CharSequence, android.text.TextPaint, java.lang.CharSequence, int, boolean):void");
+    @Override
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 8 && this.q1 != 0.0f) {
+            this.q1 = 0.0f;
+        }
     }
 }

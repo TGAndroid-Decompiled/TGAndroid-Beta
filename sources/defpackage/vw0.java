@@ -1,151 +1,44 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class vw0 implements RequestDelegate {
+import android.webkit.JsResult;
+public final class vw0 implements re {
     public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final boolean[] b;
+    public final JsResult c;
 
-    public vw0(z71 z71Var, d01[] d01VarArr, int i, TLObject tLObject, String str) {
-        this.a = (byte) 12;
-        this.c = z71Var;
-        this.e = d01VarArr;
-        this.b = i;
-        this.f = tLObject;
-        this.d = str;
+    public vw0(boolean[] zArr, JsResult jsResult, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void u(ze zeVar, int i) {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.e;
-        Object obj3 = this.f;
-        Object obj4 = this.c;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                an.h3(new pv((hy0) obj4, (String) obj, tLObject, tL_error, this.b, (cy0) obj2, (ey0) obj3));
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    return;
+                }
                 return;
             case 1:
-                an.h3(new og(tLObject, this.b, (df) obj4, (Context) obj, (krd) obj2, (ko5) obj3));
-                return;
-            case 2:
-                an.h3(new og((wg2) obj4, this.b, tLObject, (hv0) obj, (ArrayList) obj2, (HashSet) obj3, (byte) 5));
-                return;
-            case 3:
-                an.h3(new pv(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (dr1) obj3));
-                return;
-            case 4:
-                an.h3(new pv((df) obj4, (f31) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
-                return;
-            case 5:
-                String str = LaunchActivity.I1;
-                an.h3(new pv((LaunchActivity) obj4, tLObject, (f31) obj2, tL_error, (kq7) obj3, this.b, (String) obj, (byte) 10));
-                return;
-            case 6:
-                String str2 = LaunchActivity.I1;
-                an.h3(new pv((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (hc6) obj3, this.b, (String) obj));
-                return;
-            case 7:
-                String str3 = LaunchActivity.I1;
-                an.h3(new pv((LaunchActivity) obj4, tL_error, tLObject, this.b, (df) obj2, (hc6) obj3, (String) obj));
-                return;
-            case 8:
-                an.h3(new pv((qe7) obj4, this.b, (ArrayList) obj, (fv6) obj2, tL_error, tLObject, (kq7) obj3));
-                return;
-            case 9:
-                an.h3(new og(tLObject, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (rv1) obj2, (yw5) obj3, (byte) 9));
-                return;
-            case 10:
-                an.h3(new og((sz8) obj4, (Integer[]) obj, this.b, tLObject, (ArrayList) obj2, (TLRPC.PollAnswerVoters) obj3, (byte) 10));
-                return;
-            case 11:
-                an.h3(new og((z71) obj4, tLObject, (d01[]) obj, (krd) obj2, this.b, (o3d) obj3));
-                return;
-            case 12:
-                an.h3(new tk7((z71) obj4, (d01[]) obj2, this.b, (TLObject) obj3, (String) obj, (byte) 29));
-                return;
-            case 13:
-                an.h3(new pv((df) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (shd) obj3));
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    return;
+                }
                 return;
             default:
-                an.h3(new og((mrb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    return;
+                }
                 return;
         }
-    }
-
-    public vw0(int i, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-    }
-
-    public vw0(z71 z71Var, d01[] d01VarArr, krd krdVar, int i, o3d o3dVar) {
-        this.a = (byte) 11;
-        this.c = z71Var;
-        this.d = d01VarArr;
-        this.e = krdVar;
-        this.b = i;
-        this.f = o3dVar;
-    }
-
-    public vw0(mrb mrbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
-        this.a = (byte) 14;
-        this.c = mrbVar;
-        this.d = obj;
-        this.e = arrayList;
-        this.f = zArr;
-        this.b = i;
-    }
-
-    public vw0(KeyEvent.Callback callback, Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = obj3;
-    }
-
-    public vw0(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-    }
-
-    public vw0(LaunchActivity launchActivity, int i, df dfVar, hc6 hc6Var, String str) {
-        this.a = (byte) 7;
-        this.c = launchActivity;
-        this.b = i;
-        this.e = dfVar;
-        this.f = hc6Var;
-        this.d = str;
-    }
-
-    public vw0(LaunchActivity launchActivity, Object obj, Object obj2, int i, String str, byte b) {
-        this.a = b;
-        this.c = launchActivity;
-        this.e = obj;
-        this.f = obj2;
-        this.b = i;
-        this.d = str;
     }
 }

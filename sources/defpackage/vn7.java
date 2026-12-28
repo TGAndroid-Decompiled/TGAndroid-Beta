@@ -1,29 +1,32 @@
 package defpackage;
+public final class vn7 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public boolean f;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class vn7 implements Runnable {
-    public final byte a;
-    public final kq7 b;
-    public final TLRPC.Updates c;
-    public final boolean d;
-
-    public vn7(kq7 kq7Var, TLRPC.Updates updates, boolean z, byte b) {
-        this.a = b;
-        this.b = kq7Var;
-        this.c = updates;
-        this.d = z;
+    public final void a(float f, float f2, float f3, float f4) {
+        boolean z;
+        this.a = f;
+        this.d = f3;
+        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
+        this.c = Math.max(f, f3);
+        if (this.b <= f4 + 0.5f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.f = z;
+        this.e = 0.0f;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Utilities.d.b(new vn7(this.b, this.c, this.d, (byte) 1));
-                return;
-            default:
-                this.b.f4(this.c, this.d);
-                return;
+    public final float b() {
+        if (this.f) {
+            return this.c;
         }
+        float f = this.b;
+        return ((this.c - f) * this.e) + f;
     }
 }

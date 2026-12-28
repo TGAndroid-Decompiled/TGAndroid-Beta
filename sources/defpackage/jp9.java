@@ -1,19 +1,30 @@
 package defpackage;
+public final class jp9 implements Runnable {
+    public final byte a;
+    public final mq9 b;
+    public final tf9 c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jp9 extends w1 {
-    public static final Parcelable.Creator<jp9> CREATOR = new v1((byte) 1);
-    public Parcelable c;
-
-    public jp9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readParcelable(classLoader == null ? ap9.class.getClassLoader() : classLoader);
+    public jp9(mq9 mq9Var, tf9 tf9Var, byte b) {
+        this.a = b;
+        this.b = mq9Var;
+        this.c = tf9Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeParcelable(this.c, 0);
+    public final void run() {
+        byte b = this.a;
+        tf9 tf9Var = this.c;
+        mq9 mq9Var = this.b;
+        switch (b) {
+            case 0:
+                mq9Var.setItemAnimator(tf9Var);
+                return;
+            case 1:
+                mq9Var.setItemAnimator(tf9Var);
+                return;
+            default:
+                mq9Var.setItemAnimator(tf9Var);
+                return;
+        }
     }
 }

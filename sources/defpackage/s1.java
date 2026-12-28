@@ -28,17 +28,17 @@ import java.util.HashSet;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public abstract class s1 extends FrameLayout implements hrd {
-    public static final int g0 = an.M(76.0f);
+public abstract class s1 extends FrameLayout implements tie {
+    public static final int g0 = nm.M(76.0f);
     public static final int h0 = -2146483649;
     public StaticLayout H;
-    public final mj6 I;
+    public final hd6 I;
     public p1 J;
-    public wn6 K;
+    public qh6 K;
     public final e L;
-    public final krd M;
+    public final wie M;
     public final FrameLayout N;
-    public final e4a O;
+    public final wu9 O;
     public StaticLayout P;
     public StaticLayout[] Q;
     public int R;
@@ -64,37 +64,37 @@ public abstract class s1 extends FrameLayout implements hrd {
     public final FrameLayout r;
     public final FrameLayout s;
     public final Drawable w;
-    public qj6 x;
+    public ld6 x;
     public float y;
 
-    public s1(Context context, e eVar, krd krdVar) {
+    public s1(Context context, e eVar, wie wieVar) {
         super(context);
         int i;
-        new fj6(true);
+        new ad6(true);
         this.Q = null;
         this.R = -1;
         this.T = false;
         Paint paint = new Paint();
         this.W = paint;
-        this.a0 = an.M(3.0f);
+        this.a0 = nm.M(3.0f);
         this.b0 = new o1(this, (byte) 0);
         this.c0 = 0.0f;
         this.e0 = 0;
         this.f0 = false;
-        this.M = krdVar;
+        this.M = wieVar;
         this.L = eVar;
         FrameLayout frameLayout = new FrameLayout(context);
         this.N = frameLayout;
         frameLayout.setImportantForAccessibility(2);
-        this.I = new mj6(frameLayout);
-        this.O = ord.W(ord.u0(ord.c6, krdVar), 0, 0);
+        this.I = new hd6(frameLayout);
+        this.O = aje.W(aje.u0(aje.c6, wieVar), 0, 0);
         TextView textView = new TextView(context);
         this.h = textView;
         textView.setVisibility(8);
-        qsd.X(textView, ord.t6, krdVar);
-        g19.x(textView, 1, 13.0f, 1, 1);
+        cke.X(textView, aje.t6, wieVar);
+        vs8.x(textView, 1, 13.0f, 1, 1);
         textView.setSingleLine(true);
-        if (qo6.a0) {
+        if (ki6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -102,47 +102,47 @@ public abstract class s1 extends FrameLayout implements hrd {
         textView.setGravity(i);
         textView.setImportantForAccessibility(2);
         textView.setFocusable(false);
-        frameLayout.addView(textView, tzg.d(-2, -2.0f, (qo6.a0 ? 5 : 3) | 80, 18.0f, 0.0f, 18.0f, 10.0f));
+        frameLayout.addView(textView, nqh.d(-2, -2.0f, (ki6.a0 ? 5 : 3) | 80, 18.0f, 0.0f, 18.0f, 10.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.s = frameLayout2;
-        Drawable e = w50.e(context, 2131231234);
-        int i2 = ord.X5;
-        qsd.x(this, e, i2, krdVar, PorterDuff.Mode.SRC_ATOP);
+        Drawable e = h50.e(context, 2131231234);
+        int i2 = aje.X5;
+        cke.x(this, e, i2, wieVar, PorterDuff.Mode.SRC_ATOP);
         frameLayout2.setBackground(e);
-        addView(frameLayout2, tzg.d(-1, 12.0f, 87, 16.0f, 0.0f, 16.0f, 0.0f));
-        addView(frameLayout, tzg.e(-1, -1, 55));
+        addView(frameLayout2, nqh.d(-1, 12.0f, 87, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(frameLayout, nqh.e(-1, -1, 55));
         ?? textView2 = new TextView(context);
         textView2.a = false;
         this.n = textView2;
-        qsd.X(textView2, ord.h6, krdVar);
+        cke.X(textView2, aje.h6, wieVar);
         textView2.setTextSize(1, 16.0f);
         textView2.setLines(1);
         textView2.setMaxLines(1);
         textView2.setSingleLine(true);
-        textView2.setText(qo6.M0(2131751384, null));
+        textView2.setText(ki6.M0(2131751384, null));
         textView2.setOnClickListener(new j1(this, (byte) 0));
-        textView2.setPadding(an.M(2.0f), 0, an.M(2.0f), 0);
+        textView2.setPadding(nm.M(2.0f), 0, nm.M(2.0f), 0);
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.r = frameLayout3;
-        Drawable e2 = w50.e(context, 2131231235);
+        Drawable e2 = h50.e(context, 2131231235);
         this.w = e2;
-        qsd.x(this, e2, i2, krdVar, PorterDuff.Mode.MULTIPLY);
+        cke.x(this, e2, i2, wieVar, PorterDuff.Mode.MULTIPLY);
         frameLayout3.setBackground(e2);
-        frameLayout3.setPadding(an.M(4.0f) + frameLayout3.getPaddingLeft(), an.M(1.0f), 0, an.M(3.0f));
-        frameLayout3.addView((View) textView2, tzg.c(-2.0f, -2));
-        addView(frameLayout3, tzg.d(-2, -2.0f, 85, 18.0f - (frameLayout3.getPaddingLeft() / an.p), 0.0f, 18.0f - (frameLayout3.getPaddingRight() / an.p), 6.0f));
-        paint.setColor(ord.u0(i2, krdVar));
+        frameLayout3.setPadding(nm.M(4.0f) + frameLayout3.getPaddingLeft(), nm.M(1.0f), 0, nm.M(3.0f));
+        frameLayout3.addView((View) textView2, nqh.c(-2.0f, -2));
+        addView(frameLayout3, nqh.d(-2, -2.0f, 85, 18.0f - (frameLayout3.getPaddingLeft() / nm.p), 0.0f, 18.0f - (frameLayout3.getPaddingRight() / nm.p), 6.0f));
+        paint.setColor(aje.u0(i2, wieVar));
         setWillNotDraw(false);
     }
 
     public static StaticLayout c(int i, CharSequence charSequence) {
         Layout.Alignment alignment;
         if (Build.VERSION.SDK_INT >= 24) {
-            StaticLayout.Builder hyphenationFrequency = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), ord.N1, Math.max(1, i)).setBreakStrategy(0).setHyphenationFrequency(0);
-            if (qo6.a0) {
-                alignment = xjb.a();
+            StaticLayout.Builder hyphenationFrequency = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), aje.N1, Math.max(1, i)).setBreakStrategy(0).setHyphenationFrequency(0);
+            if (ki6.a0) {
+                alignment = t8b.a();
             } else {
-                Layout.Alignment[] alignmentArr = xjb.a;
+                Layout.Alignment[] alignmentArr = t8b.a;
                 if (alignmentArr.length >= 5) {
                     alignment = alignmentArr[3];
                 } else {
@@ -151,27 +151,27 @@ public abstract class s1 extends FrameLayout implements hrd {
             }
             return hyphenationFrequency.setAlignment(alignment).build();
         }
-        return new StaticLayout(charSequence, ord.N1, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        return new StaticLayout(charSequence, aje.N1, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
     }
 
     private void setHeight(int i) {
-        bp9 bp9Var = (bp9) getLayoutParams();
+        wf9 wf9Var = (wf9) getLayoutParams();
         boolean z = true;
-        if (bp9Var == null) {
+        if (wf9Var == null) {
             if (getMinimumHeight() == 0) {
                 getHeight();
             } else {
                 getMinimumHeight();
             }
-            bp9Var = new bp9(-1, i);
+            wf9Var = new wf9(-1, i);
         } else {
-            if (((ViewGroup.MarginLayoutParams) bp9Var).height == i) {
+            if (((ViewGroup.MarginLayoutParams) wf9Var).height == i) {
                 z = false;
             }
-            ((ViewGroup.MarginLayoutParams) bp9Var).height = i;
+            ((ViewGroup.MarginLayoutParams) wf9Var).height = i;
         }
         if (z) {
-            setLayoutParams(bp9Var);
+            setLayoutParams(wf9Var);
         }
     }
 
@@ -263,11 +263,11 @@ public abstract class s1 extends FrameLayout implements hrd {
             frameLayout.setMinimumHeight(g());
             if (this.f0 && this.P != null) {
                 if (this.h.getVisibility() == 0) {
-                    i2 = an.M(20.0f);
+                    i2 = nm.M(20.0f);
                 } else {
                     i2 = 0;
                 }
-                int min = Math.min(g0 + i2, g()) - an.M(8.0f);
+                int min = Math.min(g0 + i2, g()) - nm.M(8.0f);
                 StaticLayout staticLayout = this.P;
                 int lineBottom = ((min - staticLayout.getLineBottom(staticLayout.getLineCount() - 1)) - frameLayout2.getPaddingBottom()) - l1Var.getPaddingBottom();
                 if (l1Var.getLayout() == null) {
@@ -290,7 +290,7 @@ public abstract class s1 extends FrameLayout implements hrd {
         }
     }
 
-    public final qj6 b(StaticLayout staticLayout, int i, int i2, int i3, int i4) {
+    public final ld6 b(StaticLayout staticLayout, int i, int i2, int i3, int i4) {
         int i5 = i3 - i;
         int i6 = i4 - i2;
         try {
@@ -301,25 +301,25 @@ public abstract class s1 extends FrameLayout implements hrd {
             if (lineLeft <= f && lineLeft + staticLayout.getLineWidth(lineForVertical) >= f && i6 >= 0 && i6 <= staticLayout.getHeight()) {
                 Spannable spannable = (Spannable) staticLayout.getText();
                 ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-                if (clickableSpanArr.length != 0 && !an.E1()) {
-                    qj6 qj6Var = new qj6(clickableSpanArr[0], this.M, i3, i4, 0);
-                    int u0 = ord.u0(ord.we, this.M);
+                if (clickableSpanArr.length != 0 && !nm.E1()) {
+                    ld6 ld6Var = new ld6(clickableSpanArr[0], this.M, i3, i4, 0);
+                    int u0 = aje.u0(aje.we, this.M);
                     RectF rectF = ProfileActivity.o7;
-                    qj6Var.d(u0);
+                    ld6Var.d(u0);
                     int spanStart = spannable.getSpanStart(clickableSpanArr[0]);
                     int spanEnd = spannable.getSpanEnd(clickableSpanArr[0]);
-                    fj6 b = qj6Var.b();
+                    ad6 b = ld6Var.b();
                     float f2 = i2;
                     this.y = f2;
                     b.d(staticLayout, spanStart, f2);
                     staticLayout.getSelectionPath(spanStart, spanEnd, b);
-                    return qj6Var;
+                    return ld6Var;
                 }
                 return null;
             }
             return null;
         } catch (Exception e) {
-            mk4.g(e, true);
+            tg4.g(e, true);
             return null;
         }
     }
@@ -335,22 +335,22 @@ public abstract class s1 extends FrameLayout implements hrd {
             p1Var2 = new p1(this, layout, clickableSpan, f);
         }
         this.J = p1Var2;
-        if (clickableSpan instanceof pce) {
-            String url = ((pce) clickableSpan).getURL();
+        if (clickableSpan instanceof h3f) {
+            String url = ((h3f) clickableSpan).getURL();
             if (!url.startsWith("@") && !url.startsWith("#") && !url.startsWith("$") && !url.startsWith("/")) {
                 return;
             }
             p1 p1Var3 = this.J;
-            ProfileActivity profileActivity = ((v89) this).i0.e;
+            ProfileActivity profileActivity = ((c09) this).i0.e;
             RectF rectF = ProfileActivity.o7;
             profileActivity.C3(url, p1Var3);
         } else if (clickableSpan instanceof URLSpan) {
             String url2 = ((URLSpan) clickableSpan).getURL();
-            if (an.I3(url2)) {
-                dl.o0(this.L, url2, true, true, true, false, this.J, null, null);
+            if (nm.I3(url2)) {
+                qk.o0(this.L, url2, true, true, true, false, this.J, null, null);
                 return;
             }
-            g31.s(getContext(), Uri.parse(url2), true, true, this.J);
+            e21.s(getContext(), Uri.parse(url2), true, true, this.J);
         } else {
             clickableSpan.onClick(this);
         }
@@ -369,7 +369,7 @@ public abstract class s1 extends FrameLayout implements hrd {
     public final void e() {
         this.I.e(true);
         this.x = null;
-        an.r(this.b0);
+        nm.r(this.b0);
         invalidate();
     }
 
@@ -377,7 +377,7 @@ public abstract class s1 extends FrameLayout implements hrd {
         String str3;
         if (!TextUtils.isEmpty(str) && !TextUtils.equals(str, this.b)) {
             try {
-                str3 = an.U.matcher(str).replaceAll("\u200c");
+                str3 = nm.U.matcher(str).replaceAll("\u200c");
             } catch (Throwable unused) {
                 str3 = str;
             }
@@ -389,11 +389,11 @@ public abstract class s1 extends FrameLayout implements hrd {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.b);
             this.e = spannableStringBuilder;
             this.f = null;
-            vh7.e(false, spannableStringBuilder, false, false, !z);
-            p24.l(this.e, ord.N1.getFontMetricsInt(), false);
+            xa7.e(false, spannableStringBuilder, false, false, !z);
+            nz3.l(this.e, aje.N1.getFontMetricsInt(), false);
             int i = this.e0;
             if (i <= 0) {
-                i = an.q.x - an.M(36.0f);
+                i = nm.q.x - nm.M(36.0f);
                 this.e0 = i;
             }
             a(i, true);
@@ -419,11 +419,11 @@ public abstract class s1 extends FrameLayout implements hrd {
         if (staticLayout != null) {
             M = staticLayout.getHeight();
         } else {
-            M = an.M(20.0f);
+            M = nm.M(20.0f);
         }
-        int M2 = an.M(16.0f) + M;
+        int M2 = nm.M(16.0f) + M;
         if (this.h.getVisibility() == 0) {
-            return an.M(23.0f) + M2;
+            return nm.M(23.0f) + M2;
         }
         return M2;
     }
@@ -436,7 +436,7 @@ public abstract class s1 extends FrameLayout implements hrd {
         }
         float f = this.c0;
         g();
-        Typeface typeface = an.a;
+        Typeface typeface = nm.a;
         this.d0 = ValueAnimator.ofFloat(0.0f, 1.0f);
         ?? obj = new Object();
         obj.a = 0.0f;
@@ -451,13 +451,13 @@ public abstract class s1 extends FrameLayout implements hrd {
         int i;
         int g = g();
         if (this.h.getVisibility() == 0) {
-            i = an.M(20.0f);
+            i = nm.M(20.0f);
         } else {
             i = 0;
         }
         float min = Math.min(g0 + i, g());
         if (this.f0) {
-            g = (int) an.V1(min, g, this.c0);
+            g = (int) nm.V1(min, g, this.c0);
         }
         setHeight(g);
         return g;
@@ -504,7 +504,7 @@ public abstract class s1 extends FrameLayout implements hrd {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        a(View.MeasureSpec.getSize(i) - an.M(36.0f), false);
+        a(View.MeasureSpec.getSize(i) - nm.M(36.0f), false);
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i(), 1073741824));
     }
 
@@ -519,22 +519,22 @@ public abstract class s1 extends FrameLayout implements hrd {
 
     @Override
     public final void updateColors() {
-        TextPaint textPaint = ord.N1;
-        int i = ord.Rc;
-        krd krdVar = this.M;
-        int u0 = ord.u0(i, krdVar);
+        TextPaint textPaint = aje.N1;
+        int i = aje.Rc;
+        wie wieVar = this.M;
+        int u0 = aje.u0(i, wieVar);
         RectF rectF = ProfileActivity.o7;
         textPaint.linkColor = u0;
         try {
-            int u02 = ord.u0(ord.c6, krdVar);
-            e4a e4aVar = this.O;
-            if (e4aVar != null && u02 != this.V) {
+            int u02 = aje.u0(aje.c6, wieVar);
+            wu9 wu9Var = this.O;
+            if (wu9Var != null && u02 != this.V) {
                 this.V = u02;
-                ord.G1(e4aVar, u02, true);
+                aje.G1(wu9Var, u02, true);
             }
-            this.W.setColor(ord.u0(ord.X5, krdVar));
+            this.W.setColor(aje.u0(aje.X5, wieVar));
         } catch (Exception e) {
-            mk4.g(e, true);
+            tg4.g(e, true);
         }
     }
 

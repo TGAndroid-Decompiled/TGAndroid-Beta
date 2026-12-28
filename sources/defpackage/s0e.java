@@ -1,31 +1,29 @@
 package defpackage;
-public enum s0e extends u0e {
-    public s0e() {
-        super("TagOpen", 7);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class s0e extends TLMethod {
+    public long hash;
+    public int msg_id;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return med.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char i = in1Var.i();
-        if (i != '!') {
-            if (i != '/') {
-                if (i != '?') {
-                    if (in1Var.o()) {
-                        eydVar.d(true);
-                        eydVar.c = u0e.r;
-                        return;
-                    }
-                    eydVar.m(this);
-                    eydVar.f('<');
-                    eydVar.c = u0e.a;
-                    return;
-                }
-                eydVar.a(u0e.j0);
-                return;
-            }
-            eydVar.a(u0e.n);
-            return;
-        }
-        eydVar.a(u0e.k0);
+    public final String getName() {
+        return "messages.getWidgetPublicData";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1875194241);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

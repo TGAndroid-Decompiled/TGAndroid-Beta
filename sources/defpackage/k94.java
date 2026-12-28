@@ -1,22 +1,10 @@
 package defpackage;
-public final class k94 extends ew6 {
-    public final byte g;
+public final class k94 {
+    public final byte[] a;
+    public final String b;
 
-    @Override
-    public final void a(wxf wxfVar) {
-        switch (this.g) {
-            case 0:
-                wxfVar.e(this);
-                return;
-            case 1:
-                wxfVar.r(this);
-                return;
-            case 2:
-                wxfVar.t(this);
-                return;
-            default:
-                wxfVar.u(this);
-                return;
-        }
+    public k94(String str, byte[] bArr) {
+        this.a = bArr;
+        this.b = str;
     }
 }

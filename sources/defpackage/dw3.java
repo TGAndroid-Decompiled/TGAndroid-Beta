@@ -1,77 +1,58 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.io.IOException;
-import java.util.Iterator;
-public final class dw3 {
-    public final String a;
+import android.view.View;
+public final class dw3 extends mp4 {
+    public final byte a;
 
-    public dw3(String str, byte b) {
-        switch (b) {
+    @Override
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((View) obj).getAlpha();
             case 1:
-                str.getClass();
-                this.a = str;
+                return ((View) obj).getTranslationX();
+            case 2:
+                return ((View) obj).getTranslationY();
+            case 3:
+                return ((View) obj).getScaleX();
+            case 4:
+                return ((View) obj).getScaleY();
+            case 5:
+                return ((View) obj).getRotation();
+            case 6:
+                return ((View) obj).getRotationX();
+            default:
+                return ((View) obj).getRotationY();
+        }
+    }
+
+    @Override
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setAlpha(f);
+                return;
+            case 1:
+                ((View) obj).setTranslationX(f);
+                return;
+            case 2:
+                ((View) obj).setTranslationY(f);
+                return;
+            case 3:
+                ((View) obj).setScaleX(f);
+                return;
+            case 4:
+                ((View) obj).setScaleY(f);
+                return;
+            case 5:
+                ((View) obj).setRotation(f);
+                return;
+            case 6:
+                ((View) obj).setRotationX(f);
                 return;
             default:
-                this.a = str;
+                ((View) obj).setRotationY(f);
                 return;
-        }
-    }
-
-    public static dw3 b(te8 te8Var) {
-        String str;
-        String str2;
-        te8Var.O(2);
-        int A = te8Var.A();
-        int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((te8Var.A() >> 3) & 31);
-        if (i != 4 && i != 5 && i != 7 && i != 8) {
-            if (i == 9) {
-                str = "dvav";
-            } else if (i == 10) {
-                str = "dav1";
-            } else {
-                return null;
-            }
-        } else {
-            str = "dvhe";
-        }
-        StringBuilder sb = new StringBuilder(str);
-        String str3 = ".";
-        if (i >= 10) {
-            str2 = ".";
-        } else {
-            str2 = ".0";
-        }
-        sb.append(str2);
-        sb.append(i);
-        if (A2 < 10) {
-            str3 = ".0";
-        }
-        sb.append(str3);
-        sb.append(A2);
-        return new dw3(sb.toString(), (byte) 0);
-    }
-
-    public static CharSequence c(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
-        }
-        return obj.toString();
-    }
-
-    public final void a(StringBuilder sb, Iterator it) {
-        try {
-            if (it.hasNext()) {
-                sb.append(c(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) this.a);
-                    sb.append(c(it.next()));
-                }
-            }
-        } catch (IOException e) {
-            bt7.j(e);
         }
     }
 }

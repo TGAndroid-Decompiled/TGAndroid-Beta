@@ -1,54 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import j$.util.Objects;
 import java.util.ArrayList;
-public final class jh4 extends kce {
-    public static final int b = 0;
+import org.telegram.tgnet.TLRPC;
+public final class jh4 implements Runnable {
+    public final byte a;
+    public final qh4 b;
+    public final TLRPC.TL_messages_sendMedia c;
+    public final Object[] d;
 
-    static {
-        kce.h(new kce());
+    public jh4(qh4 qh4Var, TLRPC.TL_messages_sendMedia tL_messages_sendMedia, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = qh4Var;
+        this.c = tL_messages_sendMedia;
+        this.d = objArr;
     }
 
     @Override
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        mh4 mh4Var;
-        qh4 qh4Var = (qh4) view;
-        qh4Var.f0 = z;
-        if (ceeVar instanceof mh4) {
-            mh4Var = (mh4) ceeVar;
-        } else {
-            mh4Var = null;
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        qh4 qh4Var = this.b;
+        switch (b) {
+            case 0:
+                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
+                qh4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (hfa) objArr[4], booleanValue);
+                return;
+            default:
+                qh4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (hfa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                return;
         }
-        qh4Var.setHost(mh4Var);
-        if (qh4Var.N0 != 0.0f) {
-            qh4Var.N0 = 0.0f;
-            qh4Var.invalidate();
-        }
-        qh4Var.setScrimHidden(false);
-        qh4Var.x((vh7) lceVar.H, (ArrayList) lceVar.I);
-        qh4Var.invalidate();
-    }
-
-    @Override
-    public final boolean c(lce lceVar, lce lceVar2) {
-        if (lceVar.H == lceVar2.H && Objects.equals(lceVar.I, lceVar2.I) && lceVar.j == lceVar2.j) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new qh4(i, krdVar, context);
-    }
-
-    @Override
-    public final boolean e(lce lceVar, lce lceVar2) {
-        if (lceVar.d == lceVar2.d && lceVar.C == lceVar2.C) {
-            return true;
-        }
-        return false;
     }
 }

@@ -1,25 +1,82 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
 import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
-public final class ih8 extends ClickableSpan {
-    public final rh8 a;
+public final class ih8 extends View {
+    public boolean H;
+    public long I;
+    public float J;
+    public float K;
+    public float L;
+    public hh8 M;
+    public TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public boolean r;
+    public sn s;
+    public boolean w;
+    public kh8 x;
+    public gib y;
 
-    public ih8(rh8 rh8Var) {
-        this.a = rh8Var;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float e = this.s.e(this.r);
+        if (e > 0.0f && this.c != null && this.f != null) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
+            canvas.save();
+            canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
+            this.c.draw(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + nm.M(60.0f));
+            this.f.draw(canvas);
+            canvas.restore();
+            canvas.restore();
+        }
     }
 
     @Override
-    public final void onClick(View view) {
-        rh8 rh8Var = this.a;
-        g31.u(rh8Var.getParentActivity(), rh8Var.H.privacy_policy_url);
+    public final void onMeasure(int i, int i2) {
+        float f;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        TextPaint textPaint = this.a;
+        textPaint.setColor(-1);
+        float f2 = 0.0f;
+        textPaint.setShadowLayer(nm.M(8.0f), 0.0f, 0.0f, 805306368);
+        textPaint.setTextSize(nm.M(34.0f));
+        TextPaint textPaint2 = this.b;
+        textPaint2.setColor(-1);
+        textPaint2.setShadowLayer(nm.M(12.0f), 0.0f, 0.0f, 805306368);
+        textPaint2.setTextSize(nm.M(58.0f));
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(ki6.M0(2131751049, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            if (staticLayout.getLineCount() > 0) {
+                f = this.c.getLineWidth(0);
+            } else {
+                f = 0.0f;
+            }
+            this.d = f;
+            if (this.c.getLineCount() > 0) {
+                f2 = this.c.getLineLeft(0);
+            }
+            this.e = f2;
+        }
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(true);
-        textPaint.setTypeface(an.o());
+    public void setAllowTouch(boolean z) {
+        this.w = z;
+    }
+
+    public void setFilterView(kh8 kh8Var) {
+        this.x = kh8Var;
     }
 }

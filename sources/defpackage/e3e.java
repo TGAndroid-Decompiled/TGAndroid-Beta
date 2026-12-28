@@ -1,24 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class e3e extends c66 {
-    public final long t2;
-    public final g3e u2;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class e3e extends TLMethod {
+    public int msg_id;
+    public ArrayList<byte[]> options;
+    public p5c peer;
 
-    public e3e(g3e g3eVar, Context context, int i, fv6 fv6Var, long j, e eVar, long j2) {
-        super(context, i, fv6Var, j, eVar, null);
-        this.u2 = g3eVar;
-        this.t2 = j2;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean I0() {
-        TLRPC.Chat O0 = this.u2.b.getMessagesController().O0(Long.valueOf(this.t2));
-        if (O0 != null && yg2.y(3, O0)) {
-            return true;
-        }
-        return false;
+    public final String getName() {
+        return "messages.sendVote";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(283795844);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        Vector.serializeByteArray(outputSerializedData, this.options);
     }
 }

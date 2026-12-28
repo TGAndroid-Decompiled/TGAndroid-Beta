@@ -1,13 +1,32 @@
 package defpackage;
 
-import android.app.KeyguardManager;
-import android.content.Context;
-public abstract class ma6 {
-    public static KeyguardManager a(Context context) {
-        return (KeyguardManager) context.getSystemService(KeyguardManager.class);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ma6 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final na6 b;
+    public final oa6 c;
+
+    public ma6(oa6 oa6Var, na6 na6Var, byte b) {
+        this.a = b;
+        this.c = oa6Var;
+        this.b = na6Var;
     }
 
-    public static boolean b(KeyguardManager keyguardManager) {
-        return keyguardManager.isDeviceSecure();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        oa6 oa6Var = this.c;
+        na6 na6Var = this.b;
+        switch (b) {
+            case 0:
+                na6Var.f = null;
+                oa6Var.a();
+                return;
+            default:
+                na6Var.f = null;
+                oa6Var.a();
+                return;
+        }
     }
 }

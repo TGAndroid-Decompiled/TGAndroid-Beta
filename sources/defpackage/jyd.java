@@ -1,17 +1,31 @@
 package defpackage;
-public enum jyd extends u0e {
-    public jyd() {
-        super("RawtextLessthanSign", 13);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class jyd extends TLMethod {
+    public String lang_code;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1519029347 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (lzb) TLObject.TLdeserialize("emojiURL", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.m('/')) {
-            eydVar.e();
-            eydVar.a(u0e.H);
-            return;
-        }
-        eydVar.f('<');
-        eydVar.c = u0e.e;
+    public final String getName() {
+        return "messages.getEmojiURL";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-709817306);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

@@ -1,25 +1,25 @@
 package defpackage;
+public abstract class ila {
+    public final boolean a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public float e;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class ila extends kce {
-    public static final int b = 0;
-
-    static {
-        kce.h(new kce());
+    public ila(int i) {
+        this.b = true;
+        this.c = true;
+        this.a = true;
+        a();
     }
 
-    @Override
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        jla jlaVar = (jla) view;
-        jlaVar.setUser((TLRPC.User) lceVar.H);
-        jlaVar.c(lceVar.e, false);
-        jlaVar.setDivider(z);
-    }
+    public abstract void a();
 
-    @Override
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new jla(context, true, false, krdVar, false);
+    public abstract void b(float f, float f2);
+
+    public ila() {
+        this.b = true;
+        this.c = true;
+        a();
     }
 }

@@ -1,4 +1,7 @@
 package defpackage;
-public abstract class e5h {
-    public static final int a = 56;
+
+import java.util.List;
+import java.util.RandomAccess;
+public interface e5h extends List, RandomAccess {
+    e5h zzd(int i);
 }

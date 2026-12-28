@@ -1,32 +1,24 @@
 package defpackage;
+public final class yn6 implements Runnable {
+    public final byte a;
+    public final en3 b;
 
-import j$.util.Objects;
-public final class yn6 {
-    public final long a;
-    public final float b;
-    public final long c;
-
-    public yn6(xn6 xn6Var) {
-        this.a = xn6Var.a;
-        this.b = xn6Var.b;
-        this.c = xn6Var.c;
+    public yn6(en3 en3Var, byte b) {
+        this.a = b;
+        this.b = en3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        en3 en3Var = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new yn6(en3Var, (byte) 1));
+                return;
+            default:
+                en3Var.a("CANCELLED");
+                return;
         }
-        if (!(obj instanceof yn6)) {
-            return false;
-        }
-        yn6 yn6Var = (yn6) obj;
-        if (this.a == yn6Var.a && this.b == yn6Var.b && this.c == yn6Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
     }
 }

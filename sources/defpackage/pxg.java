@@ -1,73 +1,24 @@
 package defpackage;
+public final class pxg implements mz7 {
+    public static final pxg a = new Object();
+    public static final kf4 b = new kf4("durationMs", h50.o(emb.p(p9g.class, new o8g(1))));
+    public static final kf4 c = new kf4("imageSource", h50.o(emb.p(p9g.class, new o8g(2))));
+    public static final kf4 d = new kf4("imageFormat", h50.o(emb.p(p9g.class, new o8g(3))));
+    public static final kf4 e = new kf4("imageByteSize", h50.o(emb.p(p9g.class, new o8g(4))));
+    public static final kf4 f = new kf4("imageWidth", h50.o(emb.p(p9g.class, new o8g(5))));
+    public static final kf4 g = new kf4("imageHeight", h50.o(emb.p(p9g.class, new o8g(6))));
+    public static final kf4 h = new kf4("rotationDegrees", h50.o(emb.p(p9g.class, new o8g(7))));
 
-import java.math.RoundingMode;
-public abstract class pxg {
-    public static int a(int i, int i2) {
-        boolean z;
-        long j = i + i2;
-        int i3 = (int) j;
-        if (j == i3) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            return i3;
-        }
-        throw new ArithmeticException("overflow: checkedAdd(" + i + ", " + i2 + ")");
-    }
-
-    public static int b(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
-        if (i2 != 0) {
-            int i3 = i / i2;
-            int i4 = i - (i2 * i3);
-            if (i4 != 0) {
-                boolean z = true;
-                int i5 = ((i ^ i2) >> 31) | 1;
-                switch (u36.a[roundingMode.ordinal()]) {
-                    case 1:
-                        if (i4 != 0) {
-                            z = false;
-                        }
-                        v0h.b(z);
-                        return i3;
-                    case 2:
-                        return i3;
-                    case 3:
-                        if (i5 >= 0) {
-                            return i3;
-                        }
-                        break;
-                    case 4:
-                        break;
-                    case 5:
-                        if (i5 <= 0) {
-                            return i3;
-                        }
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int abs = Math.abs(i4);
-                        int abs2 = abs - (Math.abs(i2) - abs);
-                        if (abs2 == 0) {
-                            RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                            RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                            return i3;
-                        } else if (abs2 <= 0) {
-                            return i3;
-                        }
-                        break;
-                    default:
-                        ye5.i();
-                        return 0;
-                }
-                return i3 + i5;
-            }
-            return i3;
-        }
-        throw new ArithmeticException("/ by zero");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        ymh ymhVar = (ymh) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, ymhVar.a);
+        nz7Var.a(c, ymhVar.b);
+        nz7Var.a(d, ymhVar.c);
+        nz7Var.a(e, ymhVar.d);
+        nz7Var.a(f, ymhVar.e);
+        nz7Var.a(g, ymhVar.f);
+        nz7Var.a(h, ymhVar.g);
     }
 }

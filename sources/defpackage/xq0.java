@@ -1,24 +1,14 @@
 package defpackage;
-public final class xq0 implements qhe {
-    public final byte a;
-    public final fr0 b;
+public final class xq0 extends l87 {
+    public final ar0 p;
 
-    public xq0(fr0 fr0Var, byte b) {
-        this.a = b;
-        this.b = fr0Var;
+    public xq0(ar0 ar0Var) {
+        this.p = ar0Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        fr0 fr0Var = this.b;
-        switch (b) {
-            case 0:
-                fr0Var.Y = (uj1) obj;
-                return;
-            default:
-                an.h3(new y20(fr0Var, (opc) obj, (byte) 17));
-                return;
-        }
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.p.invalidate();
     }
 }

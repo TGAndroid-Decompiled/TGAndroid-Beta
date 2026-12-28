@@ -1,236 +1,90 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.BitSet;
-public final class i7b implements h7b {
-    public int a;
-    public int b;
-    public int c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public final Object h;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class i7b extends d01 implements uv7 {
+    public final FrameLayout R1;
+    public o4f S1;
+    public boolean T1;
 
-    public i7b(Canvas canvas) {
-        this.e = new BitSet();
-        this.f = new Matrix();
-        this.g = new ArrayList();
-        this.h = new ArrayList();
-        this.d = canvas;
-    }
-
-    @Override
-    public final void a(int i, ByteBuffer byteBuffer) {
-        j7b j7bVar = (j7b) this.h;
-        byteBuffer.asShortBuffer().get((short[]) this.e, j7bVar.j * j7bVar.b, i / 2);
-        byteBuffer.position(byteBuffer.position() + i);
-    }
-
-    @Override
-    public final Object b() {
-        return (short[]) this.e;
-    }
-
-    @Override
-    public final void c(int i, ByteBuffer byteBuffer) {
-        int i2 = ((j7b) this.h).b;
-        byteBuffer.asShortBuffer().put((short[]) this.f, 0, i * i2);
-        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
-    }
-
-    @Override
-    public final void d(int i, int i2) {
-        for (int i3 = 0; i3 < ((j7b) this.h).b * i2; i3++) {
-            ((short[]) this.e)[i + i3] = 0;
+    public i7b(Context context, wie wieVar) {
+        super(context, (e) null, false, false, wieVar);
+        kf9 kf9Var = this.m1;
+        int i = this.v0;
+        kf9Var.setPadding(i, 0, i, 0);
+        this.m1.setOnItemClickListener(new i79(this, (byte) 16));
+        qe3 qe3Var = new qe3();
+        qe3Var.m = false;
+        qe3Var.C = false;
+        qe3Var.o(h63.h);
+        qe3Var.n(350L);
+        this.m1.setItemAnimator(qe3Var);
+        int i2 = aje.X5;
+        q0(i2);
+        F(i2);
+        this.n1.setTitle(ki6.M0(2131744604, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.R1 = frameLayout;
+        kd6 kd6Var = new kd6(context, wieVar);
+        frameLayout.setPadding(0, nm.M(11.0f), 0, nm.M(11.0f));
+        kd6Var.setTextSize(1, 12.0f);
+        cke.X(kd6Var, aje.v6, wieVar);
+        cke.G(kd6Var, aje.Rc, wieVar);
+        kd6Var.setText(nm.S2(ki6.M0(2131744420, null), -1, 0, new zya(this, (byte) 13), null));
+        kd6Var.setGravity(17);
+        kd6Var.setMaxWidth(ym5.a(kd6Var.getText(), kd6Var.getPaint()));
+        frameLayout.addView(kd6Var, nqh.e(-2, -1, 17));
+        cke.h(aje.b5, wieVar, frameLayout);
+        this.b.addView(new lo4(getContext()), nqh.c(-1.0f, -1));
+        o4f o4fVar = this.S1;
+        if (o4fVar != null) {
+            o4fVar.O(false);
         }
     }
 
     @Override
-    public final void e(int i, int i2) {
-        short[] sArr = (short[]) this.e;
-        j7b j7bVar = (j7b) this.h;
-        int i3 = j7bVar.h / i2;
-        int i4 = j7bVar.b;
-        int i5 = i2 * i4;
-        int i6 = i * i4;
-        for (int i7 = 0; i7 < i3; i7++) {
-            int i8 = 0;
-            for (int i9 = 0; i9 < i5; i9++) {
-                i8 += sArr[(i7 * i5) + i6 + i9];
-            }
-            ((short[]) this.d)[i7] = (short) (i8 / i5);
+    public final void C() {
+        super.C();
+        yv7.f(this.a).n(this, yv7.B3);
+        yv7.f(this.a).n(this, yv7.E3);
+    }
+
+    @Override
+    public final jf9 C0(kf9 kf9Var) {
+        o4f o4fVar = new o4f(this.m1, getContext(), this.a, 0, true, new xq8(this, (byte) 29), this.K0);
+        this.S1 = o4fVar;
+        o4fVar.r = false;
+        return o4fVar;
+    }
+
+    @Override
+    public final CharSequence F0() {
+        return ki6.M0(2131744604, null);
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        o4f o4fVar;
+        if ((i == yv7.B3 || i == yv7.E3) && (o4fVar = this.S1) != null) {
+            o4fVar.O(true);
         }
     }
 
     @Override
-    public final int f(int i, int i2, int i3) {
-        return s((short[]) this.e, i, i2, i3);
-    }
-
-    @Override
-    public final void flush() {
-        this.c = 0;
-        this.a = 0;
-        this.b = 0;
-    }
-
-    @Override
-    public final void g() {
-        this.c = this.a;
-    }
-
-    @Override
-    public final Object h() {
-        return (short[]) this.f;
-    }
-
-    @Override
-    public final void i(int i) {
-        this.f = r((short[]) this.f, ((j7b) this.h).k, i);
-    }
-
-    @Override
-    public final boolean j() {
-        int i = this.a;
-        if (i != 0 && ((j7b) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void k(long j, int i, long j2) {
-        int i2 = 0;
-        while (true) {
-            j7b j7bVar = (j7b) this.h;
-            int i3 = j7bVar.b;
-            if (i2 < i3) {
-                short[] sArr = (short[]) this.g;
-                int i4 = (i * i3) + i2;
-                short s = sArr[i4];
-                short s2 = sArr[i4 + i3];
-                int i5 = j7bVar.m;
-                long j3 = (i5 + 1) * j2;
-                long j4 = j3 - (j7bVar.n * j);
-                long j5 = j3 - (i5 * j2);
-                ((short[]) this.f)[(j7bVar.k * i3) + i2] = (short) ((((j5 - j4) * s2) + (s * j4)) / j5);
-                i2++;
-            } else {
-                return;
+    public final void show() {
+        rs1 rs1Var;
+        long j = o5b.v(this.a, false).m().amount;
+        e R = LaunchActivity.R();
+        if (R instanceof yv1) {
+            yv1 yv1Var = (yv1) R;
+            if (yv1Var.g8() && (rs1Var = yv1Var.e0) != null) {
+                rs1Var.W();
             }
         }
-    }
-
-    @Override
-    public final Object l() {
-        return (short[]) this.g;
-    }
-
-    @Override
-    public final void m(int i, int i2, int i3, int i4, int i5) {
-        short[] sArr = (short[]) this.f;
-        short[] sArr2 = (short[]) this.e;
-        for (int i6 = 0; i6 < i2; i6++) {
-            int i7 = (i3 * i2) + i6;
-            int i8 = (i5 * i2) + i6;
-            int i9 = (i4 * i2) + i6;
-            for (int i10 = 0; i10 < i; i10++) {
-                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
-                i7 += i2;
-                i9 += i2;
-                i8 += i2;
-            }
-        }
-    }
-
-    @Override
-    public final void n(int i) {
-        this.g = r((short[]) this.g, ((j7b) this.h).l, i);
-    }
-
-    @Override
-    public final int o() {
-        return 2;
-    }
-
-    @Override
-    public final void p(int i) {
-        this.e = r((short[]) this.e, ((j7b) this.h).j, i);
-    }
-
-    @Override
-    public final int q(int i, int i2) {
-        return s((short[]) this.d, 0, i, i2);
-    }
-
-    public final short[] r(short[] sArr, int i, int i2) {
-        int length = sArr.length;
-        int i3 = ((j7b) this.h).b;
-        int i4 = length / i3;
-        if (i + i2 <= i4) {
-            return sArr;
-        }
-        return Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
-    }
-
-    public final int s(short[] sArr, int i, int i2, int i3) {
-        int i4 = i * ((j7b) this.h).b;
-        int i5 = 255;
-        int i6 = 1;
-        int i7 = 0;
-        int i8 = 0;
-        while (i2 <= i3) {
-            int i9 = 0;
-            for (int i10 = 0; i10 < i2; i10++) {
-                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
-            }
-            if (i9 * i7 < i6 * i2) {
-                i7 = i2;
-                i6 = i9;
-            }
-            if (i9 * i5 > i8 * i2) {
-                i5 = i2;
-                i8 = i9;
-            }
-            i2++;
-        }
-        this.a = i6 / i7;
-        this.b = i8 / i5;
-        return i7;
-    }
-
-    public final void t() {
-        ((Canvas) this.d).restore();
-        ArrayList arrayList = (ArrayList) this.g;
-        ((Matrix) this.f).set((Matrix) kl4.n(1, arrayList));
-        if (((BitSet) this.e).get(arrayList.size())) {
-            this.c--;
-        }
-        this.a--;
-    }
-
-    public final void u(boolean z) {
-        ArrayList arrayList = (ArrayList) this.g;
-        ((BitSet) this.e).set(arrayList.size(), z);
-        if (z) {
-            this.c++;
-        }
-        arrayList.add(new Matrix((Matrix) this.f));
-        this.a++;
-    }
-
-    public i7b(j7b j7bVar) {
-        this.h = j7bVar;
-        int i = j7bVar.h;
-        this.d = new short[i];
-        int i2 = i * j7bVar.b;
-        this.e = new short[i2];
-        this.f = new short[i2];
-        this.g = new short[i2];
+        super.show();
+        yv7.f(this.a).b(this, yv7.B3);
+        yv7.f(this.a).b(this, yv7.E3);
     }
 }

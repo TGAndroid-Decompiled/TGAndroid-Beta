@@ -1,227 +1,119 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.concurrent.ExecutorService;
-import org.telegram.SQLite.SQLiteDatabase;
-public abstract class sw2 {
-    public static void A(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
-        sQLiteDatabase.executeFast(str4).stepThis().dispose();
+import android.app.Activity;
+import java.util.HashMap;
+import org.telegram.ui.Wallet.c;
+public final class sw2 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
+
+    public sw2(zm3 zm3Var, boolean z, boolean z2, boolean z3, Activity activity) {
+        this.a = (byte) 1;
+        this.e = zm3Var;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.f = activity;
     }
 
-    public static float B(float f, float f2, float f3, float f4) {
-        return f4 - ((f + f2) / f3);
-    }
-
-    public static float C(float f, float f2, float f3, float f4) {
-        return Math.max(f4, (f - f2) / f3);
-    }
-
-    public static void D(zx3 zx3Var, zx3 zx3Var2) {
-        if (zx3Var != zx3Var2) {
-            if (zx3Var2 != null) {
-                zx3Var2.d(null);
-            }
-            if (zx3Var != null) {
-                zx3Var.c(null);
-            }
-        }
-    }
-
-    public static boolean a(int i, int i2, int i3) {
-        switch (i) {
+    @Override
+    public final void run() {
+        q95 q95Var;
+        String p;
+        byte b = this.a;
+        boolean z = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                hx2 hx2Var = (hx2) obj2;
+                HashMap hashMap = (HashMap) obj;
+                if (y21.a) {
+                    tg4.b("sync contacts by alert");
+                }
+                hx2Var.F(hashMap, true, this.b, this.c, false, false, this.d);
+                return;
             case 1:
-                if (((i2 + i3) & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if ((i2 & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (i3 % 3 == 0) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if ((i2 + i3) % 3 == 0) {
-                    return true;
-                }
-                return false;
-            case 5:
-                if ((((i3 / 3) + (i2 / 2)) & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 6:
-                if ((i2 * i3) % 6 == 0) {
-                    return true;
-                }
-                return false;
-            case 7:
-                if ((i2 * i3) % 6 < 3) {
-                    return true;
-                }
-                return false;
-            default:
-                if (((((i2 * i3) % 3) + i2 + i3) & 1) == 0) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    public static tw2 b() {
-        ?? mw2Var = new mw2();
-        mw2Var.f = Integer.MIN_VALUE;
-        mw2Var.g = Integer.MAX_VALUE;
-        return mw2Var;
-    }
-
-    public static ww2 c() {
-        ?? mw2Var = new mw2();
-        mw2Var.e = Long.MIN_VALUE;
-        mw2Var.f = Long.MAX_VALUE;
-        return mw2Var;
-    }
-
-    public static yw2 d() {
-        ?? mw2Var = new mw2();
-        mw2Var.d = Collections.EMPTY_SET;
-        return mw2Var;
-    }
-
-    public static ex2 e() {
-        return new mw2();
-    }
-
-    public static yw2 f() {
-        return new mw2();
-    }
-
-    public static yw2 g() {
-        ?? mw2Var = new mw2();
-        mw2Var.d = Collections.EMPTY_SET;
-        return mw2Var;
-    }
-
-    public static byte h(int i) {
-        byte b = 1;
-        if (i != 1) {
-            b = 2;
-            if (i != 2) {
-                b = 3;
-                if (i != 3) {
-                    if (i == 4) {
-                        return (byte) 4;
+                zm3 zm3Var = (zm3) obj2;
+                Activity activity = (Activity) obj;
+                if (zm3Var.getParentActivity() != null) {
+                    zm3Var.y2 = false;
+                    boolean z2 = this.c;
+                    boolean z3 = this.d;
+                    if (z || z2 || z3) {
+                        zm3Var.E0 = true;
+                        if (z && ix7.A0(activity)) {
+                            nuh.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new z72(new av1(zm3Var, activity, (byte) 16), (byte) 3));
+                            return;
+                        } else if (z2 && zm3Var.Z1 && zm3Var.getUserConfig().Y && activity.shouldShowRequestPermissionRationale("android.permission.READ_CONTACTS")) {
+                            ze zeVar = qk.v(activity, new ak3(zm3Var, (byte) 0)).a;
+                            zm3Var.Y1 = zeVar;
+                            zm3Var.showDialog(zeVar);
+                            return;
+                        } else if (z3 && activity.shouldShowRequestPermissionRationale("android.permission.WRITE_EXTERNAL_STORAGE")) {
+                            if (activity instanceof ti0) {
+                                ze x = ((ti0) activity).x(2131624139, ki6.M0(2131746864, null));
+                                zm3Var.Y1 = x;
+                                zm3Var.showDialog(x);
+                                return;
+                            }
+                            return;
+                        } else {
+                            zm3Var.J2(true);
+                            return;
+                        }
                     }
-                    throw null;
+                    return;
                 }
-            }
-        }
-        return b;
-    }
-
-    public static float i(float f, float f2, float f3, float f4) {
-        return (f * f2) + f3 + f4;
-    }
-
-    public static float j(float f, float f2, float f3, float f4, float f5) {
-        return Math.max(f5, Math.min(f4, (f - f2) / f3));
-    }
-
-    public static int k(int i, int i2, String str) {
-        return (str.hashCode() + i) * i2;
-    }
-
-    public static int l(int i, int i2, ArrayList arrayList) {
-        return i2 - (arrayList.size() + i);
-    }
-
-    public static Bundle m(String str, boolean z) {
-        Bundle bundle = new Bundle();
-        bundle.putBoolean(str, z);
-        return bundle;
-    }
-
-    public static String n(int i, int i2, String str) {
-        return str.substring(i2, str.length() - i);
-    }
-
-    public static String o(String str, StringBuilder sb) {
-        return str + ((Object) sb);
-    }
-
-    public static StringBuilder p(String str, int i, String str2, int i2, String str3) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        sb.append(i2);
-        sb.append(str3);
-        return sb;
-    }
-
-    public static void q(float f, int i, int i2, TextView textView, String str) {
-        textView.setTextSize(i, f);
-        textView.setText(qo6.M0(i2, str));
-    }
-
-    public static void r(kq3 kq3Var, int i, ArrayList arrayList) {
-        arrayList.add(new iq3(kq3Var, i));
-    }
-
-    public static void s(o14 o14Var) {
-        if (o14Var instanceof AutoCloseable) {
-            o14Var.close();
-        } else if (!(o14Var instanceof ExecutorService)) {
-            lf8.d();
-        } else {
-            throw null;
+                return;
+            default:
+                c cVar = (c) obj2;
+                w7f w7fVar = (w7f) obj;
+                c.V("getSecretPhrase: ready!");
+                b2d b2dVar = (b2d) cVar.e;
+                if (cVar.c.f(b2dVar.public_key)) {
+                    c.V("getSecretPhrase: device has secured phrase, requesting");
+                    db5 db5Var = cVar.c;
+                    byte[] bArr = b2dVar.public_key;
+                    m62 m62Var = new m62(cVar, w7fVar, z, (byte) 2);
+                    if (bArr == null) {
+                        p = "";
+                    } else {
+                        db5Var.getClass();
+                        p = db5.p(bArr);
+                    }
+                    db5.i.execute(new kg2(db5Var, db5Var.l(), p, true, (d8f) m62Var));
+                    return;
+                } else if (!b2dVar.backup_enabled) {
+                    c.o("getSecretPhrase: no server backup!");
+                    w7fVar.a(null, "NO_LOCAL_BACKUP");
+                    return;
+                } else {
+                    c.V("getSecretPhrase: exportSecretPhrase through password request");
+                    int i = cVar.a;
+                    tb tbVar = new tb((byte) 5);
+                    mq0 mq0Var = new mq0(cVar, w7fVar, (byte) 2);
+                    if (!z) {
+                        q95Var = null;
+                    } else {
+                        q95Var = new q95(cVar, w7fVar);
+                    }
+                    ba8.a(i, tbVar, null, null, null, mq0Var, this.c, this.d, new h64((r45) null, q95Var));
+                    return;
+                }
         }
     }
 
-    public static void t(TextView textView, int i, float f) {
-        textView.setTextSize(i, f);
-        textView.setTypeface(an.o());
-    }
-
-    public static void u(Object obj) {
-        if (obj == null) {
-            return;
-        }
-        zwd.f();
-    }
-
-    public static void v(String str, int i, x51 x51Var, int i2, int i3) {
-        x51Var.Q(i2, i3, qo6.M0(i, str)).j();
-    }
-
-    public static void w(StringBuilder sb, int i, String str, int i2, String str2) {
-        sb.append(i);
-        sb.append(str);
-        sb.append(i2);
-        sb.append(str2);
-    }
-
-    public static void x(SQLiteDatabase sQLiteDatabase, String str) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-    }
-
-    public static void y(SQLiteDatabase sQLiteDatabase, String str, String str2) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-    }
-
-    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
+    public sw2(Object obj, Object obj2, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.f = obj2;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
     }
 }

@@ -1,17 +1,34 @@
 package defpackage;
-public final class l7g implements t68 {
-    public static final l7g a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class l7g extends c4 {
+    public static final Parcelable.Creator<l7g> CREATOR = new sbg((byte) 16);
+    public final String a;
+
+    public l7g(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof l7g)) {
+            return false;
+        }
+        return gf1.d(this.a, ((l7g) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.s(parcel, r);
     }
 }

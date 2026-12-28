@@ -1,110 +1,176 @@
 package defpackage;
 
-import j$.time.LocalDate;
-import j$.time.Period;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
 import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class r99 {
-    public final int a;
-    public boolean b;
-    public t99 c;
-    public final boolean[] g;
-    public boolean i;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList j = new ArrayList();
+public final class r99 extends LinearLayout implements tie {
+    public final byte a = 0;
+    public final wie b;
+    public final TextView c;
+    public final View d;
+    public final TextView e;
 
-    public r99(int i, int i2) {
-        boolean[] zArr = new boolean[2];
-        this.g = zArr;
-        this.a = i2;
-        if (i2 <= 0) {
-            zArr[0] = true;
+    public r99(Activity activity, int i, long j, String str, wie wieVar) {
+        super(activity);
+        String str2;
+        setOrientation(1);
+        this.b = wieVar;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(nm.o());
+        textView.setTextAlignment(4);
+        textView.setLineSpacing(nm.M(1.66f), 1.0f);
+        textView.setGravity(17);
+        l77 l77Var = new l77(activity, (byte) 5);
+        this.d = l77Var;
+        l77Var.setTextAlignment(4);
+        l77Var.setGravity(17);
+        l77Var.setTextSize(1, 12.0f);
+        l77Var.setLineSpacing(nm.M(2.0f), 1.0f);
+        l77Var.setGravity(1);
+        ImageView imageView = new ImageView(activity);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        l77Var.setMaxWidth(nm.M(160.0f));
+        int i2 = 22;
+        if (i == 9) {
+            imageView.setImageResource(2131231616);
+            textView.setText(ki6.M0(2131742242, null));
+            l77Var.setText(ki6.M0(2131742243, null));
+            l77Var.setMaxWidth(Math.min(nm.M(160.0f), ym5.a(l77Var.getText(), l77Var.getPaint())));
+        } else if ("hello".equalsIgnoreCase(str)) {
+            imageView.setImageResource(2131231616);
+            textView.setText(ki6.M0(2131752708, null));
+            l77Var.setText(ki6.M0(2131752709, null));
+            l77Var.setMaxWidth(Math.min(nm.M(160.0f), ym5.a(l77Var.getText(), l77Var.getPaint())));
+        } else if ("away".equalsIgnoreCase(str)) {
+            imageView.setImageResource(2131231613);
+            textView.setText(ki6.M0(2131752776, null));
+            l77Var.setText(ki6.M0(2131752777, null));
+            l77Var.setMaxWidth(Math.min(nm.M(160.0f), ym5.a(l77Var.getText(), l77Var.getPaint())));
         } else {
-            ArrayList arrayList = new ArrayList();
-            HashSet hashSet = new HashSet();
-            String valueOf = String.valueOf(i2);
-            for (int i3 = 0; i3 < valueOf.length(); i3++) {
-                int charAt = valueOf.charAt(i3) - '0';
-                if (charAt >= 0 && charAt <= 9) {
-                    arrayList.add(Integer.valueOf(charAt));
-                    hashSet.add(Integer.valueOf(charAt));
+            if (i == 5) {
+                imageView.setImageResource(2131231624);
+                p99 c = q99.f(b6f.w0).c(j);
+                if (c == null) {
+                    str2 = str;
+                } else {
+                    str2 = c.b;
                 }
+                textView.setText(ki6.M0(2131752610, null));
+                l77Var.setMaxWidth(nm.M(208.0f));
+                l77Var.setTextAlignment(2);
+                l77Var.setGravity(3);
+                l77Var.setText(nm.X2(ki6.a0(null, null, 2131752612, str2)));
+                l77Var.setPadding(nm.M(28.0f), 0, 0, 0);
+                l77 l77Var2 = new l77(activity, (byte) 5);
+                this.e = l77Var2;
+                l77Var2.setMaxWidth(nm.M(208.0f));
+                l77Var2.setTextAlignment(2);
+                l77Var2.setGravity(3);
+                l77Var2.setTextSize(1, 13.0f);
+                l77Var2.setText(nm.X2(ki6.M0(2131752611, null)));
+                l77Var2.setPadding(nm.M(28.0f), 0, 0, 0);
             }
-            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-            String[] strArr = u99.s;
-            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
-            q57.e0(i).n0(tL_inputStickerSetShortName, 0, false, false, new mn7(this, hashSet, arrayList, (byte) 6));
+            i2 = 12;
         }
-        String str = u99.s[Utilities.b.nextInt(3)];
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
-        q57.e0(i).n0(tL_inputStickerSetShortName2, 0, false, false, new ee5(this, str, (byte) 27));
+        int i3 = i2;
+        addView(imageView, nqh.t(78, 78, 49, 20, 17, 20, 9));
+        addView(textView, nqh.t(-2, -2, 49, 20, 0, 20, 6));
+        addView(l77Var, nqh.t(-2, -2, 49, i3, 0, i3, ((l77) this.e) == null ? 19 : 9));
+        View view = (l77) this.e;
+        if (view != null) {
+            addView(view, nqh.t(-2, -2, 49, 12, 0, 12, 19));
+        }
+        updateColors();
     }
 
-    public static r99 c(int i, TLRPC.UserFull userFull, r99 r99Var) {
-        int i2;
-        TL_account.TL_birthday tL_birthday;
-        if (il6.e(2) && hm0.d(userFull)) {
-            if (userFull != null && (tL_birthday = userFull.birthday) != null && (tL_birthday.flags & 1) != 0) {
-                i2 = Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
-            } else {
-                i2 = 0;
-            }
-            if (r99Var != null) {
-                if (r99Var.a == i2) {
-                    return r99Var;
-                }
-                r99Var.b(false);
-            }
-            return new r99(i, i2);
-        } else if (r99Var != null) {
-            r99Var.b(false);
-            return null;
-        } else {
-            return null;
-        }
-    }
-
-    public final void a() {
-        if (!this.b && this.f.size() >= this.e.size()) {
-            boolean[] zArr = this.g;
-            int i = 0;
-            if (zArr[0] && zArr[1]) {
-                this.b = true;
-                ArrayList arrayList = this.h;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((Runnable) obj).run();
-                }
-                arrayList.clear();
-            }
-        }
-    }
-
-    public final void b(boolean z) {
-        if (!z && !this.j.isEmpty()) {
-            this.i = true;
-            return;
-        }
-        this.h.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                ((t99) arrayList.get(i)).J();
-                i++;
-            } else {
-                arrayList.clear();
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        switch (this.a) {
+            case 0:
                 return;
-            }
+            default:
+                hashSet.add(Integer.valueOf(aje.A6));
+                return;
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(48.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        byte b = this.a;
+        TextView textView = this.e;
+        TextView textView2 = this.c;
+        wie wieVar = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                l77 l77Var = (l77) view;
+                if (textView2 != null && l77Var != null) {
+                    int i = aje.Tc;
+                    textView2.setTextColor(aje.u0(i, wieVar));
+                    l77Var.setTextColor(aje.u0(i, wieVar));
+                    l77 l77Var2 = (l77) textView;
+                    if (l77Var2 != null) {
+                        l77Var2.setTextColor(aje.u0(i, wieVar));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                int i2 = aje.A6;
+                ((ImageView) view).setColorFilter(new PorterDuffColorFilter(aje.u0(i2, wieVar), PorterDuff.Mode.SRC_IN));
+                textView2.setTextColor(aje.u0(i2, wieVar));
+                textView.setTextColor(aje.q1(0.75f, aje.u0(i2, wieVar)));
+                return;
+        }
+    }
+
+    private final void a(HashSet hashSet) {
+    }
+
+    public r99(Context context, ln9 ln9Var, wie wieVar) {
+        super(context);
+        this.b = wieVar;
+        setOrientation(0);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, nqh.t(42, 42, 19, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setGravity(5);
+        addView(textView, nqh.t(-2, -2, 19, 8, 0, 0, 0));
+        addView(new Space(context), nqh.p(0, -2, 1.0f, 119));
+        addView(textView2, nqh.t(-2, -2, 21, 8, 0, 0, 0));
+        imageView.setImageResource(ln9Var.a);
+        textView.setText(ln9Var.b);
+        textView2.setText((CharSequence) ln9Var.c.get(0));
+        updateColors();
     }
 }

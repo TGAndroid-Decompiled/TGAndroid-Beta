@@ -1,3 +1,3 @@
 package defpackage;
-public interface o2 extends xk6 {
+public interface o2 extends se6 {
 }

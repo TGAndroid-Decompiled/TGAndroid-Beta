@@ -2,27 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class r6c extends TLObject {
-    public static final int a = 0;
-    public String title;
-    public String url;
+public final class r6c extends q6c {
+    public String shortcut;
 
     @Override
     public final String getName() {
-        return "paymentFormMethod";
+        return "inputQuickReplyShortcut";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
+        this.shortcut = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1996951013);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(609840449);
+        outputSerializedData.writeString(this.shortcut);
     }
 }

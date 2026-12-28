@@ -1,240 +1,245 @@
 package defpackage;
 
-import java.util.Locale;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class y7g {
-    public static final Logger e = Logger.getLogger(y7g.class.getName());
-    public static final boolean f = hrg.e;
-    public g9a a;
-    public final byte[] b;
-    public final int c;
-    public int d;
+import android.os.Parcel;
+import android.os.RemoteException;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.atomic.AtomicLong;
+public class y7g implements OnCompleteListener, xh9 {
+    public final byte a;
+    public Object b;
+    public Object c;
+    public Object d;
 
-    public y7g(int i, byte[] bArr) {
-        int length = bArr.length;
-        if (((length - i) | i) >= 0) {
-            this.b = bArr;
-            this.d = 0;
-            this.c = i;
-            return;
-        }
-        Locale locale = Locale.US;
-        po6.j(w50.h(length, i, "Array range is invalid. Buffer.length=", ", offset=0, length="));
-        throw null;
-    }
-
-    public static int a(String str) {
-        int length;
-        try {
-            length = wrg.c(str);
-        } catch (rrg unused) {
-            length = str.getBytes(dfg.a).length;
-        }
-        return b(length) + length;
-    }
-
-    public static int b(int i) {
-        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
-    }
-
-    public static int c(long j) {
-        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
-    }
-
-    public static int r(int i, o3g o3gVar, vmg vmgVar) {
-        return o3gVar.b(vmgVar) + (b(i << 3) << 1);
-    }
-
-    public final void d(int i, byte[] bArr) {
-        try {
-            System.arraycopy(bArr, 0, this.b, this.d, i);
-            this.d += i;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new fp2(this.d, this.c, i, e2);
-        }
-    }
-
-    public final void e(int i, v6g v6gVar) {
-        o((i << 3) | 2);
-        o(v6gVar.h());
-        d(v6gVar.h(), v6gVar.b);
-    }
-
-    public final void f(int i, int i2) {
-        o((i << 3) | 5);
-        g(i2);
-    }
-
-    public final void g(int i) {
-        int i2 = this.d;
-        try {
-            byte[] bArr = this.b;
-            bArr[i2] = (byte) i;
-            bArr[i2 + 1] = (byte) (i >> 8);
-            bArr[i2 + 2] = (byte) (i >> 16);
-            bArr[i2 + 3] = (byte) (i >> 24);
-            this.d = i2 + 4;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new fp2(i2, this.c, 4, e2);
-        }
-    }
-
-    public final void h(int i, long j) {
-        o((i << 3) | 1);
-        i(j);
-    }
-
-    public final void i(long j) {
-        int i = this.d;
-        try {
-            byte[] bArr = this.b;
-            bArr[i] = (byte) j;
-            bArr[i + 1] = (byte) (j >> 8);
-            bArr[i + 2] = (byte) (j >> 16);
-            bArr[i + 3] = (byte) (j >> 24);
-            bArr[i + 4] = (byte) (j >> 32);
-            bArr[i + 5] = (byte) (j >> 40);
-            bArr[i + 6] = (byte) (j >> 48);
-            bArr[i + 7] = (byte) (j >> 56);
-            this.d = i + 8;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new fp2(i, this.c, 8, e2);
-        }
-    }
-
-    public final void j(int i, int i2) {
-        o(i << 3);
-        k(i2);
-    }
-
-    public final void k(int i) {
-        if (i >= 0) {
-            o(i);
-        } else {
-            q(i);
-        }
-    }
-
-    public final void l(int i, String str) {
-        o((i << 3) | 2);
-        int i2 = this.d;
-        try {
-            int b = b(str.length() * 3);
-            int b2 = b(str.length());
-            int i3 = this.c;
-            byte[] bArr = this.b;
-            if (b2 == b) {
-                int i4 = i2 + b2;
-                this.d = i4;
-                int b3 = wrg.b(str, bArr, i4, i3 - i4);
-                this.d = i2;
-                o((b3 - i2) - b2);
-                this.d = b3;
+    public y7g(String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 7:
+                y7g y7gVar = new y7g((byte) 6);
+                this.b = y7gVar;
+                this.d = y7gVar;
+                this.c = str;
                 return;
-            }
-            o(wrg.c(str));
-            int i5 = this.d;
-            this.d = wrg.b(str, bArr, i5, i3 - i5);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new fp2(e2);
-        } catch (rrg e3) {
-            this.d = i2;
-            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(dfg.a);
-            try {
-                int length = bytes.length;
-                o(length);
-                d(length, bytes);
-            } catch (IndexOutOfBoundsException e4) {
-                throw new fp2(e4);
-            }
+            case 11:
+                y7g y7gVar2 = new y7g((byte) 8);
+                this.b = y7gVar2;
+                this.d = y7gVar2;
+                this.c = str;
+                return;
+            case 16:
+                y7g y7gVar3 = new y7g((byte) 10);
+                this.b = y7gVar3;
+                this.d = y7gVar3;
+                this.c = str;
+                return;
+            default:
+                ck9 ck9Var = new ck9((byte) 22, false);
+                this.b = ck9Var;
+                this.d = ck9Var;
+                this.c = str;
+                return;
         }
     }
 
-    public final void m(int i, int i2) {
-        o((i << 3) | i2);
-    }
-
-    public final void n(int i, int i2) {
-        o(i << 3);
-        o(i2);
-    }
-
-    public final void o(int i) {
-        IndexOutOfBoundsException indexOutOfBoundsException;
-        int i2 = this.d;
-        while (true) {
-            int i3 = i & (-128);
-            try {
-                byte[] bArr = this.b;
-                int i4 = i2 + 1;
-                if (i3 == 0) {
-                    bArr[i2] = (byte) i;
-                    this.d = i4;
-                    return;
-                }
-                try {
-                    bArr[i2] = (byte) (i | 128);
-                    i >>>= 7;
-                    i2 = i4;
-                } catch (IndexOutOfBoundsException e2) {
-                    indexOutOfBoundsException = e2;
-                    i2 = i4;
-                }
-                indexOutOfBoundsException = e2;
-                i2 = i4;
-            } catch (IndexOutOfBoundsException e3) {
-                indexOutOfBoundsException = e3;
-            }
-            throw new fp2(i2, this.c, 1, indexOutOfBoundsException);
+    public final void a(l85 l85Var) {
+        try {
+            lyh lyhVar = (lyh) this.c;
+            d7g d7gVar = new d7g(l85Var);
+            Parcel R = lyhVar.R();
+            yig.c(R, d7gVar);
+            lyhVar.V(R, 9);
+        } catch (RemoteException e) {
+            i1g.i(e);
         }
     }
 
-    public final void p(int i, long j) {
-        o(i << 3);
-        q(j);
-    }
-
-    public final void q(long j) {
-        int i;
-        int i2 = this.d;
-        boolean z = f;
-        byte[] bArr = this.b;
-        int i3 = this.c;
-        if (z && i3 - i2 >= 10) {
-            int i4 = i2;
-            long j2 = j;
-            while ((j2 & (-128)) != 0) {
-                hrg.c.u(bArr, hrg.f + i4, (byte) (((int) j2) | 128));
-                j2 >>>= 7;
-                i4++;
-            }
-            i = i4 + 1;
-            hrg.c.u(bArr, hrg.f + i4, (byte) j2);
+    @Override
+    public final void accept(Object obj, Object obj2) {
+        boolean z;
+        ghg ghgVar = (ghg) this.b;
+        String str = (String) this.c;
+        a96 a96Var = (a96) this.d;
+        lji ljiVar = (lji) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        if (ghgVar.G == 2) {
+            z = true;
         } else {
-            int i5 = i2;
-            long j3 = j;
-            while ((j3 & (-128)) != 0) {
-                int i6 = i5 + 1;
-                try {
-                    bArr[i5] = (byte) (((int) j3) | 128);
-                    j3 >>>= 7;
-                    i5 = i6;
-                } catch (IndexOutOfBoundsException e2) {
-                    e = e2;
-                    i = i6;
-                    throw new fp2(i, i3, 1, e);
-                }
-            }
-            i = i5 + 1;
-            try {
-                bArr[i5] = (byte) j3;
-            } catch (IndexOutOfBoundsException e3) {
-                e = e3;
-                throw new fp2(i, i3, 1, e);
-            }
+            z = false;
         }
-        this.d = i;
+        dvh.j("Not connected to device", z);
+        g9g g9gVar = (g9g) ljiVar.k();
+        Parcel R = g9gVar.R();
+        R.writeString(str);
+        pig.c(R, a96Var);
+        g9gVar.W(R, 13);
+        synchronized (ghgVar.s) {
+            if (ghgVar.p != null) {
+                ghgVar.i(2477);
+            }
+            ghgVar.p = taskCompletionSource;
+        }
+    }
+
+    public final void b(int i, String str, String str2) {
+        ((HashMap) this.b).put(str, str2);
+        ((HashMap) this.c).put(str2, str);
+        ((HashMap) this.d).put(str, Integer.valueOf(i));
+    }
+
+    public final void c(Object obj, String str) {
+        y7g y7gVar = new y7g((byte) 6);
+        ((y7g) this.d).d = y7gVar;
+        this.d = y7gVar;
+        y7gVar.b = obj;
+        y7gVar.c = str;
+    }
+
+    @Override
+    public final void onComplete(Task task) {
+        String str = (String) this.c;
+        ScheduledFuture scheduledFuture = (ScheduledFuture) this.d;
+        wta wtaVar = ((gy9) this.b).a;
+        synchronized (wtaVar) {
+            wtaVar.remove(str);
+        }
+        scheduledFuture.cancel(false);
+    }
+
+    public final String toString() {
+        String str = "";
+        switch (this.a) {
+            case 4:
+                StringBuilder sb = new StringBuilder(32);
+                sb.append((String) this.c);
+                sb.append('{');
+                ck9 ck9Var = (ck9) this.b;
+                while (true) {
+                    ck9Var = (ck9) ck9Var.c;
+                    if (ck9Var != null) {
+                        Object obj = ck9Var.b;
+                        sb.append(str);
+                        if (obj != null && obj.getClass().isArray()) {
+                            String deepToString = Arrays.deepToString(new Object[]{obj});
+                            sb.append((CharSequence) deepToString, 1, deepToString.length() - 1);
+                        } else {
+                            sb.append(obj);
+                        }
+                        str = ", ";
+                    } else {
+                        sb.append('}');
+                        return sb.toString();
+                    }
+                }
+                break;
+            case 7:
+                StringBuilder sb2 = new StringBuilder(32);
+                sb2.append((String) this.c);
+                sb2.append('{');
+                y7g y7gVar = (y7g) ((y7g) this.b).d;
+                while (y7gVar != null) {
+                    Object obj2 = y7gVar.b;
+                    sb2.append(str);
+                    String str2 = (String) y7gVar.c;
+                    if (str2 != null) {
+                        sb2.append(str2);
+                        sb2.append('=');
+                    }
+                    if (obj2 != null && obj2.getClass().isArray()) {
+                        String deepToString2 = Arrays.deepToString(new Object[]{obj2});
+                        sb2.append((CharSequence) deepToString2, 1, deepToString2.length() - 1);
+                    } else {
+                        sb2.append(obj2);
+                    }
+                    y7gVar = (y7g) y7gVar.d;
+                    str = ", ";
+                }
+                sb2.append('}');
+                return sb2.toString();
+            case 11:
+                StringBuilder sb3 = new StringBuilder(32);
+                sb3.append((String) this.c);
+                sb3.append('{');
+                y7g y7gVar2 = (y7g) ((y7g) this.b).d;
+                while (y7gVar2 != null) {
+                    Object obj3 = y7gVar2.b;
+                    sb3.append(str);
+                    String str3 = (String) y7gVar2.c;
+                    if (str3 != null) {
+                        sb3.append(str3);
+                        sb3.append('=');
+                    }
+                    if (obj3 != null && obj3.getClass().isArray()) {
+                        String deepToString3 = Arrays.deepToString(new Object[]{obj3});
+                        sb3.append((CharSequence) deepToString3, 1, deepToString3.length() - 1);
+                    } else {
+                        sb3.append(obj3);
+                    }
+                    y7gVar2 = (y7g) y7gVar2.d;
+                    str = ", ";
+                }
+                sb3.append('}');
+                return sb3.toString();
+            case 16:
+                StringBuilder sb4 = new StringBuilder(32);
+                sb4.append((String) this.c);
+                sb4.append('{');
+                y7g y7gVar3 = (y7g) ((y7g) this.b).d;
+                while (y7gVar3 != null) {
+                    Object obj4 = y7gVar3.b;
+                    sb4.append(str);
+                    String str4 = (String) y7gVar3.c;
+                    if (str4 != null) {
+                        sb4.append(str4);
+                        sb4.append('=');
+                    }
+                    if (obj4 != null && obj4.getClass().isArray()) {
+                        String deepToString4 = Arrays.deepToString(new Object[]{obj4});
+                        sb4.append((CharSequence) deepToString4, 1, deepToString4.length() - 1);
+                    } else {
+                        sb4.append(obj4);
+                    }
+                    y7gVar3 = (y7g) y7gVar3.d;
+                    str = ", ";
+                }
+                sb4.append('}');
+                return sb4.toString();
+            default:
+                return super.toString();
+        }
+    }
+
+    public y7g(byte b, Object obj, Object obj2, String str) {
+        this.a = b;
+        this.b = obj;
+        this.c = str;
+        this.d = obj2;
+    }
+
+    public y7g() {
+        this.a = (byte) 9;
+        this.b = new HashMap();
+        this.c = new HashMap();
+        this.d = new HashMap();
+    }
+
+    public y7g(ai9 ai9Var) {
+        this.a = (byte) 5;
+        this.d = ai9Var;
+        this.c = new AtomicLong((gf1.b.nextLong() & 65535) * 10000);
+    }
+
+    public y7g(u6a u6aVar, lyh lyhVar) {
+        this.a = (byte) 1;
+        this.c = lyhVar;
+        dvh.h(u6aVar);
+        this.b = u6aVar;
+    }
+
+    public y7g(byte b) {
+        this.a = b;
     }
 }

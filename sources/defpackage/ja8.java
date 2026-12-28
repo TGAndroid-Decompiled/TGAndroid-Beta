@@ -1,125 +1,125 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class ja8 extends e {
-    public final CharSequence a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public s28 f;
-    public y18 h;
-    public cee n;
-    public boolean r;
+import android.graphics.Path;
+import android.util.Log;
+public final class ja8 {
+    public char a;
+    public final float[] b;
 
-    public ja8(CharSequence charSequence, ArrayList arrayList, int i, int i2, int i3) {
-        super(null);
-        this.a = charSequence;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.r = !arrayList.isEmpty();
+    public ja8(ja8 ja8Var) {
+        this.a = ja8Var.a;
+        float[] fArr = ja8Var.b;
+        this.b = luh.b(fArr.length, fArr);
     }
 
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231249);
-        this.simpleActionBar.setTitle(this.a);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new t46(this, (byte) 16));
-        FrameLayout frameLayout = new FrameLayout(context);
-        cee ceeVar = new cee(this, new j35(this, (byte) 26), new ha8(this, (byte) 0), null);
-        this.n = ceeVar;
-        ceeVar.z1();
-        this.n.setSectionsDrawBackground(true);
-        frameLayout.addView(this.n, tzg.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override
-    public final oo9 getListViewForSimpleGlass() {
-        return this.n;
-    }
-
-    public final boolean h0() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() != 1 || ((fa8) arrayList.get(0)).a != 0 || ((fa8) arrayList.get(0)).b != 1439) {
-            return false;
+    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
+        double d;
+        double d2;
+        boolean z3;
+        double radians = Math.toRadians(f7);
+        double cos = Math.cos(radians);
+        double sin = Math.sin(radians);
+        double d3 = f;
+        double d4 = f2;
+        double d5 = f5;
+        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
+        double d7 = f6;
+        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
+        double d9 = f4;
+        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
+        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
+        double d12 = d6 - d10;
+        double d13 = d8 - d11;
+        double d14 = (d6 + d10) / 2.0d;
+        double d15 = (d8 + d11) / 2.0d;
+        double d16 = (d13 * d13) + (d12 * d12);
+        if (d16 == 0.0d) {
+            Log.w("PathParser", " Points are coincident");
+            return;
         }
-        return true;
-    }
-
-    public final boolean i0() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() >= this.e) {
-            return false;
+        double d17 = (1.0d / d16) - 0.25d;
+        if (d17 < 0.0d) {
+            Log.w("PathParser", "Points are too far apart " + d16);
+            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
+            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
+            return;
         }
-        if (!arrayList.isEmpty() && !h0() && ((fa8) w50.g(1, arrayList)).b >= Math.min(1438, this.d - 2)) {
-            return false;
+        double sqrt2 = Math.sqrt(d17);
+        double d18 = sqrt2 * d12;
+        double d19 = sqrt2 * d13;
+        if (z == z2) {
+            d = d14 - d19;
+            d2 = d15 + d18;
+        } else {
+            d = d14 + d19;
+            d2 = d15 - d18;
         }
-        return true;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final void onBecomeFullyHidden() {
-        y18 y18Var = this.h;
-        if (y18Var != null) {
-            y18Var.run();
+        double atan2 = Math.atan2(d8 - d2, d6 - d);
+        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
+        int i = (atan22 > 0.0d ? 1 : (atan22 == 0.0d ? 0 : -1));
+        if (i >= 0) {
+            z3 = true;
+        } else {
+            z3 = false;
         }
-        super.onBecomeFullyHidden();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.r) {
-            ArrayList arrayList = this.b;
-            if (!arrayList.isEmpty()) {
-                arrayList.clear();
-                s28 s28Var = this.f;
-                if (s28Var != null) {
-                    s28Var.run();
-                }
+        if (z2 != z3) {
+            if (i > 0) {
+                atan22 -= 6.283185307179586d;
+            } else {
+                atan22 += 6.283185307179586d;
             }
         }
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        int i;
-        super.onThemeColorsChanged();
-        try {
-            if (this.n != null) {
-                for (int i2 = 0; i2 < this.n.getChildCount(); i2++) {
-                    View childAt = this.n.getChildAt(i2);
-                    if ((childAt instanceof lod) && ((lod) childAt).b == -1) {
-                        if (this.r) {
-                            i = ord.Z5;
-                        } else {
-                            i = ord.Y5;
-                        }
-                        qsd.h(i, null, childAt);
-                    }
-                }
-            }
-        } catch (Exception e) {
-            mk4.g(e, true);
+        double d20 = d * d5;
+        double d21 = d2 * d7;
+        double d22 = (d20 * cos) - (d21 * sin);
+        double d23 = (d21 * cos) + (d20 * sin);
+        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
+        double cos2 = Math.cos(radians);
+        double sin2 = Math.sin(radians);
+        double cos3 = Math.cos(atan2);
+        double sin3 = Math.sin(atan2);
+        double d24 = -d5;
+        double d25 = d24 * cos2;
+        double d26 = d7 * sin2;
+        double d27 = (d25 * sin3) - (d26 * cos3);
+        double d28 = d24 * sin2;
+        double d29 = d7 * cos2;
+        double d30 = atan22 / ceil;
+        double d31 = (cos3 * d29) + (sin3 * d28);
+        double d32 = d3;
+        double d33 = d4;
+        int i2 = 0;
+        double d34 = atan2;
+        while (i2 < ceil) {
+            double d35 = d34 + d30;
+            double sin4 = Math.sin(d35);
+            double cos4 = Math.cos(d35);
+            int i3 = ceil;
+            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
+            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
+            double d38 = (d25 * sin4) - (d26 * cos4);
+            double d39 = (cos4 * d29) + (sin4 * d28);
+            double d40 = d35 - d34;
+            double tan = Math.tan(d40 / 2.0d);
+            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
+            double d41 = (d31 * sqrt3) + d33;
+            path.rLineTo(0.0f, 0.0f);
+            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) d41, (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
+            i2++;
+            d33 = d37;
+            cos2 = cos2;
+            d28 = d28;
+            d34 = d35;
+            d31 = d39;
+            d32 = d36;
+            ceil = i3;
+            d27 = d38;
+            d30 = d30;
         }
     }
 
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public ja8(char c, float[] fArr) {
+        this.a = c;
+        this.b = fArr;
     }
 }

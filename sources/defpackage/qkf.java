@@ -1,243 +1,267 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-public final class qkf implements u68 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final cj4 f = new cj4("key", w50.o(ayb.p(kkf.class, new djf(1))));
-    public static final cj4 g = new cj4("value", w50.o(ayb.p(kkf.class, new djf(2))));
-    public static final ujf h = ujf.d;
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final he9 d = new he9(this, (byte) 2);
+import android.graphics.Canvas;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
+import android.opengl.EGL14;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.text.SpannableString;
+import android.view.ViewGroup;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.voip.VoipAudioManager;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Wallet.c;
+import org.telegram.ui.WallpapersListActivity;
+public final class qkf implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public qkf(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int j(cj4 cj4Var) {
-        kkf kkfVar = (kkf) cj4Var.b(kkf.class);
-        if (kkfVar != null) {
-            return kkfVar.zza();
-        }
-        throw new RuntimeException("Field has no @Protobuf config");
+    public qkf(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final u68 a(cj4 cj4Var, Object obj) {
-        c(cj4Var, obj, true);
-        return this;
-    }
-
-    public final void b(cj4 cj4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
-        }
-        l((j(cj4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(cj4 cj4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (!z || charSequence.length() != 0) {
-                    l((j(cj4Var) << 3) | 2);
-                    byte[] bytes = charSequence.toString().getBytes(e);
-                    l(bytes.length);
-                    this.a.write(bytes);
-                }
-            } else if (obj instanceof Collection) {
-                for (Object obj2 : (Collection) obj) {
-                    c(cj4Var, obj2, false);
-                }
-            } else if (obj instanceof Map) {
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    k(h, cj4Var, entry, false);
-                }
-            } else if (obj instanceof Double) {
-                b(cj4Var, ((Double) obj).doubleValue(), z);
-            } else if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (!z || floatValue != 0.0f) {
-                    l((j(cj4Var) << 3) | 5);
-                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                }
-            } else if (obj instanceof Number) {
-                i(cj4Var, ((Number) obj).longValue(), z);
-            } else if (obj instanceof Boolean) {
-                h(cj4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-            } else if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
+    public final void run() {
+        PowerManager.WakeLock wakeLock;
+        float f;
+        boolean z = true;
+        switch (this.a) {
+            case 0:
+                ykf ykfVar = (ykf) this.b;
+                nkf nkfVar = (nkf) this.c;
+                if (ykfVar.c == 0 && ykfVar.R == nkfVar && nkfVar.T) {
+                    nkfVar.T = false;
+                    nkfVar.h0 = -1;
+                    nkfVar.invalidate();
                     return;
                 }
-                l((j(cj4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-            } else {
-                t68 t68Var = (t68) this.b.get(obj.getClass());
-                if (t68Var != null) {
-                    k(t68Var, cj4Var, obj, z);
+                return;
+            case 1:
+                l7 l7Var = (l7) this.c;
+                if (((ykf) this.b).e0 == l7Var) {
+                    nm.J3(l7Var);
                     return;
                 }
-                zhe zheVar = (zhe) this.c.get(obj.getClass());
-                if (zheVar != null) {
-                    he9 he9Var = this.d;
-                    he9Var.b = false;
-                    he9Var.d = cj4Var;
-                    he9Var.c = z;
-                    zheVar.a(obj, he9Var);
-                } else if (obj instanceof zjf) {
-                    h(cj4Var, ((zjf) obj).zza(), true);
-                } else if (obj instanceof Enum) {
-                    h(cj4Var, ((Enum) obj).ordinal(), true);
-                } else {
-                    k(ujf.e, cj4Var, obj, z);
+                return;
+            case 2:
+                ((AudioManager) this.b).setCommunicationDevice((AudioDeviceInfo) this.c);
+                return;
+            case 3:
+                ((VoipAudioManager) this.b).lambda$isBluetoothAndSpeakerOnAsync$4((w7f) this.c);
+                return;
+            case 4:
+                AtomicBoolean atomicBoolean = (AtomicBoolean) this.c;
+                ck9 ck9Var = (ck9) ((wlf) this.b).c;
+                if (atomicBoolean.get()) {
+                    new Thread(new qkf(ck9Var, atomicBoolean, (byte) 5), "ExoPlayer:WakeLockManager").start();
+                    return;
                 }
-            }
-        }
-    }
-
-    @Override
-    public final u68 d(cj4 cj4Var, boolean z) {
-        h(cj4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override
-    public final u68 e(cj4 cj4Var, int i) {
-        h(cj4Var, i, true);
-        return this;
-    }
-
-    @Override
-    public final u68 f(cj4 cj4Var, double d) {
-        b(cj4Var, d, true);
-        return this;
-    }
-
-    @Override
-    public final u68 g(cj4 cj4Var, long j) {
-        i(cj4Var, j, true);
-        return this;
-    }
-
-    public final void h(cj4 cj4Var, int i, boolean z) {
-        if (!z || i != 0) {
-            kkf kkfVar = (kkf) cj4Var.b(kkf.class);
-            if (kkfVar != null) {
-                int ordinal = kkfVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((kkfVar.zza() << 3) | 5);
-                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-                        return;
+                return;
+            case 5:
+                ck9 ck9Var2 = (ck9) this.b;
+                AtomicBoolean atomicBoolean2 = (AtomicBoolean) this.c;
+                synchronized (ck9Var2) {
+                    if (atomicBoolean2.get() && (wakeLock = (PowerManager.WakeLock) ck9Var2.c) != null) {
+                        wakeLock.release();
                     }
-                    l(kkfVar.zza() << 3);
-                    l((i << 1) ^ (i >> 31));
-                    return;
                 }
-                l(kkfVar.zza() << 3);
-                l(i);
                 return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void i(cj4 cj4Var, long j, boolean z) {
-        if (!z || j != 0) {
-            kkf kkfVar = (kkf) cj4Var.b(kkf.class);
-            if (kkfVar != null) {
-                int ordinal = kkfVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((kkfVar.zza() << 3) | 1);
-                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-                        return;
+            case 6:
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.c;
+                ((w7f) this.b).a(wallettransaction.comment, Boolean.valueOf(wallettransaction.comment_encrypted));
+                return;
+            case 7:
+                TextView[] textViewArr = (TextView[]) this.b;
+                SpannableString[] spannableStringArr = (SpannableString[]) this.c;
+                if (textViewArr[0] != null) {
+                    if (spannableStringArr[0] == null) {
+                        SpannableString spannableString = new SpannableString(ki6.M0(2131748418, null));
+                        spannableStringArr[0] = spannableString;
+                        spannableString.setSpan(new th6(nm.M(150.0f), textViewArr[0]), 0, spannableStringArr[0].length(), 33);
                     }
-                    l(kkfVar.zza() << 3);
-                    m((j << 1) ^ (j >> 63));
+                    textViewArr[0].setText(spannableStringArr[0]);
                     return;
                 }
-                l(kkfVar.zza() << 3);
-                m(j);
                 return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void k(t68 t68Var, cj4 cj4Var, Object obj, boolean z) {
-        of6 of6Var = new of6((byte) 2);
-        of6Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = of6Var;
-            t68Var.a(obj, this);
-            this.a = outputStream;
-            long j = of6Var.b;
-            of6Var.close();
-            if (z && j == 0) {
+            case 8:
+                ((pm5) this.b).a(((TL_wallet.walletTransaction[]) this.c)[0]);
                 return;
-            }
-            l((j(cj4Var) << 3) | 2);
-            m(j);
-            t68Var.a(obj, this);
-        } catch (Throwable th) {
-            try {
-                of6Var.close();
-            } catch (Throwable th2) {
+            case 9:
+                wrf wrfVar = new wrf();
+                wrfVar.v0((TL_wallet.nftItem) this.c);
+                ((cof) this.b).presentFragment(wrfVar);
+                return;
+            case 10:
+                fs7[] fs7VarArr = (fs7[]) this.b;
+                fs7VarArr[0].setOnDismissListener(new ri8((qzc) this.c, (byte) 18));
+                fs7VarArr[0].dismiss();
+                return;
+            case 11:
+                ((vy0) this.b).a((Canvas) this.c);
+                return;
+            case 12:
+                ((lof) this.b).e((Canvas) this.c);
+                return;
+            case 13:
+                ((lof) this.b).f((Canvas) this.c);
+                return;
+            case 14:
+                ((ViewGroup) this.c).removeView(((wof) this.b).h);
+                return;
+            case 15:
+                yof yofVar = (yof) this.b;
+                apf apfVar = (apf) this.c;
+                yofVar.getClass();
                 try {
-                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th, th2);
-                } catch (Exception unused) {
+                    EGLDisplay eGLDisplay = yofVar.i;
+                    if (eGLDisplay != EGL14.EGL_NO_DISPLAY) {
+                        EGLSurface eGLSurface = yofVar.k;
+                        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, yofVar.j);
+                        EGLSurface eGLSurface2 = apfVar.h;
+                        if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
+                            EGL14.eglDestroySurface(yofVar.i, eGLSurface2);
+                        }
+                        apfVar.h = EGL14.EGL_NO_SURFACE;
+                        if (yofVar.f.length == 0) {
+                            yofVar.b();
+                        }
+                    }
+                    return;
+                } finally {
+                    apfVar.b.release();
                 }
-            }
-            throw th;
-        }
-    }
-
-    public final void l(int i) {
-        while (true) {
-            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i2 != 0) {
-                outputStream.write((i & 127) | 128);
-                i >>>= 7;
-            } else {
-                outputStream.write(i & 127);
+            case 16:
+                ((d8f) this.b).a((TL_wallet.walletTransaction) this.c);
                 return;
-            }
-        }
-    }
-
-    public final void m(long j) {
-        while (true) {
-            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i != 0) {
-                outputStream.write((((int) j) & 127) | 128);
-                j >>>= 7;
-            } else {
-                outputStream.write(((int) j) & 127);
+            case 17:
+                hqf hqfVar = (hqf) this.b;
+                rzc rzcVar = (rzc) this.c;
+                if (!hqfVar.e1 && rzcVar != null) {
+                    hqfVar.G1 = SystemClock.elapsedRealtime();
+                    TL_wallet.card cardVar = rzcVar.wallet_card;
+                    if (cardVar == null) {
+                        cardVar = new TL_wallet.card();
+                    }
+                    hqfVar.d(cardVar);
+                    return;
+                }
                 return;
-            }
+            case 18:
+                lqf lqfVar = (lqf) this.b;
+                e eVar = (e) this.c;
+                if (eVar instanceof cof) {
+                    lqfVar.getClass();
+                    if (u41.a(eVar)) {
+                        u41.b0(eVar).I(2131623990, ki6.M0(2131742531, null), ki6.M0(2131742530, null)).j();
+                    }
+                }
+                lqfVar.finishFragment();
+                return;
+            case 19:
+                sqf sqfVar = (sqf) this.b;
+                sqfVar.getClass();
+                ((db5) this.c).C();
+                sqfVar.a.j3.O(true);
+                return;
+            case 20:
+                sqf sqfVar2 = (sqf) this.b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, sqfVar2.getResourceProvider(), sqfVar2.getParentActivity());
+                alertDialog$Builder.a.V = ki6.M0(2131742574, null);
+                alertDialog$Builder.a.X = ki6.M0(2131742576, null);
+                alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+                alertDialog$Builder.j(ki6.M0(2131742579, null), new vhf(sqfVar2, (c) this.c, (byte) 3));
+                alertDialog$Builder.c(-1);
+                alertDialog$Builder.o();
+                return;
+            case 21:
+                ((ze[]) this.b)[0].dismiss();
+                ((Runnable) this.c).run();
+                return;
+            case 22:
+                ((ViewGroup) this.c).removeView(((asf) this.b).h);
+                return;
+            case 23:
+                otf otfVar = (otf) this.b;
+                int[] iArr = (int[]) this.c;
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0) {
+                    otfVar.a.M0(true);
+                    return;
+                }
+                return;
+            case 24:
+                ttf ttfVar = (ttf) this.b;
+                String str = (String) this.c;
+                ttfVar.d.clear();
+                ttfVar.e.clear();
+                ttfVar.f = true;
+                ttfVar.F(str, "", true);
+                ttfVar.h = str;
+                ttfVar.f();
+                ttfVar.H = null;
+                return;
+            case 25:
+                ttf ttfVar2 = (ttf) this.b;
+                l7d l7dVar = (l7d) ((TLObject) this.c);
+                WallpapersListActivity wallpapersListActivity = ttfVar2.I;
+                gj7.w1(WallpapersListActivity.y0(wallpapersListActivity)).q4(l7dVar.users, false);
+                gj7.w1(WallpapersListActivity.z0(wallpapersListActivity)).j4(l7dVar.chats, false);
+                wallpapersListActivity.getMessagesStorage().r1(l7dVar.users, l7dVar.chats, true, true);
+                String str2 = ttfVar2.y;
+                ttfVar2.y = null;
+                ttfVar2.F(str2, "", false);
+                return;
+            case 26:
+                int[] iArr2 = (int[]) this.b;
+                ConnectionsManager connectionsManager = (ConnectionsManager) this.c;
+                int i2 = iArr2[0];
+                if (i2 != 0) {
+                    connectionsManager.cancelRequest(i2, true);
+                    iArr2[0] = 0;
+                    return;
+                }
+                return;
+            case 27:
+                ((fv) this.b).j0.a((Integer) this.c);
+                return;
+            case 28:
+                a8 a8Var = (a8) this.b;
+                if (((hvf) this.c).b() == null) {
+                    z = false;
+                }
+                a8Var.setEnabled(z);
+                ViewPropertyAnimator animate = a8Var.animate();
+                if (a8Var.isEnabled()) {
+                    f = 1.0f;
+                } else {
+                    f = 0.5f;
+                }
+                animate.alpha(f);
+                return;
+            default:
+                yuf yufVar = (yuf) this.b;
+                gj7 messagesController = yufVar.getMessagesController();
+                messagesController.getClass();
+                ?? tLMethod = new TLMethod();
+                tLMethod.url = (String) this.c;
+                tLMethod.delete = true;
+                messagesController.getConnectionsManager().sendRequestTyped(tLMethod, new le7(messagesController, (byte) 2));
+                yufVar.a.j3.O(true);
+                return;
         }
     }
 }

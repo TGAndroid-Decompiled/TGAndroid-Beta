@@ -1,4 +1,42 @@
 package defpackage;
-public abstract class h70 {
-    public static final zp a = new zp("Auth.GOOGLE_SIGN_IN_API", new f46((byte) 9), new Object());
+
+import android.accounts.AbstractAccountAuthenticator;
+import android.accounts.Account;
+import android.accounts.AccountAuthenticatorResponse;
+import android.os.Bundle;
+public final class h70 extends AbstractAccountAuthenticator {
+    @Override
+    public final Bundle addAccount(AccountAuthenticatorResponse accountAuthenticatorResponse, String str, String str2, String[] strArr, Bundle bundle) {
+        return null;
+    }
+
+    @Override
+    public final Bundle confirmCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, Bundle bundle) {
+        return null;
+    }
+
+    @Override
+    public final Bundle editProperties(AccountAuthenticatorResponse accountAuthenticatorResponse, String str) {
+        return null;
+    }
+
+    @Override
+    public final Bundle getAuthToken(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
+        return null;
+    }
+
+    @Override
+    public final String getAuthTokenLabel(String str) {
+        return null;
+    }
+
+    @Override
+    public final Bundle hasFeatures(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String[] strArr) {
+        return null;
+    }
+
+    @Override
+    public final Bundle updateCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
+        return null;
+    }
 }

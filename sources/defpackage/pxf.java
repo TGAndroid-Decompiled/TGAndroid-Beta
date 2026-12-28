@@ -1,17 +1,11 @@
 package defpackage;
-public final class pxf implements t68 {
-    public static final pxf a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)));
-    }
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+public interface pxf {
+    Bitmap canvasBitmap(int i);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    Paint font(int i);
+
+    Bitmap image(int i);
 }

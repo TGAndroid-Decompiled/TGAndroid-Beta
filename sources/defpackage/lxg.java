@@ -1,20 +1,17 @@
 package defpackage;
+public final class lxg implements mz7 {
+    public static final lxg a = new Object();
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-public abstract class lxg {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, m26 m26Var) {
-        if (editorInfo != null) {
-            if (Build.VERSION.SDK_INT >= 25) {
-                return new k26(inputConnection, m26Var);
-            }
-            if (q14.a(editorInfo).length == 0) {
-                return inputConnection;
-            }
-            return new l26(inputConnection, m26Var);
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        yaf.i("editorInfo must be non-null");
-        return null;
+        throw new ClassCastException();
     }
 }

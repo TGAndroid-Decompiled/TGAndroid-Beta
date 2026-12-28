@@ -1,22 +1,17 @@
 package defpackage;
 
-import android.os.Build;
-import java.lang.reflect.Method;
-public final class pu7 {
-    public Method a;
-    public Method b;
-    public Method c;
+import android.app.Activity;
+public final class pu7 extends dze {
+    public final qu7 x;
 
-    public pu7(Method method, Method method2, Method method3) {
-        this.a = method;
-        this.b = method2;
-        this.c = method3;
+    public pu7(qu7 qu7Var, Activity activity, wie wieVar) {
+        super(activity, wieVar);
+        this.x = qu7Var;
     }
 
-    public static void a() {
-        if (Build.VERSION.SDK_INT < 29) {
-            return;
-        }
-        throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
+    @Override
+    public final void updateColors() {
+        super.updateColors();
+        this.c.setTextColor(aje.u0(aje.F6, this.x.getResourceProvider()));
     }
 }

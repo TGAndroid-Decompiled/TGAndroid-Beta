@@ -1,25 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public final class lwg {
-    public static volatile lwg a;
-    public static volatile lwg b;
-    public static final lwg c;
+public final class lwg implements mz7 {
+    public static final lwg a = new Object();
 
     static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
+        fhg.l(emb.q(rag.class, new k9g(1)));
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (lwg.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

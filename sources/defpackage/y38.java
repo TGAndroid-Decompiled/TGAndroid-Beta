@@ -1,71 +1,38 @@
 package defpackage;
 
-import android.app.Notification;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.ArrayList;
-public final class y38 {
-    public final CharSequence a;
-    public final long b;
-    public final sn8 c;
-    public final Bundle d = new Bundle();
-    public String e;
-    public Uri f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class y38 extends View {
+    public int a;
+    public float b;
+    public final z38 c;
 
-    public y38(CharSequence charSequence, long j, sn8 sn8Var) {
-        this.a = charSequence;
-        this.b = j;
-        this.c = sn8Var;
+    public y38(z38 z38Var, Context context) {
+        super(context);
+        this.c = z38Var;
+        setPadding(nm.M(4.0f), nm.M(4.0f), nm.M(4.0f), nm.M(4.0f));
+        setLayoutParams(new wf9(-2, 0));
     }
 
-    public static Bundle[] a(ArrayList arrayList) {
-        Bundle[] bundleArr = new Bundle[arrayList.size()];
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            y38 y38Var = (y38) arrayList.get(i);
-            sn8 sn8Var = y38Var.c;
-            Bundle bundle = new Bundle();
-            CharSequence charSequence = y38Var.a;
-            if (charSequence != null) {
-                bundle.putCharSequence("text", charSequence);
-            }
-            bundle.putLong("time", y38Var.b);
-            bundle.putCharSequence("sender", sn8Var.a);
-            if (Build.VERSION.SDK_INT >= 28) {
-                bundle.putParcelable("sender_person", x38.a(fq.G(sn8Var)));
-            } else {
-                bundle.putBundle("person", sn8Var.b());
-            }
-            String str = y38Var.e;
-            if (str != null) {
-                bundle.putString("type", str);
-            }
-            Uri uri = y38Var.f;
-            if (uri != null) {
-                bundle.putParcelable("uri", uri);
-            }
-            bundle.putBundle("extras", y38Var.d);
-            bundleArr[i] = bundle;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        z38 z38Var = this.c;
+        Paint paint = z38Var.j3;
+        z38Var.i3.setColor(this.a);
+        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
+        if (this.b != 0.0f) {
+            min -= (paint.getStrokeWidth() + nm.M(3.0f)) * this.b;
         }
-        return bundleArr;
-    }
-
-    public final Notification.MessagingStyle.Message b() {
-        Notification.MessagingStyle.Message a;
-        int i = Build.VERSION.SDK_INT;
-        long j = this.b;
-        sn8 sn8Var = this.c;
-        CharSequence charSequence = this.a;
-        if (i >= 28) {
-            a = x38.b(charSequence, j, fq.G(sn8Var));
-        } else {
-            a = w38.a(charSequence, j, sn8Var.a);
+        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
+        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
+        z38.J1(width, height, min, this.a, canvas);
+        if (this.b != 0.0f) {
+            paint.setColor(this.a);
+            paint.setAlpha(255);
+            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - nm.M(2.0f), paint);
         }
-        String str = this.e;
-        if (str != null) {
-            w38.b(a, str, this.f);
-        }
-        return a;
     }
 }

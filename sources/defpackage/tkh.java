@@ -1,39 +1,174 @@
 package defpackage;
-public final class tkh extends oqh {
-    private static final tkh zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private int zzg;
-    private int zzi;
-    private int zzj;
-    private String zzh = "";
-    private String zzk = "";
+
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
+public class tkh implements Serializable, Iterable {
+    public static final tkh c = new tkh(hqh.b);
+    public static final pjh d;
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        tkh tkhVar = new tkh();
-        zzb = tkhVar;
-        oqh.e(tkh.class, tkhVar);
+        byf byfVar;
+        if (kgh.a()) {
+            byfVar = new byf((byte) 4);
+        } else {
+            byfVar = new Object();
+        }
+        d = byfVar;
+    }
+
+    public tkh(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static tkh h(int i, int i2, byte[] bArr) {
+        l(i, i + i2, bArr.length);
+        return new tkh(d.a(i, i2, bArr));
+    }
+
+    public static int l(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) < 0) {
+            if (i >= 0) {
+                if (i2 < i) {
+                    StringBuilder sb = new StringBuilder(66);
+                    sb.append("Beginning index larger than ending index: ");
+                    sb.append(i);
+                    sb.append(", ");
+                    sb.append(i2);
+                    throw new IndexOutOfBoundsException(sb.toString());
+                }
+                StringBuilder sb2 = new StringBuilder(37);
+                sb2.append("End index: ");
+                sb2.append(i2);
+                sb2.append(" >= ");
+                sb2.append(i3);
+                throw new IndexOutOfBoundsException(sb2.toString());
+            }
+            StringBuilder sb3 = new StringBuilder(32);
+            sb3.append("Beginning index: ");
+            sb3.append(i);
+            sb3.append(" < 0");
+            throw new IndexOutOfBoundsException(sb3.toString());
+        }
+        return i4;
+    }
+
+    public byte c(int i) {
+        return this.b[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof tkh) && g() == ((tkh) obj).g()) {
+                if (g() != 0) {
+                    if (obj instanceof tkh) {
+                        tkh tkhVar = (tkh) obj;
+                        int i = this.a;
+                        int i2 = tkhVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int g = g();
+                            if (g <= tkhVar.g()) {
+                                if (g <= tkhVar.g()) {
+                                    byte[] bArr = tkhVar.b;
+                                    int m = m() + g;
+                                    int m2 = m();
+                                    int m3 = tkhVar.m();
+                                    while (m2 < m) {
+                                        if (this.b[m2] != bArr[m3]) {
+                                            return false;
+                                        }
+                                        m2++;
+                                        m3++;
+                                    }
+                                    return true;
+                                }
+                                int g2 = tkhVar.g();
+                                StringBuilder sb = new StringBuilder(59);
+                                sb.append("Ran off end of other: 0, ");
+                                sb.append(g);
+                                sb.append(", ");
+                                sb.append(g2);
+                                throw new IllegalArgumentException(sb.toString());
+                            }
+                            int g3 = g();
+                            StringBuilder sb2 = new StringBuilder(40);
+                            sb2.append("Length too large: ");
+                            sb2.append(g);
+                            sb2.append(g3);
+                            throw new IllegalArgumentException(sb2.toString());
+                        }
+                        return false;
+                    }
+                    return obj.equals(this);
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public int g() {
+        return this.b.length;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int g = g();
+            int m = m();
+            int i2 = g;
+            for (int i3 = m; i3 < m + g; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
+            }
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            this.a = i2;
+            return i2;
+        }
+        return i;
     }
 
     @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new nqh(zzb);
-                }
-                return new tkh();
+    public final Iterator iterator() {
+        return new d71(this);
+    }
+
+    public byte k(int i) {
+        return this.b[i];
+    }
+
+    public int m() {
+        return 0;
+    }
+
+    public final String toString() {
+        tkh ajhVar;
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int g = g();
+        if (g() <= 50) {
+            concat = v8i.a(this);
+        } else {
+            int l = l(0, 47, g());
+            if (l == 0) {
+                ajhVar = c;
+            } else {
+                ajhVar = new ajh(this.b, m(), l);
             }
-            return new lsh(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003င\u0002\u0004ဈ\u0003\u0005င\u0004\u0006င\u0005\u0007ဈ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", "zzj", "zzk"});
+            concat = v8i.a(ajhVar).concat("...");
         }
-        return (byte) 1;
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(g);
+        sb.append(" contents=\"");
+        return h50.k(sb, concat, "\">");
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class rug {
-    public static final java.lang.Object a(defpackage.evd r4, defpackage.uc3 r5, java.lang.Throwable r6, defpackage.p13 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rug.a(evd, uc3, java.lang.Throwable, p13):java.lang.Object");
+public final class rug implements mz7 {
+    public static final rug a = new Object();
+
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

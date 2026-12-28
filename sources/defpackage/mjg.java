@@ -1,42 +1,10 @@
 package defpackage;
+public final class mjg {
+    public final pvg a;
+    public final w84 b;
 
-import java.util.Iterator;
-public final class mjg extends mgg {
-    public final transient Object s;
-
-    public mjg(Object obj) {
-        super((byte) 5);
-        this.s = obj;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new rgg(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return qz6.n("[", this.s.toString(), "]");
+    public mjg(pvg pvgVar, w84 w84Var) {
+        this.a = pvgVar;
+        this.b = w84Var;
     }
 }

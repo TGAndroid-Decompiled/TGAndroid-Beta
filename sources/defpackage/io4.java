@@ -1,28 +1,18 @@
 package defpackage;
+public final class io4 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public int j;
+    public final jo4 k;
 
-import android.animation.ValueAnimator;
-public final class io4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final qo4 b;
-
-    public io4(qo4 qo4Var, byte b) {
-        this.a = b;
-        this.b = qo4Var;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qo4 qo4Var = this.b;
-        switch (b) {
-            case 0:
-                qo4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qo4Var.invalidate();
-                return;
-            default:
-                qo4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qo4Var.invalidate();
-                return;
-        }
+    public io4(jo4 jo4Var) {
+        this.k = jo4Var;
     }
 }

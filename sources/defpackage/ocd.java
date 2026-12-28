@@ -1,26 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ocd extends TLMethod {
-    public byte[] random_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class ocd extends TLObject {
+    public ArrayList<tub> chats;
+    public ArrayList<qzc> users;
+    public ArrayList<zfc> views;
 
     @Override
     public final String getName() {
-        return "messages.viewSponsoredMessage";
+        return "messages.messageViews";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.views = Vector.deserialize(inputSerializedData, new ncd((byte) 0), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(647902787);
-        outputSerializedData.writeByteArray(this.random_id);
+        outputSerializedData.writeInt32(-1228606141);
+        Vector.serialize(outputSerializedData, this.views);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,72 +1,55 @@
 package defpackage;
 
-import java.io.OutputStreamWriter;
+import org.telegram.utils.twidget.z;
 public final class kk4 implements Runnable {
     public final byte a;
-    public final Throwable b;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Object e;
 
-    public kk4(Throwable th, byte b) {
+    public kk4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
         this.a = b;
-        this.b = th;
+        this.e = obj;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = 0;
-        Throwable th = this.b;
-        switch (b) {
+        lyf lyfVar;
+        qyf qyfVar;
+        switch (this.a) {
             case 0:
-                try {
-                    OutputStreamWriter outputStreamWriter = mk4.j().a;
-                    outputStreamWriter.write(mk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + th + "\n");
-                    StackTraceElement[] stackTrace = th.getStackTrace();
-                    for (int i2 = 0; i2 < stackTrace.length; i2++) {
-                        OutputStreamWriter outputStreamWriter2 = mk4.j().a;
-                        outputStreamWriter2.write(mk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace[i2] + "\n");
-                    }
-                    Throwable cause = th.getCause();
-                    if (cause != null) {
-                        OutputStreamWriter outputStreamWriter3 = mk4.j().a;
-                        outputStreamWriter3.write(mk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause + "\n");
-                        StackTraceElement[] stackTrace2 = cause.getStackTrace();
-                        while (i < stackTrace2.length) {
-                            OutputStreamWriter outputStreamWriter4 = mk4.j().a;
-                            outputStreamWriter4.write(mk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace2[i] + "\n");
-                            i++;
-                        }
-                    }
-                    mk4.j().a.flush();
-                    return;
-                } catch (Exception e) {
-                    e.printStackTrace();
+                lk4 lk4Var = (lk4) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                boolean z3 = this.d;
+                if (z) {
+                    pk4 pk4Var = lk4Var.N;
+                    pk4Var.a = true;
+                    pk4Var.b = true;
+                }
+                if (z2) {
+                    lk4Var.y = true;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (z3 || Math.abs(lk4Var.e0 - currentTimeMillis) > 30) {
+                    lk4Var.e0 = currentTimeMillis;
+                    lk4Var.h0.run();
                     return;
                 }
+                return;
             default:
-                try {
-                    OutputStreamWriter outputStreamWriter5 = mk4.j().a;
-                    outputStreamWriter5.write(mk4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: " + th + "\n");
-                    StackTraceElement[] stackTrace3 = th.getStackTrace();
-                    for (int i3 = 0; i3 < stackTrace3.length; i3++) {
-                        OutputStreamWriter outputStreamWriter6 = mk4.j().a;
-                        outputStreamWriter6.write(mk4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: \tat " + stackTrace3[i3] + "\n");
-                    }
-                    Throwable cause2 = th.getCause();
-                    if (cause2 != null) {
-                        OutputStreamWriter outputStreamWriter7 = mk4.j().a;
-                        outputStreamWriter7.write(mk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause2 + "\n");
-                        StackTraceElement[] stackTrace4 = cause2.getStackTrace();
-                        while (i < stackTrace4.length) {
-                            OutputStreamWriter outputStreamWriter8 = mk4.j().a;
-                            outputStreamWriter8.write(mk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace4[i] + "\n");
-                            i++;
-                        }
-                    }
-                    mk4.j().a.flush();
-                } catch (Exception e2) {
-                    e2.printStackTrace();
+                z zVar = (z) this.e;
+                boolean z4 = this.b;
+                boolean z5 = this.c;
+                boolean z6 = this.d;
+                if (!zVar.A && (lyfVar = zVar.R) != null && (qyfVar = lyfVar.g) != null && qyfVar.w && !qyfVar.x) {
+                    qyfVar.l(z4, z5, z6);
+                    return;
                 }
-                boolean z = a41.a;
                 return;
         }
     }

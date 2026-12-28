@@ -2,25 +2,30 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cyc extends TLMethod {
-    public TLRPC.InputChannel channel;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class cyc extends zsc {
+    public l4d state;
 
     @Override
     public final String getName() {
-        return "channels.deleteChannel";
+        return "updateSimBindState";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (102119109 != readInt32) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        this.state = (l4d) TLObject.TLdeserialize("account.simBindState", tLObject, inputSerializedData, readInt32, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1072619549);
-        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-978470203);
+        this.state.serializeToStream(outputSerializedData);
     }
 }

@@ -1,23 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class yk extends FrameLayout {
-    public final al2[] a;
+import android.util.Log;
+import java.util.ArrayList;
+public final class yk {
+    public final zk a;
 
-    public yk(Context context, al2[] al2VarArr) {
-        super(context);
-        this.a = al2VarArr;
+    public yk(zk zkVar) {
+        this.a = zkVar;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        al2[] al2VarArr = this.a;
-        if (al2VarArr[0] != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            setMeasuredDimension(measuredWidth, an.M(7.0f) + al2VarArr[0].getMeasuredHeight() + measuredHeight);
+    public final void a(jp2 jp2Var) {
+        zk zkVar = this.a;
+        synchronized (zkVar) {
+            ((ArrayList) zkVar.b).add(jp2Var);
+            Object obj = zkVar.c;
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);
+            }
         }
     }
 }

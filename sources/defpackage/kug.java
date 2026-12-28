@@ -1,15 +1,15 @@
 package defpackage;
-public final class kug implements t68 {
+public final class kug implements mz7 {
     public static final kug a = new Object();
 
     static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)));
+        fhg.l(emb.p(p9g.class, new o8g(1)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            u68 u68Var = (u68) obj2;
+            nz7 nz7Var = (nz7) obj2;
             throw null;
         }
         throw new ClassCastException();

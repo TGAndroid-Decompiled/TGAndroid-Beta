@@ -1,14 +1,16 @@
 package defpackage;
-public abstract class zwg {
-    public static final qwg a = new Object();
-    public static final qwg b;
+public interface zwg {
+    Object a();
 
-    static {
-        qwg qwgVar = null;
-        try {
-            qwgVar = (qwg) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = qwgVar;
-    }
+    void b(Object obj);
+
+    void c(Object obj, byte[] bArr, int i, int i2, bdg bdgVar);
+
+    void d(blg blgVar, blg blgVar2);
+
+    int e(blg blgVar);
+
+    boolean f(blg blgVar, blg blgVar2);
+
+    boolean g(Object obj);
 }

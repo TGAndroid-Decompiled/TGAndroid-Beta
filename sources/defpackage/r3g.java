@@ -1,17 +1,22 @@
 package defpackage;
-public final class r3g implements t68 {
-    public static final r3g a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+import java.lang.ref.WeakReference;
+public final class r3g extends j3g {
+    public final WeakReference c;
+
+    public r3g(t3g t3gVar) {
+        super((byte) 1);
+        this.c = new WeakReference(t3gVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void U(m5g m5gVar) {
+        t3g t3gVar = (t3g) this.c.get();
+        if (t3gVar == null) {
+            return;
         }
-        throw new ClassCastException();
+        p3g p3gVar = new p3g(this, t3gVar, t3gVar, m5gVar);
+        u3g u3gVar = t3gVar.a.e;
+        u3gVar.sendMessage(u3gVar.obtainMessage(1, p3gVar));
     }
 }

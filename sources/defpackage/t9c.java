@@ -2,28 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class t9c extends TLObject {
-    public static final int a = 0;
-    public TLRPC.Peer peer;
-    public double rating;
+public final class t9c extends r9c {
+    public long access_hash;
+    public String url;
 
     @Override
     public final String getName() {
-        return "topPeer";
+        return "inputWebFileLocation";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.rating = inputSerializedData.readDouble(z);
+        this.url = inputSerializedData.readString(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-305282981);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeDouble(this.rating);
+        outputSerializedData.writeInt32(-1036396922);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

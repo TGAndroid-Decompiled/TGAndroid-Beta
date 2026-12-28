@@ -1,33 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-public final class hi7 implements Runnable {
-    public final byte a;
-    public final ri7 b;
-    public final Context c;
+import org.telegram.tgnet.TLMethod;
+public final class hi7 extends u81 {
+    public final gj7 e;
 
-    public hi7(ri7 ri7Var, Context context, byte b) {
-        this.a = b;
-        this.b = ri7Var;
-        this.c = context;
+    public hi7(gj7 gj7Var) {
+        super(3600000);
+        this.e = gj7Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Context context = this.c;
-        ri7 ri7Var = this.b;
-        switch (b) {
-            case 0:
-                ri7Var.g0.a(false);
-                an.h3(new hi7(ri7Var, context, (byte) 1));
-                return;
-            default:
-                if (an.G1(context)) {
-                    new w19(43, ri7Var.g0.J, context).show();
-                    return;
-                }
-                return;
-        }
+    public final void e(int i, Object obj, w7f w7fVar) {
+        Void r3 = (Void) obj;
+        xl7.b0(i).a.b(new k23(i, w7fVar, (byte) 28));
+    }
+
+    @Override
+    public final void f(int i, Object obj, long j, t81 t81Var) {
+        Void r2 = (Void) obj;
+        ?? tLMethod = new TLMethod();
+        tLMethod.hash = j;
+        this.e.getConnectionsManager().sendRequestTyped(tLMethod, new lc((byte) 0), new iz4(t81Var, (byte) 21));
+    }
+
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        Void r3 = (Void) obj;
+        xl7.b0(i).a.b(new k23(i, (v4d) obj2, (byte) 29));
+    }
+
+    @Override
+    public final boolean j(Object obj) {
+        Void r1 = (Void) obj;
+        return false;
     }
 }

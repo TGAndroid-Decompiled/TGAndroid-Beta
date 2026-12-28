@@ -1,48 +1,75 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class ia1 extends st8 {
-    public oo9 a;
-    public final ua1 b;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class ia1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final View c;
+    public final Object d;
+    public final Object e;
 
-    public ia1(ua1 ua1Var) {
-        this.b = ua1Var;
+    public ia1(View view, AtomicBoolean atomicBoolean, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = view;
+        this.b = atomicBoolean;
+        this.d = obj;
+        this.e = obj2;
     }
 
     @Override
-    public final zt8 M(vh7 vh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        v1b v1bVar;
-        oo9 listView = this.b.getListView();
-        int i2 = 0;
-        while (true) {
-            if (i2 < listView.getChildCount()) {
-                View childAt = listView.getChildAt(i2);
-                if (RecyclerView.U(childAt) == i && (childAt instanceof v1b)) {
-                    v1bVar = (v1b) childAt;
-                    break;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        AtomicBoolean atomicBoolean = this.b;
+        View view = this.c;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = (FrameLayout) view;
+                kd6 kd6Var = (kd6) obj2;
+                String str = (String) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
+                frameLayout.setScaleX(abs);
+                frameLayout.setScaleY(abs);
+                if (floatValue >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    kd6Var.setText(str);
+                    return;
                 }
-                i2++;
-            } else {
-                v1bVar = null;
-                break;
-            }
+                return;
+            default:
+                ImageView imageView = (ImageView) view;
+                boolean[] zArr = (boolean[]) obj2;
+                wie wieVar = (wie) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
+                imageView.setScaleX(abs2);
+                imageView.setScaleY(abs2);
+                if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    if (zArr[0]) {
+                        i = aje.xi;
+                    } else {
+                        i = aje.t6;
+                    }
+                    cke.s(imageView, i, wieVar, PorterDuff.Mode.SRC_IN);
+                    if (zArr[0]) {
+                        i2 = 2131232852;
+                    } else {
+                        i2 = 2131232853;
+                    }
+                    imageView.setImageResource(i2);
+                    return;
+                }
+                return;
         }
-        if (v1bVar == null) {
-            return null;
-        }
-        int[] iArr = new int[2];
-        v1bVar.getLocationInWindow(iArr);
-        zt8 zt8Var = new zt8();
-        zt8Var.b = iArr[0];
-        zt8Var.c = iArr[1];
-        zt8Var.d = this.a;
-        ImageReceiver imageReceiver = v1bVar.c;
-        zt8Var.a = imageReceiver;
-        zt8Var.e = imageReceiver.o();
-        zt8Var.k = v1bVar.getScaleX();
-        return zt8Var;
     }
 }

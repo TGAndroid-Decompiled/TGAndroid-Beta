@@ -1,64 +1,53 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.graphics.Canvas;
+import android.text.TextUtils;
 import android.view.View;
-public final class tp8 implements ve, bl, eo9, m8 {
-    public final byte a;
-    public final bq8 b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
+public final class tp8 extends lp8 {
+    public final xa7 b;
+    public final RadialProgress2 c;
 
-    public tp8(bq8 bq8Var, byte b) {
-        this.a = b;
-        this.b = bq8Var;
-    }
-
-    @Override
-    public final void D(int i, int i2, boolean z) {
-        byte b = this.a;
-        bq8 bq8Var = this.b;
-        switch (b) {
-            case 1:
-                bq8Var.r0(i, z);
-                return;
-            default:
-                bq8Var.r0(i, z);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean e(int i, View view) {
-        bq8 bq8Var = this.b;
-        if (bq8Var.c0) {
-            bq8Var.n0(view, bq8Var.N.e.get(i));
-            return true;
-        } else if (view instanceof uo8) {
-            tp9 tp9Var = bq8Var.Z;
-            boolean z = !((uo8) view).d();
-            bq8Var.b0 = z;
-            tp9Var.d(i, view, z);
-            return false;
+    public tp8(xa7 xa7Var) {
+        this.b = xa7Var;
+        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
+        this.c = radialProgress2;
+        TLRPC.Document I0 = xa7Var.I0();
+        if (xa7.j3(I0)) {
+            TLRPC.PhotoSize y = og4.y(I0.thumbs, nm.M(22.0f), true, null, false);
+            radialProgress2.i(og4.y(I0.thumbs, nm.M(44.0f), true, y, true), y, I0, xa7Var);
         } else {
-            return false;
+            String u0 = xa7.u0(I0, true);
+            if (!TextUtils.isEmpty(u0)) {
+                radialProgress2.g(u0);
+            } else {
+                radialProgress2.h(null, null, null);
+            }
         }
+        radialProgress2.f(aje.Te, aje.Ue, aje.fd, aje.gd);
     }
 
     @Override
-    public final void n(KeyEvent keyEvent) {
-        bq8 bq8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (bq8Var = this.b).q0) != null && o8Var.isShowing()) {
-            bq8Var.q0.d(true);
-        }
+    public final void a(View view) {
+        super.a(view);
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.l(view);
+        radialProgress2.d();
+        radialProgress2.setIcon(0, false, false);
     }
 
     @Override
-    public final void o(df dfVar, int i) {
-        bq8 bq8Var = this.b;
-        aq8 aq8Var = bq8Var.x0;
-        if (aq8Var != null) {
-            aq8Var.a();
-        } else {
-            bq8Var.k0();
-        }
+    public final void b() {
+        super.b();
+        this.c.e();
+    }
+
+    @Override
+    public final void c(Canvas canvas, int i, int i2) {
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.setCircleRadius(i / 2);
+        radialProgress2.o(0, 0, i, i2);
+        radialProgress2.draw(canvas);
     }
 }

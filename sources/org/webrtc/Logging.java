@@ -116,7 +116,7 @@ public class Logging {
                 return;
             }
         }
-        po6.j("Logging tag or message may not be null.");
+        ji6.l("Logging tag or message may not be null.");
     }
 
     public static void v(String str, String str2) {

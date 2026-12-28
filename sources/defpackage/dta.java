@@ -1,29 +1,16 @@
 package defpackage;
 
-import org.telegram.ui.SessionsActivity;
-public final class dta implements Runnable {
-    public final byte a;
-    public final SessionsActivity b;
-    public final boolean c;
-
-    public dta(SessionsActivity sessionsActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-        this.c = z;
-    }
+import android.telephony.SubscriptionManager;
+import org.telegram.messenger.Utilities;
+public final class dta extends SubscriptionManager.OnSubscriptionsChangedListener {
+    public boolean a;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                sessionsActivity.x0(z);
-                return;
-            default:
-                sessionsActivity.x0(z);
-                return;
+    public final void onSubscriptionsChanged() {
+        if (this.a) {
+            this.a = false;
+        } else {
+            Utilities.d.b(new yt6((byte) 27));
         }
     }
 }

@@ -1,31 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class cxe extends cye {
-    public final pxe q0;
+import java.util.Collections;
+import java.util.List;
+public final class cxe {
+    public static final String c;
+    public static final String d;
+    public final wwe a;
+    public final dv5 b;
 
-    public cxe(pxe pxeVar, Context context) {
-        super(context);
-        this.q0 = pxeVar;
+    static {
+        String str = t7f.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        pxe pxeVar = this.q0;
-        if (pxeVar.r > 0 && getMeasuredHeight() > pxeVar.r) {
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            int paddingBottom = getPaddingBottom() + getPaddingTop();
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, pxeVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
+    public cxe(wwe wweVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= wweVar.a)) {
+            throw new IndexOutOfBoundsException();
         }
+        this.a = wweVar;
+        this.b = dv5.q(list);
     }
 
-    @Override
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        pxe pxeVar = this.q0;
-        pxeVar.n1(pxeVar.I0);
-        pxeVar.o1(fArr);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && cxe.class == obj.getClass()) {
+            cxe cxeVar = (cxe) obj;
+            if (this.a.equals(cxeVar.a) && this.b.equals(cxeVar.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public cxe(wwe wweVar, int i) {
+        this(wweVar, dv5.u(Integer.valueOf(i)));
     }
 }

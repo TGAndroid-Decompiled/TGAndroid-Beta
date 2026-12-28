@@ -1,7 +1,7 @@
 package org.telegram.utils.twidget;
 
 import android.os.SystemClock;
-public final class s implements x7f {
+public final class s implements hyf {
     public final byte a;
     public final w b;
     public final byte[] c;
@@ -32,11 +32,11 @@ public final class s implements x7f {
                             wVar.f = min - 1.0d;
                             wVar.b.signal(i, b);
                         } else {
-                            dld.b("Widget engine: too many signals");
+                            vce.b("Widget engine: too many signals");
                         }
                     }
                 } else {
-                    po6.j("Signal too long");
+                    ji6.l("Signal too long");
                 }
                 return null;
             default:
@@ -46,7 +46,7 @@ public final class s implements x7f {
                 if (bArr2 != null && bArr2.length <= 262144) {
                     return Float.valueOf(wVar2.b.textWidth(i2, bArr2));
                 }
-                po6.j("Text too long");
+                ji6.l("Text too long");
                 return null;
         }
     }

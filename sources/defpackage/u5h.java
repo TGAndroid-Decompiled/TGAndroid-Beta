@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class u5h {
-    public static boolean a(char c) {
-        if (c != ' ' && c != '\t' && c != '\n' && c != '\r' && c != '\f') {
-            return false;
+public final class u5h implements mz7 {
+    public static final u5h a = new Object();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return true;
+        throw new ClassCastException();
     }
 }

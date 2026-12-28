@@ -1,44 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class va8 extends wa8 {
-    public final n7 P;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.m;
+public final class va8 implements Runnable {
+    public final byte a;
+    public final m b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
 
-    public va8(Context context) {
-        super(context, null);
-        n7 n7Var = new n7((byte) 5, context, this);
-        this.P = n7Var;
-        n7Var.setTextSize(1, 18.0f);
-        qsd.X(n7Var, ord.A6, null);
-        qsd.D(n7Var, ord.B6, null);
-        n7Var.setBackground(null);
-        n7Var.setSingleLine(true);
-        n7Var.setInputType(1);
-        n7Var.setTypeface(Typeface.DEFAULT);
-        qsd.l(n7Var, 30, ord.f6, null);
-        n7Var.setCursorWidth(1.5f);
-        n7Var.setPadding(an.M(15.0f), 0, an.M(15.0f), 0);
-        e(n7Var);
-        addView(n7Var, tzg.e(-1, -2, 16));
-    }
-
-    public EditTextBoldCursor getEditText() {
-        return this.P;
-    }
-
-    public void setHint(String str) {
-        setText(str);
+    public va8(m mVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = mVar;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
     @Override
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        m mVar = this.b;
+        switch (b) {
+            case 0:
+                mVar.i0 = false;
+                if (tL_error == null) {
+                    p3d p3dVar = (p3d) tLObject;
+                    mVar.e0 = p3dVar;
+                    if (!TwoStepVerificationActivity.j0(p3dVar, false)) {
+                        qk.u0(mVar.getParentActivity(), ki6.M0(2131743269, null), true);
+                        return;
+                    }
+                    yed yedVar = mVar.G0;
+                    if (yedVar != null && mVar.e0.has_password) {
+                        yedVar.password_missing = false;
+                        yedVar.can_save_credentials = true;
+                        mVar.Y0();
+                    }
+                    TwoStepVerificationActivity.n0(mVar.e0);
+                    m mVar2 = mVar.j0;
+                    if (mVar2 != null) {
+                        mVar2.Q0(mVar.e0);
+                    }
+                    if (!mVar.e0.has_password && mVar.h0 == null) {
+                        qa8 qa8Var = new qa8(mVar, (byte) 1);
+                        mVar.h0 = qa8Var;
+                        nm.i3(qa8Var, 5000L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                mVar.E0(tLObject, tL_error);
+                return;
         }
     }
 }

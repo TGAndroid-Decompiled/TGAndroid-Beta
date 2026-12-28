@@ -1,17 +1,17 @@
 package defpackage;
-public final class flh {
-    public final String a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public long f;
+public final class flh implements mz7 {
+    public static final flh a = new Object();
 
-    public flh(gjh gjhVar) {
-        this.a = gjhVar.a;
-        this.b = gjhVar.b;
-        this.c = gjhVar.c;
-        this.d = gjhVar.d;
-        this.e = gjhVar.e;
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

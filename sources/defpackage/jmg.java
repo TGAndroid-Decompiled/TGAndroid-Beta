@@ -1,123 +1,17 @@
 package defpackage;
-
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class jmg extends y3g implements RandomAccess {
-    public static final Object[] d;
-    public static final jmg e;
-    public Object[] b;
-    public int c;
+public final class jmg implements mz7 {
+    public static final jmg a = new Object();
 
     static {
-        Object[] objArr = new Object[0];
-        d = objArr;
-        e = new jmg(objArr, 0, false);
-    }
-
-    public jmg(Object[] objArr, int i, boolean z) {
-        super(z);
-        this.b = objArr;
-        this.c = i;
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        c();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            Object[] objArr = this.b;
-            int length = objArr.length;
-            if (i2 < length) {
-                System.arraycopy(objArr, i, objArr, i3, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[Math.max(((length * 3) / 2) + 1, 10)];
-                System.arraycopy(this.b, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i3, this.c - i);
-                this.b = objArr2;
-            }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        bv3.d(w50.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    public final void g(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        bv3.d(w50.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object get(int i) {
-        g(i);
-        return this.b[i];
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final weg zzd(int i) {
-        Object[] copyOf;
-        if (i >= this.c) {
-            if (i == 0) {
-                copyOf = d;
-            } else {
-                copyOf = Arrays.copyOf(this.b, i);
-            }
-            return new jmg(copyOf, this.c, true);
-        }
-        lf8.d();
-        return null;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        c();
-        int i = this.c;
-        Object[] objArr = this.b;
-        int length = objArr.length;
-        if (i == length) {
-            objArr = Arrays.copyOf(this.b, Math.max(((length * 3) / 2) + 1, 10));
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        throw new ClassCastException();
     }
 }

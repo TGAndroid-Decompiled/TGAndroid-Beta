@@ -1,40 +1,27 @@
 package defpackage;
-public final class jkh extends oqh {
-    private static final jkh zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
-    private boolean zzk;
 
-    static {
-        ?? oqhVar = new oqh();
-        zzb = oqhVar;
-        oqh.e(jkh.class, oqhVar);
+import java.io.Serializable;
+public abstract class jkh {
+    public static String a(byte[] bArr) {
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        for (int i = 0; i < bArr.length; i++) {
+            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
+        }
+        return sb.toString();
     }
 
-    @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new nqh(zzb);
-                }
-                return new oqh();
+    public static long[] b(Serializable serializable) {
+        if (serializable instanceof int[]) {
+            int[] iArr = (int[]) serializable;
+            long[] jArr = new long[iArr.length];
+            for (int i = 0; i < iArr.length; i++) {
+                jArr[i] = iArr[i];
             }
-            ihh ihhVar = ihh.w;
-            return new lsh(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", ihhVar, "zzj", ihhVar, "zzk"});
+            return jArr;
+        } else if (serializable instanceof long[]) {
+            return (long[]) serializable;
+        } else {
+            return null;
         }
-        return (byte) 1;
     }
 }

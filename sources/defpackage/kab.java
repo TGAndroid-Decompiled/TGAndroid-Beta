@@ -1,30 +1,23 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class kab implements RequestDelegate {
+public final class kab implements Runnable {
     public final byte a;
-    public final geb b;
-    public final TwoStepVerificationActivity c;
-    public final boolean d;
+    public final cx5 b;
 
-    public kab(geb gebVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+    public kab(cx5 cx5Var, byte b) {
         this.a = b;
-        this.b = gebVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+        this.b = cx5Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        cx5 cx5Var = this.b;
+        switch (b) {
             case 0:
-                an.h3(new rab(this.b, tL_error, this.c, tLObject, this.d));
+                cx5Var.b();
                 return;
             default:
-                an.h3(new rab(this.b, tLObject, this.c, this.d, tL_error));
+                cx5Var.b();
                 return;
         }
     }

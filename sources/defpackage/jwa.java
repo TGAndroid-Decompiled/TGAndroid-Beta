@@ -1,92 +1,39 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-public final class jwa implements a38 {
-    public final TLRPC.Dialog a;
-    public final AtomicReference b;
-    public final View c;
-    public final bxa d;
+import java.nio.ByteBuffer;
+public final class jwa extends o3 {
+    public static final ae3 f;
+    public static final ae3 h;
+    public float e;
 
-    public jwa(bxa bxaVar, TLRPC.Dialog dialog, AtomicReference atomicReference, View view) {
-        this.d = bxaVar;
-        this.a = dialog;
-        this.b = atomicReference;
-        this.c = view;
+    static {
+        mc4 mc4Var = new mc4(jwa.class, "SoundMediaHeaderBox.java");
+        f = mc4Var.e(mc4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
+        h = mc4Var.e(mc4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        boolean z;
-        float f;
-        bxa bxaVar = this.d;
-        oo9 oo9Var = bxaVar.y1;
-        zwa zwaVar = bxaVar.F1;
-        a aVar = bxaVar.t2;
-        long longValue = ((Long) objArr[0]).longValue();
-        TLRPC.Dialog dialog = this.a;
-        if (longValue == (-dialog.id)) {
-            ArrayList arrayList = zwaVar.f;
-            AtomicReference atomicReference = this.b;
-            if ((arrayList == null && kq7.w1(bxaVar.a).m4.m(-dialog.id) != null) || atomicReference.get() == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            zwaVar.f = kq7.w1(bxaVar.a).m4.m(-dialog.id);
-            zwaVar.d = zfe.w(kq7.w1(bxaVar.a).b2(Long.valueOf(dialog.id)));
-            zwaVar.e = zfe.x(kq7.w1(bxaVar.a).b2(Long.valueOf(dialog.id)));
-            if (z) {
-                zwaVar.f();
-            }
-            if (zwaVar.f != null) {
-                e38.f(bxaVar.a).n(this, e38.z5);
-            }
-            if (z) {
-                oo9Var.setVisibility(0);
-                oo9Var.setAlpha(0.0f);
-                aVar.setVisibility(0);
-                aVar.setAlpha(0.0f);
-                if (zfe.w(kq7.w1(bxaVar.a).b2(Long.valueOf(dialog.id)))) {
-                    aVar.setTitle(dm3.t(kq7.w1(bxaVar.a).b2(Long.valueOf(dialog.id))));
-                    aVar.setSubtitle(qo6.M0(2131745225, null));
-                } else if (yg2.o0(bxaVar.a, dialog.id)) {
-                    int i3 = bxaVar.a;
-                    aVar.setTitle(jx4.i(i3, kq7.w1(i3).O0(Long.valueOf(-dialog.id)), false));
-                    aVar.setSubtitle(qo6.M0(2131745225, null));
-                } else {
-                    aVar.setTitle(kq7.w1(bxaVar.a).O0(Long.valueOf(-dialog.id)).title);
-                    aVar.setSubtitle(qo6.M0(2131745205, null));
-                }
-                bxaVar.G2 = bxaVar.F2;
-                z8b z8bVar = bxaVar.v2;
-                if (z8bVar != null) {
-                    z8bVar.d();
-                }
-                int[] iArr = new int[2];
-                z8b z8bVar2 = new z8b(new mt4(0.0f));
-                a9b a9bVar = new a9b(1000.0f);
-                rx1 rx1Var = bxaVar.Z1;
-                if (rx1Var != null && rx1Var.b) {
-                    f = 10.0f;
-                } else {
-                    f = 800.0f;
-                }
-                a9bVar.b(f);
-                a9bVar.a(1.0f);
-                z8bVar2.m = a9bVar;
-                bxaVar.v2 = z8bVar2;
-                z8bVar2.b(new uva(this, this.c, iArr, (byte) 1));
-                bxaVar.v2.a(new yy0(this, (byte) 12));
-                bxaVar.v2.h();
-                if (atomicReference.get() != null) {
-                    an.r((Runnable) atomicReference.get());
-                    atomicReference.set(null);
-                }
-            }
-        }
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = lph.e(byteBuffer);
+        lph.f(byteBuffer);
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        mph.c(byteBuffer, this.e);
+        mph.d(0, byteBuffer);
+    }
+
+    public final String toString() {
+        fha b = mc4.b(h, this, this);
+        hk9.a().getClass();
+        hk9.b(b);
+        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
+        mq1.q(mc4.b(f, this, this));
+        sb.append(this.e);
+        sb.append("]");
+        return sb.toString();
     }
 }

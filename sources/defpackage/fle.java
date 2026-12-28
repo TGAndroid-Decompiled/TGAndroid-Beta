@@ -1,116 +1,47 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.util.Arrays;
-public final class fle {
-    public int b;
-    public int c;
-    public int[] d;
-    public float[] e;
-    public float[] f;
-    public float[] h;
-    public int[] i;
-    public final RectF a = new RectF();
-    public final long g = SystemClock.uptimeMillis();
-    public final Paint j = new Paint();
-    public float k = -1.0f;
+import android.graphics.Point;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import org.telegram.messenger.Utilities;
+public final class fle extends hl8 {
+    public final uu6 a;
+    public final uv8 b;
 
-    public static float b(int i, int i2) {
-        int i3 = (i * (-1640531527)) + i2;
-        int i4 = (i3 ^ (i3 >>> 16)) * 2146121005;
-        int i5 = (i4 ^ (i4 >>> 15)) * (-2073254261);
-        return ((i5 ^ (i5 >>> 16)) >>> 8) * 5.9604645E-8f;
+    public fle(uv8 uv8Var, uu6 uu6Var) {
+        this.b = uv8Var;
+        this.a = uu6Var;
     }
 
-    public final boolean a() {
-        float[] fArr;
-        if (this.e != null) {
-            float uptimeMillis = ((float) (SystemClock.uptimeMillis() - this.g)) / 1000.0f;
-            for (float f : this.e) {
-                if (f > -1.0E7f && uptimeMillis - f < 1.205f) {
-                    return true;
-                }
+    @Override
+    public final void L(int i, daf dafVar, boolean z, int i2, int i3, boolean z2) {
+        ple pleVar = (ple) this.b.b;
+        uu6 uu6Var = this.a;
+        if (uu6Var.h != null) {
+            File B = og4.B(4);
+            File file = new File(B, Utilities.b.nextInt() + ".jpg");
+            Point f1 = nm.f1();
+            Bitmap H = xt5.H(uu6Var.h, null, (float) f1.x, (float) f1.y, true);
+            try {
+                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
             }
+            File file2 = new File(uu6Var.h);
+            pleVar.G1 = new rtf(file2, file2, "");
+            pleVar.H1 = H;
+            pleVar.g2 = 0;
+            pleVar.C0.requestLayout();
+            pleVar.o1(false);
+            pleVar.B1 = null;
+            pleVar.v1();
         }
+    }
+
+    @Override
+    public final boolean y() {
         return false;
-    }
-
-    public final void c(Bitmap bitmap, RectF rectF, float f, float f2) {
-        boolean z;
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        RectF rectF2 = this.a;
-        if (rectF2.equals(rectF) && width == this.b && height == this.c && this.e != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int[] iArr = new int[width * height];
-        this.d = iArr;
-        bitmap.getPixels(iArr, 0, width, 0, 0, width, height);
-        if (z) {
-            return;
-        }
-        rectF2.set(rectF);
-        this.b = width;
-        this.c = height;
-        int i = (width << 1) * 3;
-        float[] fArr = new float[i];
-        this.e = fArr;
-        this.f = new float[i];
-        Arrays.fill(fArr, -1.0E7f);
-        Arrays.fill(this.f, -1.0f);
-        d(f, f2, -1000.0f);
-    }
-
-    public final boolean d(float f, float f2, float f3) {
-        boolean z;
-        boolean z2;
-        float[] fArr;
-        boolean z3 = false;
-        for (int i = 0; i < 2; i++) {
-            for (int i2 = 0; i2 < this.b; i2++) {
-                RectF rectF = this.a;
-                int i3 = this.b;
-                float width = ((rectF.width() * (i2 + 0.5f)) / i3) + rectF.left;
-                if (i != 0 ? width > f2 : width < f) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                int i4 = ((i3 * i) + i2) * 3;
-                if (this.e[i4] > -1.0E7f && this.f[i4] < 0.0f) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (z) {
-                    if (!z2) {
-                        int i5 = 2;
-                        while (true) {
-                            fArr = this.e;
-                            if (i5 <= 0) {
-                                break;
-                            }
-                            int i6 = i4 + i5;
-                            int i7 = i6 - 1;
-                            fArr[i6] = fArr[i7];
-                            float[] fArr2 = this.f;
-                            fArr2[i6] = fArr2[i7];
-                            i5--;
-                        }
-                        fArr[i4] = f3;
-                        this.f[i4] = -1.0f;
-                        z3 = true;
-                    }
-                } else if (z2) {
-                    this.f[i4] = f3;
-                }
-            }
-        }
-        return z3;
     }
 }

@@ -1,210 +1,282 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.os.SystemClock;
-import android.util.Base64;
-import java.io.File;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Dictation.DictationAsr;
-public abstract class du3 {
-    public static ArrayList a;
-    public static long b;
-    public static CountDownLatch c;
-    public static long d;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+public final class du3 extends View implements uv7, tie {
+    public boolean H;
+    public int I;
+    public final Paint a;
+    public final Paint b;
+    public final int c;
+    public final ArrayList d;
+    public float e;
+    public float f;
+    public float h;
+    public final ImageReceiver n;
+    public final ImageReceiver r;
+    public final pa9 s;
+    public final pa9 w;
+    public boolean x;
+    public int y;
 
-    public static synchronized ArrayList a() {
-        w9c w9cVar;
-        synchronized (du3.class) {
-            if (a == null) {
-                String string = kq7.g1().getString("speech_models", null);
-                if (string == null) {
-                    return null;
-                }
-                SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
-                int readInt32 = serializedData.readInt32(true);
-                ArrayList arrayList = new ArrayList(readInt32);
-                for (int i = 0; i < readInt32; i++) {
-                    int readInt322 = serializedData.readInt32(true);
-                    if (12676885 != readInt322) {
-                        int i2 = w9c.a;
-                        w9cVar = null;
-                    } else {
-                        w9cVar = new w9c();
-                    }
-                    arrayList.add((w9c) TLObject.TLdeserialize("transcriptionModel", w9cVar, (InputSerializedData) serializedData, readInt322, true));
-                }
-                serializedData.cleanup();
-                a = arrayList;
+    public du3(Context context, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        this.d = new ArrayList();
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.n = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.r = imageReceiver2;
+        this.c = i;
+        imageReceiver.y = true;
+        imageReceiver2.y = true;
+        pa9 pa9Var = new pa9(2131624005, nm.M(28.0f), nm.M(28.0f), true, null);
+        this.s = pa9Var;
+        pa9 pa9Var2 = new pa9(2131624004, nm.M(28.0f), nm.M(28.0f), true, null);
+        this.w = pa9Var2;
+        imageReceiver.e0(pa9Var);
+        imageReceiver2.e0(pa9Var2);
+        imageReceiver.L(1);
+        pa9Var.G(1);
+        pa9Var.start();
+    }
+
+    public final void a() {
+        ArrayList arrayList;
+        int i = this.c;
+        ArrayList arrayList2 = au3.q(i).K;
+        HashMap hashMap = new HashMap();
+        int i2 = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i2 >= arrayList.size()) {
+                break;
             }
-            return a;
+            hashMap.put(((cu3) arrayList.get(i2)).c, (cu3) arrayList.get(i2));
+            au3.q(i).v((yt3) arrayList.get(i2));
+            i2++;
+        }
+        arrayList.clear();
+        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+            String W0 = ((xa7) arrayList2.get(i3)).W0();
+            if (og4.I(i).V(W0)) {
+                cu3 cu3Var = (cu3) hashMap.get(W0);
+                if (cu3Var == null) {
+                    cu3Var = new cu3(this, W0);
+                }
+                au3.q(i).a(W0, null, cu3Var);
+                arrayList.add(cu3Var);
+            }
+        }
+        if (arrayList.size() == 0 && !this.H) {
+            if (au3.q(i).M.size() > 0) {
+                this.e = 1.0f;
+                this.f = 1.0f;
+                this.x = true;
+                return;
+            }
+            this.e = 0.0f;
+            this.f = 0.0f;
+            this.x = false;
         }
     }
 
-    public static boolean b() {
-        bx3 n;
-        cx3 q = cx3.q(mfe.k());
-        int e = a.e();
-        if (e == 1) {
-            n = q.p();
-        } else if (e == 2) {
-            n = q.o();
+    public final void b() {
+        float f;
+        xl7.b0(this.c);
+        int i = 0;
+        long j = 0;
+        long j2 = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            j += ((cu3) arrayList.get(i)).a;
+            j2 += ((cu3) arrayList.get(i)).b;
+            i++;
+        }
+        float f2 = 1.0f;
+        if (j == 0) {
+            this.e = 1.0f;
+            f = 1.0f;
         } else {
-            n = q.n();
+            f = ((float) j2) / ((float) j);
+            this.e = f;
         }
-        if (n != null && n.g) {
-            return true;
-        }
-        return false;
-    }
-
-    public static int c(defpackage.w9c r23, java.io.File r24, boolean r25, defpackage.cu3 r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.du3.c(w9c, java.io.File, boolean, cu3):int");
-    }
-
-    public static boolean d() {
-        long j;
-        ArrayList a2 = a();
-        long currentTimeMillis = System.currentTimeMillis() - kq7.g1().getLong("speech_models_checked", 0L);
-        if (a2 != null) {
-            if (a2.isEmpty()) {
-                j = 3600000;
+        if (f > 1.0f) {
+            this.e = 1.0f;
+        } else {
+            f2 = 0.0f;
+            if (f < 0.0f) {
+                this.e = 0.0f;
             } else {
-                j = 86400000;
+                f2 = f;
             }
-            if (currentTimeMillis <= j) {
-                if (!a2.isEmpty() || b != 0) {
-                    if ((a41.c + "/" + DictationAsr.N0()).equals(kq7.g1().getString("speech_models_build", null))) {
-                        return false;
-                    }
-                    return true;
-                }
-                return true;
-            }
-            return true;
         }
-        return true;
+        this.h = ((f2 - this.f) * 16.0f) / 150.0f;
+        invalidate();
     }
 
-    public static synchronized CountDownLatch e() {
-        synchronized (du3.class) {
-            CountDownLatch countDownLatch = c;
-            if (countDownLatch != null) {
-                return countDownLatch;
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = b;
-            if (j != 0 && elapsedRealtime - j < 60000) {
-                return null;
-            }
-            int k = mfe.k();
-            if (!mfe.q(k)) {
-                return null;
-            }
-            b = elapsedRealtime;
-            CountDownLatch countDownLatch2 = new CountDownLatch(1);
-            c = countDownLatch2;
-            ?? tLMethod = new TLMethod();
-            tLMethod.version = DictationAsr.N0();
-            ConnectionsManager.getInstance(k).sendRequest(tLMethod, new sg(countDownLatch2, (byte) 20));
-            return countDownLatch2;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.k5) {
+            a();
+            b();
         }
     }
 
-    public static w9c f(ArrayList arrayList, String... strArr) {
-        if (arrayList == null) {
-            return null;
-        }
-        String[] strArr2 = (String[]) strArr.clone();
-        Arrays.sort(strArr2);
-        int size = arrayList.size();
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+        yv7.f(this.c).b(this, yv7.k5);
+        this.n.H();
+        this.r.H();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
         int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            w9c w9cVar = (w9c) obj;
-            String[] strArr3 = (String[]) w9cVar.languages.toArray(new String[0]);
-            Arrays.sort(strArr3);
-            if (Arrays.equals(strArr2, strArr3)) {
-                return w9cVar;
-            }
-        }
-        return null;
-    }
-
-    public static void g(File file) {
-        SharedPreferences.Editor edit = kq7.g1().edit();
-        edit.remove("speech_doc_" + file.getName()).apply();
-    }
-
-    public static boolean h() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = d;
-        if (j == 0 || elapsedRealtime - j > 60000) {
-            d = elapsedRealtime;
-            if (d()) {
-                e();
-            }
-        }
-        ArrayList a2 = a();
-        if (a2 != null) {
-            int size = a2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = a2.get(i);
+        while (true) {
+            ArrayList arrayList = this.d;
+            int size = arrayList.size();
+            int i2 = this.c;
+            if (i < size) {
+                au3.q(i2).v((yt3) arrayList.get(i));
                 i++;
-                if (j((w9c) obj)) {
-                    return true;
+            } else {
+                arrayList.clear();
+                yv7.f(i2).n(this, yv7.k5);
+                this.n.J();
+                this.r.J();
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (getAlpha() != 0.0f) {
+            int i = this.y;
+            int i2 = aje.p8;
+            int v0 = aje.v0(null, i2, false);
+            ImageReceiver imageReceiver = this.r;
+            ImageReceiver imageReceiver2 = this.n;
+            Paint paint = this.a;
+            Paint paint2 = this.b;
+            if (i != v0) {
+                this.y = aje.v0(null, i2, false);
+                paint.setColor(aje.v0(null, i2, false));
+                paint2.setColor(aje.v0(null, i2, false));
+                int v02 = aje.v0(null, i2, false);
+                PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                imageReceiver2.r1 = new PorterDuffColorFilter(v02, mode);
+                imageReceiver.r1 = new PorterDuffColorFilter(aje.v0(null, i2, false), mode);
+                paint2.setAlpha(100);
+            }
+            float f = this.f;
+            float f2 = this.e;
+            if (f != f2) {
+                float f3 = this.h;
+                float f4 = f + f3;
+                this.f = f4;
+                if (f3 > 0.0f && f4 > f2) {
+                    this.f = f2;
+                } else if (f3 < 0.0f && f4 < f2) {
+                    this.f = f2;
+                } else {
+                    invalidate();
                 }
             }
-        }
-        return false;
-    }
-
-    public static boolean i(w9c w9cVar, File file) {
-        if (w9cVar != null && file.exists()) {
-            SharedPreferences g1 = kq7.g1();
-            if (g1.getLong("speech_doc_" + file.getName(), 0L) != w9cVar.document.id) {
-                return true;
+            int M = nm.M(8.0f);
+            float M2 = nm.M(1.0f);
+            float M3 = nm.M(16.0f);
+            RectF rectF = nm.P;
+            float measuredHeight = M + (getMeasuredHeight() / 2);
+            float f5 = measuredHeight - M2;
+            float f6 = measuredHeight + M2;
+            rectF.set(M3, f5, getMeasuredWidth() - M3, f6);
+            canvas.drawRoundRect(rectF, M2, M2, paint2);
+            rectF.set(M3, f5, ((getMeasuredWidth() - (2.0f * M3)) * this.f) + M3, f6);
+            canvas.drawRoundRect(rectF, M2, M2, paint);
+            canvas.save();
+            canvas.clipRect(0.0f, 0.0f, getMeasuredWidth(), f5);
+            if (this.e != 1.0f) {
+                this.x = false;
             }
-            return false;
+            if (this.x) {
+                imageReceiver.g(canvas);
+            } else {
+                imageReceiver2.g(canvas);
+            }
+            if (this.e == 1.0f && !this.x && this.s.e0 == 0) {
+                pa9 pa9Var = this.w;
+                pa9Var.J(0, false, false);
+                pa9Var.start();
+                this.x = true;
+            }
+            canvas.restore();
+            if (getAlpha() != 0.0f) {
+                this.H = true;
+            }
         }
-        return false;
     }
 
-    public static boolean j(w9c w9cVar) {
-        if (!w9cVar.languages.isEmpty() && !w9cVar.languages.contains("tinylid") && !w9cVar.languages.contains("silero-vad") && !w9cVar.languages.contains("tinypar")) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+        int M = nm.M(15.0f);
+        float f = M;
+        int i3 = M << 1;
+        this.n.g0(f, f, getMeasuredWidth() - i3, getMeasuredHeight() - i3);
+        this.r.g0(f, f, getMeasuredWidth() - i3, getMeasuredHeight() - i3);
     }
 
-    public static void k() {
-        CountDownLatch e = e();
-        if (e != null) {
-            new Thread(new au3(e, (byte) 0), "DictationModels").start();
+    @Override
+    public void setAlpha(float f) {
+        if (f == 0.0f) {
+            this.H = false;
+        }
+        super.setAlpha(f);
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        if (i != 0) {
+            this.H = false;
+        }
+        super.setVisibility(i);
+    }
+
+    @Override
+    public final void updateColors() {
+        pa9 pa9Var;
+        pa9 pa9Var2 = this.s;
+        if (pa9Var2 != null && (pa9Var = this.w) != null) {
+            int v0 = aje.v0(null, aje.p8, false);
+            if (v0 != this.I || pa9Var2.getColorFilter() == null) {
+                this.I = v0;
+                pa9Var2.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+                pa9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC));
+                invalidate();
+            }
         }
     }
 
-    public static void l(ArrayList arrayList) {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((w9c) obj).serializeToStream(serializedData);
-        }
-        SharedPreferences.Editor putLong = kq7.g1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis());
-        putLong.putString("speech_models_build", a41.c + "/" + DictationAsr.N0()).apply();
-        serializedData.cleanup();
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

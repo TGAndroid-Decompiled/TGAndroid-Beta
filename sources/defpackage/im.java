@@ -1,66 +1,24 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.PixelCopy;
-import java.util.concurrent.CountDownLatch;
-public final class im implements PixelCopy.OnPixelCopyFinishedListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class im extends CharacterStyle {
+    public final boolean a;
+    public final int b;
+    public final wie c;
 
-    public im(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public im(boolean z, int i, wie wieVar) {
+        this.a = z;
+        this.b = i;
+        this.c = wieVar;
     }
 
     @Override
-    public final void onPixelCopyFinished(int i) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                boolean[] zArr = (boolean[]) this.b;
-                CountDownLatch countDownLatch = (CountDownLatch) this.c;
-                if (i == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                zArr[0] = z;
-                countDownLatch.countDown();
-                return;
-            case 1:
-                iu0 iu0Var = (iu0) this.b;
-                Bitmap bitmap = (Bitmap) this.c;
-                iu0Var.getClass();
-                if (i == 0) {
-                    float f = 0.0f;
-                    for (int i2 = 0; i2 < 16; i2++) {
-                        for (int i3 = 0; i3 < 4; i3++) {
-                            f += an.B(bitmap.getPixel(i2, i3));
-                        }
-                    }
-                    float f2 = f / 64.0f;
-                    bitmap.recycle();
-                    if (Math.abs(f2 - iu0Var.r) >= 0.02f) {
-                        iu0Var.r = f2;
-                        iu0Var.checkSystemBarColors();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                vx6 vx6Var = (vx6) this.b;
-                Bitmap bitmap2 = (Bitmap) this.c;
-                vx6Var.h = false;
-                if (!vx6Var.i && i == 0) {
-                    vx6Var.f = vx6Var.e;
-                    vx6Var.e = bitmap2;
-                    vx6Var.a.run();
-                    return;
-                }
-                return;
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(nm.o());
         }
+        textPaint.setColor(aje.u0(this.b, this.c));
     }
 }

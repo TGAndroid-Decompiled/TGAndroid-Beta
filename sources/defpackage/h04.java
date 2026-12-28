@@ -1,144 +1,64 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import java.lang.reflect.Field;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class h04 extends ActionMode.Callback2 {
-    public final byte a;
-    public final ActionMode.Callback b;
-    public final Object c;
+import android.content.Context;
+public final class h04 extends q24 {
+    public final k04 j0;
 
-    public h04(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
-        this.a = (byte) 0;
-        this.c = editTextBoldCursor;
-        this.b = callback;
+    public h04(k04 k04Var, Context context, wie wieVar) {
+        super(context, wieVar, false, false, false, true, 0, null, aje.u0(aje.p6, wieVar), false);
+        this.j0 = k04Var;
     }
 
     @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                return callback.onActionItemClicked(actionMode, menuItem);
-            case 1:
-                return ((l04) this.c).onActionItemClicked(actionMode, menuItem);
-            default:
-                ((l04) callback).onActionItemClicked(actionMode, menuItem);
-                return true;
+    public final boolean h(int i) {
+        int i2;
+        int paddingTop;
+        n04 n04Var;
+        k04 k04Var = this.j0;
+        a04 a04Var = k04Var.b;
+        j04 j04Var = k04Var.c;
+        o04 o04Var = k04Var.f;
+        int i3 = 0;
+        if (this.d) {
+            return false;
         }
-    }
-
-    @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                return callback.onCreateActionMode(actionMode, menu);
-            case 1:
-                return ((l04) this.c).onCreateActionMode(actionMode, menu);
-            default:
-                ((l04) callback).onCreateActionMode(actionMode, menu);
-                return true;
+        if (o04Var != null && (n04Var = o04Var.h) != null) {
+            if (n04Var.getSelectedCategory() != null) {
+                int i4 = a04.r3;
+                a04Var.I1(0, 0);
+                o04Var.h.R1(null);
+            }
+            o04Var.h.P1();
+            o04Var.b();
         }
-    }
-
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                this.b.onDestroyActionMode(actionMode);
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                Field field = EditTextBoldCursor.I1;
-                editTextBoldCursor.m();
-                editTextBoldCursor.c1 = null;
-                return;
-            case 1:
-                ((l04) obj).onDestroyActionMode(actionMode);
-                return;
-            default:
-                return;
+        if (j04Var != null) {
+            j04Var.D(null);
         }
-    }
-
-    @Override
-    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
-        int i;
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                if (callback instanceof ActionMode.Callback2) {
-                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
-                    return;
-                } else {
-                    super.onGetContentRect(actionMode, view, rect);
-                    return;
+        while (true) {
+            if (i3 < j04Var.H.size()) {
+                i2 = j04Var.H.keyAt(i3);
+                if (j04Var.H.valueAt(i3) == i) {
+                    break;
                 }
-            case 1:
-                if (callback instanceof ActionMode.Callback2) {
-                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
-                    return;
-                } else {
-                    super.onGetContentRect(actionMode, view, rect);
-                    return;
-                }
-            default:
-                cqd cqdVar = (cqd) this.c;
-                if (cqdVar.w()) {
-                    cqdVar.N();
-                    int[] k = cqdVar.k();
-                    int i2 = 1;
-                    if (cqdVar.W != null) {
-                        int[] A = cqdVar.A(cqdVar.u);
-                        i = A[0] + cqdVar.a;
-                        int M = (((-cqdVar.l()) / 2) + ((A[1] + cqdVar.b) + k[1])) - an.M(4.0f);
-                        if (M >= 1) {
-                            i2 = M;
-                        }
-                    } else {
-                        i = 0;
-                    }
-                    int width = cqdVar.F.getWidth();
-                    cqdVar.M();
-                    if (cqdVar.W != null) {
-                        width = cqdVar.A(cqdVar.v)[0] + cqdVar.a;
-                    }
-                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
-                    return;
-                }
-                return;
+                i3++;
+            } else {
+                i2 = -1;
+                break;
+            }
         }
-    }
-
-    @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        ActionMode.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                return callback.onPrepareActionMode(actionMode, menu);
-            case 1:
-                return ((ActionMode.Callback) ((l04) this.c).b).onPrepareActionMode(actionMode, menu);
-            default:
-                ((l04) callback).onPrepareActionMode(actionMode, menu);
-                return true;
+        if (i2 >= 0) {
+            float f = k04Var.n;
+            if (f >= 0.0f) {
+                paddingTop = a04Var.getPaddingTop();
+            } else {
+                f = k04Var.b();
+                k04Var.n = f;
+                paddingTop = a04Var.getPaddingTop();
+            }
+            int M = ((int) (f + paddingTop)) - nm.M(102.0f);
+            int i5 = a04.r3;
+            a04Var.I1(i2, M);
         }
-    }
-
-    public h04(Object obj, ActionMode.Callback callback, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = callback;
-    }
-
-    private final void a(ActionMode actionMode) {
+        return true;
     }
 }

@@ -1,24 +1,23 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class yog extends c4 {
-    public static final Parcelable.Creator<yog> CREATOR = new mag((byte) 27);
-    public final int a;
-    public final int b;
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class yog {
+    public static final aqg a = new Object();
+    public static final bqg b = new Object();
 
-    public yog(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) y1h.l(j, obj);
+        if (list instanceof uog) {
+            unmodifiableList = ((uog) list).j();
+        } else if (aqg.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        }
+        y1h.d(j, obj, unmodifiableList);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        g6h.s(parcel, r);
-    }
+    public abstract void b(blg blgVar, blg blgVar2, long j);
 }

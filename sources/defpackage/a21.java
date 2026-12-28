@@ -1,62 +1,59 @@
 package defpackage;
 
+import java.util.concurrent.Executor;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class a21 implements Runnable {
-    public final byte a;
-    public final Object b;
+public final class a21 {
+    public final int a;
+    public final h4c b;
     public final int c;
-    public final int d;
-    public final Object e;
-    public final Object f;
+    public final boolean d;
+    public final Executor e;
+    public final tb9 f;
 
-    public a21(int i, TLRPC.User user, TLRPC.Document document, int i2, pw0 pw0Var) {
-        this.a = (byte) 9;
-        this.c = i;
-        this.b = user;
-        this.f = document;
-        this.d = i2;
-        this.e = pw0Var;
+    public a21(int i, h4c h4cVar, int i2, boolean z, Executor executor, tb9 tb9Var) {
+        this.a = i;
+        this.b = h4cVar;
+        this.c = i2;
+        this.d = z;
+        this.e = executor;
+        this.f = tb9Var;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a21.run():void");
+    public final oi a(h11 h11Var, g11 g11Var) {
+        int i;
+        ?? tLMethod = new TLMethod();
+        ?? tLObject = new TLObject();
+        tLObject.call = this.b;
+        tLObject.time_ms = h11Var.c;
+        tLObject.scale = 0;
+        int i2 = h11Var.b;
+        if (i2 != 0) {
+            tLObject.flags |= 1;
+            tLObject.video_channel = i2;
+            tLObject.video_quality = h11Var.d;
+        }
+        tLMethod.location = tLObject;
+        tLMethod.offset = 0L;
+        if (i2 != 0) {
+            i = 524288;
+        } else {
+            i = 131072;
+        }
+        tLMethod.limit = i;
+        return new oi(this, ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, new y11(this, g11Var, (byte) 0), 2, 2, this.c), (byte) 2);
     }
 
-    public a21(q21 q21Var, int i, Object obj, int i2, h21 h21Var, byte b) {
-        this.a = b;
-        this.b = q21Var;
-        this.c = i;
-        this.f = obj;
-        this.d = i2;
-        this.e = h21Var;
-    }
-
-    public a21(Object obj, int i, Object obj2, Object obj3, int i2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = i;
-        this.f = obj2;
-        this.e = obj3;
-        this.d = i2;
-    }
-
-    public a21(Object obj, Object obj2, int i, Object obj3, int i2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.f = obj2;
-        this.c = i;
-        this.e = obj3;
-        this.d = i2;
-    }
-
-    public a21(TLObject tLObject, pu9 pu9Var, int i, int i2, String str) {
-        this.a = (byte) 10;
-        this.b = tLObject;
-        this.f = pu9Var;
-        this.c = i;
-        this.d = i2;
-        this.e = str;
+    public final void b(u01 u01Var) {
+        boolean z = this.d;
+        int i = this.a;
+        if (!z) {
+            this.e.execute(new tu(u01Var, ConnectionsManager.getInstance(i).getCurrentTimeMillis(), (byte) 4));
+            return;
+        }
+        ?? tLMethod = new TLMethod();
+        tLMethod.call = this.b;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new n(this, u01Var, (byte) 29), 2, 2, this.c);
     }
 }

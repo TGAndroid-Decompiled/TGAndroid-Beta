@@ -1,32 +1,19 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class nfa implements Runnable {
-    public final byte a;
-    public final tfa b;
-    public final TLRPC.TL_encryptedChatDiscarded c;
+public final class nfa implements RequestDelegate {
+    public final Runnable a;
+    public final ofa b;
 
-    public nfa(tfa tfaVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
-        this.a = b;
-        this.b = tfaVar;
-        this.c = tL_encryptedChatDiscarded;
+    public nfa(ofa ofaVar, Runnable runnable) {
+        this.b = ofaVar;
+        this.a = runnable;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
-        tfa tfaVar = this.b;
-        switch (b) {
-            case 0:
-                tfaVar.getMessagesController().m4(tL_encryptedChatDiscarded, false);
-                tfaVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
-                return;
-            default:
-                tfaVar.getMessagesController().m4(tL_encryptedChatDiscarded, false);
-                tfaVar.getMessagesStorage().b2(tL_encryptedChatDiscarded);
-                tfaVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
-                return;
-        }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        nm.h3(new d89(this, tLObject, this.a, (byte) 26));
     }
 }

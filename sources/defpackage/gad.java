@@ -1,30 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gad extends TLMethod {
-    public byte[] g_a;
-    public int random_id;
-    public TLRPC.InputUser user_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.EncryptedChat.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class gad extends fad {
+    public int hash;
+    public ArrayList<dqb> reactions;
 
     @Override
     public final String getName() {
-        return "messages.requestEncryption";
+        return "messages.availableReactions";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.reactions = Vector.deserialize(inputSerializedData, new y6d((byte) 20), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-162681021);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.random_id);
-        outputSerializedData.writeByteArray(this.g_a);
+        outputSerializedData.writeInt32(1989032621);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.reactions);
     }
 }

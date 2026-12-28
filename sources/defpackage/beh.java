@@ -1,36 +1,30 @@
 package defpackage;
-public final class beh extends oqh {
-    private static final sqh zzb = new Object();
-    private static final beh zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private rqh zzh = pqh.d;
+public enum beh implements cqh {
+    UNRECOGNIZED(0),
+    CODE_128(1),
+    CODE_39(2),
+    CODE_93(3),
+    CODABAR(4),
+    DATA_MATRIX(5),
+    EAN_13(6),
+    EAN_8(7),
+    ITF(8),
+    QR_CODE(9),
+    UPC_A(10),
+    UPC_E(11),
+    PDF417(12),
+    AZTEC(13),
+    DATABAR(14),
+    TEZ_CODE(16);
+    
+    public final byte a;
 
-    static {
-        beh behVar = new beh();
-        zzd = behVar;
-        oqh.e(beh.class, behVar);
+    beh(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new nqh(zzd);
-                }
-                return new beh();
-            }
-            return new lsh(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", ihh.H});
-        }
-        return (byte) 1;
+    public final String toString() {
+        return "<" + beh.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

@@ -1,10 +1,10 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class bf9 extends lga {
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        invalidate();
-    }
+import android.view.View;
+public interface bf9 {
+    boolean mo11e(float f, float f2, int i, View view);
+
+    void j();
+
+    void p(float f);
 }

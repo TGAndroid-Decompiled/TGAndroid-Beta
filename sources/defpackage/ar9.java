@@ -1,94 +1,82 @@
 package defpackage;
-public final class ar9 extends f16 {
-    public static final Object[] r;
-    public static final ar9 s;
-    public final transient Object[] d;
-    public final transient int e;
-    public final transient Object[] f;
-    public final transient int h;
-    public final transient int n;
 
-    static {
-        Object[] objArr = new Object[0];
-        r = objArr;
-        s = new ar9(0, 0, 0, objArr, objArr);
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Editable;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class ar9 extends ReplacementSpan {
+    public final TL_iv.textButton a;
+    public es9 b;
+    public View c;
+    public int d = b6f.w0;
+    public wie e;
+
+    public ar9(TL_iv.textButton textbutton) {
+        this.a = textbutton;
     }
 
-    public ar9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        this.d = objArr;
-        this.e = i;
-        this.f = objArr2;
-        this.h = i2;
-        this.n = i3;
+    public static boolean c(TL_keyboard.InlineButtonType inlineButtonType) {
+        if (!(inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) && !(inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) && !(inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile)) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.f;
-            if (objArr.length != 0) {
-                int b = awg.b(obj);
-                while (true) {
-                    int i = b & this.h;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
+    public final void a(int i, wie wieVar, View view) {
+        View view2;
+        es9 es9Var = this.b;
+        if (es9Var != null && (view2 = this.c) != null) {
+            es9Var.h = null;
+            es9Var.a.a.h(view2);
+        }
+        this.c = view;
+        this.d = i;
+        this.e = wieVar;
+        this.b = null;
+        b();
+    }
+
+    public final es9 b() {
+        if (this.b == null) {
+            int i = this.d;
+            int M = nm.M(240.0f);
+            es9 es9Var = new es9(new ft9(i, M, this.e), M, this.a, Boolean.FALSE);
+            this.b = es9Var;
+            View view = this.c;
+            if (view != null) {
+                es9Var.a(view);
+            }
+        }
+        return this.b;
+    }
+
+    public final void d(Editable editable) {
+        ReplacementSpan[] replacementSpanArr;
+        int spanStart = editable.getSpanStart(this);
+        int spanEnd = editable.getSpanEnd(this);
+        if (spanStart >= 0 && spanEnd > spanStart) {
+            for (ReplacementSpan replacementSpan : (ReplacementSpan[]) editable.getSpans(spanStart, spanEnd, ReplacementSpan.class)) {
+                if (replacementSpan != this) {
+                    int spanStart2 = editable.getSpanStart(replacementSpan);
+                    int spanEnd2 = editable.getSpanEnd(replacementSpan);
+                    if (spanStart2 < spanEnd && spanEnd2 > spanStart) {
+                        editable.removeSpan(replacementSpan);
                     }
-                    if (obj2.equals(obj)) {
-                        return true;
-                    }
-                    b = i + 1;
                 }
             }
         }
-        return false;
     }
 
     @Override
-    public final int g(int i, Object[] objArr) {
-        Object[] objArr2 = this.d;
-        int i2 = this.n;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        b().draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 
     @Override
-    public final Object[] h() {
-        return this.d;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.e;
-    }
-
-    @Override
-    public final int k() {
-        return this.n;
-    }
-
-    @Override
-    public final int l() {
-        return 0;
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final jee iterator() {
-        return c().listIterator(0);
-    }
-
-    @Override
-    public final t06 r() {
-        return t06.o(this.n, this.d);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return b().getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

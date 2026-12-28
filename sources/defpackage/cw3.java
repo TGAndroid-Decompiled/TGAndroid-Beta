@@ -1,220 +1,221 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-public final class cw3 {
-    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(gn0.class, qr5.class, yi4.class, gu5.class, yqd.class, ck6.class, q16.class));
-    public static final Map q;
-    public String a;
-    public boolean d;
-    public boolean h;
-    public final ArrayList i;
-    public final a26 j;
-    public final ArrayList k;
-    public final zv3 l;
-    public final ArrayList n;
-    public final LinkedHashSet o;
-    public int b = 0;
-    public int c = 0;
-    public int e = 0;
-    public int f = 0;
-    public int g = 0;
-    public final LinkedHashMap m = new LinkedHashMap();
+import java.util.Collections;
+import java.util.List;
+public final class cw3 implements yy3 {
+    public final byte a;
+    public boolean b;
+    public long c;
+    public int d;
+    public int e;
+    public final Object f;
+    public Object g;
 
-    static {
-        HashMap hashMap = new HashMap();
-        hashMap.put(gn0.class, new hn0((byte) 0));
-        hashMap.put(qr5.class, new hn0((byte) 2));
-        hashMap.put(yi4.class, new hn0((byte) 1));
-        hashMap.put(gu5.class, new hn0((byte) 3));
-        hashMap.put(yqd.class, new hn0((byte) 8));
-        hashMap.put(ck6.class, new hn0((byte) 6));
-        hashMap.put(q16.class, new hn0((byte) 4));
-        q = DesugarCollections.unmodifiableMap(hashMap);
+    public cw3(List list) {
+        this.a = (byte) 0;
+        this.f = list;
+        this.g = new axe[list.size()];
+        this.c = -9223372036854775807L;
     }
 
-    public cw3(ArrayList arrayList, a26 a26Var, ArrayList arrayList2) {
-        ArrayList arrayList3 = new ArrayList();
-        this.n = arrayList3;
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        this.o = linkedHashSet;
-        this.i = arrayList;
-        this.j = a26Var;
-        this.k = arrayList2;
-        zv3 zv3Var = new zv3((byte) 0);
-        this.l = zv3Var;
-        arrayList3.add(zv3Var);
-        linkedHashSet.add(zv3Var);
-    }
-
-    public final void a(x1 x1Var) {
-        while (!h().b(x1Var.e())) {
-            e(h());
-        }
-        h().e().b(x1Var.e());
-        this.n.add(x1Var);
-        this.o.add(x1Var);
-    }
-
-    public final void b(qe8 qe8Var) {
-        jj6 jj6Var = qe8Var.b;
-        jj6Var.a();
-        ArrayList arrayList = jj6Var.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ij6 ij6Var = (ij6) obj;
-            pe8 pe8Var = qe8Var.a;
-            ij6Var.g();
-            ew6 ew6Var = (ew6) pe8Var.e;
-            ij6Var.e = ew6Var;
-            if (ew6Var != null) {
-                ew6Var.f = ij6Var;
-            }
-            ij6Var.f = pe8Var;
-            pe8Var.e = ij6Var;
-            ew6 ew6Var2 = (ew6) pe8Var.b;
-            ij6Var.b = ew6Var2;
-            if (((ew6) ij6Var.e) == null) {
-                ew6Var2.c = ij6Var;
-            }
-            String str = ij6Var.g;
-            LinkedHashMap linkedHashMap = this.m;
-            if (!linkedHashMap.containsKey(str)) {
-                linkedHashMap.put(str, ij6Var);
-            }
-        }
-    }
-
-    public final void c() {
-        CharSequence subSequence;
-        if (this.d) {
-            String str = this.a;
-            CharSequence subSequence2 = str.subSequence(this.b + 1, str.length());
-            int i = 4 - (this.c % 4);
-            StringBuilder sb = new StringBuilder(subSequence2.length() + i);
-            for (int i2 = 0; i2 < i; i2++) {
-                sb.append(' ');
-            }
-            sb.append(subSequence2);
-            subSequence = sb.toString();
-        } else {
-            String str2 = this.a;
-            subSequence = str2.subSequence(this.b, str2.length());
-        }
-        h().a(subSequence);
-    }
-
-    public final void d() {
-        char charAt = this.a.charAt(this.b);
-        int i = this.b + 1;
-        if (charAt == '\t') {
-            this.b = i;
-            int i2 = this.c;
-            this.c = (4 - (i2 % 4)) + i2;
-            return;
-        }
-        this.b = i;
-        this.c++;
-    }
-
-    public final void e(x1 x1Var) {
-        if (h() == x1Var) {
-            kl4.v(1, this.n);
-        }
-        if (x1Var instanceof qe8) {
-            b((qe8) x1Var);
-        }
-        x1Var.d();
-    }
-
-    public final void f(ArrayList arrayList) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            e((x1) arrayList.get(size));
-        }
-    }
-
-    public final void g() {
-        int i = this.b;
-        int i2 = this.c;
-        this.h = true;
-        int length = this.a.length();
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = this.a.charAt(i);
-            if (charAt != '\t') {
-                if (charAt != ' ') {
-                    this.h = false;
-                    break;
-                } else {
-                    i++;
-                    i2++;
+    @Override
+    public final void e(z68 z68Var) {
+        axe[] axeVarArr;
+        boolean z;
+        boolean z2;
+        switch (this.a) {
+            case 0:
+                if (this.b) {
+                    if (this.d == 2) {
+                        if (z68Var.a() == 0) {
+                            z2 = false;
+                        } else {
+                            if (z68Var.A() != 32) {
+                                this.b = false;
+                            }
+                            this.d--;
+                            z2 = this.b;
+                        }
+                        if (!z2) {
+                            return;
+                        }
+                    }
+                    if (this.d == 1) {
+                        if (z68Var.a() == 0) {
+                            z = false;
+                        } else {
+                            if (z68Var.A() != 0) {
+                                this.b = false;
+                            }
+                            this.d--;
+                            z = this.b;
+                        }
+                        if (!z) {
+                            return;
+                        }
+                    }
+                    int i = z68Var.b;
+                    int a = z68Var.a();
+                    for (axe axeVar : (axe[]) this.g) {
+                        z68Var.N(i);
+                        axeVar.e(a, z68Var);
+                    }
+                    this.e += a;
+                    return;
                 }
-            } else {
-                i++;
-                i2 += 4 - (i2 % 4);
-            }
+                return;
+            default:
+                z68 z68Var2 = (z68) this.f;
+                ((axe) this.g).getClass();
+                if (this.b) {
+                    int a2 = z68Var.a();
+                    int i2 = this.e;
+                    if (i2 < 10) {
+                        int min = Math.min(a2, 10 - i2);
+                        System.arraycopy(z68Var.a, z68Var.b, z68Var2.a, this.e, min);
+                        if (this.e + min == 10) {
+                            z68Var2.N(0);
+                            if (73 == z68Var2.A() && 68 == z68Var2.A() && 51 == z68Var2.A()) {
+                                z68Var2.O(3);
+                                this.d = z68Var2.z() + 10;
+                            } else {
+                                cdg.g("Id3Reader", "Discarding invalid ID3 tag");
+                                this.b = false;
+                                return;
+                            }
+                        }
+                    }
+                    int min2 = Math.min(a2, this.d - this.e);
+                    ((axe) this.g).e(min2, z68Var);
+                    this.e += min2;
+                    return;
+                }
+                return;
         }
-        this.e = i;
-        this.f = i2;
-        this.g = i2 - this.c;
     }
 
-    public final x1 h() {
-        return (x1) w50.g(1, this.n);
+    @Override
+    public final void g() {
+        switch (this.a) {
+            case 0:
+                this.b = false;
+                this.c = -9223372036854775807L;
+                return;
+            default:
+                this.b = false;
+                this.c = -9223372036854775807L;
+                return;
+        }
     }
 
-    public final void i(java.lang.String r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cw3.i(java.lang.String):void");
+    @Override
+    public final void h() {
+        int i;
+        boolean z = true;
+        switch (this.a) {
+            case 0:
+                if (this.b) {
+                    if (this.c == -9223372036854775807L) {
+                        z = false;
+                    }
+                    evh.q(z);
+                    for (axe axeVar : (axe[]) this.g) {
+                        axeVar.a(this.c, 1, this.e, 0, null);
+                    }
+                    this.b = false;
+                    return;
+                }
+                return;
+            default:
+                ((axe) this.g).getClass();
+                if (this.b && (i = this.d) != 0 && this.e == i) {
+                    if (this.c == -9223372036854775807L) {
+                        z = false;
+                    }
+                    evh.q(z);
+                    ((axe) this.g).a(this.c, 1, this.d, 0, null);
+                    this.b = false;
+                    return;
+                }
+                return;
+        }
     }
 
-    public final void j(int i) {
-        int i2;
-        int i3 = this.f;
-        if (i >= i3) {
-            this.b = this.e;
-            this.c = i3;
-        }
-        int length = this.a.length();
-        while (true) {
-            i2 = this.c;
-            if (i2 >= i || this.b == length) {
-                break;
-            }
-            d();
-        }
-        if (i2 > i) {
-            this.b--;
-            this.c = i;
-            this.d = true;
-            return;
-        }
-        this.d = false;
+    @Override
+    public final void i() {
+        byte b = this.a;
     }
 
-    public final void k(int i) {
-        int i2 = this.e;
-        if (i >= i2) {
-            this.b = i2;
-            this.c = this.f;
+    @Override
+    public final void j(int i, long j) {
+        int i2 = i & 4;
+        switch (this.a) {
+            case 0:
+                if (i2 != 0) {
+                    this.b = true;
+                    this.c = j;
+                    this.e = 0;
+                    this.d = 2;
+                    return;
+                }
+                return;
+            default:
+                if (i2 != 0) {
+                    this.b = true;
+                    this.c = j;
+                    this.d = 0;
+                    this.e = 0;
+                    return;
+                }
+                return;
         }
-        int length = this.a.length();
-        while (true) {
-            int i3 = this.b;
-            if (i3 >= i || i3 == length) {
-                break;
-            }
-            d();
+    }
+
+    @Override
+    public final void k(yb4 yb4Var, o1f o1fVar) {
+        switch (this.a) {
+            case 0:
+                axe[] axeVarArr = (axe[]) this.g;
+                for (int i = 0; i < axeVarArr.length; i++) {
+                    n1f n1fVar = (n1f) ((List) this.f).get(i);
+                    o1fVar.a();
+                    o1fVar.b();
+                    axe X0 = yb4Var.X0(o1fVar.d, 3);
+                    ct4 ct4Var = new ct4();
+                    o1fVar.b();
+                    ct4Var.a = o1fVar.e;
+                    ct4Var.r = sm7.n("video/mp2t");
+                    ct4Var.s = sm7.n("application/dvbsubs");
+                    ct4Var.v = Collections.singletonList(n1fVar.b);
+                    ct4Var.d = n1fVar.a;
+                    emb.u(ct4Var, X0);
+                    axeVarArr[i] = X0;
+                }
+                return;
+            default:
+                o1fVar.a();
+                o1fVar.b();
+                axe X02 = yb4Var.X0(o1fVar.d, 5);
+                this.g = X02;
+                ct4 ct4Var2 = new ct4();
+                o1fVar.b();
+                ct4Var2.a = o1fVar.e;
+                ct4Var2.r = sm7.n("video/mp2t");
+                ct4Var2.s = sm7.n("application/id3");
+                emb.u(ct4Var2, X02);
+                return;
         }
-        this.d = false;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    public cw3() {
+        this.a = (byte) 1;
+        this.f = new z68(10);
+        this.c = -9223372036854775807L;
     }
 }

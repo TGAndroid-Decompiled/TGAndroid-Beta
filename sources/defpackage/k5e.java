@@ -1,51 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class k5e extends kce {
-    public static final int b = 0;
-
-    static {
-        kce.h(new kce());
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class k5e extends TLMethod {
+    public String number;
 
     @Override
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        boolean z2;
-        l5e l5eVar = (l5e) view;
-        boolean z3 = false;
-        if (lceVar.s) {
-            l5eVar.e();
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1042605427 != i) {
+            tLObject = null;
         } else {
-            Object obj = lceVar.H;
-            if (obj == null) {
-                if (lceVar.C == -2) {
-                    l5eVar.b(lceVar.r, lceVar.e);
-                } else {
-                    if ((lceVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    l5eVar.c(z2, lceVar.r, lceVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (!lceVar.J) {
-                    l5eVar.f((TLRPC.TL_forumTopic) obj, lceVar.e);
-                } else {
-                    l5eVar.a(lceVar.y, (TLRPC.TL_forumTopic) obj, lceVar.e);
-                }
-            }
+            ?? tLObject2 = new TLObject();
+            tLObject2.open_urls = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        if (ceeVar != null && ceeVar.n3 && l5eVar.I) {
-            z3 = true;
-        }
-        l5eVar.setReorder(z3);
+        return (ped) TLObject.TLdeserialize("payments.bankCardData", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new l5e(i, krdVar, context);
+    public final String getName() {
+        return "payments.getBankCardData";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(779736953);
+        outputSerializedData.writeString(this.number);
     }
 }

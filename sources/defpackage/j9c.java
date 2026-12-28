@@ -2,36 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class j9c extends TLObject {
-    public double current;
-    public double previous;
-
-    public static j9c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-884757282 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (j9c) TLObject.TLdeserialize("statsAbsValueAndPrev", tLObject, inputSerializedData, i, z);
-    }
+public final class j9c extends i9c {
+    public long access_hash;
+    public long id;
 
     @Override
     public final String getName() {
-        return "statsAbsValueAndPrev";
+        return "inputWallPaper";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.current = inputSerializedData.readDouble(z);
-        this.previous = inputSerializedData.readDouble(z);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-884757282);
-        outputSerializedData.writeDouble(this.current);
-        outputSerializedData.writeDouble(this.previous);
+        outputSerializedData.writeInt32(-433014407);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

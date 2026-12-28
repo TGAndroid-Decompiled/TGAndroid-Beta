@@ -1,59 +1,43 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import org.telegram.messenger.Utilities;
-public final class kg0 implements Runnable {
-    public final byte a = 0;
-    public final pg0 b;
-    public final Runnable[] c;
-    public final z36 d;
-    public final int e;
-    public final k0g[] f;
-
-    public kg0(pg0 pg0Var, z36 z36Var, Runnable[] runnableArr, int i, k0g[] k0gVarArr) {
-        this.b = pg0Var;
-        this.d = z36Var;
-        this.c = runnableArr;
-        this.e = i;
-        this.f = k0gVarArr;
+import android.graphics.Canvas;
+import java.util.ArrayList;
+public final class kg0 extends nh0 {
+    @Override
+    public float getMinDistance() {
+        return 0.1f;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                pg0 pg0Var = this.b;
-                z36 z36Var = this.d;
-                Runnable[] runnableArr = this.c;
-                int i = this.e;
-                k0g[] k0gVarArr = this.f;
-                try {
-                    GradientDrawable.Orientation orientation = pg0Var.getOrientation();
-                    int[] iArr = pg0Var.a;
-                    int i2 = z36Var.a;
-                    int i3 = z36Var.b;
-                    Rect d = pg0.d(orientation, i2, i3);
-                    Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
-                    Utilities.drawDitheredGradient(createBitmap, iArr, d.left, d.top, d.right, d.bottom);
-                    an.h3(new og(pg0Var, runnableArr, createBitmap, z36Var, i, k0gVarArr, (byte) 2));
-                    return;
-                } catch (Throwable th) {
-                    an.h3(new kg0(pg0Var, runnableArr, z36Var, i, k0gVarArr));
-                    throw th;
-                }
-            default:
-                this.b.e(this.c, null, this.d, this.e, this.f);
+    public final void k(android.graphics.Canvas r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg0.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.q0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.r0 = i;
+            int i2 = this.r0;
+            if (i2 < this.q0) {
+                l(canvas, (gm1) arrayList.get(i2));
+                p(canvas, (gm1) arrayList.get(this.r0));
+                i = this.r0 + 1;
+            } else {
+                j(canvas);
+                m(canvas);
+                super.onDraw(canvas);
                 return;
+            }
         }
     }
 
-    public kg0(pg0 pg0Var, Runnable[] runnableArr, z36 z36Var, int i, k0g[] k0gVarArr) {
-        this.b = pg0Var;
-        this.c = runnableArr;
-        this.d = z36Var;
-        this.e = i;
-        this.f = k0gVarArr;
+    @Override
+    public final void o(Canvas canvas) {
     }
 }

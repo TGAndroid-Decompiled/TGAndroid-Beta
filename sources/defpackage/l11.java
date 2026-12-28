@@ -1,8 +1,10 @@
 package defpackage;
-public interface l11 {
-    int a();
+public final class l11 {
+    public final String a;
+    public final int b;
 
-    int b();
-
-    int c();
+    public l11(String str, int i) {
+        this.a = str;
+        this.b = Math.max(0, i);
+    }
 }

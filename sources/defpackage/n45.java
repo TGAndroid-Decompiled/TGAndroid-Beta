@@ -1,31 +1,33 @@
 package defpackage;
+public final class n45 implements Runnable {
+    public final byte a;
+    public final p45 b;
+    public final boolean c;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class n45 implements vjb {
-    public final uhe a;
-    public final TaskCompletionSource b;
-
-    public n45(uhe uheVar, TaskCompletionSource taskCompletionSource) {
-        this.a = uheVar;
-        this.b = taskCompletionSource;
+    public n45(p45 p45Var, boolean z, byte b) {
+        this.a = b;
+        this.b = p45Var;
+        this.c = z;
     }
 
     @Override
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
-        return true;
-    }
-
-    @Override
-    public final boolean b(ad0 ad0Var) {
-        if (ad0Var.b == 4 && !this.a.a(ad0Var)) {
-            String str = ad0Var.c;
-            if (str != null) {
-                this.b.setResult(new rc0(ad0Var.e, ad0Var.f, str));
-                return true;
-            }
-            yaf.i("Null token");
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        p45 p45Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    p45Var.K.setVisibility(8);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    p45Var.w.setVisibility(8);
+                    return;
+                }
+                return;
         }
-        return false;
     }
 }

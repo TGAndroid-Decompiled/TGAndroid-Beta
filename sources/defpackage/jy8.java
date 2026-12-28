@@ -1,25 +1,35 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class jy8 implements ValueAnimator.AnimatorUpdateListener {
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.ui.ProfileActivity;
+public final class jy8 implements Runnable {
     public final byte a;
-    public final sy8 b;
+    public final qzc b;
 
-    public jy8(sy8 sy8Var, byte b) {
+    public jy8(qzc qzcVar, byte b) {
         this.a = b;
-        this.b = sy8Var;
+        this.b = qzcVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        sy8 sy8Var = this.b;
+        qzc qzcVar = this.b;
         switch (b) {
             case 0:
-                sy8Var.V.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                RectF rectF = ProfileActivity.o7;
+                nm.g("@" + n6f.p(qzcVar));
+                return;
+            case 1:
+                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
+                return;
+            case 2:
+                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
                 return;
             default:
-                sy8Var.V.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
                 return;
         }
     }

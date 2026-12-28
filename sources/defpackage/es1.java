@@ -1,63 +1,63 @@
 package defpackage;
+public final class es1 extends qc2 {
+    public Runnable W;
+    public final yv1 X;
 
-import android.view.ViewTreeObserver;
-public final class es1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a = 1;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-
-    public es1(pl5 pl5Var, xg2 xg2Var, boolean z) {
-        this.d = pl5Var;
-        this.c = xg2Var;
-        this.b = z;
+    public es1(yv1 yv1Var, yv1 yv1Var2, cs1 cs1Var, wie wieVar) {
+        super(yv1Var2, cs1Var, wieVar);
+        this.X = yv1Var;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                rx1 rx1Var = (rx1) obj2;
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
-                if (viewTreeObserver.isAlive()) {
-                    viewTreeObserver.removeOnPreDrawListener(this);
-                }
-                kt1 kt1Var = rx1Var.t1;
-                if (kt1Var != null) {
-                    kt1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                if (this.b) {
-                    return true;
-                }
-                this.b = true;
-                return rx1Var.Y6();
-            default:
-                pl5 pl5Var = (pl5) obj2;
-                yk5 yk5Var = pl5Var.I1;
-                yk5Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                pl5Var.h4 = null;
-                xg2 xg2Var = (xg2) obj;
-                pl5Var.S3.h(xg2Var);
-                if (pl5Var.k2) {
-                    pl5Var.k2 = false;
-                    pl5Var.z0(true);
-                    if (this.b && xg2Var != null) {
-                        yk5Var.B0(0);
-                    }
-                    pl5Var.k2 = true;
-                } else {
-                    pl5Var.z0(true);
-                }
-                pl5Var.b.requestLayout();
-                return false;
+    public final void F() {
+        yv1 yv1Var = this.X;
+        if (yv1Var.qa == -1) {
+            yv1Var.qa = yv1Var.getNotificationCenter().p(yv1.ee, yv1Var.qa, false);
         }
     }
 
-    public es1(rx1 rx1Var, ViewTreeObserver viewTreeObserver) {
-        this.d = rx1Var;
-        this.c = viewTreeObserver;
+    @Override
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            nm.r(runnable);
+            this.W = null;
+        }
+        ds1 ds1Var = new ds1(this, (byte) 0);
+        this.W = ds1Var;
+        nm.h3(ds1Var);
+    }
+
+    @Override
+    public final void W() {
+        yv1 yv1Var = this.X;
+        yv1Var.qa = yv1Var.getNotificationCenter().p(yv1.ee, yv1Var.qa, false);
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            nm.r(runnable);
+            this.W = null;
+        }
+        if (y21.a) {
+            tg4.b("chatItemAnimator disable notifications");
+        }
+        o1 o1Var = yv1Var.e0.getAdjustPanLayoutHelper().h;
+        nm.r(o1Var);
+        o1Var.run();
+        ey1 ey1Var = yv1Var.e0.P4;
+        nm.r(ey1Var);
+        ey1Var.run();
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            nm.r(runnable);
+        }
+        ds1 ds1Var = new ds1(this, (byte) 1);
+        this.W = ds1Var;
+        nm.h3(ds1Var);
     }
 }

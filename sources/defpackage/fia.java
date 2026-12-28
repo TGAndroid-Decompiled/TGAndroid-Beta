@@ -1,23 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class fia extends lja {
-    public final View U;
-    public final TL_stars.TL_starGiftUnique V;
-    public final gia W;
+import java.util.Locale;
+import java.util.UUID;
+public final class fia {
+    public final tme a;
+    public final j8f b;
 
-    public fia(gia giaVar, Context context, fja fjaVar, View view, zia ziaVar, krd krdVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(giaVar.e, context, fjaVar, view, ziaVar, krdVar);
-        this.W = giaVar;
-        this.U = view2;
-        this.V = tL_starGiftUnique;
+    public fia(tme tmeVar, j8f j8fVar) {
+        tmeVar.getClass();
+        j8fVar.getClass();
+        this.a = tmeVar;
+        this.b = j8fVar;
     }
 
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.W.e.b1 = null;
+    public final yha a(yha yhaVar) {
+        String str;
+        int i;
+        String str2;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = qlb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        if (yhaVar != null && (str2 = yhaVar.b) != null) {
+            str = str2;
+        } else {
+            str = lowerCase;
+        }
+        if (yhaVar != null) {
+            i = yhaVar.c + 1;
+        } else {
+            i = 0;
+        }
+        int i2 = i;
+        this.a.getClass();
+        return new yha(lowerCase, str, i2, tme.a().b);
     }
 }

@@ -15,13 +15,13 @@ public final class w0 extends LinearLayout {
     public final RectF c;
     public final RectF d;
     public final Paint e;
-    public final krd f;
+    public final wie f;
     public final FrameLayout h;
 
-    public w0(z0 z0Var, Context context, krd krdVar) {
+    public w0(z0 z0Var, Context context, wie wieVar) {
         super(context);
         this.h = z0Var;
-        this.f = krdVar;
+        this.f = wieVar;
         this.b = new RectF();
         this.c = new RectF();
         this.d = new RectF();
@@ -37,7 +37,7 @@ public final class w0 extends LinearLayout {
         float f5;
         float f6;
         byte b = this.a;
-        krd krdVar = this.f;
+        wie wieVar = this.f;
         FrameLayout frameLayout = this.h;
         RectF rectF = this.b;
         RectF rectF2 = this.c;
@@ -46,8 +46,8 @@ public final class w0 extends LinearLayout {
         switch (b) {
             case 0:
                 z0 z0Var = (z0) frameLayout;
-                go goVar = z0Var.s;
-                if (goVar == null) {
+                sn snVar = z0Var.s;
+                if (snVar == null) {
                     f2 = 1.0f;
                 } else {
                     if (z0Var.h >= 0) {
@@ -55,17 +55,17 @@ public final class w0 extends LinearLayout {
                     } else {
                         f = 0.0f;
                     }
-                    f2 = goVar.f(false, f);
+                    f2 = snVar.f(false, f);
                 }
-                go goVar2 = z0Var.n;
-                if (goVar2 == null) {
+                sn snVar2 = z0Var.n;
+                if (snVar2 == null) {
                     f3 = 0.0f;
                 } else {
                     int i = z0Var.h;
                     if (i < 0) {
                         i = z0Var.r;
                     }
-                    f3 = goVar2.f(false, i);
+                    f3 = snVar2.f(false, i);
                 }
                 double d = f3;
                 float f7 = f3;
@@ -85,10 +85,10 @@ public final class w0 extends LinearLayout {
                     View childAt2 = getChildAt(ceil);
                     rectF2.set(childAt2.getLeft(), childAt2.getTop(), childAt2.getRight(), childAt2.getBottom());
                 }
-                an.Z1(f8, rectF, rectF2, rectF3);
-                paint.setColor(ord.q1(f2 * 0.1f, ord.u0(ord.xi, krdVar)));
+                nm.Z1(f8, rectF, rectF2, rectF3);
+                paint.setColor(aje.q1(f2 * 0.1f, aje.u0(aje.xi, wieVar)));
                 if (f2 > f4) {
-                    canvas.drawRoundRect(rectF3, an.M(z0Var.e), an.M(z0Var.e), paint);
+                    canvas.drawRoundRect(rectF3, nm.M(z0Var.e), nm.M(z0Var.e), paint);
                 }
                 int i2 = 0;
                 while (i2 < getChildCount()) {
@@ -105,10 +105,10 @@ public final class w0 extends LinearLayout {
                 super.dispatchDraw(canvas);
                 return;
             default:
-                jxe jxeVar = (jxe) frameLayout;
-                float f9 = jxeVar.f.f(false, jxeVar.d);
+                wnf wnfVar = (wnf) frameLayout;
+                float f9 = wnfVar.f.f(false, wnfVar.d);
                 double d2 = f9;
-                TextView[] textViewArr = jxeVar.c;
+                TextView[] textViewArr = wnfVar.c;
                 int j = Utilities.j((int) Math.floor(d2), textViewArr.length, 0);
                 int j2 = Utilities.j((int) Math.ceil(d2), textViewArr.length, 0);
                 if (j >= 0 && j < textViewArr.length) {
@@ -119,9 +119,9 @@ public final class w0 extends LinearLayout {
                     TextView textView2 = textViewArr[j2];
                     rectF2.set(textView2.getX(), textView2.getY(), textView2.getX() + textView2.getWidth(), textView2.getY() + textView2.getHeight());
                 }
-                an.Z1(f9 - j, rectF, rectF2, rectF3);
-                paint.setColor(ord.q1(0.1f, ord.u0(ord.xi, krdVar)));
-                canvas.drawRoundRect(rectF3, an.M(14.0f), an.M(14.0f), paint);
+                nm.Z1(f9 - j, rectF, rectF2, rectF3);
+                paint.setColor(aje.q1(0.1f, aje.u0(aje.xi, wieVar)));
+                canvas.drawRoundRect(rectF3, nm.M(14.0f), nm.M(14.0f), paint);
                 super.dispatchDraw(canvas);
                 return;
         }
@@ -151,7 +151,7 @@ public final class w0 extends LinearLayout {
                 int i6 = 0;
                 for (int i7 = 0; i7 < getChildCount(); i7++) {
                     View childAt = getChildAt(i7);
-                    childAt.setPadding(an.M(10.0f), 0, an.M(10.0f), 0);
+                    childAt.setPadding(nm.M(10.0f), 0, nm.M(10.0f), 0);
                     if (z) {
                         i4 = i2;
                         i3 = 0;
@@ -172,7 +172,7 @@ public final class w0 extends LinearLayout {
                 for (int i8 = 0; i8 < getChildCount(); i8++) {
                     View childAt2 = getChildAt(i8);
                     LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt2.getLayoutParams();
-                    childAt2.setPadding(an.M(10.0f), 0, an.M(10.0f), 0);
+                    childAt2.setPadding(nm.M(10.0f), 0, nm.M(10.0f), 0);
                     if (z2) {
                         if (z) {
                             layoutParams.width = 0;
@@ -197,10 +197,10 @@ public final class w0 extends LinearLayout {
         }
     }
 
-    public w0(jxe jxeVar, Context context, krd krdVar) {
+    public w0(wnf wnfVar, Context context, wie wieVar) {
         super(context);
-        this.h = jxeVar;
-        this.f = krdVar;
+        this.h = wnfVar;
+        this.f = wieVar;
         this.b = new RectF();
         this.c = new RectF();
         this.d = new RectF();

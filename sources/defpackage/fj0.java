@@ -1,47 +1,50 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-public final class fj0 implements Runnable {
-    public final byte a;
-    public final zp6 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Arrays;
+public final class fj0 extends c4 {
+    public static final Parcelable.Creator<fj0> CREATOR = new l3g((byte) 21);
+    public final boolean a;
+    public final byte[] b;
     public final String c;
 
-    public fj0(zp6 zp6Var, String str, byte b) {
-        this.a = b;
-        this.b = zp6Var;
+    public fj0(boolean z, byte[] bArr, String str) {
+        if (z) {
+            dvh.h(bArr);
+            dvh.h(str);
+        }
+        this.a = z;
+        this.b = bArr;
         this.c = str;
     }
 
-    @Override
-    public final void run() {
-        Locale locale;
-        switch (this.a) {
-            case 0:
-                zp6 zp6Var = this.b;
-                String str = this.c;
-                zp6Var.getClass();
-                an.h3(new fj0(zp6Var, str, (byte) 1));
-                return;
-            default:
-                zp6 zp6Var2 = this.b;
-                String str2 = this.c;
-                Locale locale2 = null;
-                zp6Var2.r = null;
-                int i = zp6Var2.s + 1;
-                zp6Var2.s = i;
-                Locale locale3 = qo6.D0().y;
-                if (zp6Var2.d) {
-                    if (locale3.getLanguage().contains("en")) {
-                        locale = locale3;
-                        Utilities.e.b(new tk7(zp6Var2, locale3, str2, locale, i, (byte) 5));
-                        return;
-                    }
-                    locale2 = Locale.US;
-                }
-                locale = locale2;
-                Utilities.e.b(new tk7(zp6Var2, locale3, str2, locale, i, (byte) 5));
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof fj0)) {
+            return false;
+        }
+        fj0 fj0Var = (fj0) obj;
+        if (this.a == fj0Var.a && Arrays.equals(this.b, fj0Var.b) && Objects.equals(this.c, fj0Var.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (Objects.hash(Boolean.valueOf(this.a), this.c) * 31);
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        wwh.c(parcel, 2, this.b);
+        wwh.l(parcel, 3, this.c);
+        wwh.s(parcel, r);
     }
 }

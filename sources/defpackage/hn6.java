@@ -1,27 +1,25 @@
 package defpackage;
-public final class hn6 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
+public final class hn6 implements re {
+    public final byte a;
+    public final un6 b;
 
-    public hn6(boolean z, int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = z;
+    public hn6(un6 un6Var, byte b) {
+        this.a = b;
+        this.b = un6Var;
     }
 
-    public final boolean a(int i) {
-        if (i == 1) {
-            if (this.a - this.b <= 1) {
-                return false;
-            }
-        } else if (this.c - this.d <= 1) {
-            return false;
+    @Override
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        un6 un6Var = this.b;
+        switch (b) {
+            case 0:
+                un6Var.c(true);
+                un6Var.y0.a2(0, true, null, true);
+                return;
+            default:
+                un6Var.y0.a2(0, true, null, true);
+                return;
         }
-        return true;
     }
 }

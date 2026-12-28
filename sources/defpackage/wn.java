@@ -1,37 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class wn {
-    public ArrayList a;
-    public HashMap b;
-    public ArrayList c;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+import java.util.Comparator;
+public final class wn implements Comparator {
+    public final byte a;
+    public final Spanned b;
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((vn) arrayList.get(i)).d.spanDrawn = false;
-        }
+    public wn(Spanned spanned, byte b) {
+        this.a = b;
+        this.b = spanned;
     }
 
-    public final void b(int i) {
-        vn vnVar = (vn) this.a.remove(i);
-        HashMap hashMap = this.b;
-        yn ynVar = (yn) hashMap.get(vnVar.c);
-        if (ynVar != null) {
-            ArrayList arrayList = ynVar.b;
-            arrayList.remove(vnVar);
-            if (arrayList.isEmpty()) {
-                hashMap.remove(vnVar.c);
-                this.c.remove(ynVar);
-            }
-            pn pnVar = vnVar.f;
-            if (pnVar != null) {
-                pnVar.n(vnVar);
-                return;
-            }
-            return;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        int spanStart;
+        int spanStart2;
+        byte b = this.a;
+        Spanned spanned = this.b;
+        switch (b) {
+            case 0:
+                return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
+            case 1:
+                spanStart = spanned.getSpanStart((cm2) obj2);
+                spanStart2 = spanned.getSpanStart((cm2) obj);
+                break;
+            case 2:
+                spanStart = spanned.getSpanStart((hhe) obj2);
+                spanStart2 = spanned.getSpanStart((hhe) obj);
+                break;
+            default:
+                spanStart = spanned.getSpanStart((es9) obj2);
+                spanStart2 = spanned.getSpanStart((es9) obj);
+                break;
         }
-        ar4.i("!!!");
+        return spanStart - spanStart2;
     }
 }

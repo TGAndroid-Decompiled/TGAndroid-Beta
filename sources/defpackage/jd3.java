@@ -1,19 +1,10 @@
 package defpackage;
-public final class jd3 extends q13 {
-    public xp9 a;
-    public Object b;
-    public final ld3 c;
-    public int d;
 
-    public jd3(ld3 ld3Var, q13 q13Var) {
-        super(q13Var);
-        this.c = ld3Var;
-    }
-
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+public final class jd3 extends g8h {
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.i(null, false, this);
+    public final Signature[] h(PackageManager packageManager, String str) {
+        return packageManager.getPackageInfo(str, 64).signatures;
     }
 }

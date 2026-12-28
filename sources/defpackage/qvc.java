@@ -2,25 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_agent;
-public final class qvc extends TLMethod {
-    public String provider;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_agent.settings.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class qvc extends zsc {
+    public String lang_code;
 
     @Override
     public final String getName() {
-        return "agent.disconnect";
+        return "updateLangPackTooLong";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.lang_code = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1698892007);
-        outputSerializedData.writeString(this.provider);
+        outputSerializedData.writeInt32(1180041828);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

@@ -1,35 +1,26 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class dz5 implements Runnable {
-    public final byte a;
-    public final ez5 b;
-    public final long c;
-    public final long d;
+import java.io.IOException;
+public class dz5 extends IOException {
+    public boolean a;
 
-    public dz5(ez5 ez5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = ez5Var;
-        this.c = j;
-        this.d = j2;
+    public static dz5 a() {
+        return new IOException("Protocol message had invalid UTF-8.");
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ez5 ez5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = ez5Var.i.u;
-                String str = ez5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                an.h3(new dz5(ez5Var, j, j2, (byte) 1));
-                return;
-            default:
-                ez5 ez5Var2 = this.b;
-                e38.f(ez5Var2.h).k(144, ez5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
-                return;
-        }
+    public static cz5 b() {
+        return new IOException("Protocol message tag had invalid wire type.");
+    }
+
+    public static dz5 c() {
+        return new IOException("CodedInputStream encountered a malformed varint.");
+    }
+
+    public static dz5 d() {
+        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static dz5 e() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 }

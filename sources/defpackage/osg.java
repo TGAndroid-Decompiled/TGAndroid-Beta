@@ -1,30 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.Log;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 public abstract class osg {
-    public static String a(Context context, int i) {
-        if (context == null) {
-            return "";
+    public static ByteBuffer a(ByteBuffer... byteBufferArr) {
+        int i = 0;
+        for (ByteBuffer byteBuffer : byteBufferArr) {
+            i += byteBuffer.remaining();
         }
-        if (i != 1) {
-            if (i != 7) {
-                switch (i) {
-                    case 9:
-                        break;
-                    case 10:
-                        return context.getString(2131689613);
-                    case 11:
-                        return context.getString(2131689612);
-                    case 12:
-                        return context.getString(2131689610);
-                    default:
-                        Log.e("BiometricUtils", "Unknown error code: " + i);
-                        return context.getString(2131689578);
-                }
-            }
-            return context.getString(2131689611);
+        ByteBuffer allocate = ByteBuffer.allocate(i);
+        for (ByteBuffer byteBuffer2 : byteBufferArr) {
+            allocate.put(byteBuffer2);
         }
-        return context.getString(2131689609);
+        allocate.flip();
+        return allocate;
+    }
+
+    public static ByteBuffer b(String str, List list) {
+        int i = 8;
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            i += ((ByteBuffer) list.get(i2)).remaining();
+        }
+        ByteBuffer allocate = ByteBuffer.allocate(i);
+        allocate.putInt(i);
+        allocate.put(str.getBytes(StandardCharsets.UTF_8), 0, 4);
+        for (int i3 = 0; i3 < list.size(); i3++) {
+            allocate.put((ByteBuffer) list.get(i3));
+        }
+        allocate.flip();
+        return allocate;
+    }
+
+    public static ByteBuffer c(String str, ByteBuffer byteBuffer) {
+        return d(str.getBytes(StandardCharsets.UTF_8), byteBuffer);
+    }
+
+    public static ByteBuffer d(byte[] bArr, ByteBuffer byteBuffer) {
+        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining() + 8);
+        allocate.putInt(byteBuffer.remaining() + 8);
+        allocate.put(bArr, 0, 4);
+        allocate.put(byteBuffer);
+        allocate.flip();
+        return allocate;
     }
 }

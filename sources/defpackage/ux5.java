@@ -1,96 +1,56 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ux5 implements kt7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-    public final int f;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.s;
+public final class ux5 extends zx5 {
+    public ImageReceiver a;
+    public float b;
+    public final s c;
 
-    public ux5(int i, String str, String str2, String str3, boolean z, int i2) {
-        boolean z2;
-        if (i2 != -1 && i2 <= 0) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        i4h.f(z2);
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = z;
-        this.f = i2;
-    }
-
-    public static defpackage.ux5 d(java.util.Map r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ux5.d(java.util.Map):ux5");
+    public ux5(s sVar, Context context) {
+        super(context);
+        this.c = sVar;
+        setWillNotDraw(false);
     }
 
     @Override
-    public final cx4 a() {
-        return null;
+    public final void dispatchDraw(Canvas canvas) {
+        s sVar = this.c;
+        sx5 sx5Var = sVar.H;
+        rw9 rw9Var = sVar.y;
+        rx5 rx5Var = sVar.I;
+        super.dispatchDraw(canvas);
+        if (this.a == null) {
+            return;
+        }
+        float f = this.b;
+        if (f < 1.0f) {
+            this.b = Math.min(1.0f, f + 0.064f);
+            invalidate();
+        }
+        canvas.save();
+        canvas.translate(rx5Var.getLeft() + sx5Var.getLeft() + rw9Var.getLeft(), rx5Var.getTop() + sx5Var.getTop() + rw9Var.getTop());
+        if (this.a.Q0 != rx5Var.getWidth()) {
+            float width = rx5Var.getWidth() / this.a.Q0;
+            canvas.scale(width, width);
+        }
+        ImageReceiver imageReceiver = this.a;
+        canvas.translate(-imageReceiver.O0, -imageReceiver.P0);
+        float alpha = this.a.getAlpha();
+        this.a.setAlpha(this.b);
+        this.a.g(canvas);
+        this.a.setAlpha(alpha);
+        canvas.restore();
     }
 
     @Override
-    public final void b(r67 r67Var) {
-        String str = this.c;
-        if (str != null) {
-            r67Var.H = str;
+    public final void setImageReceiver(ImageReceiver imageReceiver) {
+        if (this.a == null) {
+            this.b = 0.0f;
         }
-        String str2 = this.b;
-        if (str2 != null) {
-            r67Var.F = str2;
-        }
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ux5.class == obj.getClass()) {
-            ux5 ux5Var = (ux5) obj;
-            if (this.a == ux5Var.a && Objects.equals(this.b, ux5Var.b) && Objects.equals(this.c, ux5Var.c) && Objects.equals(this.d, ux5Var.d) && this.e == ux5Var.e && this.f == ux5Var.f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3 = (527 + this.a) * 31;
-        int i4 = 0;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i5 = (i3 + i) * 31;
-        String str2 = this.c;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i6 = (i5 + i2) * 31;
-        String str3 = this.d;
-        if (str3 != null) {
-            i4 = str3.hashCode();
-        }
-        return ((((i6 + i4) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
-    }
-
-    public final String toString() {
-        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
+        this.a = imageReceiver;
+        invalidate();
     }
 }

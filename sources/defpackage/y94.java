@@ -1,71 +1,102 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class y94 extends cee {
-    public final byte q3;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+import android.view.TextureView;
+import java.util.ArrayList;
+public final class y94 implements pcf, q50, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
+    public final ea4 a;
 
-    public y94(Context context, int i, int i2, boolean z, jhe jheVar, ohe oheVar, phe pheVar, krd krdVar, int i3, int i4) {
-        super(context, i, i2, z, jheVar, oheVar, pheVar, krdVar, i3, i4);
-        this.q3 = (byte) 4;
+    public y94(ea4 ea4Var) {
+        this.a = ea4Var;
     }
 
     @Override
-    public final boolean C1(View view) {
-        switch (this.q3) {
-            case 4:
-                if (view instanceof m6e) {
-                    m6e m6eVar = (m6e) view;
-                    if (m6eVar.N > 0.0f || m6eVar.Q.d()) {
-                        return false;
-                    }
-                }
-                return true;
-            default:
-                return super.C1(view);
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ea4 ea4Var = this.a;
+        ig2 ig2Var = ea4Var.s0;
+        if (ig2Var != null) {
+            ig2Var.execute(new ir1(this, surfaceTexture, i, i2, (byte) 5));
+            return;
+        }
+        Surface surface = new Surface(surfaceTexture);
+        ea4Var.t1(surface);
+        ea4Var.U = surface;
+        ea4Var.g1(i, i2);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ea4 ea4Var = this.a;
+        ArrayList arrayList = ea4Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((ccf) ((gbf) obj)).N.onSurfaceDestroyed(surfaceTexture)) {
+                return false;
+            }
+        }
+        ig2 ig2Var = ea4Var.s0;
+        if (ig2Var != null) {
+            ig2Var.execute(new wy3(this, surfaceTexture));
+            return true;
+        }
+        ea4Var.t1(null);
+        ea4Var.g1(0, 0);
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ea4 ea4Var = this.a;
+        ig2 ig2Var = ea4Var.s0;
+        if (ig2Var != null) {
+            ig2Var.execute(new mu(this, surfaceTexture, i, i2));
+        } else {
+            ea4Var.g1(i, i2);
         }
     }
 
     @Override
-    public final Integer d1(int i) {
-        switch (this.q3) {
-            case 0:
-                lce G = this.j3.G(i);
-                if (G != null && G.d == 2) {
-                    return 0;
-                }
-                return super.d1(i);
-            default:
-                return super.d1(i);
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        ea4 ea4Var = this.a;
+        ig2 ig2Var = ea4Var.s0;
+        if (ig2Var != null) {
+            ig2Var.execute(new b04(this, surfaceTexture, (byte) 11));
+            return;
+        }
+        ArrayList arrayList = ea4Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((ccf) ((gbf) obj)).N.onSurfaceTextureUpdated(surfaceTexture);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.q3) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (an.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                return;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (an.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                return;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (an.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
+        this.a.g1(i2, i3);
+    }
+
+    @Override
+    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
+        ea4 ea4Var = this.a;
+        if (ea4Var.W) {
+            ea4Var.t1(surfaceHolder.getSurface());
         }
     }
 
-    public y94(Context context, int i, int i2, boolean z, jhe jheVar, ohe oheVar, phe pheVar, krd krdVar, byte b) {
-        super(context, i, i2, z, jheVar, oheVar, pheVar, krdVar);
-        this.q3 = b;
-    }
-
-    public y94(e eVar, jhe jheVar, ohe oheVar, phe pheVar) {
-        super(eVar, jheVar, oheVar, pheVar);
-        this.q3 = (byte) 0;
+    @Override
+    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
+        ea4 ea4Var = this.a;
+        if (ea4Var.W) {
+            ea4Var.t1(null);
+        }
+        ea4Var.g1(0, 0);
     }
 }

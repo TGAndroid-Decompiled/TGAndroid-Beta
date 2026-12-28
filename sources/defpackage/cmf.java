@@ -1,41 +1,30 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class cmf extends c4 {
-    public static final Parcelable.Creator<cmf> CREATOR = new klf((byte) 6);
-    public final nlf a;
-    public final nlf b;
+import android.view.View;
+public final class cmf implements Runnable {
+    public final byte a;
+    public final gmf b;
 
-    public cmf(nlf nlfVar, nlf nlfVar2) {
-        this.a = nlfVar;
-        this.b = nlfVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof cmf)) {
-            return false;
-        }
-        cmf cmfVar = (cmf) obj;
-        if (pg1.d(this.a, cmfVar.a) && pg1.d(this.b, cmfVar.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public cmf(gmf gmfVar, byte b) {
+        this.a = b;
+        this.b = gmfVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.k(parcel, 2, this.a, i);
-        g6h.k(parcel, 3, this.b, i);
-        g6h.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        gmf gmfVar = this.b;
+        switch (b) {
+            case 0:
+                wh2 wh2Var = gmfVar.a;
+                if (wh2Var.getParent() instanceof View) {
+                    ((View) wh2Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            default:
+                gmfVar.v();
+                return;
+        }
     }
 }

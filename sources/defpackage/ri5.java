@@ -1,41 +1,151 @@
 package defpackage;
-public final class ri5 extends xq {
-    public final pl5 c;
 
-    public ri5(pl5 pl5Var) {
-        this.c = pl5Var;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class ri5 {
+    public float a;
+    public float b;
+    public float c;
+    public boolean e;
+    public final hm0 f;
+    public final hm0 g;
+    public boolean h;
+    public byte i;
+    public float d = 0.0f;
+    public float j = 0.0f;
+
+    public ri5(int i, int i2) {
+        hm0 hm0Var = new hm0(6);
+        this.f = hm0Var;
+        hm0 hm0Var2 = new hm0(8);
+        this.g = hm0Var2;
+        float f = i;
+        hm0Var.a = f;
+        float f2 = i2;
+        hm0Var.b = f2;
+        hm0Var2.a = f;
+        hm0Var2.b = f2;
+        hm0Var.b();
+        hm0Var2.b();
+        int i3 = aje.Zg;
+        hm0Var.d.setColor(ro2.p(aje.v0(null, i3, false), 38));
+        hm0Var2.d.setColor(ro2.p(aje.v0(null, i3, false), 38));
     }
 
-    @Override
-    public final int i(int i) {
-        int i2;
-        kl5 kl5Var;
-        int i3;
-        int i4;
-        int i5;
-        if (pl5.t5) {
-            i2 = 6;
-        } else {
-            i2 = 2;
-        }
-        if (!pl5.u5 && i >= (i3 = (kl5Var = this.c.H1).K) && i < (i4 = kl5Var.L)) {
-            int i6 = i4 - i3;
-            if (i == i4 - 1 && (pl5.t5 || i6 % 2 != 0)) {
-                i5 = 2;
-            } else {
-                i5 = 1;
-            }
-            if (pl5.t5) {
-                if (i6 == 1) {
-                    return 6;
+    public final void a(Canvas canvas, float f, float f2, View view) {
+        int i;
+        hm0 hm0Var = this.f;
+        Paint paint = hm0Var.d;
+        if (crh.e(512)) {
+            float f3 = (this.a * 0.4f) + 0.8f;
+            if (this.e || this.d != 0.0f) {
+                canvas.save();
+                float interpolation = h63.f.getInterpolation(this.d) * f3;
+                canvas.scale(interpolation, interpolation, f, f2);
+                if (!this.h) {
+                    byte b = this.i;
+                    float f4 = this.j;
+                    if (b != 1) {
+                        if (f4 != 1.0f) {
+                            float f5 = f4 + 0.10666667f;
+                            this.j = f5;
+                            if (f5 > 1.0f) {
+                                this.j = 1.0f;
+                            }
+                        }
+                    } else if (f4 != 0.0f) {
+                        float f6 = f4 - 0.10666667f;
+                        this.j = f6;
+                        if (f6 < 0.0f) {
+                            this.j = 0.0f;
+                        }
+                    }
+                    int v0 = aje.v0(null, aje.Zg, false);
+                    if (this.i == 2) {
+                        i = aje.bh;
+                    } else {
+                        i = aje.Yg;
+                    }
+                    paint.setColor(ro2.p(ro2.f(this.j, v0, aje.v0(null, i, false)), 38));
                 }
-                if (i6 != 2) {
-                    return 2;
-                }
-                return 3;
+                hm0Var.e(this.a, 1.0f);
+                hm0Var.a(f, f2, canvas, paint);
+                float f7 = this.a;
+                hm0 hm0Var2 = this.g;
+                hm0Var2.e(f7, 1.0f);
+                hm0Var2.a(f, f2, canvas, paint);
+                canvas.restore();
             }
-            return i5;
+            if (this.d != 0.0f) {
+                view.invalidate();
+            }
         }
-        return i2;
+    }
+
+    public final float b() {
+        float interpolation = h63.g.getInterpolation(this.d);
+        return rh4.z(1.0f, interpolation, 1.0f, ((this.a * 0.2f) + 0.9f) * interpolation);
+    }
+
+    public final void c(double d) {
+        float f = ((float) d) / 80.0f;
+        float f2 = 0.0f;
+        if (!this.e) {
+            f = 0.0f;
+        }
+        if (f > 1.0f) {
+            f2 = 1.0f;
+        } else if (f >= 0.0f) {
+            f2 = f;
+        }
+        this.b = f2;
+        this.c = (f2 - this.a) / 200.0f;
+    }
+
+    public final void d(int i) {
+        this.h = true;
+        this.f.d.setColor(i);
+    }
+
+    public final void e(View view, boolean z) {
+        if (this.e != z) {
+            view.invalidate();
+        }
+        this.e = z;
+    }
+
+    public final void f() {
+        float f = this.b;
+        float f2 = this.a;
+        if (f != f2) {
+            float f3 = this.c;
+            float f4 = (16.0f * f3) + f2;
+            this.a = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.a = f;
+                }
+            } else if (f4 < f) {
+                this.a = f;
+            }
+        }
+        boolean z = this.e;
+        float f5 = this.d;
+        if (z) {
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.045714285f;
+                this.d = f6;
+                if (f6 > 1.0f) {
+                    this.d = 1.0f;
+                }
+            }
+        } else if (f5 != 0.0f) {
+            float f7 = f5 - 0.045714285f;
+            this.d = f7;
+            if (f7 < 0.0f) {
+                this.d = 0.0f;
+            }
+        }
     }
 }

@@ -1,91 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-public final class ci4 extends kce {
+import java.nio.ByteBuffer;
+import java.util.LinkedList;
+public final class ci4 extends y1 {
+    public static final ae3 d;
+    public static final ae3 e;
+    public String a;
+    public long b;
+    public LinkedList c;
+
     static {
-        kce.h(new kce());
+        mc4 mc4Var = new mc4(ci4.class, "FileTypeBox.java");
+        d = mc4Var.e(mc4Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
+        mc4Var.e(mc4Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
+        mc4Var.e(mc4Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
+        e = mc4Var.e(mc4Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
+        mc4Var.e(mc4Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
+        mc4Var.e(mc4Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
     }
 
-    public static lce i(di4 di4Var) {
-        boolean z;
-        char c;
-        lce M = lce.M(ci4.class);
-        M.H = di4Var;
-        StringBuilder sb = new StringBuilder(di4Var.b);
-        sb.append('|');
-        sb.append(di4Var.d);
-        sb.append('|');
-        sb.append((CharSequence) di4Var.c);
-        sb.append("|null|");
-        sb.append(di4Var.g);
-        sb.append('|');
-        boolean z2 = false;
-        if (di4Var.h != null) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        this.a = lph.b(byteBuffer);
+        this.b = lph.g(byteBuffer);
+        int remaining = byteBuffer.remaining() / 4;
+        this.c = new LinkedList();
+        for (int i = 0; i < remaining; i++) {
+            this.c.add(lph.b(byteBuffer));
         }
-        sb.append(z);
-        ArrayList arrayList = di4Var.i;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            bi4 bi4Var = (bi4) obj;
-            sb.append('|');
-            sb.append(bi4Var.a);
-            if (di4Var.j.contains(bi4Var.a)) {
-                c = '+';
-            } else {
-                c = '-';
-            }
-            sb.append(c);
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        byteBuffer.put(p06.e(this.a));
+        byteBuffer.putInt((int) this.b);
+        for (String str : this.c) {
+            byteBuffer.put(p06.e(str));
         }
-        ArrayList arrayList2 = di4Var.l;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList2.get(i2);
-            i2++;
-            sb.append('|');
-            sb.append((CharSequence) ((zh4) obj2).a);
-            sb.append(true);
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.c.size() << 2) + 8;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
+        mq1.q(mc4.b(d, this, this));
+        sb.append(this.a);
+        sb.append(";minorVersion=");
+        mq1.q(mc4.b(e, this, this));
+        sb.append(this.b);
+        for (String str : this.c) {
+            sb.append(";compatibleBrand=");
+            sb.append(str);
         }
-        sb.append('|');
-        if (di4Var.m != null) {
-            z2 = true;
-        }
-        sb.append(z2);
-        M.I = sb.toString();
-        return M;
-    }
-
-    @Override
-    public final void b(android.view.View r18, defpackage.lce r19, boolean r20, defpackage.wde r21, defpackage.cee r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ci4.b(android.view.View, lce, boolean, wde, cee):void");
-    }
-
-    @Override
-    public final boolean c(lce lceVar, lce lceVar2) {
-        return TextUtils.equals((String) lceVar.I, (String) lceVar2.I);
-    }
-
-    @Override
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new fi4(i, krdVar, context);
-    }
-
-    @Override
-    public final boolean e(lce lceVar, lce lceVar2) {
-        return ((di4) lceVar.H).a.equals(((di4) lceVar2.H).a);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+        sb.append("]");
+        return sb.toString();
     }
 }

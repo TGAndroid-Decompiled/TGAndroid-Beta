@@ -1,54 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-public final class uj7 extends wf2 {
-    public int Ke;
-    public int Le;
-    public int Me;
-    public final vj7 Ne;
+import java.util.concurrent.CountDownLatch;
+public final class uj7 implements Runnable {
+    public final byte a;
+    public final xl7 b;
+    public final long c;
+    public final boolean[] d;
+    public final CountDownLatch e;
 
-    public uj7(vj7 vj7Var, Context context, int i, krd krdVar) {
-        super(context, i, true, null, krdVar);
-        this.Ne = vj7Var;
-        this.Ke = Integer.MAX_VALUE;
-        this.Le = Integer.MAX_VALUE;
-        this.Me = -1;
+    public uj7(xl7 xl7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
+        this.a = b;
+        this.b = xl7Var;
+        this.c = j;
+        this.d = zArr;
+        this.e = countDownLatch;
     }
 
     @Override
-    public final boolean isPressed() {
-        return false;
-    }
-
-    @Override
-    public final q8b k3() {
-        return q8b.d(1, this, this.Ne.I);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i1;
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.Hb.x0 && i2 != 0 && this.Ke != Integer.MAX_VALUE && i4 != 0 && this.Le != Integer.MAX_VALUE) {
-            int i5 = this.Me;
-            int i6 = 0;
-            if (getMessageObject() == null) {
-                i1 = 0;
-            } else {
-                i1 = getMessageObject().i1();
-            }
-            if (i5 == i1) {
-                if (!this.Ne.D0) {
-                    setTranslationY(-(i2 - this.Ke));
-                    animate().translationY(0.0f).setDuration(320L).setInterpolator(d93.h).start();
-                }
-                this.Ke = getTop();
-                this.Le = getBottom();
-                if (getMessageObject() != null) {
-                    i6 = getMessageObject().i1();
-                }
-                this.Me = i6;
-            }
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uj7.run():void");
     }
 }

@@ -1,22 +1,39 @@
 package defpackage;
-public enum vyd extends u0e {
-    public vyd() {
-        super("ScriptDataEscapedLessthanSign", 24);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class vyd extends TLMethod {
+    public int add_offset;
+    public long hash;
+    public int limit;
+    public int max_id;
+    public int min_id;
+    public int offset_date;
+    public int offset_id;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return pcd.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.o()) {
-            eydVar.e();
-            eydVar.h.append(in1Var.i());
-            eydVar.h("<" + in1Var.i());
-            eydVar.a(u0e.U);
-        } else if (in1Var.m('/')) {
-            eydVar.e();
-            eydVar.a(u0e.S);
-        } else {
-            eydVar.f('<');
-            eydVar.c = u0e.O;
-        }
+    public final String getName() {
+        return "messages.getHistory";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1143203525);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.offset_date);
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.min_id);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

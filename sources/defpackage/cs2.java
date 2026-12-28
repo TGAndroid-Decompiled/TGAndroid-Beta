@@ -1,27 +1,33 @@
 package defpackage;
-public final class cs2 implements Runnable {
-    public final byte a;
-    public final is2 b;
-    public final long c;
 
-    public cs2(is2 is2Var, long j, byte b) {
+import java.util.UUID;
+public final class cs2 implements uw4 {
+    public final byte a;
+    public final Object b;
+
+    public cs2(Object obj, byte b) {
         this.a = b;
-        this.b = is2Var;
-        this.c = j;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
+    public final Object invoke() {
         byte b = this.a;
-        long j = this.c;
-        is2 is2Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                is2Var.i0(j);
-                return;
+                ((ls2) obj).reportFullyDrawn();
+                return null;
+            case 1:
+                ((eo4) obj).a.await();
+                return j4f.a;
             default:
-                is2Var.presentFragment(rx1.ra(j));
-                return;
+                ((j8f) obj).getClass();
+                UUID randomUUID = UUID.randomUUID();
+                randomUUID.getClass();
+                String uuid = randomUUID.toString();
+                uuid.getClass();
+                return uuid;
         }
     }
 }

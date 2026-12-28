@@ -1,35 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-public final class uxe extends FrameLayout {
-    private final Path a;
+import java.io.File;
+public final class uxe implements uv7 {
+    public final String a;
+    public final yv7 b;
+    public final xa7 c;
 
-    public uxe(Context context) {
-        super(context);
-        this.a = new Path();
-        setClipChildren(false);
-        setClipToPadding(false);
+    public uxe(String str, yv7 yv7Var, xa7 xa7Var, hd2 hd2Var) {
+        this.a = str;
+        this.b = yv7Var;
+        this.c = xa7Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int save = canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
-        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
-        this.a.offset(getPaddingLeft(), getPaddingTop());
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (!this.a.equals(objArr[0])) {
+            return;
+        }
+        yv7 yv7Var = this.b;
+        int i3 = yv7.a2;
+        yv7Var.n(this, i3);
+        yv7Var.n(this, yv7.b2);
+        xa7 xa7Var = this.c;
+        if (i == i3 && objArr.length > 1) {
+            Object obj = objArr[1];
+            if (obj instanceof File) {
+                xxe.D(xa7Var, ((File) obj).getAbsolutePath());
+                return;
+            }
+        }
+        xxe.r(xa7Var);
     }
 }

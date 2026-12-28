@@ -1,50 +1,67 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class r04 implements Runnable {
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.net.Socket;
+import java.util.ArrayDeque;
+import java.util.TimerTask;
+public final class r04 extends TimerTask {
     public final byte a;
-    public final s04 b;
+    public final Object b;
 
-    public r04(s04 s04Var, byte b) {
+    public r04(Object obj, byte b) {
         this.a = b;
-        this.b = s04Var;
+        this.b = obj;
     }
 
     @Override
     public final void run() {
+        BasePendingResult basePendingResult;
         byte b = this.a;
-        int i = 0;
-        s04 s04Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                s04Var.post(new r04(s04Var, (byte) 1));
+                nm.h3(new wy3(this, (byte) 8));
                 return;
             case 1:
-                s04Var.h();
-                s04Var.d();
-                return;
-            case 2:
-                s04Var.y = false;
-                s04Var.d = false;
-                s04Var.h();
-                ArrayList arrayList = s04Var.a;
-                if (!arrayList.isEmpty()) {
-                    ((r8b) arrayList.get(0)).q = new r04(s04Var, (byte) 3);
-                    float sqrt = (float) Math.sqrt(Math.pow(s04Var.getHeight(), 2.0d) + Math.pow(s04Var.getWidth(), 2.0d));
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        ((r8b) obj).j(s04Var.w, s04Var.x, sqrt, true);
-                    }
+                if (((qm6) obj).R != null) {
+                    nm.h3(new xy5(this, (byte) 21));
                     return;
                 }
                 return;
-            case 3:
-                s04Var.post(new r04(s04Var, (byte) 4));
+            case 2:
+                nm.h3(new su7(this, (byte) 18));
                 return;
+            case 3:
+                try {
+                    Socket socket = ((od9) obj).a.a.g;
+                    if (socket != null) {
+                        socket.close();
+                        return;
+                    }
+                    return;
+                } catch (Throwable unused) {
+                    return;
+                }
             default:
-                s04Var.j(false, true);
+                az6 az6Var = (az6) obj;
+                ArrayDeque arrayDeque = (ArrayDeque) az6Var.h;
+                if (!arrayDeque.isEmpty() && ((BasePendingResult) az6Var.k) == null && az6Var.a != 0) {
+                    ai9 ai9Var = (ai9) az6Var.c;
+                    int[] e = gf1.e(arrayDeque);
+                    ai9Var.getClass();
+                    dvh.e("Must be called from the main thread.");
+                    if (!ai9Var.w()) {
+                        basePendingResult = ai9.t();
+                    } else {
+                        xbg xbgVar = new xbg(ai9Var, e);
+                        ai9.x(xbgVar);
+                        basePendingResult = xbgVar;
+                    }
+                    az6Var.k = basePendingResult;
+                    basePendingResult.i(new m7i(az6Var, (byte) 1));
+                    arrayDeque.clear();
+                    return;
+                }
                 return;
         }
     }

@@ -1,31 +1,52 @@
 package defpackage;
-public final class e41 implements Runnable {
-    public final byte a;
-    public final u41 b;
 
-    public e41(u41 u41Var, byte b) {
-        this.a = b;
-        this.b = u41Var;
-    }
+import android.view.ViewPropertyAnimator;
+public final class e41 extends j31 {
+    public float a;
+    public d41 b;
+    public cg0 c;
+    public vo d;
+    public boolean e;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        u41 u41Var = this.b;
-        switch (b) {
-            case 0:
-                u41Var.onExitTransitionStart();
-                return;
-            case 1:
-                u41Var.onEnterTransitionStart();
-                return;
-            default:
-                try {
-                    u41Var.performHapticFeedback(3, 2);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
+    public CharSequence getAccessibilityText() {
+        return this.d.getText();
+    }
+
+    public void setProgress(float f) {
+        boolean z;
+        float f2;
+        boolean z2 = this.e;
+        float f3 = 1.0f;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        boolean z3 = false;
+        if (i < 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        if (z2 != z) {
+            if (i < 0) {
+                z3 = true;
+            }
+            this.e = z3;
+            ViewPropertyAnimator animate = this.c.animate();
+            if (this.e) {
+                f2 = 0.78f;
+            } else {
+                f2 = 1.0f;
+            }
+            ViewPropertyAnimator scaleX = animate.scaleX(f2);
+            if (this.e) {
+                f3 = 0.78f;
+            }
+            scaleX.scaleY(f3).setDuration(320L).setInterpolator(h63.h).start();
+        }
+        this.a = f;
+        this.b.invalidate();
+    }
+
+    public void setTextColor(int i) {
+        this.d.setTextColor(i);
     }
 }

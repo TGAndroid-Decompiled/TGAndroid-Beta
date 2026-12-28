@@ -1,55 +1,97 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.ImageView;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class yz1 extends ImageView {
-    public float a;
-    public final ChatActivityEnterView b;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stories;
+public interface yz1 {
+    void A0();
 
-    public yz1(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.b = chatActivityEnterView;
-    }
+    void B();
 
-    @Override
-    public final float getTranslationX() {
-        return this.a;
-    }
+    void B0();
 
-    @Override
-    public final void setTranslationX(float f) {
-        float f2;
-        float alpha;
-        this.a = f;
-        float f3 = -44.0f;
-        float M = an.M(-44.0f) + this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        float f4 = M + chatActivityEnterView.H + chatActivityEnterView.y;
-        qz1 qz1Var = chatActivityEnterView.C2;
-        float f5 = 0.0f;
-        if (qz1Var != null && qz1Var.getVisibility() == 0) {
-            f2 = -44.0f;
-        } else {
-            f2 = 0.0f;
-        }
-        float M2 = an.M(f2);
-        qz1 qz1Var2 = chatActivityEnterView.C2;
-        if (qz1Var2 == null) {
-            alpha = 0.0f;
-        } else {
-            alpha = qz1Var2.getAlpha();
-        }
-        float f6 = (M2 * alpha) + f4;
-        qz1 qz1Var3 = chatActivityEnterView.p2;
-        if (qz1Var3 == null || qz1Var3.getVisibility() != 0) {
-            f3 = 0.0f;
-        }
-        float M3 = an.M(f3);
-        qz1 qz1Var4 = chatActivityEnterView.p2;
-        if (qz1Var4 != null) {
-            f5 = qz1Var4.getAlpha();
-        }
-        super.setTranslationX((M3 * f5) + f6);
-    }
+    pv1 D();
+
+    void D0(View view, CharSequence charSequence, boolean z);
+
+    void F0(CharSequence charSequence);
+
+    void G();
+
+    boolean I0();
+
+    void J0();
+
+    void K0();
+
+    boolean M();
+
+    void N0();
+
+    void O0(int i);
+
+    void Q0();
+
+    void R0(boolean z);
+
+    void S();
+
+    void U();
+
+    void V();
+
+    void a();
+
+    void a0(int i);
+
+    void b();
+
+    boolean d();
+
+    int f();
+
+    cic g();
+
+    int g0();
+
+    void h();
+
+    void h1(int i, int i2, int i3, long j, long j2, boolean z);
+
+    void i(float f);
+
+    TL_stories.StoryItem j0();
+
+    void k(boolean z);
+
+    void l();
+
+    boolean l0(long j);
+
+    void l1();
+
+    void m();
+
+    void o(CharSequence charSequence, boolean z, int i, int i2, long j);
+
+    boolean o0();
+
+    void p0(CharSequence charSequence, boolean z, boolean z2);
+
+    o6d q();
+
+    void q0();
+
+    void r1();
+
+    boolean u0();
+
+    void u1();
+
+    void v(float f, int i);
+
+    void x();
+
+    void y(boolean z);
+
+    void z0();
 }

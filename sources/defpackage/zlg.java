@@ -1,114 +1,87 @@
 package defpackage;
-public abstract class zlg {
-    public static final n53 a(CharSequence charSequence, String str) {
-        String str2;
-        boolean z = true;
-        switch (str.hashCode()) {
-            case -2055374133:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_USER_CANCELED")) {
-                    return new l53(charSequence);
-                }
-                break;
-            case -1166690414:
-                if (str.equals("androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION")) {
-                    return new m53(charSequence, (byte) 3);
-                }
-                break;
-            case -580283253:
-                if (str.equals("androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION")) {
-                    return new m53(charSequence, (byte) 1);
-                }
-                break;
-            case 1316905704:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_UNKNOWN")) {
-                    return new m53(charSequence, (byte) 2);
-                }
-                break;
-            case 2092588512:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_INTERRUPTED")) {
-                    return new p53(charSequence);
-                }
-                break;
-            case 2131915191:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_NO_CREATE_OPTIONS")) {
-                    return new q53(charSequence);
-                }
-                break;
-        }
-        if (str.startsWith("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
-            int i = k63.c;
-            if (charSequence != null) {
-                str2 = charSequence.toString();
-            } else {
-                str2 = null;
+
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
+public final class zlg extends i4i {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
+
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 2));
             }
             try {
-                if (wwb.f(0, 2, str, "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION") < 0) {
-                    z = false;
-                }
-                if (z) {
-                    int i2 = k63.c;
-                    return hog.a(str, str2);
-                }
-                throw new Exception();
-            } catch (o05 unused) {
-                return new m53(str2, str);
+                c = unsafe.objectFieldOffset(gmg.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(gmg.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(gmg.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(amg.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(amg.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                wte.l(e2);
             }
+        } catch (PrivilegedActionException e3) {
+            wte.i("Could not initialize intrinsics", e3.getCause());
         }
-        return new m53(charSequence, str);
     }
 
-    public static final r45 b(CharSequence charSequence, String str) {
-        String str2;
-        switch (str.hashCode()) {
-            case -781118336:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_UNKNOWN")) {
-                    return new q45(charSequence, (byte) 2);
-                }
+    @Override
+    public final slg a(wqg wqgVar) {
+        slg slgVar;
+        slg slgVar2 = slg.d;
+        do {
+            slgVar = wqgVar.b;
+            if (slgVar2 == slgVar) {
                 break;
-            case -408155724:
-                if (str.equals("androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION")) {
-                    return new q45(charSequence, (byte) 3);
-                }
-                break;
-            case -45448328:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_INTERRUPTED")) {
-                    return new s45(charSequence);
-                }
-                break;
-            case 580557411:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_USER_CANCELED")) {
-                    return new o45(charSequence);
-                }
-                break;
-            case 627896683:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL")) {
-                    return new h28(charSequence);
-                }
-                break;
-            case 1594095913:
-                if (str.equals("androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION")) {
-                    return new q45(charSequence, (byte) 1);
-                }
-                break;
-        }
-        if (str.startsWith("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
-            int i = x45.b;
-            if (charSequence != null) {
-                str2 = charSequence.toString();
-            } else {
-                str2 = null;
             }
-            try {
-                if (str.startsWith("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
-                    int i2 = x45.b;
-                    return qvg.a(str, str2);
-                }
-                throw new Exception();
-            } catch (o05 unused) {
-                return new q45(str2, str);
+        } while (!e(wqgVar, slgVar, slgVar2));
+        return slgVar;
+    }
+
+    @Override
+    public final amg b(wqg wqgVar) {
+        amg amgVar;
+        amg amgVar2 = amg.c;
+        do {
+            amgVar = wqgVar.c;
+            if (amgVar2 == amgVar) {
+                break;
             }
-        }
-        return new q45(charSequence, str);
+        } while (!g(wqgVar, amgVar, amgVar2));
+        return amgVar;
+    }
+
+    @Override
+    public final void c(amg amgVar, amg amgVar2) {
+        a.putObject(amgVar, f, amgVar2);
+    }
+
+    @Override
+    public final void d(amg amgVar, Thread thread) {
+        a.putObject(amgVar, e, thread);
+    }
+
+    @Override
+    public final boolean e(wqg wqgVar, slg slgVar, slg slgVar2) {
+        return m4i.a(a, wqgVar, b, slgVar, slgVar2);
+    }
+
+    @Override
+    public final boolean f(gmg gmgVar, Object obj, Object obj2) {
+        return m4i.a(a, gmgVar, d, obj, obj2);
+    }
+
+    @Override
+    public final boolean g(gmg gmgVar, amg amgVar, amg amgVar2) {
+        return m4i.a(a, gmgVar, c, amgVar, amgVar2);
     }
 }

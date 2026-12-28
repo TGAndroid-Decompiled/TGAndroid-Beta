@@ -1,6 +1,14 @@
 package defpackage;
-public final class p53 extends n53 {
-    public p53(CharSequence charSequence) {
-        super(charSequence, "android.credentials.CreateCredentialException.TYPE_INTERRUPTED");
-    }
+public interface p53 {
+    boolean a();
+
+    void b();
+
+    void c();
+
+    boolean d();
+
+    void e();
+
+    void f(float f);
 }

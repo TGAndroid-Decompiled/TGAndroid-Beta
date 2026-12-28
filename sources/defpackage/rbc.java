@@ -2,53 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rbc extends x9c {
-    public TLRPC.DraftMessage draft;
-    private int flags;
-    public TLRPC.Peer peer;
-    public TLRPC.Peer saved_peer_id;
-    public int top_msg_id;
+import org.telegram.tgnet.Vector;
+public class rbc extends ibc {
+    public static final int constructor = 365886720;
 
     @Override
-    public final String getName() {
-        return "updateDraftMessage";
+    public String getName() {
+        return "messageActionChatAddUser";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.draft = TLRPC.DraftMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.users = Vector.deserializeLong(inputSerializedData, z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-302247650);
-        int i = this.flags;
-        if (this.saved_peer_id != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 2, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
-        }
-        this.draft.serializeToStream(outputSerializedData);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(365886720);
+        Vector.serializeLong(outputSerializedData, this.users);
     }
 }

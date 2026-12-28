@@ -1,50 +1,24 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-public final class gj implements TextView.OnEditorActionListener {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+public final class gj extends cg0 {
+    final Path K;
 
-    public gj(byte b) {
-        this.a = b;
+    public gj(Context context) {
+        super(context);
+        this.K = new Path();
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        switch (this.a) {
-            case 0:
-                an.x1(textView);
-                return false;
-            case 1:
-                if (i != 6) {
-                    return false;
-                }
-                an.x1(textView);
-                return true;
-            case 2:
-                if (i == 6) {
-                    textView.clearFocus();
-                    an.x1(textView);
-                }
-                return false;
-            case 3:
-                if (i == 6) {
-                    textView.clearFocus();
-                    an.x1(textView);
-                }
-                return false;
-            case 4:
-                if (i != 6) {
-                    return false;
-                }
-                an.x1(textView);
-                return true;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                an.x1(textView);
-                return true;
-        }
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.K.rewind();
+        this.K.addCircle(nm.M(54.0f), nm.M(53.0f), nm.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.K, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

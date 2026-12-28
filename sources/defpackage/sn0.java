@@ -1,69 +1,84 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.messenger.Utilities;
-public final class sn0 implements Runnable {
-    public boolean a;
-    public int b;
-    public int c;
-    public final tn0 d;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+public abstract class sn0 extends kf9 {
+    public int i3;
+    public int j3;
+    public boolean k3;
+    public int l3;
+    public boolean m3;
 
-    public sn0(tn0 tn0Var) {
-        this.d = tn0Var;
+    public int I1() {
+        return nm.M(203.0f);
+    }
+
+    public final void J1() {
+        if (getLayoutParams() == null) {
+            return;
+        }
+        if (fna.f()) {
+            this.i3 = I1();
+            ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = -this.i3;
+            return;
+        }
+        this.i3 = 0;
+        ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = 0;
     }
 
     @Override
-    public final void run() {
-        int i;
-        Bitmap bitmap;
-        tn0 tn0Var = this.d;
-        Paint paint = tn0Var.w;
-        if (tn0Var.f == null) {
-            tn0Var.f = new Bitmap[2];
-            tn0Var.i = new Canvas[2];
+    public void dispatchDraw(Canvas canvas) {
+        if (this.i3 != 0 && !f1()) {
+            canvas.clipRect(0, this.i3, getMeasuredWidth(), getMeasuredHeight() + this.l3);
+            super.dispatchDraw(canvas);
+            return;
         }
-        int i2 = (int) (this.b / 15.0f);
-        for (int i3 = 0; i3 < 2; i3++) {
-            if (i3 == 0) {
-                i = tn0Var.s;
-            } else {
-                i = this.c;
-            }
-            int i4 = (int) (i / 15.0f);
-            Bitmap bitmap2 = tn0Var.f[i3];
-            if (bitmap2 != null && ((bitmap2.getHeight() != i4 || tn0Var.f[i3].getWidth() != i2) && (bitmap = tn0Var.f[i3]) != null)) {
-                bitmap.recycle();
-                tn0Var.f[i3] = null;
-            }
-            System.currentTimeMillis();
-            Bitmap[] bitmapArr = tn0Var.f;
-            if (bitmapArr[i3] == null) {
-                try {
-                    bitmapArr[i3] = Bitmap.createBitmap(i2, i4, Bitmap.Config.ARGB_8888);
-                    tn0Var.i[i3] = new Canvas(tn0Var.f[i3]);
-                    tn0Var.i[i3].scale(i2 / tn0Var.e[i3].getWidth(), i4 / tn0Var.e[i3].getHeight());
-                } catch (Throwable th) {
-                    mk4.g(th, true);
-                }
-            }
-            Bitmap[] bitmapArr2 = tn0Var.f;
-            if (i3 == 1) {
-                bitmapArr2[i3].eraseColor(ord.u0(ord.X5, tn0Var.y));
-            } else {
-                bitmapArr2[i3].eraseColor(0);
-            }
-            paint.setAlpha(255);
-            Utilities.stackBlurBitmap(tn0Var.e[i3], 15);
-            Canvas canvas = tn0Var.i[i3];
-            if (canvas != null) {
-                canvas.drawBitmap(tn0Var.e[i3], 0.0f, 0.0f, paint);
-            }
-            if (this.a) {
-                return;
-            }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public boolean drawChild(Canvas canvas, View view, long j) {
+        if (view.getY() + view.getMeasuredHeight() < this.i3 && !this.m3 && !f1()) {
+            return true;
         }
-        an.h3(new f00(this, (byte) 14));
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void e(Canvas canvas, RectF rectF) {
+        this.m3 = true;
+        super.e(canvas, rectF);
+        this.m3 = false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        J1();
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        this.k3 = true;
+        J1();
+        super.setPadding(getPaddingLeft(), this.j3 + this.i3, getPaddingRight(), getPaddingBottom());
+        this.k3 = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public void requestLayout() {
+        if (this.k3) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        this.j3 = i2;
+        super.setPadding(i, i2 + this.i3, i3, i4);
     }
 }

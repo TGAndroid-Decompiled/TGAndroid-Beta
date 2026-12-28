@@ -1,16 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class au7 extends ara {
-    public final ArrayList a;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
+import android.widget.LinearLayout;
+public final class au7 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final LinearLayout a;
+    public final int[] b;
+    public final int c;
+    public final int d;
+    public final ValueAnimator[] e;
+    public final float[] f;
+    public final g16 h;
 
-    public au7(java.lang.String r3, java.util.ArrayList r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.au7.<init>(java.lang.String, java.util.ArrayList):void");
+    public au7(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, g16 g16Var) {
+        this.a = linearLayout;
+        this.b = iArr;
+        this.c = i;
+        this.d = i2;
+        this.e = valueAnimatorArr;
+        this.f = fArr;
+        this.h = g16Var;
     }
 
-    public au7(ArrayList arrayList, String str, au7 au7Var) {
-        super(str, au7Var);
-        arrayList.getClass();
-        this.a = arrayList;
+    @Override
+    public final void onGlobalLayout() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.au7.onGlobalLayout():void");
     }
 }

@@ -1,45 +1,17 @@
 package defpackage;
+public final class zih implements mz7 {
+    public static final zih a = new Object();
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-public final class zih implements Iterator {
-    public Map.Entry a;
-    public final Iterator b;
-
-    public zih(qbh qbhVar, Iterator it) {
-        this.b = it;
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.b.hasNext();
-    }
-
-    @Override
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
-    }
-
-    @Override
-    public final void remove() {
-        boolean z;
-        Map.Entry entry = this.a;
-        if (entry != null) {
-            z = true;
-        } else {
-            z = false;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        if (z) {
-            Collection collection = (Collection) entry.getValue();
-            this.b.remove();
-            collection.size();
-            collection.clear();
-            this.a = null;
-            return;
-        }
-        dld.b("no calls to next() since the last call to remove()");
+        throw new ClassCastException();
     }
 }

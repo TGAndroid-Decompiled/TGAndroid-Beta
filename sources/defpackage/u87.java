@@ -1,12 +1,15 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.TextView;
-public final class u87 extends pp9 {
-    public final TextView v;
+import android.widget.PopupWindow;
+public final class u87 implements PopupWindow.OnDismissListener {
+    public final w87 a;
 
-    public u87(View view) {
-        super(view);
-        this.v = (TextView) view.findViewById(2131296525);
+    public u87(w87 w87Var) {
+        this.a = w87Var;
+    }
+
+    @Override
+    public final void onDismiss() {
+        this.a.c();
     }
 }

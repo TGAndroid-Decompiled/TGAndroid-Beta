@@ -1,14 +1,17 @@
 package defpackage;
+public final class lzg implements mz7 {
+    public static final lzg a = new Object();
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class lzg {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+    }
 
-    public static boolean a(defpackage.ia6 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lzg.a(ia6, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

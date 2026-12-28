@@ -1,19 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class mpa implements RequestDelegate {
-    public final rbd a;
-    public final npa b;
+public interface mpa {
+    void O();
 
-    public mpa(npa npaVar, rbd rbdVar) {
-        this.b = npaVar;
-        this.a = rbdVar;
-    }
+    void d0();
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        an.h3(new zc9(this, tL_error, this.a, (byte) 26));
-    }
+    tub e();
+
+    kf9 f();
+
+    boolean f0();
+
+    boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
+
+    boolean x();
 }

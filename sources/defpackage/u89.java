@@ -1,11 +1,11 @@
 package defpackage;
-
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class u89 extends rod {
-    @Override
-    public final int a(int i) {
-        RectF rectF = ProfileActivity.o7;
-        return i;
-    }
+public final class u89 {
+    public byte a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 }

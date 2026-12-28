@@ -1,32 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.tl.TL_stories;
-public abstract class orb {
-    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
-        if (nativeByteBuffer == null) {
-            return;
-        }
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 1) {
-            new nrb(storyItem).readParams(nativeByteBuffer, true);
-        } else {
-            ar4.i(ayb.i(readInt32, "(story) can't read params version = "));
-        }
-    }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+public abstract class orb extends TLObject {
+    public long bot_id;
+    public TLRPC.TL_textWithEntities description;
+    public long icon;
 
-    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
-        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
-            return null;
+    public static orb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -147976487) {
+            if (i != -113453988) {
+                tLObject = null;
+            } else {
+                tLObject = new TL_bots.botVerification_layer229();
+            }
+        } else {
+            tLObject = new TLObject();
         }
-        nrb nrbVar = new nrb(storyItem);
-        try {
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(nrbVar.getObjectSize());
-            nrbVar.serializeToStream(nativeByteBuffer);
-            return nativeByteBuffer;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+        return (orb) TLObject.TLdeserialize("BotVerification", tLObject, inputSerializedData, i, z);
     }
 }

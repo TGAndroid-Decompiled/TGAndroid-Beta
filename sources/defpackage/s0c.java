@@ -1,46 +1,50 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class s0c extends g2 {
-    public static final zo4 f;
-    public static final zo4 h;
-    public long[] e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class s0c extends TLObject {
+    public long access_hash;
+    public String description;
+    public TLRPC.Document document;
+    public int flags;
+    public long id;
+    public TLRPC.Photo photo;
+    public String short_name;
+    public String title;
 
-    static {
-        cg4 cg4Var = new cg4(s0c.class, "SyncSampleBox.java");
-        cg4Var.e(cg4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
-        f = cg4Var.e(cg4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
-        h = cg4Var.e(cg4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
+    @Override
+    public final String getName() {
+        return "game";
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = g3g.a(ayg.g(byteBuffer));
-        this.e = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.e[i] = ayg.g(byteBuffer);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.short_name = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        this.description = inputSerializedData.readString(z);
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.length);
-        for (long j : this.e) {
-            byteBuffer.putInt((int) j);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1107729093);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeString(this.short_name);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.description);
+        this.photo.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.document.serializeToStream(outputSerializedData);
         }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.e.length << 2) + 8;
-    }
-
-    public final String toString() {
-        t5f b = cg4.b(f, this, this);
-        lt9.a().getClass();
-        lt9.b(b);
-        return ayb.j(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
     }
 }

@@ -1,157 +1,159 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-public class ct9 extends Fragment {
-    public static final int b = 0;
-    public qs8 a;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
+public final class ct9 extends MetricAffectingSpan {
+    public final ft9 a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
+    public int e;
 
-    public static final class a implements Application.ActivityLifecycleCallbacks {
-        public static final bt9 Companion = new Object();
-
-        public static final void registerIn(Activity activity) {
-            Companion.getClass();
-            bt9.a(activity);
-        }
-
-        @Override
-        public void onActivityCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityDestroyed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityPaused(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityPostCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-            int i = ct9.b;
-            at9.a(activity, vf6.ON_CREATE);
-        }
-
-        @Override
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            int i = ct9.b;
-            at9.a(activity, vf6.ON_RESUME);
-        }
-
-        @Override
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            int i = ct9.b;
-            at9.a(activity, vf6.ON_START);
-        }
-
-        @Override
-        public void onActivityPreDestroyed(Activity activity) {
-            activity.getClass();
-            int i = ct9.b;
-            at9.a(activity, vf6.ON_DESTROY);
-        }
-
-        @Override
-        public void onActivityPrePaused(Activity activity) {
-            activity.getClass();
-            int i = ct9.b;
-            at9.a(activity, vf6.ON_PAUSE);
-        }
-
-        @Override
-        public void onActivityPreStopped(Activity activity) {
-            activity.getClass();
-            int i = ct9.b;
-            at9.a(activity, vf6.ON_STOP);
-        }
-
-        @Override
-        public void onActivityResumed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-            activity.getClass();
-            bundle.getClass();
-        }
-
-        @Override
-        public void onActivityStarted(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityStopped(Activity activity) {
-            activity.getClass();
-        }
+    public ct9(ft9 ft9Var, int i, boolean z) {
+        this.a = ft9Var;
+        this.b = i;
+        this.c = z;
     }
 
-    public final void a(vf6 vf6Var) {
-        if (Build.VERSION.SDK_INT < 29) {
-            Activity activity = getActivity();
-            activity.getClass();
-            at9.a(activity, vf6Var);
-        }
-    }
-
-    @Override
-    public final void onActivityCreated(Bundle bundle) {
-        super.onActivityCreated(bundle);
-        a(vf6.ON_CREATE);
-    }
-
-    @Override
-    public final void onDestroy() {
-        super.onDestroy();
-        a(vf6.ON_DESTROY);
-        this.a = null;
-    }
-
-    @Override
-    public final void onPause() {
-        super.onPause();
-        a(vf6.ON_PAUSE);
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        qs8 qs8Var = this.a;
-        if (qs8Var != null) {
-            ((q59) qs8Var.b).a();
-        }
-        a(vf6.ON_RESUME);
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        qs8 qs8Var = this.a;
-        if (qs8Var != null) {
-            q59 q59Var = (q59) qs8Var.b;
-            int i = q59Var.a + 1;
-            q59Var.a = i;
-            if (i == 1 && q59Var.d) {
-                q59Var.f.e(vf6.ON_START);
-                q59Var.d = false;
+    public final void a(TextPaint textPaint) {
+        boolean z;
+        Typeface typeface;
+        int M;
+        int i;
+        int u0;
+        int i2;
+        int i3;
+        int i4 = this.b;
+        int i5 = i4 & 15;
+        if (i5 == 8) {
+            typeface = Typeface.MONOSPACE;
+        } else if (i5 == 11) {
+            typeface = nm.o();
+        } else if (i5 >= 1 && i5 <= 6) {
+            if (TLObject.hasFlag(i4, 32)) {
+                typeface = nm.r1("fonts/rmediumitalic.ttf");
+            } else {
+                typeface = nm.o();
+            }
+        } else if (TLObject.hasFlag(i4, 256)) {
+            typeface = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i4, 16);
+            if (!TLObject.hasFlag(i4, 32) && i5 != 12) {
+                z = false;
+            } else {
+                z = true;
+            }
+            if (hasFlag) {
+                if (z) {
+                    typeface = nm.r1("fonts/rmediumitalic.ttf");
+                } else {
+                    typeface = nm.o();
+                }
+            } else if (z) {
+                typeface = nm.r1("fonts/ritalic.ttf");
+            } else {
+                typeface = null;
             }
         }
-        a(vf6.ON_START);
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i6 = fna.S0;
+        if (i5 == 14 && this.d) {
+            M = nm.M(i6);
+        } else {
+            switch (i5) {
+                case 1:
+                    M = nm.M(i6 + 4);
+                    break;
+                case 2:
+                    M = nm.M(i6 + 2);
+                    break;
+                case 3:
+                    M = nm.M(i6 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = nm.M(i6);
+                    break;
+                case 7:
+                case 13:
+                    M = nm.M(i6 - 2);
+                    break;
+                case 8:
+                    int i7 = i6 - 2;
+                    M = nm.M(Math.max(Math.min(10, i7), i7 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = nm.M(i6 - 2);
+                    break;
+                case 10:
+                    M = nm.M(i6 - 2);
+                    break;
+                case 14:
+                    M = nm.M(Math.max(8, i6 - 2));
+                    break;
+                case 15:
+                    M = nm.M(i6 - 2);
+                    break;
+                default:
+                    M = nm.M(i6);
+                    break;
+            }
+        }
+        if (TLObject.hasFlag(i4, 6144)) {
+            M -= nm.M(4.0f);
+        }
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i4, 64)), 16, TLObject.hasFlag(i4, 128)));
+            if (i5 != 8) {
+                ft9 ft9Var = this.a;
+                if (i5 == 11) {
+                    if (ft9Var.D()) {
+                        i3 = aje.Nb;
+                    } else {
+                        i3 = aje.Hd;
+                    }
+                    u0 = aje.u0(i3, ft9Var.D);
+                } else if (i5 == 10) {
+                    if (ft9Var.D()) {
+                        i2 = aje.Qc;
+                    } else {
+                        i2 = aje.Pc;
+                    }
+                    u0 = aje.q1(0.5f, aje.u0(i2, ft9Var.D));
+                } else {
+                    if (ft9Var.D()) {
+                        i = aje.Qc;
+                    } else {
+                        i = aje.Pc;
+                    }
+                    u0 = aje.u0(i, ft9Var.D);
+                }
+                textPaint.setColor(u0);
+            }
+        }
+        if (TLObject.hasFlag(i4, 4096)) {
+            textPaint.baselineShift -= nm.M(6.0f);
+        } else if (TLObject.hasFlag(i4, 2048)) {
+            textPaint.baselineShift = nm.M(2.0f) + textPaint.baselineShift;
+        }
     }
 
     @Override
-    public final void onStop() {
-        super.onStop();
-        a(vf6.ON_STOP);
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

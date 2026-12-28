@@ -1,21 +1,13 @@
 package defpackage;
 
-import android.view.View;
-public final class gy extends m52 {
-    public boolean g0;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        this.g0 = true;
-        setOffsetY(View.MeasureSpec.getSize(i2) * 0.4f);
-        this.g0 = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i2) - an.M(56.0f)) - an.m, 1073741824));
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (!this.g0) {
-            super.requestLayout();
-        }
-    }
+import org.telegram.tgnet.tl.TL_iv;
+public final class gy extends TL_iv.PageBlock {
+    public boolean a;
+    public boolean b;
+    public hy c;
+    public TL_iv.PageBlock d;
+    public TL_iv.RichText e;
+    public String f;
+    public kx i;
+    public int j = Integer.MAX_VALUE;
 }

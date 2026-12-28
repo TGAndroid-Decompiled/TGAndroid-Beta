@@ -1,88 +1,61 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class q9a {
-    public static final Pattern c = Pattern.compile("[0-9]+");
-    public int a;
-    public ArrayList b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class q9a extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final p9a b;
+    public final boolean[] c;
+    public final boolean d;
+    public final p9a e;
+    public final r9a f;
 
-    public final String a(String str, String str2, String str3, boolean z) {
-        int i;
-        int length = str.length();
-        int i2 = this.a;
-        if (length >= i2) {
-            int i3 = 0;
-            Matcher matcher = c.matcher(str.substring(0, i2));
-            if (matcher.find()) {
-                i = Integer.parseInt(matcher.group(0));
-            } else {
-                i = 0;
-            }
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                xn8 xn8Var = (xn8) obj;
-                if (i >= xn8Var.a && i <= xn8Var.b && str.length() <= xn8Var.c) {
-                    if (z) {
-                        int i5 = xn8Var.d;
-                        if (((i5 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i5 & 1) != 0) || (str2 != null && (i5 & 2) != 0))) {
-                            return xn8Var.a(str, str2, str3);
-                        }
-                    } else if (str3 == null) {
-                        if (str2 == null) {
-                            return xn8Var.a(str, str2, str3);
-                        }
-                        if (str2 == null && (xn8Var.d & 2) != 0) {
-                            return xn8Var.a(str, str2, str3);
-                        }
-                    } else {
-                        if ((xn8Var.d & 1) != 0) {
-                            return xn8Var.a(str, str2, str3);
-                        }
-                        if (str2 == null) {
-                            continue;
-                        } else {
-                            return xn8Var.a(str, str2, str3);
-                        }
-                    }
-                }
-            }
-            if (!z) {
-                if (str2 != null) {
-                    ArrayList arrayList2 = this.b;
-                    int size2 = arrayList2.size();
-                    while (i3 < size2) {
-                        Object obj2 = arrayList2.get(i3);
-                        i3++;
-                        xn8 xn8Var2 = (xn8) obj2;
-                        if (i >= xn8Var2.a && i <= xn8Var2.b && str.length() <= xn8Var2.c && (str3 == null || (xn8Var2.d & 1) != 0)) {
-                            return xn8Var2.a(str, str2, str3);
-                        }
-                    }
-                    return null;
-                } else if (str3 != null) {
-                    ArrayList arrayList3 = this.b;
-                    int size3 = arrayList3.size();
-                    while (i3 < size3) {
-                        Object obj3 = arrayList3.get(i3);
-                        i3++;
-                        xn8 xn8Var3 = (xn8) obj3;
-                        if (i >= xn8Var3.a && i <= xn8Var3.b && str.length() <= xn8Var3.c && (str2 == null || (xn8Var3.d & 2) != 0)) {
-                            return xn8Var3.a(str, str2, str3);
-                        }
-                    }
-                    return null;
-                } else {
-                    return null;
-                }
-            }
-            return null;
+    public q9a(r9a r9aVar, boolean z, p9a p9aVar, boolean[] zArr, boolean z2, p9a p9aVar2) {
+        this.f = r9aVar;
+        this.a = z;
+        this.b = p9aVar;
+        this.c = zArr;
+        this.d = z2;
+        this.e = p9aVar2;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        p9a p9aVar;
+        r9a r9aVar = this.f;
+        sx5 sx5Var = r9aVar.s;
+        boolean z = this.a;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        return null;
+        r9aVar.M = f;
+        nm.a2(r9aVar.c, r9aVar.d, f, r9aVar.e);
+        sx5Var.invalidate();
+        if (!z) {
+            r9aVar.w.setAlpha(r9aVar.M);
+        }
+        if (r9aVar.M < 0.5f && !z && (p9aVar = this.b) != null) {
+            boolean[] zArr = this.c;
+            if (!zArr[0]) {
+                zArr[0] = true;
+                p9aVar.run();
+            }
+        }
+        if (!z) {
+            if (this.d) {
+                r9aVar.a.b = false;
+                r9aVar.T.l0.invalidate();
+            }
+            yv7.e().k(yv7.m1, 4);
+        }
+        r9aVar.O = null;
+        sx5Var.invalidate();
+        p9a p9aVar2 = this.e;
+        if (p9aVar2 != null) {
+            p9aVar2.run();
+        }
     }
 }

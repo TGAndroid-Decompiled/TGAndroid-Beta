@@ -1,79 +1,60 @@
 package defpackage;
+public abstract class kdg {
+    public static ClassLoader a;
+    public static Thread b;
+    public static final String[] c = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
+    public static final int[] d = {44100, 48000, 32000};
+    public static final int[] e = {32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000};
+    public static final int[] f = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
+    public static final int[] g = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
+    public static final int[] h = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
+    public static final int[] i = {8000, 16000, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
 
-import java.util.ArrayList;
-public final class kdg extends hzg {
-    private static final kdg zzg;
-    private static volatile x7h zzh;
-    private int zzc;
-    private ndg zzd;
-    private pdg zze;
-    private e1h zzf = o8h.d;
-
-    static {
-        kdg kdgVar = new kdg();
-        zzg = kdgVar;
-        hzg.g(kdg.class, kdgVar);
-    }
-
-    public static jdg l() {
-        return (jdg) ((dzg) zzg.d(5));
-    }
-
-    @Override
-    public final Object d(int i) {
-        x7h x7hVar;
-        switch (heg.a[i - 1]) {
-            case 1:
-                return new kdg();
-            case 2:
-                return new dzg(zzg);
-            case 3:
-                return new m8h(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", ddg.class});
-            case 4:
-                return zzg;
-            case 5:
-                x7h x7hVar2 = zzh;
-                if (x7hVar2 == null) {
-                    synchronized (kdg.class) {
-                        x7h x7hVar3 = zzh;
-                        x7hVar = x7hVar3;
-                        if (x7hVar3 == null) {
-                            ?? obj = new Object();
-                            zzh = obj;
-                            x7hVar = obj;
-                        }
-                    }
-                    return x7hVar;
-                }
-                return x7hVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                yaf.a();
-                break;
+    public static int a(int i2) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        if ((i2 & (-2097152)) != -2097152 || (i3 = (i2 >>> 19) & 3) == 1 || (i4 = (i2 >>> 17) & 3) == 0 || (i5 = (i2 >>> 12) & 15) == 0 || i5 == 15 || (i6 = (i2 >>> 10) & 3) == 3) {
+            return -1;
         }
-        return null;
-    }
-
-    public final void j(ndg ndgVar) {
-        this.zzd = ndgVar;
-        this.zzc |= 1;
-    }
-
-    public final void k(ArrayList arrayList) {
-        int i;
-        e1h e1hVar = this.zzf;
-        if (!e1hVar.zza()) {
-            int size = e1hVar.size();
-            if (size == 0) {
-                i = 10;
+        int i9 = d[i6];
+        if (i3 == 2) {
+            i9 /= 2;
+        } else if (i3 == 0) {
+            i9 /= 4;
+        }
+        int i10 = (i2 >>> 9) & 1;
+        if (i4 == 3) {
+            if (i3 == 3) {
+                i8 = e[i5 - 1];
             } else {
-                i = size << 1;
+                i8 = f[i5 - 1];
             }
-            this.zzf = e1hVar.zza(i);
+            return g59.g(i8, 12, i9, i10) << 2;
         }
-        kpg.a(arrayList, this.zzf);
+        if (i3 == 3) {
+            if (i4 == 2) {
+                i7 = g[i5 - 1];
+            } else {
+                i7 = h[i5 - 1];
+            }
+        } else {
+            i7 = i[i5 - 1];
+        }
+        int i11 = 144;
+        if (i3 == 3) {
+            return g59.g(i7, 144, i9, i10);
+        }
+        if (i4 == 1) {
+            i11 = 72;
+        }
+        return g59.g(i11, i7, i9, i10);
+    }
+
+    public static synchronized java.lang.ClassLoader b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kdg.b():java.lang.ClassLoader");
     }
 }

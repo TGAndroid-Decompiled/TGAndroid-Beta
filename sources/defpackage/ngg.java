@@ -1,17 +1,12 @@
 package defpackage;
-public final class ngg implements t68 {
-    public static final ngg a = new Object();
+public abstract class ngg {
+    public static final sc4 a;
+    public static final sc4[] b;
 
     static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        sc4 sc4Var = new sc4("auth_api_credentials_begin_sign_in", 9L);
+        sc4 sc4Var2 = new sc4("auth_api_credentials_sign_out", 2L);
+        a = sc4Var2;
+        b = new sc4[]{sc4Var, sc4Var2, new sc4("auth_api_credentials_authorize", 1L), new sc4("auth_api_credentials_revoke_access", 1L), new sc4("auth_api_credentials_save_password", 4L), new sc4("auth_api_credentials_get_sign_in_intent", 6L), new sc4("auth_api_credentials_save_account_linking_token", 3L), new sc4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

@@ -1,47 +1,82 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class wca extends zn {
-    public final go d;
-    public final int e;
-    public final ScrollSlidingTextTabStrip f;
-
-    public wca(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
-        super(context);
-        this.f = scrollSlidingTextTabStrip;
-        this.e = i;
-        this.d = new go(360L, this, d93.h);
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class wca implements lm1 {
+    @Override
+    public final e B() {
+        return null;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float e = this.d.e(this.f.s0);
-        int i = (e > 0.0f ? 1 : (e == 0.0f ? 0 : -1));
-        if (i > 0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (an.V1(1.0f, 0.5f, e) * 255.0f));
-        } else {
-            canvas2 = canvas;
-        }
-        super.onDraw(canvas2);
-        if (i > 0) {
-            canvas2.restore();
-        }
+    public final boolean K0(om1 om1Var, float f, float f2) {
+        return false;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.f.r == this.e) {
-            z = true;
-        } else {
-            z = false;
-        }
-        accessibilityNodeInfo.setSelected(z);
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final long b() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean j() {
+        return true;
+    }
+
+    @Override
+    public final void V(long j) {
+    }
+
+    @Override
+    public final void W(xzb xzbVar) {
+    }
+
+    @Override
+    public final void g0(om1 om1Var) {
+    }
+
+    @Override
+    public final void k(om1 om1Var) {
+    }
+
+    @Override
+    public final void q(om1 om1Var) {
+    }
+
+    @Override
+    public final void u0(om1 om1Var) {
+    }
+
+    @Override
+    public final void z0(om1 om1Var) {
+    }
+
+    @Override
+    public final void M(om1 om1Var, int i) {
+    }
+
+    @Override
+    public final void m(om1 om1Var, String str) {
+    }
+
+    @Override
+    public final void B0(ob2 ob2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void J0(om1 om1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void o(om1 om1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void D(om1 om1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

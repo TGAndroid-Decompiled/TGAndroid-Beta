@@ -1,80 +1,76 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class fh8 implements Runnable {
-    public final byte a;
-    public final hh8 b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class fh8 implements TextureView.SurfaceTextureListener {
+    public final boolean a;
+    public final tn0 b;
+    public final kh8 c;
 
-    public fh8(hh8 hh8Var, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 0;
-        this.b = hh8Var;
-        this.d = tLObject;
-        this.c = tL_error;
+    public fh8(kh8 kh8Var, boolean z, tn0 tn0Var) {
+        this.c = kh8Var;
+        this.a = z;
+        this.b = tn0Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                hh8 hh8Var = this.b;
-                TLObject tLObject = this.d;
-                TLRPC.TL_error tL_error = this.c;
-                rh8 rh8Var = hh8Var.e;
-                if (tLObject instanceof Vector) {
-                    rh8Var.H = new TL_account.authorizationForm();
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    for (int i = 0; i < size; i++) {
-                        rh8Var.H.values.add((TLRPC.TL_secureValue) vector.objects.get(i));
-                    }
-                    hh8Var.a();
-                    return;
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        kh8 kh8Var = this.c;
+        TextureView textureView = kh8Var.m0;
+        if (kh8Var.p0 == null && surfaceTexture != null) {
+            lk4 lk4Var = new lk4(surfaceTexture, kh8Var.G0, kh8Var.L0, kh8Var.A0, this.a, this.b, i, i2);
+            kh8Var.p0 = lk4Var;
+            if (!this.a) {
+                lk4Var.f(kh8Var.N0, kh8Var.O0);
+                lk4 lk4Var2 = kh8Var.p0;
+                Matrix transform = textureView.getTransform(null);
+                int width = textureView.getWidth();
+                int height = textureView.getHeight();
+                yn0 yn0Var = lk4Var2.M;
+                if (yn0Var != null) {
+                    Matrix matrix = yn0Var.v;
+                    transform.invert(matrix);
+                    float f = width;
+                    float f2 = height;
+                    matrix.preScale(f, f2);
+                    matrix.postScale(1.0f / f, 1.0f / f2);
+                    yn0Var.c(matrix);
+                    lk4Var2.b(false, false, false);
                 }
-                if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    dl.u0(rh8Var.getParentActivity(), qo6.M0(2131743269, null), true);
-                } else {
-                    rh8Var.X1(qo6.M0(2131689472, null), tL_error.text);
-                }
-                rh8Var.Y1(true, false);
-                return;
-            case 1:
-                hh8 hh8Var2 = this.b;
-                TLRPC.TL_error tL_error2 = this.c;
-                TLObject tLObject2 = this.d;
-                if (tL_error2 == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject2;
-                    hh8Var2.e.N = password;
-                    TwoStepVerificationActivity.n0(password);
-                    hh8Var2.b();
-                    return;
-                }
-                return;
-            default:
-                hh8 hh8Var3 = this.b;
-                TLRPC.TL_error tL_error3 = this.c;
-                TLObject tLObject3 = this.d;
-                if (tL_error3 == null) {
-                    TL_account.Password password2 = (TL_account.Password) tLObject3;
-                    hh8Var3.e.N = password2;
-                    TwoStepVerificationActivity.n0(password2);
-                    Utilities.e.b(new m98(hh8Var3, hh8Var3.b, hh8Var3.d, (byte) 4));
-                    return;
-                }
-                return;
+            }
+            kh8Var.p0.c(kh8Var);
+            lk4 lk4Var3 = kh8Var.p0;
+            lk4Var3.getClass();
+            lk4Var3.postRunnable(new ik4(lk4Var3, i, i2, (byte) 1));
+            kh8Var.p0.b(true, true, false);
         }
     }
 
-    public fh8(hh8 hh8Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = hh8Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        kh8 kh8Var = this.c;
+        lk4 lk4Var = kh8Var.p0;
+        if (lk4Var != null) {
+            lk4Var.postRunnable(new jk4(lk4Var, (byte) 0));
+            kh8Var.p0 = null;
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        kh8 kh8Var = this.c;
+        lk4 lk4Var = kh8Var.p0;
+        if (lk4Var != null) {
+            lk4Var.postRunnable(new ik4(lk4Var, i, i2, (byte) 1));
+            kh8Var.p0.b(false, true, false);
+            kh8Var.p0.postRunnable(new su7(this, (byte) 29));
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

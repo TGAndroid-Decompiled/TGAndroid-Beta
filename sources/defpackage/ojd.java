@@ -1,28 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class ojd extends TLMethod {
-    public byte[] file_token;
-    public byte[] request_token;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new cld((byte) 7));
-    }
-
-    @Override
-    public final String getName() {
-        return "upload.reuploadCdnFile";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1691921240);
-        outputSerializedData.writeByteArray(this.file_token);
-        outputSerializedData.writeByteArray(this.request_token);
+import org.telegram.tgnet.TLRPC;
+public abstract class ojd {
+    public static TLRPC.Document a(TLRPC.MessageMedia messageMedia) {
+        if (!messageMedia.alt_documents.isEmpty()) {
+            gj7 w1 = gj7.w1(b6f.w0);
+            if (!w1.getUserConfig().p() || !w1.W3) {
+                return messageMedia.alt_documents.get(0);
+            }
+        }
+        return messageMedia.document;
     }
 }

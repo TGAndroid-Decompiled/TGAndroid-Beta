@@ -1,128 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class mg9 extends View {
-    public final int a;
-    public pn b;
-    public final Paint c;
-    public long d;
-    public TLRPC.Document e;
-    public String f;
-    public float h;
-    public float n;
-    public float r;
+import android.view.accessibility.AccessibilityEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public final class mg9 extends r4 {
+    public final RecyclerView d;
+    public final lg9 e = new lg9(this);
 
-    public mg9(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.a = i;
-        paint.setColor(738197503);
-    }
-
-    public String getKey() {
-        return this.f;
+    public mg9(RecyclerView recyclerView) {
+        this.d = recyclerView;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pn pnVar = this.b;
-        if (pnVar != null) {
-            pnVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        pn pnVar = this.b;
-        if (pnVar != null) {
-            pnVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        gn gnVar;
-        if (isPressed()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = this.h;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.h;
-                f = kl4.z(f, f3, 0.35f, f3);
-            }
-            this.h = f;
-            invalidate();
-        }
-        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
-        if (f4 > 0.01f) {
-            float width = getWidth() * 0.78f * f4;
-            float width2 = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            pn pnVar = this.b;
-            if (pnVar == null || (gnVar = pnVar.k) == null || !gnVar.A()) {
-                canvas.drawCircle(width2, height, 0.42f * width, this.c);
-            }
-            pn pnVar2 = this.b;
-            if (pnVar2 != null) {
-                float f5 = width / 2.0f;
-                pnVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
-                sg9.b(canvas, this.b);
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        if ((view instanceof RecyclerView) && !e()) {
+            RecyclerView recyclerView = (RecyclerView) view;
+            if (recyclerView.getLayoutManager() != null) {
+                tb6 tb6Var = (tb6) recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = tb6Var.b;
+                ij2 ij2Var = recyclerView2.b;
+                if (accessibilityEvent != null) {
+                    boolean z = true;
+                    if (!recyclerView2.canScrollVertically(1) && !tb6Var.b.canScrollVertically(-1) && !tb6Var.b.canScrollHorizontally(-1) && !tb6Var.b.canScrollHorizontally(1)) {
+                        z = false;
+                    }
+                    accessibilityEvent.setScrollable(z);
+                    of9 of9Var = tb6Var.b.x;
+                    if (of9Var != null) {
+                        accessibilityEvent.setItemCount(of9Var.b());
+                    }
+                }
+                if (tb6Var.r() > 0) {
+                    accessibilityEvent.setFromIndex(tb6Var.K0());
+                    accessibilityEvent.setToIndex(tb6Var.M0());
+                }
             }
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, size);
-    }
-
-    public void set(TLRPC.Document document) {
-        long j = document.id;
-        if (j == 0) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+        if (!e()) {
+            RecyclerView recyclerView = this.d;
+            if (recyclerView.getLayoutManager() != null) {
+                vf9 layoutManager = recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = layoutManager.b;
+                layoutManager.R(recyclerView2.b, recyclerView2.y0, v4Var);
             }
-            this.b = null;
-            this.d = 0L;
-            this.e = document;
-            this.f = null;
-            invalidate();
-        } else if (j == this.d && this.b != null) {
-        } else {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.d = document.id;
-            this.e = document;
-            this.f = "c:" + document.id;
-            this.b = pn.l(this.a, 2, document);
-            if (isAttachedToWindow()) {
-                this.b.b(this);
-            }
-            setContentDescription(document.id + "");
-            invalidate();
         }
     }
 
     @Override
-    public void setPressed(boolean z) {
-        if (z != isPressed()) {
-            super.setPressed(z);
-            invalidate();
+    public final boolean d(android.view.View r3, int r4, android.os.Bundle r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mg9.d(android.view.View, int, android.os.Bundle):boolean");
+    }
+
+    public final boolean e() {
+        RecyclerView recyclerView = this.d;
+        if (!recyclerView.d0() && !recyclerView.y0.g) {
+            return false;
         }
+        return true;
     }
 }

@@ -1,76 +1,136 @@
 package defpackage;
 
-import android.util.SparseArray;
-public enum gz7 {
-    UNKNOWN_MOBILE_SUBTYPE(0),
-    GPRS(1),
-    EDGE(2),
-    UMTS(3),
-    CDMA(4),
-    EVDO_0(5),
-    EVDO_A(6),
-    RTT(7),
-    HSDPA(8),
-    HSUPA(9),
-    HSPA(10),
-    IDEN(11),
-    EVDO_B(12),
-    LTE_CA(13),
-    TD_SCDMA(14),
-    IWLAN(15),
-    LTE_CA(16),
-    TD_SCDMA(17),
-    IWLAN(18),
-    LTE_CA(19),
-    COMBINED(100);
-    
-    public static final SparseArray a;
+import android.text.TextUtils;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class gz7 implements Runnable {
+    public final wie H;
+    public final boolean I;
+    public final String J;
+    public final hx0 K;
+    public final v61 a;
+    public final v61 b;
+    public final pzc c;
+    public final a9c[] d;
+    public final h2e e;
+    public final String[] f;
+    public final xfe h;
+    public final boolean[] n;
+    public final boolean[] r;
+    public final int[] s;
+    public final boolean[] w;
+    public final dz0 x;
+    public final String y;
 
-    static {
-        gz7 gz7Var;
-        gz7 gz7Var2;
-        gz7 gz7Var3;
-        gz7 gz7Var4;
-        gz7 gz7Var5;
-        gz7 gz7Var6;
-        gz7 gz7Var7;
-        gz7 gz7Var8;
-        gz7 gz7Var9;
-        gz7 gz7Var10;
-        gz7 gz7Var11;
-        gz7 gz7Var12;
-        gz7 gz7Var13;
-        gz7 gz7Var14;
-        gz7 gz7Var15;
-        gz7 gz7Var16;
-        gz7 gz7Var17;
-        gz7 gz7Var18;
-        gz7 gz7Var19;
-        gz7 gz7Var20;
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, gz7Var);
-        sparseArray.put(1, gz7Var2);
-        sparseArray.put(2, gz7Var3);
-        sparseArray.put(3, gz7Var4);
-        sparseArray.put(4, gz7Var5);
-        sparseArray.put(5, gz7Var6);
-        sparseArray.put(6, gz7Var7);
-        sparseArray.put(7, gz7Var8);
-        sparseArray.put(8, gz7Var9);
-        sparseArray.put(9, gz7Var10);
-        sparseArray.put(10, gz7Var11);
-        sparseArray.put(11, gz7Var12);
-        sparseArray.put(12, gz7Var13);
-        sparseArray.put(13, gz7Var14);
-        sparseArray.put(14, gz7Var15);
-        sparseArray.put(15, gz7Var16);
-        sparseArray.put(16, gz7Var17);
-        sparseArray.put(17, gz7Var18);
-        sparseArray.put(18, gz7Var19);
-        sparseArray.put(19, gz7Var20);
+    public gz7(v61 v61Var, v61 v61Var2, pzc pzcVar, a9c[] a9cVarArr, h2e h2eVar, String[] strArr, xfe xfeVar, boolean[] zArr, boolean[] zArr2, int[] iArr, boolean[] zArr3, dz0 dz0Var, String str, wie wieVar, boolean z, String str2, hx0 hx0Var) {
+        this.a = v61Var;
+        this.b = v61Var2;
+        this.c = pzcVar;
+        this.d = a9cVarArr;
+        this.e = h2eVar;
+        this.f = strArr;
+        this.h = xfeVar;
+        this.n = zArr;
+        this.r = zArr2;
+        this.s = iArr;
+        this.w = zArr3;
+        this.x = dz0Var;
+        this.y = str;
+        this.H = wieVar;
+        this.I = z;
+        this.J = str2;
+        this.K = hx0Var;
     }
 
-    gz7(int i) {
+    @Override
+    public final void run() {
+        final v61 v61Var = this.a;
+        if (!v61Var.U && !this.b.U) {
+            final pzc pzcVar = this.c;
+            boolean z = pzcVar.request_wallet;
+            a9c[] a9cVarArr = this.d;
+            if (!z || a9cVarArr[0] != null) {
+                boolean z2 = true;
+                v61Var.setLoading(true);
+                final ?? tLMethod = new TLMethod();
+                final h2e h2eVar = this.e;
+                if (TLObject.hasFlag(h2eVar.flags, 2)) {
+                    tLMethod.flags |= 2;
+                    tLMethod.peer = h2eVar.peer;
+                    tLMethod.msg_id = h2eVar.msg_id;
+                    tLMethod.button_id = h2eVar.button_id;
+                }
+                if (TLObject.hasFlag(h2eVar.flags, 4)) {
+                    tLMethod.flags |= 4;
+                    tLMethod.url = h2eVar.url;
+                }
+                String str = this.f[0];
+                if (str != null) {
+                    tLMethod.match_code = str;
+                }
+                xfe xfeVar = this.h;
+                if (xfeVar == null || !xfeVar.e.h) {
+                    z2 = false;
+                }
+                tLMethod.write_allowed = z2;
+                tLMethod.share_phone_number = this.n[0];
+                a9c a9cVar = a9cVarArr[0];
+                tLMethod.tonconnect_session = a9cVar;
+                a9cVarArr[0] = null;
+                if (this.r[0]) {
+                    if (a9cVar != null) {
+                        Arrays.fill(a9cVar.challenge_answer, (byte) 0);
+                        return;
+                    }
+                    return;
+                }
+                final int[] iArr = this.s;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(iArr[0]);
+                lc lcVar = new lc((byte) 0);
+                final boolean[] zArr = this.w;
+                final dz0 dz0Var = this.x;
+                final String str2 = this.y;
+                final wie wieVar = this.H;
+                final boolean z3 = this.I;
+                final String str3 = this.J;
+                final hx0 hx0Var = this.K;
+                connectionsManager.sendRequestTyped(tLMethod, lcVar, new w7f() {
+                    @Override
+                    public final void a(Object obj, Object obj2) {
+                        CharSequence Q2;
+                        mzc mzcVar = (mzc) obj;
+                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                        v61.this.setLoading(false);
+                        mvd mvdVar = tLMethod;
+                        a9c a9cVar2 = mvdVar.tonconnect_session;
+                        if (a9cVar2 != null) {
+                            Arrays.fill(a9cVar2.challenge_answer, (byte) 0);
+                        }
+                        zArr[0] = true;
+                        dz0Var.dismiss();
+                        if (tL_error != null) {
+                            if ("URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                                u41 a = hz7.a();
+                                String M0 = ki6.M0(2131753083, null);
+                                String str4 = str2;
+                                if (TextUtils.isEmpty(str4)) {
+                                    Q2 = ki6.M0(2131753084, null);
+                                } else {
+                                    Q2 = nm.Q2(aje.u0(aje.pj, wieVar), ki6.a0(null, null, 2131753085, str4));
+                                }
+                                a.I(2131624012, M0, Q2).j();
+                                return;
+                            }
+                            hz7.a().g0(tL_error, false);
+                            return;
+                        }
+                        hz7.b(z3, iArr[0], h2eVar, mzcVar, str3, pzcVar, null, mvdVar.share_phone_number, hx0Var);
+                    }
+                });
+            }
+        }
     }
 }

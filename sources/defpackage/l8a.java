@@ -1,29 +1,23 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class l8a implements ve, s78 {
-    public final y8a a;
+import org.telegram.tgnet.tl.TL_stars;
+public final class l8a extends r9a {
+    public final View U;
+    public final TL_stars.TL_starGiftUnique V;
+    public final m8a W;
 
-    public l8a(y8a y8aVar) {
-        this.a = y8aVar;
+    public l8a(m8a m8aVar, Context context, l9a l9aVar, View view, f9a f9aVar, wie wieVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        super(m8aVar.e, context, l9aVar, view, f9aVar, wieVar);
+        this.W = m8aVar;
+        this.U = view2;
+        this.V = tL_starGiftUnique;
     }
 
     @Override
-    public final w9f D1(View view, w9f w9fVar) {
-        t26 g = w9fVar.a.g(647);
-        y8a y8aVar = this.a;
-        y8aVar.U = g;
-        y8aVar.f.requestLayout();
-        return w9f.b;
-    }
-
-    @Override
-    public final void o(df dfVar, int i) {
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
-        }
-        this.a.dismiss();
-        e38.e().k(e38.w2, new Object[0]);
+    public final void dismiss() {
+        super.dismiss();
+        this.W.e.b1 = null;
     }
 }

@@ -1,34 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class u3d extends TLMethod {
-    private int flags;
-    public boolean fullscreen;
-    public boolean media;
-    public byte[] random_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class u3d extends TLObject {
+    public ArrayList<kkc> rules = new ArrayList<>();
+    public ArrayList<tub> chats = new ArrayList<>();
+    public ArrayList<qzc> users = new ArrayList<>();
 
     @Override
     public final String getName() {
-        return "messages.clickSponsoredMessage";
+        return "account.privacyRules";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.rules = Vector.deserialize(inputSerializedData, new vce((byte) 21), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2110454402);
-        int flag = TLObject.setFlag(this.flags, 1, this.media);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.fullscreen);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeByteArray(this.random_id);
+        outputSerializedData.writeInt32(1352683077);
+        Vector.serialize(outputSerializedData, this.rules);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

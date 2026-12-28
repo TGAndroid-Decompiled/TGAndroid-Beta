@@ -1,312 +1,277 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public abstract class xge extends d01 {
-    public boolean A1;
-    public int B1;
-    public int C1;
-    public int D1;
-    public int E1;
-    public int F1;
-    public int G1;
-    public int H1;
-    public int I1;
-    public int J1;
-    public final fm4 K1;
-    public final boolean L1;
-    public TextView k1;
-    public final FrameLayout l1;
-    public final tda m1;
-    public no9 n1;
-    public no9 o1;
-    public final Drawable p1;
-    public final View q1;
-    public AnimatorSet r1;
-    public final hmb s1;
-    public final it4 t1;
-    public final wge u1;
-    public final RectF v1;
-    public int w1;
-    public float x1;
-    public int y1;
-    public boolean z1;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import j$.util.Objects;
+import java.io.IOException;
+public final class xge extends ui0 implements Handler.Callback {
+    public final dm5 N;
+    public final wb3 O;
+    public l63 P;
+    public final x6b Q;
+    public boolean R;
+    public byte S;
+    public omb T;
+    public tmb U;
+    public umb V;
+    public umb W;
+    public int X;
+    public final Handler Y;
+    public final y94 Z;
+    public final dy3 a0;
+    public boolean b0;
+    public boolean c0;
+    public dt4 d0;
+    public long e0;
+    public long f0;
 
-    static {
-        new po("colorProgress", (byte) 20);
-    }
-
-    public xge(int i, krd krdVar, Context context) {
-        super(1, krdVar, context, false);
-        this.v1 = new RectF();
-        this.z1 = true;
-        this.A1 = true;
-        this.B1 = ord.rj;
-        this.C1 = ord.c6;
-        int i2 = ord.X5;
-        this.D1 = i2;
-        this.E1 = i2;
-        this.F1 = ord.A6;
-        int i3 = ord.s6;
-        this.G1 = i3;
-        this.H1 = i3;
-        int i4 = ord.K5;
-        this.I1 = i4;
-        this.J1 = i4;
-        this.L1 = true;
-        this.K0 = krdVar;
-        G0();
-        this.r0 = (byte) 75;
-        this.a = i;
-        this.p1 = w50.e(context, 2131232760);
-        vge z0 = z0(context);
-        this.b = z0;
-        z0.setWillNotDraw(false);
-        this.b.setClipChildren(false);
-        ViewGroup viewGroup = this.b;
-        int i5 = this.v0;
-        viewGroup.setPadding(i5, 0, i5, 0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.l1 = frameLayout;
-        wge wgeVar = new wge(this, context, krdVar);
-        this.u1 = wgeVar;
-        wgeVar.y = true;
-        wgeVar.updateColors();
-        wgeVar.setPadding(an.M(4.0f), an.M(4.0f), an.M(4.0f), an.M(4.0f));
-        frameLayout.addView(wgeVar, tzg.d(-1, 48.0f, 51, 7.0f, 7.0f, 7.0f, 7.0f));
-        it4 it4Var = new it4(context, null);
-        this.t1 = it4Var;
-        it4Var.setViewType(6);
-        it4Var.x = false;
-        it4Var.setUseHeaderOffset(true);
-        hmb hmbVar = new hmb(context, it4Var, 1, null);
-        this.s1 = hmbVar;
-        hmbVar.addView(it4Var, 0, tzg.d(-1, -1.0f, 0, 0.0f, 2.0f, 0.0f, 0.0f));
-        String M0 = qo6.M0(2131747736, null);
-        x8b x8bVar = hmbVar.d;
-        x8bVar.setText(M0);
-        String M02 = qo6.M0(2131745369, null);
-        pj6 pj6Var = hmbVar.e;
-        pj6Var.setText(M02);
-        hmbVar.setVisibility(8);
-        hmbVar.setAnimateLayoutChange(true);
-        hmbVar.e(true, false);
-        int i6 = this.F1;
-        int i7 = this.G1;
-        int i8 = this.D1;
-        x8bVar.setTag(Integer.valueOf(i6));
-        krd krdVar2 = hmbVar.n;
-        qsd.X(x8bVar, i6, krdVar2);
-        pj6Var.setTag(Integer.valueOf(i7));
-        qsd.X(pj6Var, i7, krdVar2);
-        hmbVar.K = i8;
-        this.b.addView(hmbVar, tzg.d(-1, -1.0f, 51, 0.0f, 62.0f, 0.0f, 0.0f));
-        tda tdaVar = new tda(this, context, krdVar, (byte) 7);
-        this.m1 = tdaVar;
-        tdaVar.setOverScrollMode(2);
-        tdaVar.setTag(13);
-        tdaVar.setPadding(0, 0, 0, an.M(48.0f));
-        tdaVar.setClipToPadding(false);
-        tdaVar.setHideIfEmpty(false);
-        qsd.l(tdaVar, 20, this.C1, krdVar);
-        getContext();
-        fm4 fm4Var = new fm4(an.M(8.0f), 0, tdaVar);
-        this.K1 = fm4Var;
-        fm4Var.P = false;
-        tdaVar.setLayoutManager(fm4Var);
-        tdaVar.setHorizontalScrollBarEnabled(false);
-        tdaVar.setVerticalScrollBarEnabled(false);
-        this.b.addView(tdaVar, tzg.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-        tdaVar.setOnScrollListener(new ncb(this, (byte) 13));
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, an.i1(), 51);
-        layoutParams.topMargin = an.M(58.0f);
-        View view = new View(context);
-        this.q1 = view;
-        view.setAlpha(0.0f);
-        view.setTag(1);
-        this.b.addView(view, layoutParams);
-        this.b.addView(frameLayout, tzg.e(-1, 58, 51));
-        D0(0.0f);
-        tdaVar.setEmptyView(hmbVar);
-        tdaVar.a2 = true;
-        tdaVar.b2 = false;
-    }
-
-    public abstract void A0(MotionEvent motionEvent, n7 n7Var);
-
-    public final void B0(boolean z) {
-        Integer num;
-        float f;
-        View view = this.q1;
-        Object tag = view.getTag();
-        if (z) {
-            if (tag != null) {
-                num = null;
-            } else {
-                return;
-            }
-        } else if (tag == null) {
-            num = 1;
+    public xge(y94 y94Var, Looper looper) {
+        super(3);
+        Handler handler;
+        x6b x6bVar = qmb.D;
+        this.Z = y94Var;
+        if (looper == null) {
+            handler = null;
         } else {
-            return;
+            String str = t7f.a;
+            handler = new Handler(looper, this);
         }
-        view.setTag(num);
-        if (z) {
-            view.setVisibility(0);
-        }
-        AnimatorSet animatorSet = this.r1;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.r1 = animatorSet2;
-        Property property = View.ALPHA;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, property, f));
-        this.r1.setDuration(150L);
-        this.r1.addListener(new sza((byte) 11, this, z));
-        this.r1.start();
+        this.Y = handler;
+        this.Q = x6bVar;
+        this.N = new dm5((byte) 17);
+        this.O = new wb3(1, 0);
+        this.a0 = new dy3((byte) 9, false);
+        this.f0 = -9223372036854775807L;
+        this.e0 = -9223372036854775807L;
     }
 
-    public abstract void C0(String str);
+    @Override
+    public final void B(long r23, long r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xge.B(long, long):void");
+    }
 
-    public final void D0(float f) {
+    @Override
+    public final int G(dt4 dt4Var) {
         int i;
-        this.x1 = f;
-        this.y1 = an.U0(f, 1.0f, ord.u0(this.D1, this.K0), ord.u0(this.E1, this.K0));
-        this.p1.setColorFilter(new PorterDuffColorFilter(this.y1, PorterDuff.Mode.MULTIPLY));
-        E(this.y1);
-        int i2 = this.y1;
-        this.I0 = i2;
-        tda tdaVar = this.m1;
-        tdaVar.setGlowColor(i2);
-        int U0 = an.U0(f, 1.0f, ord.v0(null, this.H1, false), ord.v0(null, this.G1, false));
-        int U02 = an.U0(f, 1.0f, ord.v0(null, this.J1, false), ord.v0(null, this.I1, false));
-        int childCount = tdaVar.getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = tdaVar.getChildAt(i3);
-            if (childAt instanceof xn5) {
-                ((xn5) childAt).a(U0, U0);
-            } else if (childAt instanceof do5) {
-                do5 do5Var = (do5) childAt;
-                if (this.q1.getTag() != null) {
-                    i = this.I1;
-                } else {
-                    i = this.J1;
+        boolean equals = Objects.equals(dt4Var.t, "application/x-media3-cues");
+        String str = dt4Var.t;
+        if (!equals) {
+            x6b x6bVar = this.Q;
+            x6bVar.getClass();
+            if (!((egi) x6bVar.b).h(dt4Var) && !Objects.equals(str, "application/cea-608") && !Objects.equals(str, "application/x-mp4-cea-608") && !Objects.equals(str, "application/cea-708")) {
+                if (sm7.l(str)) {
+                    return g59.b(1, 0, 0, 0);
                 }
-                do5Var.f(i, U02);
+                return g59.b(0, 0, 0, 0);
             }
         }
-        this.b.invalidate();
-        tdaVar.invalidate();
-        this.c.invalidate();
+        if (dt4Var.X == 0) {
+            i = 4;
+        } else {
+            i = 2;
+        }
+        return g59.b(i, 0, 0, 0);
     }
 
-    public void E0(int i) {
-        this.m1.setTopGlowOffset(i);
-        float f = i;
-        this.l1.setTranslationY(f);
-        this.s1.setTranslationY(f);
-        this.b.invalidate();
-    }
-
-    public final void F0(int i) {
-        if (!isShowing()) {
+    public final void K() {
+        boolean z;
+        if (!Objects.equals(this.d0.t, "application/cea-608") && !Objects.equals(this.d0.t, "application/x-mp4-cea-608") && !Objects.equals(this.d0.t, "application/cea-708")) {
+            z = false;
+        } else {
+            z = true;
+        }
+        String str = this.d0.t;
+        if (z) {
             return;
         }
-        this.m1.getViewTreeObserver().addOnPreDrawListener(new vza(this, i, (byte) 1));
+        vce.b(yxh.a("Legacy decoding is disabled, can't handle %s samples (expected %s).", str, "application/x-media3-cues"));
     }
 
-    public void H0() {
-        int i;
-        int i2;
-        tda tdaVar = this.m1;
-        if (tdaVar.getChildCount() > 0) {
-            pp9 N = tdaVar.N(0);
-            if (N != null) {
-                i = N.a.getTop() - an.M(8.0f);
-            } else {
-                i = 0;
-            }
-            if (i > 0 && N != null && N.b() == 0) {
-                i2 = i;
-            } else {
-                i2 = 0;
-            }
-            if (i >= 0 && N != null && N.b() == 0) {
-                B0(false);
-            } else {
-                B0(true);
-                i = i2;
-            }
-            if (this.w1 != i) {
-                this.w1 = i;
-                E0(i);
-            }
+    public final void L() {
+        xr4 xr4Var = dv5.b;
+        k63 k63Var = new k63(N(this.e0), oh9.e);
+        Handler handler = this.Y;
+        if (handler != null) {
+            handler.obtainMessage(1, k63Var).sendToTarget();
+        } else {
+            P(k63Var);
+        }
+    }
+
+    public final long M() {
+        if (this.X == -1) {
+            return Long.MAX_VALUE;
+        }
+        this.V.getClass();
+        if (this.X >= this.V.n0()) {
+            return Long.MAX_VALUE;
+        }
+        return this.V.G(this.X);
+    }
+
+    public final long N(long j) {
+        boolean z;
+        if (j != -9223372036854775807L) {
+            z = true;
+        } else {
+            z = false;
+        }
+        evh.q(z);
+        return j - this.w;
+    }
+
+    public final void O() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xge.O():void");
+    }
+
+    public final void P(k63 k63Var) {
+        oh9 oh9Var = k63Var.a;
+        y94 y94Var = this.Z;
+        y94Var.a.m.e(27, new tu3(oh9Var, (byte) 16));
+        ea4 ea4Var = y94Var.a;
+        ea4Var.e0 = k63Var;
+        ea4Var.m.e(27, new tu3(k63Var, (byte) 13));
+    }
+
+    public final void Q() {
+        this.U = null;
+        this.X = -1;
+        umb umbVar = this.V;
+        if (umbVar != null) {
+            umbVar.release();
+            this.V = null;
+        }
+        umb umbVar2 = this.W;
+        if (umbVar2 != null) {
+            umbVar2.release();
+            this.W = null;
         }
     }
 
     @Override
-    public void dismiss() {
-        an.x1(this.u1.O);
-        super.dismiss();
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        int i;
-        if (this.k1 == null) {
-            TextView textView = new TextView(getContext());
-            this.k1 = textView;
-            qsd.X(textView, ord.d5, this.K0);
-            this.k1.setTextSize(1, 20.0f);
-            this.k1.setTypeface(an.o());
-            this.k1.setLines(1);
-            this.k1.setMaxLines(1);
-            this.k1.setSingleLine(true);
-            TextView textView2 = this.k1;
-            if (qo6.a0) {
-                i = 5;
-            } else {
-                i = 3;
-            }
-            textView2.setGravity(i | 16);
-            this.k1.setEllipsize(TextUtils.TruncateAt.END);
-            TextView textView3 = this.k1;
-            FrameLayout.LayoutParams d = tzg.d(-1, 36.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f);
-            FrameLayout frameLayout = this.l1;
-            frameLayout.addView(textView3, d);
-            ((FrameLayout.LayoutParams) this.u1.getLayoutParams()).topMargin = an.M(30.0f);
-            frameLayout.getLayoutParams().height = an.M(94.0f);
+    public final boolean handleMessage(Message message) {
+        if (message.what == 1) {
+            P((k63) message.obj);
+            return true;
         }
-        this.k1.setText(charSequence);
-    }
-
-    @Override
-    public final boolean z() {
+        vce.a();
         return false;
     }
 
-    public vge z0(Context context) {
-        return new vge(this, context);
+    @Override
+    public final String i() {
+        return "TextRenderer";
     }
 
-    public void G0() {
+    @Override
+    public final boolean l() {
+        return this.c0;
+    }
+
+    @Override
+    public final boolean m() {
+        dt4 dt4Var = this.d0;
+        if (dt4Var != null) {
+            if (Objects.equals(dt4Var.t, "application/x-media3-cues")) {
+                l63 l63Var = this.P;
+                l63Var.getClass();
+                if (l63Var.f(this.e0) == Long.MIN_VALUE) {
+                    try {
+                        f1a f1aVar = this.r;
+                        f1aVar.getClass();
+                        f1aVar.e();
+                        return true;
+                    } catch (IOException unused) {
+                        return false;
+                    }
+                }
+            } else if (!this.c0) {
+                if (this.b0) {
+                    umb umbVar = this.V;
+                    long j = this.e0;
+                    if (umbVar == null || umbVar.n0() <= 0 || umbVar.G(umbVar.n0() - 1) <= j) {
+                        umb umbVar2 = this.W;
+                        long j2 = this.e0;
+                        if ((umbVar2 == null || umbVar2.n0() <= 0 || umbVar2.G(umbVar2.n0() - 1) <= j2) && this.U != null) {
+                            return false;
+                        }
+                    }
+                }
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final void p() {
+        this.d0 = null;
+        this.f0 = -9223372036854775807L;
+        L();
+        this.e0 = -9223372036854775807L;
+        if (this.T != null) {
+            Q();
+            omb ombVar = this.T;
+            ombVar.getClass();
+            ombVar.release();
+            this.T = null;
+            this.S = (byte) 0;
+        }
+    }
+
+    @Override
+    public final void r(long j, boolean z, boolean z2) {
+        this.e0 = j;
+        l63 l63Var = this.P;
+        if (l63Var != null) {
+            l63Var.clear();
+        }
+        L();
+        this.b0 = false;
+        this.c0 = false;
+        this.f0 = -9223372036854775807L;
+        dt4 dt4Var = this.d0;
+        if (dt4Var != null && !Objects.equals(dt4Var.t, "application/x-media3-cues")) {
+            if (this.S != 0) {
+                Q();
+                omb ombVar = this.T;
+                ombVar.getClass();
+                ombVar.release();
+                this.T = null;
+                this.S = (byte) 0;
+                O();
+                return;
+            }
+            Q();
+            omb ombVar2 = this.T;
+            ombVar2.getClass();
+            ombVar2.flush();
+            ombVar2.a(this.x);
+        }
+    }
+
+    @Override
+    public final void y(dt4[] dt4VarArr, long j, long j2, a67 a67Var) {
+        l63 q19Var;
+        dt4 dt4Var = dt4VarArr[0];
+        this.d0 = dt4Var;
+        if (!Objects.equals(dt4Var.t, "application/x-media3-cues")) {
+            K();
+            if (this.T != null) {
+                this.S = (byte) 1;
+                return;
+            } else {
+                O();
+                return;
+            }
+        }
+        if (this.d0.U == 1) {
+            q19Var = new i97();
+        } else {
+            q19Var = new q19();
+        }
+        this.P = q19Var;
     }
 }

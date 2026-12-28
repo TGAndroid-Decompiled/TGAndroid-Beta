@@ -1,8 +1,28 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-public final class kud extends BitmapDrawable {
-    public kud(java.io.File r34, defpackage.aw3 r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kud.<init>(java.io.File, aw3):void");
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class kud extends TLMethod {
+    public h2c channel;
+    public boolean hidden;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+    }
+
+    @Override
+    public final String getName() {
+        return "feed.setChannelHidden";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(513165041);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.hidden);
     }
 }

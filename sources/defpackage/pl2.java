@@ -1,11 +1,20 @@
 package defpackage;
-public final class pl2 {
-    public final long a;
-    public final bq9 b = new bq9(0, false);
-    public final bq9 c = new bq9(0, false);
-    public bq9 d;
 
-    public pl2(long j) {
-        this.a = j;
+import android.content.Intent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class pl2 extends c4 {
+    public static final Parcelable.Creator<pl2> CREATOR = new f7g((byte) 1);
+    public final Intent a;
+
+    public pl2(Intent intent) {
+        this.a = intent;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.k(parcel, 1, this.a, i);
+        wwh.s(parcel, r);
     }
 }

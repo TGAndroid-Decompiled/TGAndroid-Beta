@@ -1,152 +1,167 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Collections;
-public final class qm3 extends oo9 {
-    public final byte i3;
-    public final oo3 j3;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class qm3 implements vk4 {
+    public final Context a;
+    public final zm3 b;
 
-    public qm3(oo3 oo3Var, Context context, byte b) {
-        super(context, null);
-        this.i3 = b;
-        this.j3 = oo3Var;
+    public qm3(zm3 zm3Var, Context context) {
+        this.b = zm3Var;
+        this.a = context;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        boolean z;
-        switch (this.i3) {
-            case 1:
-                oo3 oo3Var = this.j3;
-                ArrayList arrayList = oo3Var.T;
-                arrayList.clear();
-                int i = 0;
-                for (int i2 = 0; i2 < getChildCount(); i2++) {
-                    wm3 wm3Var = (wm3) getChildAt(i2);
-                    int U = RecyclerView.U(wm3Var);
-                    wm3Var.b = U;
-                    boolean z2 = true;
-                    wm3Var.a = true;
-                    if (U == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    wm3Var.d = z;
-                    if (U != oo3Var.H.size() - 1) {
-                        z2 = false;
-                    }
-                    wm3Var.c = z2;
-                    arrayList.add(wm3Var);
-                }
-                Collections.sort(arrayList, oo3Var.A0);
-                while (i < arrayList.size()) {
-                    wm3 wm3Var2 = (wm3) arrayList.get(i);
-                    int save = canvas.save();
-                    canvas.translate(wm3Var2.getX(), wm3Var2.getY());
-                    if (wm3Var2.getAlpha() != 1.0f) {
-                        canvas2 = canvas;
-                        canvas2.saveLayerAlpha(-an.M(4.0f), -an.M(4.0f), an.M(50.0f), an.M(50.0f), (int) (wm3Var2.getAlpha() * 255.0f), 31);
-                    } else {
-                        canvas2 = canvas;
-                    }
-                    canvas2.scale(wm3Var2.getScaleX(), wm3Var2.getScaleY(), an.M(14.0f), wm3Var2.getCy());
-                    wm3Var2.draw(canvas2);
-                    canvas2.restoreToCount(save);
-                    i++;
-                    canvas = canvas2;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public final void a(float f) {
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        zm3 zm3Var = this.b;
+        if (i != 0 || zm3Var.i0[1].getVisibility() == 0 || zm3Var.o2) {
+            boolean z = zm3Var.n3;
+            ym3[] ym3VarArr = zm3Var.i0;
+            if (z) {
+                ym3 ym3Var = ym3VarArr[0];
+                ym3Var.setTranslationX((-f) * ym3Var.getMeasuredWidth());
+                ym3[] ym3VarArr2 = zm3Var.i0;
+                ym3VarArr2[1].setTranslationX(ym3VarArr2[0].getMeasuredWidth() - (f * zm3Var.i0[0].getMeasuredWidth()));
+            } else {
+                ym3 ym3Var2 = ym3VarArr[0];
+                ym3Var2.setTranslationX(ym3Var2.getMeasuredWidth() * f);
+                ym3[] ym3VarArr3 = zm3Var.i0;
+                ym3VarArr3[1].setTranslationX((f * ym3VarArr3[0].getMeasuredWidth()) - zm3Var.i0[0].getMeasuredWidth());
+            }
+            if (i == 0) {
+                ym3[] ym3VarArr4 = zm3Var.i0;
+                ym3 ym3Var3 = ym3VarArr4[0];
+                ym3VarArr4[0] = ym3VarArr4[1];
+                ym3VarArr4[1] = ym3Var3;
+                ym3Var3.setVisibility(8);
+                zm3Var.r5(true);
+                zm3Var.x5(false);
+                zm3Var.N5(-1, true);
+                zm3Var.D0.T = false;
+                zm3Var.T2(zm3Var.i0[0]);
+                zm3Var.i0[0].d.getClass();
+                zm3Var.i0[1].d.getClass();
+            }
+        }
+    }
+
+    public final void b(ni7 ni7Var) {
+        boolean c = ni7Var.c();
+        zm3 zm3Var = this.b;
+        if (c) {
+            is4.X0(zm3Var, ni7Var.a, null);
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(zm3Var.getParentActivity());
+        String M0 = ki6.M0(2131750713, null);
+        ze zeVar = alertDialog$Builder.a;
+        zeVar.V = M0;
+        zeVar.X = ki6.M0(2131750712, null);
+        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+        alertDialog$Builder.j(ki6.M0(2131751521, null), new e92(this, ni7Var, (byte) 29));
+        zm3Var.showDialog(zeVar);
+        TextView textView = (TextView) zeVar.d(-1);
+        if (textView != null) {
+            cke.X(textView, aje.k7, zm3Var.getResourceProvider());
         }
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 0:
-                if (motionEvent.getAction() == 0) {
-                    oo3 oo3Var = this.j3;
-                    if (oo3Var.g0 > 0.2f || oo3Var.getAlpha() == 0.0f) {
-                        return false;
-                    }
+    public final boolean c() {
+        return !this.b.o2;
+    }
+
+    @Override
+    public final void f() {
+        this.b.Z4(true, false);
+    }
+
+    @Override
+    public final boolean g(defpackage.yk4 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qm3.g(yk4):boolean");
+    }
+
+    @Override
+    public final boolean h() {
+        g16 g16Var = this.b.P0;
+        if (g16Var != null && g16Var.G()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void i(int i) {
+        b((ni7) this.b.getMessagesController().V0().get(i));
+    }
+
+    @Override
+    public final void j(int i, int i2) {
+        int i3 = 0;
+        while (true) {
+            ym3[] ym3VarArr = this.b.i0;
+            if (i3 < ym3VarArr.length) {
+                ym3 ym3Var = ym3VarArr[i3];
+                int i4 = ym3Var.h;
+                if (i4 == i) {
+                    ym3Var.h = i2;
+                } else if (i4 == i2) {
+                    ym3Var.h = i;
                 }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return false;
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.i3) {
-            case 0:
-                if (this.j3.T.contains(view)) {
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 1:
-                return false;
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.i3) {
-            case 0:
-                ArrayList arrayList = this.j3.f0;
-                super.onLayout(z, i, i2, i3, i4);
-                for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    ((Runnable) arrayList.get(i5)).run();
-                }
-                arrayList.clear();
+                i3++;
+            } else {
                 return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
+            }
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 1:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
+    public final int l(int i) {
+        zm3 zm3Var = this.b;
+        if (zm3Var.W0 != 3) {
+            if (i == zm3Var.D0.getDefaultTabId()) {
+                return zm3Var.getMessagesStorage().O;
+            }
+            ArrayList V0 = zm3Var.getMessagesController().V0();
+            if (i >= 0 && i < V0.size()) {
+                return ((ni7) zm3Var.getMessagesController().V0().get(i)).d;
+            }
+            return 0;
         }
+        return 0;
     }
 
     @Override
-    public final void q0(int i) {
-        switch (this.i3) {
-            case 1:
-                ns5 ns5Var = this.j3.N;
-                if (ns5Var != null) {
-                    ns5Var.f(true);
-                    return;
-                }
+    public final void r(wk4 wk4Var, boolean z) {
+        int i;
+        int i2;
+        zm3 zm3Var = this.b;
+        int i3 = zm3Var.i0[0].h;
+        int i4 = wk4Var.a;
+        if (i3 != i4) {
+            if (wk4Var.f) {
+                zm3Var.D0.n(i4);
+                i2 = ((e) zm3Var).currentAccount;
+                zm3Var.showDialog(new gb6(3, i2, null, this.a, zm3Var));
                 return;
-            default:
+            }
+            ArrayList V0 = zm3Var.getMessagesController().V0();
+            if (!wk4Var.e && ((i = wk4Var.a) < 0 || i >= V0.size())) {
                 return;
+            }
+            ym3 ym3Var = zm3Var.i0[1];
+            ym3Var.h = wk4Var.a;
+            ym3Var.setVisibility(0);
+            ym3[] ym3VarArr = zm3Var.i0;
+            ym3VarArr[1].setTranslationX(ym3VarArr[0].getMeasuredWidth());
+            zm3Var.r5(false);
+            zm3Var.v5(true);
+            zm3Var.N5(wk4Var.a, true);
+            zm3Var.n3 = z;
         }
     }
 }

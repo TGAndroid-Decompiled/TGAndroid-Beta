@@ -1,50 +1,104 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.widget.LinearLayout;
-public final class ck extends LinearLayout {
-    public boolean a;
-    public final c68 b;
-    public final c68 c;
-    public final c68 d;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.Button;
+public final class ck extends vo {
+    public final byte s;
 
-    public ck(Context context, c68 c68Var, c68 c68Var2, c68 c68Var3) {
-        super(context);
-        this.b = c68Var;
-        this.c = c68Var2;
-        this.d = c68Var3;
-        this.a = false;
+    public ck(Context context, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        super(context, z, z2, z3, z4, z5);
+        this.s = (byte) 5;
+    }
+
+    @Override
+    public final CharSequence getAccessibilityClassName() {
+        switch (this.s) {
+            case 0:
+                return Button.class.getName();
+            case 1:
+            default:
+                return super.getAccessibilityClassName();
+            case 2:
+                return Button.class.getName();
+        }
+    }
+
+    @Override
+    public final int getBaseline() {
+        switch (this.s) {
+            case 5:
+                return Math.round((getHeight() - getDrawable().e) / 2.0f) - getPaint().getFontMetricsInt().ascent;
+            default:
+                return super.getBaseline();
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        switch (this.s) {
+            case 3:
+                if (!ep5.b(this)) {
+                    super.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.s) {
+            case 4:
+                canvas.save();
+                canvas.translate(nm.M(17.0f), 0.0f);
+                super.onDraw(canvas);
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int i3;
-        this.a = true;
-        Point point = an.q;
-        if (point.x > point.y) {
-            i3 = 3;
-        } else {
-            i3 = 5;
+        switch (this.s) {
+            case 1:
+                super.onMeasure(i, i2);
+                setPivotX(getMeasuredWidth());
+                return;
+            case 5:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.q.x, Integer.MIN_VALUE), i2);
+                setMeasuredDimension(View.resolveSize((int) Math.ceil(getDrawable().c()), i), getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        c68 c68Var = this.b;
-        c68Var.setItemCount(i3);
-        c68 c68Var2 = this.c;
-        c68Var2.setItemCount(i3);
-        c68 c68Var3 = this.d;
-        c68Var3.setItemCount(i3);
-        c68Var.getLayoutParams().height = an.M(42.0f) * i3;
-        c68Var2.getLayoutParams().height = an.M(42.0f) * i3;
-        c68Var3.getLayoutParams().height = an.M(42.0f) * i3;
-        this.a = false;
-        super.onMeasure(i, i2);
+    }
+
+    public ck(Context context, boolean z, boolean z2, boolean z3, byte b) {
+        super(context, z, z2, z3);
+        this.s = b;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.s) {
+            case 3:
+                if (ep5.b(this)) {
+                    return;
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
         }
-        super.requestLayout();
     }
 }

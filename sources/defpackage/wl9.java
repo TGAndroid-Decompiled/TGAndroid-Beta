@@ -1,106 +1,272 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class wl9 extends no9 {
-    public final Context c;
-    public final am9 d;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
+import android.os.Build;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import android.util.Xml;
+import java.lang.ref.WeakReference;
+import java.util.WeakHashMap;
+import org.xmlpull.v1.XmlPullParserException;
+public final class wl9 {
+    public static wl9 i;
+    public WeakHashMap a;
+    public wta b;
+    public mwa c;
+    public final WeakHashMap d = new WeakHashMap(0);
+    public TypedValue e;
+    public boolean f;
+    public qq g;
+    public static final PorterDuff.Mode h = PorterDuff.Mode.SRC_IN;
+    public static final ul9 j = new hp6(6);
 
-    public wl9(am9 am9Var, Context context) {
-        this.d = am9Var;
-        this.c = context;
-    }
-
-    @Override
-    public final boolean D(pp9 pp9Var) {
-        int i = pp9Var.f;
-        if (i != 3 && i != 2) {
-            return false;
+    public static synchronized wl9 d() {
+        wl9 wl9Var;
+        synchronized (wl9.class) {
+            if (i == null) {
+                wl9 wl9Var2 = new wl9();
+                i = wl9Var2;
+                j(wl9Var2);
+            }
+            wl9Var = i;
         }
-        return true;
+        return wl9Var;
     }
 
-    @Override
-    public final int b() {
-        int i;
-        am9 am9Var = this.d;
-        int i2 = am9Var.f;
-        if (am9Var.e < 0) {
-            i = am9Var.getMediaDataController().h.size();
+    public static synchronized PorterDuffColorFilter h(int i2, PorterDuff.Mode mode) {
+        PorterDuffColorFilter porterDuffColorFilter;
+        synchronized (wl9.class) {
+            ul9 ul9Var = j;
+            ul9Var.getClass();
+            int i3 = (31 + i2) * 31;
+            porterDuffColorFilter = (PorterDuffColorFilter) ul9Var.a(Integer.valueOf(mode.hashCode() + i3));
+            if (porterDuffColorFilter == null) {
+                porterDuffColorFilter = new PorterDuffColorFilter(i2, mode);
+                PorterDuffColorFilter porterDuffColorFilter2 = (PorterDuffColorFilter) ul9Var.b(Integer.valueOf(mode.hashCode() + i3), porterDuffColorFilter);
+            }
+        }
+        return porterDuffColorFilter;
+    }
+
+    public static void j(wl9 wl9Var) {
+        if (Build.VERSION.SDK_INT < 24) {
+            wl9Var.a("vector", new vl9((byte) 3));
+            wl9Var.a("animated-vector", new vl9((byte) 2));
+            wl9Var.a("animated-selector", new vl9((byte) 1));
+            wl9Var.a("drawable", new vl9((byte) 0));
+        }
+    }
+
+    public static void n(android.graphics.drawable.Drawable r4, defpackage.h64 r5, int[] r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wl9.n(android.graphics.drawable.Drawable, h64, int[]):void");
+    }
+
+    public final void a(String str, vl9 vl9Var) {
+        wta wtaVar = this.b;
+        if (wtaVar == null) {
+            wtaVar = new wta(0);
+            this.b = wtaVar;
+        }
+        wtaVar.put(str, vl9Var);
+    }
+
+    public final synchronized void b(Context context, long j2, Drawable drawable) {
+        Drawable.ConstantState constantState = drawable.getConstantState();
+        if (constantState != null) {
+            xo6 xo6Var = (xo6) this.d.get(context);
+            if (xo6Var == null) {
+                xo6Var = new xo6();
+                this.d.put(context, xo6Var);
+            }
+            xo6Var.k(j2, new WeakReference(constantState));
+        }
+    }
+
+    public final Drawable c(Context context, int i2) {
+        TypedValue typedValue = this.e;
+        if (typedValue == null) {
+            typedValue = new TypedValue();
+            this.e = typedValue;
+        }
+        context.getResources().getValue(i2, typedValue, true);
+        long j2 = (typedValue.assetCookie << 32) | typedValue.data;
+        Drawable e = e(context, j2);
+        if (e != null) {
+            return e;
+        }
+        LayerDrawable layerDrawable = null;
+        if (this.g != null) {
+            if (i2 == 2131230799) {
+                layerDrawable = new LayerDrawable(new Drawable[]{g(context, 2131230798), g(context, 2131230800)});
+            } else if (i2 == 2131230834) {
+                layerDrawable = qq.i(this, context, 2131165243);
+            } else if (i2 == 2131230833) {
+                layerDrawable = qq.i(this, context, 2131165244);
+            } else if (i2 == 2131230835) {
+                layerDrawable = qq.i(this, context, 2131165245);
+            }
+        }
+        if (layerDrawable != null) {
+            layerDrawable.setChangingConfigurations(typedValue.changingConfigurations);
+            b(context, j2, layerDrawable);
+        }
+        return layerDrawable;
+    }
+
+    public final synchronized Drawable e(Context context, long j2) {
+        xo6 xo6Var = (xo6) this.d.get(context);
+        if (xo6Var == null) {
+            return null;
+        }
+        WeakReference weakReference = (WeakReference) xo6Var.f(j2);
+        if (weakReference != null) {
+            Drawable.ConstantState constantState = (Drawable.ConstantState) weakReference.get();
+            if (constantState != null) {
+                return constantState.newDrawable(context.getResources());
+            }
+            xo6Var.l(j2);
+        }
+        return null;
+    }
+
+    public final synchronized Drawable f(int i2, Context context, boolean z) {
+        Drawable k;
+        if (!this.f) {
+            this.f = true;
+            Drawable g = g(context, 2131230861);
+            if (g == null || (!(g instanceof f9f) && !"android.graphics.drawable.VectorDrawable".equals(g.getClass().getName()))) {
+                this.f = false;
+                throw new IllegalStateException("This app has been built with an incorrect configuration. Please configure your build for VectorDrawableCompat.");
+            }
+        }
+        k = k(context, i2);
+        if (k == null) {
+            k = c(context, i2);
+        }
+        if (k == null) {
+            k = context.getDrawable(i2);
+        }
+        if (k != null) {
+            k = m(context, i2, z, k);
+        }
+        if (k != null) {
+            su3.a(k);
+        }
+        return k;
+    }
+
+    public final synchronized Drawable g(Context context, int i2) {
+        return f(i2, context, false);
+    }
+
+    public final synchronized ColorStateList i(Context context, int i2) {
+        ColorStateList colorStateList;
+        mwa mwaVar;
+        WeakHashMap weakHashMap = this.a;
+        ColorStateList colorStateList2 = null;
+        if (weakHashMap != null && (mwaVar = (mwa) weakHashMap.get(context)) != null) {
+            colorStateList = (ColorStateList) tfg.a(mwaVar, i2);
         } else {
-            i = 0;
+            colorStateList = null;
         }
-        return i2 + i + 1;
+        if (colorStateList == null) {
+            qq qqVar = this.g;
+            if (qqVar != null) {
+                colorStateList2 = qqVar.j(context, i2);
+            }
+            if (colorStateList2 != null) {
+                WeakHashMap weakHashMap2 = this.a;
+                if (weakHashMap2 == null) {
+                    weakHashMap2 = new WeakHashMap();
+                    this.a = weakHashMap2;
+                }
+                mwa mwaVar2 = (mwa) weakHashMap2.get(context);
+                if (mwaVar2 == null) {
+                    mwaVar2 = new mwa();
+                    this.a.put(context, mwaVar2);
+                }
+                mwaVar2.a(i2, colorStateList2);
+            }
+            colorStateList = colorStateList2;
+        }
+        return colorStateList;
     }
 
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        am9 am9Var = this.d;
-        if (i == am9Var.c) {
-            return 2;
-        }
-        if (i == am9Var.e) {
-            return 3;
-        }
-        if (i != b() - 1) {
-            return 1;
-        }
-        return 4;
-    }
-
-    @Override
-    public final void t(pp9 pp9Var, int i) {
-        int i2;
-        int i3;
-        if (d(i) != 1) {
-            return;
-        }
-        am9 am9Var = this.d;
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) am9Var.getMediaDataController().h.get(i - am9Var.d);
-        String str = tL_availableReaction.reaction;
-        i2 = ((e) am9Var).currentAccount;
-        boolean contains = str.contains(q57.e0(i2).T());
-        i3 = ((e) am9Var).currentAccount;
-        ((pd0) pp9Var.a).a(tL_availableReaction, contains, i3);
-    }
-
-    @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        yw5 yw5Var;
-        zl9 zl9Var;
-        am9 am9Var = this.d;
-        Context context = this.c;
-        if (i == 0) {
-            yw5Var = ((e) am9Var).parentLayout;
-            oud oudVar = new oud(context, yw5Var, 2);
-            oudVar.setImportantForAccessibility(4);
-            oudVar.y = am9Var;
-            zl9Var = oudVar;
-        } else if (i != 2) {
-            if (i != 3) {
-                if (i != 4) {
-                    zl9Var = new pd0(context, true, true);
+    public final Drawable k(Context context, int i2) {
+        int next;
+        wta wtaVar = this.b;
+        if (wtaVar != null && !wtaVar.isEmpty()) {
+            mwa mwaVar = this.c;
+            if (mwaVar != null) {
+                String str = (String) tfg.a(mwaVar, i2);
+                if (!"appcompat_skip_skip".equals(str)) {
+                    if (str != null && this.b.get(str) == null) {
+                        return null;
+                    }
                 } else {
-                    View ga2Var = new ga2(context, (byte) 22);
-                    ga2Var.setTag(-33024);
-                    zl9Var = ga2Var;
+                    return null;
                 }
             } else {
-                zl9 zl9Var2 = new zl9(am9Var, context);
-                zl9Var2.a(false);
-                zl9Var = zl9Var2;
+                this.c = new mwa();
             }
-        } else {
-            xod xodVar = new xod(context);
-            xodVar.setText(qo6.M0(2131751275, null));
-            zl9Var = xodVar;
+            TypedValue typedValue = this.e;
+            if (typedValue == null) {
+                typedValue = new TypedValue();
+                this.e = typedValue;
+            }
+            Resources resources = context.getResources();
+            resources.getValue(i2, typedValue, true);
+            long j2 = (typedValue.assetCookie << 32) | typedValue.data;
+            Drawable e = e(context, j2);
+            if (e != null) {
+                return e;
+            }
+            CharSequence charSequence = typedValue.string;
+            if (charSequence != null && charSequence.toString().endsWith(".xml")) {
+                try {
+                    XmlResourceParser xml = resources.getXml(i2);
+                    AttributeSet asAttributeSet = Xml.asAttributeSet(xml);
+                    do {
+                        next = xml.next();
+                        if (next == 2) {
+                            String name = xml.getName();
+                            this.c.a(i2, name);
+                            vl9 vl9Var = (vl9) this.b.get(name);
+                            if (vl9Var != null) {
+                                e = vl9Var.a(context, xml, asAttributeSet, context.getTheme());
+                            }
+                            if (e != null) {
+                                e.setChangingConfigurations(typedValue.changingConfigurations);
+                                b(context, j2, e);
+                            }
+                        }
+                    } while (next != 1);
+                    throw new XmlPullParserException("No start tag found");
+                } catch (Exception e2) {
+                    Log.e("ResourceManagerInternal", "Exception while inflating drawable", e2);
+                }
+            }
+            if (e == null) {
+                this.c.a(i2, "appcompat_skip_skip");
+            }
+            return e;
         }
-        return new pp9(zl9Var);
+        return null;
+    }
+
+    public final synchronized void l(qq qqVar) {
+        this.g = qqVar;
+    }
+
+    public final android.graphics.drawable.Drawable m(android.content.Context r9, int r10, boolean r11, android.graphics.drawable.Drawable r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wl9.m(android.content.Context, int, boolean, android.graphics.drawable.Drawable):android.graphics.drawable.Drawable");
     }
 }

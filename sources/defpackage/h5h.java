@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class h5h {
-    public static w36 a(int i, int i2) {
-        if (i2 <= Integer.MIN_VALUE) {
-            w36 w36Var = w36.d;
-            return w36.d;
+public final class h5h implements mz7 {
+    public static final h5h a = new Object();
+
+    static {
+        fhg.l(emb.q(rag.class, new k9g(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return new w36(i, i2 - 1, 1);
+        throw new ClassCastException();
     }
 }

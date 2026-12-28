@@ -1,37 +1,31 @@
 package defpackage;
 
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.concurrent.Callable;
-public final class x2b implements Callable {
-    public final byte a = 0;
-    public final Object b;
-    public final Object c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class x2b extends AnimatorListenerAdapter {
+    public final y2b a;
 
-    public x2b(gu7 gu7Var, p26 p26Var) {
-        this.b = gu7Var;
-        this.c = p26Var;
+    public x2b(y2b y2bVar) {
+        this.a = y2bVar;
     }
 
     @Override
-    public final Object call() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                return (z2b) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
-            default:
-                int i = cbh.a;
-                ceh.I1();
-                int i2 = ydh.a;
-                ceh.I1();
-                int i3 = cbh.a;
-                return ((gu7) obj2).b.u((p26) obj);
+    public final void onAnimationEnd(Animator animator) {
+        y2b y2bVar = this.a;
+        zya zyaVar = y2bVar.t0;
+        y2bVar.D0 = y2bVar.C0;
+        y2bVar.d(y2bVar.f0);
+        tpc[] tpcVarArr = y2bVar.e;
+        int i = 2 - y2bVar.C0;
+        tpcVarArr[i] = (tpc) y2bVar.h0.f;
+        s7b.m1(y2bVar.d[i].getImageReceiver(), tpcVarArr[2 - y2bVar.C0].document, 160);
+        xpc xpcVar = (xpc) y2bVar.i0.f;
+        if (xpcVar != null) {
+            cn l = cn.l(b6f.w0, 7, xpcVar.document);
+            l.m = true;
+            l.t();
         }
-    }
-
-    public x2b(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
-        this.c = shortcutInfoCompatSaverImpl;
-        this.b = str;
+        nm.r(zyaVar);
+        nm.i3(zyaVar, 2500L);
     }
 }

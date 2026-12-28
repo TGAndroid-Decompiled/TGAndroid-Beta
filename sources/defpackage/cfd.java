@@ -1,31 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cfd extends TLMethod {
-    public boolean enabled;
-    private int flags;
-    public TLRPC.InputPeer peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "payments.toggleChatStarGiftNotifications";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1626009505);
-        int flag = TLObject.setFlag(this.flags, 1, this.enabled);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-    }
+public abstract class cfd extends TLObject {
+    public long bot_id;
+    public String credentials_title;
+    public String currency;
+    public int date;
+    public String description;
+    public aic info;
+    public u9c invoice;
+    public f2d photo;
+    public long provider_id;
+    public yoc shipping;
+    public long tip_amount;
+    public String title;
+    public long total_amount;
+    public String transaction_id;
+    public ArrayList<qzc> users = new ArrayList<>();
 }

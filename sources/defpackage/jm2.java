@@ -1,48 +1,71 @@
 package defpackage;
 
-import android.animation.Animator;
-public final class jm2 implements Animator.AnimatorListener {
-    public final km2 a;
-    public final mm2 b;
+import android.media.MediaFormat;
+import j$.util.DesugarCollections;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+public final class jm2 {
+    public static final jm2 b = new jm2(new HashMap());
+    public final Map a;
 
-    public jm2(mm2 mm2Var, km2 km2Var) {
-        this.b = mm2Var;
-        this.a = km2Var;
+    public jm2(HashMap hashMap) {
+        this.a = DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    @Override
-    public final void onAnimationRepeat(Animator animator) {
-        mm2 mm2Var = this.b;
-        km2 km2Var = this.a;
-        mm2Var.a(1.0f, km2Var, true);
-        km2Var.k = km2Var.e;
-        km2Var.l = km2Var.f;
-        km2Var.m = km2Var.g;
-        km2Var.a((km2Var.j + 1) % km2Var.i.length);
-        if (mm2Var.f) {
-            mm2Var.f = false;
-            animator.cancel();
-            animator.setDuration(1332L);
-            animator.start();
-            if (km2Var.n) {
-                km2Var.n = false;
-                return;
+    public static di9 a(MediaFormat mediaFormat, Set set) {
+        di9 di9Var = new di9((byte) 1);
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (mediaFormat.containsKey(str)) {
+                int valueTypeForKey = mediaFormat.getValueTypeForKey(str);
+                HashMap hashMap = di9Var.a;
+                if (valueTypeForKey != 1) {
+                    if (valueTypeForKey != 2) {
+                        if (valueTypeForKey != 3) {
+                            if (valueTypeForKey != 4) {
+                                if (valueTypeForKey == 5) {
+                                    ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
+                                    if (byteBuffer == null) {
+                                        hashMap.put(str, null);
+                                    } else {
+                                        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining());
+                                        allocate.put(byteBuffer.duplicate());
+                                        allocate.flip();
+                                        hashMap.put(str, allocate);
+                                    }
+                                }
+                            } else {
+                                hashMap.put(str, mediaFormat.getString(str));
+                            }
+                        } else {
+                            hashMap.put(str, Float.valueOf(mediaFormat.getFloat(str)));
+                        }
+                    } else {
+                        hashMap.put(str, Long.valueOf(mediaFormat.getLong(str)));
+                    }
+                } else {
+                    hashMap.put(str, Integer.valueOf(mediaFormat.getInteger(str)));
+                }
             }
-            return;
         }
-        mm2Var.e += 1.0f;
+        return di9Var;
     }
 
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        this.b.e = 0.0f;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof jm2)) {
+            return false;
+        }
+        return this.a.equals(((jm2) obj).a);
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

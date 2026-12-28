@@ -1,33 +1,47 @@
 package defpackage;
-public final class o6e implements Runnable {
-    public final byte a;
-    public final vh7 b;
-    public final long c;
-    public final String d;
 
-    public o6e(vh7 vh7Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = vh7Var;
-        this.c = j;
-        this.d = str;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class o6e extends TLMethod {
+    private int flags;
+    public int limit;
+    public String offset;
+    public boolean order_by_date;
+    public boolean order_by_revenue;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1261053863 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.suggested_bots = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (igd) TLObject.TLdeserialize("payments.suggestedStarRefBots", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        vh7 vh7Var = this.b;
-        switch (b) {
-            case 0:
-                e38 f = e38.f(vh7Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(118, vh7Var, valueOf, str, bool, bool);
-                return;
-            default:
-                v6e.h(vh7Var, j, str);
-                return;
-        }
+    public final String getName() {
+        return "payments.getSuggestedStarRefBots";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(225134839);
+        int flag = TLObject.setFlag(this.flags, 1, this.order_by_revenue);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.order_by_date);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

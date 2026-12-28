@@ -1,67 +1,33 @@
 package defpackage;
-public final class oab implements Runnable {
-    public final byte a;
-    public final geb b;
-    public final long c;
 
-    public oab(geb gebVar, long j, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class oab extends AnimatorListenerAdapter {
+    public final byte a;
+    public final pab b;
+
+    public oab(pab pabVar, byte b) {
         this.a = b;
-        this.b = gebVar;
-        this.c = j;
+        this.b = pabVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        long j = this.c;
-        geb gebVar = this.b;
+        pab pabVar = this.b;
         switch (b) {
             case 0:
-                gebVar.Y1(j);
+                pabVar.H = 1.0f;
+                pabVar.invalidate();
+                pabVar.K = null;
                 return;
             case 1:
-                gebVar.Y1(j);
-                return;
-            case 2:
-                mab mabVar = gebVar.y3;
-                gebVar.D2(1, true, null);
-                if (j > 0) {
-                    an.r(mabVar);
-                    an.h3(mabVar);
-                    return;
-                }
-                return;
-            case 3:
-                gebVar.Y1(j);
-                return;
-            case 4:
-                lib libVar = new lib(gebVar.getContext(), gebVar.K0, this.c, 10, null, new jbb(gebVar, new boolean[]{false}, (byte) 8), 0L);
-                libVar.setOnDismissListener(new vbb(gebVar, (byte) 0));
-                libVar.show();
-                return;
-            case 5:
-                gebVar.Y1(j);
-                return;
-            case 6:
-                gebVar.U1(j);
-                return;
-            case 7:
-                gebVar.Y1(j);
-                return;
-            case 8:
-                gebVar.U1(j);
-                return;
-            case 9:
-                gebVar.Y1(j);
-                return;
-            case 10:
-                gebVar.U1(j);
-                return;
-            case 11:
-                gebVar.Y1(j);
+                pabVar.m(((Float) pabVar.w.getAnimatedValue()).floatValue());
+                pabVar.w = null;
                 return;
             default:
-                gebVar.U1(j);
+                super.onAnimationEnd(animator);
+                pabVar.J = null;
                 return;
         }
     }

@@ -1,14 +1,37 @@
 package defpackage;
-public abstract class w0h {
-    public static float a(float f, float f2, float f3, float f4) {
-        double d = f - f3;
-        double d2 = f2 - f4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
-    }
 
-    public static float b(int i, int i2, int i3, int i4) {
-        double d = i - i3;
-        double d2 = i2 - i4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class w0h extends c4 {
+    public static final Parcelable.Creator<w0h> CREATOR = new urg((byte) 17);
+    public int a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        int i2 = this.a;
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        wwh.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        boolean z = this.d;
+        wwh.q(parcel, 5, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.e;
+        wwh.q(parcel, 6, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        float f = this.f;
+        wwh.q(parcel, 7, 4);
+        parcel.writeFloat(f);
+        wwh.s(parcel, r);
     }
 }

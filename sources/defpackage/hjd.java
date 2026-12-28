@@ -2,36 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hjd extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public TLRPC.ChannelMessagesFilter filter;
-    private int flags;
-    public boolean force;
-    public int limit;
-    public int pts;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.updates_ChannelDifference.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class hjd extends TLObject {
+    public byte[] body;
+    public String destination;
+    public long value;
 
     @Override
     public final String getName() {
-        return "updates.getChannelDifference";
+        return "walletStakingPrepared";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.destination = inputSerializedData.readString(z);
+        this.value = inputSerializedData.readInt64(z);
+        this.body = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(51854712);
-        int flag = TLObject.setFlag(this.flags, 1, this.force);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.channel.serializeToStream(outputSerializedData);
-        this.filter.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(1050820527);
+        outputSerializedData.writeString(this.destination);
+        outputSerializedData.writeInt64(this.value);
+        outputSerializedData.writeByteArray(this.body);
     }
 }

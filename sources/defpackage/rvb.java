@@ -1,56 +1,32 @@
 package defpackage;
-public final class rvb implements m41 {
-    public final float[] a = new float[2];
-    public final svb b;
 
-    public rvb(svb svbVar) {
-        this.b = svbVar;
-    }
-
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class rvb extends qvb {
     @Override
-    public final boolean a() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        svb svbVar = this.b;
-        ewb ewbVar = svbVar.m0;
-        fn8 x = ewbVar.x();
-        if (x == null) {
-            return 0;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = (inputSerializedData.readInt32(z) & (-4182017)) | 8192;
+        this.flags = readInt32;
+        this.can_set_username = TLObject.hasFlag(readInt32, 128);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 256);
+        this.id = inputSerializedData.readInt32(z);
+        this.about = inputSerializedData.readString(z);
+        this.participants = lwb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        mm8 mm8Var = x.G0;
-        svb svbVar2 = ewbVar.s;
-        float[] fArr = this.a;
-        an.t1(mm8Var, svbVar2, fArr);
-        return (int) (svbVar.getMeasuredHeight() - (fArr[1] + mm8Var.getMeasuredHeight()));
-    }
-
-    @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(q51 q51Var) {
-    }
-
-    @Override
-    public final void g(q51 q51Var) {
+        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.exported_invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.bot_info = Vector.deserialize(inputSerializedData, new wbe((byte) 3), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
     }
 }

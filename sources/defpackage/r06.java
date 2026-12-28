@@ -1,21 +1,20 @@
 package defpackage;
-public final class r06 extends m06 {
-    @Override
-    public final n06 a(Object obj) {
-        c(obj);
-        return this;
-    }
 
-    public final void f(Object... objArr) {
-        int length = objArr.length;
-        u2h.a(length, objArr);
-        e(length);
-        System.arraycopy(objArr, 0, this.a, this.b, length);
-        this.b += length;
-    }
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import java.util.ArrayList;
+public final class r06 {
+    public final ArrayList a;
+    public final int b;
+    public final x08 c;
+    public final s08 d;
+    public final CarText e;
 
-    public final tq9 g() {
-        this.c = true;
-        return t06.o(this.b, this.a);
+    public r06(ItemList itemList) {
+        this.b = itemList.getSelectedIndex();
+        this.c = itemList.getOnSelectedDelegate();
+        this.d = itemList.getOnItemVisibilityChangedDelegate();
+        this.e = itemList.getNoItemsMessage();
+        this.a = new ArrayList(itemList.getItems());
     }
 }

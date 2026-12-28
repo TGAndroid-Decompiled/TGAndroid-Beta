@@ -1,124 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.AdapterView;
-import androidx.appcompat.view.menu.ExpandedMenuView;
-public final class mk6 implements bg7, AdapterView.OnItemClickListener {
-    public Context a;
-    public LayoutInflater b;
-    public hf7 c;
-    public ExpandedMenuView d;
-    public ag7 e;
-    public lk6 f;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mk6 extends c4 {
+    public static final Parcelable.Creator<mk6> CREATOR = new f7g((byte) 8);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
 
-    public mk6(ContextWrapper contextWrapper) {
-        this.a = contextWrapper;
-        this.b = LayoutInflater.from(contextWrapper);
+    public mk6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
+        this.f = z6;
     }
 
     @Override
-    public final boolean b(byb bybVar) {
-        boolean hasVisibleItems = bybVar.hasVisibleItems();
-        Context context = bybVar.a;
-        if (!hasVisibleItems) {
-            return false;
-        }
-        ?? obj = new Object();
-        obj.a = bybVar;
-        re reVar = new re(context);
-        ce ceVar = (ce) reVar.c;
-        mk6 mk6Var = new mk6(ceVar.a);
-        obj.c = mk6Var;
-        mk6Var.e = obj;
-        bybVar.b(mk6Var, context);
-        mk6 mk6Var2 = obj.c;
-        lk6 lk6Var = mk6Var2.f;
-        if (lk6Var == null) {
-            lk6Var = new lk6(mk6Var2);
-            mk6Var2.f = lk6Var;
-        }
-        ceVar.i = lk6Var;
-        ceVar.j = obj;
-        View view = bybVar.o;
-        if (view != null) {
-            ceVar.e = view;
-        } else {
-            ceVar.c = bybVar.n;
-            ceVar.d = bybVar.m;
-        }
-        ceVar.h = obj;
-        ef f0 = reVar.f0();
-        obj.b = f0;
-        f0.setOnDismissListener(obj);
-        WindowManager.LayoutParams attributes = obj.b.getWindow().getAttributes();
-        attributes.type = 1003;
-        attributes.flags |= 131072;
-        obj.b.show();
-        ag7 ag7Var = this.e;
-        if (ag7Var != null) {
-            ag7Var.C0(bybVar);
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final void e(hf7 hf7Var, boolean z) {
-        ag7 ag7Var = this.e;
-        if (ag7Var != null) {
-            ag7Var.e(hf7Var, z);
-        }
-    }
-
-    @Override
-    public final boolean g(lf7 lf7Var) {
-        return false;
-    }
-
-    @Override
-    public final void h(ag7 ag7Var) {
-        throw null;
-    }
-
-    @Override
-    public final boolean i(lf7 lf7Var) {
-        return false;
-    }
-
-    @Override
-    public final void j() {
-        lk6 lk6Var = this.f;
-        if (lk6Var != null) {
-            lk6Var.notifyDataSetChanged();
-        }
-    }
-
-    @Override
-    public final void k(Context context, hf7 hf7Var) {
-        if (this.a != null) {
-            this.a = context;
-            if (this.b == null) {
-                this.b = LayoutInflater.from(context);
-            }
-        }
-        this.c = hf7Var;
-        lk6 lk6Var = this.f;
-        if (lk6Var != null) {
-            lk6Var.notifyDataSetChanged();
-        }
-    }
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        this.c.q(this.f.getItem(i), this, 0);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        wwh.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        wwh.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        wwh.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        wwh.s(parcel, r);
     }
 }

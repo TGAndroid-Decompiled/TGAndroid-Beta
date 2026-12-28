@@ -1,113 +1,12 @@
 package org.telegram.tgnet.tl;
 
 import android.graphics.Path;
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 public class TL_bots {
-
-    public static abstract class BotInfo extends TLObject {
-        public botAppSettings app_settings;
-        public ArrayList<TLRPC.BotCommand> commands = new ArrayList<>();
-        public String description;
-        public TLRPC.Document description_document;
-        public TLRPC.Photo description_photo;
-        public int flags;
-        public boolean has_preview_medias;
-        public BotMenuButton menu_button;
-        public String privacy_policy_url;
-        public long user_id;
-        public BotVerifierSettings verifier_settings;
-        public int version;
-
-        public static BotInfo TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (BotInfo) TLObject.TLdeserialize(BotInfo.class, fromConstructor(i), inputSerializedData, i, z);
-        }
-
-        private static BotInfo fromConstructor(int i) {
-            switch (i) {
-                case -2109505932:
-                    return new TL_botInfo_layer192();
-                case -1892676777:
-                    return new TL_botInfo_layer185();
-                case -1729618630:
-                    return new TL_botInfo_layer131();
-                case -1154598962:
-                    return new TL_botInfoEmpty_layer48();
-                case -468280483:
-                    return new TL_botInfo_layer140();
-                case 164583517:
-                    return new TL_botInfo_layer48();
-                case 460632885:
-                    return new TL_botInfo_layer139();
-                case 912290611:
-                    return new TL_botInfo_layer195();
-                case 1300890265:
-                    return new TL_botInfo();
-                default:
-                    return null;
-            }
-        }
-    }
-
-    public static abstract class BotMenuButton extends TLObject {
-        public static BotMenuButton TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TLObject tL_botMenuButton;
-            if (i != -944407322) {
-                if (i != 1113113093) {
-                    if (i != 1966318984) {
-                        tL_botMenuButton = null;
-                    } else {
-                        tL_botMenuButton = new TL_botMenuButtonDefault();
-                    }
-                } else {
-                    tL_botMenuButton = new TL_botMenuButtonCommands();
-                }
-            } else {
-                tL_botMenuButton = new TL_botMenuButton();
-            }
-            return (BotMenuButton) TLObject.TLdeserialize(BotMenuButton.class, tL_botMenuButton, inputSerializedData, i, z);
-        }
-    }
-
-    public static class BotVerification extends TLObject {
-        public static final int constructor = -147976487;
-        public long bot_id;
-        public TLRPC.TL_textWithEntities description;
-        public long icon;
-
-        public static BotVerification TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TLObject botVerification;
-            if (i != -147976487) {
-                if (i != -113453988) {
-                    botVerification = null;
-                } else {
-                    botVerification = new botVerification_layer229();
-                }
-            } else {
-                botVerification = new BotVerification();
-            }
-            return (BotVerification) TLObject.TLdeserialize(BotVerification.class, botVerification, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.bot_id = inputSerializedData.readInt64(z);
-            this.icon = inputSerializedData.readInt64(z);
-            this.description = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-147976487);
-            outputSerializedData.writeInt64(this.bot_id);
-            outputSerializedData.writeInt64(this.icon);
-            this.description.serializeToStream(outputSerializedData);
-        }
-    }
 
     public static abstract class BotVerifierSettings extends TLObject {
         public static final int constructor = -1328716265;
@@ -132,80 +31,7 @@ public class TL_bots {
         }
     }
 
-    public static class TL_botInfo extends BotInfo {
-        public static final int constructor = 1300890265;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.has_preview_medias = TLObject.hasFlag(readInt32, 64);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.user_id = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.description = inputSerializedData.readString(z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.description_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new cld((byte) 21), z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 128)) {
-                this.privacy_policy_url = inputSerializedData.readString(z);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.app_settings = botAppSettings.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 512)) {
-                this.verifier_settings = BotVerifierSettings.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1300890265);
-            int flag = TLObject.setFlag(this.flags, 64, this.has_preview_medias);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt64(this.user_id);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.description);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.description_photo.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.description_document.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.commands);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.menu_button.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 128)) {
-                outputSerializedData.writeString(this.privacy_policy_url);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.app_settings.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 512)) {
-                this.verifier_settings.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_botInfoEmpty_layer48 extends TL_botInfo {
+    public static class TL_botInfoEmpty_layer48 extends oqb {
         public static final int constructor = -1154598962;
 
         @Override
@@ -214,14 +40,14 @@ public class TL_bots {
         }
     }
 
-    public static class TL_botInfo_layer131 extends TL_botInfo {
+    public static class TL_botInfo_layer131 extends pqb {
         public static final int constructor = -1729618630;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt32(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new cld((byte) 21), z);
+            this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
         }
 
         @Override
@@ -233,14 +59,14 @@ public class TL_bots {
         }
     }
 
-    public static class TL_botInfo_layer139 extends BotInfo {
+    public static class TL_botInfo_layer139 extends pqb {
         public static final int constructor = 460632885;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt64(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new cld((byte) 21), z);
+            this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
         }
 
         @Override
@@ -252,15 +78,15 @@ public class TL_bots {
         }
     }
 
-    public static class TL_botInfo_layer140 extends TL_botInfo {
+    public static class TL_botInfo_layer140 extends pqb {
         public static final int constructor = -468280483;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt64(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new cld((byte) 21), z);
-            this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
+            this.menu_button = jrb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -273,191 +99,9 @@ public class TL_bots {
         }
     }
 
-    public static class TL_botInfo_layer185 extends TL_botInfo {
-        public static final int constructor = -1892676777;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.has_preview_medias = TLObject.hasFlag(readInt32, 64);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.user_id = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.description = inputSerializedData.readString(z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.description_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new cld((byte) 21), z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1892676777);
-            int flag = TLObject.setFlag(this.flags, 64, this.has_preview_medias);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt64(this.user_id);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.description);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.description_photo.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.description_document.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.commands);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.menu_button.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_botInfo_layer192 extends TL_botInfo {
-        public static final int constructor = -2109505932;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.has_preview_medias = TLObject.hasFlag(readInt32, 64);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.user_id = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.description = inputSerializedData.readString(z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.description_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new cld((byte) 21), z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 128)) {
-                this.privacy_policy_url = inputSerializedData.readString(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2109505932);
-            int flag = TLObject.setFlag(this.flags, 64, this.has_preview_medias);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt64(this.user_id);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.description);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.description_photo.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.description_document.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.commands);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.menu_button.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 128)) {
-                outputSerializedData.writeString(this.privacy_policy_url);
-            }
-        }
-    }
-
-    public static class TL_botInfo_layer195 extends TL_botInfo {
-        public static final int constructor = 912290611;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.has_preview_medias = TLObject.hasFlag(readInt32, 64);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.user_id = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.description = inputSerializedData.readString(z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.description_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new cld((byte) 21), z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 128)) {
-                this.privacy_policy_url = inputSerializedData.readString(z);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.app_settings = botAppSettings.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(912290611);
-            int flag = TLObject.setFlag(this.flags, 64, this.has_preview_medias);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt64(this.user_id);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.description);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.description_photo.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.description_document.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.commands);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.menu_button.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 128)) {
-                outputSerializedData.writeString(this.privacy_policy_url);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.app_settings.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_botInfo_layer48 extends TL_botInfo {
+    public static class TL_botInfo_layer48 extends pqb {
         public static final int constructor = 164583517;
+        private int version;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
@@ -465,7 +109,7 @@ public class TL_bots {
             this.version = inputSerializedData.readInt32(z);
             inputSerializedData.readString(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new cld((byte) 21), z);
+            this.commands = Vector.deserialize(inputSerializedData, new vce((byte) 1), z);
         }
 
         @Override
@@ -476,112 +120,6 @@ public class TL_bots {
             outputSerializedData.writeString("");
             outputSerializedData.writeString(this.description);
             Vector.serialize(outputSerializedData, this.commands);
-        }
-    }
-
-    public static class TL_botMenuButton extends BotMenuButton {
-        public static final int constructor = -944407322;
-        public String text;
-        public String url;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.text = inputSerializedData.readString(z);
-            this.url = inputSerializedData.readString(z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-944407322);
-            outputSerializedData.writeString(this.text);
-            outputSerializedData.writeString(this.url);
-        }
-    }
-
-    public static class TL_botMenuButtonCommands extends BotMenuButton {
-        public static final int constructor = 1113113093;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1113113093);
-        }
-    }
-
-    public static class TL_botMenuButtonDefault extends BotMenuButton {
-        public static final int constructor = 1966318984;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1966318984);
-        }
-    }
-
-    public static class TL_botProfileWidget extends TLObject {
-        public static final int constructor = 2082111522;
-        public boolean background_query;
-        public boolean can_query;
-        public String chat_data;
-        public int flags;
-        public byte[] payload;
-        public String public_data;
-        public long public_data_hash;
-
-        public static TL_botProfileWidget TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TL_botProfileWidget tL_botProfileWidget;
-            if (2082111522 != i) {
-                tL_botProfileWidget = null;
-            } else {
-                tL_botProfileWidget = new TL_botProfileWidget();
-            }
-            return (TL_botProfileWidget) TLObject.TLdeserialize(TL_botProfileWidget.class, tL_botProfileWidget, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.can_query = TLObject.hasFlag(readInt32, 1);
-            this.background_query = TLObject.hasFlag(this.flags, 2);
-            this.payload = inputSerializedData.readByteArray(z);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.public_data = inputSerializedData.readString(z);
-                this.public_data_hash = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.chat_data = inputSerializedData.readString(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(2082111522);
-            boolean z2 = true;
-            int flag = TLObject.setFlag(this.flags, 1, this.can_query);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.background_query);
-            this.flags = flag2;
-            if (this.public_data != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag3 = TLObject.setFlag(flag2, 4, z);
-            this.flags = flag3;
-            if (this.chat_data == null) {
-                z2 = false;
-            }
-            int flag4 = TLObject.setFlag(flag3, 8, z2);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            outputSerializedData.writeByteArray(this.payload);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.public_data);
-                outputSerializedData.writeInt64(this.public_data_hash);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeString(this.chat_data);
-            }
         }
     }
 
@@ -690,7 +228,7 @@ public class TL_bots {
             if (TLObject.hasFlag(readInt32, 1)) {
                 byte[] readByteArray = inputSerializedData.readByteArray(z);
                 this.placeholder_path = readByteArray;
-                this.placeholder_svg_path = k0c.b(k0c.a(readByteArray));
+                this.placeholder_svg_path = mob.b(mob.a(readByteArray));
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.background_color = inputSerializedData.readInt32(z);
@@ -728,7 +266,7 @@ public class TL_bots {
         }
     }
 
-    public static class botVerification_layer229 extends BotVerification {
+    public static class botVerification_layer229 extends prb {
         public static final int constructor = -113453988;
 
         @Override

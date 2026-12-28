@@ -1,24 +1,35 @@
 package defpackage;
+public final class ja0 extends y03 {
+    public final String a;
+    public final String b;
 
-import android.os.Build;
-public final class ja0 implements t68 {
-    public static final ja0 a = new Object();
-    public static final cj4 b = cj4.c("appId");
-    public static final cj4 c = cj4.c("deviceModel");
-    public static final cj4 d = cj4.c("sessionSdkVersion");
-    public static final cj4 e = cj4.c("osVersion");
-    public static final cj4 f = cj4.c("logEnvironment");
-    public static final cj4 g = cj4.c("androidAppInfo");
+    public ja0(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        rt rtVar = (rt) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, rtVar.a);
-        u68Var.a(c, Build.MODEL);
-        u68Var.a(d, "3.0.8");
-        u68Var.a(e, Build.VERSION.RELEASE);
-        u68Var.a(f, dr6.LOG_ENVIRONMENT_PROD);
-        u68Var.a(g, rtVar.b);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof y03) {
+                ja0 ja0Var = (ja0) ((y03) obj);
+                if (this.a.equals(ja0Var.a) && this.b.equals(ja0Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
+        sb.append(this.a);
+        sb.append(", value=");
+        return h50.k(sb, this.b, "}");
     }
 }

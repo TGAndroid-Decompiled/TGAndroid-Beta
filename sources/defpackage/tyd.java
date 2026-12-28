@@ -1,34 +1,31 @@
 package defpackage;
-public enum tyd extends u0e {
-    public tyd() {
-        super("ScriptDataEscapedDash", 22);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class tyd extends TLMethod {
+    public long chat_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        pad padVar;
+        if (-438840932 != i) {
+            padVar = null;
+        } else {
+            padVar = new pad();
+        }
+        return (pad) TLObject.TLdeserialize("messages.chatFull", padVar, inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.j()) {
-            eydVar.l(this);
-            eydVar.c = u0e.a;
-            return;
-        }
-        char d = in1Var.d();
-        syd sydVar = u0e.O;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    eydVar.f(d);
-                    eydVar.c = sydVar;
-                    return;
-                }
-                eydVar.c = u0e.R;
-                return;
-            }
-            eydVar.f(d);
-            eydVar.c = u0e.Q;
-            return;
-        }
-        eydVar.m(this);
-        eydVar.f((char) 65533);
-        eydVar.c = sydVar;
+    public final String getName() {
+        return "messages.getFullChat";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1364194508);
+        outputSerializedData.writeInt64(this.chat_id);
     }
 }

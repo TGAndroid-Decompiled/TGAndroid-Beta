@@ -1,12 +1,7 @@
 package defpackage;
-public interface rqa {
-    boolean f();
-
-    long h();
-
-    boolean s(yn6 yn6Var);
-
-    long t();
-
-    void v(long j);
+public final class rqa extends xa7 {
+    @Override
+    public final float L1() {
+        return this.m.h;
+    }
 }

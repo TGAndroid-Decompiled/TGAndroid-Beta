@@ -1,170 +1,152 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.os.Debug;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.utils.twidget.WidgetEngineService;
-import org.telegram.utils.twidget.z;
-public final class wbb implements Runnable {
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class wbb extends FrameLayout {
+    public static int K;
+    public float H;
+    public boolean I;
+    public float J;
     public final byte a;
+    public float b;
+    public boolean c;
+    public boolean d;
+    public final cg0 e;
+    public final ImageView f;
+    public final l77 h;
+    public final View n;
+    public boolean r;
+    public final int s;
+    public lob w;
+    public boolean x;
+    public ValueAnimator y;
 
-    @Override
-    public final void run() {
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    pxe pxeVar = new pxe();
-                    k0f k0fVar = pxeVar.r0;
-                    if (k0fVar != null) {
-                        k0fVar.b(false);
-                    }
-                    if (!pxeVar.o0) {
-                        pxeVar.Q0 = true;
-                    } else {
-                        pxeVar.Q0 = false;
-                        pxeVar.n0 = 1;
-                        zt1 zt1Var = pxeVar.A0;
-                        if (zt1Var != null) {
-                            zt1Var.setPosition(1);
-                        }
-                    }
-                    T.presentFragment(pxeVar);
-                    return;
-                }
-                return;
-            case 1:
-                oz0.APP_ERROR.a();
-                return;
-            case 2:
-                e T2 = LaunchActivity.T();
-                if (T2 != null) {
-                    T2.presentFragment(new wib());
-                    return;
-                }
-                return;
-            case 3:
-                e38.f(mfe.w0).m(222, new Object[0]);
-                return;
-            case 4:
-                kq7.g1().edit().putInt("storydualhint", kq7.g1().getInt("storydualhint", 0) + 1).apply();
-                return;
-            case 5:
-                j0c.x = null;
-                return;
-            case 6:
-                SharedPreferences.Editor edit = kq7.g1().edit();
-                xqd.f = Boolean.TRUE;
-                edit.putBoolean("nothanos", true).apply();
-                return;
-            case 7:
-                SharedPreferences.Editor edit2 = kq7.g1().edit();
-                xqd.f = Boolean.TRUE;
-                edit2.putBoolean("nothanos", true).apply();
-                return;
-            case 8:
-                ord.N = false;
-                ord.B(false);
-                return;
-            case 9:
-                v6e.X = null;
-                HashMap hashMap = v6e.W;
-                ArrayList arrayList = new ArrayList(hashMap.values());
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    v6e.B((vh7) obj);
-                }
-                hashMap.clear();
-                return;
-            case 10:
-                if (VoIPService.getSharedState() != null) {
-                    VoIPService.getSharedState().acceptIncomingCall();
-                    return;
-                }
-                return;
-            case 11:
-                sre.b();
-                return;
-            case 12:
-                tre.d();
-                return;
-            case 13:
-                VoIPPreNotificationService.d();
-                return;
-            case 14:
-                VoIPService.lambda$startConferenceGroupCall$38();
-                return;
-            case 15:
-                VoIPService.lambda$startOutgoingCall$6();
-                return;
-            case 16:
-                VoIPService.lambda$startGroupCall$27();
-                return;
-            case 17:
-                VoIPService.lambda$onDestroy$94();
-                return;
-            case 18:
-                VoIPService.lambda$acceptIncomingCall$97();
-                return;
-            case 19:
-                VoIPService.lambda$configureDeviceForCall$107();
-                return;
-            case 20:
-                PhotoViewer.s0().B(false, false);
-                return;
-            case 21:
-                return;
-            case 22:
-                break;
-            case 23:
-                v7f.i();
-                return;
-            default:
-                if (z.a()) {
-                    v7f.f.clear();
-                    for (r7f r7fVar : v7f.a.values()) {
-                        b8f b8fVar = r7fVar.v;
-                        if (b8fVar != null && b8fVar.e != null) {
-                            b8fVar.n();
-                        }
-                    }
-                    return;
-                }
-                return;
+    public wbb(Context context, int i) {
+        super(context);
+        this.a = i;
+        int i2 = K;
+        K = i2 + 1;
+        this.s = i2;
+        if (i == 2) {
+            cg0 cg0Var = new cg0(getContext());
+            this.e = cg0Var;
+            cg0Var.setLayerNum(1);
+            cg0Var.setAspectFit(false);
+            cg0Var.setRoundRadius(nm.M(6.0f));
+            addView(cg0Var, nqh.e(26, 26, 17));
+            this.n = cg0Var;
+        } else if (i == 1) {
+            ImageView imageView = new ImageView(context);
+            this.f = imageView;
+            imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            addView(imageView, nqh.e(24, 24, 17));
+            this.n = imageView;
+        } else {
+            cg0 cg0Var2 = new cg0(getContext());
+            this.e = cg0Var2;
+            cg0Var2.setLayerNum(1);
+            cg0Var2.setAspectFit(true);
+            cg0Var2.setRoundRadius(nm.M(6.0f));
+            addView(cg0Var2, nqh.e(26, 26, 17));
+            this.n = cg0Var2;
         }
-        while (true) {
-            try {
-                synchronized (tpf.a) {
-                    while (tpf.b == 0) {
-                        tpf.a.wait();
-                    }
-                }
-                long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
-                if (nativeHeapAllocatedSize > 419430400) {
-                    Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
-                    WidgetEngineService.exitNow(1);
-                }
-                Thread.sleep(500L);
-            } catch (InterruptedException unused) {
-                return;
+        l77 l77Var = new l77(context, (byte) 10);
+        this.h = l77Var;
+        l77Var.addOnLayoutChangeListener(new em1(this, (byte) 12));
+        l77Var.setLines(1);
+        l77Var.setEllipsize(TextUtils.TruncateAt.END);
+        l77Var.setTextSize(1, 11.0f);
+        l77Var.setGravity(1);
+        cke.X(l77Var, aje.A6, null);
+        addView(l77Var, nqh.d(-1, -2.0f, 81, 8.0f, 0.0f, 8.0f, 10.0f));
+        l77Var.setVisibility(8);
+    }
+
+    public final void a(float f) {
+        float f2;
+        float f3;
+        byte b = this.a;
+        if (b == 2) {
+            return;
+        }
+        boolean z = this.r;
+        View view = this.n;
+        if (z) {
+            if (b == 1) {
+                f2 = 24.0f;
+                f3 = 38.0f;
+            } else {
+                f2 = 26.0f;
+                f3 = 44.0f;
+            }
+            int i = b3a.x0;
+            float f4 = 1.0f - f;
+            view.setTranslationY((((nm.M(36.0f - f2) / 2.0f) - (nm.M(86.0f - f3) / 2.0f)) * f4) - (nm.M(8.0f) * f));
+            view.setTranslationX(((nm.M(33.0f - f2) / 2.0f) - (nm.M(64.0f - f3) / 2.0f)) * f4);
+            float max = Math.max(0.0f, (f - 0.5f) / 0.5f);
+            l77 l77Var = this.h;
+            l77Var.setAlpha(max);
+            l77Var.setTranslationY((-nm.M(40.0f)) * f4);
+            l77Var.setTranslationX((-nm.M(12.0f)) * f4);
+            view.setPivotX(0.0f);
+            view.setPivotY(0.0f);
+            float f5 = ((f2 / f3) * f4) + f;
+            view.setScaleX(f5);
+            view.setScaleY(f5);
+            return;
+        }
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+        view.setScaleX(1.0f);
+        view.setScaleY(1.0f);
+    }
+
+    public float getTextWidth() {
+        return this.J;
+    }
+
+    public void setExpanded(boolean z) {
+        float f;
+        float f2;
+        float f3;
+        int i;
+        byte b = this.a;
+        if (b != 2) {
+            this.r = z;
+            if (b == 1) {
+                f = 24.0f;
+                f2 = 38.0f;
+            } else {
+                f = 26.0f;
+                f2 = 44.0f;
+            }
+            View view = this.n;
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            if (z) {
+                f3 = f2;
+            } else {
+                f3 = f;
+            }
+            layoutParams.width = nm.M(f3);
+            ViewGroup.LayoutParams layoutParams2 = view.getLayoutParams();
+            if (z) {
+                f = f2;
+            }
+            layoutParams2.height = nm.M(f);
+            if (z) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            this.h.setVisibility(i);
+            if (b != 1 && this.x) {
+                this.e.setRoundRadius(nm.M(view.getLayoutParams().width / 2.0f));
             }
         }
-    }
-
-    public wbb(byte b) {
-        this.a = b;
-    }
-
-    private final void a() {
     }
 }

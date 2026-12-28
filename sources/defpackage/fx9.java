@@ -1,41 +1,35 @@
 package defpackage;
 
-import android.os.SystemClock;
+import org.telegram.ui.Components.s;
 public final class fx9 implements Runnable {
     public final byte a;
-    public final ix9 b;
+    public final mk4 b;
 
-    public fx9(ix9 ix9Var, byte b) {
+    public fx9(mk4 mk4Var, byte b) {
         this.a = b;
-        this.b = ix9Var;
+        this.b = mk4Var;
     }
 
     @Override
     public final void run() {
+        long cameraFlipElapsedMs;
         byte b = this.a;
-        ix9 ix9Var = this.b;
+        mk4 mk4Var = this.b;
         switch (b) {
             case 0:
-                if (ix9Var.D2 >= 0) {
-                    long uptimeMillis = (ix9Var.C2 + 500) - SystemClock.uptimeMillis();
-                    if (uptimeMillis > 0 && ix9Var.isFocused()) {
-                        ix9Var.postDelayed(this, uptimeMillis);
-                        return;
-                    }
-                    int i = ix9Var.D2;
-                    ix9Var.D2 = -1;
-                    ix9Var.setInputType(i);
-                    return;
-                }
+                s sVar = (s) mk4Var.a;
+                sVar.u0 = true;
+                StringBuilder sb = new StringBuilder("RoundVideo camera flip first frame: elapsedMs=");
+                cameraFlipElapsedMs = sVar.getCameraFlipElapsedMs();
+                sb.append(cameraFlipElapsedMs);
+                tg4.b(sb.toString());
+                sVar.B();
                 return;
             default:
-                if (ord.g1()) {
-                    ix9Var.postDelayed(this, 100L);
-                    return;
-                } else {
-                    ix9Var.K();
-                    return;
-                }
+                s sVar2 = (s) mk4Var.a;
+                sVar2.w();
+                sVar2.x(true);
+                return;
         }
     }
 }

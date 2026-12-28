@@ -1,54 +1,54 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public class wpd extends Path {
-    public static ArrayList d;
-    public float a;
-    public final ArrayList b;
-    public int c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wpd extends TLMethod {
+    public b9c bot;
+    public TLRPC.TL_textWithEntities custom_description;
+    public boolean enabled;
+    private int flags;
+    public p5c peer;
 
-    private wpd() {
-        this.a = 0.0f;
-        this.b = new ArrayList(1);
-        this.c = 0;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        RectF rectF;
-        ArrayList arrayList = d;
-        if (arrayList != null && arrayList.size() > 0) {
-            rectF = (RectF) d.remove(0);
+    public final String getName() {
+        return "bots.setCustomVerification";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-191600809);
+        int flag = TLObject.setFlag(this.flags, 2, this.enabled);
+        this.flags = flag;
+        boolean z2 = false;
+        if (this.bot != null) {
+            z = true;
         } else {
-            rectF = new RectF();
+            z = false;
         }
-        rectF.set(f, f2, f3, f4);
-        this.b.add(rectF);
-        this.c++;
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        if (this.custom_description != null) {
+            z2 = true;
         }
-    }
-
-    @Override
-    public final void reset() {
-        super.reset();
-        ArrayList arrayList = d;
-        ArrayList arrayList2 = this.b;
-        if (arrayList == null) {
-            arrayList = new ArrayList(arrayList2.size());
-            d = arrayList;
+        int flag3 = TLObject.setFlag(flag2, 4, z2);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.bot.serializeToStream(outputSerializedData);
         }
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        this.c = 0;
-        this.a = 0.0f;
-    }
-
-    public wpd(int i) {
-        this();
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.custom_description.serializeToStream(outputSerializedData);
+        }
     }
 }

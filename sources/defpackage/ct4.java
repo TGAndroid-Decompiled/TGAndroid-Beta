@@ -1,48 +1,96 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
-public final class ct4 extends View {
-    public final byte a;
-    public final gt4 b;
+import java.util.List;
+public final class ct4 {
+    public int A;
+    public int B;
+    public int C;
+    public int D;
+    public float E;
+    public int F;
+    public boolean G;
+    public float H;
+    public byte[] I;
+    public int J;
+    public wn2 K;
+    public int L;
+    public int M;
+    public int N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public int U;
+    public int V;
+    public int W;
+    public String a;
+    public String b;
+    public dv5 c;
+    public String d;
+    public int e;
+    public int f;
+    public float g;
+    public int h;
+    public int i;
+    public int j;
+    public String k;
+    public jm7 l;
+    public String m;
+    public boolean n;
+    public long o;
+    public String p;
+    public int q;
+    public String r;
+    public String s;
+    public int t;
+    public int u;
+    public List v;
+    public wu3 w;
+    public long x;
+    public boolean y;
+    public int z;
 
-    public ct4(gt4 gt4Var, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = gt4Var;
+    public ct4() {
+        xr4 xr4Var = dv5.b;
+        this.c = oh9.e;
+        this.g = -1.0f;
+        this.i = -1;
+        this.j = -1;
+        this.t = -1;
+        this.u = -1;
+        this.x = Long.MAX_VALUE;
+        this.z = -1;
+        this.A = -1;
+        this.B = -1;
+        this.C = -1;
+        this.D = -1;
+        this.E = -1.0f;
+        this.H = 1.0f;
+        this.J = -1;
+        this.L = -1;
+        this.M = -1;
+        this.N = -1;
+        this.O = -1;
+        this.P = -1;
+        this.S = -1;
+        this.T = 1;
+        this.U = -1;
+        this.V = -1;
+        this.W = 0;
+        this.h = 0;
+        this.n = false;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.a;
-        gt4 gt4Var = this.b;
-        switch (b) {
-            case 0:
-                gt4Var.q.reset();
-                gt4Var.b(canvas, true);
-                return;
-            default:
-                Matrix matrix = gt4Var.q;
-                matrix.reset();
-                matrix.postTranslate(-getX(), (-getY()) + an.m);
-                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
-                gt4Var.b(canvas, false);
-                return;
+    public final void a(float f) {
+        boolean z;
+        if (f != -1.0f && f <= 0.0f) {
+            z = false;
+        } else {
+            z = true;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                this.b.g();
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+        evh.f(z);
+        this.E = f;
     }
 }

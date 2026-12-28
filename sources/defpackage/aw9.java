@@ -1,39 +1,69 @@
 package defpackage;
+public final class aw9 implements Runnable {
+    public final byte a;
+    public final ew9 b;
 
-import java.io.Serializable;
-public final class aw9 extends qa8 implements Serializable {
-    public final qa8 a;
-
-    public aw9(qa8 qa8Var) {
-        this.a = qa8Var;
+    public aw9(ew9 ew9Var, byte b) {
+        this.a = b;
+        this.b = ew9Var;
     }
 
     @Override
-    public final qa8 a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        ew9 ew9Var = this.b;
+        switch (b) {
+            case 0:
+                if (ew9Var.W0) {
+                    try {
+                        if (ew9Var.Z == null) {
+                            ew9Var.Z = new fb6();
+                        }
+                        if (ew9Var.p && ew9Var.Y == null) {
+                            ew9Var.Y = new pw9();
+                        }
+                        if (ew9Var.a0 == null) {
+                            ew9Var.a0 = new ay9();
+                            return;
+                        }
+                        return;
+                    } catch (RuntimeException e) {
+                        ew9Var.z(e);
+                        return;
+                    }
+                }
+                return;
+            case 1:
+                ew9Var.j();
+                return;
+            case 2:
+                ew9Var.L1 = 0L;
+                ew9Var.I();
+                return;
+            case 3:
+                ew9Var.j2 = false;
+                if (ew9Var.W0) {
+                    if (ew9Var.N0 && ew9Var.z0 != 0) {
+                        ew9Var.j();
+                        return;
+                    } else if (ew9Var.d0 != 0) {
+                        ew9Var.g();
+                        ew9Var.s();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            case 4:
+                ew9Var.I();
+                return;
+            default:
+                if (ew9Var.z0 != 0) {
+                    ew9Var.y0 = true;
+                    return;
+                }
+                return;
         }
-        if (obj instanceof aw9) {
-            return this.a.equals(((aw9) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + ".reverse()";
     }
 }

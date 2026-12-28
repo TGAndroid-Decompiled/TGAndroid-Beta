@@ -1,226 +1,235 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class vm9 extends LinearLayout {
-    public final ArrayList a;
-    public final tm9 b;
-    public final FrameLayout c;
-    public final FrameLayout d;
-    public final pj6 e;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+import org.telegram.ui.SecretMediaViewer;
+import org.webrtc.ScreenCapturerAndroid;
+public final class vm9 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public vm9(Context context) {
-        super(context);
-        this.a = new ArrayList();
-        setOrientation(1);
-        setClipChildren(false);
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.c = frameLayout;
-        frameLayout.setClipChildren(false);
-        FrameLayout frameLayout2 = new FrameLayout(getContext());
-        this.d = frameLayout2;
-        frameLayout2.setClipChildren(false);
-        frameLayout.addView(frameLayout2, tzg.d(-1, 70.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-        k79 k79Var = new k79(context, (byte) 3);
-        ImageView imageView = new ImageView(k79Var.getContext());
-        imageView.setImageResource(2131232071);
-        qsd.s(imageView, ord.y6, null, PorterDuff.Mode.SRC_ATOP);
-        k79Var.addView(imageView);
-        frameLayout.addView(k79Var, tzg.e(24, 24, 17));
-        tm9 tm9Var = new tm9(context);
-        this.b = tm9Var;
-        tm9Var.setLayerType(2, null);
-        frameLayout.addView(tm9Var, tzg.e(70, 70, 17));
-        addView(frameLayout, tzg.k(0.0f, 15.0f, 0.0f, 0.0f, -1, 70));
-        TextView textView = new TextView(context);
-        textView.setTypeface(an.o());
-        textView.setText(qo6.M0(2131753276, null));
-        textView.setTextSize(1, 20.0f);
-        qsd.X(textView, ord.A6, null);
-        addView(textView, tzg.t(-2, -2, 1, 0, 15, 0, 7));
-        pj6 pj6Var = new pj6(getContext(), null);
-        this.e = pj6Var;
-        pj6Var.setTextSize(1, 14.0f);
-        pj6Var.setGravity(1);
-        qsd.X(pj6Var, ord.d5, null);
-        pj6Var.setLineSpacing(pj6Var.getLineSpacingExtra(), pj6Var.getLineSpacingMultiplier() * 1.1f);
-        addView(pj6Var, tzg.t(-2, -2, 1, 28, 0, 28, 18));
+    public vm9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(ArrayList arrayList, TLRPC.Chat chat) {
-        ArrayList arrayList2;
-        FrameLayout frameLayout;
-        tm9 tm9Var;
-        FrameLayout frameLayout2;
-        FrameLayout frameLayout3;
-        ArrayList arrayList3 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            arrayList3.add(kq7.w1(mfe.w0).O0(Long.valueOf(-dm3.n(((TL_stories.TL_myBoost) obj).peer))));
-        }
-        ArrayList arrayList4 = new ArrayList();
-        ArrayList arrayList5 = new ArrayList();
-        d93 d93Var = d93.f;
-        int size2 = arrayList3.size();
-        int i3 = 0;
-        while (true) {
-            arrayList2 = this.a;
-            if (i3 >= size2) {
-                break;
-            }
-            Object obj2 = arrayList3.get(i3);
-            i3++;
-            TLRPC.Chat chat2 = (TLRPC.Chat) obj2;
-            if (!arrayList2.contains(chat2)) {
-                arrayList5.add(chat2);
-            }
-        }
-        int size3 = arrayList2.size();
-        int i4 = 0;
-        while (i4 < size3) {
-            Object obj3 = arrayList2.get(i4);
-            i4++;
-            TLRPC.Chat chat3 = (TLRPC.Chat) obj3;
-            if (!arrayList3.contains(chat3)) {
-                arrayList4.add(chat3);
-            }
-        }
-        ArrayList arrayList6 = new ArrayList();
-        int i5 = 0;
-        while (true) {
-            frameLayout = this.d;
-            if (i5 >= frameLayout.getChildCount()) {
-                break;
-            }
-            tm9 tm9Var2 = (tm9) frameLayout.getChildAt(i5);
-            if (tm9Var2.getTag() == null) {
-                arrayList6.add(tm9Var2);
-            }
-            i5++;
-        }
-        int size4 = arrayList5.size();
-        int i6 = 0;
-        while (i6 < size4) {
-            Object obj4 = arrayList5.get(i6);
-            i6++;
-            TLRPC.Chat chat4 = (TLRPC.Chat) obj4;
-            tm9 tm9Var3 = new tm9(getContext());
-            tm9Var3.setLayerType(2, null);
-            tm9Var3.d = chat4;
-            je0 je0Var = tm9Var3.e;
-            je0Var.p(chat4);
-            tm9Var3.a.g(chat4, je0Var);
-            int size5 = arrayList6.size();
-            frameLayout.addView(tm9Var3, i, tzg.e(70, 70, 17));
-            tm9Var3.setTranslationX(an.M(23.0f) * (-size5));
-            tm9Var3.setAlpha(0.0f);
-            tm9Var3.setScaleX(0.1f);
-            tm9Var3.setScaleY(0.1f);
-            ArrayList arrayList7 = arrayList5;
-            tm9Var3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setInterpolator(d93Var).setDuration(200L).start();
-            if (size5 == 0) {
-                hx hxVar = tm9Var3.b;
-                hxVar.setScaleY(1.0f);
-                hxVar.setScaleX(1.0f);
-                hxVar.setAlpha(1.0f);
-            }
-            arrayList5 = arrayList7;
-            i = 0;
-        }
-        ArrayList arrayList8 = arrayList5;
-        int size6 = arrayList4.size();
-        int i7 = 0;
-        while (true) {
-            int i8 = 1;
-            if (i7 >= size6) {
-                break;
-            }
-            Object obj5 = arrayList4.get(i7);
-            i7++;
-            TLRPC.Chat chat5 = (TLRPC.Chat) obj5;
-            int size7 = arrayList6.size();
-            int i9 = 0;
-            while (true) {
-                if (i9 < size7) {
-                    Object obj6 = arrayList6.get(i9);
-                    i9++;
-                    tm9Var = (tm9) obj6;
-                    if (tm9Var.d == chat5) {
-                        break;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                nm.J3(((xm9) obj).Y1.d);
+                return;
+            case 1:
+                ((dn9) obj).invalidate();
+                return;
+            case 2:
+                rse rseVar = (rse) obj;
+                rseVar.d = null;
+                rseVar.e = null;
+                rseVar.f = null;
+                rseVar.g = null;
+                rseVar.g(null);
+                return;
+            case 3:
+                ((uo9) obj).invalidateSelf();
+                return;
+            case 4:
+                ((bp9) obj).c();
+                return;
+            case 5:
+                xr9 xr9Var = (xr9) obj;
+                ft9 ft9Var = xr9Var.e;
+                if (ft9Var == null || !ft9Var.G()) {
+                    xr9Var.w.k0();
+                    return;
+                }
+                return;
+            case 6:
+                View view = ((ds9) obj).b0;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            case 7:
+                View view2 = ((es9) obj).h;
+                if (view2 != null) {
+                    view2.invalidate();
+                    return;
+                }
+                return;
+            case 8:
+                hd2 hd2Var = ((ft9) obj).F;
+                if (hd2Var != null) {
+                    hd2Var.n();
+                    return;
+                }
+                return;
+            case 9:
+                et9 et9Var = (et9) obj;
+                et9Var.N = null;
+                if (et9Var.U != null) {
+                    et9Var.O = true;
+                    View view3 = et9Var.W;
+                    if (view3 != null) {
+                        try {
+                            view3.performHapticFeedback(0);
+                        } catch (Exception unused) {
+                        }
                     }
+                    es9 es9Var = et9Var.U;
+                    ft9 ft9Var2 = et9Var.a;
+                    od2 od2Var = ft9Var2.E;
+                    hd2 hd2Var2 = ft9Var2.F;
+                    es9Var.getClass();
+                    if (od2Var != null && hd2Var2 != null) {
+                        hd2Var2.k0(od2Var, es9Var.b);
+                        return;
+                    }
+                    return;
+                } else if (et9Var.Q != null) {
+                    et9Var.O = true;
+                    View view4 = et9Var.W;
+                    if (view4 != null) {
+                        try {
+                            view4.performHapticFeedback(0);
+                        } catch (Exception unused2) {
+                        }
+                    }
+                    et9Var.g(et9Var.Q, true);
+                    hd6 hd6Var = et9Var.M;
+                    if (hd6Var != null) {
+                        hd6Var.e(true);
+                        return;
+                    }
+                    return;
                 } else {
-                    tm9Var = null;
-                    break;
+                    return;
                 }
-            }
-            if (tm9Var != null) {
-                tm9Var.setTag("REMOVED");
-                tm9Var.animate().alpha(0.0f).translationXBy(an.M(23.0f)).scaleX(0.1f).scaleY(0.1f).setInterpolator(d93Var).setDuration(200L).setListener(new um9(this, tm9Var)).start();
-                int size8 = arrayList6.size();
-                int i10 = 0;
-                int i11 = 0;
-                while (i11 < size8) {
-                    Object obj7 = arrayList6.get(i11);
-                    i11++;
-                    tm9 tm9Var4 = (tm9) obj7;
-                    int size9 = arrayList6.size() - 1;
-                    if (tm9Var4 != tm9Var) {
-                        i10++;
-                        frameLayout3 = frameLayout;
-                        tm9Var4.animate().translationX((-(size9 - i10)) * an.M(23.0f)).setInterpolator(d93Var).setDuration(200L).start();
-                    } else {
-                        frameLayout3 = frameLayout;
-                    }
-                    frameLayout = frameLayout3;
-                    i8 = 1;
+            case 10:
+                ku9 ku9Var = (ku9) obj;
+                if (ku9Var.k0 && ku9Var.l0() != ku9Var.o0) {
+                    ku9Var.r0("on screen, settled after start", true);
+                    return;
                 }
-                frameLayout2 = frameLayout;
-                if (w50.g(i8, arrayList6) == tm9Var && arrayList6.size() > i8) {
-                    ((tm9) w50.g(2, arrayList6)).b.setScaleY(0.1f);
-                    ((tm9) arrayList6.get(arrayList6.size() - 2)).b.setScaleX(0.1f);
-                    ((tm9) arrayList6.get(arrayList6.size() - 2)).b.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).setInterpolator(d93Var).start();
+                return;
+            case 11:
+                ((tl3) obj).invalidate();
+                return;
+            case 12:
+                eye eyeVar = ((eye[]) obj)[0];
+                if (eyeVar != null) {
+                    eyeVar.b();
+                    return;
                 }
-            } else {
-                frameLayout2 = frameLayout;
-            }
-            frameLayout = frameLayout2;
+                return;
+            case 13:
+                md1 md1Var = (md1) obj;
+                if (md1Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) md1Var.getParent()).removeView(md1Var);
+                    return;
+                }
+                return;
+            case 14:
+                ((ly9) obj).a.C(false);
+                return;
+            case 15:
+                ny9 ny9Var = (ny9) ((f98) obj).b;
+                if (!ny9Var.w && ny9Var.Y != null) {
+                    tg4.b("[LivePlayer] stream asks to rejoin");
+                    ny9Var.a0 = true;
+                    ny9Var.n();
+                    return;
+                }
+                return;
+            case 16:
+                ty9 ty9Var = (ty9) ((q19) obj).b;
+                if (!ty9Var.w && ty9Var.R != null) {
+                    tg4.b("[LivePlayer] stream asks to rejoin");
+                    ty9Var.K();
+                    return;
+                }
+                return;
+            case 17:
+                ug6 ug6Var = ((sy9) obj).a.b0;
+                if (ug6Var != null) {
+                    ug6Var.run();
+                    return;
+                }
+                return;
+            case 18:
+                oz9 oz9Var = ((lz9) obj).h;
+                xm8 xm8Var = oz9Var.a;
+                if (xm8Var != null) {
+                    xm8Var.e();
+                }
+                nz9 nz9Var = oz9Var.f;
+                if (nz9Var != null) {
+                    nz9Var.a();
+                    return;
+                }
+                return;
+            case 19:
+                SaveToGallerySettingsActivity saveToGallerySettingsActivity = (SaveToGallerySettingsActivity) obj;
+                saveToGallerySettingsActivity.w.clear();
+                saveToGallerySettingsActivity.getUserConfig().z(saveToGallerySettingsActivity.a, saveToGallerySettingsActivity.w);
+                saveToGallerySettingsActivity.m0();
+                return;
+            case 20:
+                ScreenCapturerAndroid.a((ScreenCapturerAndroid) obj);
+                return;
+            case 21:
+                lk5 lk5Var = (lk5) obj;
+                lk5Var.dismiss();
+                e21.u(lk5Var.getContext(), ki6.M0(2131746182, null));
+                return;
+            case 22:
+                ((h4a) obj).invalidateSelf();
+                return;
+            case 23:
+                ((r4a) obj).f.setVisibility(8);
+                return;
+            case 24:
+                ((hm3) obj).r();
+                return;
+            case 25:
+                y5a y5aVar = (y5a) obj;
+                ArrayList arrayList = y5aVar.f;
+                if (!arrayList.isEmpty()) {
+                    y5aVar.getMessagesController().e4(arrayList, null, null, false, 0);
+                    arrayList.clear();
+                    return;
+                }
+                return;
+            case 26:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ((e98) obj).c;
+                Runnable runnable = secretMediaViewer.q0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.q0 = null;
+                    return;
+                }
+                return;
+            case 27:
+                n6a n6aVar = (n6a) ((p77) obj).b;
+                n6aVar.U = true;
+                n6aVar.R.invalidate();
+                n6aVar.c.invalidate();
+                return;
+            case 28:
+                ((q6a) obj).k();
+                return;
+            default:
+                od2 od2Var2 = ((d7a) obj).n;
+                if (od2Var2 != null) {
+                    od2Var2.invalidate();
+                    return;
+                }
+                return;
         }
-        FrameLayout frameLayout4 = frameLayout;
-        tm9 tm9Var5 = this.b;
-        if (tm9Var5.d == null) {
-            tm9Var5.d = chat;
-            je0 je0Var2 = tm9Var5.e;
-            je0Var2.p(chat);
-            tm9Var5.a.g(chat, je0Var2);
-        }
-        arrayList2.removeAll(arrayList4);
-        arrayList2.addAll(arrayList8);
-        FrameLayout frameLayout5 = this.c;
-        frameLayout5.animate().cancel();
-        if (!arrayList2.isEmpty() && arrayList2.size() != 1) {
-            frameLayout5.animate().setInterpolator(d93Var).translationX(an.M(11.5f) * (arrayList2.size() - 1)).setDuration(200L).start();
-        } else {
-            frameLayout5.animate().setInterpolator(d93Var).translationX(0.0f).setDuration(200L).start();
-        }
-        tm9Var5.animate().cancel();
-        frameLayout4.animate().cancel();
-        if (arrayList2.isEmpty()) {
-            frameLayout4.animate().setInterpolator(d93Var).translationX(0.0f).setDuration(200L).start();
-            tm9Var5.animate().setInterpolator(d93Var).translationX(0.0f).setDuration(200L).start();
-            return;
-        }
-        frameLayout4.animate().setInterpolator(d93Var).translationX(-an.M(48.0f)).setDuration(200L).start();
-        tm9Var5.animate().setInterpolator(d93Var).translationX(an.M(48.0f)).setDuration(200L).start();
     }
 }

@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class hr6 {
+
+import java.util.Map;
+public interface hr6 extends Map {
+    Object a();
 }

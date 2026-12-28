@@ -1,14 +1,11 @@
 package defpackage;
+public abstract class bpe {
+    public static final iua b = new iua(null, 0, 0);
+    public final bpe a;
 
-import android.text.TextPaint;
-public final class bpe {
-    public int a;
-    public CharSequence b;
-    public int c;
-
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(ns5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
+    public bpe(bpe bpeVar) {
+        this.a = bpeVar;
     }
+
+    public abstract void a(nl0 nl0Var, byte[] bArr);
 }

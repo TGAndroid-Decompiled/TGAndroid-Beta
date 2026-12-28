@@ -1,21 +1,28 @@
 package defpackage;
+public final class si2 extends l26 implements ri2 {
+    public final ui2 e;
 
-import android.graphics.drawable.Drawable;
-public final class si2 {
-    public final b64 a;
-    public Drawable b;
-    public int c;
-    public boolean d;
-
-    public si2(b64 b64Var) {
-        this.a = b64Var;
+    public si2(ui2 ui2Var) {
+        this.e = ui2Var;
     }
 
-    public final String a() {
-        b64 b64Var = this.a;
-        if (b64Var != null && !b64Var.a) {
-            return b64Var.e;
-        }
-        return null;
+    @Override
+    public final boolean a(Throwable th) {
+        return j().m(th);
+    }
+
+    @Override
+    public final h26 getParent() {
+        return j();
+    }
+
+    @Override
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        ((v26) this.e).i(j());
     }
 }

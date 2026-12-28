@@ -1,153 +1,106 @@
 package defpackage;
+public final class nx2 extends pi0 {
+    public final int I;
+    public final long J;
+    public final f51 K;
+    public long L;
+    public volatile boolean M;
+    public boolean N;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class nx2 extends c4 {
-    public final int a;
-    public final int b;
-    public final PendingIntent c;
-    public final String d;
-    public final Integer e;
-    public static final nx2 f = new nx2(0, null, null);
-    public static final Parcelable.Creator<nx2> CREATOR = new zgf((byte) 2);
-
-    public nx2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
-        this.a = i;
-        this.b = i2;
-        this.c = pendingIntent;
-        this.d = str;
-        this.e = num;
-    }
-
-    public static String e(int i) {
-        if (i != 99) {
-            if (i != 1500) {
-                switch (i) {
-                    case -1:
-                        return "UNKNOWN";
-                    case 0:
-                        return "SUCCESS";
-                    case 1:
-                        return "SERVICE_MISSING";
-                    case 2:
-                        return "SERVICE_VERSION_UPDATE_REQUIRED";
-                    case 3:
-                        return "SERVICE_DISABLED";
-                    case 4:
-                        return "SIGN_IN_REQUIRED";
-                    case 5:
-                        return "INVALID_ACCOUNT";
-                    case 6:
-                        return "RESOLUTION_REQUIRED";
-                    case 7:
-                        return "NETWORK_ERROR";
-                    case 8:
-                        return "INTERNAL_ERROR";
-                    case 9:
-                        return "SERVICE_INVALID";
-                    case 10:
-                        return "DEVELOPER_ERROR";
-                    case 11:
-                        return "LICENSE_CHECK_FAILED";
-                    default:
-                        switch (i) {
-                            case 13:
-                                return "CANCELED";
-                            case 14:
-                                return "TIMEOUT";
-                            case 15:
-                                return "INTERRUPTED";
-                            case 16:
-                                return "API_UNAVAILABLE";
-                            case 17:
-                                return "SIGN_IN_FAILED";
-                            case 18:
-                                return "SERVICE_UPDATING";
-                            case 19:
-                                return "SERVICE_MISSING_PERMISSION";
-                            case 20:
-                                return "RESTRICTED_PROFILE";
-                            case 21:
-                                return "API_VERSION_UPDATE_REQUIRED";
-                            case 22:
-                                return "RESOLUTION_ACTIVITY_NOT_FOUND";
-                            case 23:
-                                return "API_DISABLED";
-                            case 24:
-                                return "API_DISABLED_FOR_CONNECTION";
-                            case 25:
-                                return "API_INSTALL_REQUIRED";
-                            default:
-                                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                                sb.append("UNKNOWN_ERROR_CODE(");
-                                sb.append(i);
-                                sb.append(")");
-                                return sb.toString();
-                        }
-                }
-            }
-            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
-        }
-        return "UNFINISHED";
-    }
-
-    public final boolean b() {
-        if (this.b != 0 && this.c != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.b == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof nx2)) {
-            return false;
-        }
-        nx2 nx2Var = (nx2) obj;
-        if (this.b == nx2Var.b && a3h.a(this.c, nx2Var.c) && a3h.a(this.d, nx2Var.d) && a3h.a(this.e, nx2Var.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
-    }
-
-    public final String toString() {
-        us4 us4Var = new us4(this);
-        us4Var.d(e(this.b), "statusCode");
-        us4Var.d(this.c, "resolution");
-        us4Var.d(this.d, "message");
-        us4Var.d(this.e, "clientMethodKey");
-        return us4Var.toString();
+    public nx2(h93 h93Var, n93 n93Var, dt4 dt4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5, int i2, long j6, f51 f51Var) {
+        super(h93Var, n93Var, dt4Var, i, obj, j, j2, j3, j4, j5);
+        this.I = i2;
+        this.J = j6;
+        this.K = f51Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        g6h.k(parcel, 3, this.c, i);
-        g6h.l(parcel, 4, this.d);
-        g6h.i(parcel, 5, this.e);
-        g6h.s(parcel, r);
+    public final void a() {
+        boolean z;
+        boolean z2;
+        d1a[] d1aVarArr;
+        long j;
+        v37 v37Var = this.y;
+        v37Var.getClass();
+        if (this.L == 0) {
+            long j2 = this.J;
+            for (d1a d1aVar : (d1a[]) v37Var.c) {
+                if (d1aVar.I != j2) {
+                    d1aVar.I = j2;
+                    d1aVar.C = true;
+                }
+            }
+            f51 f51Var = this.K;
+            long j3 = this.w;
+            long j4 = -9223372036854775807L;
+            if (j3 == -9223372036854775807L) {
+                j = -9223372036854775807L;
+            } else {
+                j = j3 - this.J;
+            }
+            long j5 = this.x;
+            if (j5 != -9223372036854775807L) {
+                j4 = j5 - this.J;
+            }
+            f51Var.b(v37Var, j, j4);
+        }
+        try {
+            n93 b = this.b.b(this.L);
+            cab cabVar = this.r;
+            sd3 sd3Var = new sd3(cabVar, b.e, cabVar.open(b));
+            while (!this.M) {
+                int b2 = this.K.a.b(sd3Var, f51.s);
+                if (b2 != 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                evh.q(z);
+                if (b2 == 0) {
+                    z2 = true;
+                    continue;
+                } else {
+                    z2 = false;
+                    continue;
+                }
+                if (!z2) {
+                    break;
+                }
+            }
+            dt4 dt4Var = this.d;
+            String str = dt4Var.s;
+            int i = dt4Var.V;
+            int i2 = dt4Var.W;
+            if (sm7.k(str) && ((i > 1 || i2 > 1) && i != -1 && i2 != -1)) {
+                axe L = v37Var.L(4);
+                int i3 = i * i2;
+                long j6 = (this.n - this.h) / i3;
+                for (int i4 = 1; i4 < i3; i4++) {
+                    L.e(0, new z68());
+                    L.a(i4 * j6, 0, 0, 0, null);
+                }
+            }
+            this.L = sd3Var.d - this.b.e;
+            ggh.a(this.r);
+            this.N = !this.M;
+        } catch (Throwable th) {
+            ggh.a(this.r);
+            throw th;
+        }
     }
 
-    public nx2(int i, PendingIntent pendingIntent, String str) {
-        this(1, i, pendingIntent, str, null);
+    @Override
+    public final long b() {
+        return this.s + this.I;
+    }
+
+    @Override
+    public final boolean c() {
+        return this.N;
+    }
+
+    @Override
+    public final void e() {
+        this.M = true;
     }
 }

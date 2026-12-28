@@ -1,43 +1,29 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class qh implements DialogInterface.OnDismissListener {
-    public final byte a = 0;
-    public final boolean[] b;
-    public final Runnable c;
+import java.util.HashMap;
+public final class qh implements Runnable {
+    public final byte a;
+    public final d8f b;
+    public final HashMap c;
 
-    public qh(Runnable runnable, boolean[] zArr) {
-        this.c = runnable;
-        this.b = zArr;
+    public qh(d8f d8fVar, HashMap hashMap, byte b) {
+        this.a = b;
+        this.b = d8fVar;
+        this.c = hashMap;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        boolean[] zArr = this.b;
+        HashMap hashMap = this.c;
+        d8f d8fVar = this.b;
         switch (b) {
             case 0:
-                if (runnable != null && zArr[0]) {
-                    runnable.run();
-                    return;
-                }
+                d8fVar.a(hashMap);
                 return;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
+                d8fVar.a(hashMap);
                 return;
         }
-    }
-
-    public qh(boolean[] zArr, Runnable runnable) {
-        this.b = zArr;
-        this.c = runnable;
     }
 }

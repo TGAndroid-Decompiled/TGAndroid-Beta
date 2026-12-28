@@ -1,69 +1,27 @@
 package defpackage;
-public final class y9a extends q13 implements dv4 {
-    public final dv4 a;
-    public final c23 b;
-    public final int c;
-    public c23 d;
-    public p13 e;
 
-    public y9a(dv4 dv4Var, c23 c23Var) {
-        super(iu2.c, p94.a);
-        this.a = dv4Var;
-        this.b = c23Var;
-        this.c = ((Number) c23Var.fold(0, new ir2((byte) 5))).intValue();
+import android.os.Build;
+public final class y9a implements z55, y55 {
+    public final z9a a;
+
+    public y9a(z9a z9aVar) {
+        this.a = z9aVar;
     }
 
     @Override
-    public final Object c(Object obj, p13 p13Var) {
-        try {
-            Object d = d(p13Var, obj);
-            if (d == l23.a) {
-                return d;
+    public final int k() {
+        return aje.u0(aje.X5, this.a.K0);
+    }
+
+    @Override
+    public final void q(int i) {
+        z9a z9aVar = this.a;
+        iu3 iu3Var = z9aVar.f2;
+        if (Build.VERSION.SDK_INT >= 31 && iu3Var != null) {
+            if (esg.a(i, 4)) {
+                iu3Var.h(z9aVar.Y0.e());
             }
-            return rde.a;
-        } catch (Throwable th) {
-            this.d = new lx3(p13Var.getContext(), th);
-            throw th;
+            iu3Var.e(z9aVar.h2, z9aVar.b.getWidth(), z9aVar.b.getHeight());
         }
-    }
-
-    public final java.lang.Object d(defpackage.p13 r14, java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y9a.d(p13, java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final m23 getCallerFrame() {
-        p13 p13Var = this.e;
-        if (p13Var instanceof m23) {
-            return (m23) p13Var;
-        }
-        return null;
-    }
-
-    @Override
-    public final c23 getContext() {
-        c23 c23Var = this.d;
-        if (c23Var == null) {
-            return p94.a;
-        }
-        return c23Var;
-    }
-
-    @Override
-    public final StackTraceElement getStackTraceElement() {
-        return null;
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        Throwable a = pv9.a(obj);
-        if (a != null) {
-            this.d = new lx3(getContext(), a);
-        }
-        p13 p13Var = this.e;
-        if (p13Var != null) {
-            p13Var.resumeWith(obj);
-        }
-        return l23.a;
     }
 }

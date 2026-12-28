@@ -1,47 +1,84 @@
 package defpackage;
 
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
-public final class qcf {
-    public final String a;
+import android.content.Context;
+import java.util.List;
+public final class qcf implements dbf {
+    public final ebf a;
+    public final Object b = new Object();
+    public final uce c;
+    public final boolean d;
+    public final long e;
+    public int f;
+    public int g;
+    public final rcf h;
 
-    public qcf(String str) {
-        int myUid = Process.myUid();
-        int myPid = Process.myPid();
-        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
+    public qcf(rcf rcfVar, Context context, cbf cbfVar, wn2 wn2Var, k4i k4iVar, List list, uce uceVar, long j, boolean z) {
+        this.h = rcfVar;
+        this.c = uceVar;
+        this.d = z;
+        this.e = j;
+        ebf a = cbfVar.a(context, wn2Var, this, bs3.a, j, z);
+        this.a = a;
+        a.h(list);
+        a.m(k4iVar);
     }
 
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
-            try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = qz6.o(str2, " [", TextUtils.join(", ", objArr), "]");
+    @Override
+    public final void a(long j) {
+        this.h.h = j;
+        try {
+            this.h.f.b();
+        } catch (bb4 e) {
+            this.c.accept(e);
+        }
+    }
+
+    public final void b() {
+        boolean z;
+        int i;
+        synchronized (this.b) {
+            int i2 = this.g;
+            if (i2 > 0 && (i = this.f) < -1) {
+                z = true;
+                this.f = i + 1;
+                this.g = i2 - 1;
+            } else {
+                z = false;
             }
         }
-        return qz6.n(str, " : ", str2);
-    }
-
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+        if (z) {
+            this.a.k(-3L);
         }
     }
 
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
+    @Override
+    public final void d(laf lafVar) {
+        this.c.accept(bb4.e(lafVar));
+    }
+
+    @Override
+    public final void f(int i, int i2) {
+        aob aobVar;
+        try {
+            aobVar = this.h.f.a(i, i2);
+        } catch (bb4 e) {
+            this.c.accept(e);
+            aobVar = null;
+        }
+        this.a.p(aobVar);
+    }
+
+    @Override
+    public final void h(long j, boolean z) {
+        if (!this.d) {
+            synchronized (this.b) {
+                this.g++;
+            }
+            b();
         }
     }
 
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
-        }
+    @Override
+    public final void k(float f) {
     }
 }

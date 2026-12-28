@@ -13,12 +13,12 @@ public final class h5 implements DialogInterface.OnDismissListener {
     public final void onDismiss(DialogInterface dialogInterface) {
         switch (this.a) {
             case 0:
-                i5.a = false;
+                jog.a = false;
                 return;
             case 1:
                 return;
             case 2:
-                w6h.a.edit().putInt("dismissed_count", w6h.a.getInt("dismissed_count", 0) + 1).apply();
+                mxh.a.edit().putInt("dismissed_count", mxh.a.getInt("dismissed_count", 0) + 1).apply();
                 return;
             case 3:
             case 4:
@@ -29,12 +29,12 @@ public final class h5 implements DialogInterface.OnDismissListener {
             case 6:
                 return;
             default:
-                v7f.i = false;
+                fyf.i = false;
                 return;
         }
     }
 
-    public h5(wd wdVar, boolean[] zArr, byte b) {
+    public h5(sd sdVar, boolean[] zArr, byte b) {
         this.a = b;
     }
 

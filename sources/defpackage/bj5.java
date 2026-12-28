@@ -1,26 +1,36 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
-public final class bj5 extends s40 {
-    public final LaunchActivity H;
-    public final pl5 I;
+import android.content.Context;
+public final class bj5 extends mv4 {
+    public final jj5 r;
 
-    public bj5(pl5 pl5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
-        super(launchActivity);
-        this.I = pl5Var;
-        this.H = launchActivity2;
+    public bj5(jj5 jj5Var, Context context, int i) {
+        super(context, i);
+        this.r = jj5Var;
     }
 
     @Override
-    public final TextView a() {
-        TextView textView = new TextView(this.H);
-        kl4.w(textView, ord.Qg, null, 1, 20.0f);
-        textView.setGravity(51);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setOnClickListener(new qk3(this, textView, (byte) 26));
-        return textView;
+    public final void a(pj5 pj5Var) {
+        super.a(pj5Var);
+        this.r.D0();
+    }
+
+    @Override
+    public final void b() {
+        super.b();
+        this.r.D0();
+    }
+
+    @Override
+    public final void c(pj5 pj5Var) {
+        jj5 jj5Var = this.r;
+        if (pj5Var == jj5Var.b0) {
+            jj5Var.b0 = null;
+        }
+        if (pj5Var == jj5Var.c0) {
+            jj5Var.c0 = null;
+        }
+        super.c(pj5Var);
+        jj5Var.D0();
     }
 }

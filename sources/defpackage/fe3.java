@@ -1,36 +1,116 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class fe3 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final int b;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class fe3 extends xlh implements Map {
+    public final Map b;
 
-    public fe3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public fe3(Map map) {
+        this.b = map;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = 2 - i;
-                if (i2 == this.b) {
-                    pxa.v(-1);
-                    return;
-                } else {
-                    pxa.v(i2);
-                    return;
-                }
-            default:
-                int i3 = 2 - i;
-                if (i3 == this.b) {
-                    pxa.v(-1);
-                    return;
-                } else {
-                    pxa.v(i3);
-                    return;
-                }
+    public final void clear() {
+        this.b.clear();
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        if (obj != null && this.b.containsKey(obj)) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        bye byeVar = new bye(entrySet().iterator());
+        if (obj == null) {
+            while (byeVar.hasNext()) {
+                if (byeVar.next() == null) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        while (byeVar.hasNext()) {
+            if (obj.equals(byeVar.next())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final Object d() {
+        return this.b;
+    }
+
+    @Override
+    public final Set entrySet() {
+        return jxh.b(this.b.entrySet(), new c20((byte) 1));
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != null && irh.b(this, obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        return (List) this.b.get(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return jxh.c(entrySet());
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        Map map = this.b;
+        if (map.isEmpty() || (map.size() == 1 && map.containsKey(null))) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Set keySet() {
+        return jxh.b(this.b.keySet(), new c20((byte) 2));
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        this.b.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
+    }
+
+    @Override
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override
+    public final Collection values() {
+        return this.b.values();
     }
 }

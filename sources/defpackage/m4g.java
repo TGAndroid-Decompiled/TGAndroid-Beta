@@ -1,17 +1,8 @@
 package defpackage;
-public final class m4g implements t68 {
-    public static final m4g a = new Object();
+public abstract class m4g extends h5g {
+    public abstract sc4[] f(e4g e4gVar);
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)));
-    }
+    public abstract boolean g(e4g e4gVar);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    public abstract int h(e4g e4gVar);
 }

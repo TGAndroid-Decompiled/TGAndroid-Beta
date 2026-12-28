@@ -1,79 +1,150 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
-public final class l82 implements qhe {
-    public final byte a = 1;
-    public final boolean b;
-    public final boolean c;
-    public final int d;
-    public final a92 e;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class l82 extends lq8 {
+    public final m82 J;
 
-    public l82(r82 r82Var, boolean z, boolean z2, int i) {
-        this.e = r82Var;
-        this.b = z;
-        this.c = z2;
-        this.d = i;
+    public l82(m82 m82Var, Context context, int i, h82 h82Var, wie wieVar) {
+        super(context, i, h82Var, wieVar);
+        this.J = m82Var;
+        ((o82) m82Var.e).O.getChildCount();
     }
 
     @Override
-    public final void a(Object obj) {
-        int i;
-        byte b = this.a;
-        a92 a92Var = this.e;
-        switch (b) {
-            case 0:
-                Long l = (Long) obj;
-                t42 t42Var = ((t82) a92Var).b.d;
-                if (t42Var != null) {
-                    t42Var.P2 = true;
-                }
-                t42Var.g3.J0(7, true, this.b, this.d, 0, 0L, t42Var.w0(), this.c, l.longValue());
-                HashMap hashMap = ChatAttachAlertPhotoLayout.V1;
-                hashMap.clear();
-                ChatAttachAlertPhotoLayout.U1.clear();
-                ChatAttachAlertPhotoLayout.W1.clear();
-                hashMap.clear();
-                PhotoViewer.s0();
-                PhotoViewer.s0().B(PhotoViewer.s0().T, false);
-                PhotoViewer.s0().y2 = true;
-                return;
-            default:
-                Long l2 = (Long) obj;
-                PhotoViewer.s0();
-                PhotoViewer.s0().S = false;
-                PhotoViewer.s0().y2 = false;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((r82) a92Var).c;
-                t42 t42Var2 = chatAttachAlertPhotoLayout.d;
-                t42Var2.x4 = true;
-                t42Var2.P2 = true;
-                chatAttachAlertPhotoLayout.r0(false);
-                n42 n42Var = t42Var2.g3;
-                boolean z = this.b;
-                if (z) {
-                    i = 4;
-                } else {
-                    i = 8;
-                }
-                n42Var.J0(i, true, this.c, this.d, 0, 0L, t42Var2.w0(), z, l2.longValue());
-                ChatAttachAlertPhotoLayout.U1.clear();
-                ChatAttachAlertPhotoLayout.W1.clear();
-                ChatAttachAlertPhotoLayout.V1.clear();
-                chatAttachAlertPhotoLayout.V.f();
-                chatAttachAlertPhotoLayout.P.f();
-                t42Var2.V(true);
-                PhotoViewer.s0();
-                PhotoViewer.s0().B(PhotoViewer.s0().T, false);
-                PhotoViewer.s0().y2 = true;
-                return;
+    public final boolean f() {
+        kg9 W;
+        o82 o82Var = (o82) this.J.e;
+        qje qjeVar = o82Var.O;
+        View I = qjeVar.I(this);
+        if (I == null) {
+            W = null;
+        } else {
+            W = qjeVar.W(I);
+        }
+        if (W != null) {
+            int b = W.b();
+            int i = o82Var.e0;
+            if (i == o82Var.b0 && b == (o82Var.I0 + i) - 1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean g(lq8 lq8Var) {
+        kg9 W;
+        int b;
+        o82 o82Var = (o82) this.J.e;
+        qje qjeVar = o82Var.O;
+        View I = qjeVar.I(lq8Var);
+        if (I == null) {
+            W = null;
+        } else {
+            W = qjeVar.W(I);
+        }
+        if (W != null && (b = W.b()) != -1) {
+            return o82Var.d0[b - o82Var.I0];
+        }
+        return false;
+    }
+
+    @Override
+    public final void h(p00 p00Var, ActionMode actionMode) {
+        o82 o82Var = (o82) this.J.e;
+        if (o82Var.M && p00Var.isFocused() && p00Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(16908321) != null) {
+                yv1.M6(menu, ((yv1) o82Var.d.n1).h, false, true, true, true);
+            }
         }
     }
 
-    public l82(t82 t82Var, boolean z, int i, boolean z2) {
-        this.e = t82Var;
-        this.b = z;
-        this.d = i;
-        this.c = z2;
+    @Override
+    public final void i(lq8 lq8Var, boolean z) {
+        kg9 W;
+        int b;
+        o82 o82Var = (o82) this.J.e;
+        if (z && o82Var.r0 && !o82Var.q0) {
+            Arrays.fill(o82Var.d0, false);
+            for (int i = o82Var.I0; i < o82Var.I0 + o82Var.e0; i++) {
+                kg9 N = o82Var.O.N(i);
+                if (N != null) {
+                    View view = N.a;
+                    if (view instanceof lq8) {
+                        ((lq8) view).r.a(false, true);
+                    }
+                }
+            }
+        }
+        super.i(lq8Var, z);
+        qje qjeVar = o82Var.O;
+        View I = qjeVar.I(lq8Var);
+        if (I == null) {
+            W = null;
+        } else {
+            W = qjeVar.W(I);
+        }
+        if (W != null && (b = W.b()) != -1) {
+            o82Var.d0[b - o82Var.I0] = z;
+        }
+        o82Var.i0();
+    }
+
+    @Override
+    public final void j(boolean z) {
+        h63 h63Var = o82.H1;
+        ((o82) this.J.e).q0(this, z);
+    }
+
+    @Override
+    public final void k(lq8 lq8Var) {
+        h63 h63Var = o82.H1;
+        ((o82) this.J.e).r0(lq8Var);
+    }
+
+    @Override
+    public final void l(p00 p00Var) {
+        ((o82) this.J.e).d.A0(p00Var, true);
+    }
+
+    @Override
+    public final boolean m(ArrayList arrayList) {
+        o82 o82Var = (o82) this.J.e;
+        if (!arrayList.isEmpty()) {
+            o82Var.O.getClass();
+            int U = RecyclerView.U(this) - o82Var.I0;
+            if (U >= 0) {
+                p00 p00Var = this.d;
+                p00Var.getText().replace(p00Var.getSelectionStart(), p00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = U + 1;
+                while (!arrayList.isEmpty() && i < o82Var.b0) {
+                    for (int length = o82Var.c0.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = o82Var.c0;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    o82Var.c0[i] = (CharSequence) arrayList.remove(0);
+                    o82Var.e0++;
+                    i++;
+                }
+                o82Var.C0();
+                o82Var.z0 = (o82Var.I0 + i) - 1;
+                o82Var.O.setItemAnimator(o82Var.P);
+                o82Var.N.f();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean p() {
+        return ((o82) this.J.e).r0;
     }
 }

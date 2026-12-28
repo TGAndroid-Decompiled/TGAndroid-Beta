@@ -1,17 +1,18 @@
 package defpackage;
-public final class wi8 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public wi8(Object obj, Object obj2, byte b) {
+import android.view.View;
+import org.telegram.ui.PhotoViewer;
+public final class wi8 implements View.OnClickListener {
+    public final byte a;
+    public final PhotoViewer b;
+
+    public wi8(PhotoViewer photoViewer, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = photoViewer;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wi8.run():void");
+    public final void onClick(android.view.View r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wi8.onClick(android.view.View):void");
     }
 }

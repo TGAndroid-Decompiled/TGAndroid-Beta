@@ -1,229 +1,170 @@
 package defpackage;
 
-import android.view.ViewGroup;
+import android.content.SharedPreferences;
+import android.os.Debug;
+import android.util.Log;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class u0b implements f13 {
-    public final TLRPC.TL_messageMediaPoll a;
-    public final TLRPC.PollAnswer b;
-    public final wf2 c;
-    public final z0b d;
-
-    public u0b(z0b z0bVar, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, wf2 wf2Var) {
-        this.d = z0bVar;
-        this.a = tL_messageMediaPoll;
-        this.b = pollAnswer;
-        this.c = wf2Var;
-    }
+import java.util.HashMap;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.utils.twidget.WidgetEngineService;
+import org.telegram.utils.twidget.z;
+public final class u0b implements Runnable {
+    public final byte a;
 
     @Override
-    public final vh7 D() {
-        return this.c.getMessageObject();
-    }
-
-    @Override
-    public final boolean E() {
-        return false;
-    }
-
-    @Override
-    public final boolean G() {
-        return false;
-    }
-
-    @Override
-    public final boolean H(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final String J(boolean z) {
-        return null;
-    }
-
-    @Override
-    public final boolean L() {
-        return false;
-    }
-
-    @Override
-    public final y66 N(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final void R() {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        wpa.B(this.d.a).v0(this.c.getMessageObject(), arrayList, null);
-    }
-
-    @Override
-    public final void U(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        z0b z0bVar = this.d;
-        b1b b1bVar = z0bVar.c;
-        if (inputStickerSet != null && b1bVar.s.getContext() != null) {
-            TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-            tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
-            tL_inputStickerSetID.id = inputStickerSet.id;
-            bob bobVar = new bob(b1bVar.s.getContext(), b1bVar.s.k1, tL_inputStickerSetID, null, null, z0bVar.b);
-            bobVar.j0 = true;
-            bobVar.h = true;
-            bobVar.b2 = z;
-            bobVar.show();
+    public final void run() {
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    cof cofVar = new cof();
+                    xqf xqfVar = cofVar.r0;
+                    if (xqfVar != null) {
+                        xqfVar.b(false);
+                    }
+                    if (!cofVar.o0) {
+                        cofVar.Q0 = true;
+                    } else {
+                        cofVar.Q0 = false;
+                        cofVar.n0 = 1;
+                        ms1 ms1Var = cofVar.A0;
+                        if (ms1Var != null) {
+                            ms1Var.setPosition(1);
+                        }
+                    }
+                    T.presentFragment(cofVar);
+                    return;
+                }
+                return;
+            case 1:
+                oy0.APP_ERROR.a();
+                return;
+            case 2:
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    T2.presentFragment(new s7b());
+                    return;
+                }
+                return;
+            case 3:
+                yv7.f(b6f.w0).m(222, new Object[0]);
+                return;
+            case 4:
+                gj7.g1().edit().putInt("storydualhint", gj7.g1().getInt("storydualhint", 0) + 1).apply();
+                return;
+            case 5:
+                lob.x = null;
+                return;
+            case 6:
+                SharedPreferences.Editor edit = gj7.g1().edit();
+                jie.f = Boolean.TRUE;
+                edit.putBoolean("nothanos", true).apply();
+                return;
+            case 7:
+                SharedPreferences.Editor edit2 = gj7.g1().edit();
+                jie.f = Boolean.TRUE;
+                edit2.putBoolean("nothanos", true).apply();
+                return;
+            case 8:
+                aje.N = false;
+                aje.B(false);
+                return;
+            case 9:
+                xxe.X = null;
+                HashMap hashMap = xxe.W;
+                ArrayList arrayList = new ArrayList(hashMap.values());
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    xxe.B((xa7) obj);
+                }
+                hashMap.clear();
+                return;
+            case 10:
+                if (VoIPService.getSharedState() != null) {
+                    VoIPService.getSharedState().acceptIncomingCall();
+                    return;
+                }
+                return;
+            case 11:
+                eif.b();
+                return;
+            case 12:
+                fif.c();
+                return;
+            case 13:
+                VoIPPreNotificationService.e();
+                return;
+            case 14:
+                VoIPService.lambda$startConferenceGroupCall$38();
+                return;
+            case 15:
+                VoIPService.lambda$startOutgoingCall$6();
+                return;
+            case 16:
+                VoIPService.lambda$startGroupCall$27();
+                return;
+            case 17:
+                VoIPService.lambda$onDestroy$94();
+                return;
+            case 18:
+                VoIPService.lambda$configureDeviceForCall$107();
+                return;
+            case 19:
+                VoIPService.lambda$acceptIncomingCall$97();
+                return;
+            case 20:
+                PhotoViewer.s0().A(false, false);
+                return;
+            case 21:
+                return;
+            case 22:
+                break;
+            case 23:
+                fyf.i();
+                return;
+            default:
+                if (z.a()) {
+                    fyf.f.clear();
+                    for (cyf cyfVar : fyf.a.values()) {
+                        lyf lyfVar = cyfVar.v;
+                        if (lyfVar != null && lyfVar.e != null) {
+                            lyfVar.n();
+                        }
+                    }
+                    return;
+                }
+                return;
+        }
+        while (true) {
+            try {
+                synchronized (bgg.a) {
+                    while (bgg.b == 0) {
+                        bgg.a.wait();
+                    }
+                }
+                long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
+                if (nativeHeapAllocatedSize > 419430400) {
+                    Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
+                    WidgetEngineService.exitNow(1);
+                }
+                Thread.sleep(500L);
+            } catch (InterruptedException unused) {
+                return;
+            }
         }
     }
 
-    @Override
-    public final boolean V(TLRPC.Document document) {
-        return false;
+    public u0b(byte b) {
+        this.a = b;
     }
 
-    @Override
-    public final Boolean X(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override
-    public final boolean Z() {
-        return true;
-    }
-
-    @Override
-    public final long a() {
-        return this.d.c.s.c1;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.TL_messageMediaPoll e() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean f(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PollAnswer h() {
-        return this.b;
-    }
-
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final boolean n(int i) {
-        return false;
-    }
-
-    @Override
-    public final boolean s() {
-        return false;
-    }
-
-    @Override
-    public final void v() {
-        wpa.B(this.d.a).v0(this.c.getMessageObject(), null, null);
-    }
-
-    @Override
-    public final boolean z() {
-        return true;
-    }
-
-    @Override
-    public final void T() {
-    }
-
-    @Override
-    public final void w() {
-    }
-
-    @Override
-    public final void B(String str) {
-    }
-
-    @Override
-    public final void F(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void I(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void K(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void O(ppa ppaVar) {
-    }
-
-    @Override
-    public final void W(String str) {
-    }
-
-    @Override
-    public final void p(String str) {
-    }
-
-    @Override
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void u(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void x(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void P(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void y(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override
-    public final void q(CharSequence charSequence, String str, pw1 pw1Var) {
-    }
-
-    @Override
-    public final void A(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void o(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    private final void a() {
     }
 }

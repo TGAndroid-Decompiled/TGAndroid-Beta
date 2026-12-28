@@ -1,41 +1,51 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class oj1 implements Runnable {
+import android.view.View;
+public final class oj1 implements View.OnClickListener {
     public final byte a;
-    public final rj1 b;
+    public final uj1 b;
 
-    public oj1(rj1 rj1Var, byte b) {
+    public oj1(uj1 uj1Var, byte b) {
         this.a = b;
-        this.b = rj1Var;
+        this.b = uj1Var;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        rj1 rj1Var = this.b;
+        boolean z = true;
+        uj1 uj1Var = this.b;
         switch (b) {
             case 0:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                rj1Var.a(countDownLatch, null);
-                rj1Var.b(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                an.h3(new oj1(rj1Var, (byte) 3));
+                uj1Var.n0(view);
                 return;
             case 1:
-                rj1Var.K = false;
-                rj1Var.d(true);
+                ou5 ou5Var = uj1Var.w;
+                if (uj1Var.y == null) {
+                    z = false;
+                }
+                ou5Var.n(z, new lj1(uj1Var, (byte) 0), new n1(uj1Var, (byte) 11), 0);
+                uj1Var.N.I(0);
+                uj1Var.N.L(43);
+                uj1Var.h.d();
                 return;
             case 2:
-                rj1Var.K = false;
-                rj1Var.d(true);
-                return;
+                if (!uj1Var.n0) {
+                    uj1Var.s0();
+                    return;
+                } else if (uj1Var.e0) {
+                    uj1Var.e0 = false;
+                    uj1Var.u0();
+                    return;
+                } else {
+                    return;
+                }
             default:
-                rj1Var.K = false;
-                rj1Var.d(true);
+                if (!uj1Var.e0) {
+                    uj1Var.e0 = true;
+                    uj1Var.u0();
+                    return;
+                }
                 return;
         }
     }

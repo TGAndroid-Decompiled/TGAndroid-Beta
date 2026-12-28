@@ -1,11 +1,11 @@
 package defpackage;
-public abstract class dqf {
-    public static final ig4 a;
-    public static final ig4[] b;
-
-    static {
-        ig4 ig4Var = new ig4("moduleinstall", 7L);
-        a = ig4Var;
-        b = new ig4[]{ig4Var};
-    }
+public final class dqf {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
 }

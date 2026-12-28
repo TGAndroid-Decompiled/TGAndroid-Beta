@@ -1,122 +1,132 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.os.AsyncTask;
-import java.io.BufferedInputStream;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.HashMap;
-import java.util.Map;
-public final class qu5 extends AsyncTask {
-    public final byte a = 1;
-    public final HashMap b = new HashMap();
-    public Exception c;
-    public final qhe d;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class qu5 extends FrameLayout {
+    public final pu5 a;
+    public final cg0 b;
+    public AnimatorSet c;
+    public boolean d;
+    public boolean e;
+    public final boolean f;
 
-    public qu5(qhe qheVar) {
-        this.d = qheVar;
+    public qu5(Activity activity) {
+        super(activity);
+        pu5 pu5Var = new pu5(nm.M(104.0f), nm.M(111.0f), nm.M(12.0f), 8);
+        this.a = pu5Var;
+        pu5Var.b(3.0d);
+        if (!pu5Var.e) {
+            invalidate();
+        }
+        pu5Var.e = true;
+        cg0 cg0Var = new cg0(activity);
+        this.b = cg0Var;
+        addView(cg0Var, nqh.e(135, 135, 17));
+        setWillNotDraw(false);
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.c = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
+        this.c.setInterpolator(h63.g);
+        this.c.setDuration(3000L);
+        boolean e = crh.e(512);
+        this.f = e;
+        if (e) {
+            this.c.start();
+        }
+        setClipChildren(false);
     }
 
-    @Override
-    public final Object doInBackground(Object[] objArr) {
-        BufferedReader bufferedReader;
-        byte b = this.a;
-        HashMap hashMap = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
-                    for (Map.Entry entry : hashMap.entrySet()) {
-                        if (entry.getKey() != null && entry.getValue() != null) {
-                            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
-                        }
-                    }
-                    httpURLConnection.setRequestMethod("GET");
-                    httpURLConnection.setDoInput(true);
-                    int responseCode = httpURLConnection.getResponseCode();
-                    if (responseCode >= 200 && responseCode < 300) {
-                        if (httpURLConnection.getContentType() != null && httpURLConnection.getContentType().contains("svg")) {
-                            return k0c.f(new BufferedInputStream(httpURLConnection.getInputStream()), 64, 64);
-                        }
-                        return BitmapFactory.decodeStream(new BufferedInputStream(httpURLConnection.getInputStream()));
-                    }
-                    httpURLConnection.disconnect();
-                    return null;
-                } catch (Exception e) {
-                    this.c = e;
-                    return null;
+    public final void a() {
+        if (this.d) {
+            return;
+        }
+        AnimatorSet animatorSet = this.c;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.d = true;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.c = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
+        this.c.setInterpolator(h63.g);
+        this.c.setDuration(400L);
+        this.c.start();
+    }
+
+    public final void b(boolean z, boolean z2) {
+        ValueAnimator ofFloat;
+        if (this.e != z) {
+            this.e = z;
+            pu5 pu5Var = this.a;
+            if (z) {
+                pu5Var.b(3.0d);
+            }
+            if (pu5Var.h != z) {
+                pu5Var.h = z;
+                ValueAnimator valueAnimator = pu5Var.j;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllUpdateListeners();
+                    pu5Var.j.cancel();
                 }
-            default:
-                try {
-                    HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
-                    for (Map.Entry entry2 : hashMap.entrySet()) {
-                        if (entry2.getKey() != null && entry2.getValue() != null) {
-                            httpURLConnection2.setRequestProperty((String) entry2.getKey(), (String) entry2.getValue());
-                        }
-                    }
-                    httpURLConnection2.setRequestMethod("GET");
-                    httpURLConnection2.setDoInput(true);
-                    int responseCode2 = httpURLConnection2.getResponseCode();
-                    if (responseCode2 >= 200 && responseCode2 < 300) {
-                        bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection2.getInputStream()));
-                    } else {
-                        bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection2.getErrorStream()));
-                    }
-                    StringBuilder sb = new StringBuilder();
-                    while (true) {
-                        String readLine = bufferedReader.readLine();
-                        if (readLine != null) {
-                            sb.append(readLine);
-                        } else {
-                            bufferedReader.close();
-                            return sb.toString();
-                        }
-                    }
-                } catch (Exception e2) {
-                    this.c = e2;
-                    return null;
+                if (z) {
+                    ofFloat = ValueAnimator.ofFloat(pu5Var.i, 0.0f);
+                    pu5Var.j = ofFloat;
+                    pu5Var.k = (int) (2000.0f / nm.t);
+                } else {
+                    pu5Var.k = 0;
+                    ofFloat = ValueAnimator.ofFloat(pu5Var.i, 1.0f);
+                    pu5Var.j = ofFloat;
                 }
-                break;
+                ofFloat.addUpdateListener(new nd4(pu5Var, (byte) 24));
+                ValueAnimator valueAnimator2 = pu5Var.j;
+                if (z2) {
+                    valueAnimator2.setDuration(150L);
+                } else {
+                    valueAnimator2.setDuration(1000L);
+                }
+                pu5Var.j.start();
+                invalidate();
+            }
         }
     }
 
     @Override
-    public final void onPostExecute(Object obj) {
-        byte b = this.a;
-        qhe qheVar = this.d;
-        switch (b) {
-            case 0:
-                Bitmap bitmap = (Bitmap) obj;
-                xze xzeVar = (xze) qheVar;
-                if (xzeVar != null) {
-                    if (this.c == null) {
-                        xzeVar.a(bitmap);
-                        return;
-                    } else {
-                        xzeVar.a(null);
-                        return;
-                    }
-                }
-                return;
-            default:
-                String str = (String) obj;
-                if (qheVar != null) {
-                    if (this.c == null) {
-                        qheVar.a(str);
-                        return;
-                    } else {
-                        qheVar.a(null);
-                        return;
-                    }
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (this.f) {
+            pu5 pu5Var = this.a;
+            pu5Var.c();
+            pu5Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
+        }
+        super.onDraw(canvas);
+    }
+
+    public void setAmplitude(double d) {
+        if (this.e) {
+            return;
+        }
+        int i = (d > 1.5d ? 1 : (d == 1.5d ? 0 : -1));
+        pu5 pu5Var = this.a;
+        if (i > 0) {
+            pu5Var.b(d);
+        } else {
+            pu5Var.b(0.0d);
         }
     }
 
-    public qu5(xze xzeVar) {
-        this.d = xzeVar;
+    public void setRoundRadius(int i) {
+        this.b.setRoundRadius(i);
+    }
+
+    public void setShowWaves(boolean z) {
+        pu5 pu5Var = this.a;
+        if (pu5Var.e != z) {
+            invalidate();
+        }
+        pu5Var.e = z;
     }
 }

@@ -1,138 +1,125 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.ArrayList;
-public final class jk4 {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.os.Looper;
+import android.view.Surface;
+import java.nio.Buffer;
+import java.nio.FloatBuffer;
+public final class jk4 implements Runnable {
+    public final byte a;
+    public final lk4 b;
 
-    public jk4(View view) {
-        this.h = new Paint(1);
-        this.d = new go(350L, view, d93.h);
-        this.f = new dj9(view);
-        this.g = new p71(view);
-        hp hpVar = new hp(false, false, false);
-        this.e = hpVar;
-        hpVar.w(an.M(11.0f));
-        hpVar.r(true, true);
-        hpVar.setCallback(view);
-        hpVar.N = (int) (an.q.x * 0.3f);
-        this.b = false;
-        hpVar.t(qo6.M0(2131746003, null), false, true);
-        String M0 = qo6.M0(2131746002, null);
-        TextPaint textPaint = hpVar.a;
-        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(qo6.M0(2131746003, null))));
+    public jk4(lk4 lk4Var, byte b) {
+        this.a = b;
+        this.b = lk4Var;
     }
 
-    public final void a(rj4 rj4Var) {
-        ArrayList arrayList = (ArrayList) this.d;
-        int i = 0;
-        int i2 = 0;
-        while (i2 < arrayList.size()) {
-            if (arrayList.get(i2) == rj4Var) {
-                arrayList.remove(i2);
-                i2--;
-            }
-            i2++;
-        }
-        while (true) {
-            if (i < arrayList.size()) {
-                if (rj4Var.X0 > ((rj4) arrayList.get(i)).X0) {
-                    break;
+    @Override
+    public final void run() {
+        ok4 ok4Var;
+        byte b = this.a;
+        lk4 lk4Var = this.b;
+        switch (b) {
+            case 0:
+                lk4Var.finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    return;
                 }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
+                return;
+            case 1:
+                if (lk4Var.f) {
+                    lk4Var.a();
+                    if (lk4Var.y) {
+                        lk4Var.x.updateTexImage();
+                        lk4Var.x.getTransformMatrix(lk4Var.H);
+                        lk4Var.d();
+                        lk4Var.y = false;
+                        pk4 pk4Var = lk4Var.N;
+                        pk4Var.P0 = lk4Var.H;
+                        pk4Var.W0 = false;
+                        lk4Var.J = true;
+                    }
+                    if (lk4Var.d0) {
+                        if (lk4Var.h && ((ok4Var = lk4Var.N.f1) == null || ok4Var.X0())) {
+                            GLES20.glViewport(0, 0, lk4Var.n, lk4Var.r);
+                            GLES20.glBindFramebuffer(36160, 0);
+                            GLES20.glUseProgram(lk4Var.S);
+                            GLES20.glActiveTexture(33984);
+                            GLES20.glBindTexture(36197, lk4Var.I[0]);
+                            GLES20.glUniform1i(lk4Var.W, 0);
+                            GLES20.glEnableVertexAttribArray(lk4Var.V);
+                            int i = lk4Var.V;
+                            FloatBuffer floatBuffer = lk4Var.c0;
+                            if (floatBuffer == null) {
+                                floatBuffer = lk4Var.N.a1;
+                            }
+                            GLES20.glVertexAttribPointer(i, 2, 5126, false, 8, (Buffer) floatBuffer);
+                            GLES20.glEnableVertexAttribArray(lk4Var.T);
+                            GLES20.glVertexAttribPointer(lk4Var.T, 2, 5126, false, 8, (Buffer) lk4Var.N.b1);
+                            GLES20.glUniformMatrix4fv(lk4Var.U, 1, false, lk4Var.H, 0);
+                            GLES20.glDrawArrays(5, 0, 4);
+                            lk4Var.b.eglSwapBuffers(lk4Var.c, lk4Var.e);
+                            yn0 yn0Var = lk4Var.M;
+                            if (yn0Var != null) {
+                                yn0Var.a(lk4Var.I[0], lk4Var.a0, lk4Var.b0, lk4Var.H);
+                                return;
+                            }
+                            return;
+                        }
+                        if (lk4Var.f0 == null || lk4Var.J) {
+                            GLES20.glViewport(0, 0, lk4Var.Y, lk4Var.Z);
+                            lk4Var.N.f();
+                            lk4Var.N.d();
+                            if (lk4Var.f0 == null) {
+                                lk4Var.N.e();
+                            }
+                            lk4Var.N.c();
+                            lk4Var.X = lk4Var.N.b();
+                            lk4Var.g0 = true;
+                        }
+                        if (lk4Var.g0) {
+                            GLES20.glViewport(0, 0, lk4Var.n, lk4Var.r);
+                            GLES20.glBindFramebuffer(36160, 0);
+                            int g = lk4Var.N.g(!lk4Var.X ? 1 : 0);
+                            GLES20.glUseProgram(lk4Var.O);
+                            GLES20.glActiveTexture(33984);
+                            GLES20.glBindTexture(3553, g);
+                            GLES20.glUniform1i(lk4Var.R, 0);
+                            GLES20.glEnableVertexAttribArray(lk4Var.Q);
+                            int i2 = lk4Var.Q;
+                            FloatBuffer floatBuffer2 = lk4Var.c0;
+                            if (floatBuffer2 == null) {
+                                floatBuffer2 = lk4Var.N.a1;
+                            }
+                            GLES20.glVertexAttribPointer(i2, 2, 5126, false, 8, (Buffer) floatBuffer2);
+                            GLES20.glEnableVertexAttribArray(lk4Var.P);
+                            GLES20.glVertexAttribPointer(lk4Var.P, 2, 5126, false, 8, (Buffer) lk4Var.N.Z0);
+                            GLES20.glDrawArrays(5, 0, 4);
+                            lk4Var.b.eglSwapBuffers(lk4Var.c, lk4Var.e);
+                            yn0 yn0Var2 = lk4Var.M;
+                            if (yn0Var2 != null) {
+                                yn0Var2.a(g, lk4Var.Y, lk4Var.Z, null);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                uce uceVar = lk4Var.f0;
+                SurfaceTexture surfaceTexture = lk4Var.x;
+                z9f z9fVar = (z9f) uceVar.b;
+                if (z9fVar.a != null) {
+                    z9fVar.a.x0(new Surface(surfaceTexture));
+                    return;
+                }
+                return;
         }
-        if (i >= 0) {
-            arrayList.add(i, rj4Var);
-        } else {
-            arrayList.add(rj4Var);
-        }
-    }
-
-    public final void b(boolean z) {
-        jv3 jv3Var = (jv3) this.f;
-        ik4 ik4Var = (ik4) this.h;
-        if (z) {
-            jv3Var.a(ik4Var);
-            ik4Var.run();
-        } else if (this.c) {
-        } else {
-            this.c = true;
-            jv3Var.a(ik4Var);
-            jv3Var.c(ik4Var, 20L);
-        }
-    }
-
-    public final void c(Canvas canvas, RectF rectF, float f, float f2, int i, boolean z, boolean z2) {
-        int i2;
-        Paint paint = (Paint) this.h;
-        dj9 dj9Var = (dj9) this.f;
-        hp hpVar = (hp) this.e;
-        if (z != this.b) {
-            this.b = z;
-            if (z) {
-                i2 = 2131746002;
-            } else {
-                i2 = 2131746003;
-            }
-            hpVar.t(qo6.M0(i2, null), true, true);
-        }
-        float c = hpVar.c();
-        float M = an.M(17.66f);
-        rectF.set(f - ((int) (c + an.M(23.66f))), f2 - M, f, f2);
-        float a = ((p71) this.g).a(0.02f) * ((go) this.d).e(z2);
-        if (a > 0.0f) {
-            paint.setColor(gr2.p(i, 30));
-            canvas.save();
-            canvas.scale(a, a, f, f2);
-            float f3 = M / 2.0f;
-            canvas.drawRoundRect(rectF, f3, f3, paint);
-            hpVar.setBounds((int) (rectF.left + an.M(6.0f)), (int) rectF.top, (int) (rectF.right - an.M(17.66f)), (int) rectF.bottom);
-            hpVar.u(i);
-            hpVar.draw(canvas);
-            float M2 = an.M(14.0f);
-            float f4 = M2 / 2.0f;
-            dj9Var.setBounds((int) ((rectF.right - an.M(3.33f)) - M2), (int) ((rectF.centerY() - f4) + an.M(0.33f)), (int) (rectF.right - an.M(3.33f)), (int) (rectF.centerY() + f4 + an.M(0.33f)));
-            Paint paint2 = dj9Var.b;
-            paint2.setColor(i);
-            paint2.setAlpha(dj9Var.d);
-            boolean z3 = !z;
-            if (dj9Var.e != z3) {
-                dj9Var.e = z3;
-                dj9Var.a.invalidate();
-            }
-            dj9Var.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    public final void d(boolean z) {
-        this.c = z;
-        ((p71) this.g).c(z);
-    }
-
-    public jk4(int i, int i2, jv3 jv3Var) {
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.c = false;
-        this.g = new ik4(this, (byte) 0);
-        this.h = new ik4(this, (byte) 1);
-        this.a = i;
-        this.b = i2;
-        this.f = jv3Var;
     }
 }

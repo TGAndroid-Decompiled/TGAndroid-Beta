@@ -1,82 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class ra extends FrameLayout {
-    public final i5b a;
-    public final ImageView b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+public final class ra extends ReplacementSpan {
+    public final TextPaint a;
+    public final RectF b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public int f;
+    public final wie h;
 
-    public ra(Context context, krd krdVar) {
-        super(context);
-        int i;
-        i5b i5bVar = new i5b(context);
-        this.a = i5bVar;
-        i5bVar.setTextSize(16);
-        if (qo6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+    public ra(wie wieVar) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new RectF();
+        this.h = wieVar;
+        textPaint.setTextSize(nm.M(15.0f));
+        textPaint.setColor(aje.u0(aje.w6, wieVar));
+    }
+
+    public final void a() {
+        Layout.Alignment alignment;
+        if (this.c == null) {
+            String M0 = ki6.M0(2131745972, null);
+            int i = nm.q.x;
+            if (ki6.a0) {
+                alignment = Layout.Alignment.ALIGN_OPPOSITE;
+            } else {
+                alignment = Layout.Alignment.ALIGN_NORMAL;
+            }
+            StaticLayout staticLayout = new StaticLayout(M0, this.a, i, alignment, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineWidth(0);
+            this.e = this.c.getHeight();
         }
-        i5bVar.setGravity(i);
-        int i2 = ord.F6;
-        qsd.W(i5bVar, i2, krdVar);
-        i5bVar.setTag(Integer.valueOf(i2));
-        addView(i5bVar);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView);
-        i5bVar.l(qo6.M0(2131753558, null), false);
-        Drawable drawable = getResources().getDrawable(2131232590);
-        Drawable drawable2 = getResources().getDrawable(2131232591);
-        int i3 = ord.H6;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        qsd.x(this, drawable, i3, krdVar, mode);
-        qsd.x(this, drawable2, ord.e7, krdVar, mode);
-        imageView.setImageDrawable(new kr2(drawable, drawable2));
-        qsd.h(ord.b5, krdVar, this);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        int measuredWidth;
-        int i5 = i3 - i;
-        i5b i5bVar = this.a;
-        int textHeight = ((i4 - i2) - i5bVar.getTextHeight()) / 2;
-        boolean z2 = qo6.a0;
-        float f = 23.0f;
-        ImageView imageView = this.b;
-        if (z2) {
-            int measuredWidth2 = getMeasuredWidth() - i5bVar.getMeasuredWidth();
-            if (imageView.getVisibility() == 0) {
-                f = 68.0f;
-            }
-            M = measuredWidth2 - an.M(f);
-        } else {
-            if (imageView.getVisibility() == 0) {
-                f = 68.0f;
-            }
-            M = an.M(f);
-        }
-        i5bVar.layout(M, textHeight, i5bVar.getMeasuredWidth() + M, i5bVar.getMeasuredHeight() + textHeight);
-        if (!qo6.a0) {
-            measuredWidth = an.M(24.0f);
-        } else {
-            measuredWidth = (i5 - imageView.getMeasuredWidth()) - an.M(24.0f);
-        }
-        imageView.layout(measuredWidth, 0, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight());
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        a();
+        this.a.setColor(aje.u0(aje.w6, this.h));
+        Rect clipBounds = canvas.getClipBounds();
+        RectF rectF = this.b;
+        rectF.set(clipBounds);
+        canvas.saveLayerAlpha(rectF, this.f, 31);
+        canvas.translate(f + nm.M(4.0f), (((i5 - i3) / 2.0f) + i3) - (this.e / 2.0f));
+        this.c.draw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a.measure(g19.g(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(an.M(20.0f), 1073741824));
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), 1073741824));
-        setMeasuredDimension(size, an.M(50.0f));
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        a();
+        return (int) (nm.M(8.0f) + this.d);
     }
 }

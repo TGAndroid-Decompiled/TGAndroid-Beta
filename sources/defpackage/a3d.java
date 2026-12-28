@@ -3,34 +3,30 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class a3d extends TLMethod {
-    public String referer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (235081943 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.urls = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (okc) TLObject.TLdeserialize("help.recentMeUrls", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class a3d extends TLObject {
+    public ArrayList<tub> chats;
+    public ArrayList<wrb> links;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "help.getRecentMeUrls";
+        return "account.businessChatLinks";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.links = Vector.deserialize(inputSerializedData, new vsc((byte) 12), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1036054804);
-        outputSerializedData.writeString(this.referer);
+        outputSerializedData.writeInt32(-331111727);
+        Vector.serialize(outputSerializedData, this.links);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

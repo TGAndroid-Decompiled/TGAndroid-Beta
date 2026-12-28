@@ -1,34 +1,59 @@
 package defpackage;
-public final class i3e implements Runnable {
-    public final byte a;
-    public final j3e b;
 
-    public i3e(j3e j3eVar, byte b) {
-        this.a = b;
-        this.b = j3eVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class i3e extends TLMethod {
+    public int flags;
+    public boolean for_both;
+    public int id;
+    public p5c peer;
+    public boolean revert;
+    public t1d settings;
+    public i9c wallpaper;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        j3e j3eVar = this.b;
-        switch (b) {
-            case 0:
-                j3eVar.F = null;
-                if (j3eVar.G != -1) {
-                    j3eVar.H.getNotificationCenter().j(j3eVar.G);
-                    j3eVar.G = -1;
-                    return;
-                }
-                return;
-            default:
-                j3eVar.F = null;
-                if (j3eVar.G != -1) {
-                    j3eVar.H.getNotificationCenter().j(j3eVar.G);
-                    j3eVar.G = -1;
-                    return;
-                }
-                return;
+    public final String getName() {
+        return "messages.setChatWallPaper";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1879389471);
+        int flag = TLObject.setFlag(this.flags, 8, this.for_both);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 16, this.revert);
+        this.flags = flag2;
+        boolean z2 = false;
+        if (this.wallpaper != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag3 = TLObject.setFlag(flag2, 1, z);
+        this.flags = flag3;
+        if (this.settings != null) {
+            z2 = true;
+        }
+        int flag4 = TLObject.setFlag(flag3, 4, z2);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.wallpaper.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.settings.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.id);
         }
     }
 }

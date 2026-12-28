@@ -1,24 +1,33 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-public final class cs4 {
-    public static final cs4 a = new Object();
-    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
+import android.animation.ValueAnimator;
+public final class cs4 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final es4 b;
 
-    public static as4 a(wsa wsaVar) {
-        Map map = b;
-        map.getClass();
-        Object obj = map.get(wsaVar);
-        if (obj != null) {
-            return (as4) obj;
-        }
-        ar4.f(wsaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
-        return null;
+    public cs4(es4 es4Var, byte b) {
+        this.a = b;
+        this.b = es4Var;
     }
 
-    public final java.lang.Object b(defpackage.p13 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cs4.b(p13):java.lang.Object");
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        es4 es4Var = this.b;
+        switch (b) {
+            case 0:
+                es4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                es4Var.invalidate();
+                return;
+            case 1:
+                es4Var.getClass();
+                es4Var.w = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                es4Var.invalidate();
+                return;
+            default:
+                es4Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                es4Var.invalidate();
+                return;
+        }
     }
 }

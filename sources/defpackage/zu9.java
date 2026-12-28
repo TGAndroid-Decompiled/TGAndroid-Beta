@@ -1,36 +1,36 @@
 package defpackage;
-public final class zu9 extends b4 {
-    public final boolean m(xk6 xk6Var) {
-        v3 v3Var;
-        Object obj = this.a;
-        if (obj == null) {
-            if (xk6Var.isDone()) {
-                if (b4.f.b(this, null, b4.h(xk6Var))) {
-                    b4.e(this);
-                    return true;
-                }
-                return false;
-            }
-            y3 y3Var = new y3(this, xk6Var);
-            if (b4.f.b(this, null, y3Var)) {
-                try {
-                    xk6Var.b(y3Var, ev3.a);
-                    return true;
-                } catch (Throwable th) {
-                    try {
-                        v3Var = new v3(th);
-                    } catch (Throwable unused) {
-                        v3Var = v3.b;
-                    }
-                    b4.f.b(this, y3Var, v3Var);
-                    return true;
-                }
-            }
-            obj = this.a;
-        }
-        if (obj instanceof u3) {
-            xk6Var.cancel(((u3) obj).a);
-        }
-        return false;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zu9 extends c4 {
+    public static final Parcelable.Creator<zu9> CREATOR = new f7g((byte) 17);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final int e;
+
+    public zu9(int i, int i2, int i3, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = i2;
+        this.e = i3;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        wwh.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        wwh.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        wwh.s(parcel, r);
     }
 }

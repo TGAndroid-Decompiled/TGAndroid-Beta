@@ -1,80 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.tl.TL_stars;
-public final class wab implements qhe {
-    public final byte a;
-    public final geb b;
-    public final aa8[] c;
-    public final TL_stars.TL_starGiftUnique d;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
+public final class wab extends ImageReceiver {
+    public final byte Q1 = 0;
+    public final Object R1;
+    public final Object S1;
 
-    public wab(geb gebVar, aa8[] aa8VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = gebVar;
-        this.c = aa8VarArr;
-        this.d = tL_starGiftUnique;
+    public wab(xab xabVar, wie wieVar) {
+        super(null);
+        this.S1 = xabVar;
+        this.R1 = wieVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        Boolean bool;
-        byte b = this.a;
-        aa8[] aa8VarArr = this.c;
-        geb gebVar = this.b;
-        Long l = (Long) obj;
+    public final boolean f0(Drawable drawable, String str, int i, boolean z, int i2) {
+        byte b = this.Q1;
+        Object obj = this.S1;
+        Object obj2 = this.R1;
         switch (b) {
             case 0:
-                aa8VarArr[0].dismiss();
-                Context context = gebVar.getContext();
-                int i = gebVar.a;
-                long longValue = l.longValue();
-                krd krdVar = gebVar.K0;
-                z71 z71Var = gebVar.e2;
-                Objects.requireNonNull(z71Var);
-                gi7 gi7Var = new gi7(z71Var, (byte) 8);
-                x51 j = gebVar.j();
-                mab mabVar = new mab(gebVar, (byte) 11);
-                HashMap hashMap = u98.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.slug = tL_starGiftUnique.slug;
-                    tLMethod.amount = longValue;
-                    String j2 = u98.j(tL_starGiftUnique);
-                    if (tL_starGiftUnique.onchain_sale) {
-                        bool = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
+                wie wieVar = (wie) obj2;
+                xab xabVar = (xab) obj;
+                ImageView imageView = xabVar.N;
+                if ((drawable instanceof BitmapDrawable) && xabVar.O == 0) {
+                    int K0 = nm.K0(((BitmapDrawable) drawable).getBitmap());
+                    xabVar.O = K0;
+                    if (K0 != -1 && K0 != 0) {
+                        imageView.setBackground(aje.Z(nm.M(12.0f), xabVar.O));
                     } else {
-                        bool = null;
+                        int i3 = aje.k5;
+                        xabVar.O = aje.u0(i3, wieVar);
+                        cke.B(imageView, aje.Z(nm.M(12.0f), xabVar.O), cke.M(i3), wieVar);
                     }
-                    u98.s(context, i, tLMethod, bool, krdVar, gi7Var, j, new i98(longValue, tL_starGiftUnique, context, i, krdVar, j2, mabVar), null);
-                    return;
+                    invalidate();
                 }
-                return;
+                return super.f0(drawable, str, i, z, i2);
             default:
-                aa8VarArr[0].dismiss();
-                Context context2 = gebVar.getContext();
-                int i2 = gebVar.a;
-                long longValue2 = l.longValue();
-                krd krdVar2 = gebVar.K0;
-                z71 z71Var2 = gebVar.e2;
-                Objects.requireNonNull(z71Var2);
-                gi7 gi7Var2 = new gi7(z71Var2, (byte) 8);
-                x51 j3 = gebVar.j();
-                mab mabVar2 = new mab(gebVar, (byte) 9);
-                HashMap hashMap2 = u98.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
-                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
-                    ?? tLMethod2 = new TLMethod();
-                    tLMethod2.slug = tL_starGiftUnique2.slug;
-                    tLMethod2.amount = longValue2;
-                    u98.s(context2, i2, tLMethod2, Boolean.TRUE, krdVar2, gi7Var2, j3, new i98(tL_starGiftUnique2, longValue2, context2, i2, krdVar2, u98.j(tL_starGiftUnique2), mabVar2), null);
-                    return;
+                boolean f0 = super.f0(drawable, str, i, z, i2);
+                Runnable runnable = ((Runnable[]) obj2)[0];
+                if (runnable != null) {
+                    nm.r(runnable);
+                    ((oeb) ((ex0) obj).d).run();
                 }
-                return;
+                nm.h3(new zya(this, (byte) 24));
+                return f0;
         }
+    }
+
+    public wab(Runnable[] runnableArr, ex0 ex0Var) {
+        super(null);
+        this.R1 = runnableArr;
+        this.S1 = ex0Var;
     }
 }

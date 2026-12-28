@@ -1,123 +1,127 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class ed9 extends FrameLayout {
-    public final gd9 a;
+import java.util.ArrayList;
+public final class ed9 {
+    public static ed9 B;
+    public static ed9 C;
+    public static int D;
+    public static long E;
+    public boolean A;
+    public final int a;
+    public final cd9 b;
+    public final cd9 c;
+    public final cd9 d;
+    public final FrameLayout e;
+    public final ed9 f;
+    public float g;
+    public float h;
+    public final bd9 i;
+    public WindowManager k;
+    public boolean l;
+    public float m;
+    public final int n;
+    public final long o;
+    public final id9 p;
+    public float q;
+    public float r;
+    public boolean s;
+    public final tc9 t;
+    public boolean u;
+    public final View v;
+    public boolean w;
+    public long y;
+    public boolean z;
+    public final int[] j = new int[2];
+    public final ArrayList x = new ArrayList();
 
-    public ed9(gd9 gd9Var, Context context) {
-        super(context);
-        this.a = gd9Var;
+    public ed9(android.content.Context r34, org.telegram.ui.ActionBar.e r35, defpackage.vc9 r36, android.view.View r37, android.view.View r38, float r39, float r40, defpackage.id9 r41, int r42, int r43, boolean r44) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed9.<init>(android.content.Context, org.telegram.ui.ActionBar.e, vc9, android.view.View, android.view.View, float, float, id9, int, int, boolean):void");
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        gd9 gd9Var = this.a;
-        t63 t63Var = gd9Var.P;
-        RectF rectF = gd9Var.Q;
-        RectF rectF2 = gd9Var.R;
-        cye cyeVar = gd9Var.r;
-        if (view == cyeVar && gd9Var.N > 0.0f) {
-            rectF2.set(0.0f, 0.0f, cyeVar.getWidth(), cyeVar.getHeight());
-            cyeVar.getMatrix().mapRect(rectF2);
-            rectF2.offset(cyeVar.getLeft(), cyeVar.getTop());
-            rectF2.inset(-an.M(4.0f), -an.M(4.0f));
-            float M = an.M(28.0f);
-            if (rectF2.top < gd9Var.N + M && rectF2.intersect(0.0f, 0.0f, getWidth(), getHeight())) {
-                int saveLayer = canvas.saveLayer(rectF2, null);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                rectF.set(rectF2.left, rectF2.top, rectF2.right, Math.min(rectF2.bottom, gd9Var.N));
-                if (rectF.height() > 0.0f) {
-                    canvas.drawRect(rectF, t63Var.s(1.0f, 1));
+    public static String a() {
+        return e() + "_" + e() + "_nolimit_pcache";
+    }
+
+    public static void b(boolean z) {
+        ed9 ed9Var;
+        for (int i = 0; i < 2; i++) {
+            if (i == 0) {
+                ed9Var = B;
+            } else {
+                ed9Var = C;
+            }
+            if (ed9Var != null) {
+                if (z) {
+                    ed9Var.c();
+                } else {
+                    ed9Var.l = true;
                 }
-                float f = rectF2.left;
-                float f2 = gd9Var.N;
-                rectF.set(f, f2, rectF2.right, M + f2);
-                t63Var.l(canvas, rectF, 1, 1.0f);
-                canvas.restoreToCount(saveLayer);
-                return drawChild;
             }
         }
-        return super.drawChild(canvas, view, j);
+        C = null;
+        B = null;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        gd9 gd9Var = this.a;
-        TextView textView = gd9Var.x;
-        k79 k79Var = gd9Var.w;
-        cye cyeVar = gd9Var.r;
-        getLocationOnScreen(gd9Var.Z);
-        int i7 = gd9Var.L.a;
-        int width = getWidth();
-        t26 t26Var = gd9Var.L;
-        int h = g19.h(width - t26Var.a, t26Var.c, 2, i7);
-        int height = (getHeight() - gd9Var.L.d) - an.M(16.0f);
-        if (gd9Var.c()) {
-            i5 = k79Var.getMeasuredHeight();
-        } else {
-            i5 = 0;
-        }
-        int i8 = height - i5;
-        k79Var.layout(h - (k79Var.getMeasuredWidth() / 2), i8, ((k79Var.getMeasuredWidth() + 1) / 2) + h, k79Var.getMeasuredHeight() + i8);
-        int M = an.M(36.0f) + Math.max(gd9Var.L.b, an.m);
-        textView.layout(h - (textView.getMeasuredWidth() / 2), M, ((textView.getMeasuredWidth() + 1) / 2) + h, textView.getMeasuredHeight() + M);
-        gd9Var.d();
-        int M2 = an.M(24.0f) + Math.max(gd9Var.L.b, an.m);
-        if (textView.getVisibility() == 0) {
-            i6 = textView.getMeasuredHeight() + an.M(12.0f);
-        } else {
-            i6 = 0;
-        }
-        int i9 = i6 + M2;
-        int max = Math.max(i9, Math.min(Math.max(i9, (i8 - an.M(24.0f)) - cyeVar.getMeasuredHeight()), (getHeight() - cyeVar.getMeasuredHeight()) / 2));
-        int measuredWidth = h - (cyeVar.getMeasuredWidth() / 2);
-        cyeVar.layout(measuredWidth, max, cyeVar.getMeasuredWidth() + measuredWidth, cyeVar.getMeasuredHeight() + max);
-        gd9Var.s.layout(0, 0, getWidth(), getHeight());
-        gd9Var.n.layout(0, 0, getWidth(), getHeight());
-        rn0.d(gd9Var.I, this);
-        gd9Var.e();
+    public static void d(org.telegram.ui.ActionBar.e r14, defpackage.vc9 r15, defpackage.hh0 r16, android.view.View r17, float r18, float r19, defpackage.id9 r20, int r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed9.d(org.telegram.ui.ActionBar.e, vc9, hh0, android.view.View, float, float, id9, int, int):void");
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        gd9 gd9Var = this.a;
-        cye cyeVar = gd9Var.r;
-        t26 t26Var = gd9Var.L;
-        int max = Math.max(1, (size - t26Var.a) - t26Var.c);
-        gd9Var.w.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - an.M(24.0f)), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(an.M(60.0f), 1073741824));
-        TextView textView = gd9Var.x;
-        float f = 48.0f;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - an.M(48.0f)), Integer.MIN_VALUE), 0);
-        int min = Math.min(an.M(420.0f), Math.max(1, max - an.M(24.0f)));
-        int max2 = (size2 - Math.max(gd9Var.L.b, an.m)) - gd9Var.L.d;
-        if (gd9Var.c()) {
-            f = 120.0f;
+    public static int e() {
+        return (int) ((nm.M(40.0f) * 2.0f) / nm.p);
+    }
+
+    public static void f() {
+        ed9 ed9Var = B;
+        if (ed9Var != null) {
+            ed9Var.s = true;
+            ed9Var.y = System.currentTimeMillis();
+            if (B.a == 0 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                B.v.performHapticFeedback(3);
+                return;
+            }
+            return;
         }
-        int M = max2 - an.M(f);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + an.M(12.0f);
-        } else {
-            i3 = 0;
+        g();
+        ed9 ed9Var2 = C;
+        if (ed9Var2 != null) {
+            View view = ed9Var2.v;
+            if (view instanceof od2) {
+                ((od2) view).R.b(ed9Var2.p);
+            } else if (view instanceof om1) {
+                ((om1) view).d0.b(ed9Var2.p);
+            }
         }
-        int max3 = Math.max(1, M - i3);
-        cyeVar.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), 0);
-        if (cyeVar.getMeasuredHeight() > max3) {
-            int paddingRight = cyeVar.getPaddingRight() + cyeVar.getPaddingLeft();
-            int paddingBottom = cyeVar.getPaddingBottom() + cyeVar.getPaddingTop();
-            cyeVar.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round((Math.max(0, max3 - paddingBottom) * (min - paddingRight)) / Math.max(1, cyeVar.getMeasuredHeight() - paddingBottom)) + paddingRight), 1073741824), 0);
+    }
+
+    public static void g() {
+        ed9 ed9Var = C;
+        if (ed9Var != null && !ed9Var.s) {
+            ed9Var.s = true;
+            ed9Var.y = System.currentTimeMillis();
+            if (C.a == 1 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                View view = C.v;
+                if (view != null) {
+                    view.performHapticFeedback(3);
+                }
+            }
         }
-        gd9Var.s.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-        gd9Var.n.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+    }
+
+    public final void c() {
+        try {
+            boolean z = this.w;
+            bd9 bd9Var = this.i;
+            if (z) {
+                this.k.removeView(bd9Var);
+            } else {
+                nm.F2(bd9Var);
+            }
+        } catch (Exception unused) {
+        }
     }
 }

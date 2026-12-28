@@ -1,24 +1,36 @@
 package defpackage;
-
-import java.util.HashMap;
-public final class h21 {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final HashMap f;
-
-    public h21(int i, byte[] bArr, int i2, long j, int i3, HashMap hashMap) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
-        this.f = hashMap;
+public final class h21 extends n21 {
+    @Override
+    public final float a() {
+        return 1.0f;
     }
 
-    public h21(long j, byte[] bArr, int i, int i2) {
-        this(i, bArr, i2, j, 0, null);
+    @Override
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624147;
+    }
+
+    @Override
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMaskBlurer";
+        }
+        return "blitWithMaskBlurer";
     }
 }

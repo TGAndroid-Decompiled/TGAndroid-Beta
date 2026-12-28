@@ -1,7 +1,11 @@
 package defpackage;
-public final class gkb extends lh3 {
-    @Override
-    public final long K(long j, long j2, long j3) {
-        return j;
+
+import android.content.Context;
+public final class gkb extends gp5 {
+    public final qkb V0;
+
+    public gkb(qkb qkbVar, int i, Context context, qkb qkbVar2, x73 x73Var) {
+        super(i, context, qkbVar2, x73Var);
+        this.V0 = qkbVar;
     }
 }

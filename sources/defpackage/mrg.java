@@ -1,38 +1,35 @@
 package defpackage;
+public final class mrg extends g4h {
+    private static final mrg zzb;
+    private int zzd;
+    private qsg zze;
+    private qsg zzf;
+    private int zzg;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-public abstract class mrg implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+    static {
+        ?? g4hVar = new g4h();
+        zzb = g4hVar;
+        g4h.k(mrg.class, g4hVar);
     }
 
-    public static mrg d(byte... bArr) {
-        bArr.getClass();
-        bsg bsgVar = new bsg(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return igh.a(bsgVar);
-        } finally {
-            try {
-                bsgVar.close();
-            } catch (IOException unused) {
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new i2h(zzb);
+                }
+                return new g4h();
             }
+            return new wch(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", btg.b});
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final mrg b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (mrg) cls.cast(this);
-        }
-        throw new Exception(qz6.o("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+        return (byte) 1;
     }
 }

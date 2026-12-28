@@ -2,129 +2,179 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.view.KeyEvent;
-import android.view.View;
+import android.animation.AnimatorSet;
 import android.view.ViewGroup;
-import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 public final class x5 extends AnimatorListenerAdapter {
-    public final byte a = 0;
-    public final boolean b;
+    public final byte a;
+    public boolean b;
     public final boolean c;
     public final Object d;
-    public final KeyEvent.Callback e;
 
-    public x5(a aVar, ArrayList arrayList, boolean z, boolean z2) {
-        this.e = aVar;
-        this.d = arrayList;
-        this.b = z;
-        this.c = z2;
+    public x5(tcb tcbVar, int i, boolean z) {
+        this.a = (byte) 5;
+        this.d = tcbVar;
+        this.b = i;
+        this.c = z;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        p02 p02Var;
-        wf2 wf2Var;
-        ViewGroup viewGroup;
-        mj7 mj7Var;
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        KeyEvent.Callback callback = this.e;
         Object obj = this.d;
         switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                a aVar = (a) callback;
-                i5b[] i5bVarArr = aVar.n;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    View view = (View) arrayList.get(i);
-                    if (z2) {
-                        view.setVisibility(4);
-                        view.setAlpha(0.0f);
-                    } else {
-                        view.setAlpha(1.0f);
-                    }
-                }
-                if (z2 && !z) {
-                    i5b i5bVar = i5bVarArr[0];
-                    if (i5bVar != null) {
-                        i5bVar.setVisibility(8);
-                    }
-                    i5b i5bVar2 = i5bVarArr[1];
-                    if (i5bVar2 != null) {
-                        i5bVar2.setVisibility(8);
-                    }
-                }
-                vg0 vg0Var = aVar.f;
-                if (vg0Var != null && !z2) {
-                    vg0Var.setVisibility(8);
+            case 1:
+                this.b = true;
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj;
+                actionBarLayout.n1 = false;
+                actionBarLayout.s.setAlpha(1.0f);
+                actionBarLayout.O(true);
+                actionBarLayout.r1 = null;
+                return;
+            case 2:
+            default:
+                super.onAnimationCancel(animator);
+                return;
+            case 3:
+                v22 v22Var = (v22) obj;
+                if (animator.equals(v22Var.Y1)) {
+                    v22Var.Y1 = null;
                     return;
                 }
                 return;
-            default:
-                Runnable runnable = (Runnable) obj;
-                vj7 vj7Var = (vj7) callback;
-                rj7 rj7Var = vj7Var.N;
-                if (z2) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
+            case 4:
+                AnimatorSet[] animatorSetArr = ((po6) obj).O;
+                int i = !this.b ? 1 : 0;
+                AnimatorSet animatorSet = animatorSetArr[i];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[i] = null;
+                    return;
                 }
-                vj7Var.H = f;
-                vj7Var.x = false;
-                vj7Var.y = false;
-                vj7Var.K.setAlpha(f);
-                if (z2) {
-                    vj7Var.w = false;
-                    vj7Var.s = false;
-                }
-                p02 p02Var2 = vj7Var.V;
-                if (p02Var2 != null) {
-                    p02Var2.setAlpha(1.0f);
-                }
-                mq4 mq4Var = vj7Var.p0;
-                if (mq4Var != null && !z2) {
-                    mq4Var.G(false);
-                }
-                wf2 wf2Var2 = vj7Var.y0;
-                if (wf2Var2 != null) {
-                    wf2Var2.setVisibility(0);
-                }
-                if (!vj7Var.r) {
-                    vj7Var.o(false, 1.0f);
-                }
-                if (!z2 && (mj7Var = vj7Var.a0) != null) {
-                    mj7Var.setAlpha(0.0f);
-                }
-                if (!z && (viewGroup = vj7Var.c0) != null) {
-                    viewGroup.setAlpha(vj7Var.H);
-                }
-                rj7Var.invalidate();
-                rj7Var.setAlpha(vj7Var.H);
-                vj7Var.I.invalidate();
-                vj7Var.J.invalidate();
-                if (runnable != null) {
-                    if (!z2 && (wf2Var = vj7Var.y0) != null && wf2Var.isAttachedToWindow()) {
-                        vj7Var.y0.post(runnable);
-                        return;
-                    } else if (!z2 && (p02Var = vj7Var.V) != null && p02Var.isAttachedToWindow()) {
-                        vj7Var.V.post(runnable);
-                        return;
-                    } else {
-                        an.h3(runnable);
-                        return;
-                    }
+                return;
+            case 5:
+                AnimatorSet[] animatorSetArr2 = ((tcb) obj).B1;
+                boolean z = this.b;
+                AnimatorSet animatorSet2 = animatorSetArr2[z ? 1 : 0];
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    animatorSetArr2[z ? 1 : 0] = null;
+                    return;
                 }
                 return;
         }
     }
 
-    public x5(vj7 vj7Var, boolean z, boolean z2, Runnable runnable) {
-        this.e = vj7Var;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        j22 j22Var;
+        byte b = this.a;
+        int i = 8;
+        float f = 1.0f;
+        boolean z = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                a aVar = (a) obj;
+                hua[] huaVarArr = aVar.n;
+                hua huaVar = huaVarArr[1];
+                if (huaVar != null && huaVar.getParent() != null) {
+                    ((ViewGroup) huaVarArr[1].getParent()).removeView(huaVarArr[1]);
+                }
+                huaVarArr[1] = null;
+                aVar.B0 = false;
+                if (this.b && z) {
+                    aVar.r.setVisibility(8);
+                }
+                aVar.requestLayout();
+                return;
+            case 1:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj;
+                if (!this.b) {
+                    actionBarLayout.n1 = false;
+                    actionBarLayout.s.setAlpha(1.0f);
+                    actionBarLayout.O(z);
+                    actionBarLayout.r1 = null;
+                    return;
+                }
+                return;
+            case 2:
+                qd0 qd0Var = (qd0) obj;
+                qd0Var.K = null;
+                boolean z2 = this.b;
+                if (!z2) {
+                    f = 0.0f;
+                }
+                qd0Var.x0(false, f);
+                if (z) {
+                    hd0 hd0Var = qd0Var.a;
+                    hd0Var.x = -1.0f;
+                    hd0Var.setExpanded(z2);
+                    return;
+                }
+                return;
+            case 3:
+                boolean z3 = this.b;
+                v22 v22Var = (v22) obj;
+                if (animator.equals(v22Var.Y1)) {
+                    if (!z3) {
+                        if (!v22Var.R0) {
+                            v22Var.P1.setVisibility(4);
+                        }
+                        v22Var.T1.setVisibility(4);
+                    } else if (v22Var.e2 && ((j22Var = v22Var.K1) == null || j22Var.X())) {
+                        v22Var.E2.setVisibility(4);
+                    }
+                    if (z) {
+                        v22Var.w1();
+                        r12 r12Var = v22Var.a2;
+                        if (z3) {
+                            i = 0;
+                        }
+                        r12Var.setVisibility(i);
+                    }
+                    v22Var.Y1 = null;
+                    return;
+                }
+                return;
+            case 4:
+                po6 po6Var = (po6) obj;
+                AnimatorSet[] animatorSetArr = po6Var.O;
+                boolean z4 = this.b;
+                AnimatorSet animatorSet = animatorSetArr[!z4 ? 1 : 0];
+                if (animatorSet != null && animatorSet.equals(animator) && !z && z4 && po6Var.Q.getAlpha() != 1.0f) {
+                    po6Var.Q.setAlpha(1.0f);
+                    po6Var.Q.setScaleX(1.0f);
+                    po6Var.Q.setScaleY(1.0f);
+                    po6Var.Q.setVisibility(0);
+                    return;
+                }
+                return;
+            default:
+                tcb tcbVar = (tcb) obj;
+                AnimatorSet[] animatorSetArr2 = tcbVar.B1;
+                boolean z5 = this.b;
+                AnimatorSet animatorSet2 = animatorSetArr2[z5 ? 1 : 0];
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        tcbVar.C1[z5 ? 1 : 0].setVisibility(4);
+                    }
+                    animatorSetArr2[z5 ? 1 : 0] = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    public x5(ActionBarLayout actionBarLayout, boolean z) {
+        this.a = (byte) 1;
+        this.d = actionBarLayout;
+        this.c = z;
+    }
+
+    public x5(Object obj, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
         this.b = z;
         this.c = z2;
-        this.d = runnable;
     }
 }

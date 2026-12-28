@@ -1,15 +1,16 @@
 package defpackage;
 public final class ytf {
-    public static final ytf a;
-    public static final ytf[] b;
+    public final int a;
+    public final long b;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new ytf[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+    public ytf(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    public static ytf[] values() {
-        return (ytf[]) b.clone();
+    public static ytf a(sd3 sd3Var, z68 z68Var) {
+        sd3Var.i(z68Var.a, 0, 8, false);
+        z68Var.N(0);
+        return new ytf(z68Var.m(), z68Var.r());
     }
 }

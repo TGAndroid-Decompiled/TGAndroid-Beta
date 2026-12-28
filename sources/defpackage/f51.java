@@ -1,130 +1,126 @@
 package defpackage;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
-public final class f51 extends GestureDetector.SimpleOnGestureListener {
-    public final u41 a;
-    public final g41 b;
+import android.util.SparseArray;
+public final class f51 implements yb4 {
+    public static final o31 s = new Object();
+    public final wb4 a;
+    public final int b;
+    public final dt4 c;
+    public final SparseArray d = new SparseArray();
+    public boolean e;
+    public v37 f;
+    public long h;
+    public f7a n;
+    public dt4[] r;
 
-    public f51(g41 g41Var, u41 u41Var) {
-        this.b = g41Var;
-        this.a = u41Var;
+    public f51(wb4 wb4Var, int i, dt4 dt4Var) {
+        this.a = wb4Var;
+        this.b = i;
+        this.c = dt4Var;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        g41 g41Var = this.b;
-        if (g41Var.s) {
-            return false;
-        }
-        kt4 kt4Var = u41.IN_OUT_OFFSET_Y;
-        u41 u41Var = this.a;
-        g41Var.w = u41Var.c(true);
-        g41Var.x = u41Var.c(false);
-        return true;
-    }
-
-    @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+    public final axe X0(int i, int i2) {
         boolean z;
-        if (Math.abs(f) <= 2000.0f) {
-            return false;
-        }
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        g41 g41Var = this.b;
-        if ((i < 0 && g41Var.w) || (f > 0.0f && g41Var.x)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        float signum = Math.signum(f);
-        u41 u41Var = this.a;
-        z8b z8bVar = new z8b(u41Var, z8b.o, signum * u41Var.getWidth() * 2.0f);
-        if (!z) {
-            z8bVar.a(new fz3(this) {
-                public final f51 b;
-
-                {
-                    this.b = this;
+        dt4 dt4Var;
+        SparseArray sparseArray = this.d;
+        d51 d51Var = (d51) sparseArray.get(i);
+        if (d51Var == null) {
+            if (this.r == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            evh.q(z);
+            if (i2 == this.b) {
+                dt4Var = this.c;
+            } else {
+                dt4Var = null;
+            }
+            d51Var = new d51(i, i2, dt4Var);
+            v37 v37Var = this.f;
+            long j = this.h;
+            if (v37Var == null) {
+                d51Var.e = d51Var.c;
+            } else {
+                d51Var.f = j;
+                axe L = v37Var.L(i2);
+                d51Var.e = L;
+                dt4 dt4Var2 = d51Var.d;
+                if (dt4Var2 != null) {
+                    L.g(dt4Var2);
                 }
-
-                @Override
-                public final void a(z8b z8bVar2, boolean z2, float f3, float f4) {
-                    byte b = r2;
-                    f51 f51Var = this.b;
-                    switch (b) {
-                        case 0:
-                            f51Var.b.H.b();
-                            return;
-                        default:
-                            f51Var.b.H.b();
-                            return;
-                    }
-                }
-            });
-            z8bVar.b(new y30(u41Var, (byte) 2));
+            }
+            sparseArray.put(i, d51Var);
         }
-        z8bVar.m.a(1.0f);
-        z8bVar.m.b(100.0f);
-        z8bVar.a = f;
-        z8bVar.h();
-        if (z) {
-            z8b z8bVar2 = new z8b((Object) u41Var, (kt4) z8b.v, 0.0f);
-            z8bVar2.a(new fz3(this) {
-                public final f51 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void a(z8b z8bVar22, boolean z2, float f3, float f4) {
-                    byte b = r2;
-                    f51 f51Var = this.b;
-                    switch (b) {
-                        case 0:
-                            f51Var.b.H.b();
-                            return;
-                        default:
-                            f51Var.b.H.b();
-                            return;
-                    }
-                }
-            });
-            z8bVar2.b(new Object());
-            z8bVar.m.a(1.0f);
-            z8bVar.m.b(10.0f);
-            z8bVar.a = f;
-            z8bVar2.h();
-        }
-        g41Var.s = true;
-        return true;
+        return d51Var;
     }
 
     @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        g41 g41Var = this.b;
-        float f3 = g41Var.h + f;
-        g41Var.h = f3;
-        float f4 = g41Var.n + f2;
-        g41Var.n = f4;
-        if (Utilities.t(0.0f, 0.0f, f3, f4) > an.e) {
-            g41Var.r = true;
+    public final void Z0(f7a f7aVar) {
+        this.n = f7aVar;
+    }
+
+    public final mj2 a() {
+        f7a f7aVar = this.n;
+        if (f7aVar instanceof mj2) {
+            return (mj2) f7aVar;
         }
-        if (!g41Var.d) {
-            return false;
+        if (f7aVar instanceof os6) {
+            return ((os6) f7aVar).a;
         }
-        float f5 = g41Var.f - f;
-        g41Var.f = f5;
-        u41 u41Var = this.a;
-        u41Var.setTranslationX(f5);
-        float f6 = g41Var.f;
-        int i = (f6 > 0.0f ? 1 : (f6 == 0.0f ? 0 : -1));
-        if (i != 0 && ((f6 >= 0.0f || !g41Var.w) && (i <= 0 || !g41Var.x))) {
-            return true;
+        return null;
+    }
+
+    public final void b(v37 v37Var, long j, long j2) {
+        this.f = v37Var;
+        this.h = j2;
+        boolean z = this.e;
+        wb4 wb4Var = this.a;
+        if (!z) {
+            wb4Var.f(this);
+            if (j != -9223372036854775807L) {
+                wb4Var.d(0L, j);
+            }
+            this.e = true;
+            return;
         }
-        u41Var.setAlpha(1.0f - (Math.abs(f6) / u41Var.getWidth()));
-        return true;
+        if (j == -9223372036854775807L) {
+            j = 0;
+        }
+        wb4Var.d(0L, j);
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.d;
+            if (i < sparseArray.size()) {
+                d51 d51Var = (d51) sparseArray.valueAt(i);
+                if (v37Var == null) {
+                    d51Var.e = d51Var.c;
+                } else {
+                    d51Var.f = j2;
+                    axe L = v37Var.L(d51Var.a);
+                    d51Var.e = L;
+                    dt4 dt4Var = d51Var.d;
+                    if (dt4Var != null) {
+                        L.g(dt4Var);
+                    }
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void n0() {
+        SparseArray sparseArray = this.d;
+        dt4[] dt4VarArr = new dt4[sparseArray.size()];
+        for (int i = 0; i < sparseArray.size(); i++) {
+            dt4 dt4Var = ((d51) sparseArray.valueAt(i)).d;
+            dt4Var.getClass();
+            dt4VarArr[i] = dt4Var;
+        }
+        this.r = dt4VarArr;
     }
 }

@@ -1,18 +1,26 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-public enum vy3 {
-    NANOSECONDS(TimeUnit.NANOSECONDS),
-    MICROSECONDS(TimeUnit.MICROSECONDS),
-    MILLISECONDS(TimeUnit.MILLISECONDS),
-    SECONDS(TimeUnit.SECONDS),
-    MINUTES(TimeUnit.MINUTES),
-    HOURS(TimeUnit.HOURS),
-    DAYS(TimeUnit.DAYS);
-    
-    public final TimeUnit a;
+import org.webrtc.EglThread;
+public final class vy3 implements Runnable {
+    public final byte a;
+    public final EglThread b;
 
-    vy3(TimeUnit timeUnit) {
-        this.a = timeUnit;
+    public vy3(EglThread eglThread, byte b) {
+        this.a = b;
+        this.b = eglThread;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        EglThread eglThread = this.b;
+        switch (b) {
+            case 0:
+                EglThread.c(eglThread);
+                return;
+            default:
+                EglThread.d(eglThread);
+                return;
+        }
     }
 }

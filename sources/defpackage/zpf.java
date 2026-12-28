@@ -1,14 +1,60 @@
 package defpackage;
-public abstract class zpf {
-    public static final ig4 a;
-    public static final ig4[] b;
 
-    static {
-        ig4 ig4Var = new ig4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
-        ig4 ig4Var2 = new ig4("fpnv_get_consent_screen_intent", -1, 1L, true);
-        ig4 ig4Var3 = new ig4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
-        ig4 ig4Var4 = new ig4("fpnv_get_verification_support_info", -1, 1L, true);
-        a = ig4Var4;
-        b = new ig4[]{ig4Var, ig4Var2, ig4Var3, ig4Var4, new ig4("fpnv_test_sessions", -1, 1L, true), new ig4("fpnv_verify_phone_number", -1, 1L, true)};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+public final class zpf extends View {
+    public final hqf a;
+
+    public zpf(hqf hqfVar, Context context) {
+        super(context);
+        this.a = hqfVar;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float pow;
+        float f;
+        Canvas canvas2;
+        float f2;
+        float f3;
+        hqf hqfVar = this.a;
+        if (hqfVar.c1 > 0.0f) {
+            boolean z = hqfVar.b1;
+            float f4 = hqfVar.Y0;
+            if (z) {
+                pow = emb.B(f4, 2.0f, 3.0f, f4 * f4);
+            } else {
+                pow = 1.0f - ((float) Math.pow(1.0f - f4, 4.0d));
+            }
+            boolean z2 = hqfVar.b1;
+            if (!z2 && pow < 1.0f) {
+                f = hqfVar.c1 * 1.2f * pow;
+            } else {
+                f = -1.0f;
+            }
+            float f5 = f;
+            gqf gqfVar = hqfVar.W0;
+            if (gqfVar != null && pow < 1.0f) {
+                if (z2) {
+                    f3 = 1.0f - pow;
+                } else {
+                    f3 = 1.0f;
+                }
+                canvas2 = canvas;
+                hqfVar.t(canvas2, gqfVar, f3, f5, true);
+            } else {
+                canvas2 = canvas;
+            }
+            gqf gqfVar2 = hqfVar.X0;
+            if (gqfVar2 != null) {
+                if (hqfVar.b1) {
+                    f2 = pow;
+                } else {
+                    f2 = 1.0f;
+                }
+                hqfVar.t(canvas2, gqfVar2, f2, f5, false);
+            }
+        }
     }
 }

@@ -1,34 +1,35 @@
 package defpackage;
 
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class t9b implements TextWatcher {
-    public boolean a;
-    public final int b;
-    public final EditTextBoldCursor c;
-    public final wa8 d;
-    public final int[] e;
-    public final TextView f;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class t9b {
+    public qzc a;
+    public String b;
 
-    public t9b(int i, EditTextBoldCursor editTextBoldCursor, wa8 wa8Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = wa8Var;
-        this.e = iArr;
-        this.f = textView;
+    public static qzc a(ArrayList arrayList, long j) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            qzc qzcVar = (qzc) obj;
+            if (qzcVar.id == j) {
+                return qzcVar;
+            }
+        }
+        return null;
     }
 
-    @Override
-    public final void afterTextChanged(android.text.Editable r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t9b.afterTextChanged(android.text.Editable):void");
+    public final void b(e eVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", this.a.id);
+        gj7.w1(b6f.w0).p4(this.a, false, false);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void c(final defpackage.vub r17, final defpackage.z9b r18, final defpackage.ze[] r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t9b.c(vub, z9b, ze[], boolean):void");
     }
 }

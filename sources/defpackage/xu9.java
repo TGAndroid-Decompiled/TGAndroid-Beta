@@ -1,42 +1,27 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class xu9 {
-    private volatile AtomicReferenceArray<Object> array;
+import org.json.JSONObject;
+public abstract class xu9 {
+    public static final yd3 a;
 
-    public xu9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
+    static {
+        r36 r36Var = new r36();
+        q90 q90Var = q90.a;
+        r36Var.a(xu9.class, q90Var);
+        r36Var.a(mc0.class, q90Var);
+        a = new yd3(r36Var, (byte) 21);
     }
 
-    public final int a() {
-        return this.array.length();
-    }
-
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
+    public static mc0 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String string = jSONObject.getString("rolloutId");
+        String string2 = jSONObject.getString("parameterKey");
+        String string3 = jSONObject.getString("parameterValue");
+        String string4 = jSONObject.getString("variantId");
+        long j = jSONObject.getLong("templateVersion");
+        if (string3.length() > 256) {
+            string3 = string3.substring(0, 256);
         }
-        return null;
-    }
-
-    public final void c(int i, h23 h23Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, h23Var);
-            return;
-        }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, h23Var);
-        this.array = atomicReferenceArray2;
+        return new mc0(string, string2, string3, string4, j);
     }
 }

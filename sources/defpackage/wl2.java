@@ -1,15 +1,15 @@
 package defpackage;
 
-import android.net.Uri;
-public final class wl2 {
-    public final String a;
-    public final s67 b;
-    public final Uri c;
-    public final String d;
-    public final int e;
-    public final int f;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
+public final class wl2 implements AutoCloseable {
+    public final PrismaHighlighter a;
 
-    public wl2(defpackage.vl2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wl2.<init>(vl2):void");
+    public wl2(PrismaHighlighter prismaHighlighter) {
+        this.a = prismaHighlighter;
+    }
+
+    @Override
+    public final void close() {
+        this.a.close();
     }
 }

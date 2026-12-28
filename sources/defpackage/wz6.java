@@ -1,140 +1,167 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-public final class wz6 extends s1b {
-    public final xz6 n2;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.support.v4.media.MediaMetadataCompat;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Arrays;
+import java.util.MissingFormatArgumentException;
+import org.json.JSONArray;
+import org.json.JSONException;
+public final class wz6 {
+    public final Bundle a;
 
-    public wz6(xz6 xz6Var, Context context, long j, k1b k1bVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, xz6 xz6Var2, vz6 vz6Var, krd krdVar, go0 go0Var) {
-        super(context, j, k1bVar, 0, null, chatFull, userFull, i, 0, xz6Var2, vz6Var, 0, krdVar, go0Var);
-        this.n2 = xz6Var;
+    public wz6(MediaMetadataCompat mediaMetadataCompat) {
+        Bundle bundle = new Bundle(mediaMetadataCompat.a);
+        this.a = bundle;
+        w37.D(bundle);
     }
 
-    @Override
-    public final boolean I() {
-        xz6 xz6Var = this.n2;
-        if (!xz6Var.l0() && xz6Var.a != 3) {
+    public static boolean f(Bundle bundle) {
+        if (!"1".equals(bundle.getString("gcm.n.e")) && !"1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")))) {
             return false;
         }
         return true;
     }
 
-    @Override
-    public final void P0(SparseArray sparseArray) {
-        boolean z;
-        int size = sparseArray.size();
-        xz6 xz6Var = this.n2;
-        xz6Var.w = sparseArray;
-        z71 z71Var = xz6Var.R;
-        if (z71Var != null) {
-            if (size > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            z71Var.setEnabled(z);
-            xz6Var.R.c(size, true);
-            if (xz6Var.V.getClosestTab() == 8) {
-                xz6Var.R.i(qo6.G(size, "ArchiveStories", new Object[0]), true, true);
+    public static String k(String str) {
+        if (str.startsWith("gcm.n.")) {
+            return str.substring(6);
+        }
+        return str;
+    }
+
+    public final boolean a(String str) {
+        String e = e(str);
+        if (!"1".equals(e) && !Boolean.parseBoolean(e)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Integer b(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return Integer.valueOf(Integer.parseInt(e));
+            } catch (NumberFormatException unused) {
+                Log.w("NotificationParams", "Couldn't parse value of " + k(str) + "(" + e + ") into an int");
+                return null;
             }
         }
+        return null;
     }
 
-    @Override
-    public final void X0(boolean z) {
-        xz6 xz6Var = this.n2;
-        an.C2(xz6Var.getParentActivity(), xz6.i0(xz6Var));
-    }
-
-    @Override
-    public final void Y0() {
-        super.Y0();
-        this.n2.n0();
-    }
-
-    @Override
-    public final void Z0(float f) {
-        int i;
-        xz6 xz6Var = this.n2;
-        if (xz6Var.a != 1) {
-            return;
+    public final JSONArray c(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return new JSONArray(e);
+            } catch (JSONException unused) {
+                Log.w("NotificationParams", "Malformed JSON for key " + k(str) + ": " + e + ", falling back to default");
+                return null;
+            }
         }
-        if (Math.round(f - 8.0f) > 0) {
-            i = 1;
+        return null;
+    }
+
+    public final String d(Resources resources, String str, String str2) {
+        String[] strArr;
+        String e = e(str2);
+        if (!TextUtils.isEmpty(e)) {
+            return e;
+        }
+        String e2 = e(str2.concat("_loc_key"));
+        if (TextUtils.isEmpty(e2)) {
+            return null;
+        }
+        int identifier = resources.getIdentifier(e2, "string", str);
+        if (identifier == 0) {
+            Log.w("NotificationParams", k(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
+            return null;
+        }
+        JSONArray c = c(str2.concat("_loc_args"));
+        if (c == null) {
+            strArr = null;
         } else {
-            i = 0;
-        }
-        nw6 nw6Var = xz6Var.N;
-        if (nw6Var != null && xz6Var.P != i) {
-            xz6Var.P = i;
-            nw6Var.r(xz6Var.O[i], true);
-        }
-        xz6Var.o0(true);
-    }
-
-    @Override
-    public final int getInitialTab() {
-        return this.n2.W;
-    }
-
-    @Override
-    public final String getStoriesHashtag() {
-        return this.n2.h;
-    }
-
-    @Override
-    public final String getStoriesHashtagUsername() {
-        return this.n2.n;
-    }
-
-    @Override
-    public final boolean k0() {
-        xz6 xz6Var = this.n2;
-        if (xz6Var.a == 0 && xz6Var.e == xz6Var.getUserConfig().e() && xz6Var.f == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean l0() {
-        return this.n2.l0();
-    }
-
-    @Override
-    public final boolean n0() {
-        if (this.n2.a == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean q() {
-        return !this.n2.l0();
-    }
-
-    @Override
-    public final void r1(boolean z) {
-        if (this.r1 != z) {
-            super.r1(z);
-            xz6 xz6Var = this.n2;
-            if (xz6Var.l0()) {
-                if (z) {
-                    x1(null);
-                }
-                this.C1 = z;
-            }
-            bp0 bp0Var = xz6Var.S;
-            if (bp0Var != null) {
-                bp0Var.a(z, true);
+            int length = c.length();
+            strArr = new String[length];
+            for (int i = 0; i < length; i++) {
+                strArr[i] = c.optString(i);
             }
         }
+        if (strArr == null) {
+            return resources.getString(identifier);
+        }
+        try {
+            return resources.getString(identifier, strArr);
+        } catch (MissingFormatArgumentException e3) {
+            Log.w("NotificationParams", "Missing format argument for " + k(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
+            return null;
+        }
     }
 
-    @Override
-    public final boolean y0() {
-        return this.n2.l0();
+    public final String e(String str) {
+        String replace;
+        Bundle bundle = this.a;
+        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
+            if (!str.startsWith("gcm.n.")) {
+                replace = str;
+            } else {
+                replace = str.replace("gcm.n.", "gcm.notification.");
+            }
+            if (bundle.containsKey(replace)) {
+                str = replace;
+            }
+        }
+        return bundle.getString(str);
+    }
+
+    public final Bundle g() {
+        Bundle bundle = this.a;
+        Bundle bundle2 = new Bundle(bundle);
+        for (String str : bundle.keySet()) {
+            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
+                bundle2.remove(str);
+            }
+        }
+        return bundle2;
+    }
+
+    public final void h(String str, Bitmap bitmap) {
+        bu buVar = MediaMetadataCompat.d;
+        if (buVar.containsKey(str) && ((Integer) buVar.get(str)).intValue() != 2) {
+            ji6.l(ss6.o("The ", str, " key cannot be used to put a Bitmap"));
+        } else {
+            this.a.putParcelable(str, bitmap);
+        }
+    }
+
+    public final void i(long j) {
+        bu buVar = MediaMetadataCompat.d;
+        if (buVar.containsKey("android.media.metadata.DURATION") && ((Integer) buVar.get("android.media.metadata.DURATION")).intValue() != 0) {
+            ji6.l("The android.media.metadata.DURATION key cannot be used to put a long");
+        } else {
+            this.a.putLong("android.media.metadata.DURATION", j);
+        }
+    }
+
+    public final void j(String str, String str2) {
+        bu buVar = MediaMetadataCompat.d;
+        if (buVar.containsKey(str) && ((Integer) buVar.get(str)).intValue() != 1) {
+            ji6.l(ss6.o("The ", str, " key cannot be used to put a String"));
+        } else {
+            this.a.putCharSequence(str, str2);
+        }
+    }
+
+    public wz6() {
+        this.a = new Bundle();
+    }
+
+    public wz6(Bundle bundle) {
+        this.a = new Bundle(bundle);
     }
 }

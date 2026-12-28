@@ -1,32 +1,32 @@
 package defpackage;
-public final class d37 implements Runnable {
-    public final byte a;
-    public final q57 b;
-    public final boolean c;
-    public final int d;
 
-    public d37(q57 q57Var, boolean z, int i, byte b) {
-        this.a = b;
-        this.b = q57Var;
-        this.c = z;
-        this.d = i;
+import java.util.List;
+public final class d37 {
+    public final dv5 a;
+    public final int b;
+    public final long c;
+
+    public d37(List list, int i, long j) {
+        this.a = dv5.q(list);
+        this.b = i;
+        this.c = j;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        boolean z = this.c;
-        q57 q57Var = this.b;
-        switch (b) {
-            case 0:
-                q57Var.u0[z ? 1 : 0] = i;
-                return;
-            default:
-                q57Var.A0[z ? 1 : 0] = false;
-                q57Var.B0[z ? 1 : 0] = true;
-                q57Var.u0[z ? 1 : 0] = i;
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof d37)) {
+            return false;
+        }
+        d37 d37Var = (d37) obj;
+        if (this.a.equals(d37Var.a) && this.b == d37Var.b && this.c == d37Var.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return frh.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
     }
 }

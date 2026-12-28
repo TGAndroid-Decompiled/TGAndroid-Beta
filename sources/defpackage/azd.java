@@ -1,17 +1,28 @@
 package defpackage;
-public enum azd extends u0e {
-    public azd() {
-        super("CharacterReferenceInData", 1);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class azd extends TLMethod {
+    public int msg_id;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new dhd((byte) 18));
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        int[] c = eydVar.c(null, false);
-        if (c == null) {
-            eydVar.f('&');
-        } else {
-            eydVar.h(new String(c, 0, c.length));
-        }
-        eydVar.c = u0e.a;
+    public final String getName() {
+        return "messages.getMessageReadParticipants";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(834782287);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

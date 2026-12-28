@@ -1,60 +1,40 @@
 package defpackage;
-
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class hoh extends yeh implements ScheduledFuture, xk6, Future {
-    public final nnh b;
-    public final ScheduledFuture c;
-
-    public hoh(nnh nnhVar, ScheduledFuture scheduledFuture) {
-        this.b = nnhVar;
-        this.c = scheduledFuture;
-    }
-
-    @Override
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.b.cancel(z);
-        if (cancel) {
-            this.c.cancel(z);
+public abstract class hoh {
+    public static void a(rfe rfeVar, rfe rfeVar2, int i) {
+        if (rfeVar != null && rfeVar2 != null && rfeVar != rfeVar2) {
+            StringBuilder sb = new StringBuilder(i);
+            sb.append(rfeVar.g);
+            wp6 wp6Var = (wp6) rfeVar2.f;
+            for (wp6 wp6Var2 = (wp6) rfeVar.f; wp6Var2 != wp6Var; wp6Var2 = (wp6) wp6Var2.f) {
+                sb.append(((rfe) wp6Var2).g);
+                wp6Var2.g();
+            }
+            rfeVar.g = sb.toString();
         }
-        return cancel;
     }
 
-    @Override
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof fnh;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public static void b(wp6 wp6Var, wp6 wp6Var2) {
+        rfe rfeVar = null;
+        rfe rfeVar2 = null;
+        int i = 0;
+        while (wp6Var != null) {
+            if (wp6Var instanceof rfe) {
+                rfeVar2 = (rfe) wp6Var;
+                if (rfeVar == null) {
+                    rfeVar = rfeVar2;
+                }
+                i = rfeVar2.g.length() + i;
+            } else {
+                a(rfeVar, rfeVar2, i);
+                rfeVar = null;
+                rfeVar2 = null;
+                i = 0;
+            }
+            if (wp6Var == wp6Var2) {
+                break;
+            }
+            wp6Var = (wp6) wp6Var.f;
+        }
+        a(rfeVar, rfeVar2, i);
     }
 }

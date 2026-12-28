@@ -1,78 +1,65 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class tj1 implements Runnable {
-    public final byte a = 0;
-    public final TLObject b;
-    public final TLRPC.TL_error c;
-    public final qhe d;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class tj1 implements TextWatcher {
+    public final byte a;
+    public final uj1 b;
 
-    public tj1(sgb sgbVar, TLObject tLObject, TLRPC.TL_error tL_error, qhe qheVar) {
-        this.b = tLObject;
-        this.c = tL_error;
-        this.d = qheVar;
+    public tj1(uj1 uj1Var, byte b) {
+        this.a = b;
+        this.b = uj1Var;
     }
 
     @Override
-    public final void run() {
-        String str;
-        byte b = this.a;
-        qhe qheVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.b;
-        switch (b) {
+    public final void afterTextChanged(Editable editable) {
+        sj1 sj1Var;
+        boolean z;
+        switch (this.a) {
             case 0:
-                if (tLObject != null) {
-                    qheVar.a((opc) tLObject);
+                uj1 uj1Var = this.b;
+                pta ptaVar = uj1Var.a;
+                if (ptaVar != null && uj1Var.l0 == 0 && (sj1Var = uj1Var.c) != null) {
+                    if (sj1Var.a.length() > 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    ptaVar.a(z, true);
                     return;
                 }
-                e R = LaunchActivity.R();
-                if (tL_error != null && R != null && "CHANNEL_PRIVATE".equals(tL_error.text)) {
-                    LaunchActivity launchActivity = LaunchActivity.N1;
-                    if (launchActivity == null || !launchActivity.isFinishing()) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, R.getResourceProvider(), R.getContext());
-                        String M0 = qo6.M0(2131689472, null);
-                        df dfVar = alertDialog$Builder.a;
-                        dfVar.V = M0;
-                        HashMap hashMap = new HashMap();
-                        int i = ord.F5;
-                        hashMap.put("info1", Integer.valueOf(ord.v0(null, i, false)));
-                        hashMap.put("info2", Integer.valueOf(ord.v0(null, i, false)));
-                        alertDialog$Builder.l(2131624128, 52, ord.v0(null, i, false), hashMap);
-                        dfVar.a0 = true;
-                        dfVar.V = qo6.M0(2131752258, null);
-                        dfVar.X = qo6.M0(2131752377, null);
-                        w50.v(null, 2131751964, alertDialog$Builder, null);
-                    }
-                } else {
-                    x51.Y().g0(tL_error, false);
-                }
-                qheVar.a(null);
                 return;
             default:
-                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
-                    if (tL_error == null) {
-                        str = "NO_PAYMENT_FORM";
-                    } else {
-                        str = tL_error.text;
-                    }
-                    sgb.c(str);
-                    qheVar.a(null);
-                    return;
-                }
-                qheVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
                 return;
         }
     }
 
-    public tj1(TLObject tLObject, qhe qheVar, TLRPC.TL_error tL_error) {
-        this.b = tLObject;
-        this.d = qheVar;
-        this.c = tL_error;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                uj1 uj1Var = this.b;
+                uj1Var.k0(uj1Var.x.getText().toString());
+                return;
+        }
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,146 +1,79 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class n56 extends no9 {
-    public final s56 c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class n56 extends g74 {
+    public final Paint h;
+    public long n;
+    public float r;
+    public float s;
+    public final rk8 w;
 
-    public n56(s56 s56Var) {
-        this.c = s56Var;
+    public n56(rk8 rk8Var, Context context, yd3 yd3Var) {
+        super(context, yd3Var);
+        this.w = rk8Var;
+        Paint paint = new Paint();
+        this.h = paint;
+        setWillNotDraw(false);
+        paint.setStrokeWidth(nm.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
     }
 
     @Override
-    public final boolean D(pp9 pp9Var) {
-        int b = pp9Var.b();
-        s56 s56Var = this.c;
-        if (b == s56Var.q1) {
-            if (s56Var.k1.admin_id != mfe.h(s56Var.a).n) {
-                return true;
-            }
-            return false;
-        } else if (b < s56Var.v1 || b >= s56Var.w1) {
-            if (b >= s56Var.H1 && b < s56Var.I1) {
-                return true;
-            }
-            return false;
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
+        Canvas canvas2;
+        super.onDraw(canvas);
+        long min = Math.min(16L, System.currentTimeMillis() - this.n);
+        this.n = System.currentTimeMillis();
+        rk8 rk8Var = this.w;
+        n74 n74Var = rk8Var.w0;
+        if (n74Var != null && !n74Var.r && n74Var.n) {
+            i = n74Var.getStickyX();
+            i2 = rk8Var.w0.getStickyY();
         } else {
-            return true;
+            i = 0;
+            i2 = 0;
         }
-    }
-
-    @Override
-    public final int b() {
-        return this.c.L1;
-    }
-
-    @Override
-    public final int d(int i) {
-        s56 s56Var = this.c;
-        if (i != s56Var.p1 && i != s56Var.G1 && i != s56Var.u1 && i != s56Var.n1) {
-            if (i != s56Var.q1) {
-                if (i < s56Var.H1 || i >= s56Var.I1) {
-                    if (i < s56Var.v1 || i >= s56Var.w1) {
-                        if (i != s56Var.r1 && i != s56Var.s1) {
-                            if (i == s56Var.A1) {
-                                return 3;
-                            }
-                            if (i == s56Var.B1) {
-                                return 4;
-                            }
-                            if (i == s56Var.C1) {
-                                return 5;
-                            }
-                            if (i != 0 && i != s56Var.D1 && i != s56Var.E1) {
-                                if (i == s56Var.t1) {
-                                    return 7;
-                                }
-                                if (i == s56Var.F1) {
-                                    return 8;
-                                }
-                                if (i == s56Var.o1) {
-                                    return 9;
-                                }
-                                return 0;
-                            }
-                            return 6;
-                        }
-                        return 2;
-                    }
-                    return 1;
-                }
-                return 1;
+        float f = this.r;
+        if (i != 0) {
+            if (f != 1.0f) {
+                this.r = ss6.B((float) min, 150.0f, f, 1.0f);
+                invalidate();
             }
-            return 1;
+        } else if (f != 0.0f) {
+            this.r = mq1.v((float) min, 150.0f, f, 0.0f);
+            invalidate();
         }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.pp9 r24, int r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n56.t(pp9, int):void");
-    }
-
-    @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        it4 it4Var;
-        j56 j56Var;
-        Context context = viewGroup.getContext();
-        s56 s56Var = this.c;
-        switch (i) {
-            case 1:
-                j56Var = new q56(context);
-                break;
-            case 2:
-                int i2 = ord.U6;
-                View ivaVar = new iva(context, ord.v0(null, i2, false), 0);
-                qsd.h(i2, null, ivaVar);
-                j56Var = ivaVar;
-                break;
-            case 3:
-                j56 j56Var2 = new j56(this, context, s56Var.N1, s56Var, s56Var.a2);
-                j56Var2.setDelegate(new m56(this));
-                j56Var2.setLayoutParams(new bp9(-1, -2));
-                j56Var = j56Var2;
-                break;
-            case 4:
-                j56Var = new r56(s56Var, context);
-                break;
-            case 5:
-                it4 it4Var2 = new it4(context, null);
-                it4Var2.setIsSingleCell(true);
-                it4Var2.setViewType(10);
-                it4Var2.x = false;
-                it4Var2.setPaddingLeft(an.M(10.0f));
-                it4Var = it4Var2;
-                j56Var = it4Var;
-                break;
-            case 6:
-                it4Var = new ga2(context, (byte) 10);
-                j56Var = it4Var;
-                break;
-            case 7:
-                j56Var = new iva(context, (de9) null);
-                break;
-            case 8:
-                ?? frameLayout = new FrameLayout(context);
-                TextView textView = new TextView(context);
-                frameLayout.a = textView;
-                textView.setTextSize(1, 14.0f);
-                qsd.X(textView, ord.s6, null);
-                textView.setGravity(1);
-                frameLayout.addView(textView, tzg.d(-1, -2.0f, 16, 60.0f, 0.0f, 60.0f, 0.0f));
-                j56Var = frameLayout;
-                break;
-            case 9:
-                j56Var = new p56(s56Var, context);
-                break;
-            default:
-                j56Var = new mh5(context, s56Var.K0);
-                break;
+        float f2 = this.s;
+        if (i2 != 0) {
+            if (f2 != 1.0f) {
+                this.s = ss6.B((float) min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        } else if (f2 != 0.0f) {
+            this.s = mq1.v((float) min, 150.0f, f2, 0.0f);
+            invalidate();
         }
-        return qz6.h(j56Var, j56Var, -1, -2);
+        float f3 = this.s;
+        int i3 = (f3 > 0.0f ? 1 : (f3 == 0.0f ? 0 : -1));
+        Paint paint = this.h;
+        if (i3 != 0) {
+            paint.setAlpha((int) (f3 * 255.0f));
+            float measuredHeight = getMeasuredHeight() / 2.0f;
+            canvas2 = canvas;
+            canvas2.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, paint);
+        } else {
+            canvas2 = canvas;
+        }
+        float f4 = this.r;
+        if (f4 != 0.0f) {
+            paint.setAlpha((int) (f4 * 255.0f));
+            float measuredWidth = getMeasuredWidth() / 2.0f;
+            canvas2.drawLine(measuredWidth, 0.0f, measuredWidth, getMeasuredHeight(), paint);
+        }
     }
 }

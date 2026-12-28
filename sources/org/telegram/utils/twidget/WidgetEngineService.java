@@ -22,7 +22,7 @@ import java.util.zip.ZipFile;
 public class WidgetEngineService extends Service {
     public static volatile String b;
     public static String c;
-    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new o50((byte) 10));
+    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new z40((byte) 10));
     public static volatile boolean e;
     public static boolean f;
     public static volatile boolean h;
@@ -31,9 +31,9 @@ public class WidgetEngineService extends Service {
     public static final class Forked extends WidgetEngineService {
     }
 
-    public static byte[] c(xxe xxeVar, String str) {
+    public static byte[] c(fqf fqfVar, String str) {
         if (!str.contains("..") && !str.startsWith("/")) {
-            InputStream b2 = xxeVar.b("WidgetJS/".concat(str));
+            InputStream b2 = fqfVar.b("WidgetJS/".concat(str));
             try {
                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                 byte[] bArr = new byte[16384];
@@ -58,7 +58,7 @@ public class WidgetEngineService extends Service {
                 throw th;
             }
         } else {
-            po6.j("Invalid bundle path");
+            ji6.l("Invalid bundle path");
             return null;
         }
     }
@@ -99,7 +99,7 @@ public class WidgetEngineService extends Service {
         if (WidgetSandboxNative.available()) {
             ZipFile zipFile = new ZipFile(str);
             try {
-                g(new xxe(zipFile, (byte) 6));
+                g(new fqf(zipFile, (byte) 4));
                 zipFile.close();
                 String[] strArr = {"WidgetEngineBackend", "WidgetSandboxBackend", "WidgetSandboxIntl", "WidgetPng", "IWidgetEngine$Stub", "IWidgetEngineCallback$Stub$Proxy"};
                 for (int i = 0; i < 6; i++) {
@@ -119,15 +119,15 @@ public class WidgetEngineService extends Service {
                 throw th;
             }
         }
-        dld.b("libtwidget is missing");
+        vce.b("libtwidget is missing");
     }
 
     public static native void fileGate(IBinder iBinder);
 
-    public static synchronized String g(xxe xxeVar) {
+    public static synchronized String g(fqf fqfVar) {
         String[] strArr;
         int i;
-        xxe xxeVar2 = xxeVar;
+        fqf fqfVar2 = fqfVar;
         synchronized (WidgetEngineService.class) {
             String str = c;
             if (str != null) {
@@ -135,9 +135,9 @@ public class WidgetEngineService extends Service {
             }
             try {
                 try {
-                    InputStream b2 = xxeVar2.b("manifest.txt");
+                    InputStream b2 = fqfVar2.b("manifest.txt");
                     try {
-                        String a = h8f.a(b2);
+                        String a = ryf.a(b2);
                         b2.close();
                         String[] split = a.split("\n");
                         int length = split.length;
@@ -152,7 +152,7 @@ public class WidgetEngineService extends Service {
                                 i = length;
                             } else {
                                 String[] split2 = str2.split(" ", 2);
-                                byte[] c2 = c(xxeVar2, split2[1]);
+                                byte[] c2 = c(fqfVar2, split2[1]);
                                 StringBuilder sb = new StringBuilder();
                                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(c2);
                                 int length2 = digest.length;
@@ -184,7 +184,7 @@ public class WidgetEngineService extends Service {
                                 }
                             }
                             i2++;
-                            xxeVar2 = xxeVar;
+                            fqfVar2 = fqfVar;
                             split = strArr;
                             length = i;
                         }
@@ -238,10 +238,10 @@ public class WidgetEngineService extends Service {
                 f = true;
                 h = !z;
                 SystemClock.uptimeMillis();
-                tpf.a();
+                bgg.a();
                 d.prestartCoreThread();
                 try {
-                    g(new xxe(assets, (byte) 7));
+                    g(new fqf(assets, (byte) 5));
                 } catch (RuntimeException e2) {
                     Log.e("WidgetEngine", "bundles", e2);
                 }

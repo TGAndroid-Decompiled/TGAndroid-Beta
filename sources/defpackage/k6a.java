@@ -1,162 +1,214 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.s;
-public final class k6a implements Runnable {
-    public final byte a = 1;
-    public final y6a b;
-    public final u6a c;
-    public final long d;
-    public final File e;
-    public final boolean f;
-    public final int h;
-    public final int n;
-    public final dgc r;
+import android.animation.ValueAnimator;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class k6a implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    public k6a(y6a y6aVar, u6a u6aVar, long j, File file, boolean z, int i, int i2, dgc dgcVar) {
-        this.b = y6aVar;
-        this.c = u6aVar;
-        this.d = j;
-        this.e = file;
-        this.f = z;
-        this.h = i;
-        this.n = i2;
-        this.r = dgcVar;
-    }
-
-    private final void a() {
-        y6a y6aVar = this.b;
-        u6a u6aVar = this.c;
-        File file = this.e;
-        long j = this.d;
-        boolean z = this.f;
-        int i = this.h;
-        int i2 = this.n;
-        dgc dgcVar = this.r;
-        synchronized (y6aVar.g) {
-            if (!y6aVar.M && !u6aVar.d && !u6aVar.e) {
-                u6aVar.e = true;
-                ((und) y6aVar.e).b(u6aVar.a, file.length(), file);
-                y6aVar.i.post(new k6a(y6aVar, u6aVar, j, file, z, i, i2, dgcVar));
-            }
-        }
+    public k6a(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        dgc dgcVar;
-        y6a y6aVar;
-        tnd tndVar;
-        tnd tndVar2;
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        u1b u1bVar;
+        boolean z;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                a();
-                return;
-            default:
-                y6a y6aVar2 = this.b;
-                u6a u6aVar = this.c;
-                long j = this.d;
-                File file = this.e;
-                boolean z = this.f;
-                int i = this.h;
-                int i2 = this.n;
-                dgc dgcVar2 = this.r;
-                int i3 = y6aVar2.l0;
-                if (i3 != 10 && i3 != 9) {
-                    y6aVar2.F(8);
-                    z4a z4aVar = y6aVar2.o;
-                    StringBuilder sb = new StringBuilder("output completed: generation=");
-                    sb.append(u6aVar.a);
-                    sb.append(", durationMs=");
-                    sb.append(j);
-                    sb.append(", size=");
-                    sb.append(file.length());
-                    String str = ", hasAudio=";
-                    sb.append(", hasAudio=");
-                    sb.append(z);
-                    z4aVar.b(sb.toString());
-                    y6aVar2.t("completed");
-                    hk3 hk3Var = y6aVar2.d;
-                    long j2 = u6aVar.a;
-                    s sVar = (s) hk3Var.b;
-                    j36 j36Var = sVar.e0;
-                    if (j36Var == null) {
-                        y6aVar = y6aVar2;
-                    } else {
-                        sVar.e0 = null;
-                        sVar.n0 = true;
-                        und undVar = sVar.c0;
-                        if (undVar == 0) {
-                            dgcVar = dgcVar2;
-                            y6aVar = y6aVar2;
-                            tndVar2 = null;
-                        } else {
-                            synchronized (undVar) {
-                                try {
-                                    try {
-                                        snd sndVar = (snd) undVar.c.get(Long.valueOf(j2));
-                                        if (sndVar != null) {
-                                            if (!sndVar.e) {
-                                                dgcVar = dgcVar2;
-                                                y6aVar = y6aVar2;
-                                                tndVar = new tnd(Math.max(sndVar.c, file.length()), sndVar.f, sndVar.g, sndVar.h, sndVar.i);
-                                            }
-                                        }
-                                        dgcVar = dgcVar2;
-                                        y6aVar = y6aVar2;
-                                        tndVar = new tnd(file.length(), null, null, null, null);
-                                    } catch (Throwable th) {
-                                        th = th;
-                                        str = undVar;
-                                        throw th;
-                                    }
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                }
-                            }
-                            tndVar2 = tndVar;
-                        }
-                        sje o = sVar.o(file, j, tndVar2);
-                        o.u = !z;
-                        o.h = i;
-                        o.k = i;
-                        o.i = i2;
-                        o.l = i2;
-                        o.t = dgcVar;
-                        t17 t17Var = new t17(0, file.getAbsolutePath(), 0, true, 0, 0);
-                        t17Var.x = j36Var.c;
-                        t17Var.y = j36Var.d;
-                        sVar.f.K(t17Var, o, j36Var.a, j36Var.b, false, j36Var.e);
-                        und undVar2 = sVar.c0;
-                        if (undVar2 != null) {
-                            undVar2.d(false);
-                        }
-                        sVar.c0 = null;
-                        MediaController.x().W(false);
-                        if (sVar.g0) {
-                            sVar.g0 = false;
-                            sVar.V = null;
-                        }
-                    }
-                    if (y6aVar.L) {
-                        y6aVar.A();
-                        return;
-                    }
+                n6a n6aVar = (n6a) obj;
+                n6aVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (n6aVar.W) {
+                    n6aVar.R.invalidate();
                     return;
                 }
                 return;
+            case 1:
+                ((m8a) obj).e.Y0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 2:
+                n8a n8aVar = (n8a) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n8aVar.r = floatValue;
+                View view = n8aVar.e;
+                if (view != null) {
+                    view.setAlpha(floatValue);
+                    return;
+                }
+                lm3 lm3Var = n8aVar.d;
+                if (lm3Var != null) {
+                    lm3Var.invalidate();
+                    return;
+                }
+                return;
+            case 3:
+                r9a r9aVar = (r9a) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r9aVar.P = floatValue2;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = r9aVar.w;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(floatValue2);
+                oje ojeVar = actionBarPopupWindow$ActionBarPopupWindowLayout.P;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(h63.g.getInterpolation(r9aVar.P));
+                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
+                for (int i = 0; i < itemsCount; i++) {
+                    float s = nm.s(r9aVar.P, i, itemsCount, 4.0f);
+                    ojeVar.getChildAt(i).setTranslationY((1.0f - s) * nm.M(-12.0f));
+                    ojeVar.getChildAt(i).setAlpha(s);
+                }
+                return;
+            case 4:
+                ((eba) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 5:
+                uba ubaVar = (uba) obj;
+                ubaVar.r = ((Float) ubaVar.x.getAnimatedValue()).floatValue();
+                ubaVar.invalidate();
+                return;
+            case 6:
+                jca jcaVar = (jca) obj;
+                jcaVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jcaVar.e.setTranslationY(((-jcaVar.d) + jcaVar.getMeasuredHeight()) - jcaVar.w);
+                return;
+            case 7:
+                fga fgaVar = (fga) obj;
+                fgaVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fgaVar.invalidate();
+                return;
+            case 8:
+                ((zja) obj).t0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 9:
+                vla vlaVar = (vla) obj;
+                rma rmaVar = vlaVar.b;
+                rmaVar.o2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rmaVar.l1.invalidate();
+                vlaVar.invalidate();
+                return;
+            case 10:
+                ((nx3) obj).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 11:
+                uqa uqaVar = (uqa) obj;
+                uqaVar.a1(uqaVar.getTabProgress());
+                return;
+            case 12:
+                ((spa) obj).h.invalidate();
+                return;
+            case 13:
+                xqa xqaVar = (xqa) obj;
+                xqaVar.m0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xqaVar.invalidate();
+                return;
+            case 14:
+                xta xtaVar = (xta) obj;
+                xtaVar.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xtaVar.invalidate();
+                return;
+            case 15:
+                eva evaVar = (eva) obj;
+                ColorMatrix colorMatrix = new ColorMatrix();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                evaVar.w = floatValue3;
+                colorMatrix.setSaturation(floatValue3);
+                if (aje.I.o()) {
+                    nm.h(colorMatrix, (1.0f - evaVar.w) * (-0.3f));
+                }
+                evaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                return;
+            case 16:
+                c3b c3bVar = (c3b) obj;
+                c3bVar.c3.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c3bVar.O1();
+                return;
+            case 17:
+                ((b2b) obj).h.invalidate();
+                return;
+            case 18:
+                v1b v1bVar = (v1b) obj;
+                v1bVar.getClass();
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v1bVar.I = floatValue4;
+                if (floatValue4 >= 0.8f && (u1bVar = v1bVar.L) != null && (z = u1bVar.l) && z) {
+                    u1bVar.l = false;
+                    u1bVar.b();
+                }
+                v1bVar.invalidate();
+                return;
+            case 19:
+                ((j3b) obj).a.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 20:
+                q3b q3bVar = (q3b) obj;
+                q3bVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q3bVar.invalidate();
+                return;
+            case 21:
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                li2 li2Var = ((g7b) obj).c;
+                li2Var.setScaleX(floatValue5);
+                li2Var.setScaleY(floatValue5);
+                return;
+            case 22:
+                g8b g8bVar = (g8b) obj;
+                g8bVar.g0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g8bVar.invalidate();
+                return;
+            case 23:
+                k9b k9bVar = (k9b) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k9bVar.e.setAlpha(1.0f - floatValue6);
+                nh0 nh0Var = k9bVar.b;
+                nh0Var.D0.f = floatValue6;
+                k9bVar.c.invalidate();
+                nh0Var.invalidate();
+                return;
+            case 24:
+                ((tab) obj).M1(valueAnimator);
+                return;
+            case 25:
+                zab zabVar = (zab) obj;
+                zabVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zabVar.a();
+                return;
+            case 26:
+                mbb mbbVar = (mbb) obj;
+                mbbVar.getClass();
+                mbbVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 27:
+                cdb cdbVar = (cdb) obj;
+                cdbVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cdbVar.invalidate();
+                return;
+            case 28:
+                tm9 tm9Var = (tm9) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ArrayList arrayList = (ArrayList) tm9Var.d;
+                geb gebVar = (geb) arrayList.get(tm9Var.c);
+                gebVar.n = floatValue7;
+                gebVar.invalidate();
+                int i2 = tm9Var.b;
+                if (i2 != -1) {
+                    geb gebVar2 = (geb) arrayList.get(i2);
+                    gebVar2.n = 1.0f - floatValue7;
+                    gebVar2.invalidate();
+                    return;
+                }
+                return;
+            default:
+                ffb ffbVar = (ffb) obj;
+                ffbVar.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ffbVar.invalidate();
+                ffbVar.requestLayout();
+                ffbVar.O.requestLayout();
+                return;
         }
-    }
-
-    public k6a(y6a y6aVar, u6a u6aVar, File file, long j, boolean z, int i, int i2, dgc dgcVar) {
-        this.b = y6aVar;
-        this.c = u6aVar;
-        this.e = file;
-        this.d = j;
-        this.f = z;
-        this.h = i;
-        this.n = i2;
-        this.r = dgcVar;
     }
 }

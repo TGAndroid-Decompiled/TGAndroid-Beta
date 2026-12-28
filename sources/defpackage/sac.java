@@ -2,32 +2,57 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class sac extends x9c {
-    public long channel_id;
-    public int pts;
-    public int pts_count;
-    public TLRPC.WebPage webpage;
+import org.telegram.tgnet.TLObject;
+public final class sac extends pac {
+    private int flags;
 
     @Override
     public final String getName() {
-        return "updateChannelWebPage";
+        return "langPackStringPluralized";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.webpage = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.key = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.zero_value = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.one_value = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.two_value = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.few_value = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.many_value = inputSerializedData.readString(z);
+        }
+        this.other_value = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(791390623);
-        outputSerializedData.writeInt64(this.channel_id);
-        this.webpage.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(1816636575);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.key);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.zero_value);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.one_value);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.two_value);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.few_value);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.many_value);
+        }
+        outputSerializedData.writeString(this.other_value);
     }
 }

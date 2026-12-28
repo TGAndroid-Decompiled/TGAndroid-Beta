@@ -1,35 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ThemeEditorView;
-import org.telegram.ui.Components.t;
-public final class tsd extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ThemeEditorView b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class tsd extends TLMethod {
+    public h2c community;
+    private int flags;
+    public boolean reject;
 
-    public tsd(ThemeEditorView themeEditorView, byte b) {
-        this.a = b;
-        this.b = themeEditorView;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ThemeEditorView themeEditorView = this.b;
-        switch (b) {
-            case 0:
-                t tVar = themeEditorView.c;
-                if (tVar != null) {
-                    tVar.setBackground(null);
-                    themeEditorView.j.removeView(themeEditorView.c);
-                    return;
-                }
-                return;
-            default:
-                ord.w1(themeEditorView.o, true, false, false);
-                themeEditorView.a();
-                return;
-        }
+    public final String getName() {
+        return "communities.toggleAllPeerLinkRequestApproval";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1075585731);
+        int flag = TLObject.setFlag(this.flags, 1, this.reject);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.community.serializeToStream(outputSerializedData);
     }
 }

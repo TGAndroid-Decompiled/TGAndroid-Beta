@@ -1,109 +1,79 @@
 package defpackage;
-public final class kga implements wae {
-    public final jga a;
-    public final te8 b = new te8(32);
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
 
-    public kga(jga jgaVar) {
-        this.a = jgaVar;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class kga implements x0a {
+    public final x0a a;
+    public final int b;
+    public long c;
+    public final lga d;
+
+    public kga(lga lgaVar, x0a x0aVar, int i) {
+        this.d = lgaVar;
+        this.a = x0aVar;
+        this.b = i;
     }
 
     @Override
-    public final void a(int i, te8 te8Var) {
-        boolean z;
-        int i2;
-        boolean z2;
-        if ((i & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
+    public final Surface a() {
+        return this.a.a();
+    }
+
+    @Override
+    public final wb3 b() {
+        return this.a.b();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final int e(Bitmap bitmap, jv2 jv2Var) {
+        return this.a.e(bitmap, jv2Var.a());
+    }
+
+    @Override
+    public final void f() {
+        lga lgaVar = this.d;
+        AtomicInteger atomicInteger = lgaVar.k;
+        atomicInteger.decrementAndGet();
+        if (lgaVar.j()) {
+            this.a.f();
+        } else if (atomicInteger.get() == 0) {
+            lgaVar.f.f(new i7a(this, (byte) 14));
         }
-        if (z) {
-            i2 = te8Var.b + te8Var.A();
-        } else {
-            i2 = -1;
-        }
-        if (this.f) {
-            if (z) {
-                this.f = false;
-                te8Var.N(i2);
-                this.d = 0;
-            } else {
-                return;
-            }
-        }
-        while (te8Var.a() > 0) {
-            int i3 = this.d;
-            te8 te8Var2 = this.b;
-            if (i3 < 3) {
-                if (i3 == 0) {
-                    int A = te8Var.A();
-                    te8Var.N(te8Var.b - 1);
-                    if (A == 255) {
-                        this.f = true;
-                        return;
-                    }
-                }
-                int min = Math.min(te8Var.a(), 3 - this.d);
-                te8Var.k(this.d, min, te8Var2.a);
-                int i4 = this.d + min;
-                this.d = i4;
-                if (i4 == 3) {
-                    te8Var2.N(0);
-                    te8Var2.M(3);
-                    te8Var2.O(1);
-                    int A2 = te8Var2.A();
-                    int A3 = te8Var2.A();
-                    if ((A2 & 128) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    this.e = z2;
-                    int i5 = (((A2 & 15) << 8) | A3) + 3;
-                    this.c = i5;
-                    byte[] bArr = te8Var2.a;
-                    if (bArr.length < i5) {
-                        te8Var2.c(Math.min(4098, Math.max(i5, bArr.length << 1)));
-                    }
-                }
-            } else {
-                int min2 = Math.min(te8Var.a(), this.c - this.d);
-                te8Var.k(this.d, min2, te8Var2.a);
-                int i6 = this.d + min2;
-                this.d = i6;
-                int i7 = this.c;
-                if (i6 != i7) {
-                    continue;
+    }
+
+    @Override
+    public final boolean g() {
+        x0a x0aVar = this.a;
+        wb3 b = x0aVar.b();
+        b.getClass();
+        if (b.isEndOfStream()) {
+            lga lgaVar = this.d;
+            lgaVar.k.decrementAndGet();
+            if (!lgaVar.j()) {
+                if (this.b == 1 && lgaVar.p) {
+                    evh.q(x0aVar.g());
                 } else {
-                    if (this.e) {
-                        if (ghe.q(0, i7, -1, te8Var2.a) != 0) {
-                            this.f = true;
-                            return;
-                        }
-                        te8Var2.M(this.c - 4);
-                    } else {
-                        te8Var2.M(i7);
-                    }
-                    te8Var2.N(0);
-                    this.a.a(te8Var2);
-                    this.d = 0;
+                    b.clear();
+                    b.e = 0L;
                 }
+                if (lgaVar.k.get() == 0) {
+                    lgaVar.f.f(new i7a(this, (byte) 14));
+                }
+                return true;
             }
         }
+        evh.q(x0aVar.g());
+        return true;
     }
 
     @Override
-    public final void b(ywd ywdVar, of4 of4Var, vae vaeVar) {
-        this.a.b(ywdVar, of4Var, vaeVar);
-        this.f = true;
-    }
-
-    @Override
-    public final void c() {
-        this.f = true;
+    public final boolean h(long j) {
+        return this.a.h(j);
     }
 }

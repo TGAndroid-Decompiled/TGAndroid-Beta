@@ -3,11 +3,11 @@ package org.telegram.ui;
 import android.app.Activity;
 import android.widget.FrameLayout;
 public final class a extends FrameLayout {
-    public final o a;
+    public final l a;
 
-    public a(o oVar, Activity activity) {
+    public a(l lVar, Activity activity) {
         super(activity);
-        this.a = oVar;
+        this.a = lVar;
     }
 
     @Override

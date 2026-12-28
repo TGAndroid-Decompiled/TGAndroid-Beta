@@ -1,58 +1,211 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Looper;
 import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Locale;
 import java.util.Map;
-public final class kv8 {
-    public byte a;
-    public Object b;
-    public Object c;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class kv8 implements AutoCloseable {
+    public long e;
+    public boolean f;
+    public wl2 h;
+    public Throwable n;
+    public volatile Set r;
+    public final Object a = new Object();
+    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
+    public final HashMap d = new HashMap();
+    public final ExecutorService b = Executors.newSingleThreadExecutor(new z40((byte) 4));
 
-    public kv8() {
-        this.b = DesugarCollections.synchronizedMap(new x4b(0));
-        this.a = (byte) 0;
+    public kv8(zx1 zx1Var, zx1 zx1Var2) {
     }
 
-    public final void a(String str, zf6 zf6Var) {
-        Map map = (Map) this.b;
-        if (!map.containsKey(str)) {
-            map.put(str, zf6Var);
-            if (this.a > 0) {
-                new lq9(Looper.getMainLooper(), (byte) 4).post(new q12(this, zf6Var, str, (byte) 4));
+    public static String b(String str) {
+        if (str == null) {
+            return "";
+        }
+        String lowerCase = str.trim().toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        char c = 65535;
+        switch (lowerCase.hashCode()) {
+            case 3104:
+                if (lowerCase.equals("c#")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 3261:
+                if (lowerCase.equals("fc")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 96515:
+                if (lowerCase.equals("c++")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 101379:
+                if (lowerCase.equals("fif")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 3561037:
+                if (lowerCase.equals("tl-b")) {
+                    c = 4;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+                return "csharp";
+            case 1:
+                return "func";
+            case 2:
+                return "cpp";
+            case 3:
+                return "fift";
+            case 4:
+                return "tlb";
+            default:
+                return lowerCase;
+        }
+    }
+
+    public final boolean a() {
+        synchronized (this.a) {
+            if (this.f) {
+                return false;
+            }
+            if (this.h != null) {
+                return true;
+            }
+            if (this.n == null) {
+                try {
+                    try {
+                        wl2 a = zx1.a();
+                        try {
+                            LinkedHashSet linkedHashSet = new LinkedHashSet();
+                            Collections.addAll(linkedHashSet, a.a.a());
+                            if (linkedHashSet.contains("func")) {
+                                linkedHashSet.add("fc");
+                            }
+                            if (linkedHashSet.contains("fift")) {
+                                linkedHashSet.add("fif");
+                            }
+                            if (linkedHashSet.contains("tlb")) {
+                                linkedHashSet.add("tl-b");
+                            }
+                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
+                            this.h = a;
+                            return true;
+                        } catch (Error | RuntimeException e) {
+                            a.close();
+                            throw e;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        this.n = e;
+                        try {
+                            tg4.g(e, true);
+                        } catch (LinkageError | RuntimeException unused) {
+                        }
+                        return false;
+                    }
+                } catch (LinkageError e3) {
+                    e = e3;
+                    this.n = e;
+                    tg4.g(e, true);
+                    return false;
+                } catch (OutOfMemoryError e4) {
+                    e = e4;
+                    this.n = e;
+                    tg4.g(e, true);
+                    return false;
+                }
+            }
+            return false;
+        }
+    }
+
+    @Override
+    public final void close() {
+        synchronized (this.a) {
+            if (this.f) {
                 return;
             }
-            return;
-        }
-        po6.j(qz6.p("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
-    }
-
-    public final void b(Bundle bundle) {
-        Bundle bundle2;
-        this.a = (byte) 1;
-        this.c = bundle;
-        for (Map.Entry entry : ((Map) this.b).entrySet()) {
-            zf6 zf6Var = (zf6) entry.getValue();
-            if (bundle != null) {
-                bundle2 = bundle.getBundle((String) entry.getKey());
-            } else {
-                bundle2 = null;
-            }
-            zf6Var.onCreate(bundle2);
-        }
-    }
-
-    public final void c(Bundle bundle) {
-        if (bundle != null) {
-            for (Map.Entry entry : ((Map) this.b).entrySet()) {
-                Bundle bundle2 = new Bundle();
-                ((zf6) entry.getValue()).onSaveInstanceState(bundle2);
-                bundle.putBundle((String) entry.getKey(), bundle2);
+            this.f = true;
+            Iterator it = this.d.values().iterator();
+            while (true) {
+                int i = 0;
+                if (it.hasNext()) {
+                    ArrayList arrayList = (ArrayList) it.next();
+                    int size = arrayList.size();
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ((jv8) obj).a = null;
+                    }
+                } else {
+                    this.d.clear();
+                    this.c.clear();
+                    this.e = 0L;
+                    this.b.execute(new fv8(this, (byte) 0));
+                    this.b.shutdown();
+                    return;
+                }
             }
         }
     }
 
-    public kv8(int i) {
-        this.a = i;
+    public final void d(iv8 iv8Var, dy3 dy3Var) {
+        gv8 gv8Var = new gv8(iv8Var, dy3Var);
+        long j = gv8Var.b;
+        if (j <= 8388608) {
+            LinkedHashMap linkedHashMap = this.c;
+            linkedHashMap.put(iv8Var, gv8Var);
+            this.e += j;
+            while (true) {
+                if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
+                    return;
+                }
+                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+                this.e -= ((gv8) entry.getValue()).b;
+                linkedHashMap.remove(entry.getKey());
+            }
+        }
+    }
+
+    public final jv8 e(String str, String str2, hv8 hv8Var) {
+        if (str != null) {
+            iv8 iv8Var = new iv8(str, b(str2));
+            ?? obj = new Object();
+            obj.a = hv8Var;
+            synchronized (this.a) {
+                if (!this.f) {
+                    ArrayList arrayList = (ArrayList) this.d.get(iv8Var);
+                    if (arrayList != null) {
+                        arrayList.add(obj);
+                        return obj;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    arrayList2.add(obj);
+                    this.d.put(iv8Var, arrayList2);
+                    this.b.execute(new nd8(this, iv8Var, (byte) 25));
+                    return obj;
+                }
+                throw new IllegalStateException("Service is closed");
+            }
+        }
+        throw null;
     }
 }

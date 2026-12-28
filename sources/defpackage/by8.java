@@ -1,40 +1,35 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class by8 implements View.OnAttachStateChangeListener {
+import org.telegram.ui.ProfileActivity;
+public final class by8 implements View.OnClickListener {
     public final byte a;
-    public final ImageReceiver b;
+    public final ProfileActivity b;
+    public final String c;
 
-    public by8(ImageReceiver imageReceiver, byte b) {
+    public by8(ProfileActivity profileActivity, String str, byte b) {
         this.a = b;
-        this.b = imageReceiver;
+        this.b = profileActivity;
+        this.c = str;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
+    public final void onClick(View view) {
         byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
+        String str = this.c;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
-                imageReceiver.H();
+                RectF rectF = ProfileActivity.o7;
+                Activity parentActivity = profileActivity.getParentActivity();
+                e21.u(parentActivity, "https://" + profileActivity.getMessagesController().S2 + "/nft/" + str);
                 return;
             default:
-                imageReceiver.H();
-                return;
-        }
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
-        switch (b) {
-            case 0:
-                imageReceiver.J();
-                return;
-            default:
-                imageReceiver.J();
+                RectF rectF2 = ProfileActivity.o7;
+                Activity parentActivity2 = profileActivity.getParentActivity();
+                e21.u(parentActivity2, "https://" + profileActivity.getMessagesController().S2 + "/nft/" + str);
                 return;
         }
     }

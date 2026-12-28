@@ -1,17 +1,8 @@
 package defpackage;
-public final class jlg implements t68 {
-    public static final jlg a = new Object();
+public interface jlg {
+    public static final int G = 0;
 
     static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        wkg.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", emh.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", emh.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", emh.ALTERNATIVE_BILLING_ACTION}, null);
     }
 }

@@ -1,12 +1,27 @@
 package defpackage;
-public final class c0c {
-    public final float a;
-    public final float b;
-    public final float c;
 
-    public c0c(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class c0c extends TLObject {
+    public String html;
+    public String link;
+
+    @Override
+    public final String getName() {
+        return "exportedMessageLink";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.link = inputSerializedData.readString(z);
+        this.html = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1571494644);
+        outputSerializedData.writeString(this.link);
+        outputSerializedData.writeString(this.html);
     }
 }

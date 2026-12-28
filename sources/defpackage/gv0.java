@@ -1,31 +1,21 @@
 package defpackage;
 
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class gv0 implements Runnable {
-    public final byte a;
-    public final rv0 b;
-    public final TwoStepVerificationActivity c;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class gv0 extends FrameLayout {
+    public TextView a;
 
-    public gv0(rv0 rv0Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = rv0Var;
-        this.c = twoStepVerificationActivity;
+    public TextView getTextView() {
+        return this.a;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        rv0 rv0Var = this.b;
-        switch (b) {
-            case 0:
-                rv0Var.l0.setLoading(false);
-                rv0Var.presentFragment(twoStepVerificationActivity);
-                return;
-            default:
-                rv0Var.e0.setLoading(false);
-                rv0Var.presentFragment(twoStepVerificationActivity);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(36.0f), 1073741824));
+    }
+
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

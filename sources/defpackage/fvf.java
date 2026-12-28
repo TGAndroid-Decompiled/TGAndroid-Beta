@@ -1,17 +1,39 @@
 package defpackage;
-public final class fvf implements t68 {
-    public static final fvf a = new Object();
+public final class fvf implements d8f {
+    public final byte a;
+    public final hvf b;
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
+    public fvf(hvf hvfVar, byte b) {
+        this.a = b;
+        this.b = hvfVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void a(Object obj) {
+        byte b = this.a;
+        hvf hvfVar = this.b;
+        jvf jvfVar = (jvf) obj;
+        switch (b) {
+            case 0:
+                hvfVar.l = null;
+                hvfVar.i = true;
+                k2d k2dVar = hvfVar.j;
+                if (k2dVar != null) {
+                    jvf.o(k2dVar);
+                }
+                hvfVar.j = jvfVar.c;
+                hvfVar.c();
+                return;
+            default:
+                hvfVar.l = null;
+                hvfVar.i = true;
+                k2d k2dVar2 = hvfVar.j;
+                if (k2dVar2 != null) {
+                    jvf.o(k2dVar2);
+                }
+                hvfVar.j = jvfVar.c;
+                hvfVar.c();
+                return;
         }
-        throw new ClassCastException();
     }
 }

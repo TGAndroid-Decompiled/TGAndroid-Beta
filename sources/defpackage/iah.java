@@ -1,21 +1,17 @@
 package defpackage;
-public abstract class iah {
-    public static final Object a(fca fcaVar, fca fcaVar2, k15 k15Var) {
-        Object ju2Var;
-        Object C;
-        try {
-            ace.a(2, k15Var);
-            ju2Var = k15Var.invoke(fcaVar2, fcaVar);
-        } catch (Throwable th) {
-            ju2Var = new ju2(th, false);
+public final class iah implements mz7 {
+    public static final iah a = new Object();
+
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        l23 l23Var = l23.a;
-        if (ju2Var != l23Var && (C = fcaVar.C(ju2Var)) != mmf.b) {
-            if (!(C instanceof ju2)) {
-                return mmf.a(C);
-            }
-            throw ((ju2) C).a;
-        }
-        return l23Var;
+        throw new ClassCastException();
     }
 }

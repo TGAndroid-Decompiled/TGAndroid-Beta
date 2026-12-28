@@ -1,127 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
-public final class yq2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public byte c;
-    public int d;
-    public final er2 e;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLRPC;
+public final class yq2 implements w7f {
+    public final byte a;
+    public final br2 b;
 
-    public yq2(er2 er2Var, Context context) {
-        super(context);
-        this.e = er2Var;
-        this.a = new Paint(1);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(an.M(3.0f));
-    }
-
-    public final void a() {
-        int argb;
-        int argb2;
-        byte b = this.c;
-        er2 er2Var = this.e;
-        if (b != 1) {
-            int i = er2Var.o1;
-            if (b != 2) {
-                argb = Color.argb(255, 0, Color.green(i), Color.blue(er2Var.o1));
-                argb2 = Color.argb(255, 255, Color.green(er2Var.o1), Color.blue(er2Var.o1));
-            } else {
-                argb = Color.argb(255, Color.red(i), Color.green(er2Var.o1), 0);
-                argb2 = Color.argb(255, Color.red(er2Var.o1), Color.green(er2Var.o1), 255);
-            }
-        } else {
-            argb = Color.argb(255, Color.red(er2Var.o1), 0, Color.blue(er2Var.o1));
-            argb2 = Color.argb(255, Color.red(er2Var.o1), 255, Color.blue(er2Var.o1));
-        }
-        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(float f) {
-        int argb;
-        float M = an.M(6.0f);
-        float a = x0h.a(((f - M) + (an.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
-        byte b = this.c;
-        er2 er2Var = this.e;
-        if (b != 1) {
-            int i = er2Var.o1;
-            if (b != 2) {
-                argb = Color.argb(255, (int) (a * 255.0f), Color.green(i), Color.blue(er2Var.o1));
-            } else {
-                argb = Color.argb(255, Color.red(i), Color.green(er2Var.o1), (int) (a * 255.0f));
-            }
-        } else {
-            argb = Color.argb(255, Color.red(er2Var.o1), (int) (a * 255.0f), Color.blue(er2Var.o1));
-        }
-        er2Var.A0(gr2.p(argb, Color.alpha(er2Var.o1)), 4);
-        invalidate();
+    public yq2(br2 br2Var, byte b) {
+        this.a = b;
+        this.b = br2Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int green;
-        super.onDraw(canvas);
-        float height = getHeight() / 2.0f;
-        float M = an.M(6.0f);
-        RectF rectF = an.P;
-        rectF.set(M, height - M, getWidth() - M, height + M);
-        canvas.drawRoundRect(rectF, an.M(16.0f), an.M(16.0f), this.a);
-        byte b = this.c;
-        er2 er2Var = this.e;
-        if (b != 1) {
-            int i = er2Var.o1;
-            if (b != 2) {
-                green = Color.red(i);
-            } else {
-                green = Color.blue(i);
-            }
-        } else {
-            green = Color.green(er2Var.o1);
-        }
-        float f = green / 255.0f;
-        float M2 = an.M(13.0f);
-        Paint paint = this.b;
-        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
-        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
-        canvas.drawCircle(max, height, M2, paint);
-        tb8.J1(max, height, strokeWidth, this.d, canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked == 3) {
-                        getParent().requestDisallowInterceptTouchEvent(false);
-                    }
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        boolean z = false;
+        br2 br2Var = this.b;
+        switch (b) {
+            case 0:
+                TLEnumObject tLEnumObject = (TLEnumObject) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                br2Var.q.dismiss();
+                br2Var.q = null;
+                br2Var.r = 0;
+                if (tL_error != null) {
+                    br2Var.c.g0(tL_error, false);
+                    return;
                 }
-            } else {
-                b(motionEvent.getX());
-                getParent().requestDisallowInterceptTouchEvent(false);
-            }
-            return true;
+                ar2 ar2Var = br2Var.h;
+                if (ar2Var != null) {
+                    ar2Var.close();
+                    return;
+                }
+                return;
+            case 1:
+                b7d b7dVar = (b7d) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                br2Var.m = false;
+                if (b7dVar != null) {
+                    br2Var.j.addAll(b7dVar.requests);
+                    String str = b7dVar.next_offset;
+                    br2Var.k = str;
+                    br2Var.l = b7dVar.total_count;
+                    if (str == null) {
+                        z = true;
+                    }
+                    br2Var.n = z;
+                    br2Var.a();
+                    ar2 ar2Var2 = br2Var.h;
+                    if (ar2Var2 != null) {
+                        ar2Var2.O();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                TLEnumObject tLEnumObject2 = (TLEnumObject) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (tL_error3 != null) {
+                    br2Var.c.g0(tL_error3, false);
+                    return;
+                }
+                return;
         }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        b(motionEvent.getX());
-        return true;
     }
 }

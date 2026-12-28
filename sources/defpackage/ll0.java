@@ -1,58 +1,44 @@
 package defpackage;
-public final class ll0 implements w68 {
-    public final byte a;
-    public final tl0 b;
 
-    public ll0(tl0 tl0Var, byte b) {
-        this.a = b;
-        this.b = tl0Var;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class ll0 extends TLObject {
+    public static final int b = 0;
+    public ArrayList a = new ArrayList();
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (readInt32 != 481674261) {
+            if (z) {
+                throw new RuntimeException(String.format("wrong Vector magic, got %x", Integer.valueOf(readInt32)));
+            }
+            return;
+        }
+        int readInt322 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt322; i++) {
+            ArrayList arrayList = this.a;
+            int readInt323 = inputSerializedData.readInt32(z);
+            if (496600883 != readInt323) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+            arrayList.add((sxb) TLObject.TLdeserialize("contactBirthday", tLObject, inputSerializedData, readInt323, z));
+        }
     }
 
     @Override
-    public final void V0(Object obj) {
-        byte b = this.a;
-        String str = null;
-        tl0 tl0Var = this.b;
-        switch (b) {
-            case 0:
-                yl0 yl0Var = (yl0) obj;
-                if (yl0Var != null) {
-                    tl0Var.W(yl0Var);
-                    em0 em0Var = tl0Var.p0;
-                    lx7 lx7Var = em0Var.p;
-                    if (lx7Var == null) {
-                        lx7Var = new lx7();
-                        em0Var.p = lx7Var;
-                    }
-                    em0.f(lx7Var, null);
-                    return;
-                }
-                return;
-            default:
-                if (((Boolean) obj).booleanValue()) {
-                    if (tl0Var.R()) {
-                        tl0Var.T();
-                    } else {
-                        em0 em0Var2 = tl0Var.p0;
-                        String str2 = em0Var2.i;
-                        if (str2 != null) {
-                            str = str2;
-                        } else {
-                            am0 am0Var = em0Var2.d;
-                            if (am0Var != null && (str = am0Var.c) == null) {
-                                str = "";
-                            }
-                        }
-                        if (str == null) {
-                            str = tl0Var.q(2131689578);
-                        }
-                        tl0Var.U(13, str);
-                        tl0Var.O(2);
-                    }
-                    tl0Var.p0.e(false);
-                    return;
-                }
-                return;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(290452237);
+        outputSerializedData.writeInt32(481674261);
+        int size = this.a.size();
+        outputSerializedData.writeInt32(size);
+        for (int i = 0; i < size; i++) {
+            ((sxb) this.a.get(i)).serializeToStream(outputSerializedData);
         }
     }
 }

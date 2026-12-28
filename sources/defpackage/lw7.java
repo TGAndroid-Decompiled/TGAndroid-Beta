@@ -1,351 +1,195 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.text.Layout;
-import android.view.Choreographer;
-import android.view.View;
+import android.app.Notification;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
 import java.util.ArrayList;
-public final class lw7 implements Choreographer.FrameCallback {
-    public static final LinearGradient H;
-    public static final Matrix I = new Matrix();
-    public static final Paint y;
-    public final Choreographer a = Choreographer.getInstance();
-    public ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public int d = 0;
-    public int e = 0;
-    public float f = 0.0f;
-    public boolean h = false;
-    public boolean n = true;
-    public long r = 0;
-    public float s = an.M(40.0f);
-    public View w;
-    public b12 x;
+public final class lw7 {
+    public vk6 A;
+    public long B;
+    public boolean C;
+    public final boolean D;
+    public jw7 E;
+    public final Notification F;
+    public final ArrayList G;
+    public final Context a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public CharSequence e;
+    public CharSequence f;
+    public PendingIntent g;
+    public IconCompat h;
+    public int i;
+    public int j;
+    public boolean k;
+    public uw7 l;
+    public CharSequence m;
+    public byte n;
+    public int o;
+    public boolean p;
+    public String q;
+    public boolean r;
+    public String s;
+    public boolean t;
+    public String u;
+    public Bundle v;
+    public int w;
+    public int x;
+    public String y;
+    public String z;
 
-    static {
-        Paint paint = new Paint(1);
-        y = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, -1, 16777215, Shader.TileMode.CLAMP);
-        H = linearGradient;
-        paint.setShader(linearGradient);
+    public lw7(Context context, String str) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.k = true;
+        this.t = false;
+        this.w = 0;
+        this.x = 0;
+        this.C = false;
+        Notification notification = new Notification();
+        this.F = notification;
+        this.a = context;
+        this.y = str;
+        notification.when = System.currentTimeMillis();
+        notification.audioStreamType = -1;
+        this.j = 0;
+        this.G = new ArrayList();
+        this.D = true;
     }
 
-    public static void b(Canvas canvas, Layout layout, int i, float f, kw7 kw7Var) {
-        kw7 cs6Var;
-        if (layout != null) {
-            int lineCount = layout.getLineCount();
-            if (i >= 0 && i < lineCount) {
-                if (kw7Var != null) {
-                    cs6Var = kw7Var;
-                } else {
-                    cs6Var = new cs6(layout, (byte) 18);
-                }
-                int width = layout.getWidth();
-                layout.getHeight();
-                int lineTop = layout.getLineTop(i);
-                int lineBottom = layout.getLineBottom(i);
-                if (lineTop > 0) {
-                    canvas.save();
-                    canvas.clipRect(0.0f, 0.0f, width, lineTop);
-                    cs6Var.b(canvas);
-                    canvas.restore();
-                }
-                float lineLeft = layout.getLineLeft(i);
-                float lineRight = layout.getLineRight(i);
-                float min = Math.min(lineLeft, lineRight);
-                float max = Math.max(lineLeft, lineRight);
-                if (max > min) {
-                    int paragraphDirection = layout.getParagraphDirection(i);
-                    float f2 = max - min;
-                    float a = x0h.a(f, 0.0f, f2);
-                    float f3 = a / f2;
-                    if (a > 0.0f) {
-                        if (a >= f2) {
-                            canvas.save();
-                            canvas.clipRect(0.0f, lineTop, width, lineBottom);
-                            cs6Var.b(canvas);
-                            canvas.restore();
-                            return;
-                        }
-                        float V1 = an.V1(-an.M(50.0f), f2, f3);
-                        float f4 = lineTop;
-                        float f5 = lineBottom;
-                        int saveLayer = canvas.saveLayer(min, f4, max, f5, null);
-                        canvas.save();
-                        canvas.clipRect(min, f4, max, f5);
-                        cs6Var.b(canvas);
-                        canvas.restore();
-                        Matrix matrix = I;
-                        matrix.reset();
-                        if (paragraphDirection >= 0) {
-                            matrix.setScale(an.M(50.0f), 1.0f);
-                            matrix.postTranslate(V1, 0.0f);
-                        } else {
-                            matrix.setScale(-an.M(50.0f), 1.0f);
-                            matrix.postTranslate(f2 - V1, 0.0f);
-                        }
-                        H.setLocalMatrix(matrix);
-                        canvas.drawRect(min, f4, max, f5, y);
-                        canvas.restoreToCount(saveLayer);
-                    }
-                }
-            }
+    public static CharSequence c(CharSequence charSequence) {
+        if (charSequence == null) {
+            return charSequence;
         }
-    }
-
-    public static float h(Layout layout, int i) {
-        float lineRight = layout.getLineRight(i) - layout.getLineLeft(i);
-        if (lineRight >= 0.0f) {
-            return lineRight;
+        if (charSequence.length() > 5120) {
+            return charSequence.subSequence(0, 5120);
         }
-        return -lineRight;
+        return charSequence;
     }
 
-    public final void a(float f) {
-        float f2;
-        float f3;
-        int size = this.b.size();
-        View view = null;
-        for (int i = 0; i < size; i++) {
-            jw7 jw7Var = (jw7) this.b.get(i);
-            if (!this.n && i > this.d) {
-                f2 = 0.0f;
-            } else {
-                f2 = 1.0f;
-            }
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                f3 = ((Float) arrayList.get(i)).floatValue();
-            } else {
-                f3 = f2;
-            }
-            if (f3 == f2) {
-                f2 = f3;
-            } else if (f > 0.0f && !jw7Var.e()) {
-                float f4 = f / 0.2f;
-                if (f2 > f3) {
-                    f2 = Math.min(f2, f4 + f3);
-                } else {
-                    f2 = Math.max(f2, f3 - f4);
-                }
-            }
-            if (i < arrayList.size() && f2 != f3) {
-                arrayList.set(i, Float.valueOf(f2));
-            }
-            View f5 = jw7Var.f();
-            if (f5 != null && f5 != view) {
-                if (f5.getAlpha() != f2) {
-                    f5.setAlpha(f2);
-                }
-                view = f5;
-            }
+    public final void a(int i, PendingIntent pendingIntent, String str) {
+        IconCompat iconCompat = null;
+        if (i != 0) {
+            iconCompat = IconCompat.e(null, "", i);
         }
+        this.b.add(new aw7(iconCompat, str, pendingIntent, new Bundle(), null, true, 0, true));
     }
 
-    public final float c(jw7 jw7Var) {
-        int d = d(jw7Var);
-        if (d >= 0) {
-            ArrayList arrayList = this.c;
-            if (d < arrayList.size()) {
-                return ((Float) arrayList.get(d)).floatValue();
-            }
-            return 1.0f;
+    public final Notification b() {
+        Notification build;
+        h51 h51Var = new h51(this);
+        lw7 lw7Var = (lw7) h51Var.d;
+        uw7 uw7Var = lw7Var.l;
+        if (uw7Var != null) {
+            uw7Var.b(h51Var);
         }
-        return 1.0f;
-    }
-
-    public final int d(jw7 jw7Var) {
-        int size = this.b.size();
-        for (int i = 0; i < size; i++) {
-            if (this.b.get(i) == jw7Var) {
-                return i;
+        Notification.Builder builder = (Notification.Builder) h51Var.c;
+        boolean z = h51Var.a;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 26) {
+            build = builder.build();
+        } else if (i >= 24) {
+            build = builder.build();
+            if (z) {
+                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
+                    h51.o(build);
+                }
+                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
+                    h51.o(build);
+                }
             }
-        }
-        return -1;
-    }
-
-    @Override
-    public final void doFrame(long j) {
-        if (this.h) {
-            long j2 = this.r;
-            float f = 0.0f;
-            if (j2 != 0) {
-                float f2 = ((float) (j - j2)) * 1.0E-9f;
-                if (!this.b.isEmpty() && f2 > 0.0f) {
-                    float f3 = this.s * f2;
-                    while (true) {
-                        if (f3 <= 0.0f) {
-                            break;
-                        } else if (this.d >= this.b.size()) {
-                            this.n = true;
-                            break;
-                        } else {
-                            jw7 jw7Var = (jw7) this.b.get(this.d);
-                            Layout a = jw7Var.a();
-                            if (a != null && a.getLineCount() != 0 && !jw7Var.e()) {
-                                if (this.e >= a.getLineCount()) {
-                                    int lineCount = a.getLineCount() - 1;
-                                    this.e = lineCount;
-                                    this.f = h(a, lineCount);
-                                }
-                                float h = h(a, this.e);
-                                if (h <= 0.001f) {
-                                    if (j(a)) {
-                                        break;
-                                    }
-                                } else {
-                                    float f4 = this.f;
-                                    float f5 = h - f4;
-                                    if (f5 <= 0.001f) {
-                                        if (j(a)) {
-                                            break;
-                                        }
-                                    } else {
-                                        if (f3 < f5) {
-                                            f5 = f3;
-                                        }
-                                        float f6 = f4 + f5;
-                                        this.f = f6;
-                                        f3 -= f5;
-                                        if (h - f6 <= 0.001f && !j(a)) {
-                                            f3 = 0.0f;
-                                        }
-                                    }
-                                }
-                            } else {
-                                this.d++;
-                                this.e = 0;
-                                this.f = 0.0f;
-                            }
-                        }
-                    }
-                    this.n = f();
-                } else {
-                    this.n = this.b.isEmpty();
-                }
-                f = f2;
-            }
-            this.r = j;
-            a(f);
-            e();
-            if (this.n) {
-                this.h = false;
-                ArrayList arrayList = this.c;
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    arrayList.set(i, Float.valueOf(1.0f));
-                }
-                int size2 = this.b.size();
-                View view = null;
-                for (int i2 = 0; i2 < size2; i2++) {
-                    View f7 = ((jw7) this.b.get(i2)).f();
-                    if (f7 != null && f7 != view) {
-                        if (f7.getAlpha() != 1.0f) {
-                            f7.setAlpha(1.0f);
-                        }
-                        view = f7;
-                    }
-                }
-                b12 b12Var = this.x;
-                if (b12Var != null) {
-                    b12Var.run();
-                    this.x = null;
-                    return;
-                }
-                return;
-            }
-            this.a.postFrameCallback(this);
-        }
-    }
-
-    public final void e() {
-        View view;
-        jw7 jw7Var;
-        int i = this.d;
-        if (i >= 0 && i < this.b.size() && (jw7Var = (jw7) this.b.get(this.d)) != null) {
-            view = jw7Var.f();
         } else {
-            view = null;
-        }
-        if (view != null) {
-            view.invalidate();
-            View view2 = this.w;
-            if (view2 != null && view2 != view) {
-                view2.invalidate();
-            }
-            this.w = view;
-        }
-    }
-
-    public final boolean f() {
-        if (!this.b.isEmpty()) {
-            int size = this.b.size() - 1;
-            Layout layout = null;
-            while (size >= 0 && (((jw7) this.b.get(size)).e() || (layout = ((jw7) this.b.get(size)).a()) == null || layout.getLineCount() <= 0)) {
-                size--;
-            }
-            if (size >= 0 && layout != null) {
-                int i = this.d;
-                if (i >= size) {
-                    if (i <= size) {
-                        int lineCount = layout.getLineCount() - 1;
-                        float h = h(layout, lineCount);
-                        if (this.e < lineCount || this.f < h - 0.001f) {
-                            return false;
-                        }
-                    }
-                } else {
-                    return false;
+            builder.setExtras((Bundle) h51Var.e);
+            build = builder.build();
+            if (z) {
+                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
+                    h51.o(build);
+                }
+                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
+                    h51.o(build);
                 }
             }
         }
-        return true;
-    }
-
-    public final boolean g(jw7 jw7Var) {
-        Layout a;
-        if (d(jw7Var) == this.d && !jw7Var.e() && (a = jw7Var.a()) != null && this.e < a.getLineCount()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean i(jw7 jw7Var) {
-        int d = d(jw7Var);
-        if (d >= 0 && !this.b.isEmpty()) {
-            int i = this.d;
-            if (d < i || d <= i) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean j(Layout layout) {
-        int i = this.e + 1;
-        this.e = i;
-        this.f = 0.0f;
-        if (i >= layout.getLineCount()) {
-            int i2 = this.d + 1;
-            this.d = i2;
-            this.e = 0;
-            this.f = 0.0f;
-            if (i2 >= this.b.size()) {
-                return true;
+        if (uw7Var != null) {
+            lw7Var.l.getClass();
+            Bundle bundle = build.extras;
+            if (bundle != null) {
+                uw7Var.a(bundle);
             }
         }
-        return false;
+        return build;
     }
 
-    public final void k(java.util.ArrayList r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lw7.k(java.util.ArrayList):void");
+    public final void d(String str) {
+        this.f = c(str);
+    }
+
+    public final void e(CharSequence charSequence) {
+        this.e = c(charSequence);
+    }
+
+    public final void f(int i, boolean z) {
+        Notification notification = this.F;
+        if (z) {
+            notification.flags |= i;
+        } else {
+            notification.flags &= ~i;
+        }
+    }
+
+    public final void g(Bitmap bitmap) {
+        IconCompat c;
+        if (bitmap == null) {
+            c = null;
+        } else {
+            if (Build.VERSION.SDK_INT < 27) {
+                Resources resources = this.a.getResources();
+                int dimensionPixelSize = resources.getDimensionPixelSize(2131165308);
+                int dimensionPixelSize2 = resources.getDimensionPixelSize(2131165307);
+                if (bitmap.getWidth() > dimensionPixelSize || bitmap.getHeight() > dimensionPixelSize2) {
+                    double min = Math.min(dimensionPixelSize / Math.max(1, bitmap.getWidth()), dimensionPixelSize2 / Math.max(1, bitmap.getHeight()));
+                    bitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * min), (int) Math.ceil(bitmap.getHeight() * min), true);
+                }
+            }
+            c = IconCompat.c(bitmap);
+        }
+        this.h = c;
+    }
+
+    public final void h(Uri uri) {
+        Notification notification = this.F;
+        notification.sound = uri;
+        notification.audioStreamType = 5;
+        notification.audioAttributes = kw7.a(kw7.d(kw7.c(kw7.b(), 4), 5));
+    }
+
+    public final void i(uw7 uw7Var) {
+        if (this.l != uw7Var) {
+            this.l = uw7Var;
+            if (uw7Var.a != this) {
+                uw7Var.a = this;
+                i(uw7Var);
+            }
+        }
+    }
+
+    public final void j(String str) {
+        this.m = c(str);
+    }
+
+    public final void k(String str) {
+        this.F.tickerText = c(str);
+    }
+
+    public lw7(Context context) {
+        this(context, null);
     }
 }

@@ -1,31 +1,27 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public abstract class z6e implements Iterator {
-    public final Iterator a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class z6e extends TLMethod {
+    public long form_id;
+    public l4c invoice;
 
-    public z6e(Iterator it) {
-        it.getClass();
-        this.a = it;
-    }
-
-    public Object a(Object obj) {
-        return ((Map.Entry) obj).getValue();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ffd.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.a.hasNext();
+    public final String getName() {
+        return "payments.sendStarsForm";
     }
 
     @Override
-    public final Object next() {
-        return a(this.a.next());
-    }
-
-    @Override
-    public final void remove() {
-        this.a.remove();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2040056084);
+        outputSerializedData.writeInt64(this.form_id);
+        this.invoice.serializeToStream(outputSerializedData);
     }
 }

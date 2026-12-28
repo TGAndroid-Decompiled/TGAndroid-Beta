@@ -1,8 +1,24 @@
 package defpackage;
-public final class kef {
-    public final sa7 a;
+public abstract class kef {
+    public final lef a = new lef();
 
-    public kef(sa7 sa7Var) {
-        this.a = sa7Var;
+    public final void a() {
+        lef lefVar = this.a;
+        if (!lefVar.d) {
+            lefVar.d = true;
+            synchronized (lefVar.a) {
+                for (AutoCloseable autoCloseable : lefVar.b.values()) {
+                    lef.a(autoCloseable);
+                }
+                for (AutoCloseable autoCloseable2 : lefVar.c) {
+                    lef.a(autoCloseable2);
+                }
+                lefVar.c.clear();
+            }
+        }
+        b();
+    }
+
+    public void b() {
     }
 }

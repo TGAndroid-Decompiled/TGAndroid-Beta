@@ -1,30 +1,21 @@
 package defpackage;
-
-import android.content.Intent;
-import android.os.Binder;
-import android.os.Process;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessagingService;
-public final class laf extends Binder {
-    public final kb5 a;
-
-    public laf(kb5 kb5Var) {
-        this.a = kb5Var;
+public final class laf extends Exception {
+    public laf(java.lang.Throwable r3, long r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.laf.<init>(java.lang.Throwable, long):void");
     }
 
-    public final void a(maf mafVar) {
-        if (Binder.getCallingUid() == Process.myUid()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "service received new intent via bind strategy");
-            }
-            Intent intent = mafVar.a;
-            FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.a;
-            TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-            firebaseMessagingService.a.execute(new p33(firebaseMessagingService, intent, taskCompletionSource, (byte) 20));
-            taskCompletionSource.getTask().addOnCompleteListener(new oc((byte) 1), new xxe(mafVar, (byte) 10));
-            return;
+    public static laf a(Exception exc, long j) {
+        if (exc instanceof laf) {
+            return (laf) exc;
         }
-        throw new SecurityException("Binding only allowed within app");
+        return new laf(exc, j);
+    }
+
+    public laf(String str) {
+        super(str.concat(" @UNSET"));
+    }
+
+    public laf(Throwable th) {
+        this(th, -9223372036854775807L);
     }
 }

@@ -1,6 +1,10 @@
 package defpackage;
 public abstract class idh {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+    public static final ek2 a(uga ugaVar) {
+        ugaVar.getClass();
+        if (ugaVar instanceof vga) {
+            return a(((vga) ugaVar).a);
+        }
+        return null;
     }
 }

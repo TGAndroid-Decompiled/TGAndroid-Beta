@@ -1,18 +1,27 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class i1e extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class i1e extends TLMethod {
+    public ArrayList<Integer> id = new ArrayList<>();
 
-    public i1e(i1e i1eVar) {
-        super((ViewGroup.MarginLayoutParams) i1eVar);
-        this.a = 0;
-        this.a = i1eVar.a;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return x9d.a(inputSerializedData, i, z);
     }
 
-    public i1e(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override
+    public final String getName() {
+        return "messages.readMessageContents";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(916930423);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

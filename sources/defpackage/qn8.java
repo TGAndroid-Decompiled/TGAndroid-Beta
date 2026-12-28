@@ -1,29 +1,37 @@
 package defpackage;
-public final class qn8 implements a38 {
-    public final int a;
-    public final qhe b;
-    public final a38[] c;
 
-    public qn8(int i, qhe qheVar, a38[] a38VarArr) {
-        this.a = i;
-        this.b = qheVar;
-        this.c = a38VarArr;
-    }
+import java.lang.reflect.Method;
+public abstract class qn8 {
+    public static final Method a;
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = e38.y5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            String[] strArr = (String[]) objArr[1];
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                qhe qheVar = this.b;
-                if (qheVar != null) {
-                    qheVar.a(iArr);
-                }
-                e38.e().n(this.c[0], i3);
+    static {
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
+        int i = 0;
+        while (true) {
+            method = null;
+            if (i >= length) {
+                break;
             }
+            Method method2 = methods[i];
+            if (uy5.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (parameterTypes.length == 1) {
+                    method = parameterTypes[0];
+                }
+                if (uy5.a(method, Throwable.class)) {
+                    method = method2;
+                    break;
+                }
+            }
+            i++;
+        }
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !uy5.a(methods[i2].getName(), "getSuppressed"); i2++) {
         }
     }
 }

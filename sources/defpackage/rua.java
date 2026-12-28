@@ -1,24 +1,23 @@
 package defpackage;
-public final class rua {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final by5 e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final byte i;
+public final class rua implements f7a {
+    @Override
+    public final boolean d() {
+        return true;
+    }
 
-    public rua(String str, String str2, String str3, String str4, by5 by5Var, String str5, String str6, String str7, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = by5Var;
-        this.f = str5;
-        this.g = str6;
-        this.h = str7;
-        this.i = i;
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final e7a f(long j) {
+        h7a h7aVar = new h7a(j, 0L);
+        return new e7a(h7aVar, h7aVar);
+    }
+
+    @Override
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

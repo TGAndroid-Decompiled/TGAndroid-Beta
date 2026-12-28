@@ -1,36 +1,81 @@
 package defpackage;
-public final class fih extends oqh {
-    private static final fih zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
 
-    static {
-        ?? oqhVar = new oqh();
-        zzb = oqhVar;
-        oqh.e(fih.class, oqhVar);
+import java.math.RoundingMode;
+public abstract class fih {
+    public static boolean a(double d) {
+        if (jih.b(d)) {
+            if (d == 0.0d || 52 - Long.numberOfTrailingZeros(jih.a(d)) <= Math.getExponent(d)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new nqh(zzb);
-                }
-                return new oqh();
+    public static boolean b(double d) {
+        if (d > 0.0d && jih.b(d)) {
+            long a = jih.a(d);
+            if ((a & (a - 1)) == 0) {
+                return true;
             }
-            return new lsh(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
         }
-        return (byte) 1;
+        return false;
+    }
+
+    public static int c(double d) {
+        boolean z;
+        boolean b;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        boolean z2 = false;
+        if (d > 0.0d && jih.b(d)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        evh.e("x must be positive and finite", z);
+        int exponent = Math.getExponent(d);
+        if (Math.getExponent(d) >= -1022) {
+            switch (jt3.a[roundingMode.ordinal()]) {
+                case 1:
+                    rrh.b(b(d));
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    z2 = !b(d);
+                    break;
+                case 4:
+                    if (exponent < 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 5:
+                    if (exponent >= 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 6:
+                case 7:
+                case 8:
+                    double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
+                    if (longBitsToDouble * longBitsToDouble > 2.0d) {
+                        z2 = true;
+                        break;
+                    }
+                    break;
+                default:
+                    ua5.i();
+                    return 0;
+            }
+            if (z2) {
+                return exponent + 1;
+            }
+            return exponent;
+        }
+        return c(d * 4.503599627370496E15d) - 52;
     }
 }

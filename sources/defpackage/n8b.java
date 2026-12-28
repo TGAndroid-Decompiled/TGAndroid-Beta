@@ -1,11 +1,8 @@
 package defpackage;
-public final class n8b {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public int h;
+public abstract class n8b {
+    public final int a;
+
+    public n8b(int i) {
+        this.a = i;
+    }
 }

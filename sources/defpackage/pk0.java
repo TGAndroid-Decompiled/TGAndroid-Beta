@@ -1,78 +1,37 @@
 package defpackage;
-
-import org.telegram.messenger.a;
 public final class pk0 implements Runnable {
     public final byte a;
-    public final df[] b;
+    public final int b;
+    public final CharSequence c;
+    public final zk0 d;
 
-    public pk0(df[] dfVarArr, byte b) {
+    public pk0(zk0 zk0Var, int i, CharSequence charSequence, byte b) {
         this.a = b;
-        this.b = dfVarArr;
+        this.d = zk0Var;
+        this.b = i;
+        this.c = charSequence;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        df[] dfVarArr = this.b;
+        CharSequence charSequence = this.c;
+        int i = this.b;
+        zk0 zk0Var = this.d;
         switch (b) {
             case 0:
-                df dfVar = new df(3, null, a.b);
-                dfVarArr[0] = dfVar;
-                dfVar.r(500L);
-                return;
-            case 1:
-                df dfVar2 = dfVarArr[0];
-                if (dfVar2 != null) {
-                    dfVar2.dismiss();
-                    return;
+                kl0 kl0Var = zk0Var.p0;
+                yrg yrgVar = kl0Var.c;
+                yrg yrgVar2 = yrgVar;
+                if (yrgVar == null) {
+                    ?? obj = new Object();
+                    kl0Var.c = obj;
+                    yrgVar2 = obj;
                 }
-                return;
-            case 2:
-                try {
-                    dfVarArr[0].dismiss();
-                } catch (Throwable unused) {
-                }
-                dfVarArr[0] = null;
-                return;
-            case 3:
-                try {
-                    dfVarArr[0].dismiss();
-                } catch (Throwable unused2) {
-                }
-                dfVarArr[0] = null;
-                return;
-            case 4:
-                an.h3(new pk0(dfVarArr, (byte) 6));
-                return;
-            case 5:
-                an.h3(new pk0(dfVarArr, (byte) 7));
-                return;
-            case 6:
-                dfVarArr[0].dismiss();
-                return;
-            case 7:
-                dfVarArr[0].dismiss();
-                return;
-            case 8:
-                df dfVar3 = dfVarArr[0];
-                if (dfVar3 != null) {
-                    dfVar3.dismiss();
-                    return;
-                }
-                return;
-            case 9:
-                try {
-                    dfVarArr[0].dismiss();
-                } catch (Throwable unused3) {
-                }
-                dfVarArr[0] = null;
+                yrgVar2.a(i, charSequence);
                 return;
             default:
-                try {
-                    dfVarArr[0].dismiss();
-                } catch (Throwable unused4) {
-                }
-                dfVarArr[0] = null;
+                zk0Var.U(i, charSequence);
                 return;
         }
     }

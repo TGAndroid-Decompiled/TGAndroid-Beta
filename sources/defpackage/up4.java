@@ -1,12 +1,25 @@
 package defpackage;
+public final class up4 {
+    public final String a;
+    public final int b = 2;
+    public final Runnable c;
+    public final float d;
+    public final float e;
+    public final ep f;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class up4 extends FrameLayout {
-    public tj9 a;
+    public up4(String str, float f, float f2, ep epVar) {
+        this.a = str;
+        this.d = f;
+        this.e = f2;
+        this.f = epVar;
+    }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public up4(String str) {
+        this.a = str;
+    }
+
+    public up4(String str, Runnable runnable) {
+        this.a = str;
+        this.c = runnable;
     }
 }

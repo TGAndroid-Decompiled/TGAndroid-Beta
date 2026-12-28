@@ -1,91 +1,39 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class o78 {
-    public final p78 a = new p78();
-    public final te8 b = new te8(0, new byte[65025]);
-    public int c = -1;
-    public int d;
-    public boolean e;
+import android.animation.ValueAnimator;
+import android.widget.TextView;
+public final class o78 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final a88 b;
 
-    public final int a(int i) {
-        int i2;
-        int i3 = 0;
-        this.d = 0;
-        do {
-            int i4 = this.d;
-            int i5 = i + i4;
-            p78 p78Var = this.a;
-            if (i5 >= p78Var.c) {
-                break;
-            }
-            int[] iArr = p78Var.f;
-            this.d = i4 + 1;
-            i2 = iArr[i5];
-            i3 += i2;
-        } while (i2 == 255);
-        return i3;
+    public o78(a88 a88Var, byte b) {
+        this.a = b;
+        this.b = a88Var;
     }
 
-    public final boolean b(pg3 pg3Var) {
-        boolean z;
-        boolean z2;
-        int i;
-        if (pg3Var != null) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        a88 a88Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                a88Var.e0 = floatValue;
+                a88Var.h(floatValue);
+                a88Var.setAlpha(a88Var.e0);
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                a6 a6Var = a88Var.e;
+                a6Var.setScaleX(nm.V1(0.8f, 1.0f, floatValue2));
+                a6Var.setScaleY(nm.V1(0.8f, 1.0f, floatValue2));
+                a6Var.setAlpha(nm.V1(0.0f, 1.0f, floatValue2));
+                TextView textView = a88Var.x;
+                textView.setScaleX(nm.V1(1.0f, 0.9f, floatValue2));
+                textView.setScaleY(nm.V1(1.0f, 0.9f, floatValue2));
+                textView.setAlpha(nm.V1(1.0f, 0.0f, floatValue2));
+                a88Var.s.setAlpha(nm.V1(0.0f, 1.0f, floatValue2));
+                return;
         }
-        i4h.q(z);
-        boolean z3 = this.e;
-        te8 te8Var = this.b;
-        if (z3) {
-            this.e = false;
-            te8Var.K(0);
-        }
-        while (!this.e) {
-            int i2 = this.c;
-            p78 p78Var = this.a;
-            if (i2 < 0) {
-                if (p78Var.b(pg3Var, -1L) && p78Var.a(pg3Var, true)) {
-                    int i3 = p78Var.d;
-                    if ((p78Var.a & 1) == 1 && te8Var.c == 0) {
-                        i3 += a(0);
-                        i = this.d;
-                    } else {
-                        i = 0;
-                    }
-                    try {
-                        pg3Var.j(i3, false);
-                        this.c = i;
-                        i2 = i;
-                    } catch (EOFException unused) {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            int a = a(i2);
-            int i4 = this.c + this.d;
-            if (a > 0) {
-                te8Var.c(te8Var.c + a);
-                try {
-                    pg3Var.d(te8Var.a, te8Var.c, a, false);
-                    te8Var.M(te8Var.c + a);
-                    if (p78Var.f[i4 - 1] != 255) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    this.e = z2;
-                } catch (EOFException unused2) {
-                }
-            }
-            if (i4 == p78Var.c) {
-                i4 = -1;
-            }
-            this.c = i4;
-        }
-        return true;
     }
 }

@@ -1,639 +1,187 @@
 package defpackage;
 
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 public abstract class nsh {
-    public static final Class a;
-    public static final wsh b;
-    public static final wsh c;
-
-    static {
-        Class<?> cls;
-        Class<?> cls2;
-        wsh wshVar = null;
-        try {
-            cls = Class.forName("com.google.protobuf.GeneratedMessage");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
-        } catch (Throwable unused2) {
-            cls2 = null;
-        }
-        if (cls2 != null) {
-            try {
-                wshVar = (wsh) cls2.getConstructor(null).newInstance(null);
-            } catch (Throwable unused3) {
-            }
-        }
-        b = wshVar;
-        c = new Object();
-    }
-
-    public static void a(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    int intValue = ((Integer) list.get(i4)).intValue();
-                    i3 += zph.o((intValue << 1) ^ (intValue >> 31));
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    int intValue2 = ((Integer) list.get(i2)).intValue();
-                    zphVar.j((intValue2 << 1) ^ (intValue2 >> 31));
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                int intValue3 = ((Integer) list.get(i2)).intValue();
-                zphVar.j(i << 3);
-                zphVar.j((intValue3 << 1) ^ (intValue3 >> 31));
-                i2++;
-            }
-        }
-    }
-
-    public static void b(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    long longValue = ((Long) list.get(i4)).longValue();
-                    i3 += zph.p((longValue << 1) ^ (longValue >> 63));
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    long longValue2 = ((Long) list.get(i2)).longValue();
-                    zphVar.l((longValue2 << 1) ^ (longValue2 >> 63));
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                long longValue3 = ((Long) list.get(i2)).longValue();
-                zphVar.k(i, (longValue3 << 1) ^ (longValue3 >> 63));
-                i2++;
-            }
-        }
-    }
-
-    public static void c(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    i3 += zph.o(((Integer) list.get(i4)).intValue());
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    zphVar.j(((Integer) list.get(i2)).intValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                int intValue = ((Integer) list.get(i2)).intValue();
-                zphVar.j(i << 3);
-                zphVar.j(intValue);
-                i2++;
-            }
-        }
-    }
-
-    public static void d(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    i3 += zph.p(((Long) list.get(i4)).longValue());
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    zphVar.l(((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                zphVar.k(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
-        }
-    }
-
-    public static boolean e(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
-    }
-
-    public static int f(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof pqh) {
-            pqh pqhVar = (pqh) list;
-            int i2 = 0;
-            while (i < size) {
-                pqhVar.g(i);
-                i2 += zph.m(pqhVar.b[i]);
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            i3 += zph.m(((Integer) list.get(i)).intValue());
-            i++;
-        }
-        return i3;
-    }
-
-    public static int g(int i, List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        return (zph.o(i << 3) + 4) * size;
-    }
-
-    public static int h(int i, List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        return (zph.o(i << 3) + 8) * size;
-    }
-
-    public static int i(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof pqh) {
-            pqh pqhVar = (pqh) list;
-            int i2 = 0;
-            while (i < size) {
-                pqhVar.g(i);
-                i2 += zph.m(pqhVar.b[i]);
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            i3 += zph.m(((Integer) list.get(i)).intValue());
-            i++;
-        }
-        return i3;
-    }
-
-    public static int j(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof srh) {
-            srh srhVar = (srh) list;
-            int i2 = 0;
-            while (i < size) {
-                srhVar.g(i);
-                i2 += zph.p(srhVar.b[i]);
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            i3 += zph.p(((Long) list.get(i)).longValue());
-            i++;
-        }
-        return i3;
-    }
-
-    public static int k(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof pqh) {
-            pqh pqhVar = (pqh) list;
-            int i2 = 0;
-            while (i < size) {
-                pqhVar.g(i);
-                int i3 = pqhVar.b[i];
-                i2 += zph.o((i3 << 1) ^ (i3 >> 31));
-                i++;
-            }
-            return i2;
-        }
-        int i4 = 0;
-        while (i < size) {
-            int intValue = ((Integer) list.get(i)).intValue();
-            i4 += zph.o((intValue << 1) ^ (intValue >> 31));
-            i++;
-        }
-        return i4;
-    }
-
-    public static int l(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof srh) {
-            srh srhVar = (srh) list;
-            int i2 = 0;
-            while (i < size) {
-                srhVar.g(i);
-                long j = srhVar.b[i];
-                i2 += zph.p((j << 1) ^ (j >> 63));
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            long longValue = ((Long) list.get(i)).longValue();
-            i3 += zph.p((longValue << 1) ^ (longValue >> 63));
-            i++;
-        }
-        return i3;
-    }
-
-    public static int m(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof pqh) {
-            pqh pqhVar = (pqh) list;
-            int i2 = 0;
-            while (i < size) {
-                pqhVar.g(i);
-                i2 += zph.o(pqhVar.b[i]);
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            i3 += zph.o(((Integer) list.get(i)).intValue());
-            i++;
-        }
-        return i3;
-    }
-
-    public static int n(List list) {
-        int size = list.size();
-        int i = 0;
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof srh) {
-            srh srhVar = (srh) list;
-            int i2 = 0;
-            while (i < size) {
-                srhVar.g(i);
-                i2 += zph.p(srhVar.b[i]);
-                i++;
-            }
-            return i2;
-        }
-        int i3 = 0;
-        while (i < size) {
-            i3 += zph.p(((Long) list.get(i)).longValue());
-            i++;
-        }
-        return i3;
-    }
-
-    public static void o(wsh wshVar, Object obj, Object obj2) {
-        wshVar.getClass();
-        oqh oqhVar = (oqh) obj;
-        vsh vshVar = oqhVar.zzc;
-        vsh vshVar2 = ((oqh) obj2).zzc;
-        vsh vshVar3 = vsh.e;
-        if (!vshVar3.equals(vshVar2)) {
-            if (vshVar3.equals(vshVar)) {
-                vshVar.getClass();
-                vshVar2.getClass();
-                int[] copyOf = Arrays.copyOf(vshVar.a, 0);
-                System.arraycopy(vshVar2.a, 0, copyOf, 0, 0);
-                Object[] copyOf2 = Arrays.copyOf(vshVar.b, 0);
-                System.arraycopy(vshVar2.b, 0, copyOf2, 0, 0);
-                vshVar = new vsh(copyOf, copyOf2, true);
+    public static tn7 a(float[] fArr, float[] fArr2, float f, float f2, int[] iArr, float f3) {
+        int[][] iArr2;
+        float f4;
+        float f5;
+        int[][] iArr3;
+        int i;
+        int i2;
+        float f6;
+        float f7;
+        float f8;
+        int length = fArr.length;
+        ?? obj = new Object();
+        float f9 = 0.0f;
+        if (length == 0) {
+            if (f3 > 0.0f) {
+                f8 = f3;
             } else {
-                vshVar.getClass();
-                if (!vshVar2.equals(vshVar3)) {
-                    if (vshVar.d) {
-                        System.arraycopy(vshVar2.a, 0, vshVar.a, 0, 0);
-                        System.arraycopy(vshVar2.b, 0, vshVar.b, 0, 0);
+                f8 = 1.0f;
+            }
+            obj.a = Math.max(f, Math.min(f2, f8));
+            obj.b = new float[0];
+            obj.c = new int[0];
+            obj.e = new int[0];
+            return obj;
+        }
+        obj.f = Float.MAX_VALUE;
+        Integer[] numArr = new Integer[length];
+        for (int i3 = 0; i3 < length; i3++) {
+            numArr[i3] = Integer.valueOf(i3);
+        }
+        if (iArr != null) {
+            Arrays.sort(numArr, new a11(iArr, (byte) 8));
+        }
+        int[] iArr4 = new int[length];
+        for (int i4 = 0; i4 < length; i4++) {
+            iArr4[i4] = numArr[i4].intValue();
+        }
+        int i5 = 1;
+        if (length <= 1) {
+            iArr2 = new int[][]{iArr4};
+        } else {
+            Integer[] numArr2 = new Integer[length];
+            for (int i6 = 0; i6 < length; i6++) {
+                numArr2[i6] = Integer.valueOf(iArr4[i6]);
+            }
+            Arrays.sort(numArr2, new lp3(fArr, (byte) 3));
+            int[] iArr5 = new int[length];
+            int[] iArr6 = new int[length];
+            for (int i7 = 0; i7 < length; i7++) {
+                iArr5[i7] = numArr2[i7].intValue();
+                iArr6[(length - 1) - i7] = numArr2[i7].intValue();
+            }
+            if (Arrays.equals(iArr5, iArr4)) {
+                iArr2 = new int[][]{iArr4, iArr6};
+            } else {
+                iArr2 = Arrays.equals(iArr6, iArr4) ? new int[][]{iArr4, iArr5} : new int[][]{iArr4, iArr5, iArr6};
+            }
+        }
+        int[][] iArr7 = iArr2;
+        if (length <= 8) {
+            int i8 = length - 1;
+            int i9 = 1 << i8;
+            iArr3 = new int[i9];
+            int i10 = 0;
+            while (i10 < i9) {
+                int[] iArr8 = new int[Integer.bitCount(i10) + 1];
+                float f10 = f9;
+                int i11 = 0;
+                int i12 = 1;
+                for (int i13 = 0; i13 < i8; i13++) {
+                    if ((i10 & (1 << i13)) != 0) {
+                        iArr8[i11] = i12;
+                        i12 = 1;
+                        i11++;
                     } else {
-                        yaf.a();
-                        return;
+                        i12++;
                     }
                 }
+                iArr8[i11] = i12;
+                iArr3[i10] = iArr8;
+                i10++;
+                f9 = f10;
             }
-        }
-        oqhVar.zzc = vshVar;
-    }
-
-    public static void p(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Boolean) list.get(i4)).getClass();
-                    i3++;
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    zphVar.a(((Boolean) list.get(i2)).booleanValue() ? (byte) 1 : (byte) 0);
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                boolean booleanValue = ((Boolean) list.get(i2)).booleanValue();
-                zphVar.j(i << 3);
-                zphVar.a(booleanValue ? (byte) 1 : (byte) 0);
-                i2++;
-            }
-        }
-    }
-
-    public static void q(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Double) list.get(i4)).getClass();
-                    i3 += 8;
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    zphVar.g(Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                zphVar.f(i, Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
-                i2++;
-            }
-        }
-    }
-
-    public static void r(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    i3 += zph.m(((Integer) list.get(i4)).intValue());
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    int intValue = ((Integer) list.get(i2)).intValue();
-                    if (intValue >= 0) {
-                        zphVar.j(intValue);
+            f4 = f9;
+            f5 = 1.0f;
+        } else {
+            f4 = 0.0f;
+            ArrayList arrayList = new ArrayList();
+            int i14 = 1;
+            while (i14 <= length) {
+                int i15 = length / i14;
+                int i16 = length % i14;
+                int[] iArr9 = new int[i14];
+                int[] iArr10 = new int[i14];
+                int i17 = 0;
+                while (i17 < i14) {
+                    if (i17 < i16) {
+                        i = i5;
                     } else {
-                        zphVar.l(intValue);
+                        i = 0;
                     }
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                int intValue2 = ((Integer) list.get(i2)).intValue();
-                zphVar.j(i << 3);
-                if (intValue2 >= 0) {
-                    zphVar.j(intValue2);
-                } else {
-                    zphVar.l(intValue2);
-                }
-                i2++;
-            }
-        }
-    }
-
-    public static void s(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Integer) list.get(i4)).getClass();
-                    i3 += 4;
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    zphVar.e(((Integer) list.get(i2)).intValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                zphVar.d(i, ((Integer) list.get(i2)).intValue());
-                i2++;
-            }
-        }
-    }
-
-    public static void t(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Long) list.get(i4)).getClass();
-                    i3 += 8;
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    zphVar.g(((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                zphVar.f(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
-        }
-    }
-
-    public static void u(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Float) list.get(i4)).getClass();
-                    i3 += 4;
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    zphVar.e(Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                zphVar.d(i, Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
-                i2++;
-            }
-        }
-    }
-
-    public static void v(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    i3 += zph.m(((Integer) list.get(i4)).intValue());
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    int intValue = ((Integer) list.get(i2)).intValue();
-                    if (intValue >= 0) {
-                        zphVar.j(intValue);
+                    iArr9[i17] = i15 + i;
+                    if (i17 >= i14 - i16) {
+                        i2 = 1;
                     } else {
-                        zphVar.l(intValue);
+                        i2 = 0;
                     }
-                    i2++;
+                    iArr10[i17] = i2 + i15;
+                    i17++;
+                    i5 = 1;
                 }
-                return;
-            }
-            while (i2 < list.size()) {
-                int intValue2 = ((Integer) list.get(i2)).intValue();
-                zphVar.j(i << 3);
-                if (intValue2 >= 0) {
-                    zphVar.j(intValue2);
-                } else {
-                    zphVar.l(intValue2);
+                arrayList.add(iArr9);
+                if (i16 != 0) {
+                    arrayList.add(iArr10);
                 }
-                i2++;
+                i14++;
+                i5 = 1;
             }
+            f5 = 1.0f;
+            iArr3 = (int[][]) arrayList.toArray(new int[0]);
         }
-    }
-
-    public static void w(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    i3 += zph.p(((Long) list.get(i4)).longValue());
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    zphVar.l(((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
+        float[] fArr3 = new float[length];
+        for (int i18 = 0; i18 < length; i18++) {
+            float f11 = fArr[i18];
+            if (f11 > f4) {
+                f7 = f5 / f11;
+            } else {
+                f7 = f4;
             }
-            while (i2 < list.size()) {
-                zphVar.k(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
+            fArr3[i18] = f7;
         }
-    }
-
-    public static void x(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Integer) list.get(i4)).getClass();
-                    i3 += 4;
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    zphVar.e(((Integer) list.get(i2)).intValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                zphVar.d(i, ((Integer) list.get(i2)).intValue());
-                i2++;
-            }
+        float[] fArr4 = new float[length];
+        for (int i19 = 0; i19 < length; i19++) {
+            fArr4[i19] = fArr2[i19];
         }
-    }
-
-    public static void y(int i, List list, fqh fqhVar, boolean z) {
-        if (list != null && !list.isEmpty()) {
-            zph zphVar = (zph) fqhVar.a;
-            int i2 = 0;
-            if (z) {
-                zphVar.i(i, 2);
-                int i3 = 0;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    ((Long) list.get(i4)).getClass();
-                    i3 += 8;
-                }
-                zphVar.j(i3);
-                while (i2 < list.size()) {
-                    zphVar.g(((Long) list.get(i2)).longValue());
-                    i2++;
-                }
-                return;
-            }
-            while (i2 < list.size()) {
-                zphVar.f(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
+        sn7 sn7Var = new sn7(f, f2, f3, fArr, fArr4);
+        float f12 = f5 / f2;
+        float f13 = f5 / f;
+        if (f3 > f4) {
+            f6 = f5 / f3;
+        } else {
+            f6 = f4;
         }
+        sn7 sn7Var2 = new sn7(f12, f13, f6, fArr3, fArr4);
+        int length2 = iArr7.length;
+        int i20 = 0;
+        tn7 tn7Var = obj;
+        while (i20 < length2) {
+            int[] iArr11 = iArr7[i20];
+            int i21 = 0;
+            for (int i22 = 0; i22 < iArr11.length; i22++) {
+                if (iArr11[i22] != iArr4[i22]) {
+                    i21++;
+                }
+            }
+            float f14 = i21 * 0.05f;
+            int length3 = iArr3.length;
+            int i23 = 0;
+            tn7 tn7Var2 = tn7Var;
+            while (i23 < length3) {
+                int[] iArr12 = iArr3[i23];
+                sn7 sn7Var3 = sn7Var;
+                int[] iArr13 = iArr11;
+                float f15 = f14;
+                tn7 tn7Var3 = tn7Var2;
+                sn7Var3.a(iArr13, iArr12, f15, tn7Var3, false);
+                if (iArr12.length > 1) {
+                    sn7Var2.a(iArr13, iArr12, f15, tn7Var3, true);
+                }
+                i23++;
+                tn7Var2 = tn7Var3;
+                sn7Var = sn7Var3;
+                iArr11 = iArr13;
+                f14 = f15;
+            }
+            i20++;
+            sn7Var = sn7Var;
+            tn7Var = tn7Var2;
+        }
+        return tn7Var;
     }
 }

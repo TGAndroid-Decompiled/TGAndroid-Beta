@@ -2,25 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class h3d extends TLMethod {
-    public String lang_pack;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 16));
-    }
+public final class h3d extends g3d {
+    public String email;
 
     @Override
     public final String getName() {
-        return "langpack.getLanguages";
+        return "account.emailVerified";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.email = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1120311183);
-        outputSerializedData.writeString(this.lang_pack);
+        outputSerializedData.writeInt32(731303195);
+        outputSerializedData.writeString(this.email);
     }
 }

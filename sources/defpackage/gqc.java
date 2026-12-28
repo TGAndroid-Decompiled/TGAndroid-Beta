@@ -2,22 +2,57 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class gqc extends eqc {
+import org.telegram.tgnet.TLObject;
+public final class gqc extends TLObject {
+    public int acquired_count;
+    public long bid_amount;
+    public int bid_date;
+    private int flags;
+    public long min_bid_amount;
+    public cic peer;
+    public boolean returned;
+
+    public static gqc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (787403204 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (gqc) TLObject.TLdeserialize("starGiftAuctionUserState", tLObject, inputSerializedData, i, z);
+    }
+
     @Override
     public final String getName() {
-        return "updates.differenceEmpty";
+        return "starGiftAuctionUserState";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.date = inputSerializedData.readInt32(z);
-        this.seq = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.returned = TLObject.hasFlag(readInt32, 2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.bid_amount = inputSerializedData.readInt64(z);
+            this.bid_date = inputSerializedData.readInt32(z);
+            this.min_bid_amount = inputSerializedData.readInt64(z);
+            this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.acquired_count = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1567990072);
-        outputSerializedData.writeInt32(this.date);
-        outputSerializedData.writeInt32(this.seq);
+        outputSerializedData.writeInt32(787403204);
+        int flag = TLObject.setFlag(this.flags, 2, this.returned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.bid_amount);
+            outputSerializedData.writeInt32(this.bid_date);
+            outputSerializedData.writeInt64(this.min_bid_amount);
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.acquired_count);
     }
 }

@@ -1,17 +1,28 @@
 package defpackage;
-public final class o2h implements t68 {
-    public static final o2h a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)));
+import java.lang.ref.WeakReference;
+public final class o2h extends WeakReference {
+    public final int a;
+
+    public o2h(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == o2h.class) {
+            if (this == obj) {
+                return true;
+            }
+            o2h o2hVar = (o2h) obj;
+            if (this.a == o2hVar.a && get() == o2hVar.get()) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

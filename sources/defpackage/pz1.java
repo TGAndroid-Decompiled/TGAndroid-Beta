@@ -1,62 +1,55 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.SharedPreferences;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.UndoView;
-public final class pz1 implements View.OnClickListener {
-    public final rx1 a;
-    public final Activity b;
-    public final ChatActivityEnterView c;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class pz1 implements ok, re {
+    public final String a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public pz1(ChatActivityEnterView chatActivityEnterView, rx1 rx1Var, Activity activity) {
-        this.c = chatActivityEnterView;
-        this.a = rx1Var;
-        this.b = activity;
+    public pz1(sz1 sz1Var, View view, Object obj, String str, Object obj2, uu6 uu6Var, boolean z) {
+        this.c = sz1Var;
+        this.d = view;
+        this.e = obj;
+        this.a = str;
+        this.f = obj2;
+        this.h = uu6Var;
+        this.b = z;
     }
 
     @Override
-    public final void onClick(View view) {
-        String str;
-        int i;
-        int i2;
-        ChatActivityEnterView chatActivityEnterView = this.c;
-        ImageView imageView = chatActivityEnterView.A2;
-        rx1 rx1Var = this.a;
-        if (rx1Var == null) {
-            return;
+    public final void C(int i, int i2, boolean z) {
+        boolean z2 = this.b;
+        ((sz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (uu6) this.h, z2);
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        uh2 uh2Var = (uh2) this.c;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
+        uh2Var.getClass();
+        long j = ((qzc) this.d).id;
+        int i2 = 1;
+        if (uh2Var.h1 == 1) {
+            i2 = 0;
         }
-        chatActivityEnterView.Y2 = !chatActivityEnterView.Y2;
-        v83 v83Var = chatActivityEnterView.i0;
-        if (v83Var == null) {
-            v83Var = new v83(this.b, 2131231519);
-            chatActivityEnterView.i0 = v83Var;
-        }
-        v83Var.a(chatActivityEnterView.Y2, true);
-        imageView.setImageDrawable(chatActivityEnterView.i0);
-        SharedPreferences.Editor edit = kq7.w1(chatActivityEnterView.U).c4.edit();
-        edit.putBoolean("silent_" + chatActivityEnterView.I3, chatActivityEnterView.Y2).commit();
-        c58.n(chatActivityEnterView.U).c0(chatActivityEnterView.I3, rx1Var.c(), true);
-        rx1Var.o6();
-        UndoView undoView = rx1Var.R3;
-        if (undoView != null) {
-            if (!chatActivityEnterView.Y2) {
-                i2 = 54;
-            } else {
-                i2 = 55;
-            }
-            undoView.j(i2, 0L, null);
-        }
-        if (chatActivityEnterView.Y2) {
-            str = "AccDescrChanSilentOn";
-            i = 2131754902;
-        } else {
-            str = "AccDescrChanSilentOff";
-            i = 2131754903;
-        }
-        imageView.setContentDescription(qo6.M0(i, str));
-        chatActivityEnterView.F2(true);
+        uh2Var.F0(j, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, i2, false);
+    }
+
+    public pz1(uh2 uh2Var, qzc qzcVar, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
+        this.c = uh2Var;
+        this.d = qzcVar;
+        this.e = tLObject;
+        this.f = tL_chatAdminRights;
+        this.h = tL_chatBannedRights;
+        this.a = str;
+        this.b = z;
     }
 }

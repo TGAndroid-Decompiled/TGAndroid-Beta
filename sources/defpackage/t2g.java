@@ -1,24 +1,21 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-public abstract class t2g {
-    public static void a(InputStream inputStream, ByteArrayOutputStream byteArrayOutputStream) {
-        inputStream.getClass();
-        byte[] bArr = new byte[8192];
-        int read = inputStream.read(bArr);
-        while (read >= 0) {
-            byteArrayOutputStream.write(bArr, 0, read);
-            read = inputStream.read(bArr);
-        }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class t2g extends c4 {
+    public static final Parcelable.Creator<t2g> CREATOR = new r37((byte) 25);
+    public final String a;
+
+    public t2g(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    public static final byte[] b(InputStream inputStream) {
-        inputStream.getClass();
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(8192, inputStream.available()));
-        a(inputStream, byteArrayOutputStream);
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        byteArray.getClass();
-        return byteArray;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 1, this.a);
+        wwh.s(parcel, r);
     }
 }

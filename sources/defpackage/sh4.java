@@ -1,26 +1,44 @@
 package defpackage;
-public final class sh4 implements Runnable {
-    public final byte a;
-    public final xh4 b;
 
-    public sh4(xh4 xh4Var, byte b) {
-        this.a = b;
-        this.b = xh4Var;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class sh4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final xa7 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
+
+    public sh4(int i, xa7 xa7Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = xa7Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? og4.t(null, document) : str;
+        a();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        xh4 xh4Var = this.b;
-        switch (b) {
-            case 0:
-                xh4Var.a0 = false;
-                xh4Var.W = true;
-                xh4Var.h();
-                return;
-            default:
-                xh4Var.post(new sh4(xh4Var, (byte) 0));
-                return;
+    public final void a() {
+        boolean z;
+        boolean z2 = false;
+        String str = this.c;
+        if (str != null) {
+            z = mq1.u(str);
+        } else {
+            z = false;
         }
+        int i = this.a;
+        if (!z) {
+            og4.I(i);
+            z = og4.L(this.b).exists();
+        }
+        this.f = z;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && og4.I(i).V(str2)) {
+            z2 = true;
+        }
+        this.g = z2;
     }
 }

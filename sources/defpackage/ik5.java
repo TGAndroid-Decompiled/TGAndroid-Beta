@@ -1,37 +1,50 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.LaunchActivity;
-public final class ik5 extends a {
-    public final ol2 L1;
-    public final pl5 M1;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ik5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final kk5 b;
 
-    public ik5(pl5 pl5Var, LaunchActivity launchActivity, ol2 ol2Var) {
-        super(launchActivity, null);
-        this.M1 = pl5Var;
-        this.L1 = ol2Var;
+    public ik5(kk5 kk5Var, byte b) {
+        this.a = b;
+        this.b = kk5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
-            canvas.save();
-            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - an.M(1.0f));
-            ol2 ol2Var = this.L1;
-            ol2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
-            ol2Var.draw(canvas);
-            canvas.restore();
-            invalidate();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        kk5 kk5Var = this.b;
+        switch (b) {
+            case 0:
+                if (kk5Var.f0 == animator) {
+                    kk5Var.f0 = null;
+                    kk5Var.b();
+                    return;
+                }
+                return;
+            default:
+                if (kk5Var.e0 == animator) {
+                    kk5Var.e0 = null;
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.M1.b.invalidate();
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                jk5 jk5Var = this.b.d0;
+                if (jk5Var != null) {
+                    ((sj8) jk5Var).a.i0.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
     }
 }

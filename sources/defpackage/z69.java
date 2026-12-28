@@ -1,125 +1,167 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import java.util.HashMap;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class z69 implements qhe {
-    public final byte a = 0;
-    public final boolean b;
-    public final Object c;
-    public final a38 d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+public class z69 extends dz0 {
+    public final Bitmap k1;
+    public final TextView l1;
+    public final TextView m1;
+    public final TextView n1;
+    public final int o1;
+    public final sa9 p1;
+    public boolean q1;
+    public int r1;
 
-    public z69(pja pjaVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
-        this.d = pjaVar;
-        this.b = z;
-        this.e = linkedHashSet;
-        this.c = str;
-        this.f = hashMap;
-        this.g = arrayList;
+    public z69(Context context, String str, String str2, String str3, boolean z) {
+        super(1, (wie) null, context, false);
+        Bitmap bitmap;
+        D();
+        this.R = str;
+        this.S = true;
+        u51 u51Var = new u51(context, (byte) 5);
+        u51Var.setScaleType(ImageView.ScaleType.FIT_XY);
+        u51Var.setOutlineProvider(new hk((byte) 11));
+        u51Var.setClipToOutline(true);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(0, nm.M(16.0f), 0, 0);
+        Bitmap bitmap2 = this.k1;
+        try {
+            HashMap hashMap = new HashMap();
+            hashMap.put(n64.a, x74.M);
+            hashMap.put(n64.c, 0);
+            efe efeVar = new efe((byte) 0);
+            bitmap = efeVar.a(str2, 768, 768, hashMap, bitmap2, 1.0f, -1, -16777216);
+            this.o1 = efeVar.e;
+        } catch (Exception e) {
+            tg4.g(e, true);
+            bitmap = null;
+        }
+        this.k1 = bitmap;
+        u51Var.setImageBitmap(bitmap);
+        ?? imageView = new ImageView(context);
+        this.p1 = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        imageView.setBackgroundColor(-1);
+        y69 y69Var = new y69(this, context, u51Var);
+        y69Var.addView(u51Var, nqh.c(-1.0f, -1));
+        y69Var.addView((View) imageView, nqh.e(60, 60, 17));
+        linearLayout.addView(y69Var, nqh.t(220, 220, 1, 30, 0, 30, 0));
+        TextView textView = new TextView(context);
+        this.l1 = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setText(str3);
+        textView.setGravity(1);
+        linearLayout.addView(textView, nqh.d(-1, -2.0f, 0, 40.0f, 8.0f, 40.0f, 8.0f));
+        TextView textView2 = new TextView(context);
+        this.m1 = textView2;
+        textView2.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(nm.o());
+        textView2.setText(ki6.M0(2131745004, null));
+        textView2.setOnClickListener(new zx8(this, context, (byte) 4));
+        linearLayout.addView(textView2, nqh.t(-1, 48, 80, 16, 15, 16, 3));
+        if (z) {
+            TextView textView3 = new TextView(context);
+            this.n1 = textView3;
+            textView3.setPadding(nm.M(34.0f), 0, nm.M(34.0f), 0);
+            textView3.setGravity(17);
+            textView3.setTextSize(1, 14.0f);
+            textView3.setText(ki6.M0(2131745014, null));
+            textView3.setOnClickListener(new zx8(str2, context, (byte) 5));
+            linearLayout.addView(textView3, nqh.t(-1, 48, 80, 16, 3, 16, 16));
+        }
+        updateColors();
+        ScrollView scrollView = new ScrollView(context);
+        scrollView.addView(linearLayout);
+        this.Q = scrollView;
     }
 
     @Override
-    public final void a(Object obj) {
-        boolean z;
-        ArrayList<TLRPC.Document> arrayList;
-        ArrayList<TLRPC.Document> arrayList2;
-        byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.g;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        a38 a38Var = this.d;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) a38Var;
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
-                TLRPC.User user = (TLRPC.User) obj4;
-                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) obj3;
-                String str = (String) obj2;
-                Integer num = (Integer) obj;
-                RectF rectF = ProfileActivity.o7;
-                boolean z2 = this.b;
-                if (channelParticipant != null) {
-                    profileActivity.B3(num.intValue(), user, chatParticipant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z2);
-                    return;
-                } else {
-                    profileActivity.B3(num.intValue(), user, chatParticipant, null, null, str, z2);
-                    return;
-                }
-            case 1:
-                pja pjaVar = (pja) a38Var;
-                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
-                String str2 = (String) obj2;
-                HashMap hashMap = (HashMap) obj4;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                Runnable runnable = (Runnable) obj;
-                int i = pjaVar.c0;
-                if (this.b) {
-                    ArrayList u0 = q57.e0(i).u0(5);
-                    for (int i2 = 0; i2 < u0.size(); i2++) {
-                        if (((TLRPC.TL_messages_stickerSet) u0.get(i2)).documents != null && (arrayList2 = ((TLRPC.TL_messages_stickerSet) u0.get(i2)).documents) != null) {
-                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                String W = vh7.W(arrayList2.get(i3), null, null);
-                                long j = arrayList2.get(i3).id;
-                                if (W != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(W.toLowerCase())) {
-                                    linkedHashSet.add(Long.valueOf(j));
-                                }
-                            }
-                        }
-                    }
-                    ArrayList arrayList4 = q57.e0(i).w0[1];
-                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
-                        if ((arrayList4.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).keywords != null && (arrayList = ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).documents) != null) {
-                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                                String W2 = vh7.W(arrayList.get(i5), null, null);
-                                long j2 = arrayList.get(i5).id;
-                                if (W2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(W2)) {
-                                    linkedHashSet.add(Long.valueOf(j2));
-                                }
-                            }
-                        }
-                    }
-                    runnable.run();
-                    return;
-                }
-                q57 e0 = q57.e0(i);
-                String[] strArr = pja.f2;
-                ri riVar = new ri(pjaVar, linkedHashSet, hashMap, arrayList3, runnable);
-                if (pjaVar.d0 == 3) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                e0.Y(strArr, str2, false, riVar, true, z, false, false, 30);
+    public final void m0() {
+        super.m0();
+        try {
+            int i = aje.Bi;
+            int i2 = aje.xi;
+            int u0 = (aje.u0(i2, this.K0) * 17) + (aje.u0(i, this.K0) * 31);
+            int i3 = aje.zi;
+            int u02 = (aje.u0(i3, this.K0) * 13) + u0;
+            int i4 = aje.c6;
+            int u03 = (aje.u0(i4, this.K0) * 7) + u02;
+            int i5 = aje.s6;
+            int u04 = (aje.u0(i5, this.K0) * 5) + u03;
+            int i6 = aje.A6;
+            int u05 = (aje.u0(i6, this.K0) * 3) + u04;
+            int i7 = aje.b5;
+            int u06 = u05 + aje.u0(i7, this.K0);
+            if (this.q1 && u06 == this.r1) {
                 return;
-            default:
-                ((wpa) a38Var).O((TLMethod) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (ipa) obj2, this.b);
-                return;
+            }
+            this.q1 = true;
+            this.r1 = u06;
+            TextView textView = this.m1;
+            if (textView != null) {
+                textView.setTextColor(aje.u0(i, this.K0));
+                aje.G1(textView.getBackground(), aje.u0(i2, this.K0), false);
+                aje.G1(textView.getBackground(), aje.u0(i3, this.K0), true);
+            }
+            TextView textView2 = this.n1;
+            if (textView2 != null) {
+                textView2.setTextColor(aje.u0(i2, this.K0));
+                aje.G1(textView2.getBackground(), ro2.p(aje.u0(i2, this.K0), Math.min(255, Color.alpha(aje.u0(i4, this.K0)) << 1)), true);
+            }
+            TextView textView3 = this.l1;
+            if (textView3 != null) {
+                textView3.setTextColor(aje.u0(i5, this.K0));
+            }
+            vy0 vy0Var = this.n0;
+            if (vy0Var != null) {
+                vy0Var.setTextColor(aje.u0(i6, this.K0));
+            }
+            p0(aje.u0(i7, this.K0));
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
-    public z69(wpa wpaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ipa ipaVar, boolean z) {
-        this.d = wpaVar;
-        this.e = arrayList;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.c = ipaVar;
-        this.b = z;
+    public final void updateColors() {
+        int u0 = aje.u0(aje.Bi, this.K0);
+        TextView textView = this.m1;
+        textView.setTextColor(u0);
+        int M = nm.M(24.0f);
+        int i = aje.xi;
+        int u02 = aje.u0(i, this.K0);
+        int u03 = aje.u0(aje.zi, this.K0);
+        textView.setBackground(aje.h0(M, M, M, M, u02, u03, u03));
+        TextView textView2 = this.n1;
+        if (textView2 != null) {
+            textView2.setTextColor(aje.u0(i, this.K0));
+            textView2.setBackground(aje.d0(ro2.p(aje.u0(i, this.K0), Math.min(255, Color.alpha(aje.u0(aje.c6, this.K0)) << 1)), 7, -1));
+        }
+        int i2 = aje.s6;
+        int u04 = aje.u0(i2, this.K0);
+        TextView textView3 = this.l1;
+        textView3.setTextColor(u04);
+        textView3.setTextColor(aje.u0(i2, this.K0));
+        vy0 vy0Var = this.n0;
+        if (vy0Var != null) {
+            vy0Var.setTextColor(aje.u0(aje.A6, this.K0));
+        }
+        p0(aje.u0(aje.b5, this.K0));
     }
 
-    public z69(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
-        this.d = profileActivity;
-        this.e = channelParticipant;
-        this.f = user;
-        this.g = chatParticipant;
-        this.b = z;
-        this.c = str;
+    public final void z0() {
+        sa9 sa9Var = this.p1;
+        sa9Var.setAutoRepeat(true);
+        sa9Var.f(2131624187, 60, 60, null);
+        sa9Var.d();
     }
 }

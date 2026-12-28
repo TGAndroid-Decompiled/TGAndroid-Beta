@@ -1,27 +1,24 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class htb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final itb b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class htb extends esb {
+    public TLRPC.ChannelParticipant participant;
 
-    public htb(itb itbVar, byte b) {
-        this.a = b;
-        this.b = itbVar;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionParticipantInvite";
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        itb itbVar = this.b;
-        switch (b) {
-            case 0:
-                itbVar.b(valueAnimator);
-                return;
-            default:
-                itbVar.getClass();
-                itbVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-484690728);
+        this.participant.serializeToStream(outputSerializedData);
     }
 }

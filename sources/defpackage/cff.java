@@ -2,25 +2,31 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class cff extends c4 {
-    public static final Parcelable.Creator<cff> CREATOR = new bdf((byte) 12);
-    public final int a;
-    public final nx2 b;
-    public final nff c;
+public final class cff extends w1 {
+    public static final Parcelable.Creator<cff> CREATOR = new v1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
 
-    public cff(int i, nx2 nx2Var, nff nffVar) {
-        this.a = i;
-        this.b = nx2Var;
-        this.c = nffVar;
+    public cff(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? cff.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return emb.k(sb, this.c, "}");
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.k(parcel, 2, this.b, i);
-        g6h.k(parcel, 3, this.c, i);
-        g6h.s(parcel, r);
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

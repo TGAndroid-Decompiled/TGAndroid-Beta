@@ -1,40 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import j$.util.function.IntConsumer$CC;
-import java.lang.ref.WeakReference;
-import java.util.function.IntConsumer;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 public final class sd4 {
-    public final WeakReference a;
-    public final qd4 b;
-    public final td4 c;
+    public final View a;
+    public final Bitmap b;
+    public boolean c;
+    public final Paint d = new Paint(2);
+    public float e;
 
-    public sd4(td4 td4Var, Context context) {
-        this.c = td4Var;
-        this.a = new WeakReference(context);
-        ?? r0 = new IntConsumer() {
-            @Override
-            public final void accept(int i) {
-                td4 td4Var2 = sd4.this.c;
-                if (td4Var2.i0) {
-                    return;
-                }
-                td4Var2.n1(1, 19, Integer.valueOf(i));
-            }
-
-            public final IntConsumer andThen(IntConsumer intConsumer) {
-                return IntConsumer$CC.$default$andThen(this, intConsumer);
-            }
-        };
-        this.b = r0;
-        context.registerDeviceIdChangeListener(new rd4(td4Var.v.a(td4Var.t, null), (byte) 0), r0);
+    public sd4(View view, Bitmap bitmap) {
+        this.a = view;
+        this.b = bitmap;
     }
 
-    public final void a() {
-        Context context = (Context) this.a.get();
-        if (context == null) {
-            return;
+    public static sd4 a(View view) {
+        if (view.getVisibility() == 0 && view.getAlpha() > 0.0f) {
+            int width = view.getWidth();
+            int height = view.getHeight();
+            if (width > 0 && height > 0 && width * height <= 4000000) {
+                try {
+                    Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                    Canvas canvas = new Canvas(createBitmap);
+                    float alpha = view.getAlpha();
+                    view.setAlpha(1.0f);
+                    view.draw(canvas);
+                    view.setAlpha(alpha);
+                    return new sd4(view, createBitmap);
+                } catch (Throwable unused) {
+                    return null;
+                }
+            }
+            return null;
         }
-        context.unregisterDeviceIdChangeListener(this.b);
+        return null;
     }
 }

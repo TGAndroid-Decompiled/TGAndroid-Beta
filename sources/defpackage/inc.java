@@ -1,29 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class inc extends TLObject {
-    public int count;
-    public ArrayList<t7c> positions;
+public final class inc extends gnc {
+    public byte[] data_hash;
+    public String field;
+    public String text;
+    public rnc type;
 
     @Override
     public final String getName() {
-        return "messages.searchResultsPositions";
+        return "secureValueErrorData";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.positions = Vector.deserialize(inputSerializedData, new fjc((byte) 17), z);
+        this.type = rnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.data_hash = inputSerializedData.readByteArray(z);
+        this.field = inputSerializedData.readString(z);
+        this.text = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1404185519);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.positions);
+        outputSerializedData.writeInt32(-391902247);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.data_hash);
+        outputSerializedData.writeString(this.field);
+        outputSerializedData.writeString(this.text);
     }
 }

@@ -1,4 +1,6 @@
 package defpackage;
 public interface dke {
-    void c(ake akeVar);
+    void a(float f);
+
+    void b();
 }

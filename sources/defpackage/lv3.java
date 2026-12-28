@@ -1,38 +1,49 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-public final class lv3 {
-    public static ArrayList j;
-    public static lv3 k;
-    public static final ArrayList l = new ArrayList();
-    public static final px m = new px((byte) 6);
-    public ArrayList a;
-    public SparseIntArray b;
-    public ArrayList c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public o1 i;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.ui.ActionBar.e;
+import org.webrtc.DtmfSender;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class lv3 implements NativeLifecycleLock.NativePointerCallable, re, NativeLifecycleLock.NativeCallable {
+    public final int a;
+    public final int b;
+    public final Object c;
 
-    public static void a(Runnable runnable) {
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            boolean z = a41.a;
-            mk4.g(new RuntimeException("wrong thread"), true);
-            return;
-        }
-        if (j == null) {
-            ArrayList arrayList = l;
-            if (!arrayList.isEmpty()) {
-                j = (ArrayList) kl4.n(1, arrayList);
-            } else {
-                j = new ArrayList(100);
-            }
-            an.h3(m);
-        }
-        j.add(runnable);
+    public lv3(int i, int i2, Object obj) {
+        this.c = obj;
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override
+    public final Object call() {
+        Boolean lambda$startRtcEventLog$39;
+        lambda$startRtcEventLog$39 = ((PeerConnection) this.c).lambda$startRtcEventLog$39(this.a, this.b);
+        return lambda$startRtcEventLog$39;
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        d21 h = zeVar.h(-1, true, true);
+        h.d();
+        ?? tLMethod = new TLMethod();
+        tLMethod.offer_msg_id = this.a;
+        int i2 = this.b;
+        ConnectionsManager.getInstance(i2).sendRequestTyped(tLMethod, new e(i2, (e) this.c, h, zeVar));
+    }
+
+    public lv3(int i, int i2, e eVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = eVar;
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$insertDtmf$1;
+        lambda$insertDtmf$1 = DtmfSender.lambda$insertDtmf$1((String) this.c, this.a, this.b, j);
+        return lambda$insertDtmf$1;
     }
 }

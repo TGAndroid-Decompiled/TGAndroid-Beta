@@ -1,19 +1,18 @@
 package defpackage;
-public final class wb4 extends xb4 {
-    public final rwd c;
 
-    public wb4(long j, rwd rwdVar) {
-        super(j);
-        this.c = rwdVar;
-    }
+import java.util.List;
+public interface wb4 {
+    wb4 a();
 
-    @Override
-    public final void run() {
-        this.c.run();
-    }
+    int b(xb4 xb4Var, o31 o31Var);
 
-    @Override
-    public final String toString() {
-        return super.toString() + this.c;
-    }
+    boolean c(xb4 xb4Var);
+
+    void d(long j, long j2);
+
+    List e();
+
+    void f(yb4 yb4Var);
+
+    void release();
 }

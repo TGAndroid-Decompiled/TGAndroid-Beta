@@ -1,36 +1,25 @@
 package defpackage;
-public final class ex3 implements ax3 {
-    public long a;
-    public long b;
-    public final String c;
-    public final fx3 d;
+public final class ex3 extends uo {
+    public final byte e0;
+    public final nx3 f0;
 
-    public ex3(fx3 fx3Var, String str) {
-        this.d = fx3Var;
-        this.c = str;
+    public ex3(nx3 nx3Var, byte b) {
+        super(false, false, false);
+        this.e0 = b;
+        this.f0 = nx3Var;
     }
 
     @Override
-    public final int getObserverTag() {
-        return 0;
-    }
-
-    @Override
-    public final void i(long j, long j2) {
-        this.b = j;
-        this.a = j2;
-        this.d.b();
-    }
-
-    @Override
-    public final void F(boolean z) {
-    }
-
-    @Override
-    public final void S(String str) {
-    }
-
-    @Override
-    public final void n(long j, long j2) {
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        nx3 nx3Var = this.f0;
+        switch (b) {
+            case 0:
+                nx3Var.invalidate();
+                return;
+            default:
+                nx3Var.invalidate();
+                return;
+        }
     }
 }

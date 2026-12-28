@@ -1,220 +1,135 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class i77 extends c4 {
-    public static final Parcelable.Creator<i77> CREATOR = new gsf((byte) 15);
-    public MediaInfo a;
-    public int b;
-    public boolean c;
-    public double d;
-    public double e;
-    public double f;
-    public long[] h;
-    public String n;
-    public JSONObject r;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class i77 extends ViewGroup {
+    public final GestureDetector a;
+    private final Path b;
+    public final RectF c;
+    public boolean d;
+    public final j77 e;
 
-    public i77(MediaInfo mediaInfo, int i, boolean z, double d, double d2, double d3, long[] jArr, String str) {
-        this.a = mediaInfo;
-        this.b = i;
-        this.c = z;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.h = jArr;
-        this.n = str;
-        if (str != null) {
-            try {
-                this.r = new JSONObject(this.n);
-                return;
-            } catch (JSONException unused) {
-                this.r = null;
-                this.n = null;
-                return;
-            }
-        }
-        this.r = null;
-    }
-
-    public final boolean b(JSONObject jSONObject) {
-        boolean z;
-        long[] jArr;
-        boolean z2;
-        int i;
-        boolean z3 = false;
-        if (jSONObject.has("media")) {
-            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
-            z = true;
-        } else {
-            z = false;
-        }
-        if (jSONObject.has("itemId") && this.b != (i = jSONObject.getInt("itemId"))) {
-            this.b = i;
-            z = true;
-        }
-        if (jSONObject.has("autoplay") && this.c != (z2 = jSONObject.getBoolean("autoplay"))) {
-            this.c = z2;
-            z = true;
-        }
-        double optDouble = jSONObject.optDouble("startTime");
-        if (Double.isNaN(optDouble) != Double.isNaN(this.d) || (!Double.isNaN(optDouble) && Math.abs(optDouble - this.d) > 1.0E-7d)) {
-            this.d = optDouble;
-            z = true;
-        }
-        if (jSONObject.has("playbackDuration")) {
-            double d = jSONObject.getDouble("playbackDuration");
-            if (Math.abs(d - this.e) > 1.0E-7d) {
-                this.e = d;
-                z = true;
-            }
-        }
-        if (jSONObject.has("preloadTime")) {
-            double d2 = jSONObject.getDouble("preloadTime");
-            if (Math.abs(d2 - this.f) > 1.0E-7d) {
-                this.f = d2;
-                z = true;
-            }
-        }
-        if (jSONObject.has("activeTrackIds")) {
-            JSONArray jSONArray = jSONObject.getJSONArray("activeTrackIds");
-            int length = jSONArray.length();
-            jArr = new long[length];
-            for (int i2 = 0; i2 < length; i2++) {
-                jArr[i2] = jSONArray.getLong(i2);
-            }
-            long[] jArr2 = this.h;
-            if (jArr2 != null && jArr2.length == length) {
-                for (int i3 = 0; i3 < length; i3++) {
-                    if (this.h[i3] == jArr[i3]) {
-                    }
-                }
-            }
-            z3 = true;
-            break;
-        } else {
-            jArr = null;
-        }
-        if (z3) {
-            this.h = jArr;
-            z = true;
-        }
-        if (jSONObject.has("customData")) {
-            this.r = jSONObject.getJSONObject("customData");
-            return true;
-        }
-        return z;
-    }
-
-    public final JSONObject d() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            MediaInfo mediaInfo = this.a;
-            if (mediaInfo != null) {
-                jSONObject.put("media", mediaInfo.b());
-            }
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("itemId", i);
-            }
-            jSONObject.put("autoplay", this.c);
-            if (!Double.isNaN(this.d)) {
-                jSONObject.put("startTime", this.d);
-            }
-            double d = this.e;
-            if (d != Double.POSITIVE_INFINITY) {
-                jSONObject.put("playbackDuration", d);
-            }
-            jSONObject.put("preloadTime", this.f);
-            if (this.h != null) {
-                JSONArray jSONArray = new JSONArray();
-                for (long j : this.h) {
-                    jSONArray.put(j);
-                }
-                jSONObject.put("activeTrackIds", jSONArray);
-            }
-            JSONObject jSONObject2 = this.r;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof i77)) {
-            return false;
-        }
-        i77 i77Var = (i77) obj;
-        JSONObject jSONObject = this.r;
-        if (jSONObject != null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        JSONObject jSONObject2 = i77Var.r;
-        if (jSONObject2 != null) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (z != z2) {
-            return false;
-        }
-        if ((jSONObject == null || jSONObject2 == null || t96.a(jSONObject, jSONObject2)) && pg1.d(this.a, i77Var.a) && this.b == i77Var.b && this.c == i77Var.c && (((Double.isNaN(this.d) && Double.isNaN(i77Var.d)) || this.d == i77Var.d) && this.e == i77Var.e && this.f == i77Var.f && Arrays.equals(this.h, i77Var.h))) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Boolean.valueOf(this.c), Double.valueOf(this.d), Double.valueOf(this.e), Double.valueOf(this.f), Integer.valueOf(Arrays.hashCode(this.h)), String.valueOf(this.r)});
+    public i77(j77 j77Var, Context context) {
+        super(context);
+        this.e = j77Var;
+        this.a = new GestureDetector(getContext(), new cp3(this, (byte) 1));
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = true;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.r;
-        if (jSONObject2 == null) {
-            jSONObject = null;
-        } else {
-            jSONObject = jSONObject2.toString();
-        }
-        this.n = jSONObject;
-        int r = g6h.r(parcel, 20293);
-        g6h.k(parcel, 2, this.a, i);
-        int i2 = this.b;
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        boolean z = this.c;
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(z ? 1 : 0);
-        double d = this.d;
-        g6h.q(parcel, 5, 8);
-        parcel.writeDouble(d);
-        double d2 = this.e;
-        g6h.q(parcel, 6, 8);
-        parcel.writeDouble(d2);
-        double d3 = this.f;
-        g6h.q(parcel, 7, 8);
-        parcel.writeDouble(d3);
-        g6h.j(parcel, 8, this.h);
-        g6h.l(parcel, 9, this.n);
-        g6h.s(parcel, r);
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public i77(JSONObject jSONObject) {
-        this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
-        b(jSONObject);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        this.e.c.draw(canvas);
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int height = getHeight();
+        j77 j77Var = this.e;
+        int i5 = j77Var.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = j77Var.f;
+        int i6 = j77Var.b;
+        int c = (height - j77Var.c()) / 2;
+        int width = getWidth();
+        s19 s19Var = j77Var.h;
+        int measuredWidth = (width - s19Var.getMeasuredWidth()) / 2;
+        s19Var.layout(measuredWidth, c, s19Var.getMeasuredWidth() + measuredWidth, s19Var.getMeasuredHeight() + c);
+        g77 g77Var = j77Var.n;
+        g77Var.layout(s19Var.getLeft(), s19Var.getTop(), s19Var.getRight(), g77Var.getMeasuredHeight() + s19Var.getTop());
+        int v = g59.v(12.0f, s19Var.getMeasuredHeight(), c);
+        TextView textView = j77Var.d;
+        textView.layout(nm.M(16.0f) + s19Var.getLeft(), v, s19Var.getRight() - nm.M(16.0f), textView.getMeasuredHeight() + v);
+        int measuredHeight = textView.getMeasuredHeight() + v;
+        TextView textView2 = j77Var.e;
+        int i7 = 8;
+        if (textView2.getVisibility() != 8) {
+            int M = nm.M(4.0f) + measuredHeight;
+            textView2.layout(textView.getLeft(), M, textView.getRight(), textView2.getMeasuredHeight() + M);
+            measuredHeight = textView2.getMeasuredHeight() + M;
+        }
+        int M2 = nm.M(12.0f) + measuredHeight;
+        j77Var.c.setBounds(s19Var.getLeft() - i6, s19Var.getTop() - i5, s19Var.getRight() + i6, i5 + M2);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.layout((s19Var.getRight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + i6, M2, s19Var.getRight() + i6, actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight() + M2);
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getBottom() < i4) {
+            i7 = 0;
+        }
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setVisibility(i7);
+        int M3 = nm.M(6.0f);
+        RectF rectF = this.c;
+        rectF.set(s19Var.getLeft(), s19Var.getTop(), s19Var.getRight(), s19Var.getTop() + (M3 << 1));
+        this.b.reset();
+        Path path = this.b;
+        float f = M3;
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, f, f, direction);
+        rectF.set(i, s19Var.getTop() + M3, i3, i4);
+        this.b.addRect(rectF, direction);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setWillNotDraw(false);
+        super.onMeasure(i, i2);
+        int min = Math.min(Math.min(getMeasuredWidth(), getMeasuredHeight()), (int) (getMeasuredHeight() * 0.66d)) - (nm.M(12.0f) << 1);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE);
+        j77 j77Var = this.e;
+        s19 s19Var = j77Var.h;
+        s19Var.measure(makeMeasureSpec, makeMeasureSpec);
+        j77Var.n.measure(makeMeasureSpec, makeMeasureSpec);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(min - (nm.M(16.0f) << 1), 1073741824);
+        j77Var.d.measure(makeMeasureSpec2, 0);
+        j77Var.e.measure(makeMeasureSpec2, 0);
+        j77Var.f.measure(View.MeasureSpec.makeMeasureSpec(s19Var.getMeasuredWidth() + (j77Var.b << 1), Integer.MIN_VALUE), 0);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Point point = nm.q;
+        int i5 = point.x;
+        int i6 = point.y;
+        j77 j77Var = this.e;
+        if (i5 > i6) {
+            super/*android.app.Dialog*/.dismiss();
+        }
+        if (i != i3 && i2 != i4) {
+            if (!this.d) {
+                j77Var.f();
+            }
+            this.d = false;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e.c && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

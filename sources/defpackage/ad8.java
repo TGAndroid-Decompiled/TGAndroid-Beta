@@ -1,25 +1,34 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class ad8 implements DialogInterface.OnDismissListener {
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
+public final class ad8 implements NativeLifecycleLock.NativeRunnable {
     public final byte a;
-    public final sd8 b;
+    public final PeerConnection b;
+    public final SdpObserver c;
+    public final SessionDescription d;
 
-    public ad8(sd8 sd8Var, byte b) {
+    public ad8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
         this.a = b;
-        this.b = sd8Var;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = sessionDescription;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        sd8 sd8Var = this.b;
+        SessionDescription sessionDescription = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                sd8Var.s0(false);
+                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
                 return;
             default:
-                sd8Var.s0(false);
+                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
                 return;
         }
     }

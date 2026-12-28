@@ -1,17 +1,18 @@
 package defpackage;
-public final class bfg implements t68 {
-    public static final bfg a = new Object();
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)));
+import com.google.android.gms.common.api.Status;
+public final class bfg implements km9 {
+    public final byte a;
+    public final Status b;
+
+    public bfg(Status status, byte b) {
+        this.a = b;
+        this.b = status;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

@@ -1,62 +1,88 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class ov6 extends c4 {
-    public static final Parcelable.Creator<ov6> CREATOR = new vbh((byte) 20);
-    public ArrayList H;
-    public String I;
-    public String J;
-    public ArrayList K;
-    public boolean L;
-    public ArrayList M;
-    public ArrayList N;
-    public ArrayList O;
-    public mv6 P;
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public String s;
-    public int w;
-    public ArrayList x;
-    public ovd y;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public final class ov6 implements Runnable {
+    public final byte a;
+    public final sy6 b;
+    public final TLRPC.TL_messages_stickerSet c;
+
+    public ov6(sy6 sy6Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+        this.a = b;
+        this.b = sy6Var;
+        this.c = tL_messages_stickerSet;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.l(parcel, 3, this.b);
-        g6h.l(parcel, 4, this.c);
-        g6h.l(parcel, 5, this.d);
-        g6h.l(parcel, 6, this.e);
-        g6h.l(parcel, 7, this.f);
-        g6h.l(parcel, 8, this.h);
-        g6h.l(parcel, 9, this.n);
-        g6h.l(parcel, 10, this.r);
-        g6h.l(parcel, 11, this.s);
-        int i2 = this.w;
-        g6h.q(parcel, 12, 4);
-        parcel.writeInt(i2);
-        g6h.p(parcel, 13, this.x);
-        g6h.k(parcel, 14, this.y, i);
-        g6h.p(parcel, 15, this.H);
-        g6h.l(parcel, 16, this.I);
-        g6h.l(parcel, 17, this.J);
-        g6h.p(parcel, 18, this.K);
-        boolean z = this.L;
-        g6h.q(parcel, 19, 4);
-        parcel.writeInt(z ? 1 : 0);
-        g6h.p(parcel, 20, this.M);
-        g6h.p(parcel, 21, this.N);
-        g6h.p(parcel, 22, this.O);
-        g6h.k(parcel, 23, this.P, i);
-        g6h.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        String str = "";
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.c;
+        sy6 sy6Var = this.b;
+        switch (b) {
+            case 0:
+                sy6Var.Q.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
+                sy6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
+                return;
+            case 1:
+                sy6Var.Q.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
+                sy6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
+                return;
+            case 2:
+                xo6 xo6Var = sy6Var.L[4];
+                for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i);
+                    xo6Var.k(document.id, document);
+                }
+                return;
+            case 3:
+                try {
+                    SQLitePreparedStatement executeFast = sy6Var.getMessagesStorage().b.executeFast("REPLACE INTO web_recent_v3 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    executeFast.requery();
+                    executeFast.bindString(1, "s_" + tL_messages_stickerSet.set.id);
+                    executeFast.bindInteger(2, 6);
+                    executeFast.bindString(3, "");
+                    executeFast.bindString(4, "");
+                    executeFast.bindString(5, "");
+                    executeFast.bindInteger(6, 0);
+                    executeFast.bindInteger(7, 0);
+                    executeFast.bindInteger(8, 0);
+                    executeFast.bindInteger(9, 0);
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
+                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer);
+                    executeFast.bindByteBuffer(10, nativeByteBuffer);
+                    executeFast.step();
+                    nativeByteBuffer.reuse();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return;
+                }
+            default:
+                try {
+                    SQLitePreparedStatement executeFast2 = sy6Var.getMessagesStorage().b.executeFast("REPLACE INTO stickersets2 VALUES(?, ?, ?, ?, ?)");
+                    executeFast2.requery();
+                    NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
+                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer2);
+                    executeFast2.bindLong(1, tL_messages_stickerSet.set.id);
+                    executeFast2.bindByteBuffer(2, nativeByteBuffer2);
+                    executeFast2.bindInteger(3, tL_messages_stickerSet.set.hash);
+                    executeFast2.bindLong(4, System.currentTimeMillis());
+                    String str2 = tL_messages_stickerSet.set.short_name;
+                    if (str2 != null) {
+                        str = str2.toLowerCase();
+                    }
+                    executeFast2.bindString(5, str);
+                    executeFast2.step();
+                    nativeByteBuffer2.reuse();
+                    executeFast2.dispose();
+                    return;
+                } catch (Exception e2) {
+                    tg4.g(e2, true);
+                    return;
+                }
+        }
     }
 }

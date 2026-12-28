@@ -1,17 +1,27 @@
 package defpackage;
-public final class gng implements t68 {
-    public static final gng a = new Object();
+
+import java.util.concurrent.Executor;
+public final class gng implements Executor {
+    public static final gng a;
+    public static final gng[] b;
 
     static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new gng[]{r0};
+    }
+
+    public static gng[] values() {
+        return (gng[]) b.clone();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

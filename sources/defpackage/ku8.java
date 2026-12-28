@@ -1,232 +1,84 @@
 package defpackage;
 
-import android.view.MotionEvent;
+import android.content.Context;
 import android.view.View;
-import android.webkit.WebView;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
-public abstract class ku8 extends FrameLayout {
-    public TLRPC.WebPage H;
-    public float I;
-    public boolean J;
-    public boolean K;
-    public int L;
-    public int M;
-    public float N;
-    public boolean O;
-    public vp8 P;
-    public int a;
-    public PhotoViewer b;
-    public LinearLayout c;
-    public TextView d;
-    public TextView e;
-    public d24 f;
-    public wb h;
-    public RadialProgressView n;
-    public c8 r;
-    public String s;
-    public ArrayList w;
-    public String x;
-    public boolean y;
+import org.telegram.ui.ActionBar.e;
+public final class ku8 extends xt8 {
+    public static ku8 M2;
+    public final n8 K2;
+    public final String L2;
 
-    public final void a(boolean z) {
-        vp8 vp8Var = this.P;
-        boolean z2 = this.K;
+    public ku8(e eVar, int i, qzc qzcVar, o35 o35Var, String str, boolean z, wie wieVar) {
+        super(eVar, i, qzcVar, o35Var, null, wieVar);
+        this.L2 = str;
+        n41.a((FrameLayout) this.b, new o00((byte) 11));
         if (!z) {
-            if (z2) {
-                an.i3(vp8Var, 500L);
-            }
-        } else if (!z2) {
-            an.r(vp8Var);
+            kf9 kf9Var = this.m1;
+            int i2 = this.v0;
+            kf9Var.setPadding(i2, 0, i2, nm.M(68.0f));
+            n8 n8Var = new n8(getContext(), this.K0);
+            this.K2 = n8Var;
+            n8Var.setOnClickListener(new fr8(this, (byte) 3));
+            n8 n8Var2 = this.K2;
+            n8Var2.e = true;
+            v61 v61Var = n8Var2.a;
+            v61Var.setEnabled(true);
+            v61Var.i(ki6.M0(2131749364, null), false, true);
+            cke.h(aje.b5, n8Var2.c, n8Var2.b);
+            this.b.addView(this.K2, nqh.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         }
-    }
-
-    public final java.lang.String b(int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku8.b(int):java.lang.String");
-    }
-
-    public final boolean c() {
-        if (this.y && "inapp".equals(kq7.w1(this.a).r4.Z0.f)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.n.getVisibility() != 0) {
-            hv8 b = rh3.c().b();
-            if (b != null) {
-                b.b();
-                an.i3(new gu8(this, (byte) 0), 300L);
-                return true;
-            }
-            this.h.setVisibility(0);
-            PhotoViewer photoViewer = this.b;
-            if (photoViewer.H != null && photoViewer.j0 != null) {
-                photoViewer.W();
-                photoViewer.Z8.i(photoViewer.H, null, true);
-                return true;
-            }
-        }
-        return false;
+        D();
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.O) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public final void e() {
-        if (this.K && this.y) {
-            h("pauseVideo();");
-            this.K = false;
-            a(true);
-        }
-    }
-
-    public final void f() {
-        if (!this.K && this.y) {
-            h("playVideo();");
-            this.K = true;
-            a(false);
-        }
-    }
-
-    public final void g(String str) {
-        String str2;
-        double ceil;
-        int videoDuration = getVideoDuration() / 1000;
-        ArrayList arrayList = this.w;
-        arrayList.clear();
-        if (videoDuration > 15) {
-            String[] split = str.split("\\|");
-            String k = w50.k(new StringBuilder(), split[0].split("\\$")[0], "2/");
-            String str3 = split[0].split("\\$N")[1];
-            if (split.length == 3) {
-                str2 = split[2].split("M#")[1];
-            } else if (split.length == 2) {
-                str2 = split[1].split("t#")[1];
-            } else {
-                str2 = split[3].split("M#")[1];
-            }
-            if (videoDuration <= 100) {
-                ceil = Math.ceil(videoDuration / 25.0f);
-            } else if (videoDuration <= 250) {
-                ceil = Math.ceil((videoDuration / 2.0f) / 25.0f);
-            } else if (videoDuration <= 500) {
-                ceil = Math.ceil((videoDuration / 4.0f) / 25.0f);
-            } else if (videoDuration <= 1000) {
-                ceil = Math.ceil((videoDuration / 5.0f) / 25.0f);
-            } else {
-                ceil = Math.ceil((videoDuration / 10.0f) / 25.0f);
-            }
-            int i = (int) ceil;
-            for (int i2 = 0; i2 < i; i2++) {
-                Locale locale = Locale.ROOT;
-                arrayList.add(k + "M" + i2 + str3 + "&sigh=" + str2);
-            }
-        }
-    }
-
-    public float getBufferedPosition() {
-        return this.N;
-    }
-
-    public int getCurrentPosition() {
-        return this.M;
-    }
-
-    public int getEmbedHeight() {
-        TLRPC.WebPage webPage = this.H;
-        if (webPage != null) {
-            return webPage.embed_height;
-        }
-        return 0;
-    }
-
-    public int getEmbedWidth() {
-        TLRPC.WebPage webPage = this.H;
-        if (webPage != null) {
-            return webPage.embed_width;
-        }
-        return 0;
-    }
-
-    public int getVideoDuration() {
-        return this.L;
-    }
-
-    public WebView getWebView() {
-        return this.f;
-    }
-
-    public final void h(String str) {
-        this.f.evaluateJavascript(str, null);
-    }
-
-    public final void i(long j) {
-        boolean z = this.K;
-        this.M = (int) j;
-        if (z) {
-            e();
-            an.i3(new hv(this, j, (byte) 26), 100L);
-            return;
-        }
-        h("seekTo(" + Math.round(((float) j) / 1000.0f) + ", true);");
+    public final void C() {
+        super.C();
+        M2 = null;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        d24 d24Var = this.f;
-        if (d24Var.getParent() == this) {
-            TLRPC.WebPage webPage = this.H;
-            int i3 = webPage.embed_width;
-            int i4 = 100;
-            if (i3 == 0) {
-                i3 = 100;
-            }
-            int i5 = webPage.embed_height;
-            if (i5 != 0) {
-                i4 = i5;
-            }
-            int size = View.MeasureSpec.getSize(i);
-            int size2 = View.MeasureSpec.getSize(i2);
-            float f = i3;
-            float f2 = i4;
-            float min = Math.min(size / f, size2 / f2);
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) d24Var.getLayoutParams();
-            int i6 = (int) (f * min);
-            layoutParams.width = i6;
-            int i7 = (int) (f2 * min);
-            layoutParams.height = i7;
-            layoutParams.topMargin = (size2 - i7) / 2;
-            layoutParams.leftMargin = (size - i6) / 2;
-        }
-        super.onMeasure(i, i2);
+    public final int W0() {
+        return 6;
     }
 
-    public void setPlaybackSpeed(float f) {
-        this.I = f;
-        if (this.n.getVisibility() != 0) {
-            if (this.y) {
-                h("setPlaybackSpeed(" + f + ");");
-                return;
-            }
-            return;
-        }
-        this.J = true;
+    @Override
+    public final void X0(View view) {
+        ((hc6) view).setSlug(this.L2);
     }
 
-    public void setTouchDisabled(boolean z) {
-        this.O = z;
+    @Override
+    public final View Y0(Context context, int i) {
+        if (i == 6) {
+            hc6 hc6Var = new hc6(context, this.K0);
+            hc6Var.setPadding(0, 0, 0, nm.M(8.0f));
+            return hc6Var;
+        }
+        return null;
+    }
+
+    @Override
+    public final void a1(boolean z) {
+        super.a1(z);
+        this.J2.setLineSpacing(nm.M(2.0f), 1.0f);
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).bottomMargin = nm.M(14.0f);
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).topMargin = nm.M(12.0f);
+        this.J2.setText(nm.L2(nm.S2(ki6.M0(2131749368, "GiftPremiumAboutThisLink"), aje.Rc, 0, new iu8(this, (byte) 0), null), nm.X2(ki6.M0(2131749367, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
+    }
+
+    @Override
+    public final void b1() {
+        int i = this.Z1;
+        this.a2 = i;
+        this.b2 = i + 1;
+        int i2 = i + 2;
+        this.Z1 = i2;
+        this.c2 = i2;
+        this.d2 = i2;
+        int size = this.R1.size() + i2;
+        this.e2 = size;
+        this.Z1 = size + 1;
+        this.f2 = size;
     }
 }

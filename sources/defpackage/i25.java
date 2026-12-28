@@ -1,38 +1,33 @@
 package defpackage;
-public final class i25 implements Runnable {
-    public final byte a;
-    public final j25 b;
 
-    public i25(j25 j25Var, byte b) {
-        this.a = b;
-        this.b = j25Var;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+public final class i25 extends LinearLayout implements tie {
+    public final int a;
+    public final m25 b;
+
+    public i25(m25 m25Var, Context context, int i) {
+        super(context);
+        this.b = m25Var;
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        j25 j25Var = this.b;
-        switch (b) {
-            case 0:
-                if (j25Var.d.N == j25Var) {
-                    j25Var.d.d0 = false;
-                    j25Var.d.e0 = null;
-                    j25Var.d.h();
-                    return;
-                }
-                return;
-            default:
-                if (j25Var.d.N == j25Var && !j25Var.b) {
-                    j25Var.d.d0 = true;
-                    Runnable runnable = j25Var.d.e0;
-                    j25Var.d.e0 = null;
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0 && !omh.a(this, motionEvent, this.a)) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.b.a();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

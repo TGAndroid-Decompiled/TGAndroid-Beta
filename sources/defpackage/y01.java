@@ -1,53 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-public final class y01 extends fz7 {
-    public final boolean g0;
-    public final e11 h0;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class y01 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
+    public final Object e;
+    public final Object f;
 
-    public y01(e11 e11Var, Context context, boolean z, boolean z2) {
-        super(context);
-        this.h0 = e11Var;
-        this.g0 = z;
+    public y01(int i, qzc qzcVar, TLRPC.Document document, int i2, pv0 pv0Var) {
+        this.a = (byte) 9;
+        this.c = i;
+        this.b = qzcVar;
+        this.f = document;
+        this.d = i2;
+        this.e = pv0Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        e11 e11Var = this.h0;
-        e11Var.N0(canvas, this);
-        super.dispatchDraw(canvas);
-        e11Var.M0(canvas, this);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y01.run():void");
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            e11 e11Var = this.h0;
-            if (y < e11Var.t0.getBounds().top) {
-                e11Var.dismiss();
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public y01(o11 o11Var, int i, Object obj, int i2, f11 f11Var, byte b) {
+        this.a = b;
+        this.b = o11Var;
+        this.c = i;
+        this.f = obj;
+        this.d = i2;
+        this.e = f11Var;
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
+    public y01(Object obj, int i, Object obj2, Object obj3, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = i;
+        this.f = obj2;
+        this.e = obj3;
+        this.d = i2;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        e11 e11Var = this.h0;
-        e11Var.p1 = size;
-        e11Var.J0(i, i2);
-        if (this.g0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(e11Var.p1, 1073741824);
-        }
-        super.onMeasure(i, i2);
+    public y01(Object obj, Object obj2, int i, Object obj3, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.f = obj2;
+        this.c = i;
+        this.e = obj3;
+        this.d = i2;
+    }
+
+    public y01(TLObject tLObject, jl9 jl9Var, int i, int i2, String str) {
+        this.a = (byte) 10;
+        this.b = tLObject;
+        this.f = jl9Var;
+        this.c = i;
+        this.d = i2;
+        this.e = str;
     }
 }

@@ -1,45 +1,24 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.tgnet.TLRPC;
-public final class t58 {
-    public boolean a;
-    public boolean b;
-    public int c;
-    public int d;
-    public TLRPC.Document e;
-    public String f;
-    public String g;
+import android.content.Context;
+import android.graphics.Bitmap;
+public final class t58 extends ui9 {
+    public final bjb I;
 
-    public final Uri a(int i) {
-        if (!TextUtils.isEmpty(this.g)) {
-            return Uri.fromFile(new File(this.g));
+    public t58(bjb bjbVar, Context context, i68 i68Var, Bitmap bitmap, Bitmap bitmap2, tn0 tn0Var) {
+        super(context, i68Var, bitmap, bitmap2, tn0Var);
+        this.I = bjbVar;
+    }
+
+    @Override
+    public final void g(n21 n21Var) {
+        int indexOf = n21.a.indexOf(n21Var);
+        int i = indexOf + 1;
+        if (i <= 1) {
+            indexOf = i;
         }
-        TLRPC.Document document = this.e;
-        if (document != null) {
-            String str = document.file_name_fixed;
-            String C = hk4.C(document);
-            if (C != null) {
-                String lowerCase = C.toLowerCase();
-                if (!str.endsWith(lowerCase)) {
-                    str = qz6.n(str, ".", lowerCase);
-                }
-                File file = new File(an.F0(), str);
-                if (!file.exists()) {
-                    try {
-                        hk4.I(i);
-                        an.E(hk4.L(this.e), file);
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }
-                return Uri.fromFile(file);
-            }
-            return null;
-        }
-        return null;
+        bjb bjbVar = this.I;
+        bjbVar.O0.b(indexOf);
+        bjbVar.s(n21Var);
     }
 }

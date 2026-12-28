@@ -1,17 +1,9 @@
 package defpackage;
-public final class i8g implements t68 {
-    public static final i8g a = new Object();
+public final class i8g {
+    public static final el6 b = new el6("DiscoveryManager", null);
+    public final zag a;
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public i8g(zag zagVar) {
+        this.a = zagVar;
     }
 }

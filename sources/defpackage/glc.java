@@ -1,24 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class glc extends TLObject {
-    public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
-    public int count;
+import org.telegram.tgnet.OutputSerializedData;
+public final class glc extends flc {
+    @Override
+    public final String getName() {
+        return "recentMeUrlChat";
+    }
 
-    public static glc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        glc glcVar;
-        if (i != -1663561404) {
-            if (i != 1694474197) {
-                glcVar = null;
-            } else {
-                glcVar = new glc();
-            }
-        } else {
-            glcVar = new glc();
-        }
-        return (glc) TLObject.TLdeserialize("messages.Chats", glcVar, inputSerializedData, i, z);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.chat_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1294306862);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt64(this.chat_id);
     }
 }

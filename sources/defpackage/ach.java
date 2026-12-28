@@ -1,24 +1,44 @@
 package defpackage;
+public final class ach extends rch {
+    public final int d;
+    public final int e;
 
-import android.app.AppOpsManager;
-import android.os.Process;
-import android.text.TextUtils;
-import org.telegram.messenger.a;
-public abstract class ach {
-    public static boolean a() {
-        try {
-            Class cls = Integer.TYPE;
-            if (((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke((AppOpsManager) a.b.getSystemService("appops"), 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0) {
-                return true;
-            }
-            return false;
-        } catch (Exception e) {
-            mk4.g(e, true);
-            return true;
-        }
+    public ach(byte[] bArr, int i, int i2) {
+        super(bArr);
+        rch.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
     }
 
-    public static boolean b() {
-        return !TextUtils.isEmpty(an.n1("ro.miui.ui.version.name"));
+    @Override
+    public final byte c(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(emb.j(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(h50.h(i, i2, "Index > length: ", ", "));
+        }
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final byte g(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final int h() {
+        return this.d;
+    }
+
+    @Override
+    public final int k() {
+        return this.e;
+    }
+
+    @Override
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

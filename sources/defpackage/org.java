@@ -1,93 +1,129 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Build;
-import android.os.SystemClock;
+import java.nio.charset.Charset;
+import java.util.Arrays;
 import java.util.Collections;
-import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.Map;
-public abstract class org {
-    public static u57 a(ec3 ec3Var, String str, byte[] bArr, Map map) {
-        Throwable th;
-        Map map2;
-        List list;
-        byte[] b;
-        kc3 kc3Var;
-        jlb jlbVar = new jlb(ec3Var);
-        Map map3 = Collections.EMPTY_MAP;
-        Uri parse = Uri.parse(str);
-        i4h.l(parse, "The uri must be set.");
-        kc3 kc3Var2 = new kc3(parse, 2, bArr, map, 0L, -1L, null, 1);
-        int i = 0;
-        kc3 kc3Var3 = kc3Var2;
-        while (true) {
-            try {
-                ic3 ic3Var = new ic3(jlbVar, kc3Var3);
-                try {
-                    b = g81.b(ic3Var);
-                    kc3Var = kc3Var2;
-                } catch (pu5 e) {
-                    e = e;
-                }
-                try {
-                    jn6 jn6Var = new jn6(-1L, kc3Var, SystemClock.elapsedRealtime());
-                    jn6Var.d = jlbVar.c;
-                    jn6Var.e = jlbVar.d;
-                    jn6Var.g = b.length;
-                    kn6 kn6Var = new kn6(jn6Var);
-                    us4 us4Var = new us4(b, (byte) 10);
-                    us4Var.c = kn6Var;
-                    u57 u57Var = new u57(us4Var);
-                    ghe.h(ic3Var);
-                    return u57Var;
-                } catch (pu5 e2) {
-                    e = e2;
-                    kc3Var2 = kc3Var;
-                    try {
-                        int i2 = e.c;
-                        String str2 = null;
-                        if ((i2 == 307 || i2 == 308) && i < 5 && (map2 = e.d) != null && (list = (List) map2.get("Location")) != null && !list.isEmpty()) {
-                            str2 = (String) list.get(0);
-                        }
-                        if (str2 != null) {
-                            i++;
-                            jc3 a = kc3Var3.a();
-                            a.a = Uri.parse(str2);
-                            kc3Var3 = a.a();
-                            ghe.h(ic3Var);
-                        } else {
-                            throw e;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        Throwable th3 = th;
-                        ghe.h(ic3Var);
-                        throw th3;
-                    }
-                } catch (Throwable th4) {
-                    th = th4;
-                    Throwable th32 = th;
-                    ghe.h(ic3Var);
-                    throw th32;
-                }
-                ghe.h(ic3Var);
-            } catch (Exception e3) {
-                throw new v57(kc3Var2, jlbVar.c, jlbVar.a.getResponseHeaders(), jlbVar.b, e3);
+import java.util.Set;
+public final class org extends LinkedHashMap {
+    public static final org b;
+    public boolean a = true;
+
+    static {
+        org orgVar = new org();
+        b = orgVar;
+        orgVar.a = false;
+    }
+
+    public static int c(Object obj) {
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            int length = bArr.length;
+            Charset charset = klg.a;
+            int i = length;
+            for (byte b2 : bArr) {
+                i = (i * 31) + b2;
             }
+            if (i == 0) {
+                return 1;
+            }
+            return i;
+        } else if (!(obj instanceof j9h)) {
+            return obj.hashCode();
+        } else {
+            i1g.a();
+            return 0;
         }
     }
 
-    public static boolean b(Throwable th) {
-        if (Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/NotProvisionedException;.<init>(")) {
+    public final void b() {
+        if (this.a) {
+            return;
+        }
+        i1g.a();
+    }
+
+    @Override
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return super.entrySet();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        if (obj instanceof Map) {
+            Map map = (Map) obj;
+            if (this != map) {
+                if (size() == map.size()) {
+                    for (Map.Entry entry : entrySet()) {
+                        if (map.containsKey(entry.getKey())) {
+                            Object value = entry.getValue();
+                            Object obj2 = map.get(entry.getKey());
+                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
+                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
+                                continue;
+                            } else {
+                                equals = value.equals(obj2);
+                                continue;
+                            }
+                            if (!equals) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
             return true;
         }
         return false;
     }
 
-    public static boolean c(Throwable th) {
-        if (Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/ResourceBusyException;.<init>(")) {
-            return true;
+    @Override
+    public final int hashCode() {
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            i += c(entry.getKey()) ^ c(entry.getValue());
         }
-        return false;
+        return i;
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = klg.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = klg.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

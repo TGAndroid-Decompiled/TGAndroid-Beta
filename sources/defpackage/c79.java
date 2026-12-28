@@ -1,135 +1,123 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PointF;
 import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class c79 extends oo9 implements tpb {
-    public final ProfileActivity i3;
-    public VelocityTracker j3;
-    public final ProfileActivity k3;
+public final class c79 {
+    public final an2 a;
+    public boolean b;
+    public b79 c;
+    public final sn d;
+    public final sn e;
+    public final sn f;
+    public final sn[] g;
+    public final sn[] h;
+    public final Paint i;
+    private final Path j;
 
-    public c79(ProfileActivity profileActivity, Context context, krd krdVar) {
-        super(context, krdVar);
-        this.k3 = profileActivity;
-        this.i3 = profileActivity;
+    public c79(an2 an2Var) {
+        Paint paint = new Paint(1);
+        this.i = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-8697);
+        paint.setStrokeWidth(nm.M(6.0f));
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setShadowLayer(1.0804527E9f, 0.0f, nm.M(3.0f), nm.M(6.0f));
+        this.j = new Path();
+        this.a = an2Var;
+        h63 h63Var = h63.g;
+        this.d = new sn(0.0f, an2Var, 0L, 320L, h63Var);
+        this.e = new sn(0.0f, an2Var, 0L, 160L, h63Var);
+        this.f = new sn(0.0f, an2Var, 0L, 160L, h63Var);
+        this.g = new sn[]{new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var)};
+        this.h = new sn[]{new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var), new sn(0.0f, an2Var, 0L, 160L, h63Var)};
     }
 
-    @Override
-    public final boolean M0(View view) {
-        if (view != this.k3.R) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean O0(View view, float f, float f2) {
-        return !(view instanceof s1);
-    }
-
-    @Override
-    public final void b(int[] iArr) {
-        a aVar;
-        aVar = ((e) this.i3).actionBar;
-        iArr[0] = aVar.getMeasuredHeight();
-        iArr[1] = getMeasuredHeight() - getPaddingBottom();
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        View view = this.k3.fragmentView;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        a79 a79Var = this.k3.R;
-        if (a79Var != null && a79Var.q0()) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        RectF rectF = ProfileActivity.o7;
-        this.k3.g4();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View m;
-        a aVar;
+    public final void a(Canvas canvas, RectF rectF) {
         int i;
-        int k2;
-        int action = motionEvent.getAction();
-        ProfileActivity profileActivity = this.k3;
-        if (action == 0) {
-            VelocityTracker velocityTracker2 = this.j3;
-            if (velocityTracker2 == null) {
-                this.j3 = VelocityTracker.obtain();
-            } else {
-                velocityTracker2.clear();
+        b79 b79Var = this.c;
+        if (b79Var != null && b79Var.b.length > 0) {
+            float e = this.d.e(this.b);
+            int i2 = 0;
+            float f = this.e.f(false, this.c.c);
+            float width = (rectF.width() * f) + rectF.left;
+            float f2 = this.f.f(false, this.c.d);
+            float height = (rectF.height() * f2) + rectF.top;
+            float V1 = nm.V1(0.5f, 1.1f, e);
+            canvas.save();
+            canvas.scale(V1, V1, width, height);
+            if (e > 0.0f) {
+                this.j.rewind();
+                int min = Math.min(4, this.c.b.length);
+                int i3 = 0;
+                while (i3 < min) {
+                    int i4 = i3 - 1;
+                    if (i4 < 0) {
+                        i4 = min - 1;
+                    }
+                    int i5 = i3 + 1;
+                    if (i5 >= min) {
+                        i = i2;
+                    } else {
+                        i = i5;
+                    }
+                    b79 b79Var2 = this.c;
+                    PointF[] pointFArr = b79Var2.b;
+                    PointF pointF = pointFArr[i4];
+                    PointF pointF2 = pointFArr[i3];
+                    PointF pointF3 = pointFArr[i];
+                    float f3 = rectF.left;
+                    float f4 = e;
+                    sn[] snVarArr = this.g;
+                    float f5 = f;
+                    float width2 = (rectF.width() * (snVarArr[i4].f(false, pointF.x - b79Var2.c) + f5)) + f3;
+                    float f6 = rectF.top;
+                    sn[] snVarArr2 = this.h;
+                    float height2 = (rectF.height() * (snVarArr2[i4].f(false, pointF.y - this.c.d) + f2)) + f6;
+                    float width3 = (rectF.width() * (snVarArr[i3].f(false, pointF2.x - this.c.c) + f5)) + rectF.left;
+                    float height3 = (rectF.height() * (snVarArr2[i3].f(false, pointF2.y - this.c.d) + f2)) + rectF.top;
+                    float width4 = (rectF.width() * (snVarArr[i].f(false, pointF3.x - this.c.c) + f5)) + rectF.left;
+                    float height4 = (rectF.height() * (snVarArr2[i].f(false, pointF3.y - this.c.d) + f2)) + rectF.top;
+                    this.j.moveTo(((width2 - width3) * 0.18f) + width3, ((height2 - height3) * 0.18f) + height3);
+                    this.j.lineTo(width3, height3);
+                    this.j.lineTo(((width4 - width3) * 0.18f) + width3, ((height4 - height3) * 0.18f) + height3);
+                    i2 = 0;
+                    i3 = i5;
+                    e = f4;
+                    f = f5;
+                }
+                int i6 = (int) (e * 255.0f);
+                Paint paint = this.i;
+                paint.setAlpha(i6);
+                canvas.drawPath(this.j, paint);
             }
-            this.j3.addMovement(motionEvent);
-        } else if (action == 2) {
-            VelocityTracker velocityTracker3 = this.j3;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-                this.j3.computeCurrentVelocity(1000);
-                profileActivity.m2 = this.j3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-        } else if ((action == 1 || action == 3) && (velocityTracker = this.j3) != null) {
-            if (action == 1) {
-                velocityTracker.addMovement(motionEvent);
-                this.j3.computeCurrentVelocity(1000);
-                profileActivity.m2 = this.j3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-            this.j3.recycle();
-            this.j3 = null;
+            canvas.restore();
         }
-        boolean onTouchEvent = super.onTouchEvent(motionEvent);
-        if (action == 2) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight();
-            aVar = ((e) profileActivity).actionBar;
-            if (aVar.getOccupyStatusBar()) {
-                i = an.m;
-            } else {
-                i = 0;
-            }
-            int i2 = currentActionBarHeight + i;
-            if (profileActivity.r2 && !profileActivity.M0) {
-                k2 = profileActivity.r2();
-            } else {
-                i2 = profileActivity.a.getMeasuredWidth();
-                k2 = profileActivity.k2();
-            }
-            if (profileActivity.T1 >= (k2 + i2) - 1.0f) {
-                profileActivity.x3(true);
-                onTouchEvent = false;
-            }
-        }
-        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
-            if (profileActivity.R1) {
-                profileActivity.R1 = false;
-                profileActivity.a.S0 = true;
-            }
-            profileActivity.X3(m, profileActivity.m2);
-        }
-        return onTouchEvent;
     }
 
-    @Override
-    public final void x0(View view, View view2) {
+    public final void b(b79 b79Var) {
+        boolean z = false;
+        if (b79Var != null) {
+            this.c = b79Var;
+            float f = b79Var.d;
+            float f2 = b79Var.c;
+            PointF[] pointFArr = b79Var.b;
+            if (!this.b) {
+                this.e.f(true, f2);
+                this.f.f(true, f);
+                for (int i = 0; i < Math.min(4, pointFArr.length); i++) {
+                    this.g[i].f(true, pointFArr[i].x - f2);
+                    this.h[i].f(true, pointFArr[i].y - f);
+                }
+            }
+        }
+        if (b79Var != null) {
+            z = true;
+        }
+        this.b = z;
+        this.a.run();
     }
 }

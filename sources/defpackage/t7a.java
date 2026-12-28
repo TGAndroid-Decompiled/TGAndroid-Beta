@@ -1,32 +1,27 @@
 package defpackage;
+public final class t7a {
+    public final long a;
+    public final long b;
 
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.ConnectionsManager;
-public final class t7a implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
-    public final x7a a;
-
-    public t7a(x7a x7aVar) {
-        this.a = x7aVar;
+    public t7a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void run(long j, int[] iArr) {
-        x7a x7aVar = this.a;
-        if (x7aVar.S == null) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ggd ggdVar = new ggd();
-        ggdVar.call = x7aVar.f;
-        ggdVar.offset = "";
-        int i = 0;
-        while (i < iArr.length) {
-            i = qz6.f(iArr[i], i, 1, ggdVar.sources);
+        if (obj != null && t7a.class == obj.getClass()) {
+            t7a t7aVar = (t7a) obj;
+            if (this.a == t7aVar.a && this.b == t7aVar.b) {
+                return true;
+            }
         }
-        ConnectionsManager.getInstance(x7aVar.e).sendRequest(ggdVar, new zl7(x7aVar, iArr, j, (byte) 15));
+        return false;
     }
 
-    @Override
-    public final void run(int i, String str) {
-        this.a.s(i, str);
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

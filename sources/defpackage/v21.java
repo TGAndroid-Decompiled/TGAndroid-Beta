@@ -1,40 +1,58 @@
 package defpackage;
 
-import java.util.Iterator;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoSource;
-public final class v21 implements VideoSink {
-    public final byte a;
-    public final Object b;
+import android.os.Build;
+import java.util.Locale;
+public abstract class v21 {
+    public static final int a = 0;
 
-    public v21(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        if (Build.VERSION.SDK_INT >= 30) {
+            asa.g(30);
+            asa.g(31);
+            asa.g(33);
+            asa.g(1000000);
+        }
     }
 
-    @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                w21 w21Var = (w21) obj;
-                VideoSink incomingVideoSink = w21Var.v.a.getIncomingVideoSink(w21Var.a);
-                if (incomingVideoSink != null) {
-                    incomingVideoSink.onFrame(videoFrame);
-                    return;
+    public static final boolean a() {
+        Integer num;
+        Integer num2 = 0;
+        int i = Build.VERSION.SDK_INT;
+        if (i < 33) {
+            if (i >= 32) {
+                String str = Build.VERSION.CODENAME;
+                str.getClass();
+                if (!"REL".equals(str)) {
+                    Locale locale = Locale.ROOT;
+                    String upperCase = str.toUpperCase(locale);
+                    upperCase.getClass();
+                    if (upperCase.equals("BAKLAVA")) {
+                        num = num2;
+                    } else {
+                        num = null;
+                    }
+                    String upperCase2 = "Tiramisu".toUpperCase(locale);
+                    upperCase2.getClass();
+                    if (!upperCase2.equals("BAKLAVA")) {
+                        num2 = null;
+                    }
+                    if (num != null) {
+                        if (num2 == null || num.intValue() >= num2.intValue()) {
+                            return true;
+                        }
+                    } else if (num2 == null) {
+                        String upperCase3 = str.toUpperCase(locale);
+                        upperCase3.getClass();
+                        String upperCase4 = "Tiramisu".toUpperCase(locale);
+                        upperCase4.getClass();
+                        if (upperCase3.compareTo(upperCase4) >= 0) {
+                            return true;
+                        }
+                    }
                 }
-                return;
-            case 1:
-                Iterator it = ((m9a) obj).a.iterator();
-                while (it.hasNext()) {
-                    ((VideoSink) it.next()).onFrame(videoFrame);
-                }
-                return;
-            default:
-                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
-                return;
+            }
+            return false;
         }
+        return true;
     }
 }

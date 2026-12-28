@@ -1,17 +1,24 @@
 package defpackage;
-public final class g7g implements t68 {
-    public static final g7g a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)));
+import android.graphics.PointF;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class g7g extends c4 {
+    public static final Parcelable.Creator<g7g> CREATOR = new oig((byte) 4);
+    public final PointF[] a;
+    public final int b;
+
+    public g7g(PointF[] pointFArr, int i) {
+        this.a = pointFArr;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.o(parcel, 2, this.a, i);
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        wwh.s(parcel, r);
     }
 }

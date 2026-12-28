@@ -1,26 +1,17 @@
 package defpackage;
+public final class s8h implements mz7 {
+    public static final s8h a = new Object();
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class s8h implements i9h {
-    public final ArrayList a;
-
-    public s8h(Context context, b8h b8hVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        b8hVar.getClass();
-        arrayList.add(new nah(context, b8hVar));
+    static {
+        fhg.l(emb.q(rag.class, new k9g(1)));
     }
 
     @Override
-    public final void a(rz rzVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((i9h) obj).a(rzVar);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

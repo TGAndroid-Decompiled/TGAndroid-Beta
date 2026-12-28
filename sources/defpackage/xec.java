@@ -1,30 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class xec extends x9c {
-    public TLRPC.Peer peer;
-    public TLRPC.Reaction reaction;
-    public int story_id;
+import org.telegram.tgnet.Vector;
+public final class xec extends ibc {
+    public ArrayList<Integer> completed;
+    public ArrayList<Integer> incompleted;
 
     @Override
     public final String getName() {
-        return "updateSentStoryReaction";
+        return "messageActionTodoCompletions";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.story_id = inputSerializedData.readInt32(z);
-        this.reaction = TLRPC.Reaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.completed = Vector.deserializeInt(inputSerializedData, z);
+        this.incompleted = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2103604867);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.story_id);
-        this.reaction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-864265079);
+        Vector.serializeInt(outputSerializedData, this.completed);
+        Vector.serializeInt(outputSerializedData, this.incompleted);
     }
 }

@@ -1,71 +1,44 @@
 package defpackage;
 
-import android.os.Bundle;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
 public abstract class ik9 {
-    public static final String a;
+    public static final long[] a;
 
     static {
-        String str = ghe.a;
-        a = "0";
-    }
-
-    public static ik9 a(Bundle bundle) {
-        String str = a;
-        int i = bundle.getInt(str, -1);
-        boolean z = false;
-        boolean z2 = true;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i == 3) {
-                        String str2 = gvd.d;
-                        if (bundle.getInt(str, -1) != 3) {
-                            z2 = false;
-                        }
-                        i4h.f(z2);
-                        if (bundle.getBoolean(gvd.d, false)) {
-                            return new gvd(bundle.getBoolean(gvd.e, false));
-                        }
-                        return new gvd();
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
+            try {
+                int available = bufferedInputStream.available();
+                if (available % 8 == 0) {
+                    int i = available / 8;
+                    long[] jArr = new long[i];
+                    SerializedData serializedData = new SerializedData(bufferedInputStream);
+                    for (int i2 = 0; i2 < i; i2++) {
+                        jArr[i2] = serializedData.readInt64(true);
                     }
-                    po6.j(ayb.i(i, "Unknown RatingType: "));
-                    return null;
+                    bufferedInputStream.close();
+                    a = jArr;
+                    return;
                 }
-                String str3 = oeb.d;
-                if (bundle.getInt(str, -1) == 2) {
-                    z = true;
+                throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
+            } catch (Throwable th) {
+                try {
+                    bufferedInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
                 }
-                i4h.f(z);
-                int i2 = bundle.getInt(oeb.d, 5);
-                float f = bundle.getFloat(oeb.e, -1.0f);
-                if (f == -1.0f) {
-                    return new oeb(i2);
-                }
-                return new oeb(i2, f);
+                throw th;
             }
-            String str4 = ln8.c;
-            if (bundle.getInt(str, -1) == 1) {
-                z = true;
+        } catch (IOException e) {
+            wte.i("Unable to load lottie_meta.bin", e);
+        } catch (RuntimeException e2) {
+            if (y21.a) {
+                tg4.e("Unable to load lottie_meta.bin", e2);
             }
-            i4h.f(z);
-            float f2 = bundle.getFloat(ln8.c, -1.0f);
-            if (f2 == -1.0f) {
-                return new ln8();
-            }
-            return new ln8(f2);
+            throw e2;
         }
-        String str5 = xr5.d;
-        if (bundle.getInt(str, -1) != 0) {
-            z2 = false;
-        }
-        i4h.f(z2);
-        if (bundle.getBoolean(xr5.d, false)) {
-            return new xr5(bundle.getBoolean(xr5.e, false));
-        }
-        return new xr5();
     }
-
-    public abstract boolean b();
-
-    public abstract Bundle c();
 }

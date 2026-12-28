@@ -1,17 +1,15 @@
 package defpackage;
-public final class i0g implements t68 {
-    public static final i0g a = new Object();
-
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+public final class i0g extends h0g {
+    @Override
+    public final boolean b() {
+        if ((this.a.getDecorView().getSystemUiVisibility() & 16) != 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void d() {
+        i(16);
     }
 }

@@ -1,119 +1,94 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class upa {
-    public int A;
-    public int B;
-    public int C;
-    public Object D;
-    public rh7 E;
-    public boolean F;
-    public boolean G;
-    public TL_stories.StoryItem H;
-    public TL_stories.StoryItem I;
-    public gx1 J;
-    public hna K;
-    public boolean L;
-    public boolean M;
-    public ArrayList N;
-    public String O;
-    public int P;
-    public long Q;
-    public long R;
-    public long S;
-    public long T;
-    public boolean U;
-    public kk7 V;
-    public boolean W;
-    public long X;
-    public long Y;
-    public long Z;
-    public String a;
-    public r7c a0;
-    public String b;
-    public ArrayList b0;
-    public TLRPC.MessageMedia c;
-    public TLRPC.TL_photo d;
-    public sje e;
-    public TLRPC.User f;
-    public TLRPC.TL_document g;
-    public TLRPC.TL_game h;
-    public TLRPC.TL_messageMediaPoll i;
-    public gz8 j;
-    public int k;
-    public TLRPC.TL_messageMediaToDo l;
-    public TLRPC.TL_messageMediaInvoice m;
-    public TLRPC.TL_messageMediaWebPage n;
-    public TLRPC.PhotoSize o;
-    public long p;
-    public String q;
-    public vh7 r;
-    public vh7 s;
-    public TLRPC.WebPage t;
-    public boolean u;
-    public vh7 v;
-    public ArrayList w;
-    public TLRPC.ReplyMarkup x;
-    public HashMap y;
-    public boolean z;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class upa extends FrameLayout implements tie {
+    public final wie a;
+    public final t39 b;
+    public final View c;
 
-    public static upa a(long j, String str) {
-        return c(str, null, null, null, null, null, null, null, null, null, j, null, null, null, null, true, null, null, null, null, false, 0, 0, 0, null, null, false, false);
+    public upa(int i, Context context, boolean z, wie wieVar, i7a i7aVar) {
+        super(context);
+        int i2;
+        int i3;
+        this.a = wieVar;
+        t39 t39Var = new t39(context, wieVar);
+        t39Var.I0 = true;
+        this.b = t39Var;
+        int i4 = aje.c6;
+        wu9 d0 = aje.d0(aje.u0(i4, wieVar), 2, -1);
+        yje M = cke.M(i4);
+        t39Var.setBackground(d0);
+        cke.j(t39Var, d0, null, M, wieVar);
+        addView(t39Var, nqh.c(-2.0f, -1));
+        View view = new View(context);
+        this.c = view;
+        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
+        int i5 = aje.X5;
+        view.setBackground(new GradientDrawable(orientation, new int[]{aje.q1(0.4f, aje.u0(i5, wieVar)), aje.u0(i5, wieVar)}));
+        addView(view, nqh.c(60.0f, -1));
+        v61 v61Var = new v61(wieVar, context, true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (z) {
+            i2 = 2131747963;
+        } else {
+            i2 = 2131747961;
+        }
+        spannableStringBuilder.append((CharSequence) ki6.M0(i2, null));
+        spannableStringBuilder.append((CharSequence) " ");
+        SpannableString spannableString = new SpannableString("l");
+        spannableString.setSpan(new so2(2131232257, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        v61Var.i(spannableStringBuilder, false, true);
+        addView(v61Var, nqh.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
+        v61Var.setOnClickListener(new dja(i7aVar, (byte) 3));
+        kd6 kd6Var = new kd6(context, wieVar);
+        kd6Var.setTextSize(1, 13.0f);
+        kd6Var.setTextAlignment(4);
+        kd6Var.setGravity(17);
+        cke.X(kd6Var, aje.A6, wieVar);
+        cke.G(kd6Var, aje.h6, wieVar);
+        kd6Var.setLineSpacing(nm.M(3.0f), 1.0f);
+        if (z) {
+            i3 = 2131747962;
+        } else {
+            i3 = 2131747960;
+        }
+        SpannableStringBuilder S2 = nm.S2(ki6.M0(i3, null), -1, 2, new i7a(i7aVar, (byte) 22), null);
+        SpannableString spannableString2 = new SpannableString(String.valueOf(gj7.w1(i).r4.h2.f()));
+        spannableString2.setSpan(new a3f(nm.o()), 0, spannableString2.length(), 33);
+        kd6Var.setText(nm.L2(S2, spannableString2, "%s"));
+        addView(kd6Var, nqh.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
     }
 
-    public static upa b(String str, long j, vh7 vh7Var, vh7 vh7Var2, TLRPC.WebPage webPage, boolean z, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z2, int i, int i2, rh7 rh7Var, boolean z3) {
-        return c(str, null, null, null, null, null, null, null, null, null, j, null, vh7Var, vh7Var2, webPage, z, null, arrayList, replyMarkup, hashMap, z2, i, i2, 0, null, rh7Var, z3, false);
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.X5));
     }
 
-    public static upa c(String str, String str2, TLRPC.MessageMedia messageMedia, TLRPC.TL_photo tL_photo, sje sjeVar, TLRPC.User user, TLRPC.TL_document tL_document, TLRPC.TL_game tL_game, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, long j, String str3, vh7 vh7Var, vh7 vh7Var2, TLRPC.WebPage webPage, boolean z, vh7 vh7Var3, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z2, int i, int i2, int i3, Object obj, rh7 rh7Var, boolean z3, boolean z4) {
-        ?? obj2 = new Object();
-        obj2.a = str;
-        obj2.b = str2;
-        obj2.c = messageMedia;
-        obj2.d = tL_photo;
-        obj2.e = sjeVar;
-        obj2.f = user;
-        obj2.g = tL_document;
-        obj2.h = tL_game;
-        obj2.i = tL_messageMediaPoll;
-        obj2.m = tL_messageMediaInvoice;
-        obj2.p = j;
-        obj2.q = str3;
-        obj2.r = vh7Var;
-        obj2.s = vh7Var2;
-        obj2.t = webPage;
-        obj2.u = z;
-        obj2.v = vh7Var3;
-        obj2.w = arrayList;
-        obj2.x = replyMarkup;
-        obj2.y = hashMap;
-        obj2.z = z2;
-        obj2.A = i;
-        obj2.B = i2;
-        obj2.C = i3;
-        obj2.D = obj;
-        obj2.E = rh7Var;
-        obj2.F = z3;
-        obj2.G = z4;
-        return obj2;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(145.0f), 1073741824));
     }
 
-    public static upa d(TLRPC.MessageMedia messageMedia, long j, vh7 vh7Var, vh7 vh7Var2, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i) {
-        return c(null, null, messageMedia, null, null, null, null, null, null, null, j, null, vh7Var, vh7Var2, null, true, null, null, replyMarkup, hashMap, z, i, 0, 0, null, null, false, false);
-    }
-
-    public static upa e(TLRPC.TL_document tL_document, sje sjeVar, String str, long j, vh7 vh7Var, vh7 vh7Var2, String str2, ArrayList arrayList, HashMap hashMap, boolean z, int i, int i2, int i3, Object obj, boolean z2) {
-        return c(null, str2, null, null, sjeVar, null, tL_document, null, null, null, j, str, vh7Var, vh7Var2, null, true, null, arrayList, null, hashMap, z, i, i2, i3, obj, null, false, z2);
-    }
-
-    public static upa f(TLRPC.TL_document tL_document, sje sjeVar, String str, long j, vh7 vh7Var, vh7 vh7Var2, String str2, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i, int i2, int i3, Object obj, rh7 rh7Var, boolean z2) {
-        return c(null, str2, null, null, sjeVar, null, tL_document, null, null, null, j, str, vh7Var, vh7Var2, null, true, null, arrayList, replyMarkup, hashMap, z, i, i2, i3, obj, rh7Var, z2, false);
-    }
-
-    public static upa g(TLRPC.User user, long j, vh7 vh7Var, vh7 vh7Var2, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i, int i2) {
-        return c(null, null, null, null, null, user, null, null, null, null, j, null, vh7Var, vh7Var2, null, true, null, null, replyMarkup, hashMap, z, i, i2, 0, null, null, false, false);
+    @Override
+    public final void updateColors() {
+        wie wieVar = this.a;
+        View view = this.c;
+        if (view != null) {
+            try {
+                if (view.getBackground() instanceof GradientDrawable) {
+                    int i = aje.X5;
+                    ((GradientDrawable) view.getBackground()).setColors(new int[]{aje.q1(0.4f, aje.u0(i, wieVar)), aje.u0(i, wieVar)});
+                }
+            } catch (Exception e) {
+                tg4.g(e, true);
+            }
+        }
     }
 }

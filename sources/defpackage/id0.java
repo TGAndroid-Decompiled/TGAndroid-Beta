@@ -1,96 +1,34 @@
 package defpackage;
 
-import android.os.Build;
-public final class id0 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final int f;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class id0 extends FrameLayout {
+    private Path a;
+    public final Paint b;
+    public final qd0 c;
 
-    public id0(int i, int i2, int i3, long j, long j2, boolean z) {
-        String str = Build.MODEL;
-        String str2 = Build.MANUFACTURER;
-        String str3 = Build.PRODUCT;
-        this.a = i;
-        if (str != null) {
-            this.b = i2;
-            this.c = j;
-            this.d = j2;
-            this.e = z;
-            this.f = i3;
-            if (str2 != null) {
-                if (str3 != null) {
-                    return;
-                }
-                yaf.i("Null modelClass");
-                throw null;
-            }
-            yaf.i("Null manufacturer");
-            throw null;
-        }
-        yaf.i("Null model");
-        throw null;
+    public id0(qd0 qd0Var, Activity activity) {
+        super(activity);
+        this.c = qd0Var;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof id0) {
-                id0 id0Var = (id0) obj;
-                if (this.a == id0Var.a) {
-                    String str = Build.MODEL;
-                    if (str.equals(str) && this.b == id0Var.b && this.c == id0Var.c && this.d == id0Var.d && this.e == id0Var.e && this.f == id0Var.f) {
-                        String str2 = Build.MANUFACTURER;
-                        if (str2.equals(str2)) {
-                            String str3 = Build.PRODUCT;
-                            if (str3.equals(str3)) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        long j = this.c;
-        long j2 = this.d;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.e) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return ((((((hashCode ^ i) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DeviceData{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(Build.MODEL);
-        sb.append(", availableProcessors=");
-        sb.append(this.b);
-        sb.append(", totalRam=");
-        sb.append(this.c);
-        sb.append(", diskSpace=");
-        sb.append(this.d);
-        sb.append(", isEmulator=");
-        sb.append(this.e);
-        sb.append(", state=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(Build.MANUFACTURER);
-        sb.append(", modelClass=");
-        return w50.k(sb, Build.PRODUCT, "}");
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Paint paint = this.b;
+        aje.m(paint);
+        paint.setColor(aje.u0(aje.A8, this.c.getResourceProvider()));
+        paint.setAlpha((int) (getAlpha() * 255.0f));
+        RectF rectF = nm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        this.a.rewind();
+        this.a.addRoundRect(rectF, nm.M(12.0f), nm.M(12.0f), Path.Direction.CW);
+        canvas.drawPath(this.a, paint);
+        super.dispatchDraw(canvas);
     }
 }

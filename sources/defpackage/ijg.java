@@ -1,17 +1,18 @@
 package defpackage;
-public final class ijg implements t68 {
-    public static final ijg a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
-    }
-
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
+public final class ijg extends ClassLoader {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final Class loadClass(String str, boolean z) {
+        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
+                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+                return mpg.class;
+            }
+            return mpg.class;
         }
-        throw new ClassCastException();
+        return super.loadClass(str, z);
     }
 }

@@ -1,19 +1,20 @@
 package defpackage;
-public abstract class d97 {
-    public abstract void f(int i);
 
-    public void h(int i) {
-        g();
-    }
+import android.content.Context;
+public interface d97 {
+    boolean b(fmb fmbVar);
 
-    public abstract void i(int i);
+    boolean c();
 
-    public void d() {
-    }
+    boolean d(n87 n87Var);
 
-    public void e() {
-    }
+    void e(j87 j87Var, boolean z);
 
-    public void g() {
-    }
+    void h(c97 c97Var);
+
+    boolean i(n87 n87Var);
+
+    void j();
+
+    void k(Context context, j87 j87Var);
 }

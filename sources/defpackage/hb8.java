@@ -1,51 +1,71 @@
 package defpackage;
 
+import android.app.Activity;
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.ViewGroup;
-public final class hb8 extends no9 {
-    public ue7 c;
-    public Integer d;
-    public wb e;
-    public boolean f;
-    public int h;
+import android.webkit.WebView;
+import org.telegram.ui.m;
+public final class hb8 extends WebView {
+    public final byte a = 1;
+    public final Object b;
 
-    @Override
-    public final boolean D(pp9 pp9Var) {
-        if (pp9Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(pp9Var);
+    public hb8(m mVar, Context context) {
+        super(context);
+        this.b = mVar;
     }
 
     @Override
-    public final int b() {
-        ue7 ue7Var = this.c;
-        int K = ue7Var.K();
-        ue7Var.Q0 = K;
-        return K + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
-        }
-        return this.c.d(i - 1);
-    }
-
-    @Override
-    public final void t(pp9 pp9Var, int i) {
-        if (i > 0) {
-            this.c.t(pp9Var, i - 1);
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 1:
+                nm.u((Activity) this.b, true);
+                super.onAttachedToWindow();
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
         }
     }
 
     @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        if (i == -983904) {
-            wb wbVar = new wb((byte) 23, viewGroup.getContext(), this);
-            this.e = wbVar;
-            return new pp9(wbVar);
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                nm.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
         }
-        return this.c.x(viewGroup, i);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((ViewGroup) ((m) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    public hb8(Activity activity, Activity activity2) {
+        super(activity);
+        this.b = activity2;
     }
 }

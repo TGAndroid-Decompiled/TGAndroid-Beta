@@ -1,40 +1,57 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
-public final class s53 extends c4 {
-    public static final Parcelable.Creator<s53> CREATOR = new a61((byte) 11);
-    public final String a;
-    public final Bundle b;
-    public final Bundle c;
-    public final String d;
-    public final String e;
-    public final ResultReceiver f;
+import android.animation.ValueAnimator;
+public final class s53 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final y53 b;
+    public final float c;
+    public final float[] d;
+    public final float e;
+    public final float f;
 
-    public s53(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
-        str.getClass();
-        bundle.getClass();
-        bundle2.getClass();
-        this.a = str;
-        this.b = bundle;
-        this.c = bundle2;
-        this.d = str2;
-        this.e = str3;
-        this.f = resultReceiver;
+    public s53(y53 y53Var, float f, float[] fArr, float f2, float f3, byte b) {
+        this.a = b;
+        this.b = y53Var;
+        this.c = f;
+        this.d = fArr;
+        this.e = f2;
+        this.f = f3;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 1, this.a);
-        g6h.b(parcel, 2, this.b);
-        g6h.b(parcel, 3, this.c);
-        g6h.l(parcel, 4, this.d);
-        g6h.l(parcel, 5, this.e);
-        g6h.k(parcel, 6, this.f, i);
-        g6h.s(parcel, r);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.f;
+        float f2 = this.e;
+        float[] fArr = this.d;
+        float f3 = this.c;
+        y53 y53Var = this.b;
+        switch (b) {
+            case 0:
+                float z = rh4.z(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                float f4 = fArr[0];
+                float f5 = z / f4;
+                fArr[0] = f4 * f5;
+                y53Var.P.f(f5, f2, f);
+                y53Var.r(false);
+                return;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f6 = fArr[1];
+                float f7 = (f3 * floatValue) - f6;
+                fArr[1] = f6 + f7;
+                float f8 = fArr[2];
+                float f9 = (f2 * floatValue) - f8;
+                fArr[2] = f8 + f9;
+                w53 w53Var = y53Var.P;
+                float f10 = fArr[0];
+                w53Var.g(f7 * f10, f9 * f10);
+                float f11 = fArr[0];
+                float f12 = (((f - 1.0f) * floatValue) + 1.0f) / f11;
+                fArr[0] = f11 * f12;
+                y53Var.P.f(f12, 0.0f, 0.0f);
+                y53Var.r(false);
+                return;
+        }
     }
 }

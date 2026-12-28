@@ -1,34 +1,37 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Set;
-public final class wdf implements yi0 {
-    public final sb5 a;
-    public final gq b;
-    public yu5 c;
-    public Set d;
-    public boolean e;
-    public final bc5 f;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import java.util.WeakHashMap;
+public final class wdf implements View.OnApplyWindowInsetsListener {
+    public g0g a = null;
+    public final View b;
+    public final c08 c;
 
-    public wdf(bc5 bc5Var, sb5 sb5Var, gq gqVar) {
-        Objects.requireNonNull(bc5Var);
-        this.f = bc5Var;
-        this.c = null;
-        this.d = null;
-        this.e = false;
-        this.a = sb5Var;
-        this.b = gqVar;
+    public wdf(View view, c08 c08Var) {
+        this.b = view;
+        this.c = c08Var;
     }
 
     @Override
-    public final void a(nx2 nx2Var) {
-        this.f.y.post(new z15((Object) this, (Object) nx2Var, false, (byte) 15));
-    }
-
-    public final void b(nx2 nx2Var) {
-        udf udfVar = (udf) this.f.s.get(this.b);
-        if (udfVar != null) {
-            udfVar.k(nx2Var);
+    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        g0g h = g0g.h(view, windowInsets);
+        int i = Build.VERSION.SDK_INT;
+        c08 c08Var = this.c;
+        if (i < 30) {
+            xdf.a(windowInsets, this.b);
+            if (h.equals(this.a)) {
+                return c08Var.q1(view, h).g();
+            }
         }
+        this.a = h;
+        g0g q1 = c08Var.q1(view, h);
+        if (i >= 30) {
+            return q1.g();
+        }
+        WeakHashMap weakHashMap = fef.a;
+        vdf.c(view);
+        return q1.g();
     }
 }

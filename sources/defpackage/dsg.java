@@ -1,15 +1,15 @@
 package defpackage;
-public final class dsg implements t68 {
+public final class dsg implements mz7 {
     public static final dsg a = new Object();
 
     static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)), 4)), 5)));
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            u68 u68Var = (u68) obj2;
+            nz7 nz7Var = (nz7) obj2;
             throw null;
         }
         throw new ClassCastException();

@@ -10,112 +10,112 @@ public final class c1 extends Handler {
     public final byte a;
     public final Object b;
 
-    public c1(k77 k77Var) {
+    public c1(n07 n07Var) {
         super(Looper.getMainLooper());
         this.a = (byte) 6;
-        this.b = k77Var;
+        this.b = n07Var;
     }
 
     private final void a(Message message) {
-        vqh vqhVar;
+        Object obj;
         Pair pair = (Pair) message.obj;
-        Object obj = pair.first;
-        Object obj2 = pair.second;
+        Object obj2 = pair.first;
+        Object obj3 = pair.second;
         int i = message.what;
         if (i != 1) {
             if (i == 2) {
-                zf3 zf3Var = (zf3) this.b;
-                if (obj == zf3Var.x && zf3Var.k()) {
-                    zf3Var.x = null;
-                    synchronized (zf3Var.o) {
-                        zo4 zo4Var = zf3Var.y;
-                        zo4Var.getClass();
-                        vqhVar = new vqh((byte) 21);
-                        ((r06) zo4Var.b).g();
-                        zf3Var.y = null;
+                cd3 cd3Var = (cd3) this.b;
+                if (obj2 == cd3Var.x && cd3Var.k()) {
+                    cd3Var.x = null;
+                    synchronized (cd3Var.o) {
+                        ae3 ae3Var = cd3Var.y;
+                        ae3Var.getClass();
+                        obj = new Object();
+                        ((bv5) ae3Var.b).g();
+                        cd3Var.y = null;
                     }
-                    if (!(obj2 instanceof Exception) && !(obj2 instanceof NoSuchMethodError)) {
+                    if (!(obj3 instanceof Exception) && !(obj3 instanceof NoSuchMethodError)) {
                         try {
-                            byte[] t = zf3Var.b.t(zf3Var.v, ((u57) obj2).a);
-                            if (zf3Var.w != null && t != null && t.length != 0) {
-                                zf3Var.w = t;
+                            byte[] a0 = cd3Var.b.a0(cd3Var.v, ((wy6) obj3).a);
+                            if (cd3Var.w != null && a0 != null && a0.length != 0) {
+                                cd3Var.w = a0;
                             }
-                            zf3Var.p = (byte) 4;
-                            zf3Var.i(new oq2(vqhVar, (byte) 20));
+                            cd3Var.p = (byte) 4;
+                            cd3Var.i(new zn2(obj, (byte) 20));
                             return;
                         } catch (Exception | NoSuchMethodError e) {
-                            zf3Var.m(e, true);
+                            cd3Var.m(e, true);
                             return;
                         }
                     }
-                    zf3Var.m((Throwable) obj2, false);
+                    cd3Var.m((Throwable) obj3, false);
                     return;
                 }
                 return;
             }
             return;
         }
-        zf3 zf3Var2 = (zf3) this.b;
-        sa7 sa7Var = zf3Var2.c;
-        if (obj == zf3Var2.z) {
-            if (zf3Var2.p == 2 || zf3Var2.k()) {
-                zf3Var2.z = null;
-                if (obj2 instanceof Exception) {
-                    sa7Var.B((Exception) obj2, false);
+        cd3 cd3Var2 = (cd3) this.b;
+        fj2 fj2Var = cd3Var2.c;
+        if (obj2 == cd3Var2.z) {
+            if (cd3Var2.p == 2 || cd3Var2.k()) {
+                cd3Var2.z = null;
+                if (obj3 instanceof Exception) {
+                    fj2Var.c0((Exception) obj3, false);
                     return;
                 }
                 try {
-                    zf3Var2.b.v(((u57) obj2).a);
-                    sa7Var.c = null;
-                    HashSet hashSet = (HashSet) sa7Var.b;
-                    t06 q = t06.q(hashSet);
+                    cd3Var2.b.q0(((wy6) obj3).a);
+                    fj2Var.c = null;
+                    HashSet hashSet = (HashSet) fj2Var.b;
+                    dv5 q = dv5.q(hashSet);
                     hashSet.clear();
-                    vv4 listIterator = q.listIterator(0);
+                    xr4 listIterator = q.listIterator(0);
                     while (listIterator.hasNext()) {
-                        zf3 zf3Var3 = (zf3) listIterator.next();
-                        if (zf3Var3.n()) {
-                            zf3Var3.j(true);
+                        cd3 cd3Var3 = (cd3) listIterator.next();
+                        if (cd3Var3.n()) {
+                            cd3Var3.j(true);
                         }
                     }
                 } catch (Exception e2) {
-                    sa7Var.B(e2, true);
+                    fj2Var.c0(e2, true);
                 }
             }
         }
     }
 
     private final void b(Message message) {
-        ga7 ga7Var;
-        fa7 fa7Var;
+        j37 j37Var;
+        i37 i37Var;
         c1 c1Var;
         if (message.what == 1) {
-            synchronized (((fa7) this.b).b) {
-                ga7Var = (ga7) ((fa7) this.b).d.get();
-                fa7Var = (fa7) this.b;
-                c1Var = (c1) fa7Var.f;
+            synchronized (((i37) this.b).b) {
+                j37Var = (j37) ((i37) this.b).d.get();
+                i37Var = (i37) this.b;
+                c1Var = (c1) i37Var.f;
             }
-            if (ga7Var != null && fa7Var == ga7Var.b() && c1Var != null) {
-                ga7Var.e((ub7) message.obj);
-                ((fa7) this.b).a(ga7Var, c1Var);
-                ga7Var.e(null);
+            if (j37Var != null && i37Var == j37Var.b() && c1Var != null) {
+                j37Var.e((x47) message.obj);
+                ((i37) this.b).a(j37Var, c1Var);
+                j37Var.e(null);
             }
         }
     }
 
     private final void c(Message message) {
-        ia7 ia7Var;
-        fa7 fa7Var;
+        l37 l37Var;
+        i37 i37Var;
         c1 c1Var;
         if (message.what == 1) {
-            synchronized (((fa7) this.b).b) {
-                ia7Var = (ia7) ((fa7) this.b).d.get();
-                fa7Var = (fa7) this.b;
-                c1Var = (c1) fa7Var.f;
+            synchronized (((i37) this.b).b) {
+                l37Var = (l37) ((i37) this.b).d.get();
+                i37Var = (i37) this.b;
+                c1Var = (c1) i37Var.f;
             }
-            if (ia7Var != null && fa7Var == ia7Var.b() && c1Var != null) {
-                ia7Var.d((tb7) message.obj);
-                ((fa7) this.b).b(ia7Var, c1Var);
-                ia7Var.d(null);
+            if (l37Var != null && i37Var == l37Var.b() && c1Var != null) {
+                l37Var.d((w47) message.obj);
+                ((i37) this.b).b(l37Var, c1Var);
+                l37Var.d(null);
             }
         }
     }
@@ -129,7 +129,7 @@ public final class c1 extends Handler {
                     return;
                 } catch (Exception e) {
                     Logging.e("VoIPEglRenderer", "Exception on VoIPEglRenderer thread", e);
-                    ((zpe) this.b).run();
+                    ((ogf) this.b).run();
                     throw e;
                 }
             default:

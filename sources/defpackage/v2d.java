@@ -2,34 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class v2d extends TLMethod {
-    public int hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1600596305) {
-            if (i != -1078332329) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (fkc) TLObject.TLdeserialize("help.PassportConfig", tLObject, inputSerializedData, i, z);
-    }
+public final class v2d extends t2d {
+    public String msg_hash;
+    public x0d wallet;
 
     @Override
     public final String getName() {
-        return "help.getPassportConfig";
+        return "widgetQueryTypeSentTransaction";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (1162684215 != readInt32) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        this.wallet = (x0d) TLObject.TLdeserialize("userWallet", tLObject, inputSerializedData, readInt32, z);
+        this.msg_hash = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-966677240);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-12897356);
+        this.wallet.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.msg_hash);
     }
 }

@@ -1,8 +1,18 @@
 package defpackage;
-public interface kt7 {
-    cx4 a();
-
-    void b(r67 r67Var);
-
-    byte[] c();
+public final class kt7 {
+    public float a;
+    public float b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public float f;
+    public float g;
+    public boolean h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
 }

@@ -1,12 +1,8 @@
 package defpackage;
+public final class sp9 {
+    public final mq9 a;
 
-import android.view.View;
-public interface sp9 {
-    boolean B(int i);
-
-    void e(boolean z);
-
-    boolean m(int i);
-
-    void v(View view, boolean z);
+    public sp9(mq9 mq9Var) {
+        this.a = mq9Var;
+    }
 }

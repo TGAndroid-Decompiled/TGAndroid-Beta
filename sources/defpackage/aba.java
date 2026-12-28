@@ -1,46 +1,41 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class aba extends na {
-    public final cba c;
-    public final String d;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class aba extends FrameLayout {
+    public final wie a;
+    public final TextView b;
 
-    public aba(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+    public aba(Context context, wie wieVar) {
+        super(context);
+        int i;
+        this.a = wieVar;
+        cke.h(aje.Y6, wieVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        du2.t(textView, 1, 14.0f);
+        cke.X(textView, aje.Z6, wieVar);
+        if (ki6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        addView(textView, nqh.d(-1, -1.0f, (ki6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    public final boolean equals(Object obj) {
-        cba cbaVar;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || aba.class != obj.getClass()) {
-            return false;
-        }
-        aba abaVar = (aba) obj;
-        if (this.a != abaVar.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, abaVar.d);
-        }
-        cba cbaVar2 = this.c;
-        if (cbaVar2 == null || (cbaVar = abaVar.c) == null || cbaVar2.d == cbaVar.d) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(32.0f), 1073741824));
     }
 
-    public aba(cba cbaVar) {
-        super(2, false);
-        this.c = cbaVar;
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 
-    public aba(int i) {
-        super(i, false);
-        this.c = null;
+    public void setTextColor(int i) {
+        cke.X(this.b, i, this.a);
     }
 }

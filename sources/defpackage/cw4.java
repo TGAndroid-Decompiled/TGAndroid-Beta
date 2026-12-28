@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class cw4 extends AnimatorListenerAdapter {
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-    }
+public abstract class cw4 implements dl5, a2a, ref {
+    public abstract void a();
 }

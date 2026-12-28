@@ -1,32 +1,24 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class j9d extends TLMethod {
-    public int flags;
-    public TLRPC.InputPeer peer;
-    public int top_msg_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.readMentions";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(921026381);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
+public abstract class j9d extends TLObject {
+    public static j9d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_help_promoData_layer202;
+        if (i != -1942390465) {
+            if (i != -1728664459) {
+                if (i != 145021050) {
+                    tL_help_promoData_layer202 = null;
+                } else {
+                    tL_help_promoData_layer202 = new k9d();
+                }
+            } else {
+                tL_help_promoData_layer202 = new TLObject();
+            }
+        } else {
+            tL_help_promoData_layer202 = new TLRPC.TL_help_promoData_layer202();
         }
+        return (j9d) TLObject.TLdeserialize("help.PromoData", tL_help_promoData_layer202, inputSerializedData, i, z);
     }
 }

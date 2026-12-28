@@ -1,3 +1,11 @@
 package defpackage;
-public abstract class du5 {
+
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public interface du5 {
+    void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
+
+    void J(int i, Drawable drawable);
+
+    void p(ImageReceiver imageReceiver);
 }

@@ -1,7 +1,3 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface xk6 extends Future {
-    void b(Runnable runnable, Executor executor);
+public abstract class xk6 {
 }

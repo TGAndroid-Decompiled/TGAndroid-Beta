@@ -1,70 +1,91 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-public final class is3 {
-    public static final hs3 c = new hs3(null, 0, null, true);
-    public final int a;
-    public int b = -1;
+import java.util.concurrent.CountDownLatch;
+public final class is3 extends Thread {
+    public volatile Handler a;
+    public final Object b = new Object();
+    public ArrayList c = new ArrayList();
+    public final CountDownLatch d = new CountDownLatch(1);
+    public final int e = -1000;
 
-    public is3(int i) {
-        this.a = i;
-        try {
-            kq7.w1(i).U1().b();
-        } catch (Exception unused) {
-        }
+    public is3(String str) {
+        setName(str);
+        start();
     }
 
-    public final void a(hs3 hs3Var, String str, gs3 gs3Var) {
-        b();
-        boolean z = hs3Var.d;
-        TL_aicompose.AiComposeTone aiComposeTone = hs3Var.c;
-        if (!z && aiComposeTone == null && hs3Var.e == null) {
-            an.h3(new bg3(gs3Var, (byte) 18));
+    public final void a(Runnable runnable) {
+        Handler handler = this.a;
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
             return;
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        ?? tLMethod = new TLMethod();
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        tLMethod.text = tL_textWithEntities;
-        String str2 = hs3Var.e;
-        if (str2 != null) {
-            tLMethod.translate_to_lang = str2;
-        } else if (hs3Var.d) {
-            tLMethod.tone = TL_aicompose.InputAiComposeTone.fromDefault("voice");
-        } else {
-            tLMethod.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
-        }
-        boolean[] zArr = new boolean[1];
-        an.i3(new p33(this, zArr, gs3Var, (byte) 8), 25000L);
-        this.b = ConnectionsManager.getInstance(this.a).sendRequestTyped(tLMethod, new oc((byte) 0), new fs3(this, zArr, currentTimeMillis, gs3Var));
-    }
-
-    public final void b() {
-        if (this.b >= 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.b, true);
-            this.b = -1;
-        }
-    }
-
-    public final ArrayList c() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = kq7.w1(this.a).U1().b;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-            if (aiComposeTone != null && !TextUtils.isEmpty(aiComposeTone.title)) {
-                arrayList.add(new hs3(aiComposeTone.title, aiComposeTone.emoji_id, aiComposeTone, false));
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList != null) {
+                for (int size = arrayList.size() - 1; size >= 0; size--) {
+                    if (((hs3) this.c.get(size)).b == runnable) {
+                        this.c.remove(size);
+                    }
+                }
+                return;
             }
+            this.a.removeCallbacks(runnable);
         }
-        return arrayList;
+    }
+
+    public final void b(Runnable runnable) {
+        SystemClock.elapsedRealtime();
+        c(runnable, 0L);
+    }
+
+    public final boolean c(Runnable runnable, long j) {
+        Handler handler = this.a;
+        if (handler != null) {
+            if (j <= 0) {
+                return handler.post(runnable);
+            }
+            return handler.postDelayed(runnable, j);
+        }
+        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList != null) {
+                arrayList.add(new hs3(0, max, runnable));
+                return true;
+            }
+            return this.a.postAtTime(runnable, max);
+        }
+    }
+
+    @Override
+    public final void run() {
+        Looper.prepare();
+        Handler handler = new Handler(Looper.myLooper(), new Object());
+        synchronized (this.b) {
+            for (int i = 0; i < this.c.size(); i++) {
+                hs3 hs3Var = (hs3) this.c.get(i);
+                boolean z = hs3Var.a;
+                if (!z) {
+                    handler.postAtTime(hs3Var.b, hs3Var.c);
+                } else if (z) {
+                    handler.postAtFrontOfQueue(hs3Var.b);
+                } else {
+                    handler.sendMessageAtTime(null, hs3Var.c);
+                }
+            }
+            this.c = null;
+            this.a = handler;
+        }
+        this.d.countDown();
+        int i2 = this.e;
+        if (i2 != -1000) {
+            Process.setThreadPriority(i2);
+        }
+        Looper.loop();
     }
 }

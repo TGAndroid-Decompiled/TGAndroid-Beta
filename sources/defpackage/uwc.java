@@ -2,22 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class uwc extends TLMethod {
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class uwc extends zsc {
+    public byte[] data;
+    public long phone_call_id;
 
     @Override
     public final String getName() {
-        return "auth.resetAuthorizations";
+        return "updatePhoneCallSignalingData";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.phone_call_id = inputSerializedData.readInt64(z);
+        this.data = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1616179942);
+        outputSerializedData.writeInt32(643940105);
+        outputSerializedData.writeInt64(this.phone_call_id);
+        outputSerializedData.writeByteArray(this.data);
     }
 }

@@ -2,26 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class l9c extends TLObject {
-    public double part;
-    public double total;
+public final class l9c extends i9c {
+    public String slug;
 
     @Override
     public final String getName() {
-        return "statsPercentValue";
+        return "inputWallPaperSlug";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.part = inputSerializedData.readDouble(z);
-        this.total = inputSerializedData.readDouble(z);
+        this.slug = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-875679776);
-        outputSerializedData.writeDouble(this.part);
-        outputSerializedData.writeDouble(this.total);
+        outputSerializedData.writeInt32(1913199744);
+        outputSerializedData.writeString(this.slug);
     }
 }

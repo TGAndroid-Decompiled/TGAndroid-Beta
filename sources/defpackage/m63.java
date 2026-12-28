@@ -1,18 +1,20 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public final class m63 extends v53 {
-    public m63(String str, Bundle bundle) {
-        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
+import java.util.List;
+public final class m63 {
+    public final dv5 a;
+    public final long b;
+    public final long c;
+    public final long d;
+
+    public m63(long j, long j2, List list) {
+        this.a = dv5.q(list);
+        this.b = j;
+        this.c = j2;
+        long j3 = -9223372036854775807L;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
+            j3 = j + j2;
         }
-        po6.j("registrationResponseJson must not be empty, and must be a valid JSON");
-        throw null;
+        this.d = j3;
     }
 }

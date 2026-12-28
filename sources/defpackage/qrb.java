@@ -1,68 +1,55 @@
 package defpackage;
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.MediaController;
-public final class qrb implements Runnable {
-    public final byte a;
-    public final urb b;
-    public final gi7 c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class qrb extends TLObject {
+    private int flags;
+    public boolean offline_only;
+    public asb recipients;
+    public rrb schedule;
+    public int shortcut_id;
 
-    public qrb(urb urbVar, gi7 gi7Var, byte b) {
-        this.a = b;
-        this.b = urbVar;
-        this.c = gi7Var;
+    public static qrb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-283809188 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (qrb) TLObject.TLdeserialize("businessAwayMessage", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        qrb qrbVar;
-        byte b = this.a;
-        gi7 gi7Var = this.c;
-        urb urbVar = this.b;
-        switch (b) {
-            case 0:
-                gi7Var.a(urbVar.d1);
-                return;
-            default:
-                urbVar.getClass();
-                try {
-                    try {
-                        trb trbVar = urbVar.d1;
-                        trb trbVar2 = trbVar;
-                        if (trbVar == null) {
-                            ?? obj = new Object();
-                            urbVar.d1 = obj;
-                            trbVar2 = obj;
-                        }
-                        MediaExtractor mediaExtractor = new MediaExtractor();
-                        mediaExtractor.setDataSource(urbVar.L.getAbsolutePath());
-                        int r = MediaController.r(mediaExtractor, false);
-                        mediaExtractor.selectTrack(r);
-                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(r);
-                        if (trackFormat.containsKey("color-transfer")) {
-                            trbVar2.b = trackFormat.getInteger("color-transfer");
-                        }
-                        if (trackFormat.containsKey("color-standard")) {
-                            trbVar2.a = trackFormat.getInteger("color-standard");
-                        }
-                        if (trackFormat.containsKey("color-range")) {
-                            trackFormat.getInteger("color-range");
-                        }
-                        urbVar.d1 = urbVar.d1;
-                        qrbVar = new qrb(urbVar, gi7Var, (byte) 0);
-                    } catch (Exception e) {
-                        mk4.g(e, true);
-                        urbVar.d1 = urbVar.d1;
-                        qrbVar = new qrb(urbVar, gi7Var, (byte) 0);
-                    }
-                    an.h3(qrbVar);
-                    return;
-                } catch (Throwable th) {
-                    urbVar.d1 = urbVar.d1;
-                    an.h3(new qrb(urbVar, gi7Var, (byte) 0));
-                    throw th;
-                }
+    public final String getName() {
+        return "businessAwayMessage";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        asb asbVar;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.offline_only = TLObject.hasFlag(readInt32, 1);
+        this.shortcut_id = inputSerializedData.readInt32(z);
+        this.schedule = rrb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt322 = inputSerializedData.readInt32(z);
+        if (554733559 != readInt322) {
+            asbVar = null;
+        } else {
+            asbVar = new asb();
         }
+        this.recipients = (asb) TLObject.TLdeserialize("businessRecipients", asbVar, inputSerializedData, readInt322, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-283809188);
+        int flag = TLObject.setFlag(this.flags, 1, this.offline_only);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        this.schedule.serializeToStream(outputSerializedData);
+        this.recipients.serializeToStream(outputSerializedData);
     }
 }

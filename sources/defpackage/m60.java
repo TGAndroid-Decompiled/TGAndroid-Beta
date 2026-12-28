@@ -1,26 +1,22 @@
 package defpackage;
-public interface m60 {
-    void D();
 
-    void I0();
+import android.os.Handler;
+public final class m60 {
+    public final Handler a;
+    public final l60 b;
+    public final n60 c;
 
-    void K();
+    public m60(n60 n60Var) {
+        this.c = n60Var;
+        Handler r = t7f.r(null);
+        this.a = r;
+        l60 l60Var = new l60(this);
+        this.b = l60Var;
+        n60Var.a.registerStreamEventCallback(new k60(r, (byte) 0), l60Var);
+    }
 
-    void M0(long j, int i, long j2);
-
-    void Z(yhg yhgVar);
-
-    void h(int i);
-
-    void k(boolean z);
-
-    void k0();
-
-    void n(long j);
-
-    void n0(Exception exc);
-
-    void o0();
-
-    void r0(yhg yhgVar);
+    public final void a() {
+        this.c.a.unregisterStreamEventCallback(this.b);
+        this.a.removeCallbacksAndMessages(null);
+    }
 }

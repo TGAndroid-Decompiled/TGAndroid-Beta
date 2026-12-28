@@ -1,34 +1,53 @@
 package defpackage;
 
-import java.io.FileOutputStream;
+import android.graphics.PointF;
 import java.nio.ByteBuffer;
-import java.nio.channels.FileChannel;
-import java.nio.channels.WritableByteChannel;
-public final class ok4 implements WritableByteChannel {
-    public final FileOutputStream a;
-    public final FileChannel b;
+public interface ok4 {
+    ByteBuffer M();
 
-    public ok4(FileOutputStream fileOutputStream) {
-        this.a = fileOutputStream;
-        this.b = fileOutputStream.getChannel();
-    }
+    boolean X0();
 
-    public final void a(long j) {
-        this.b.position(j);
-    }
+    boolean Z0();
 
-    @Override
-    public final void close() {
-        this.a.close();
-    }
+    float getBlurAngle();
 
-    @Override
-    public final boolean isOpen() {
-        return this.b.isOpen();
-    }
+    float getBlurExcludeBlurSize();
 
-    @Override
-    public final int write(ByteBuffer byteBuffer) {
-        return this.b.write(byteBuffer);
-    }
+    PointF getBlurExcludePoint();
+
+    float getBlurExcludeSize();
+
+    int getBlurType();
+
+    float getContrastValue();
+
+    float getEnhanceValue();
+
+    float getExposureValue();
+
+    float getFadeValue();
+
+    float getGrainValue();
+
+    float getHighlightsValue();
+
+    float getSaturationValue();
+
+    float getShadowsValue();
+
+    float getSharpenValue();
+
+    float getSoftenSkinValue();
+
+    int getTintHighlightsColor();
+
+    float getTintHighlightsIntensityValue();
+
+    int getTintShadowsColor();
+
+    float getTintShadowsIntensityValue();
+
+    float getVignetteValue();
+
+    float getWarmthValue();
 }

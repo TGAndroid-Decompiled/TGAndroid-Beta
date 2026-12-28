@@ -1,28 +1,44 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class k1e extends w1 {
-    public static final Parcelable.Creator<k1e> CREATOR = new v1((byte) 3);
-    public int c;
-    public boolean d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class k1e extends TLMethod {
+    public int flags;
+    public p5c peer;
+    public p5c saved_peer_id;
+    public int top_msg_id;
 
-    public k1e(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return w9d.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.readReactions";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        this.c = parcel.readInt();
-        if (parcel.readInt() != 0) {
+        outputSerializedData.writeInt32(-1631301741);
+        int i = this.flags;
+        if (this.saved_peer_id != null) {
             z = true;
         } else {
             z = false;
         }
-        this.d = z;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d ? 1 : 0);
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,161 +1,134 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
-import android.view.Surface;
-import android.view.TextureView;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class fn6 extends TextureView implements k9a, TextureView.SurfaceTextureListener {
-    public final zo4 a;
-    public volatile Surface b;
-    public volatile boolean c;
-    public int d;
-    public int e;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class fn6 implements Runnable {
+    public final byte a;
+    public final un6 b;
 
-    public fn6(Context context, zo4 zo4Var) {
-        super(context);
-        this.a = zo4Var;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
+    public fn6(un6 un6Var, byte b) {
+        this.a = b;
+        this.b = un6Var;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        an.h3(new av(this, i, i2, (byte) 8));
-    }
-
-    @Override
-    public final boolean b() {
-        return this.c;
-    }
-
-    public final void c() {
-        boolean z;
-        if (isAttachedToWindow() && getWindowVisibility() == 0 && isShown()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = z;
-    }
-
-    @Override
-    public Surface getSurface() {
-        return this.b;
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        c();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        c();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int defaultSize = View.getDefaultSize(Integer.MAX_VALUE, i);
-        int defaultSize2 = View.getDefaultSize(Integer.MAX_VALUE, i2);
-        int i4 = this.d;
-        if (i4 > 0 && (i3 = this.e) > 0 && defaultSize > 0 && defaultSize2 > 0) {
-            float f = i4 / i3;
-            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
-            return;
-        }
-        setMeasuredDimension(defaultSize, defaultSize2);
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.b = new Surface(surfaceTexture);
-        e8a.I(this, null);
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        Surface surface = this.b;
-        this.b = null;
-        e8a.I(this, new dn6(surface, surfaceTexture, (byte) 2));
-        return false;
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int i;
-        zm6 zm6Var = (zm6) this.a.b;
-        if (!zm6Var.y) {
-            zm6Var.onFirstFrameRendered();
-        }
-        fn6 fn6Var = zm6Var.e;
-        if (fn6Var != null && fn6Var.isAvailable() && il6.e(512)) {
-            int videoWidth = zm6Var.e.getVideoWidth();
-            int videoHeight = zm6Var.e.getVideoHeight();
-            if (videoWidth > 0 && videoHeight > 0) {
-                if (zm6Var.e.getMeasuredWidth() < zm6Var.getMeasuredWidth() || zm6Var.e.getMeasuredHeight() < zm6Var.getMeasuredHeight()) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    if (elapsedRealtime - zm6Var.n >= 100) {
-                        zm6Var.n = elapsedRealtime;
-                        int i2 = 48;
-                        if (videoWidth >= videoHeight) {
-                            i = de9.e(videoHeight * 48, videoWidth, 1);
-                        } else {
-                            i2 = de9.e(videoWidth * 48, videoHeight, 1);
-                            i = 48;
-                        }
-                        Bitmap bitmap = zm6Var.h;
-                        if (bitmap == null || bitmap.getWidth() != i2 || zm6Var.h.getHeight() != i) {
-                            zm6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-                        }
-                        try {
-                            zm6Var.e.getBitmap(zm6Var.h);
-                            Utilities.stackBlurBitmap(zm6Var.h, 3);
-                            ya1 ya1Var = zm6Var.f;
-                            ya1Var.c = zm6Var.h;
-                            ya1Var.invalidate();
-                        } catch (Exception e) {
-                            mk4.g(e, true);
+    public final void run() {
+        hm2[] hm2VarArr;
+        View view;
+        byte b = this.a;
+        int i = 0;
+        un6 un6Var = this.b;
+        switch (b) {
+            case 0:
+                sa9 sa9Var = un6Var.K;
+                byte b2 = un6Var.l0;
+                ul2 ul2Var = un6Var.f;
+                po6 po6Var = un6Var.y0;
+                if (po6Var.I1()) {
+                    nm.x1(un6Var);
+                } else if (b2 != 3 && (hm2VarArr = ul2Var.f) != null) {
+                    for (int length = hm2VarArr.length - 1; length >= 0; length--) {
+                        if (length == 0 || ul2Var.f[length].length() != 0) {
+                            ul2Var.f[length].requestFocus();
+                            hm2 hm2Var = ul2Var.f[length];
+                            hm2Var.setSelection(hm2Var.length());
+                            po6Var.d2(ul2Var.f[length]);
                         }
                     }
                 }
-            }
+                pa9 pa9Var = un6Var.a;
+                if (pa9Var != null) {
+                    pa9Var.start();
+                }
+                if (b2 == 15) {
+                    sa9Var.getAnimatedDrawable().J(0, false, false);
+                    sa9Var.getAnimatedDrawable().start();
+                    return;
+                }
+                return;
+            case 1:
+                nm.h3(new fn6(un6Var, (byte) 6));
+                return;
+            case 2:
+                am6 am6Var = un6Var.x;
+                un6Var.w0 = false;
+                while (true) {
+                    hm2[] hm2VarArr2 = un6Var.f.f;
+                    if (i < hm2VarArr2.length) {
+                        hm2VarArr2[i].B(0.0f);
+                        i++;
+                    } else {
+                        if (un6Var.l0 == 15) {
+                            view = un6Var.J;
+                        } else {
+                            view = un6Var.H;
+                        }
+                        if (am6Var.getCurrentView() != view) {
+                            am6Var.showNext();
+                            return;
+                        }
+                        return;
+                    }
+                }
+            case 3:
+                nm.h3(new fn6(un6Var, (byte) 4));
+                return;
+            case 4:
+                sa9 sa9Var2 = un6Var.s;
+                sa9Var2.setAutoRepeat(true);
+                pa9 pa9Var2 = un6Var.U;
+                pa9Var2.J(0, false, false);
+                pa9Var2.G(1);
+                sa9Var2.setAnimation(pa9Var2);
+                sa9Var2.d();
+                return;
+            case 5:
+                try {
+                    un6Var.y0.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(un6Var.getContext());
+                String M0 = ki6.M0(2131742144, null);
+                ze zeVar = alertDialog$Builder.a;
+                zeVar.V = M0;
+                zeVar.X = ki6.a0(null, null, 2131752477, emb.l(new StringBuilder("+"), un6Var.d, sf8.g()));
+                alertDialog$Builder.j(ki6.M0(2131747396, null), null);
+                zeVar.setOnDismissListener(new qn6(un6Var, (byte) 2));
+                alertDialog$Builder.o();
+                return;
+            case 6:
+                pa9 pa9Var3 = un6Var.V;
+                pa9Var3.v0 = new fn6(un6Var, (byte) 8);
+                sa9 sa9Var3 = un6Var.s;
+                sa9Var3.setAutoRepeat(false);
+                pa9Var3.J(0, false, false);
+                sa9Var3.setAnimation(pa9Var3);
+                sa9Var3.d();
+                return;
+            case 7:
+                un6Var.postDelayed(new fn6(un6Var, (byte) 9), 150L);
+                return;
+            case 8:
+                nm.h3(new fn6(un6Var, (byte) 10));
+                return;
+            case 9:
+                ul2 ul2Var2 = un6Var.f;
+                ul2Var2.e = false;
+                ul2Var2.f[0].requestFocus();
+                while (true) {
+                    hm2[] hm2VarArr3 = ul2Var2.f;
+                    if (i < hm2VarArr3.length) {
+                        hm2VarArr3[i].B(0.0f);
+                        i++;
+                    } else {
+                        return;
+                    }
+                }
+            default:
+                sa9 sa9Var4 = un6Var.s;
+                sa9Var4.setAutoRepeat(false);
+                sa9Var4.setAnimation(un6Var.a);
+                return;
         }
-    }
-
-    @Override
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        c();
-    }
-
-    @Override
-    public final void onWindowVisibilityChanged(int i) {
-        boolean z;
-        super.onWindowVisibilityChanged(i);
-        if (isAttachedToWindow() && i == 0 && isShown()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = z;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

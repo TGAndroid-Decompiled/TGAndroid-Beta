@@ -1,45 +1,113 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class p55 extends o55 {
-    public final q55 r;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class p55 {
+    public final RenderNode e;
+    public final RenderNode f;
+    public final RenderNode g;
+    public final RenderNode h;
+    public final RenderNode i;
+    public ColorMatrixColorFilter j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public byte o;
+    public byte p;
+    public float s;
+    public float t;
+    public int u;
+    public int v;
+    public int w;
+    public int x;
+    public final RectF a = new RectF();
+    public final Rect b = new Rect();
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public int q = 1;
+    public final RectF r = new RectF();
 
-    public p55(q55 q55Var, krd krdVar) {
-        super(krdVar);
-        this.r = q55Var;
+    public p55(int i) {
+        aw1.l();
+        RenderNode renderNode = new RenderNode("cap-" + i);
+        this.e = renderNode;
+        renderNode.setUseCompositingLayer(true, null);
+        aw1.l();
+        RenderNode renderNode2 = new RenderNode("glass-" + i);
+        this.f = renderNode2;
+        renderNode2.setRenderEffect(vz.o());
+        aw1.l();
+        this.g = new RenderNode("glass-frosted-" + i);
+        aw1.l();
+        RenderNode renderNode3 = new RenderNode("filtered-" + i);
+        this.h = renderNode3;
+        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(r55.v));
+        aw1.l();
+        this.i = new RenderNode("frosted-filtered-" + i);
     }
 
-    @Override
-    public final void E() {
-        String M0;
-        q55 q55Var = this.r;
-        String str = q55Var.U1;
-        if ((str == null || str.isEmpty()) && q55Var.R1.to_id == -1) {
-            M0 = qo6.M0(2131753289, null);
-        } else {
-            M0 = qo6.M0(2131753288, null);
+    public final RenderNode a(int i) {
+        int F = vs8.F(i);
+        if (F != 0) {
+            if (F != 1) {
+                if (F != 2) {
+                    if (F == 3) {
+                        return this.i;
+                    }
+                    ji6.l("Unknown source index: ".concat(rh4.A(i)));
+                    return null;
+                }
+                return this.g;
+            }
+            return this.f;
         }
-        new x51(q55Var.c, q55Var.K0).Q(2131623982, 36, M0).k(true);
+        return this.e;
     }
 
-    @Override
-    public final void F(TLObject tLObject) {
-        q55 q55Var = this.r;
-        TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = q55Var.R1;
-        e eVar = q55Var.q1;
-        q55Var.dismiss();
-        if (tLObject instanceof TLRPC.Chat) {
-            eVar.presentFragment(rx1.ra(-((TLRPC.Chat) tLObject).id));
-        } else if (tLObject instanceof TLRPC.User) {
-            eVar.presentFragment(rx1.ra(((TLRPC.User) tLObject).id));
-        } else {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -dm3.n(tL_payments_checkedGiftCode.from_id));
-            bundle.putInt("message_id", tL_payments_checkedGiftCode.giveaway_msg_id);
-            eVar.presentFragment(new rx1(bundle));
+    public final void b(int i, int i2, int i3) {
+        float max;
+        float f = 0.0f;
+        if (this.o != i) {
+            this.o = i;
+            float O = nm.O(7.0f);
+            if (O <= 0.0f) {
+                max = 0.0f;
+            } else {
+                max = Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+            }
+            this.s = max;
+            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        }
+        if (this.p != i2) {
+            this.p = i2;
+            float O2 = nm.O(36.0f);
+            if (O2 > 0.0f) {
+                f = Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f);
+            }
+            this.t = f;
+            RenderNode renderNode = this.g;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+            RenderNode renderNode2 = this.i;
+            float f2 = this.t;
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
+        }
+        this.q = i3;
+    }
+
+    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
+        if (this.j != colorMatrixColorFilter) {
+            this.j = colorMatrixColorFilter;
+            RenderNode renderNode = this.h;
+            if (colorMatrixColorFilter == null) {
+                colorMatrixColorFilter = r55.v;
+            }
+            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
         }
     }
 }

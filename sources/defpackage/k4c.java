@@ -3,21 +3,19 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 public final class k4c extends h4c {
-    public int folder_id;
-
     @Override
     public final String getName() {
-        return "inputDialogPeerFolder";
+        return "inputGroupCallSlug";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.folder_id = inputSerializedData.readInt32(z);
+        this.slug = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1684014375);
-        outputSerializedData.writeInt32(this.folder_id);
+        outputSerializedData.writeInt32(-33127873);
+        outputSerializedData.writeString(this.slug);
     }
 }

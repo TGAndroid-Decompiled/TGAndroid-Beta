@@ -1,32 +1,14 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class r70 extends c4 {
-    public static final Parcelable.Creator<r70> CREATOR = new n1g((byte) 13);
-    public final boolean a;
-
-    public r70(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof r70) || this.a != ((r70) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
+public final class r70 implements mz7 {
+    public static final r70 a = new Object();
+    public static final kf4 b = kf4.c("networkType");
+    public static final kf4 c = kf4.c("mobileSubtype");
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        g6h.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        cs7 cs7Var = (cs7) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, ((hc0) cs7Var).a);
+        nz7Var.a(c, ((hc0) cs7Var).b);
     }
 }

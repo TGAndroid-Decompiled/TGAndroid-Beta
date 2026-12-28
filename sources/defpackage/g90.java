@@ -1,14 +1,10 @@
 package defpackage;
-public final class g90 implements t68 {
+public final class g90 implements mz7 {
     public static final g90 a = new Object();
-    public static final cj4 b = cj4.c("rolloutId");
-    public static final cj4 c = cj4.c("variantId");
+    public static final kf4 b = new kf4("storageMetrics", h50.o(h50.n(e59.class, new hz(1))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        l43 l43Var = (l43) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, ((bc0) l43Var).a);
-        u68Var.a(c, ((bc0) l43Var).b);
+        ((nz7) obj2).a(b, ((n75) obj).a);
     }
 }

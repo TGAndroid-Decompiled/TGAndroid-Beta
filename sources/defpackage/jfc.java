@@ -1,28 +1,32 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class jfc extends x9c {
-    public TLRPC.Peer peer;
-    public TL_stories.StoryItem story;
-
-    @Override
-    public final String getName() {
-        return "updateStory";
-    }
-
+import org.telegram.tgnet.TLObject;
+public final class jfc extends ifc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.story = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1974712216);
-        this.peer.serializeToStream(outputSerializedData);
-        this.story.serializeToStream(outputSerializedData);
+        int readInt32 = inputSerializedData.readInt32(z) & (-3841);
+        this.flags = readInt32;
+        this.imported = TLObject.hasFlag(readInt32, 128);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.from_name = inputSerializedData.readString(z);
+        }
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.channel_post = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.post_author = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.saved_from_peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.saved_from_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.psa_type = inputSerializedData.readString(z);
+        }
     }
 }

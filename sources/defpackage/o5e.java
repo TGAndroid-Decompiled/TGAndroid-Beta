@@ -1,24 +1,27 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class o5e {
-    public static final int a = 0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class o5e extends TLMethod {
+    public int msg_id;
+    public p5c peer;
 
-    static {
-        if (Build.VERSION.SDK_INT < 29) {
-            try {
-                Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                Class cls = Long.TYPE;
-                Trace.class.getMethod("isTagEnabled", cls);
-                Class cls2 = Integer.TYPE;
-                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
-                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
-                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
-            } catch (Exception e) {
-                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
-            }
-        }
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ved.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "payments.getGiveawayInfo";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-198994907);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

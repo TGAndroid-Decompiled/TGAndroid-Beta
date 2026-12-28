@@ -1,189 +1,166 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.os.Build;
-import android.util.Log;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-public final class uzb {
-    public CharSequence A;
-    public CharSequence B;
-    public final vzb E;
-    public final Menu a;
-    public boolean h;
-    public int i;
-    public int j;
-    public CharSequence k;
-    public CharSequence l;
-    public int m;
-    public char n;
-    public int o;
-    public char p;
-    public int q;
-    public int r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public int w;
-    public String x;
-    public String y;
-    public mf7 z;
-    public ColorStateList C = null;
-    public PorterDuff.Mode D = null;
-    public int b = 0;
-    public int c = 0;
-    public int d = 0;
-    public int e = 0;
-    public boolean f = true;
-    public boolean g = true;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public class uzb extends tzb {
+    public static final int constructor = -73705384;
 
-    public uzb(vzb vzbVar, Menu menu) {
-        this.E = vzbVar;
-        this.a = menu;
+    @Override
+    public String getName() {
+        return "ephemeralMessage";
     }
 
-    public final Object a(String str, Class[] clsArr, Object[] objArr) {
-        try {
-            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
-            constructor.setAccessible(true);
-            return constructor.newInstance(objArr);
-        } catch (Exception e) {
-            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
-            return null;
+    @Override
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.out = TLObject.hasFlag(readInt32, 1);
+        this.welcome = TLObject.hasFlag(this.flags, 32);
+        this.invert_media = TLObject.hasFlag(this.flags, 128);
+        this.noforwards = TLObject.hasFlag(this.flags, 4096);
+        this.transcribed = TLObject.hasFlag(this.flags, 8192);
+        this.id = inputSerializedData.readInt32(z);
+        this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.receiver_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
+        }
+        this.date = inputSerializedData.readInt32(z);
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 16384)) {
+            this.transcription_timestamps = Vector.deserialize(inputSerializedData, new wbe((byte) 17), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.rich_message = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.chat_instance = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.anchor_msg_id = inputSerializedData.readInt32(z);
         }
     }
 
-    public final void b(MenuItem menuItem) {
+    @Override
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        vzb vzbVar = this.E;
-        Context context = vzbVar.c;
-        MenuItem enabled = menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u);
-        boolean z2 = false;
-        if (this.r >= 1) {
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        outputSerializedData.writeInt32(-73705384);
+        boolean z7 = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.out);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 32, this.welcome);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 128, this.invert_media);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 4096, this.noforwards);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 8192, this.transcribed);
+        this.flags = flag5;
+        if (this.peer_id != null) {
             z = true;
         } else {
             z = false;
         }
-        enabled.setCheckable(z).setTitleCondensed(this.l).setIcon(this.m);
-        int i = this.v;
-        if (i >= 0) {
-            menuItem.setShowAsAction(i);
-        }
-        if (this.y != null) {
-            if (!context.isRestricted()) {
-                Object obj = vzbVar.d;
-                if (obj == null) {
-                    obj = vzb.a(context);
-                    vzbVar.d = obj;
-                }
-                String str = this.y;
-                tzb tzbVar = new tzb();
-                tzbVar.b = obj;
-                Class<?> cls = obj.getClass();
-                try {
-                    tzbVar.c = cls.getMethod(str, tzb.d);
-                    menuItem.setOnMenuItemClickListener(tzbVar);
-                } catch (Exception e) {
-                    StringBuilder p = g19.p("Couldn't resolve menu item onClick handler ", str, " in class ");
-                    p.append(cls.getName());
-                    InflateException inflateException = new InflateException(p.toString());
-                    inflateException.initCause(e);
-                    throw inflateException;
-                }
-            } else {
-                dld.b("The android:onClick attribute cannot be used within a restricted context");
-                return;
-            }
-        }
-        if (this.r >= 2) {
-            if (menuItem instanceof lf7) {
-                lf7 lf7Var = (lf7) menuItem;
-                lf7Var.x = (lf7Var.x & (-5)) | 4;
-            } else if (menuItem instanceof pf7) {
-                pf7 pf7Var = (pf7) menuItem;
-                wzb wzbVar = pf7Var.c;
-                try {
-                    Method method = pf7Var.d;
-                    if (method == null) {
-                        method = wzbVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
-                        pf7Var.d = method;
-                    }
-                    method.invoke(wzbVar, Boolean.TRUE);
-                } catch (Exception e2) {
-                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
-                }
-            }
-        }
-        String str2 = this.x;
-        if (str2 != null) {
-            menuItem.setActionView((View) a(str2, vzb.e, vzbVar.a));
+        int flag6 = TLObject.setFlag(flag5, 512, z);
+        this.flags = flag6;
+        if (this.transcription_timestamps != null) {
             z2 = true;
+        } else {
+            z2 = false;
         }
-        int i2 = this.w;
-        if (i2 > 0) {
-            if (!z2) {
-                menuItem.setActionView(i2);
-            } else {
-                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
-            }
+        int flag7 = TLObject.setFlag(flag6, 16384, z2);
+        this.flags = flag7;
+        if (this.entities != null) {
+            z3 = true;
+        } else {
+            z3 = false;
         }
-        mf7 mf7Var = this.z;
-        if (mf7Var != null) {
-            if (menuItem instanceof wzb) {
-                ((wzb) menuItem).a(mf7Var);
-            } else {
-                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
-            }
+        int flag8 = TLObject.setFlag(flag7, 4, z3);
+        this.flags = flag8;
+        if (this.media != null) {
+            z4 = true;
+        } else {
+            z4 = false;
         }
-        CharSequence charSequence = this.A;
-        boolean z3 = menuItem instanceof wzb;
-        if (z3) {
-            ((wzb) menuItem).setContentDescription(charSequence);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            z20.l(menuItem, charSequence);
+        int flag9 = TLObject.setFlag(flag8, 8, z4);
+        this.flags = flag9;
+        if (this.reply_markup != null) {
+            z5 = true;
+        } else {
+            z5 = false;
         }
-        CharSequence charSequence2 = this.B;
-        if (z3) {
-            ((wzb) menuItem).setTooltipText(charSequence2);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            z20.p(menuItem, charSequence2);
+        int flag10 = TLObject.setFlag(flag9, 16, z5);
+        this.flags = flag10;
+        if (this.reply_to != null) {
+            z6 = true;
+        } else {
+            z6 = false;
         }
-        char c = this.n;
-        int i3 = this.o;
-        if (z3) {
-            ((wzb) menuItem).setAlphabeticShortcut(c, i3);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            z20.k(menuItem, c, i3);
+        int flag11 = TLObject.setFlag(flag10, 64, z6);
+        this.flags = flag11;
+        if (this.rich_message == null) {
+            z7 = false;
         }
-        char c2 = this.p;
-        int i4 = this.q;
-        if (z3) {
-            ((wzb) menuItem).setNumericShortcut(c2, i4);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            z20.o(menuItem, c2, i4);
+        int flag12 = TLObject.setFlag(flag11, 256, z7);
+        this.flags = flag12;
+        outputSerializedData.writeInt32(flag12);
+        outputSerializedData.writeInt32(this.id);
+        this.from_id.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.peer_id.serializeToStream(outputSerializedData);
         }
-        PorterDuff.Mode mode = this.D;
-        if (mode != null) {
-            if (z3) {
-                ((wzb) menuItem).setIconTintMode(mode);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                z20.n(menuItem, mode);
-            }
+        outputSerializedData.writeInt64(this.receiver_id);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
-        ColorStateList colorStateList = this.C;
-        if (colorStateList != null) {
-            if (z3) {
-                ((wzb) menuItem).setIconTintList(colorStateList);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                z20.m(menuItem, colorStateList);
-            }
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeString(this.message);
+        if (TLObject.hasFlag(this.flags, 16384)) {
+            Vector.serialize(outputSerializedData, this.transcription_timestamps);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.entities);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.media.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_markup.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.reply_to.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.rich_message.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeInt64(this.chat_instance);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            outputSerializedData.writeInt32(this.anchor_msg_id);
         }
     }
 }

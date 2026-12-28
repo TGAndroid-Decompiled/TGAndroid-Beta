@@ -1,17 +1,23 @@
 package defpackage;
-public final class ctg implements t68 {
-    public static final ctg a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ctg extends c4 {
+    public static final Parcelable.Creator<ctg> CREATOR = new urg((byte) 3);
+    public final int a;
+    public final yag b;
+
+    public ctg(int i, yag yagVar) {
+        this.a = i;
+        this.b = yagVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.k(parcel, 3, this.b, i);
+        wwh.s(parcel, r);
     }
 }

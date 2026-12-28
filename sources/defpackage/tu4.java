@@ -1,40 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-public final class tu4 extends ArrayAdapter {
-    public final zu4 a;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class tu4 {
+    public boolean a = false;
+    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
+    public uw4 c;
+    public final bv4 d;
 
-    public tu4(zu4 zu4Var, Context context) {
-        super(context, 0);
-        this.a = zu4Var;
+    public tu4(bv4 bv4Var) {
+        this.d = bv4Var;
     }
 
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        zu4 zu4Var = this.a;
-        yu4 yu4Var = zu4Var.q;
-        MenuItem menuItem = (MenuItem) getItem(i);
-        int width = zu4Var.I.getWidth();
-        boolean z = false;
-        if (view != null) {
-            int i2 = yu4Var.b;
-            if (yu4Var.e.Q.j != null) {
-                z = true;
-            }
-            bv4.e(view, menuItem, z);
-        } else {
-            bv4 bv4Var = yu4Var.e.Q;
-            Context context = yu4Var.d;
-            nu4 nu4Var = bv4.p;
-            view = bv4Var.b(context, menuItem, true, false, false);
-            int i3 = yu4Var.c;
-            view.setPadding(i3, 0, i3, 0);
+    public final void a() {
+        boolean K = bv4.K(3);
+        bv4 bv4Var = this.d;
+        if (K) {
+            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + bv4Var);
         }
-        view.setMinimumWidth(width);
-        return view;
+        if (bv4.K(3)) {
+            Log.d("FragmentManager", "cancelBackStackTransition for transition " + bv4Var.h);
+        }
+        jf0 jf0Var = bv4Var.h;
+        if (jf0Var != null) {
+            jf0Var.r = false;
+            jf0Var.d();
+            jf0 jf0Var2 = bv4Var.h;
+            zk4 zk4Var = new zk4(bv4Var, (byte) 15);
+            ArrayList arrayList = jf0Var2.p;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                jf0Var2.p = arrayList;
+            }
+            arrayList.add(zk4Var);
+            bv4Var.h.e(false, true);
+            bv4Var.i = true;
+            bv4Var.A(true);
+            bv4Var.E();
+            bv4Var.i = false;
+            bv4Var.h = null;
+        }
     }
 }

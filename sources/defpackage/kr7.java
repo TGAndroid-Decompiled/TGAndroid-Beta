@@ -1,65 +1,124 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-public final class kr7 implements Runnable {
-    public final int H;
-    public final boolean I;
-    public final boolean J;
-    public final at7 a;
-    public final twd b;
-    public final uwd c;
-    public final long d;
-    public final long e;
-    public final int f;
-    public final int h;
-    public final int n;
-    public final int r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final long y;
+import android.os.Build;
+public abstract class kr7 {
+    public static volatile boolean a = false;
+    public static final StringBuilder b = new StringBuilder();
+    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
 
-    public kr7(at7 at7Var, twd twdVar, uwd uwdVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
-        this.a = at7Var;
-        this.b = twdVar;
-        this.c = uwdVar;
-        this.d = j;
-        this.e = j2;
-        this.f = i;
-        this.h = i2;
-        this.n = i3;
-        this.r = i4;
-        this.s = i5;
-        this.w = i6;
-        this.x = i7;
-        this.y = j3;
-        this.H = i8;
-        this.I = z;
-        this.J = z2;
+    public static String a() {
+        String str = "mips";
+        String str2 = "armeabi";
+        try {
+            String str3 = Build.CPU_ABI;
+            if (str3.equalsIgnoreCase("x86_64")) {
+                str = "x86_64";
+            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
+                str = "arm64-v8a";
+            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
+                str = "armeabi-v7a";
+            } else {
+                if (!str3.equalsIgnoreCase("armeabi")) {
+                    if (str3.equalsIgnoreCase("x86")) {
+                        str = "x86";
+                    } else if (!str3.equalsIgnoreCase("mips")) {
+                        if (y21.a) {
+                            tg4.d("Unsupported arch: ".concat(str3));
+                        }
+                    }
+                }
+                str = "armeabi";
+            }
+            str2 = str;
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
+        String property = System.getProperty("os.arch");
+        if (property != null && property.contains("686")) {
+            return "x86";
+        }
+        return str2;
     }
 
-    @Override
-    public final void run() {
-        at7 at7Var = this.a;
-        twd twdVar = this.b;
-        uwd uwdVar = this.c;
-        long j = this.d;
-        long j2 = this.e;
-        int i = this.f;
-        int i2 = this.h;
-        int i3 = this.n;
-        int i4 = this.r;
-        int i5 = this.s;
-        int i6 = this.w;
-        int i7 = this.x;
-        long j3 = this.y;
-        int i8 = this.H;
-        boolean z = this.I;
-        boolean z2 = this.J;
-        uwd.a(twdVar);
-        twd d = uwd.d(uwdVar, "MessagesStorage.getMessages");
-        cs7 g0 = at7Var.g0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, uwdVar);
-        uwd.a(d);
-        Utilities.d.b(new vq7(uwd.d(uwdVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), g0, (byte) 7));
+    public static void b(int i, z68 z68Var) {
+        z68Var.K(7);
+        byte[] bArr = z68Var.a;
+        bArr[0] = -84;
+        bArr[1] = 64;
+        bArr[2] = -1;
+        bArr[3] = -1;
+        bArr[4] = (byte) ((i >> 16) & 255);
+        bArr[5] = (byte) ((i >> 8) & 255);
+        bArr[6] = (byte) (i & 255);
+    }
+
+    public static synchronized void c(android.content.Context r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kr7.c(android.content.Context):void");
+    }
+
+    public static boolean d(android.content.Context r6, java.io.File r7, java.io.File r8, java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kr7.d(android.content.Context, java.io.File, java.io.File, java.lang.String):boolean");
+    }
+
+    public static defpackage.j4 e(defpackage.of1 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kr7.e(of1):j4");
+    }
+
+    public static void f(of1 of1Var, i4 i4Var) {
+        int f = of1Var.f(5);
+        of1Var.n(2);
+        if (of1Var.e()) {
+            of1Var.n(5);
+        }
+        if (f >= 7 && f <= 10) {
+            of1Var.m();
+        }
+        if (of1Var.e()) {
+            int f2 = of1Var.f(3);
+            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
+                i4Var.b = f;
+            }
+            if (of1Var.e()) {
+                h(of1Var);
+            }
+        }
+    }
+
+    public static void g(of1 of1Var, i4 i4Var) {
+        of1Var.n(2);
+        boolean e = of1Var.e();
+        int f = of1Var.f(8);
+        for (int i = 0; i < f; i++) {
+            of1Var.n(2);
+            if (of1Var.e()) {
+                of1Var.n(5);
+            }
+            if (e) {
+                of1Var.n(24);
+            } else {
+                if (of1Var.e()) {
+                    if (!of1Var.e()) {
+                        of1Var.n(4);
+                    }
+                    i4Var.c = of1Var.f(6) + 1;
+                }
+                of1Var.n(4);
+            }
+        }
+        if (of1Var.e()) {
+            of1Var.n(3);
+            if (of1Var.e()) {
+                h(of1Var);
+            }
+        }
+    }
+
+    public static void h(of1 of1Var) {
+        int f = of1Var.f(6);
+        if (f >= 2 && f <= 42) {
+            of1Var.n(f << 3);
+            return;
+        }
+        throw c78.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
     }
 }

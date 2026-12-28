@@ -1,62 +1,29 @@
 package defpackage;
 
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-public final class vd3 extends View implements hrd {
-    Path a;
-    public Paint b;
-    public boolean c;
+import android.content.Context;
+import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.messaging.FirebaseMessagingRegistrar;
+import java.util.concurrent.Executor;
+public final class vd3 implements ps2 {
+    public final byte a;
+    public final z89 b;
 
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        requestLayout();
+    public vd3(z89 z89Var, byte b) {
+        this.a = b;
+        this.b = z89Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.drawPath(this.a, this.b);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(13.0f), 1073741824));
-        setTop(this.c);
-    }
-
-    public void setTop(boolean z) {
-        this.a.rewind();
-        this.c = z;
-        if (z) {
-            float M = an.M(14.0f);
-            RectF rectF = an.P;
-            rectF.set(0.0f, an.M(4.0f), getMeasuredWidth(), an.M(4.0f) + (getMeasuredHeight() << 1));
-            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-            return;
+    public final Object r0(un2 un2Var) {
+        FirebaseMessaging lambda$getComponents$0;
+        byte b = this.a;
+        z89 z89Var = this.b;
+        switch (b) {
+            case 0:
+                return new xd3((Context) un2Var.b(Context.class), ((dn4) un2Var.b(dn4.class)).d(), un2Var.K(dm5.class), un2Var.e(hg3.class), (Executor) un2Var.i(z89Var));
+            default:
+                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(z89Var, un2Var);
+                return lambda$getComponents$0;
         }
-        float M2 = an.M(8.0f);
-        RectF rectF2 = an.P;
-        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - an.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - an.M(4.0f));
-        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.b.setColor(ord.v0(null, ord.X5, false));
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

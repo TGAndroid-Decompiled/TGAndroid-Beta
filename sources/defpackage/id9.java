@@ -1,94 +1,147 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.Button;
-public final class id9 extends Button {
-    public final RectF a;
-    public final Paint b;
-    public boolean c;
-    public float d;
-    public long e;
-    public int f;
+import android.text.TextUtils;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class id9 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public String f;
+    public long g;
+    public long h;
 
-    public id9(Context context) {
-        super(context);
-        setAllCaps(false);
-        setTextSize(1, 14.0f);
-        setTypeface(an.o());
-        setOutlineProvider(null);
-        vah.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
-        int M = an.M(60.0f);
-        setMinWidth(M);
-        setMinimumWidth(M);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(an.M(2.0f));
+    public static id9 b(dqb dqbVar) {
+        ?? obj = new Object();
+        String str = dqbVar.reaction;
+        obj.f = str;
+        obj.h = str.hashCode();
+        return obj;
     }
 
-    public final void a(boolean z, boolean z2) {
-        float f;
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                this.d = f;
-            }
-            this.e = System.currentTimeMillis();
-            invalidate();
+    public static id9 c(String str) {
+        if (str == null) {
+            str = "";
         }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (!this.c && this.d == 0.0f) {
-            return;
-        }
-        int measuredWidth = getMeasuredWidth() - an.M(11.0f);
-        RectF rectF = this.a;
-        rectF.set(measuredWidth, an.M(3.0f), an.M(8.0f) + measuredWidth, an.M(11.0f));
-        int min = Math.min(255, (int) (this.d * 255.0f));
-        Paint paint = this.b;
-        paint.setAlpha(min);
-        canvas.drawArc(rectF, this.f, 220.0f, false, paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
-            long j = currentTimeMillis - this.e;
-            int i = (int) (this.f + (((float) (360 * j)) / 2000.0f));
-            this.f = i - ((i / 360) * 360);
-            boolean z = this.c;
-            float f = this.d;
-            if (z) {
-                if (f < 1.0f) {
-                    float f2 = (((float) j) / 200.0f) + f;
-                    this.d = f2;
-                    if (f2 > 1.0f) {
-                        this.d = 1.0f;
-                    }
-                }
-            } else if (f > 0.0f) {
-                float f3 = f - (((float) j) / 200.0f);
-                this.d = f3;
-                if (f3 < 0.0f) {
-                    this.d = 0.0f;
-                }
+        ?? obj = new Object();
+        if (str.startsWith("animated_")) {
+            try {
+                long parseLong = Long.parseLong(str.substring(9));
+                obj.g = parseLong;
+                obj.h = parseLong;
+                return obj;
+            } catch (Exception unused) {
+                obj.f = str;
+                obj.h = str.hashCode();
+                return obj;
             }
         }
-        this.e = currentTimeMillis;
-        postInvalidateOnAnimation();
+        obj.f = str;
+        obj.h = str.hashCode();
+        return obj;
     }
 
-    public void setProgressColor(int i) {
-        this.b.setColor(i);
+    public static id9 d(cqb cqbVar) {
+        ?? obj = new Object();
+        boolean z = true;
+        obj.b = true;
+        long j = cqbVar.id;
+        obj.c = j;
+        if (cqbVar.effect_animation_id != 0) {
+            z = false;
+        }
+        obj.e = z;
+        obj.g = cqbVar.effect_sticker_id;
+        obj.h = j;
+        obj.d = cqbVar.premium_required;
+        obj.f = cqbVar.emoticon;
+        return obj;
+    }
+
+    public static id9 e(TLRPC.Reaction reaction) {
+        ?? obj = new Object();
+        if (reaction instanceof TLRPC.TL_reactionPaid) {
+            obj.a = true;
+            return obj;
+        } else if (reaction instanceof TLRPC.TL_reactionEmoji) {
+            String str = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
+            obj.f = str;
+            obj.h = str.hashCode();
+            return obj;
+        } else {
+            if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
+                long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
+                obj.g = j;
+                obj.h = j;
+            }
+            return obj;
+        }
+    }
+
+    public final id9 a() {
+        String W;
+        long j = this.g;
+        if (j != 0 && (W = xa7.W(cn.e(b6f.w0, j), null, null)) != null) {
+            return c(W);
+        }
+        return this;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && id9.class == obj.getClass()) {
+            id9 id9Var = (id9) obj;
+            if (this.g == id9Var.g && Objects.equals(this.f, id9Var.f)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean f(TLRPC.Reaction reaction) {
+        if (reaction instanceof TLRPC.TL_reactionEmoji) {
+            return TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f);
+        }
+        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || ((TLRPC.TL_reactionCustomEmoji) reaction).document_id != this.g) {
+            return false;
+        }
+        return true;
+    }
+
+    public final TLRPC.Reaction g() {
+        if (this.a) {
+            return new TLRPC.TL_reactionPaid();
+        }
+        if (this.f != null) {
+            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
+            tL_reactionEmoji.emoticon = this.f;
+            return tL_reactionEmoji;
+        }
+        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
+        tL_reactionCustomEmoji.document_id = this.g;
+        return tL_reactionCustomEmoji;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.f, Long.valueOf(this.g));
+    }
+
+    public final String toString() {
+        TLRPC.Document e;
+        if (!TextUtils.isEmpty(this.f)) {
+            return this.f;
+        }
+        long j = this.g;
+        if (j != 0 && (e = cn.e(b6f.w0, j)) != null) {
+            return xa7.W(e, null, null);
+        }
+        StringBuilder sb = new StringBuilder("VisibleReaction{");
+        sb.append(this.g);
+        sb.append(", ");
+        return h50.k(sb, this.f, "}");
     }
 }

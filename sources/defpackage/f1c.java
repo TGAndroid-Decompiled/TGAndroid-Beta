@@ -1,69 +1,30 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.LaunchActivity;
-public final class f1c extends ViewGroup {
-    public final LaunchActivity a;
-    public final Rect b;
-    public View c;
-    public int d;
-    public int e;
-    public boolean f;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class f1c extends TLObject {
+    public static final int a = 0;
+    public String semantics;
+    public ArrayList<Integer> sources = new ArrayList<>();
 
-    public f1c(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.b = new Rect();
-        this.a = launchActivity;
-        setWillNotDraw(false);
-    }
-
-    public final void a(View view, Rect rect) {
-        View view2 = this.c;
-        if (view2 != null && view2 != view) {
-            removeView(view2);
-        }
-        this.c = view;
-        Rect rect2 = this.b;
-        if (rect != null) {
-            rect2.set(rect);
-        } else {
-            rect2.setEmpty();
-        }
-        if (view != null && view.getParent() != this) {
-            an.F2(view);
-            addView(view);
-        }
-        requestLayout();
-        invalidate();
+    @Override
+    public final String getName() {
+        return "groupCallParticipantVideoSourceGroup";
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.c != null && this.f) {
-            canvas.drawColor(-16777216);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.semantics = inputSerializedData.readString(z);
+        this.sources = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.c == null) {
-            return;
-        }
-        if (!this.f) {
-            Rect rect = this.b;
-            if (!rect.isEmpty()) {
-                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
-                return;
-            }
-        }
-        this.c.layout(0, 0, i3 - i, i4 - i2);
-    }
-
-    @Override
-    public final void onMeasure(int r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f1c.onMeasure(int, int):void");
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-592373577);
+        outputSerializedData.writeString(this.semantics);
+        Vector.serializeInt(outputSerializedData, this.sources);
     }
 }

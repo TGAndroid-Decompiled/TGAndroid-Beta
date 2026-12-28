@@ -1,14 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class nkc extends lkc {
+import org.telegram.tgnet.Vector;
+public final class nkc extends kkc {
+    public ArrayList<Long> chats;
+
     @Override
     public final String getName() {
-        return "help.peerColorsNotModified";
+        return "privacyValueAllowChatParticipants";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chats = Vector.deserializeLong(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(732034510);
+        outputSerializedData.writeInt32(1796427406);
+        Vector.serializeLong(outputSerializedData, this.chats);
     }
 }

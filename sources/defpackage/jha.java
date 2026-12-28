@@ -1,57 +1,29 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
-public abstract class jha extends ew2 implements l28 {
-    public static final AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(jha.class, "cleanedAndPointers$volatile");
-    public static final long f = cz.a.objectFieldOffset(jha.class.getDeclaredField("cleanedAndPointers$volatile"));
-    private volatile int cleanedAndPointers$volatile;
-    public final long d;
+import android.view.View;
+public final class jha implements View.OnLongClickListener {
+    public final byte a;
+    public final aqb b;
+    public final lha c;
 
-    public jha(long j, jha jhaVar, int i) {
-        super(jhaVar);
-        this.d = j;
-        this.cleanedAndPointers$volatile = i << 16;
+    public jha(lha lhaVar, aqb aqbVar, byte b) {
+        this.a = b;
+        this.c = lhaVar;
+        this.b = aqbVar;
     }
 
     @Override
-    public final boolean d() {
-        if (cz.a.getIntVolatile(this, f) == g() && c() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean f() {
-        if (e.addAndGet(this, -65536) == g() && c() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public abstract int g();
-
-    public abstract void h(int i, c23 c23Var);
-
-    public final void i() {
-        if (e.incrementAndGet(this) == g()) {
-            e();
-        }
-    }
-
-    public final boolean j() {
-        while (true) {
-            Unsafe unsafe = cz.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == this.g() && this.c() != null) {
-                return false;
-            }
-            jha jhaVar = this;
-            if (unsafe.compareAndSwapInt(jhaVar, j, intVolatile, intVolatile + 65536)) {
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        aqb aqbVar = this.b;
+        lha lhaVar = this.c;
+        switch (b) {
+            case 0:
+                lhaVar.z0(aqbVar.country);
                 return true;
-            }
-            this = jhaVar;
+            default:
+                lhaVar.z0(aqbVar.country);
+                return true;
         }
     }
 }

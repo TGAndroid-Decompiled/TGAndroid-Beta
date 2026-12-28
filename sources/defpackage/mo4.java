@@ -1,37 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class mo4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final so4 b;
+import android.view.View;
+public final class mo4 extends uo {
+    public final byte e0;
+    public final Object f0;
 
-    public mo4(so4 so4Var, byte b) {
-        this.a = b;
-        this.b = so4Var;
+    public mo4(Runnable runnable) {
+        super(false, true, true, true, false);
+        this.e0 = (byte) 1;
+        this.f0 = runnable;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        so4 so4Var = this.b;
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        Object obj = this.f0;
         switch (b) {
             case 0:
-                if (so4Var.G0 == animator) {
-                    so4Var.G0 = null;
-                    return;
-                }
+                ((View) obj).invalidate();
+                return;
+            case 1:
+                ((Runnable) obj).run();
                 return;
             default:
-                so4Var.c0 = so4Var.h0;
-                so4Var.g0 = so4Var.k0;
-                so4Var.d0 = so4Var.i0;
-                so4Var.e0 = so4Var.j0;
-                so4Var.h0 = -1;
-                so4Var.i0 = -1;
-                so4Var.j0 = -1;
-                so4Var.k0 = -1;
+                ((wwa) obj).invalidate();
                 return;
         }
+    }
+
+    public mo4(View view, byte b) {
+        super(false, false, false, true, true);
+        this.e0 = b;
+        this.f0 = view;
     }
 }

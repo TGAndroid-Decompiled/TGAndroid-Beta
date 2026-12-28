@@ -1,14 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class qic extends oic {
+import org.telegram.tgnet.InputSerializedData;
+public final class qic extends pic {
     @Override
-    public final String getName() {
-        return "channels.channelParticipantsNotModified";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-266911767);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt32(z);
     }
 }

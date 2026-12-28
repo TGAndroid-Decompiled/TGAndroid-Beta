@@ -1,40 +1,17 @@
 package defpackage;
 
-import android.graphics.Point;
-import org.telegram.ui.ActionBar.e;
-public final class hza implements fo9 {
-    public final yya a;
-    public final s1b b;
+import android.view.View;
+public final class hza implements View.OnClickListener {
+    public final byte a;
+    public final c3b b;
 
-    public hza(s1b s1bVar, yya yyaVar) {
-        this.b = s1bVar;
-        this.a = yyaVar;
+    public hza(c3b c3bVar, byte b) {
+        this.a = b;
+        this.b = c3bVar;
     }
 
     @Override
-    public final boolean mo9d(float r17, float r18, int r19, android.view.View r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hza.mo9d(float, float, int, android.view.View):boolean");
-    }
-
-    @Override
-    public final void g() {
-        e eVar = this.b.k1;
-        if (eVar != null) {
-            Point point = an.q;
-            if (point.x > point.y) {
-                eVar.finishPreviewFragment();
-            }
-        }
-    }
-
-    @Override
-    public final void j(float f) {
-        e eVar = this.b.k1;
-        if (eVar != null) {
-            Point point = an.q;
-            if (point.x > point.y) {
-                eVar.movePreviewFragment(f);
-            }
-        }
+    public final void onClick(android.view.View r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hza.onClick(android.view.View):void");
     }
 }

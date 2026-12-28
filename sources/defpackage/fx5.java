@@ -1,33 +1,11 @@
 package defpackage;
+public final class fx5 {
+    public static final dm5 c = new dm5((byte) 22);
+    public final String a;
+    public final String b;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class fx5 implements hx5, IInterface {
-    public final IBinder a;
-
-    public fx5(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final Parcel a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.a.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public fx5(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

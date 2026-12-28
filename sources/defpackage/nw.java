@@ -1,104 +1,48 @@
 package defpackage;
 
-import android.view.TextureView;
+import android.app.Activity;
 import android.view.View;
 import android.view.ViewGroup;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.ui.j;
-import org.telegram.ui.o;
-public final class nw implements m5f {
-    public final j a;
+import android.widget.HorizontalScrollView;
+import org.telegram.tgnet.tl.TL_iv;
+public final class nw extends HorizontalScrollView {
+    public final kp5 a;
+    public final pw b;
 
-    public nw(j jVar) {
-        this.a = jVar;
+    public nw(pw pwVar, Activity activity, kp5 kp5Var) {
+        super(activity);
+        this.b = pwVar;
+        this.a = kp5Var;
     }
 
     @Override
-    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
-        j jVar = this.a;
-        o oVar = jVar.y;
-        if (z) {
-            oVar.V.addView(oVar.U, tzg.c(-1.0f, -1));
-            oVar.V.setVisibility(0);
-            oVar.V.a(f, i);
-            oVar.J0 = jVar.b;
-            oVar.T.addView(view, tzg.c(-1.0f, -1));
-            oVar.T.setVisibility(0);
-        } else {
-            oVar.V.removeView(oVar.U);
-            oVar.J0 = null;
-            oVar.V.setVisibility(8);
-            oVar.T.setVisibility(4);
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        pw pwVar;
+        TL_iv.pageBlockPreformatted pageblockpreformatted;
+        super.onScrollChanged(i, i2, i3, i4);
+        kp5 kp5Var = this.a;
+        if (kp5Var.d != null) {
+            kp5Var.d = null;
+            kp5Var.f = null;
         }
-        return oVar.U;
-    }
-
-    @Override
-    public final void d(float f) {
-        this.a.y.V.a(f, 0);
-    }
-
-    @Override
-    public final void e() {
-        this.a.a.setVisibility(0);
-        this.a.b.setVisibility(4);
-        this.a.b.g(null, null, null, null, false);
-        HashMap hashMap = new HashMap();
-        hashMap.put("Referer", a.b.getPackageName());
-        j jVar = this.a;
-        jVar.a.loadUrl(jVar.w.url, hashMap);
-    }
-
-    @Override
-    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
-        return null;
-    }
-
-    @Override
-    public final void g(p5f p5fVar, boolean z) {
-        o oVar = this.a.y;
-        if (z) {
-            p5f p5fVar2 = oVar.I0;
-            if (p5fVar2 != null && p5fVar2 != p5fVar) {
-                p5fVar2.a.f0();
-                p5fVar2.n();
-                p5fVar2.j0.d(true, true);
+        pw pwVar2 = this.b;
+        TL_iv.pageBlockPreformatted pageblockpreformatted2 = pwVar2.f;
+        if (pageblockpreformatted2 != null && pageblockpreformatted2.diff && !pwVar2.n) {
+            my myVar = pwVar2.b;
+            if (myVar != null) {
+                myVar.L = i;
             }
-            oVar.I0 = p5fVar;
-            try {
-                oVar.P.getWindow().addFlags(128);
-                return;
-            } catch (Exception e) {
-                mk4.g(e, true);
-                return;
+            if (pwVar2.getParent() instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) pwVar2.getParent();
+                for (int i5 = 0; i5 < viewGroup.getChildCount(); i5++) {
+                    View childAt = viewGroup.getChildAt(i5);
+                    if (childAt != pwVar2 && (childAt instanceof pw) && (pageblockpreformatted = (pwVar = (pw) childAt).f) != null && pageblockpreformatted.diff) {
+                        pwVar.n = true;
+                        pwVar.d.scrollTo(i, 0);
+                        pwVar.n = false;
+                    }
+                }
             }
         }
-        if (oVar.I0 == p5fVar) {
-            oVar.I0 = null;
-        }
-        try {
-            oVar.P.getWindow().clearFlags(128);
-        } catch (Exception e2) {
-            mk4.g(e2, true);
-        }
-    }
-
-    @Override
-    public final ViewGroup h() {
-        return null;
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public final void c() {
-    }
-
-    @Override
-    public final void a(boolean z, i5f i5fVar, float f, boolean z2) {
     }
 }

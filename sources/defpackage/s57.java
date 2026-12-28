@@ -1,13 +1,6 @@
 package defpackage;
 
-import android.media.MediaDescription;
-import android.net.Uri;
-public abstract class s57 {
-    public static Uri a(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaUri();
-    }
-
-    public static void b(MediaDescription.Builder builder, Uri uri) {
-        builder.setMediaUri(uri);
-    }
+import java.util.List;
+public interface s57 {
+    void a(ap8 ap8Var, c37 c37Var, List list);
 }

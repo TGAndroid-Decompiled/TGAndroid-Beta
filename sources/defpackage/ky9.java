@@ -1,33 +1,32 @@
 package defpackage;
-public final class ky9 implements Runnable {
-    public final byte a;
-    public final uz9 b;
-    public final int c;
 
-    public ky9(uz9 uz9Var, int i, byte b) {
-        this.a = b;
-        this.b = uz9Var;
-        this.c = i;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.ConnectionsManager;
+public final class ky9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
+    public final ny9 a;
+
+    public ky9(ny9 ny9Var) {
+        this.a = ny9Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        uz9 uz9Var = this.b;
-        switch (b) {
-            case 0:
-                uz9Var.n4(i);
-                return;
-            case 1:
-                uz9Var.m4(i);
-                return;
-            case 2:
-                uz9Var.o4(i);
-                return;
-            default:
-                uz9Var.scrollBy(0, i);
-                return;
+    public final void run(long j, int[] iArr) {
+        ny9 ny9Var = this.a;
+        if (ny9Var.S == null) {
+            return;
         }
+        e8e e8eVar = new e8e();
+        e8eVar.call = ny9Var.f;
+        e8eVar.offset = "";
+        int i = 0;
+        while (i < iArr.length) {
+            i = ss6.g(iArr[i], i, 1, e8eVar.sources);
+        }
+        ConnectionsManager.getInstance(ny9Var.e).sendRequest(e8eVar, new xe7(ny9Var, iArr, j, (byte) 15));
+    }
+
+    @Override
+    public final void run(int i, String str) {
+        this.a.s(i, str);
     }
 }

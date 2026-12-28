@@ -1,108 +1,88 @@
 package defpackage;
 
-import java.util.Calendar;
-import java.util.Locale;
-public final class le3 implements yb6, y58, ve {
-    public static final le3 b = new le3((byte) 0);
-    public final byte a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class le3 extends AnimatorListenerAdapter {
+    public final byte a = 1;
+    public final kg9 b;
+    public final View c;
+    public final ViewPropertyAnimator d;
+    public final qe3 e;
 
-    public le3(byte b2) {
-        this.a = b2;
+    public le3(qe3 qe3Var, kg9 kg9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.e = qe3Var;
+        this.b = kg9Var;
+        this.d = viewPropertyAnimator;
+        this.c = view;
     }
 
     @Override
-    public final String c(int i) {
-        switch (this.a) {
-            case 17:
-                return String.valueOf(i);
-            case 18:
-                switch (i) {
-                    case 0:
-                        return qo6.M0(2131748728, null);
-                    case 1:
-                        return qo6.M0(2131750752, null);
-                    case 2:
-                        return qo6.M0(2131748322, null);
-                    case 3:
-                        return qo6.M0(2131754126, null);
-                    case 4:
-                        return qo6.M0(2131748301, null);
-                    case 5:
-                        return qo6.M0(2131748706, null);
-                    case 6:
-                        return qo6.M0(2131748708, null);
-                    case 7:
-                        return qo6.M0(2131753849, null);
-                    case 8:
-                        return qo6.M0(2131745121, null);
-                    case 9:
-                        return qo6.M0(2131747395, null);
-                    case 10:
-                        return qo6.M0(2131747400, null);
-                    default:
-                        return qo6.M0(2131751528, null);
-                }
-            case 19:
-                if (i == 0) {
-                    return qo6.M0(2131748170, null);
-                }
-                Calendar calendar = Calendar.getInstance();
-                int i2 = calendar.get(1);
-                calendar.add(6, i);
-                long timeInMillis = calendar.getTimeInMillis();
-                if (calendar.get(1) == i2) {
-                    return qo6.D0().z0().format(timeInMillis) + ", " + qo6.D0().v0().format(timeInMillis);
-                }
-                return qo6.D0().x0().format(timeInMillis);
-            case 20:
-            default:
-                return qo6.G(i + 1, "Times", new Object[0]);
-            case 21:
-                return String.format("%02d", Integer.valueOf(i));
-            case 22:
-                return String.format("%02d", Integer.valueOf(i));
-            case 23:
-                Calendar calendar2 = Calendar.getInstance();
-                calendar2.set(5, 1);
-                calendar2.set(2, i);
-                return calendar2.getDisplayName(2, 1, Locale.getDefault());
-            case 24:
-                return String.format("%02d", Integer.valueOf(i));
-            case 25:
-                return String.format("%02d", Integer.valueOf(i));
-            case 26:
-                if (i == 0) {
-                    return qo6.M0(2131748170, null);
-                }
-                Calendar calendar3 = Calendar.getInstance();
-                int i3 = calendar3.get(1);
-                calendar3.add(6, i);
-                long timeInMillis2 = calendar3.getTimeInMillis();
-                if (calendar3.get(1) == i3) {
-                    return qo6.D0().v0().format(timeInMillis2);
-                }
-                return qo6.D0().x0().format(timeInMillis2);
-            case 27:
-                return String.format("%02d", Integer.valueOf(i));
-            case 28:
-                return String.format("%02d", Integer.valueOf(i));
-        }
-    }
-
-    @Override
-    public final void n(Exception exc) {
+    public final void onAnimationCancel(Animator animator) {
         switch (this.a) {
             case 1:
-                mk4.g(exc, true);
+                View view = this.c;
+                view.setAlpha(1.0f);
+                if (this.e.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                    return;
+                }
                 return;
             default:
-                mk4.g(exc, true);
+                super.onAnimationCancel(animator);
                 return;
         }
     }
 
     @Override
-    public final void o(df dfVar, int i) {
-        dfVar.dismiss();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        kg9 kg9Var = this.b;
+        qe3 qe3Var = this.e;
+        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                View view = this.c;
+                view.setAlpha(1.0f);
+                if (qe3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                qe3Var.Q();
+                qe3Var.d(kg9Var);
+                qe3Var.A.remove(kg9Var);
+                qe3Var.G();
+                return;
+            default:
+                viewPropertyAnimator.setListener(null);
+                qe3Var.M();
+                qe3Var.u(kg9Var);
+                qe3Var.y.remove(kg9Var);
+                qe3Var.G();
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+    }
+
+    public le3(qe3 qe3Var, kg9 kg9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+        this.e = qe3Var;
+        this.b = kg9Var;
+        this.c = view;
+        this.d = viewPropertyAnimator;
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
     }
 }

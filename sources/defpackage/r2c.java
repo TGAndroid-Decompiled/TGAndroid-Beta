@@ -1,23 +1,5 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class r2c extends p2c {
-    public String token;
-
-    @Override
-    public final String getName() {
-        return "emailVerificationGoogle";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.token = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-611279166);
-        outputSerializedData.writeString(this.token);
-    }
+import org.telegram.tgnet.TLObject;
+public abstract class r2c extends TLObject {
 }

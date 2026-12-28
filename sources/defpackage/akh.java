@@ -1,35 +1,30 @@
 package defpackage;
-public final class akh extends oqh {
-    private static final akh zzb;
-    private int zzd;
-    private int zze;
-    private long zzf;
-    private int zzg;
 
-    static {
-        ?? oqhVar = new oqh();
-        zzb = oqhVar;
-        oqh.e(akh.class, oqhVar);
-    }
-
-    @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new nqh(zzb);
-                }
-                return new oqh();
-            }
-            return new lsh(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", bbh.w, "zzf", "zzg", zn2.n});
+import android.content.Context;
+import android.util.Log;
+public abstract class akh {
+    public static String a(Context context, int i) {
+        if (context == null) {
+            return "";
         }
-        return (byte) 1;
+        if (i != 1) {
+            if (i != 7) {
+                switch (i) {
+                    case 9:
+                        break;
+                    case 10:
+                        return context.getString(2131689613);
+                    case 11:
+                        return context.getString(2131689612);
+                    case 12:
+                        return context.getString(2131689610);
+                    default:
+                        Log.e("BiometricUtils", "Unknown error code: " + i);
+                        return context.getString(2131689578);
+                }
+            }
+            return context.getString(2131689611);
+        }
+        return context.getString(2131689609);
     }
 }

@@ -5,29 +5,23 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 public final class zjd extends TLMethod {
-    public byte[] public_key;
-    public String token;
+    public String nonce;
+    public s7c status;
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (417867063 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (rqc) TLObject.TLdeserialize("wallet.encryptedSecretPhrasePart", tLObject, inputSerializedData, i, z);
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "wallet.fetchEncryptedSecretPhrasePart";
+        return "account.confirmSimBindNative";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-180804145);
-        outputSerializedData.writeString(this.token);
-        outputSerializedData.writeByteArray(this.public_key);
+        outputSerializedData.writeInt32(2061849453);
+        outputSerializedData.writeString(this.nonce);
+        this.status.serializeToStream(outputSerializedData);
     }
 }

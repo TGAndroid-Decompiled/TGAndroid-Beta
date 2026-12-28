@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class j7h {
-    public static final n7h a;
-    public static final n7h b;
+public final class j7h implements mz7 {
+    public static final j7h a = new Object();
 
     static {
-        n7h n7hVar = null;
-        try {
-            n7hVar = (n7h) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        a = n7hVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

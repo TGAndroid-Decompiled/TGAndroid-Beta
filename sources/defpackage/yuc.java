@@ -2,38 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class yuc extends TLMethod {
-    public y1c business_work_hours;
-    private int flags;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class yuc extends zsc {
+    public jbd info;
 
     @Override
     public final String getName() {
-        return "account.updateBusinessWorkHours";
+        return "updateEmojiGameInfo";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.info = jbd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1258348646);
-        int i = this.flags;
-        if (this.business_work_hours != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.business_work_hours.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-73640838);
+        this.info.serializeToStream(outputSerializedData);
     }
 }

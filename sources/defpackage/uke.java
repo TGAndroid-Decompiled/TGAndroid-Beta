@@ -1,48 +1,50 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class uke extends c4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public static final lr6 d = new lr6("VideoInfo", null);
-    public static final Parcelable.Creator<uke> CREATOR = new n1g((byte) 9);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class uke extends FrameLayout {
+    public final byte a;
+    public final RectF b;
+    public final dha c;
+    public final ple d;
 
-    public uke(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public uke(ple pleVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = pleVar;
+                super(context);
+                this.b = new RectF();
+                this.c = new dha(pleVar.a);
+                return;
+            default:
+                this.d = pleVar;
+                this.b = new RectF();
+                this.c = new dha(pleVar.a);
+                return;
         }
-        if (!(obj instanceof uke)) {
-            return false;
-        }
-        uke ukeVar = (uke) obj;
-        if (this.b == ukeVar.b && this.a == ukeVar.a && this.c == ukeVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        g6h.s(parcel, r);
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        dha dhaVar = this.c;
+        ple pleVar = this.d;
+        RectF rectF = this.b;
+        switch (b) {
+            case 0:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                aje.H1(pleVar.I0, pleVar.C0, dhaVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, dhaVar.b(1.0f, 1));
+                return;
+            default:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                aje.H1(pleVar.J0, pleVar.C0, dhaVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, dhaVar.b(1.0f, 1));
+                return;
+        }
     }
 }

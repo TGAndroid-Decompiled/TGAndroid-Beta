@@ -1,96 +1,35 @@
 package defpackage;
+public final class zh6 implements Runnable {
+    public final byte a;
+    public final ki6 b;
+    public final int c;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public class zh6 extends lp9 {
-    public final LinearInterpolator i;
-    public final DecelerateInterpolator j;
-    public final float k;
-    public int l;
-    public int m;
-    public final byte n;
-    public final float o;
-    public int p;
-
-    public zh6(Context context, int i) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = 1.0f;
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
-        this.n = i;
+    public zh6(ki6 ki6Var, int i, byte b) {
+        this.a = b;
+        this.b = ki6Var;
+        this.c = i;
     }
 
     @Override
-    public final PointF a(int i) {
-        ap9 ap9Var = this.c;
-        if (ap9Var instanceof xh6) {
-            return ((xh6) ap9Var).D0(i);
-        }
-        return null;
-    }
-
-    @Override
-    public final void d(int i, int i2, kp9 kp9Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        int i5 = 0;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i6 = this.m;
-        int i7 = i6 - i2;
-        if (i6 * i7 > 0) {
-            i5 = i7;
-        }
-        this.m = i5;
-        if (i4 == 0 && i5 == 0) {
-            PointF a = a(this.a);
-            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-                lp9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                kp9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ki6 ki6Var = this.b;
+        switch (b) {
+            case 0:
+                ki6Var.P = false;
+                ki6Var.j(i);
                 return;
-            }
-            kp9Var.d = this.a;
-            h();
+            case 1:
+                ki6Var.P = false;
+                ki6Var.j(i);
+                return;
+            case 2:
+                ki6Var.Z0(i, null, true, null);
+                return;
+            default:
+                ki6Var.Z0(i, null, true, null);
+                return;
         }
-    }
-
-    @Override
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
-    }
-
-    @Override
-    public final void g(android.view.View r8, defpackage.kp9 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zh6.g(android.view.View, kp9):void");
-    }
-
-    @Override
-    public void e() {
-    }
-
-    public void i() {
-    }
-
-    public zh6(Context context, int i, float f) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = f;
-        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
-        this.n = i;
     }
 }

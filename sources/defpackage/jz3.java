@@ -1,8 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-public interface jz3 {
-    int a(Context context, String str, boolean z);
+import android.graphics.drawable.Drawable;
+public abstract class jz3 extends Drawable {
+    public boolean a = false;
+    public int b = 268435456;
 
-    int b(Context context, String str);
+    public abstract boolean a();
+
+    public abstract void b();
 }

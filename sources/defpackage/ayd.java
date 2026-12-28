@@ -1,11 +1,56 @@
 package defpackage;
-public abstract class ayd {
-    public static final j5b b = new j5b(null, 0, 0);
-    public final ayd a;
 
-    public ayd(ayd aydVar) {
-        this.a = aydVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ayd extends TLMethod {
+    public boolean exclude_pinned;
+    public int flags;
+    public int folder_id;
+    public long hash;
+    public int limit;
+    public int offset_date;
+    public int offset_id;
+    public p5c offset_peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        ebd ebdVar;
+        if (i != -780898236) {
+            if (i != -253500010) {
+                if (i != 771611027) {
+                    ebdVar = null;
+                } else {
+                    ebdVar = new ebd();
+                }
+            } else {
+                ebdVar = new ebd();
+            }
+        } else {
+            ebdVar = new ebd();
+        }
+        return (ebd) TLObject.TLdeserialize("messages.Dialogs", ebdVar, inputSerializedData, i, z);
     }
 
-    public abstract void a(im0 im0Var, byte[] bArr);
+    @Override
+    public final String getName() {
+        return "messages.getDialogs";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1594569905);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.folder_id);
+        }
+        outputSerializedData.writeInt32(this.offset_date);
+        outputSerializedData.writeInt32(this.offset_id);
+        this.offset_peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
+    }
 }

@@ -1,89 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.util.TypedValue;
-import android.view.View;
-public final class qpb extends View {
-    public final String a;
-    public final String b;
-    public final qj9 c;
-    public final Paint d;
-    public final TextPaint e;
-    public final TextPaint f;
-    public final RectF h;
-    public float n;
-    public final Rect r;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class qpb extends TLObject {
+    public ArrayList<rpb> colors;
+    private int flags;
+    public TLRPC.Document icon;
+    public String name;
 
-    public qpb(Context context, int i, String str, String str2) {
-        super(context);
-        this.r = new Rect();
-        this.a = str;
-        this.b = str2;
-        qj9 qj9Var = new qj9(i, an.M(36.0f), an.M(36.0f), true, null);
-        this.c = qj9Var;
-        qj9Var.G(1);
-        qj9Var.N(this);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setColor(383310040);
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
-        textPaint.setTypeface(an.o());
-        TextPaint textPaint2 = new TextPaint(1);
-        this.f = textPaint2;
-        textPaint2.setColor(-1761607681);
-        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
-        this.h = new RectF();
+    public static qpb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1297663893 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.colors = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (qpb) TLObject.TLdeserialize("attachMenuBotIcon", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int M = an.M(40.0f);
-        int M2 = (int) ((an.M(8.0f) * this.n) + an.M(36.0f));
-        int i = M2 / 2;
-        int i2 = M - i;
-        int measuredHeight = (getMeasuredHeight() / 2) - i;
-        qj9 qj9Var = this.c;
-        qj9Var.setBounds(i2, measuredHeight, i2 + M2, M2 + measuredHeight);
-        qj9Var.draw(canvas);
-        if (this.n > 0.0f) {
-            float O = (1.0f - this.n) * an.O(4.0f);
-            float f = O * 2.0f;
-            float measuredWidth = getMeasuredWidth() - f;
-            float measuredHeight2 = getMeasuredHeight() - f;
-            RectF rectF = this.h;
-            rectF.set(O, O, measuredWidth, measuredHeight2);
-            int i3 = (int) (this.n * 30.0f);
-            Paint paint = this.d;
-            paint.setAlpha(i3);
-            canvas.drawRoundRect(rectF, an.O(12.0f), an.O(12.0f), paint);
-            canvas.save();
-            float f2 = this.n;
-            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        }
-        canvas.drawText(this.a, an.O(80.0f), (getMeasuredHeight() / 2.0f) - an.O(4.0f), this.e);
-        canvas.drawText(this.b, an.O(80.0f), an.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
-        if (this.n > 0.0f) {
-            canvas.restore();
+    public final String getName() {
+        return "attachMenuBotIcon";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.name = inputSerializedData.readString(z);
+        this.icon = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.colors = Vector.deserialize(inputSerializedData, new dpb((byte) 1), z);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int M = an.M(40.0f);
-        int M2 = an.M(36.0f);
-        int i3 = M2 / 2;
-        int i4 = M - i3;
-        int measuredHeight = (getMeasuredHeight() / 2) - i3;
-        this.c.setBounds(i4, measuredHeight, i4 + M2, M2 + measuredHeight);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1297663893);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.name);
+        this.icon.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.colors);
+        }
     }
 }

@@ -1,20 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-public enum pgc implements TLEnum {
-    walletStakingActionDeposit(1438248251),
-    walletStakingActionWithdraw(253279603),
-    walletStakingActionWithdrawPending(887385256);
-    
-    private final int constructor;
-
-    pgc(int i) {
-        this.constructor = i;
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+public abstract class pgc extends TLObject {
+    public static pgc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -2096391452:
+                tLObject = new TLObject();
+                break;
+            case -1746354498:
+                tLObject = new TLObject();
+                break;
+            case -9666487:
+                tLObject = new TLObject();
+                break;
+            case 1863070943:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        return (pgc) TLObject.TLdeserialize("NotificationSound", tLObject, inputSerializedData, i, z);
     }
 }

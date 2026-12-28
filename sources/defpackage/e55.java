@@ -1,16 +1,8 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class e55 {
-    public final long a;
-    public d55 b;
-    public ArrayList c;
-    public zi2 d;
-    public boolean e;
-    public boolean f;
-    public ArrayList g;
+import android.content.Context;
+public interface e55 extends py3 {
+    boolean d(int i, int i2);
 
-    public e55(long j) {
-        this.a = j;
-    }
+    l55 f(Context context, boolean z);
 }

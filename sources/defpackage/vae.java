@@ -1,45 +1,75 @@
 package defpackage;
-public final class vae {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
 
-    public vae(int i, int i2, int i3) {
-        String str;
-        if (i == Integer.MIN_VALUE) {
-            str = "";
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class vae extends TLMethod {
+    public uac area;
+    private int flags;
+    public String hashtag;
+    public int limit;
+    public String offset;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-488736969 != i) {
+            tLObject = null;
         } else {
-            str = xr1.o(i, "/");
+            ?? tLObject2 = new TLObject();
+            tLObject2.stories = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        this.a = str;
-        this.b = i2;
-        this.c = i3;
-        this.d = Integer.MIN_VALUE;
-        this.e = "";
+        return (shd) TLObject.TLdeserialize("stories.foundStories", tLObject, inputSerializedData, i, z);
     }
 
-    public final void a() {
-        int i;
-        int i2 = this.d;
-        if (i2 == Integer.MIN_VALUE) {
-            i = this.b;
+    @Override
+    public final String getName() {
+        return "stories.searchPosts";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        boolean z2;
+        outputSerializedData.writeInt32(-780072697);
+        int i = this.flags;
+        boolean z3 = false;
+        if (this.hashtag != null) {
+            z = true;
         } else {
-            i = i2 + this.c;
+            z = false;
         }
-        this.d = i;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        if (this.area != null) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        dld.b("generateNewId() must be called before retrieving ids.");
-    }
-
-    public vae(int i, int i2) {
-        this(Integer.MIN_VALUE, i, i2);
+        int flag2 = TLObject.setFlag(flag, 2, z2);
+        this.flags = flag2;
+        if (this.peer != null) {
+            z3 = true;
+        }
+        int flag3 = TLObject.setFlag(flag2, 4, z3);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.hashtag);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.area.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

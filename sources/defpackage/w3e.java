@@ -1,24 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class w3e implements mc9 {
-    public final TLRPC.TL_forumTopic a;
-    public final x3e b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class w3e extends TLMethod {
+    public boolean disabled;
+    private int flags;
+    public p5c peer;
 
-    public w3e(x3e x3eVar, TLRPC.TL_forumTopic tL_forumTopic) {
-        this.b = x3eVar;
-        this.a = tL_forumTopic;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void m() {
-        a4e a4eVar = this.b.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        a4eVar.h0(tL_forumTopic.id);
-        an.i3(new rud(this, tL_forumTopic, (byte) 8), 300L);
+    public final String getName() {
+        return "messages.togglePeerTranslations";
     }
 
     @Override
-    public final void i(q58 q58Var) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-461589127);
+        int flag = TLObject.setFlag(this.flags, 1, this.disabled);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

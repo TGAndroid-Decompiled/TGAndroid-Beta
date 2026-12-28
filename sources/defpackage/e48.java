@@ -1,8 +1,12 @@
 package defpackage;
+public interface e48 {
+    void D();
 
-import android.app.Notification;
-public abstract class e48 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAuthenticationRequired(z);
-    }
+    void a();
+
+    void b();
+
+    void c(int i);
+
+    void t();
 }

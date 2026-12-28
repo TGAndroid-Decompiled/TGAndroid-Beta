@@ -1,28 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.e;
-public abstract class f01 extends e11 {
-    public final LinearLayout R1;
-    public FrameLayout S1;
-    public z71 T1;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public abstract class f01 {
+    public static final byte[] a = {-75, 0, 60, 0, 1, 4};
 
-    public f01(Context context, krd krdVar) {
-        super(context, (e) null, false, false, krdVar);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.R1 = linearLayout;
-        linearLayout.setOrientation(1);
+    public static Object a(Class cls, InvocationHandler invocationHandler) {
+        if (invocationHandler == null) {
+            return null;
+        }
+        return cls.cast(Proxy.newProxyInstance(f01.class.getClassLoader(), new Class[]{cls}, invocationHandler));
     }
 
-    @Override
-    public final CharSequence F0() {
-        return null;
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.n1.setTitle(charSequence);
+    public static void b(ByteBuffer byteBuffer, boolean z) {
+        boolean z2;
+        ArrayList b = uth.b(byteBuffer.asReadOnlyBuffer());
+        int size = b.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = b.get(i);
+            i++;
+            rz7 rz7Var = (rz7) obj;
+            byte b2 = rz7Var.a;
+            ByteBuffer byteBuffer2 = rz7Var.b;
+            if (b2 == 5) {
+                if (b2 == 5) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                try {
+                    evh.f(z2);
+                    ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
+                    if (uth.a(asReadOnlyBuffer) == 4) {
+                        if (z && asReadOnlyBuffer.remaining() >= 6) {
+                            int position = asReadOnlyBuffer.position();
+                            for (int i2 = 0; i2 < 6; i2++) {
+                                if (asReadOnlyBuffer.get(position + i2) == a[i2]) {
+                                }
+                            }
+                        }
+                        byteBuffer.put(byteBuffer2.position(), (byte) 31);
+                        break;
+                    }
+                } catch (BufferUnderflowException unused) {
+                }
+            }
+        }
     }
 }

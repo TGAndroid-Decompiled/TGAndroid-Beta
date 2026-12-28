@@ -1,40 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class k8d extends TLMethod {
-    public String emoticon;
-    public long hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+public abstract class k8d extends TLObject {
+    public static k8d a(InputSerializedData inputSerializedData, int i, boolean z) {
         TLObject tLObject;
-        if (i != -244016606) {
-            if (i != 816245886) {
+        if (i != -585598930) {
+            if (i != 2094949405) {
                 tLObject = null;
             } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.stickers = new ArrayList<>();
-                tLObject = tLObject2;
+                tLObject = new TLObject();
             }
         } else {
             tLObject = new TLObject();
         }
-        return (pnc) TLObject.TLdeserialize("messages.Stickers", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.getStickers";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-710552671);
-        outputSerializedData.writeString(this.emoticon);
-        outputSerializedData.writeInt64(this.hash);
+        return (k8d) TLObject.TLdeserialize("help.AppConfig", tLObject, inputSerializedData, i, z);
     }
 }

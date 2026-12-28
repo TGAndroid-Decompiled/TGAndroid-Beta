@@ -1,51 +1,144 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.messenger.a;
-import sun.misc.Unsafe;
-public abstract class gx3 {
-    public static double a;
-    public static long b;
-    public static final dy2 c = new dy2("CLOSED", (byte) 3);
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Field;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class gx3 extends ActionMode.Callback2 {
+    public final byte a;
+    public final ActionMode.Callback b;
+    public final Object c;
 
-    public static final Object a(jha jhaVar, long j, k15 k15Var) {
-        while (true) {
-            jha jhaVar2 = jhaVar;
-            while (true) {
-                if (jhaVar2.d >= j && !jhaVar2.d()) {
-                    return jhaVar2;
-                }
-                Object objectVolatile = cz.a.getObjectVolatile(jhaVar2, ew2.a);
-                dy2 dy2Var = c;
-                if (objectVolatile == dy2Var) {
-                    return dy2Var;
-                }
-                jhaVar = (jha) ((ew2) objectVolatile);
-                if (jhaVar == null) {
-                    jha jhaVar3 = (jha) k15Var.invoke(Long.valueOf(jhaVar2.d + 1), jhaVar2);
-                    while (true) {
-                        Unsafe unsafe = cz.a;
-                        long j2 = ew2.a;
-                        if (unsafe.compareAndSwapObject(jhaVar2, j2, (Object) null, jhaVar3)) {
-                            if (jhaVar2.d()) {
-                                jhaVar2.e();
-                            }
-                            jhaVar2 = jhaVar3;
-                        } else if (unsafe.getObjectVolatile(jhaVar2, j2) != null) {
-                            break;
-                        }
-                    }
-                }
-            }
+    public gx3(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = editTextBoldCursor;
+        this.b = callback;
+    }
+
+    @Override
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onActionItemClicked(actionMode, menuItem);
+            case 1:
+                return ((kx3) this.c).onActionItemClicked(actionMode, menuItem);
+            default:
+                ((kx3) callback).onActionItemClicked(actionMode, menuItem);
+                return true;
         }
     }
 
-    public static synchronized long b() {
-        synchronized (gx3.class) {
-            if (b != 0 && SystemClock.elapsedRealtime() - b <= 60000) {
-                return (long) a;
-            }
-            return qf3.d(a.b).b();
+    @Override
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onCreateActionMode(actionMode, menu);
+            case 1:
+                return ((kx3) this.c).onCreateActionMode(actionMode, menu);
+            default:
+                ((kx3) callback).onCreateActionMode(actionMode, menu);
+                return true;
         }
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                this.b.onDestroyActionMode(actionMode);
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                Field field = EditTextBoldCursor.I1;
+                editTextBoldCursor.m();
+                editTextBoldCursor.c1 = null;
+                return;
+            case 1:
+                ((kx3) obj).onDestroyActionMode(actionMode);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
+        int i;
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
+                }
+            case 1:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
+                }
+            default:
+                ohe oheVar = (ohe) this.c;
+                if (oheVar.w()) {
+                    oheVar.N();
+                    int[] k = oheVar.k();
+                    int i2 = 1;
+                    if (oheVar.W != null) {
+                        int[] A = oheVar.A(oheVar.u);
+                        i = A[0] + oheVar.a;
+                        int M = (((-oheVar.l()) / 2) + ((A[1] + oheVar.b) + k[1])) - nm.M(4.0f);
+                        if (M >= 1) {
+                            i2 = M;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    int width = oheVar.F.getWidth();
+                    oheVar.M();
+                    if (oheVar.W != null) {
+                        width = oheVar.A(oheVar.v)[0] + oheVar.a;
+                    }
+                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onPrepareActionMode(actionMode, menu);
+            case 1:
+                return ((ActionMode.Callback) ((kx3) this.c).b).onPrepareActionMode(actionMode, menu);
+            default:
+                ((kx3) callback).onPrepareActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    public gx3(Object obj, ActionMode.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = callback;
+    }
+
+    private final void a(ActionMode actionMode) {
     }
 }

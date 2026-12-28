@@ -1,46 +1,47 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.firebase.components.ComponentRegistrar;
-import java.lang.reflect.InvocationTargetException;
-public final class dv2 implements ke9 {
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ConnectionsManager;
+public final class dv2 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final int b;
+    public final int c;
 
-    public dv2(Object obj, byte b) {
+    public dv2(int i, int i2, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final Object get() {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                String str = (String) obj;
-                try {
-                    Class<?> cls = Class.forName(str);
-                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
-                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
-                    }
-                    throw new RuntimeException("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
-                } catch (ClassNotFoundException unused) {
-                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
-                    return null;
-                } catch (IllegalAccessException e) {
-                    throw new RuntimeException(qz6.n("Could not instantiate ", str, "."), e);
-                } catch (InstantiationException e2) {
-                    throw new RuntimeException(qz6.n("Could not instantiate ", str, "."), e2);
-                } catch (NoSuchMethodException e3) {
-                    throw new RuntimeException(w50.i("Could not instantiate ", str), e3);
-                } catch (InvocationTargetException e4) {
-                    throw new RuntimeException(w50.i("Could not instantiate ", str), e4);
-                }
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(i2, i);
+                return;
             case 1:
-                return (ComponentRegistrar) obj;
+                ConnectionsManager.lambda$onConnectionStateChanged$14(i2, i);
+                return;
+            case 2:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
+            case 3:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
+            case 4:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
+            case 5:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                yv7.f(i2).k(159, Integer.valueOf(i));
+                return;
             default:
-                return new fy5((yq4) obj);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
         }
     }
 }

@@ -1,17 +1,27 @@
 package defpackage;
-public enum kyd extends u0e {
-    public kyd() {
-        super("RawtextEndTagOpen", 14);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class kyd extends TLMethod {
+    public String link;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return qbd.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.o()) {
-            eydVar.d(false);
-            eydVar.c = u0e.I;
-            return;
-        }
-        eydVar.h("</");
-        eydVar.c = u0e.e;
+    public final String getName() {
+        return "messages.getExportedChatInvite";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1937010524);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.link);
     }
 }

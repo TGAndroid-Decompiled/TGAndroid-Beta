@@ -1,32 +1,24 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qbd extends TLMethod {
-    public TLRPC.InputUser bot;
-    public TLRPC.InputPeer peer;
-    public long random_id;
-    public String start_param;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.startBot";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-421563528);
-        this.bot.serializeToStream(outputSerializedData);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
-        outputSerializedData.writeString(this.start_param);
+public abstract class qbd extends TLObject {
+    public static qbd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 410107472) {
+            if (i != 572915951) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.users = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            ?? tLObject3 = new TLObject();
+            tLObject3.users = new ArrayList<>();
+            tLObject = tLObject3;
+        }
+        return (qbd) TLObject.TLdeserialize("messages.ExportedChatInvite", tLObject, inputSerializedData, i, z);
     }
 }

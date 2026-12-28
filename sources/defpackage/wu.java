@@ -1,38 +1,45 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.ui.o;
-public final class wu implements wu8, eo9, m8 {
-    public final o a;
+import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.l;
+public final class wu implements RequestDelegate {
+    public final byte a = 1;
+    public final long b;
+    public final int c;
+    public final uv7 d;
 
-    public wu(o oVar) {
-        this.a = oVar;
+    public wu(gj7 gj7Var, long j, int i) {
+        this.d = gj7Var;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
-    public final void b(float[] fArr) {
-        o oVar = this.a;
-        fArr[0] = oVar.N0;
-        fArr[1] = oVar.y0[0].b.getMeasuredHeight();
-    }
-
-    @Override
-    public final boolean e(int i, View view) {
-        if (view instanceof fx) {
-            xy xyVar = ((fx) view).n;
-            this.a.X(xyVar.a.articles.get(xyVar.b).url);
-            return true;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        uv7 uv7Var = this.d;
+        switch (b) {
+            case 0:
+                nm.h3(new xd7((l) uv7Var, tLObject, this.c, this.b, (byte) 2));
+                return;
+            default:
+                gj7 gj7Var = (gj7) uv7Var;
+                HashMap hashMap = gj7Var.q5;
+                hashMap.remove(this.b + "_" + this.c);
+                if (tL_error == null && tLObject != null) {
+                    gj7Var.f4((ezc) tLObject, false);
+                    return;
+                }
+                return;
         }
-        return false;
     }
 
-    @Override
-    public final void n(KeyEvent keyEvent) {
-        o oVar;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (oVar = this.a).L) != null && o8Var.isShowing()) {
-            oVar.L.d(true);
-        }
+    public wu(l lVar, int i, long j) {
+        this.d = lVar;
+        this.c = i;
+        this.b = j;
     }
 }

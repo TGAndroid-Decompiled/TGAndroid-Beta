@@ -1,11 +1,10 @@
 package defpackage;
-public final class hug {
-    public static final jka a;
-
-    static {
-        int i = luf.r;
-        Object[] objArr = txf.I;
-        new xyf("FIDO");
-        a = new jka(Boolean.FALSE);
+public abstract class hug {
+    public static int a(long j) {
+        if (j <= 2147483647L && j >= -2147483648L) {
+            return (int) j;
+        }
+        fn4.g(vs8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
+        return 0;
     }
 }

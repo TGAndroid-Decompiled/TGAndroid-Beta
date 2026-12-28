@@ -1,54 +1,98 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class y2e extends xh6 {
-    public boolean I;
-    public final u3e J;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class y2e extends TLMethod {
+    public boolean allow_paid_floodskip;
+    public long allow_paid_stars;
+    public boolean background;
+    public boolean clear_draft;
+    public long effect;
+    public int flags;
+    public boolean invert_media;
+    public ArrayList<t7c> multi_media = new ArrayList<>();
+    public boolean noforwards;
+    public p5c peer;
+    public q6c quick_reply_shortcut;
+    public t6c reply_to;
+    public int schedule_date;
+    public p5c send_as;
+    public boolean silent;
+    public boolean update_stickersets_order;
 
-    public y2e(u3e u3eVar) {
-        this.J = u3eVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a0(vl2 vl2Var, mp9 mp9Var) {
-        boolean z = a41.a;
-        try {
-            super.a0(vl2Var, mp9Var);
-        } catch (IndexOutOfBoundsException e) {
-            mk4.g(e, true);
-            an.h3(new oub(this, (byte) 25));
+    public final String getName() {
+        return "messages.sendMultiMedia";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        boolean z2;
+        outputSerializedData.writeInt32(469278068);
+        int flag = TLObject.setFlag(this.flags, 32, this.silent);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 64, this.background);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16384, this.noforwards);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32768, this.update_stickersets_order);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 65536, this.invert_media);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 524288, this.allow_paid_floodskip);
+        this.flags = flag7;
+        boolean z3 = false;
+        if (this.reply_to != null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void a1(View view, View view2, int i, int i2) {
-        this.I = true;
-        super.a1(view, view2, i, i2);
-        this.I = false;
-    }
-
-    @Override
-    public final void g1(int i, int i2) {
-        if (this.I) {
-            i2 -= this.J.R.getPaddingTop();
+        int flag8 = TLObject.setFlag(flag7, 1, z);
+        this.flags = flag8;
+        if (this.send_as != null) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        super.g1(i, i2);
-    }
-
-    @Override
-    public final int n0(int r17, defpackage.vl2 r18, defpackage.mp9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y2e.n0(int, vl2, mp9):int");
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
-        if (this.J.y > 0 && i == 1) {
-            super.u0(recyclerView, mp9Var, i);
-            return;
+        int flag9 = TLObject.setFlag(flag8, 8192, z2);
+        this.flags = flag9;
+        if (this.quick_reply_shortcut != null) {
+            z3 = true;
         }
-        zh6 zh6Var = new zh6(recyclerView.getContext(), 0);
-        zh6Var.a = i;
-        v0(zh6Var);
+        int flag10 = TLObject.setFlag(flag9, 131072, z3);
+        this.flags = flag10;
+        outputSerializedData.writeInt32(flag10);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.reply_to.serializeToStream(outputSerializedData);
+        }
+        Vector.serialize(outputSerializedData, this.multi_media);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeInt32(this.schedule_date);
+        }
+        if (TLObject.hasFlag(this.flags, 8192)) {
+            this.send_as.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.quick_reply_shortcut.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            outputSerializedData.writeInt64(this.effect);
+        }
+        if (TLObject.hasFlag(this.flags, 2097152)) {
+            outputSerializedData.writeInt64(this.allow_paid_stars);
+        }
     }
 }

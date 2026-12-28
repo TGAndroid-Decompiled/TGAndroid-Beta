@@ -1,12 +1,8 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class bo5 extends on {
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(an.M(-2.0f), an.M(0.0f));
-        super.draw(canvas);
-        canvas.restore();
-    }
+import android.net.Uri;
+public interface bo5 {
+    void a();
+
+    boolean c(Uri uri, ne neVar, boolean z);
 }

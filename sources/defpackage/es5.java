@@ -1,38 +1,65 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-public final class es5 implements qhe {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final View d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final ViewGroup h;
-    public final Object i;
-    public final Object j;
-    public final Object k;
-    public final Object l;
-
-    public es5(Object obj, View view, Object obj2, Object obj3, Object obj4, int i, ViewGroup viewGroup, Object obj5, Object obj6, Object obj7, Object obj8, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = view;
-        this.e = obj2;
-        this.f = obj3;
-        this.g = obj4;
-        this.b = i;
-        this.h = viewGroup;
-        this.i = obj5;
-        this.j = obj6;
-        this.k = obj7;
-        this.l = obj8;
-    }
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CharsetDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class es5 extends pxh {
+    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
+    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
+    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
 
     @Override
-    public final void a(java.lang.Object r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.es5.a(java.lang.Object):void");
+    public final jm7 b(lm7 lm7Var, ByteBuffer byteBuffer) {
+        String str;
+        CharsetDecoder charsetDecoder = this.b;
+        CharsetDecoder charsetDecoder2 = this.a;
+        String str2 = null;
+        try {
+            str = charsetDecoder2.decode(byteBuffer).toString();
+        } catch (CharacterCodingException unused) {
+            try {
+                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = charBuffer;
+            } catch (CharacterCodingException unused2) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = null;
+            } catch (Throwable th) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                throw th;
+            }
+        } finally {
+            charsetDecoder2.reset();
+            byteBuffer.rewind();
+        }
+        byte[] bArr = new byte[byteBuffer.limit()];
+        byteBuffer.get(bArr);
+        if (str == null) {
+            return new jm7(new gs5(bArr, null, null));
+        }
+        Matcher matcher = c.matcher(str);
+        String str3 = null;
+        for (int i = 0; matcher.find(i); i = matcher.end()) {
+            String group = matcher.group(1);
+            String group2 = matcher.group(2);
+            if (group != null) {
+                String c2 = iqg.c(group);
+                c2.getClass();
+                if (!c2.equals("streamurl")) {
+                    if (c2.equals("streamtitle")) {
+                        str2 = group2;
+                    }
+                } else {
+                    str3 = group2;
+                }
+            }
+        }
+        return new jm7(new gs5(bArr, str2, str3));
     }
 }

@@ -1,92 +1,63 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class tn3 implements Runnable {
-    public final byte a = 1;
-    public final boolean b;
-    public final long c;
-    public final boolean d;
-    public final a38 e;
-    public final TLObject f;
-    public final TLObject h;
+import android.app.Activity;
+import java.util.ArrayList;
+public abstract class tn3 extends o4f {
+    public final int T;
+    public final int U;
+    public final ArrayList V;
+    public final ArrayList W;
+    public final ArrayList X;
+    public final ArrayList Y;
+    public boolean Z;
+    public boolean a0;
+    public final ArrayList b0;
+    public boolean c0;
+    public boolean d0;
+    public boolean e0;
+    public int f0;
+    public int g0;
+    public String h0;
+    public final ed3 i0;
 
-    public tn3(zp3 zp3Var, TLRPC.Chat chat, long j, boolean z, TLRPC.User user, boolean z2) {
-        this.e = zp3Var;
-        this.f = chat;
-        this.c = j;
-        this.b = z;
-        this.h = user;
-        this.d = z2;
+    public tn3(kf9 kf9Var, Activity activity, int i, int i2) {
+        super(kf9Var, activity, i, 0, false, null, null);
+        this.V = new ArrayList();
+        this.W = new ArrayList();
+        this.X = new ArrayList();
+        this.Y = new ArrayList();
+        this.b0 = new ArrayList();
+        k5a k5aVar = (k5a) this;
+        this.i0 = new ed3(k5aVar, (byte) 16);
+        this.w = new fa2(k5aVar, (byte) 20);
+        this.T = i;
+        this.U = i2;
+        O(false);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.h;
-        TLObject tLObject2 = this.f;
-        a38 a38Var = this.e;
-        switch (b) {
-            case 0:
-                zp3 zp3Var = (zp3) a38Var;
-                TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
-                TLRPC.User user = (TLRPC.User) tLObject;
-                long j = this.c;
-                boolean z = this.b;
-                if (chat != null) {
-                    if (yg2.r0(chat)) {
-                        zp3Var.getMessagesController().V(0, j, z);
-                    } else {
-                        zp3Var.getMessagesController().f0(-j, zp3Var.getMessagesController().b2(Long.valueOf(zp3Var.getUserConfig().e())), null, z, z);
-                    }
-                } else {
-                    zp3Var.getMessagesController().V(0, j, z);
-                    if (user != null && user.bot && this.d) {
-                        zp3Var.getMessagesController().u(user.id);
-                    }
+    public final void W(boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tn3.W(boolean):void");
+    }
+
+    public final void X() {
+        ArrayList arrayList = new ArrayList();
+        int i = this.T;
+        ArrayList arrayList2 = gj7.w1(i).y;
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            tub O0 = gj7.w1(i).O0(Long.valueOf(-((yxb) obj).id));
+            if (O0 != null && pe2.V(O0) && pe2.t0(O0) && !pe2.r0(O0)) {
+                arrayList.add(O0);
+                if (arrayList.size() >= 100) {
+                    break;
                 }
-                zp3Var.getMessagesController().H(zp3Var.b3);
-                return;
-            default:
-                lvb lvbVar = (lvb) a38Var;
-                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) tLObject2;
-                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) tLObject;
-                boolean z2 = this.b;
-                long j2 = this.c;
-                if (!z2) {
-                    ym6.Q = ym6.g(lvbVar.b, lvbVar.c, storyItem, j2, storyItem.id, z2, inputGroupCall, true, this.d);
-                }
-                hvb hvbVar = lvbVar.J;
-                if (hvbVar != null) {
-                    hvbVar.f(false);
-                }
-                lvbVar.J = null;
-                lvbVar.N = false;
-                RectF rectF = lvbVar.L;
-                Point point = an.q;
-                rectF.set(0.0f, 0.0f, point.x, point.y);
-                lvbVar.K = an.M(8.0f);
-                lvbVar.p(true);
-                e T = LaunchActivity.T();
-                storyItem.dialogId = j2;
-                storyItem.justUploaded = true;
-                T.getOrCreateStoryViewer().J(lvbVar.b, storyItem, null);
-                e38.f(lvbVar.c).k(178, Long.valueOf(inputGroupCall.id));
-                return;
+            }
         }
-    }
-
-    public tn3(lvb lvbVar, boolean z, TL_stories.StoryItem storyItem, long j, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
-        this.e = lvbVar;
-        this.b = z;
-        this.f = storyItem;
-        this.c = j;
-        this.h = inputGroupCall;
-        this.d = z2;
+        ArrayList arrayList3 = this.b0;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
     }
 }

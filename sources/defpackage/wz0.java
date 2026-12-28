@@ -1,80 +1,144 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.WindowManager;
-public final class wz0 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final d01 b;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.a;
+public final class wz0 {
+    public final RectF a = new RectF();
+    public final xz0 b;
+    public final nz0 c;
+    public final lz0 d;
+    public final Paint e;
+    public final Matrix f;
+    public final float[] g;
+    public final float[] h;
+    public float i;
+    public ValueAnimator j;
+    public final l61 k;
+    public final Paint l;
+    public final RectF m;
+    private final Path n;
+    public final Paint o;
+    public final RadialGradient p;
+    public final Matrix q;
+    public final Paint r;
 
-    public wz0(d01 d01Var, byte b) {
-        this.a = b;
-        this.b = d01Var;
+    public wz0(xz0 xz0Var, nz0 nz0Var, lz0 lz0Var) {
+        Paint paint = new Paint(1);
+        this.e = paint;
+        this.f = new Matrix();
+        this.g = new float[8];
+        this.h = new float[8];
+        this.i = 0.0f;
+        this.l = new Paint(1);
+        this.m = new RectF();
+        this.n = new Path();
+        this.o = new Paint(3);
+        this.p = new RadialGradient(0.0f, 0.0f, 255.0f, new int[]{0, 805306368}, new float[]{0.5f, 1.0f}, Shader.TileMode.CLAMP);
+        this.q = new Matrix();
+        this.r = new Paint(1);
+        this.b = xz0Var;
+        this.c = nz0Var;
+        this.d = lz0Var;
+        this.k = new l61(xz0Var);
+        paint.setColor(nz0Var.r);
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        d01 d01Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = d01Var.B0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    d01Var.B0 = null;
-                    d01Var.C0 = (byte) 0;
-                    return;
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = d01Var.B0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    d01Var.B0 = null;
-                    d01Var.C0 = (byte) 0;
-                    return;
-                }
-                return;
+    public final void a(float f) {
+        ValueAnimator valueAnimator = this.j;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.i, f);
+        this.j = ofFloat;
+        ofFloat.addUpdateListener(new f0(this, (byte) 23));
+        this.j.addListener(new t7(this, f, (byte) 2));
+        int i = (Math.abs(f) > 0.1f ? 1 : (Math.abs(f) == 0.1f ? 0 : -1));
+        ValueAnimator valueAnimator2 = this.j;
+        if (i < 0) {
+            nm.n(valueAnimator2, 285.0d, 20.0d);
+        } else {
+            valueAnimator2.setInterpolator(h63.h);
+        }
+        this.j.start();
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        d01 d01Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = d01Var.B0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    d01Var.B0 = null;
-                    d01Var.C0 = (byte) 0;
-                    d01Var.j0();
-                    yz0 yz0Var = d01Var.A0;
-                    if (yz0Var != null) {
-                        yz0Var.a();
-                    }
-                    if (d01Var.M) {
-                        d01Var.c.setLayerType(0, null);
-                    }
-                    if (d01Var.Y) {
-                        WindowManager.LayoutParams attributes = d01Var.getWindow().getAttributes();
-                        attributes.flags &= -1025;
-                        d01Var.getWindow().setAttributes(attributes);
-                    }
-                }
-                if (d01Var.M0) {
-                    e38.e().k(102, 512);
-                }
-                d01Var.N0.e();
-                return;
-            default:
-                AnimatorSet animatorSet2 = d01Var.B0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    d01Var.B0 = null;
-                    d01Var.C0 = (byte) 0;
-                    an.h3(new lu0(this, (byte) 9));
-                }
-                e38.e().k(102, 512);
-                return;
+    public final void b(Canvas canvas, RectF rectF, boolean z, float f, float f2, float f3) {
+        float i = Utilities.i(1.0f - ((Math.abs(this.i) - 0.3f) / 0.7f), 1.0f, 0.0f) * f;
+        if (i <= 0.0f) {
+            return;
         }
+        float f4 = f2 * 1.0f;
+        float V1 = nm.V1(1.0f, 1.3f, f4);
+        float currentActionBarHeight = ((a.getCurrentActionBarHeight() + nm.m) - nm.M(50.0f)) * 0.0f;
+        canvas.save();
+        canvas.rotate(this.i * 20.0f, (nm.M(50.0f) * this.i) + rectF.centerX(), rectF.bottom + nm.M(350.0f));
+        float a = this.k.a(0.01f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        float Y1 = nm.Y1(f2, nm.M(18.0f), nm.M(18.0f));
+        Paint paint = this.e;
+        Paint paint2 = this.l;
+        if (z) {
+            paint2.setColor(0);
+            paint2.setShadowLayer(nm.M(30.0f), 0.0f, nm.M(10.0f), aje.q1(f2 * i * 1.0f, 536870912));
+            canvas.drawRoundRect(rectF, Y1, Y1, paint2);
+            paint.setAlpha((int) (i * 255.0f));
+            canvas.drawRoundRect(rectF, Y1, Y1, paint);
+            canvas.restore();
+            return;
+        }
+        this.n.rewind();
+        this.n.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
+        canvas.save();
+        paint2.setColor(0);
+        paint2.setShadowLayer(nm.M(30.0f), 0.0f, nm.M(10.0f), aje.q1(i * f2 * 1.0f, 536870912));
+        canvas.drawPath(this.n, paint2);
+        canvas.clipPath(this.n);
+        float f5 = i * 255.0f * f2;
+        int i2 = (int) f5;
+        paint.setAlpha(i2);
+        canvas.drawRoundRect(rectF, Y1, Y1, paint);
+        canvas.save();
+        canvas.translate(rectF.left, du2.i(nm.M(50.0f), V1, rectF.top, currentActionBarHeight));
+        canvas.scale(1.0f, nm.V1(1.0f, 1.25f, f4));
+        nz0 nz0Var = this.c;
+        if (nz0Var != null && nz0Var.m != null) {
+            float width = rectF.width() / nz0Var.m.getWidth();
+            canvas.scale(width, width);
+            Paint paint3 = this.o;
+            paint3.setAlpha(i2);
+            canvas.drawBitmap(nz0Var.m, 0.0f, 0.0f, paint3);
+        }
+        canvas.restore();
+        canvas.save();
+        Paint paint4 = this.r;
+        paint4.setAlpha((int) (f5 * 1.0f));
+        Matrix matrix = this.q;
+        matrix.reset();
+        float height = rectF.height() / 255.0f;
+        matrix.postScale(height, height);
+        matrix.postTranslate(rectF.centerX(), rectF.top);
+        RadialGradient radialGradient = this.p;
+        radialGradient.setLocalMatrix(matrix);
+        paint4.setShader(radialGradient);
+        canvas.drawRect(rectF, paint4);
+        canvas.restore();
+        RectF rectF2 = this.m;
+        rectF2.set(rectF);
+        rectF2.bottom = Math.min(rectF.height(), nm.M(50.0f)) + rectF2.top;
+        rectF2.offset(0.0f, currentActionBarHeight);
+        lz0 lz0Var = this.d;
+        lz0Var.w = f2;
+        canvas.scale(1.0f, V1, rectF2.centerX(), rectF2.top);
+        lz0Var.a(Y1, i * i, f3, canvas, rectF2);
+        canvas.restore();
+        canvas.restore();
     }
 }

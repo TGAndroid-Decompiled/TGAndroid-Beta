@@ -1,23 +1,23 @@
 package defpackage;
+public final class fv9 {
+    public final byte a;
+    public final p77 b;
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.util.SparseArray;
-import java.util.WeakHashMap;
-public abstract class fv9 {
-    public static final ThreadLocal a = new ThreadLocal();
-    public static final WeakHashMap b = new WeakHashMap(0);
-    public static final Object c = new Object();
+    public fv9(p77 p77Var, byte b) {
+        this.a = b;
+        this.b = p77Var;
+    }
 
-    public static void a(ev9 ev9Var, int i, ColorStateList colorStateList, Resources.Theme theme) {
-        synchronized (c) {
-            WeakHashMap weakHashMap = b;
-            SparseArray sparseArray = (SparseArray) weakHashMap.get(ev9Var);
-            if (sparseArray == null) {
-                sparseArray = new SparseArray();
-                weakHashMap.put(ev9Var, sparseArray);
-            }
-            sparseArray.append(i, new dv9(colorStateList, ev9Var.a.getConfiguration(), theme));
+    public final void a(Exception exc) {
+        byte b = this.a;
+        p77 p77Var = this.b;
+        switch (b) {
+            case 0:
+                ((ox9) p77Var.b).i.post(new ex9(p77Var, exc, (byte) 0));
+                return;
+            default:
+                ((ox9) p77Var.b).i.post(new ex9(p77Var, exc, (byte) 1));
+                return;
         }
     }
 }

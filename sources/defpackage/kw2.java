@@ -1,10 +1,19 @@
 package defpackage;
-public final class kw2 extends mw2 {
-    public boolean d;
 
-    public final lw2 u(ax2 ax2Var) {
-        lw2 lw2Var = new lw2(this.a, s(), this.d);
-        q(ax2Var, lw2Var);
-        return lw2Var;
+import java.util.Comparator;
+public final class kw2 implements Comparator {
+    public final byte a;
+    public final gj7 b;
+    public final int c;
+
+    public kw2(gj7 gj7Var, int i, byte b) {
+        this.a = b;
+        this.b = gj7Var;
+        this.c = i;
+    }
+
+    @Override
+    public final int compare(java.lang.Object r10, java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kw2.compare(java.lang.Object, java.lang.Object):int");
     }
 }

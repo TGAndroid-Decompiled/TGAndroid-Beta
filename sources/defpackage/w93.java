@@ -1,96 +1,125 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import java.util.HashMap;
-import java.util.HashSet;
-public final class w93 extends FrameLayout implements hrd {
-    public final Drawable a;
-    public final Rect b;
-    public final Paint c;
-    public final int[] d;
-    public final HashMap e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
-    public float s;
-    private final Path w;
-    public final x93 x;
+import java.util.ArrayList;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
+public final class w93 extends dob implements kx4 {
+    public final byte a;
+    public Object b;
+    public final Object c;
 
-    public w93(x93 x93Var, Context context) {
-        super(context);
-        this.x = x93Var;
-        Rect rect = new Rect();
-        this.b = rect;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new int[4];
-        this.e = new HashMap();
-        this.f = 0.0f;
-        this.h = 0.0f;
-        this.n = 1.0f;
-        this.r = 0.0f;
-        this.s = 0.0f;
-        this.w = new Path();
-        Drawable mutate = context.getDrawable(2131232704).mutate();
-        this.a = mutate;
-        int M = an.M(7.0f);
-        rect.bottom = M;
-        rect.right = M;
-        rect.top = M;
-        rect.left = M;
-        int i = ord.Ee;
-        krd krdVar = x93Var.t;
-        qsd.x(this, mutate, i, krdVar, PorterDuff.Mode.MULTIPLY);
-        if (x93Var.z == 2) {
-            paint.setColor(gr2.f(0.13f, -16777216, -1));
-        } else {
-            paint.setColor(ord.u0(ord.A8, krdVar));
+    public w93(Object obj, uy2 uy2Var, byte b) {
+        super(2, uy2Var);
+        this.a = b;
+        this.c = obj;
+    }
+
+    @Override
+    public final uy2 create(Object obj, uy2 uy2Var) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                w93 w93Var = new w93((n8b) obj2, uy2Var, (byte) 0);
+                w93Var.b = obj;
+                return w93Var;
+            case 1:
+                w93 w93Var2 = new w93((cs2) obj2, uy2Var, (byte) 1);
+                w93Var2.b = obj;
+                return w93Var2;
+            case 2:
+                w93 w93Var3 = new w93((ww4) obj2, uy2Var, (byte) 2);
+                w93Var3.b = obj;
+                return w93Var3;
+            default:
+                w93 w93Var4 = new w93((Set) obj2, uy2Var, (byte) 3);
+                w93Var4.b = obj;
+                return w93Var4;
         }
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r38) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w93.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        x93 x93Var = this.x;
-        vl9 vl9Var = x93Var.n;
-        if (x93Var.z != 1 && (vl9Var == null || vl9Var.getDelegate() == null || !vl9Var.getDelegate().F0())) {
-            return;
-        }
-        x93Var.m.j0.invalidate();
-    }
-
-    @Override
-    public final void onMeasure(int r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w93.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void updateColors() {
-        Paint paint;
-        try {
-            x93 x93Var = this.x;
-            if (x93Var.z != 2 && (paint = this.c) != null) {
-                paint.setColor(ord.u0(ord.A8, x93Var.t));
-                invalidate();
-            }
-        } catch (Exception e) {
-            mk4.g(e, true);
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        j4f j4fVar = j4f.a;
+        switch (b) {
+            case 0:
+                return ((w93) create((n8b) obj, (uy2) obj2)).invokeSuspend(j4fVar);
+            case 1:
+                ((w93) create((pz2) obj, (uy2) obj2)).invokeSuspend(j4fVar);
+                return j4fVar;
+            case 2:
+                ((w93) create((iq7) obj, (uy2) obj2)).invokeSuspend(j4fVar);
+                return j4fVar;
+            default:
+                return ((w93) create((iq7) obj, (uy2) obj2)).invokeSuspend(j4fVar);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        j4f j4fVar = j4f.a;
+        boolean z = false;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                gwh.b(obj);
+                n8b n8bVar = (n8b) this.b;
+                if ((n8bVar instanceof k83) && n8bVar.a <= ((n8b) obj2).a) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 1:
+                gwh.b(obj);
+                hz2 c = ((pz2) this.b).c();
+                cs2 cs2Var = (cs2) obj2;
+                try {
+                    hme hmeVar = new hme();
+                    hmeVar.f = tph.c(tph.b(c), true, hmeVar);
+                    while (true) {
+                        Unsafe unsafe = ny.a;
+                        long j = hme.h;
+                        int intVolatile = unsafe.getIntVolatile(hmeVar, j);
+                        if (intVolatile != 0) {
+                            if (intVolatile != 2 && intVolatile != 3) {
+                                hme.n(intVolatile);
+                                throw null;
+                            }
+                        } else if (unsafe.compareAndSwapInt(hmeVar, j, intVolatile, 0)) {
+                        }
+                    }
+                    cs2Var.invoke();
+                    hmeVar.m();
+                    return j4fVar;
+                } catch (InterruptedException e) {
+                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
+                }
+            case 2:
+                gwh.b(obj);
+                ((ww4) obj2).invoke((iq7) this.b);
+                return j4fVar;
+            default:
+                gwh.b(obj);
+                Set<ms8> keySet = ((iq7) this.b).a().keySet();
+                ArrayList arrayList = new ArrayList(on2.c(keySet, 10));
+                for (ms8 ms8Var : keySet) {
+                    arrayList.add(ms8Var.a);
+                }
+                Set<String> set = (Set) obj2;
+                if (set != era.a) {
+                    if (!set.isEmpty()) {
+                        for (String str : set) {
+                            if (!arrayList.contains(str)) {
+                                z = true;
+                            }
+                        }
+                    }
+                } else {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+        }
     }
 }

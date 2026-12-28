@@ -1,56 +1,80 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-public final class vza implements ViewTreeObserver.OnPreDrawListener {
+import android.content.Context;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.tl.TL_stars;
+public final class vza implements d8f {
     public final byte a;
-    public final int b;
-    public final KeyEvent.Callback c;
+    public final c3b b;
+    public final j28[] c;
+    public final TL_stars.TL_starGiftUnique d;
 
-    public vza(KeyEvent.Callback callback, int i, byte b) {
+    public vza(c3b c3bVar, j28[] j28VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.c = callback;
-        this.b = i;
+        this.b = c3bVar;
+        this.c = j28VarArr;
+        this.d = tL_starGiftUnique;
     }
 
     @Override
-    public final boolean onPreDraw() {
+    public final void a(Object obj) {
+        Boolean bool;
         byte b = this.a;
-        int i = this.b;
-        KeyEvent.Callback callback = this.c;
+        j28[] j28VarArr = this.c;
+        c3b c3bVar = this.b;
+        Long l = (Long) obj;
         switch (b) {
             case 0:
-                s1b s1bVar = (s1b) callback;
-                s1bVar.b0[i].getViewTreeObserver().removeOnPreDrawListener(this);
-                s1bVar.O(i);
-                return true;
-            default:
-                xge xgeVar = (xge) callback;
-                tda tdaVar = xgeVar.m1;
-                tdaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = tdaVar.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = tdaVar.getChildAt(i2);
-                    tdaVar.getClass();
-                    int U = RecyclerView.U(childAt);
-                    if (U >= i) {
-                        if (U == 1 && tdaVar.getAdapter() == xgeVar.n1 && (childAt instanceof mh5)) {
-                            childAt = ((mh5) childAt).getTextView();
-                        }
-                        childAt.setAlpha(0.0f);
-                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, View.ALPHA, 0.0f, 1.0f);
-                        ofFloat.setStartDelay((int) ((Math.min(tdaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / tdaVar.getMeasuredHeight()) * 100.0f));
-                        ofFloat.setDuration(200L);
-                        animatorSet.playTogether(ofFloat);
+                j28VarArr[0].dismiss();
+                Context context = c3bVar.getContext();
+                int i = c3bVar.a;
+                long longValue = l.longValue();
+                wie wieVar = c3bVar.K0;
+                v61 v61Var = c3bVar.e2;
+                Objects.requireNonNull(v61Var);
+                gb7 gb7Var = new gb7(v61Var, (byte) 8);
+                u41 i2 = c3bVar.i();
+                lza lzaVar = new lza(c3bVar, (byte) 11);
+                HashMap hashMap = d28.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
+                    ?? tLMethod = new TLMethod();
+                    tLMethod.slug = tL_starGiftUnique.slug;
+                    tLMethod.amount = longValue;
+                    String j = d28.j(tL_starGiftUnique);
+                    if (tL_starGiftUnique.onchain_sale) {
+                        bool = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
+                    } else {
+                        bool = null;
                     }
+                    d28.s(context, i, tLMethod, bool, wieVar, gb7Var, i2, new s18(longValue, tL_starGiftUnique, context, i, wieVar, j, lzaVar), null);
+                    return;
                 }
-                animatorSet.start();
-                return true;
+                return;
+            default:
+                j28VarArr[0].dismiss();
+                Context context2 = c3bVar.getContext();
+                int i3 = c3bVar.a;
+                long longValue2 = l.longValue();
+                wie wieVar2 = c3bVar.K0;
+                v61 v61Var2 = c3bVar.e2;
+                Objects.requireNonNull(v61Var2);
+                gb7 gb7Var2 = new gb7(v61Var2, (byte) 8);
+                u41 i4 = c3bVar.i();
+                lza lzaVar2 = new lza(c3bVar, (byte) 9);
+                HashMap hashMap2 = d28.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
+                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
+                    ?? tLMethod2 = new TLMethod();
+                    tLMethod2.slug = tL_starGiftUnique2.slug;
+                    tLMethod2.amount = longValue2;
+                    d28.s(context2, i3, tLMethod2, Boolean.TRUE, wieVar2, gb7Var2, i4, new s18(tL_starGiftUnique2, longValue2, context2, i3, wieVar2, d28.j(tL_starGiftUnique2), lzaVar2), null);
+                    return;
+                }
+                return;
         }
     }
 }

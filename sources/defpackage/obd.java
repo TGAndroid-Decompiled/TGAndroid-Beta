@@ -1,28 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class obd extends TLMethod {
-    public TLRPC.InputPeer peer;
-    public TLRPC.ShareTheme theme;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class obd extends nbd {
+    public ArrayList<azb> groups;
+    public int hash;
 
     @Override
     public final String getName() {
-        return "messages.setShareTheme";
+        return "messages.emojiGroups";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.groups = Vector.deserialize(inputSerializedData, new y6d((byte) 26), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1770691354);
-        this.peer.serializeToStream(outputSerializedData);
-        this.theme.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-2011186869);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.groups);
     }
 }

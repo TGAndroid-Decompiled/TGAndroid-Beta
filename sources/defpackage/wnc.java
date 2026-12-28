@@ -1,21 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class wnc extends unc {
+public final class wnc extends tnc {
     @Override
     public final String getName() {
-        return "messages.widgetPublicDataNotModified";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.period = inputSerializedData.readInt32(z);
+        return "sendMessageChooseStickerAction";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1189515689);
-        outputSerializedData.writeInt32(this.period);
+        outputSerializedData.writeInt32(-1336228175);
     }
 }

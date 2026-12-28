@@ -1,31 +1,39 @@
 package defpackage;
+public final class zw9 implements Runnable {
+    public final byte a;
+    public final ox9 b;
+    public final lx9 c;
 
-import android.content.Context;
-import android.view.View;
-public final class zw9 extends kce {
-    public static final int b = 0;
-
-    static {
-        kce.h(new kce());
+    public zw9(ox9 ox9Var, lx9 lx9Var, Exception exc) {
+        this.a = (byte) 2;
+        this.b = ox9Var;
+        this.c = lx9Var;
     }
 
     @Override
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        ax9 ax9Var = (ax9) view;
-        jn0 jn0Var = (jn0) lceVar.H;
-        ax9Var.a = jn0Var;
-        ax9Var.w = (ty9) lceVar.I;
-        ax9Var.x = qo6.a0;
-        ax9Var.c(jn0Var);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.e.c(this.c.a);
+                return;
+            case 1:
+                this.b.e.c(this.c.a);
+                return;
+            default:
+                ox9 ox9Var = this.b;
+                lx9 lx9Var = this.c;
+                gfe gfeVar = ox9Var.e;
+                long j = lx9Var.a;
+                synchronized (gfeVar) {
+                    gfeVar.c(j);
+                }
+                return;
+        }
     }
 
-    @Override
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new ax9(context, krdVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public zw9(ox9 ox9Var, lx9 lx9Var, int i, byte b) {
+        this.a = b;
+        this.b = ox9Var;
+        this.c = lx9Var;
     }
 }

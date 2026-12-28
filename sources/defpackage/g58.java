@@ -1,31 +1,26 @@
 package defpackage;
 
-import java.util.function.ToDoubleFunction;
-import org.telegram.tgnet.tl.TL_stars;
-public final class g58 implements ToDoubleFunction {
+import android.content.DialogInterface;
+public final class g58 implements DialogInterface.OnDismissListener {
     public final byte a;
+    public final y58 b;
 
-    public g58(byte b) {
+    public g58(y58 y58Var, byte b) {
         this.a = b;
+        this.b = y58Var;
     }
 
     @Override
-    public final double applyAsDouble(Object obj) {
-        switch (this.a) {
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        y58 y58Var = this.b;
+        switch (b) {
             case 0:
-                return ((t9c) obj).rating;
-            case 1:
-                return ((t9c) obj).rating;
-            case 2:
-                return ((t9c) obj).rating;
-            case 3:
-                return iab.V0((TL_stars.starGiftAttributeBackdrop) obj);
-            case 4:
-                return iab.V0((TL_stars.starGiftAttributePattern) obj);
-            case 5:
-                return iab.V0((TL_stars.starGiftAttributeModel) obj);
+                y58Var.s0(false);
+                return;
             default:
-                return ((lme) obj).a;
+                y58Var.s0(false);
+                return;
         }
     }
 }

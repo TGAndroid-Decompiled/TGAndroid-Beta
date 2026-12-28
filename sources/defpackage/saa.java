@@ -1,968 +1,586 @@
 package defpackage;
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.io.EOFException;
-public class saa implements z5e {
-    public boolean C;
-    public cx4 D;
-    public cx4 E;
-    public long F;
-    public boolean H;
-    public long I;
-    public boolean J;
-    public final naa a;
-    public final fy3 d;
-    public final cy3 e;
-    public raa f;
-    public cx4 g;
-    public zx3 h;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public boolean z;
-    public final qg1 b = new Object();
-    public int i = 1000;
-    public long[] j = new long[1000];
-    public long[] k = new long[1000];
-    public long[] n = new long[1000];
-    public int[] m = new int[1000];
-    public int[] l = new int[1000];
-    public y5e[] o = new y5e[1000];
-    public final jr c = new jr(new jv9((byte) 24));
-    public long t = Long.MIN_VALUE;
-    public long v = Long.MIN_VALUE;
-    public long w = Long.MIN_VALUE;
-    public boolean B = true;
-    public boolean A = true;
-    public boolean G = true;
-    public long u = Long.MIN_VALUE;
-    public int x = -1;
-    public int y = -1;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.io.File;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.StickersActivity;
+public final class saa implements ze9, keb, ki2, vl7, du5, re, htf, x7f, r25, vz2, kc4, b8f, mb8, lh0, OnSuccessListener, kkb, txa, CameraController.VideoTakeCallback, c08, nv2 {
+    public final byte a;
+    public final Object b;
 
-    public saa(t63 t63Var, fy3 fy3Var, cy3 cy3Var) {
-        this.d = fy3Var;
-        this.e = cy3Var;
-        this.a = new naa(t63Var);
-    }
-
-    public final synchronized boolean A(boolean z) {
-        boolean z2;
-        cx4 cx4Var;
-        boolean z3;
-        int v = v();
-        int i = this.x;
-        boolean z4 = true;
-        if (i != -1 && v >= i) {
-            return true;
-        }
-        if (this.s != this.p) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2) {
-            if (i == -1 && this.y != -1 && v() >= this.y) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (!z3) {
-                if (((qaa) this.c.m(v)).a != this.g) {
-                    return true;
-                }
-                return B(w(this.s));
-            }
-        }
-        if (!z && !this.z && ((cx4Var = this.E) == null || cx4Var == this.g)) {
-            z4 = false;
-        }
-        return z4;
-    }
-
-    public final boolean B(int i) {
-        zx3 zx3Var = this.h;
-        if (zx3Var != null && zx3Var.e() != 4) {
-            if ((this.m[i] & 1073741824) != 0 || !this.h.b()) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final void C() {
-        zx3 zx3Var = this.h;
-        if (zx3Var != null && zx3Var.e() == 1) {
-            yx3 g = this.h.g();
-            g.getClass();
-            throw g;
-        }
-    }
-
-    public final void D(cx4 cx4Var, ti4 ti4Var) {
-        xx3 xx3Var;
-        boolean z;
-        cx4 cx4Var2;
-        cx4 cx4Var3 = this.g;
-        if (cx4Var3 == null) {
-            z = true;
-            xx3Var = null;
-        } else {
-            xx3Var = cx4Var3.x;
-            z = false;
-        }
-        this.g = cx4Var;
-        xx3 xx3Var2 = cx4Var.x;
-        fy3 fy3Var = this.d;
-        if (fy3Var != null) {
-            int C0 = fy3Var.C0(cx4Var);
-            bx4 a = cx4Var.a();
-            a.W = C0;
-            cx4Var2 = new cx4(a);
-        } else {
-            cx4Var2 = cx4Var;
-        }
-        ti4Var.c = cx4Var2;
-        ti4Var.b = this.h;
-        if (fy3Var != null) {
-            if (z || !Objects.equals(xx3Var, xx3Var2)) {
-                zx3 zx3Var = this.h;
-                cy3 cy3Var = this.e;
-                zx3 f = fy3Var.f(cy3Var, cx4Var);
-                this.h = f;
-                ti4Var.b = f;
-                if (zx3Var != null) {
-                    zx3Var.c(cy3Var);
-                }
-            }
-        }
-    }
-
-    public final synchronized long E() {
-        boolean z;
-        long j;
-        int w = w(this.s);
-        if (this.s != this.p) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            j = this.j[w];
-        } else {
-            j = this.F;
-        }
-        return j;
-    }
-
-    public final int F(ti4 ti4Var, te3 te3Var, int i, boolean z) {
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        int i2;
-        boolean z5;
-        boolean z6 = false;
-        if ((i & 2) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        qg1 qg1Var = this.b;
-        synchronized (this) {
-            te3Var.d = false;
-            int v = v();
-            int i3 = this.x;
-            if (i3 != -1 && v >= i3) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (this.s != this.p) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            i2 = -5;
-            if (z4) {
-                if (i3 == -1 && this.y != -1 && v() >= this.y) {
-                    z5 = true;
-                } else {
-                    z5 = false;
-                }
-                if (!z5 && !z3) {
-                    cx4 cx4Var = ((qaa) this.c.m(v)).a;
-                    if (!z2 && cx4Var == this.g) {
-                        int w = w(this.s);
-                        if (!B(w)) {
-                            te3Var.d = true;
-                            i2 = -3;
-                        } else {
-                            te3Var.setFlags(this.m[w]);
-                            if (this.s == this.p - 1 && (z || this.z)) {
-                                te3Var.addFlag(536870912);
-                            }
-                            te3Var.e = this.n[w];
-                            qg1Var.a = this.l[w];
-                            qg1Var.b = this.k[w];
-                            qg1Var.c = this.o[w];
-                            i2 = -4;
-                        }
-                    } else {
-                        D(cx4Var, ti4Var);
-                    }
-                }
-            }
-            if (!z && !this.z && !z3) {
-                cx4 cx4Var2 = this.E;
-                if (cx4Var2 == null || (!z2 && cx4Var2 == this.g)) {
-                    i2 = -3;
-                } else {
-                    D(cx4Var2, ti4Var);
-                }
-            } else {
-                te3Var.setFlags(4);
-                te3Var.e = Long.MIN_VALUE;
-                i2 = -4;
-            }
-        }
-        if (i2 == -4 && !te3Var.isEndOfStream()) {
-            if ((i & 1) != 0) {
-                z6 = true;
-            }
-            if ((i & 4) == 0) {
-                naa naaVar = this.a;
-                qg1 qg1Var2 = this.b;
-                if (z6) {
-                    naa.f(naaVar.e, te3Var, qg1Var2, naaVar.c);
-                } else {
-                    naaVar.e = naa.f(naaVar.e, te3Var, qg1Var2, naaVar.c);
-                }
-            }
-            if (!z6) {
-                this.s++;
-            }
-        }
-        return i2;
-    }
-
-    public final void G(boolean z) {
-        boolean z2;
-        naa naaVar = this.a;
-        k11 k11Var = naaVar.d;
-        if (((gl) k11Var.c) != null) {
-            t63 t63Var = naaVar.a;
-            synchronized (t63Var) {
-                ((qh3) t63Var.d).c.z(k11Var);
-                k11 k11Var2 = k11Var;
-                while (k11Var2 != null) {
-                    gl glVar = (gl) k11Var2.c;
-                    glVar.getClass();
-                    t63Var.z(glVar);
-                    k11Var2 = (k11) k11Var2.d;
-                    if (k11Var2 == null || ((gl) k11Var2.c) == null) {
-                        k11Var2 = null;
-                    }
-                }
-            }
-            k11Var.c = null;
-            k11Var.d = null;
-        }
-        k11 k11Var3 = naaVar.d;
-        int i = naaVar.b;
-        if (((gl) k11Var3.c) == null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        i4h.q(z2);
-        k11Var3.a = 0L;
-        k11Var3.b = i;
-        k11 k11Var4 = naaVar.d;
-        naaVar.e = k11Var4;
-        naaVar.f = k11Var4;
-        naaVar.g = 0L;
-        naaVar.a.B();
-        this.p = 0;
-        this.q = 0;
-        this.r = 0;
-        this.s = 0;
-        this.x = -1;
-        this.y = -1;
-        this.A = true;
-        this.t = Long.MIN_VALUE;
-        this.v = Long.MIN_VALUE;
-        this.w = Long.MIN_VALUE;
-        this.z = false;
-        jr jrVar = this.c;
-        SparseArray sparseArray = (SparseArray) jrVar.c;
-        for (int i2 = 0; i2 < sparseArray.size(); i2++) {
-            ((jv9) jrVar.d).accept(sparseArray.valueAt(i2));
-        }
-        jrVar.b = -1;
-        sparseArray.clear();
-        if (z) {
-            this.D = null;
-            this.E = null;
-            this.B = true;
-            this.G = true;
-        }
-    }
-
-    public final synchronized void H() {
-        this.s = 0;
-        naa naaVar = this.a;
-        naaVar.e = naaVar.d;
-    }
-
-    public final synchronized boolean I(int i) {
-        H();
-        int i2 = this.q;
-        if (i < i2 || i > this.p + i2) {
-            return false;
-        }
-        int i3 = this.x;
-        if (i3 != -1 && i >= i3) {
-            return false;
-        }
-        int i4 = this.y;
-        if (i4 != -1 && i >= i4) {
-            return false;
-        }
-        this.t = Long.MIN_VALUE;
-        this.s = i - i2;
-        return true;
-    }
-
-    public final synchronized boolean J(long j, boolean z) {
-        saa saaVar;
-        Throwable th;
-        int w;
-        long j2;
-        boolean z2;
-        saa saaVar2;
-        long j3;
-        int p;
-        try {
-            try {
-                H();
-                w = w(this.s);
-                long j4 = this.u;
-                int i = (j4 > Long.MIN_VALUE ? 1 : (j4 == Long.MIN_VALUE ? 0 : -1));
-                j2 = this.w;
-                if (i != 0) {
-                    try {
-                        j2 = Math.min(j2, j4);
-                    } catch (Throwable th2) {
-                        th = th2;
-                        saaVar = this;
-                        throw th;
-                    }
-                }
-            } catch (Throwable th3) {
-                th = th3;
-                th = th;
-                throw th;
-            }
-            try {
-                int i2 = this.s;
-                int i3 = this.p;
-                if (i2 != i3) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (z2 && j >= this.n[w] && (j <= j2 || z)) {
-                    if (this.G) {
-                        int i4 = i3 - i2;
-                        int i5 = 0;
-                        while (true) {
-                            if (i5 < i4) {
-                                if (this.n[w] >= j) {
-                                    i4 = i5;
-                                    break;
-                                }
-                                w++;
-                                if (w == this.i) {
-                                    w = 0;
-                                }
-                                i5++;
-                            } else if (!z) {
-                                i4 = -1;
-                            }
-                        }
-                        int i6 = i4;
-                        saaVar2 = this;
-                        p = i6;
-                        j3 = j;
-                    } else {
-                        int i7 = i3 - i2;
-                        saaVar2 = this;
-                        j3 = j;
-                        p = saaVar2.p(w, i7, j3, true);
-                    }
-                    if (p == -1) {
-                        return false;
-                    }
-                    saaVar2.t = j3;
-                    saaVar2.s += p;
-                    return true;
-                }
-            } catch (Throwable th4) {
-                saaVar = this;
-                th = th4;
-                throw th;
-            }
-        } catch (Throwable th5) {
-            th = th5;
-            saaVar = this;
-            th = th;
-            throw th;
-        }
-        return false;
-    }
-
-    public final synchronized void K(long j) {
-        if (j == this.u) {
-            return;
-        }
-        this.u = j;
-        this.x = -1;
-        this.y = -1;
-        if (j != Long.MIN_VALUE && j <= this.w) {
-            for (int i = 0; i < this.p; i++) {
-                int w = w(i);
-                M(this.q + i, this.m[w], this.n[w]);
-                if (this.x != -1) {
-                    break;
-                }
-            }
-        }
-    }
-
-    public final synchronized void L(int i) {
-        boolean z;
-        if (i >= 0) {
-            if (this.s + i <= this.p) {
-                z = true;
-                i4h.f(z);
-                this.s += i;
-            }
-        }
-        z = false;
-        i4h.f(z);
-        this.s += i;
-    }
-
-    public final void M(int i, int i2, long j) {
-        boolean z;
-        long j2 = this.u;
-        if (j2 != Long.MIN_VALUE && this.x == -1) {
-            if (j < j2) {
-                this.y = -1;
-                return;
-            }
-            int i3 = this.y;
-            if (i3 == -1) {
-                this.y = i;
-                i3 = i;
-            }
-            int i4 = (i - i3) + 1;
-            boolean z2 = false;
-            if ((i2 & 1) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((i2 & 536870912) != 0) {
-                z2 = true;
-            }
-            cx4 cx4Var = this.E;
-            if (i4 < ((cx4Var == null || (r6 = cx4Var.v) == -1) ? 16 : 16) + 1 && !z && !z2) {
-                return;
-            }
-            this.x = i3;
-            this.y = -1;
-        }
+    public saa(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a(long r13, int r15, int r16, int r17, defpackage.y5e r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.saa.a(long, int, int, int, y5e):void");
-    }
-
-    @Override
-    public final void b(te8 te8Var, int i, int i2) {
-        while (i > 0) {
-            naa naaVar = this.a;
-            int c = naaVar.c(i);
-            k11 k11Var = naaVar.f;
-            gl glVar = (gl) k11Var.c;
-            te8Var.k(((int) (naaVar.g - k11Var.a)) + glVar.b, c, glVar.a);
-            i -= c;
-            long j = naaVar.g + c;
-            naaVar.g = j;
-            k11 k11Var2 = naaVar.f;
-            if (j == k11Var2.b) {
-                naaVar.f = (k11) k11Var2.d;
-            }
-        }
-    }
-
-    @Override
-    public final int c(wb3 wb3Var, int i, boolean z) {
-        naa naaVar = this.a;
-        int c = naaVar.c(i);
-        k11 k11Var = naaVar.f;
-        gl glVar = (gl) k11Var.c;
-        int read = wb3Var.read(glVar.a, ((int) (naaVar.g - k11Var.a)) + glVar.b, c);
-        if (read == -1) {
-            if (z) {
-                return -1;
-            }
-            throw new EOFException();
-        }
-        long j = naaVar.g + read;
-        naaVar.g = j;
-        k11 k11Var2 = naaVar.f;
-        if (j == k11Var2.b) {
-            naaVar.f = (k11) k11Var2.d;
-        }
-        return read;
-    }
-
-    @Override
-    public final void e(int i, te8 te8Var) {
-        ayb.e(this, te8Var, i);
-    }
-
-    @Override
-    public final int f(wb3 wb3Var, int i, boolean z) {
-        return c(wb3Var, i, z);
-    }
-
-    @Override
-    public final void g(cx4 cx4Var) {
-        boolean z;
-        String str;
-        boolean z2;
-        cx4 q = q(cx4Var);
-        boolean z3 = false;
-        this.C = false;
-        this.D = cx4Var;
-        synchronized (this) {
-            this.B = false;
-            if (!Objects.equals(q, this.E)) {
-                if (((SparseArray) this.c.c).size() == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (!z) {
-                    SparseArray sparseArray = (SparseArray) this.c.c;
-                    if (((qaa) sparseArray.valueAt(sparseArray.size() - 1)).a.equals(q)) {
-                        SparseArray sparseArray2 = (SparseArray) this.c.c;
-                        q = ((qaa) sparseArray2.valueAt(sparseArray2.size() - 1)).a;
-                        this.E = q;
-                        boolean z4 = this.G;
-                        str = q.t;
-                        String str2 = q.l;
-                        if (vt7.h(str) != 1 && vt7.a(str, str2)) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        this.G = z4 & z2;
-                        this.H = false;
-                        z3 = true;
+    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        int s;
+        xa7 xa7Var;
+        pa9 x;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 5:
+                xqa xqaVar = (xqa) obj;
+                ImageReceiver imageReceiver2 = xqaVar.d;
+                ImageReceiver imageReceiver3 = xqaVar.c;
+                if (z && !z2 && (xa7Var = xqaVar.n) != null && xa7Var.D2() && imageReceiver3.m() != null) {
+                    if (imageReceiver2.m() != null) {
+                        imageReceiver2.m().recycle();
                     }
+                    imageReceiver2.d0(Utilities.E(imageReceiver3.m(), false));
                 }
-                this.E = q;
-                boolean z42 = this.G;
-                str = q.t;
-                String str22 = q.l;
-                if (vt7.h(str) != 1) {
-                }
-                z2 = false;
-                this.G = z42 & z2;
-                this.H = false;
-                z3 = true;
-            }
-        }
-        raa raaVar = this.f;
-        if (raaVar != null && z3) {
-            raaVar.a();
-        }
-    }
-
-    public final synchronized void h(long r9, int r11, long r12, int r14, defpackage.y5e r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.saa.h(long, int, long, int, y5e):void");
-    }
-
-    public final int i(long j) {
-        int i = this.p;
-        int w = w(i - 1);
-        while (i > this.s && this.n[w] >= j) {
-            i--;
-            w--;
-            if (w == -1) {
-                w = this.i - 1;
-            }
-        }
-        return i;
-    }
-
-    public final long j(int i) {
-        int i2;
-        this.v = Math.max(this.v, u(i));
-        this.p -= i;
-        int i3 = this.q + i;
-        this.q = i3;
-        int i4 = this.r + i;
-        this.r = i4;
-        int i5 = this.i;
-        if (i4 >= i5) {
-            this.r = i4 - i5;
-        }
-        int i6 = this.s - i;
-        this.s = i6;
-        int i7 = 0;
-        if (i6 < 0) {
-            this.s = 0;
-        }
-        jr jrVar = this.c;
-        SparseArray sparseArray = (SparseArray) jrVar.c;
-        while (i7 < sparseArray.size() - 1) {
-            int i8 = i7 + 1;
-            if (i3 < sparseArray.keyAt(i8)) {
-                break;
-            }
-            ((jv9) jrVar.d).accept(sparseArray.valueAt(i7));
-            sparseArray.removeAt(i7);
-            int i9 = jrVar.b;
-            if (i9 > 0) {
-                jrVar.b = i9 - 1;
-            }
-            i7 = i8;
-        }
-        if (this.p == 0) {
-            int i10 = this.r;
-            if (i10 == 0) {
-                i10 = this.i;
-            }
-            return this.k[i10 - 1] + this.l[i2];
-        }
-        return this.k[this.r];
-    }
-
-    public final void k(long j, boolean z) {
-        Throwable th;
-        saa saaVar;
-        long j2;
-        naa naaVar = this.a;
-        synchronized (this) {
-            try {
-                try {
-                    int i = this.p;
-                    j2 = -1;
-                    if (i != 0) {
-                        long[] jArr = this.n;
-                        int i2 = this.r;
-                        if (j >= jArr[i2]) {
-                            if (z) {
-                                try {
-                                    int i3 = this.s;
-                                    if (i3 != i) {
-                                        i = i3 + 1;
-                                    }
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    saaVar = this;
-                                    throw th;
-                                }
-                            }
-                            int p = p(i2, i, j, false);
-                            if (p != -1) {
-                                j2 = j(p);
-                            }
-                        }
+                if (z && !z2 && xqaVar.A0 && imageReceiver3.m() != null) {
+                    int K0 = nm.K0(imageReceiver3.m());
+                    xqaVar.a = K0;
+                    CheckBoxBase checkBoxBase = xqaVar.V;
+                    if (checkBoxBase != null && checkBoxBase.x != (s = aje.s(K0, aje.q1(0.25f, -1)))) {
+                        checkBoxBase.x = s;
+                        checkBoxBase.b();
+                        return;
                     }
-                } catch (Throwable th3) {
-                    th = th3;
-                    saaVar = this;
-                    th = th;
-                    throw th;
-                }
-            } catch (Throwable th4) {
-                th = th4;
-            }
-        }
-        naaVar.b(j2);
-    }
-
-    public final void l() {
-        long j;
-        naa naaVar = this.a;
-        synchronized (this) {
-            int i = this.p;
-            if (i == 0) {
-                j = -1;
-            } else {
-                j = j(i);
-            }
-        }
-        naaVar.b(j);
-    }
-
-    public final void m(long j) {
-        boolean z;
-        if (this.p == 0) {
-            return;
-        }
-        if (j > t()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        o(this.q + i(j));
-    }
-
-    public final long n(int i) {
-        boolean z;
-        int w;
-        int z2 = z() - i;
-        boolean z3 = false;
-        if (z2 >= 0 && z2 <= this.p - this.s) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        int i2 = this.p - z2;
-        this.p = i2;
-        this.w = Math.max(this.v, u(i2));
-        if (z2 == 0 && this.z) {
-            z3 = true;
-        }
-        this.z = z3;
-        int i3 = this.x;
-        int i4 = -1;
-        if (i3 != -1 && i < i3) {
-            this.x = -1;
-        }
-        int i5 = this.y;
-        if (i5 != -1 && i < i5) {
-            this.y = -1;
-        }
-        jr jrVar = this.c;
-        SparseArray sparseArray = (SparseArray) jrVar.c;
-        for (int size = sparseArray.size() - 1; size >= 0 && i < sparseArray.keyAt(size); size--) {
-            ((jv9) jrVar.d).accept(sparseArray.valueAt(size));
-            sparseArray.removeAt(size);
-        }
-        if (sparseArray.size() > 0) {
-            i4 = Math.min(jrVar.b, sparseArray.size() - 1);
-        }
-        jrVar.b = i4;
-        int i6 = this.p;
-        if (i6 != 0) {
-            return this.k[w(i6 - 1)] + this.l[w];
-        }
-        return 0L;
-    }
-
-    public final void o(int i) {
-        boolean z;
-        k11 k11Var;
-        naa naaVar = this.a;
-        long n = n(i);
-        int i2 = naaVar.b;
-        if (n <= naaVar.g) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        naaVar.g = n;
-        if (n != 0) {
-            k11 k11Var2 = naaVar.d;
-            if (n != k11Var2.a) {
-                while (true) {
-                    int i3 = (naaVar.g > k11Var2.b ? 1 : (naaVar.g == k11Var2.b ? 0 : -1));
-                    k11Var = (k11) k11Var2.d;
-                    if (i3 <= 0) {
-                        break;
-                    }
-                    k11Var2 = k11Var;
-                }
-                k11Var.getClass();
-                if (((gl) k11Var.c) != null) {
-                    t63 t63Var = naaVar.a;
-                    synchronized (t63Var) {
-                        ((qh3) t63Var.d).c.z(k11Var);
-                        k11 k11Var3 = k11Var;
-                        while (k11Var3 != null) {
-                            gl glVar = (gl) k11Var3.c;
-                            glVar.getClass();
-                            t63Var.z(glVar);
-                            k11Var3 = (k11) k11Var3.d;
-                            if (k11Var3 == null || ((gl) k11Var3.c) == null) {
-                                k11Var3 = null;
-                            }
-                        }
-                    }
-                    k11Var.c = null;
-                    k11Var.d = null;
-                }
-                k11 k11Var4 = new k11(k11Var2.b, i2);
-                k11Var2.d = k11Var4;
-                if (naaVar.g == k11Var2.b) {
-                    k11Var2 = k11Var4;
-                }
-                naaVar.f = k11Var2;
-                if (naaVar.e == k11Var) {
-                    naaVar.e = k11Var4;
                     return;
                 }
                 return;
-            }
-        }
-        naaVar.a(naaVar.d);
-        k11 k11Var5 = new k11(naaVar.g, i2);
-        naaVar.d = k11Var5;
-        naaVar.e = k11Var5;
-        naaVar.f = k11Var5;
-    }
-
-    public final int p(int i, int i2, long j, boolean z) {
-        int i3 = -1;
-        for (int i4 = 0; i4 < i2; i4++) {
-            int i5 = (this.n[i] > j ? 1 : (this.n[i] == j ? 0 : -1));
-            if (i5 > 0) {
-                break;
-            }
-            if (!z || (this.m[i] & 1) != 0) {
-                if (i5 == 0) {
-                    return i4;
+            default:
+                xbb xbbVar = (xbb) obj;
+                if (z && !z2 && (x = imageReceiver.x()) != null) {
+                    xbbVar.q(x);
+                    return;
                 }
-                i3 = i4;
-            }
-            i++;
-            if (i == this.i) {
-                i = 0;
-            }
+                return;
         }
-        return i3;
-    }
-
-    public cx4 q(cx4 cx4Var) {
-        if (this.I != 0 && cx4Var.y != Long.MAX_VALUE) {
-            bx4 a = cx4Var.a();
-            a.x = cx4Var.y + this.I;
-            return new cx4(a);
-        }
-        return cx4Var;
-    }
-
-    public final synchronized long r() {
-        long j;
-        if (this.p == 0) {
-            j = Long.MIN_VALUE;
-        } else {
-            j = this.n[this.r];
-        }
-        return j;
-    }
-
-    public final synchronized long s() {
-        return this.w;
-    }
-
-    public final synchronized long t() {
-        return Math.max(this.v, u(this.s));
-    }
-
-    public final long u(int i) {
-        long j = Long.MIN_VALUE;
-        if (i == 0) {
-            return Long.MIN_VALUE;
-        }
-        int w = w(i - 1);
-        for (int i2 = 0; i2 < i; i2++) {
-            j = Math.max(j, this.n[w]);
-            if ((this.m[w] & 1) != 0) {
-                return j;
-            }
-            w--;
-            if (w == -1) {
-                w = this.i - 1;
-            }
-        }
-        return j;
-    }
-
-    public final int v() {
-        return this.q + this.s;
-    }
-
-    public final int w(int i) {
-        int i2 = this.r + i;
-        int i3 = this.i;
-        if (i2 < i3) {
-            return i2;
-        }
-        return i2 - i3;
-    }
-
-    public final synchronized int x(long j, boolean z) {
-        boolean z2;
-        try {
-            try {
-                int w = w(this.s);
-                int i = this.s;
-                int i2 = this.p;
-                if (i != i2) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (!z2 || j < this.n[w]) {
-                    return 0;
-                }
-                if (j > this.w && z) {
-                    return i2 - i;
-                }
-                int p = p(w, i2 - i, j, true);
-                if (p == -1) {
-                    return 0;
-                }
-                return p;
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
-        }
-    }
-
-    public final synchronized cx4 y() {
-        cx4 cx4Var;
-        if (this.B) {
-            cx4Var = null;
-        } else {
-            cx4Var = this.E;
-        }
-        return cx4Var;
-    }
-
-    public final int z() {
-        return this.q + this.p;
     }
 
     @Override
-    public final void d(long j) {
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        View view = ((e3b) this.b).b;
+        if (view instanceof om1) {
+            ((om1) view).X();
+        } else {
+            view.invalidate();
+        }
+    }
+
+    @Override
+    public final void J(int i, Drawable drawable) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void a(String str) {
+        uqa uqaVar = (uqa) ((ewf) this.b).e;
+        uqa.b(uqaVar).q(uqaVar.c1, str, new hoa(uqaVar, (byte) 1));
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        ((bv5) this.b).c((m63) obj);
+    }
+
+    @Override
+    public final void b(Canvas canvas) {
+        xwa xwaVar = (xwa) this.b;
+        canvas.save();
+        canvas.translate(xwaVar.a.getX(), xwaVar.a.getY());
+        xwaVar.a.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void c(boolean z) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                bca bcaVar = (bca) obj;
+                if (bcaVar != null) {
+                    bcaVar.c();
+                    return;
+                }
+                return;
+            default:
+                wdb wdbVar = (wdb) obj;
+                if (z) {
+                    wdbVar.p(30, false);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void d(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 13:
+                w7f w7fVar = (w7f) obj;
+                if (i == 1) {
+                    w7fVar.a(Boolean.TRUE, null);
+                    return;
+                } else if (i != 3) {
+                    w7fVar.a(Boolean.FALSE, null);
+                    return;
+                } else {
+                    return;
+                }
+            case 14:
+                a15 a15Var = (a15) obj;
+                if (i == 1) {
+                    a15Var.a(Boolean.TRUE, null);
+                    return;
+                } else if (i != 3) {
+                    a15Var.a(Boolean.FALSE, null);
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                jg2 jg2Var = (jg2) obj;
+                if (i == 1) {
+                    jg2Var.a(Boolean.TRUE, null);
+                    return;
+                } else if (i != 3) {
+                    jg2Var.a(Boolean.FALSE, null);
+                    return;
+                } else {
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void e(float f, float f2, int i, View view) {
+        long j;
+        int i2;
+        int i3;
+        waa waaVar = (waa) this.b;
+        LinkedHashMap linkedHashMap = waaVar.f2;
+        vaa vaaVar = waaVar.S1;
+        HashSet hashSet = waaVar.Y1;
+        if (view instanceof tfe) {
+            linkedHashMap.clear();
+            waaVar.Z0(true);
+        } else if (view instanceof hba) {
+            hba hbaVar = (hba) view;
+            qzc user = hbaVar.getUser();
+            tub chat = hbaVar.getChat();
+            if (user != null) {
+                j = user.id;
+            } else {
+                j = -chat.id;
+            }
+            if (hashSet.contains(Long.valueOf(j))) {
+                hashSet.remove(Long.valueOf(j));
+            } else {
+                hashSet.add(Long.valueOf(j));
+                Long valueOf = Long.valueOf(j);
+                if (user == null) {
+                    user = chat;
+                }
+                linkedHashMap.put(valueOf, user);
+            }
+            if ((hashSet.size() == 11 && waaVar.l2 == 1) || (hashSet.size() == mp0.g() + 1 && waaVar.l2 == 2)) {
+                hashSet.remove(Long.valueOf(j));
+                waaVar.b1();
+                return;
+            }
+            vaaVar.b(true, hashSet, new paa(waaVar, (byte) 1), null);
+            waaVar.e1(true, false);
+            if (chat != null && !pe2.t0(chat) && hashSet.contains(Long.valueOf(j))) {
+                Context context = waaVar.q1.getContext();
+                wie wieVar = waaVar.K0;
+                vx9 vx9Var = new vx9(waaVar, j, (byte) 2);
+                paa paaVar = new paa(waaVar, (byte) 2);
+                AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, context);
+                boolean V = pe2.V(chat);
+                if (V) {
+                    i2 = 2131753352;
+                } else {
+                    i2 = 2131753350;
+                }
+                String M0 = ki6.M0(i2, null);
+                ze zeVar = alertDialog$Builder.a;
+                zeVar.V = M0;
+                if (V) {
+                    i3 = 2131753351;
+                } else {
+                    i3 = 2131753349;
+                }
+                zeVar.X = ki6.M0(i3, null);
+                alertDialog$Builder.j(ki6.M0(2131754479, "Add"), new n(atomicBoolean, paaVar, (byte) 19));
+                alertDialog$Builder.g(ki6.M0(2131752532, "Cancel"), new t6a((byte) 8));
+                alertDialog$Builder.i(new yg(atomicBoolean, vx9Var, (byte) 4));
+                alertDialog$Builder.o();
+            } else if (chat != null) {
+                waaVar.U0();
+            }
+        }
+        if (view instanceof yaa) {
+            long hashCode = ((yaa) view).getCountry().default_name.hashCode();
+            if (hashSet.contains(Long.valueOf(hashCode))) {
+                hashSet.remove(Long.valueOf(hashCode));
+            } else {
+                hashSet.add(Long.valueOf(hashCode));
+            }
+            if (hashSet.size() == mp0.i() + 1 && waaVar.l2 == 3) {
+                hashSet.remove(Long.valueOf(hashCode));
+                waaVar.b1();
+                return;
+            }
+            vaaVar.b(true, hashSet, new paa(waaVar, (byte) 3), waaVar.e2);
+            if (!TextUtils.isEmpty(waaVar.h2)) {
+                waaVar.h2 = null;
+                vaaVar.setText("");
+                waaVar.e1(false, false);
+                waaVar.e1(true, true);
+                return;
+            }
+            waaVar.e1(true, false);
+        }
+    }
+
+    @Override
+    public final void f(int i, int i2) {
+        zua zuaVar = (zua) this.b;
+        zuaVar.x = i;
+        zuaVar.y = i2;
+        wua wuaVar = zuaVar.P;
+        if (wuaVar != null) {
+            wuaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void g() {
+        uma umaVar = (uma) this.b;
+        float progress = 1.0f - (umaVar.d.getProgress() * 0.143f);
+        cg0 cg0Var = umaVar.a;
+        cg0Var.setScaleX(progress);
+        cg0Var.setScaleY(progress);
+        umaVar.invalidate();
+    }
+
+    @Override
+    public final Object h(Integer num, Object obj) {
+        return (CharSequence) ((tb) this.b).a((Integer) obj);
+    }
+
+    @Override
+    public final void i(pxa pxaVar, float f, float f2) {
+        ffb ffbVar;
+        efb efbVar = (efb) this.b;
+        if (!efbVar.v.y) {
+            pxaVar.q = new dfb(efbVar, (byte) 2);
+            float sqrt = (float) Math.sqrt(Math.pow(ffbVar.getHeight(), 2.0d) + Math.pow(ffbVar.getWidth(), 2.0d));
+            ArrayList arrayList = efbVar.i;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((pxa) obj).j(f, f2, sqrt, false);
+            }
+        }
+    }
+
+    @Override
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        e T;
+        byte b = this.a;
+        Object obj3 = this.b;
+        switch (b) {
+            case 12:
+                ((o5b) obj3).S((ArrayList) obj, (Integer) obj2, (Long) number, (ArrayList) serializable, (ArrayList) serializable2);
+                return;
+            case 16:
+                p7b p7bVar = (p7b) obj3;
+                d3f d3fVar = (d3f) obj;
+                View view = (View) obj2;
+                Integer num = (Integer) number;
+                Float f = (Float) serializable;
+                Float f2 = (Float) serializable2;
+                Object obj4 = d3fVar.H;
+                if (obj4 instanceof TL_stars.StarsTransaction) {
+                    s7b.t1(p7bVar.getContext(), false, 0L, p7bVar.c, (TL_stars.StarsTransaction) d3fVar.H, p7bVar.b);
+                    return;
+                } else if ((obj4 instanceof TL_wallet.walletTransaction) && (T = LaunchActivity.T()) != null) {
+                    T.presentFragment(new cof());
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                View view2 = (View) obj2;
+                Integer num2 = (Integer) number;
+                Float f3 = (Float) serializable;
+                Float f4 = (Float) serializable2;
+                ((fnb) obj3).i0((d3f) obj);
+                return;
+        }
+    }
+
+    @Override
+    public final void k(float f, Canvas canvas, RectF rectF, boolean z) {
+        Path path = (Path) this.b;
+        if (z) {
+            return;
+        }
+        path.rewind();
+        float pow = (float) Math.pow(f, 2.0d);
+        path.addCircle((rectF.right + nm.M(7.0f)) - (nm.M(14.0f) * pow), (rectF.bottom + nm.M(7.0f)) - (nm.M(14.0f) * pow), nm.M(11.0f), Path.Direction.CW);
+        canvas.clipPath(path, Region.Op.DIFFERENCE);
+    }
+
+    @Override
+    public final void l(long j) {
+        ((q2b) this.b).g();
+    }
+
+    @Override
+    public final void onFinishVideoRecording(String str, long j) {
+        xib xibVar = (xib) this.b;
+        xjb xjbVar = xibVar.a;
+        de9 de9Var = xjbVar.S0;
+        int i = xjbVar.c;
+        if (de9Var != null) {
+            de9Var.g(true);
+        }
+        if (xjbVar.q0()) {
+            xjbVar.s.d();
+        }
+        if (xjbVar.K1 != null && xjbVar.F0 != null) {
+            xjbVar.U1 = false;
+            xjbVar.V1 = false;
+            wd1 wd1Var = xjbVar.G0;
+            if (wd1Var != null) {
+                wd1Var.g(false);
+            }
+            if (j <= 800) {
+                xjbVar.f(false, true);
+                xjbVar.d0(false);
+                xjbVar.N0.b(false, true);
+                de9 de9Var2 = xjbVar.S0;
+                if (de9Var2 != null) {
+                    de9Var2.g(true);
+                }
+                try {
+                    xjbVar.K1.delete();
+                    xjbVar.K1 = null;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                }
+                if (str != null) {
+                    try {
+                        new File(str).delete();
+                        return;
+                    } catch (Exception e2) {
+                        tg4.g(e2, true);
+                        return;
+                    }
+                }
+                return;
+            }
+            xjbVar.i0(false, true);
+            kgb o = kgb.o(xjbVar.K1, str, j);
+            o.J0 = xjbVar.z0;
+            o.K0 = xjbVar.A0;
+            o.A();
+            xjbVar.f(false, true);
+            xjbVar.d0(false);
+            xjbVar.N0.b(false, true);
+            de9 de9Var3 = xjbVar.S0;
+            if (de9Var3 != null) {
+                de9Var3.g(true);
+            }
+            if (xjbVar.E0.i()) {
+                xjbVar.K1 = null;
+                o.P = 1.0f;
+                if (xjbVar.E0.l(o)) {
+                    kgb a = kgb.a(xjbVar.E0.getLayout(), xjbVar.E0.getContent());
+                    xjbVar.O1 = a;
+                    fb1.a(i, a);
+                    xjbVar.P1 = false;
+                    int videoWidth = xjbVar.F0.getVideoWidth();
+                    int videoHeight = xjbVar.F0.getVideoHeight();
+                    if (videoWidth > 0 && videoHeight > 0) {
+                        kgb kgbVar = xjbVar.O1;
+                        kgbVar.k0 = videoWidth;
+                        kgbVar.l0 = videoHeight;
+                        kgbVar.z();
+                    }
+                }
+                xjbVar.m0(true);
+                return;
+            }
+            xjbVar.O1 = o;
+            fb1.a(i, o);
+            xjbVar.P1 = false;
+            int videoWidth2 = xjbVar.F0.getVideoWidth();
+            int videoHeight2 = xjbVar.F0.getVideoHeight();
+            if (videoWidth2 > 0 && videoHeight2 > 0) {
+                kgb kgbVar2 = xjbVar.O1;
+                kgbVar2.k0 = videoWidth2;
+                kgbVar2.l0 = videoHeight2;
+                kgbVar2.z();
+            }
+            xjbVar.K(new vib(xibVar, (byte) 3), 0L);
+        }
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 18:
+                a81 a81Var = (a81) obj2;
+                hmb hmbVar = (hmb) obj;
+                ArrayList arrayList = new ArrayList();
+                for (int i = 0; i < hmbVar.a.size(); i++) {
+                    gmb gmbVar = (gmb) hmbVar.a.get(i);
+                    ?? obj3 = new Object();
+                    obj3.a = gmbVar.a;
+                    obj3.b = gmbVar.d;
+                    obj3.c = gmbVar.e;
+                    obj3.d = gmbVar.b;
+                    obj3.e = gmbVar.c;
+                    arrayList.add(obj3);
+                }
+                a81Var.a(arrayList);
+                return;
+            default:
+                mbb mbbVar = (mbb) obj2;
+                List list = (List) obj;
+                if (list.size() <= 0) {
+                    tg4.b("objimg: no objects");
+                    return;
+                }
+                int i2 = ((ys5) list.get(0)).c;
+                String[] strArr = pth.a;
+                String str = null;
+                if (strArr == null) {
+                    strArr = new String[]{"👥", "🔥", "📚", "🏔", "🧊", "🍱", null, "🚰", "🧸", "🗿", "🍔", "🚜", "🛷", "🐠", "🎪", null, "🪑", "🧔", "🌉", "🩰", "🐦", "🚣", "🏞", null, "🏭", "🎓", "🍶", "🌿", "🌸", "🛋", "😎", "🏗", "🎡", "🐠", "🤿", "🐶", "⛵", "🎨", "🏆", "🧗", "🏸", "🦁", "🚲", "🏟", null, "⛵", "🙂", "🏄", "🍟", "🌇", "🌭", "🩳", "🚌", "🐂", "🌌", "🐹", "🪨", "👥", "👗", "👣", null, "🐻", "🍽", "🗼", "🧱", "🗑", "👤", "🏄", "👙", "🎢", "🏕", "🎠", "🚽", "😆", "🎈", "🎤", "👗", "🚧", "📦", "🐠", "🧺", "🌼", "🛒", "🥊", "💍", "💎", "🎰", "🚗", "🪜", "💻", "🍳", "📽️", "🪑", "🖼", "🍷", "🚢", "🛳", "👥", "🧗", "🕳", "👔", "🛠", "🌊", "🤡", "🎉", "🚴", "☄️", "🎓", "🏟", "🎄", "⛪", "🕰", "👨", "🐄", "🌴", "🖥", "🥌", "🍲", "🐱", "🧃", "🍚", null, "👥", "🏙", null, "🧸", "🍪", "🟩", "🕎", "🧶", "🛹", "✂️", "💅", "🥤", "🍴", "📜", null, "👘", "🧸", "📱", "🚦", "❄️", "🇵🇷", "⛓", "💃", "🏜", "🎅", "🦃", "🤵", "👄", "🏜", "🦕", "👳\u200d♂️", "🔥", "🛏", "🥽", "🐉", "🛋", "🛷", "🧢", "📋", "🎩", "🍨", "🐎", "🧶", "👕", "🧣", "🏖", "⚽", "🖤", "🎧", "🏛", "🚘", "🛹", "🦢", "🍖", "🥅", "🧁", "🐕", "🚤", "🌳", "☕", "⚽", "🧸", "🍲", "🧍", "📖", "🍉", "🍜", "✨", "💼", "🌳", "🐕", "🌲", "🚩", "⛵", "🦶", "🧥", null, "🛏", null, "🛁", "🗻", "🤸\u200d♀️", "👂", "🌸", "🐚", "👵", "🏛", "👁️", "🛏", "⚖️", "🎒", "🐎", "✨", "🛸", "💇", "🧸", "👥", "🪟", "🌟", "🐱", "🐄", "🐞", "❄️", "💍", "🚪", "💎", "🧶", "🏺", "🧥", "❤️", "💪", "🏍", "💰", "🕌", "🍽", "💃", "🛶", "🏖", "🧾", "🏞", "🚨", "🐴", "🧥", "📯", "⌚", "🧱", "🤿", "👖", "🏊", "🎸", "🎭", "🤘", "🌕", "🧥", "💍", "📱", "🪖", "🍽", "🎉", "🌌", "📰", "🗞", null, "🎹", "🪴", "🛂", "🐧", "🐕", "🏰", "🏵", "🏇", "📝", "🎶", "⛵", "🍕", "🐾", "🧵", "🐦", "🛹", "🏄", "🏉", "💄", "🏞", "🏁", "🚣", "🛣", "🏃", "🛋", "🏠", "⭐", "🏅", "👟", "🚤", "🪐", "😴", "🤲", "🏊", "🏫", "🍣", "🛋", "🦸", "😎", "⛷", "🚢", "🎵", "📚", "🏙", "🌋", "📺", "🐎", "💉", "🚆", "🚪", "🥤", "🚗", "👜", "💡", "🎫", "🍷", "🍗", "🎡", "🏄", "💻", null, null, "🏡", "🎣", "❤️", "🌱", "☕", "🍞", "🏖", null, "🏛", "🚁", "⛰", "🦆", "🌱", "🐢", "🐊", "🎶", "👟", "🧶", "💍", "🎤", "🎡", "🏂", "🚤", "🧱", "🚀", "🏠", "🏖", "🌈", "🌿", "👨", "🌷", "👗", "🏞", "🐶", "🦸", "🌸", "🍽", "🔊", "⛪", "🏢", "✈️", "🐾", "🐂", "🪑", "🛕", "🦋", "👠", "🏃", "🪡", "🍳", "🏰", "🌌", "🐛", "🏎", null, "✈️", "🚣", "🧵", "🤵", "🎢", "🍲", "🥦", "🚲", "👖", "🪴", "🗄", "🎂", "💺", "✈️", null, "🌫", "🎆", "🚜", "🦭", "📚", "💇", "⚡", "🚐", "🐱", "🚗", "👖", "🌾", "🤿", "☔", "🛣", "⛵", "🐶", "🔳", "🍽", "👰", "💧", null, "🍴", "🚙", "👶", "👓", "🚗", "✈️", "✋", "🐎", "🏞", "🍽", "⚾", "🍷", "👰", "🌿", "🥧", "🎒", "🃏", "🦹", "🪖", "🛶", "🤳", "🛺", "🏚", "🏹", "🚀", null, "⛈", "⛑"};
+                    pth.a = strArr;
+                }
+                if (i2 >= 0 && i2 < strArr.length) {
+                    str = strArr[i2];
+                }
+                mbbVar.g0 = str;
+                StringBuilder sb = new StringBuilder("objimg: detected #");
+                sb.append(((ys5) list.get(0)).c);
+                sb.append(" ");
+                sb.append(mbbVar.g0);
+                sb.append(" ");
+                g59.r(((ys5) list.get(0)).a, sb);
+                nz3.g(mbbVar.g0);
+                return;
+        }
+    }
+
+    @Override
+    public final void p(ImageReceiver imageReceiver) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final g0g q1(View view, g0g g0gVar) {
+        int a;
+        qkb qkbVar = (qkb) this.b;
+        int i = 0;
+        dx5 J0 = nm.J0(g0gVar, false);
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) qkbVar.w.getLayoutParams();
+        if (!qkbVar.c) {
+            i = g0gVar.d();
+        }
+        marginLayoutParams.topMargin = i;
+        if (qkbVar.c) {
+            a = g0gVar.a.f(2).d;
+        } else {
+            a = g0gVar.a();
+        }
+        marginLayoutParams.bottomMargin = a;
+        marginLayoutParams.leftMargin = J0.a;
+        marginLayoutParams.rightMargin = J0.c;
+        ekb ekbVar = qkbVar.s;
+        if (ekbVar != null) {
+            ekbVar.requestLayout();
+        }
+        fkb fkbVar = qkbVar.w;
+        if (fkbVar != null) {
+            fkbVar.requestLayout();
+        }
+        return g0g.b;
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 6:
+                ((ysa) obj).getMessagesController().Q3(1);
+                return;
+            case 21:
+                ucb ucbVar = (ucb) obj;
+                ucbVar.e.presentFragment(new StickersActivity(ucbVar.d ? 1 : 0, null));
+                zeVar.dismiss();
+                return;
+            default:
+                nm.x1((vcb) obj);
+                zeVar.dismiss();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean z(View view) {
+        return false;
+    }
+
+    private final void o(ImageReceiver imageReceiver) {
+    }
+
+    private final void q(ImageReceiver imageReceiver) {
+    }
+
+    private final void m(int i, Drawable drawable) {
+    }
+
+    private final void n(int i, Drawable drawable) {
+    }
+
+    @Override
+    public final void a0(float f, int i) {
+    }
+
+    @Override
+    public final void r(View view, float f, float f2) {
     }
 }

@@ -1,74 +1,139 @@
 package defpackage;
 
+import android.app.DownloadManager;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public abstract class ir0 extends View {
-    public final gra a;
-    public final jr0 b;
-    public final f2e c;
-    public int d;
-    public float e;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+public final class ir0 {
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public final Context a;
+    public final int b;
+    public final long c;
+    public final DownloadManager d;
+    public final ArrayList e = new ArrayList();
+    public hr0 f;
 
-    public ir0(int i, krd krdVar, Context context) {
-        super(context);
-        gra graVar = new gra(krdVar);
-        this.a = graVar;
-        this.b = new jr0(context, i, krdVar, graVar);
-        f2e f2eVar = new f2e(i, this, krdVar, graVar, true);
-        this.c = f2eVar;
-        f2eVar.f = new eod("", 14.0f, an.o());
-    }
-
-    public final void a(float f, int i) {
-        this.d = i;
-        this.e = f;
-    }
-
-    public int getSideMenuWidth() {
-        return 0;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int sideMenuWidth = getSideMenuWidth();
-        int measuredWidth = getMeasuredWidth();
-        jr0 jr0Var = this.b;
-        int i = ((measuredWidth - jr0Var.i) + sideMenuWidth) / 2;
-        int M = an.M(34.0f);
-        float f = sideMenuWidth;
-        this.a.c(getMeasuredWidth(), this.d, f / 2.0f, this.e);
-        this.c.c(canvas, getWidth(), f, 0.0f, 1.0f, 1.0f, false);
-        jr0Var.setBounds(i, M, jr0Var.i + i, jr0Var.j + M);
-        jr0Var.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(40.0f) + this.b.j, 1073741824));
-    }
-
-    public void setDialogId(long j) {
-        jr0 jr0Var = this.b;
-        eod eodVar = jr0Var.e;
-        TLRPC.User b2 = kq7.w1(jr0Var.b).b2(Long.valueOf(j));
-        eod eodVar2 = jr0Var.f;
-        eodVar2.l(1);
-        eodVar2.o(9999.0f);
-        eodVar2.p(qo6.a0(null, null, 2131753025, zfe.r(b2)));
-        float b = (eodVar2.b() / 2.0f) * 1.2f;
-        eodVar2.l(4);
-        float f = (int) (an.q.x * 0.95f);
-        eodVar2.o(Math.min(f, b));
-        if (eodVar2.b.getLineCount() > 2) {
-            eodVar2.o(Math.min(f, b * 1.2f));
+    public ir0(Context context, int i, long j) {
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        this.d = (DownloadManager) context.getSystemService("download");
+        Set<String> stringSet = context.getSharedPreferences("botdownloads_" + i, 0).getStringSet(String.valueOf(j), null);
+        if (stringSet != null) {
+            for (String str : stringSet) {
+                try {
+                    hr0 hr0Var = new hr0(this, new JSONObject(str));
+                    File file = hr0Var.d;
+                    if (file != null && file.exists()) {
+                        this.e.add(hr0Var);
+                    }
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                }
+            }
         }
-        float min = Math.min(Math.max(Math.max(0.0f, eodVar2.b()), eodVar.b()) + an.M(32.0f), f);
-        float h = eodVar.h();
-        float h2 = eodVar2.h();
-        jr0Var.i = (int) min;
-        jr0Var.j = (int) (h2 + h + an.M(17.0f) + 0.0f + an.M(70.0f) + an.M(14.0f) + an.M(4.0f) + an.M(2.0f) + an.M(20.0f) + an.M(5.0f));
+    }
+
+    public static void a() {
+        Context context = a.b;
+        if (context == null) {
+            return;
+        }
+        for (int i = 0; i < 4; i++) {
+            context.getSharedPreferences("botdownloads_" + i, 0).edit().clear().apply();
+        }
+        g.clear();
+    }
+
+    public static ir0 c(Context context, int i, long j) {
+        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
+        HashMap hashMap = g;
+        ir0 ir0Var = (ir0) hashMap.get(pair);
+        if (ir0Var == null) {
+            ir0 ir0Var2 = new ir0(context, i, j);
+            hashMap.put(pair, ir0Var2);
+            return ir0Var2;
+        }
+        return ir0Var;
+    }
+
+    public final void b(String str, String str2) {
+        hr0 d = d(str);
+        if (d != null) {
+            this.f = d;
+            d.k = true;
+            e();
+            return;
+        }
+        hr0 hr0Var = new hr0(this, str, str2);
+        this.f = hr0Var;
+        hr0Var.l = false;
+        this.e.add(hr0Var);
+        f();
+        e();
+    }
+
+    public final hr0 d(String str) {
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            hr0 hr0Var = (hr0) obj;
+            if (TextUtils.equals(hr0Var.b, str) && hr0Var.h) {
+                return hr0Var;
+            }
+        }
+        return null;
+    }
+
+    public final void e() {
+        yv7.f(this.b).k(yv7.Q3, new Object[0]);
+    }
+
+    public final void f() {
+        String absolutePath;
+        int i = 0;
+        SharedPreferences.Editor edit = this.a.getSharedPreferences("botdownloads_" + this.b, 0).edit();
+        edit.clear();
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            hr0 hr0Var = (hr0) obj;
+            hr0Var.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", hr0Var.b);
+                jSONObject.put("file_name", hr0Var.c);
+                jSONObject.put("size", hr0Var.g);
+                File file = hr0Var.d;
+                if (file == null) {
+                    absolutePath = null;
+                } else {
+                    absolutePath = file.getAbsolutePath();
+                }
+                jSONObject.put("path", absolutePath);
+                jSONObject.put("done", hr0Var.h);
+                jSONObject.put("mime", hr0Var.e);
+            } catch (Exception e) {
+                tg4.g(e, true);
+            }
+            hashSet.add(jSONObject.toString());
+        }
+        edit.putStringSet(String.valueOf(this.c), hashSet);
+        edit.apply();
     }
 }

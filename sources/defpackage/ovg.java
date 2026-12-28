@@ -1,17 +1,25 @@
 package defpackage;
-public final class ovg implements t68 {
-    public static final ovg a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
+import android.content.Context;
+public final class ovg extends z33 {
+    public final ym7 b;
+
+    public ovg(ym7 ym7Var) {
+        super((byte) 4);
+        this.b = ym7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final Object a(Object obj) {
+        vdg h51Var;
+        bt5 bt5Var = (bt5) obj;
+        Context b = this.b.b();
+        v75.b.getClass();
+        if (o85.a(b) >= 204700000) {
+            h51Var = new wlf(b, bt5Var);
+        } else {
+            h51Var = new h51(b, bt5Var);
         }
-        throw new ClassCastException();
+        return new leh(bt5Var, h51Var, n7i.c());
     }
 }

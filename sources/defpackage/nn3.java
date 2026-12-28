@@ -1,28 +1,23 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class nn3 implements ValueAnimator.AnimatorUpdateListener {
+public final class nn3 implements Runnable {
     public final byte a;
-    public final zp3 b;
-    public final float c;
+    public final rn3 b;
 
-    public nn3(zp3 zp3Var, float f, byte b) {
+    public nn3(rn3 rn3Var, byte b) {
         this.a = b;
-        this.b = zp3Var;
-        this.c = f;
+        this.b = rn3Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        float f = this.c;
-        zp3 zp3Var = this.b;
+        rn3 rn3Var = this.b;
         switch (b) {
             case 0:
-                zp3Var.n4(f, valueAnimator);
+                rn3Var.X(false);
                 return;
             default:
-                zp3Var.b4(f, valueAnimator);
+                rn3Var.O(true);
                 return;
         }
     }

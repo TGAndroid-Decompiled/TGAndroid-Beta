@@ -1,82 +1,154 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Set;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.CheckBoxBase;
-public final class h3a implements View.OnClickListener {
-    public final byte a;
-    public final p3a b;
+import android.content.Context;
+import android.view.ViewConfiguration;
+import android.view.animation.AnimationUtils;
+import android.view.animation.DecelerateInterpolator;
+public final class h3a {
+    public static final float v = 0.6f;
+    public static final float[] w = new float[101];
+    public static final float x;
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public long l;
+    public int m;
+    public float n;
+    public float o;
+    public float p;
+    public final DecelerateInterpolator r;
+    public float t;
+    public final float u;
+    public boolean q = true;
+    public final boolean s = true;
 
-    public h3a(p3a p3aVar, byte b) {
-        this.a = b;
-        this.b = p3aVar;
+    static {
+        float f;
+        float f2;
+        float f3 = 0.0f;
+        for (int i = 0; i <= 100; i++) {
+            float f4 = i / 100.0f;
+            float f5 = 1.0f;
+            while (true) {
+                float x2 = mq1.x(f5, f3, 2.0f, f3);
+                float f6 = 1.0f - x2;
+                f = 3.0f * x2 * f6;
+                f2 = x2 * x2 * x2;
+                float A = emb.A(x2, v, f6 * 0.4f, f) + f2;
+                if (Math.abs(A - f4) < 1.0E-5d) {
+                    break;
+                } else if (A > f4) {
+                    f5 = x2;
+                } else {
+                    f3 = x2;
+                }
+            }
+            w[i] = f + f2;
+        }
+        w[100] = 1.0f;
+        x = 1.0f;
+        x = 1.0f / e(1.0f);
     }
 
-    @Override
-    public final void onClick(View view) {
-        Set set;
-        byte b = this.a;
-        p3a p3aVar = this.b;
-        switch (b) {
-            case 0:
-                jn0 jn0Var = p3aVar.y;
-                if (jn0Var != null && jn0Var.e) {
-                    boolean z = !jn0Var.f;
-                    jn0Var.f = z;
-                    ((CheckBoxBase) p3aVar.e.b).f(-1, z, true);
-                    m3a m3aVar = p3aVar.H;
-                    if (m3aVar != null) {
-                        jn0 jn0Var2 = p3aVar.y;
-                        boolean z2 = jn0Var2.f;
-                        uz9 uz9Var = ((ez9) m3aVar).a;
-                        jn0Var2.f = z2;
-                        iy9 iy9Var = uz9Var.U3;
-                        if (iy9Var != null) {
-                            iy9Var.d();
-                            uz9Var.U3.h();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                m3a m3aVar2 = p3aVar.H;
-                if (m3aVar2 != null) {
-                    jn0 jn0Var3 = p3aVar.y;
-                    uz9 uz9Var2 = ((ez9) m3aVar2).a;
-                    if (jn0Var3 != null && (jn0Var3.b instanceof TL_iv.pageBlockPreformatted) && (set = uo2.a.r) != null) {
-                        ArrayList arrayList = new ArrayList(set);
-                        Collections.sort(arrayList);
-                        TL_iv.pageBlockPreformatted pageblockpreformatted = (TL_iv.pageBlockPreformatted) jn0Var3.b;
-                        y66 z0 = uz9Var2.s3.z0(view);
-                        z0.Z(ord.Z(an.M(3.0f), ord.u0(ord.X5, uz9Var2.r3)));
-                        z0.r0 = true;
-                        z0.p0 = an.M(350.0f);
-                        z0.h(new py9(uz9Var2, jn0Var3, (byte) 22), qo6.M0(2131753952, null), TextUtils.isEmpty(pageblockpreformatted.language));
-                        if (!TextUtils.isEmpty(pageblockpreformatted.language)) {
-                            z0.h(null, sh7.b(pageblockpreformatted.language), true);
-                        }
-                        z0.k();
-                        int size = arrayList.size();
-                        int i = 0;
-                        while (i < size) {
-                            Object obj = arrayList.get(i);
-                            i++;
-                            String str = (String) obj;
-                            z0.h(new zc9(uz9Var2, jn0Var3, str, (byte) 10), sh7.b(str), TextUtils.equals(str, pageblockpreformatted.language));
-                        }
-                        z0.c0();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public h3a(Context context, DecelerateInterpolator decelerateInterpolator) {
+        this.r = decelerateInterpolator;
+        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
+    }
+
+    public static float e(float f) {
+        float z;
+        float f2 = f * 8.0f;
+        if (f2 < 1.0f) {
+            z = f2 - (1.0f - ((float) Math.exp(-f2)));
+        } else {
+            z = rh4.z(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f);
         }
+        return z * x;
+    }
+
+    public final void a() {
+        this.j = this.d;
+        this.k = this.e;
+        this.q = true;
+    }
+
+    public final boolean b() {
+        float interpolation;
+        if (this.q) {
+            return false;
+        }
+        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
+        int i = this.m;
+        if (currentAnimationTimeMillis < i) {
+            boolean z = this.a;
+            if (z) {
+                if (z) {
+                    float f = currentAnimationTimeMillis / i;
+                    int i2 = (int) (f * 100.0f);
+                    float f2 = i2 / 100.0f;
+                    int i3 = i2 + 1;
+                    float[] fArr = w;
+                    float f3 = fArr[i2];
+                    float z2 = rh4.z(fArr[i3], f3, (f - f2) / ((i3 / 100.0f) - f2), f3);
+                    int i4 = this.b;
+                    int round = Math.round((this.d - i4) * z2) + i4;
+                    this.j = round;
+                    int min = Math.min(round, this.g);
+                    this.j = min;
+                    this.j = Math.max(min, this.f);
+                    int i5 = this.c;
+                    int round2 = Math.round(z2 * (this.e - i5)) + i5;
+                    this.k = round2;
+                    int min2 = Math.min(round2, this.i);
+                    this.k = min2;
+                    int max = Math.max(min2, this.h);
+                    this.k = max;
+                    if (this.j == this.d && max == this.e) {
+                        this.q = true;
+                    }
+                }
+                return true;
+            }
+            float f4 = currentAnimationTimeMillis * this.n;
+            DecelerateInterpolator decelerateInterpolator = this.r;
+            if (decelerateInterpolator == null) {
+                interpolation = e(f4);
+            } else {
+                interpolation = decelerateInterpolator.getInterpolation(f4);
+            }
+            this.j = Math.round(this.o * interpolation) + this.b;
+            this.k = Math.round(interpolation * this.p) + this.c;
+            return true;
+        }
+        this.j = this.d;
+        this.k = this.e;
+        this.q = true;
+        return true;
+    }
+
+    public final void c(int r10, int r11, int r12, int r13, int r14, int r15, int r16, int r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h3a.c(int, int, int, int, int, int, int, int):void");
+    }
+
+    public final void d(int i, int i2) {
+        this.a = false;
+        this.q = false;
+        this.m = i2;
+        this.l = AnimationUtils.currentAnimationTimeMillis();
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.e = i;
+        this.o = 0.0f;
+        this.p = i;
+        this.n = 1.0f / this.m;
     }
 }

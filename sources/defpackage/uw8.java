@@ -1,47 +1,44 @@
 package defpackage;
-
-import android.util.SparseBooleanArray;
 public final class uw8 {
-    public static final at4 b;
-    public static final at4 c;
-    public final h61 a;
+    public static final tw8 Companion = new Object();
+    public final int a;
+    public final String b;
 
-    static {
-        int[] iArr;
-        int[] iArr2;
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            i4h.q(!false);
-            sparseBooleanArray.append(i, true);
+    public uw8(int i, int i2, String str) {
+        if (3 == (i & 3)) {
+            this.a = i2;
+            this.b = str;
+            return;
         }
-        i4h.q(!false);
-        b = new at4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            i4h.q(!false);
-            sparseBooleanArray2.append(i2, true);
+        xuh.a(i, 3, sw8.a.d());
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        i4h.q(!false);
-        c = new at4(sparseBooleanArray2);
-    }
-
-    public uw8(vw8 vw8Var) {
-        h61 h61Var = new h61();
-        this.a = h61Var;
-        h61Var.c(vw8Var.a);
-    }
-
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.b(i);
+        if (!(obj instanceof uw8)) {
+            return false;
         }
+        uw8 uw8Var = (uw8) obj;
+        if (this.a == uw8Var.a && uy5.a(this.b, uw8Var.b)) {
+            return true;
+        }
+        return false;
     }
 
-    public final vw8 b() {
-        return new vw8(this.a.f());
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a * 31);
     }
 
-    public uw8() {
-        this.a = new h61();
+    public final String toString() {
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public uw8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
     }
 }

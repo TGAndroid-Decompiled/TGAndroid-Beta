@@ -1,20 +1,17 @@
 package defpackage;
+public final class t5h implements mz7 {
+    public static final t5h a = new Object();
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-public abstract class t5h {
-    public static StaticLayout a;
+    static {
+        fhg.l(emb.q(rag.class, new k9g(1)));
+    }
 
-    public static gw9 a(int i, int i2, int i3, int i4) {
-        Rect rect = new Rect(i, i2, i3, i4);
-        StaticLayout staticLayout = a;
-        if (staticLayout == null) {
-            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            a = staticLayout2;
-            staticLayout = staticLayout2;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return new gw9(staticLayout, rect);
+        throw new ClassCastException();
     }
 }

@@ -1,43 +1,113 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.o;
-public final class lx extends View {
-    public final mx a;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class lx extends FrameLayout {
+    public final LinearLayout a;
+    public boolean b;
+    public final cg0 c;
+    public final TextView d;
+    public final TextView e;
+    public final TextView f;
+    public final v61 h;
+    public ValueAnimator n;
+    public boolean r;
 
-    public lx(mx mxVar, Activity activity) {
-        super(activity);
-        this.a = mxVar;
+    public lx(Context context) {
+        super(context);
+        this.r = true;
+        setVisibility(8);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setPadding(nm.M(32.0f), nm.M(24.0f), nm.M(32.0f), nm.M(24.0f));
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(3);
+        addView(linearLayout, nqh.e(-2, -2, 17));
+        cg0 cg0Var = new cg0(context);
+        this.c = cg0Var;
+        linearLayout.addView(cg0Var, nqh.o(100, 100));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 19.0f);
+        textView.setTypeface(nm.o());
+        textView.setTextColor(-1);
+        TextView l = g59.l(linearLayout, textView, nqh.t(-2, -2, 3, 0, 4, 0, 2), context);
+        this.e = l;
+        l.setTextSize(1, 15.0f);
+        l.setTextColor(-1);
+        l.setSingleLine(false);
+        l.setMaxLines(3);
+        TextView l2 = g59.l(linearLayout, l, nqh.t(-2, -2, 3, 0, 0, 0, 1), context);
+        this.f = l2;
+        l2.setTextSize(1, 12.0f);
+        l2.setTextColor(-1);
+        l2.setAlpha(0.4f);
+        linearLayout.addView(l2, nqh.r(-2, -2, 3));
+        v61 v61Var = new v61(null, context, true);
+        this.h = v61Var;
+        v61Var.setMinWidth(nm.M(140.0f));
+        v61Var.i(ki6.M0(2131745904, null), false, true);
+        linearLayout.addView(v61Var, nqh.t(-2, 40, 3, 0, 12, 0, 0));
+    }
+
+    public final void a(String str, String str2) {
+        this.d.setText(ki6.M0(2131742268, null));
+        g59.q(null, null, 2131742270, new Object[]{str}, this.e);
+        this.f.setText(str2);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        int i;
+        int i2;
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (z2) {
+            float f = 1.0f;
+            float f2 = 0.0f;
+            if (!z) {
+                f2 = 1.0f;
+                f = 0.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.n = ofFloat;
+            ofFloat.addUpdateListener(new f0(this, (byte) 9));
+            this.n.start();
+            return;
+        }
+        int i3 = -1;
+        if (!z) {
+            i = -16777216;
+        } else {
+            i = -1;
+        }
+        this.d.setTextColor(i);
+        if (!z) {
+            i2 = -16777216;
+        } else {
+            i2 = -1;
+        }
+        this.e.setTextColor(i2);
+        if (!z) {
+            i3 = -16777216;
+        }
+        this.f.setTextColor(i3);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        mx mxVar = this.a;
-        if (mxVar.e == null) {
-            return;
+    public void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 0 && !this.b) {
+            this.b = true;
+            sy6.e0(b6f.w0).g2(this.c, "tg_placeholders_android", "🧐", "100_100");
         }
-        int b = mxVar.c.b();
-        int M2 = an.M(4.0f) + de9.x(6.0f, b - 1, an.M(7.0f) * b);
-        float f = mxVar.x + mxVar.w;
-        if (M2 < getMeasuredWidth()) {
-            M = (getMeasuredWidth() - M2) / 2.0f;
-        } else {
-            int M3 = an.M(13.0f);
-            int measuredWidth = ((getMeasuredWidth() - an.M(8.0f)) / 2) / M3;
-            M = an.M(4.0f) - (Utilities.i(f - measuredWidth, Math.max(0, (b - (measuredWidth << 1)) - 1), 0.0f) * M3);
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        for (int i = 0; i < mxVar.e.items.size(); i++) {
-            float max = Math.max(0.0f, 1.0f - Math.abs(i - f));
-            float M4 = (an.M(1.0f) * max) + an.M(2.0f);
-            o.G1.setAlpha((int) ((max * 95.0f) + 160.0f));
-            canvas.drawCircle(an.M(4.0f) + M + (an.M(13.0f) * i), getMeasuredHeight() / 2.0f, M4, o.G1);
-        }
-        canvas.restore();
     }
 }

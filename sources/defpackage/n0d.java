@@ -1,45 +1,49 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class n0d extends TLMethod {
-    public String about;
-    private int flags;
-    public boolean hidden;
-    public TLRPC.InputPeer peer;
-    public String title;
+public abstract class n0d extends TLObject {
+    public boolean by_me;
+    public int expires;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "communities.create";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1506256404);
-        int flag = TLObject.setFlag(this.flags, 2, this.hidden);
-        this.flags = flag;
-        if (this.about != null) {
-            z = true;
-        } else {
-            z = false;
+    public static n0d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_userStatusHidden;
+        switch (i) {
+            case -813865807:
+                tL_userStatusHidden = new TLRPC.TL_userStatusHidden();
+                break;
+            case -496024847:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case -306628279:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 9203775:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 129960444:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 164646985:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 1410997530:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 1703516023:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 2011940674:
+                tL_userStatusHidden = new TLObject();
+                break;
+            case 2065268168:
+                tL_userStatusHidden = new TLObject();
+                break;
+            default:
+                tL_userStatusHidden = null;
+                break;
         }
-        int flag2 = TLObject.setFlag(flag, 1, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.title);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.about);
-        }
-        this.peer.serializeToStream(outputSerializedData);
+        return (n0d) TLObject.TLdeserialize("UserStatus", tL_userStatusHidden, inputSerializedData, i, z);
     }
 }

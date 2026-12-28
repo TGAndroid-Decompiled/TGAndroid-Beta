@@ -1,29 +1,42 @@
 package defpackage;
+public abstract class ul1 implements cs8 {
+    public static ul1 a(String str) {
+        int length = str.length();
+        if (length != 0) {
+            if (length != 1) {
+                if (length != 2) {
+                    return new pl1(str);
+                }
+                return new sl1(str.charAt(0), str.charAt(1));
+            }
+            return new rl1(str.charAt(0), (byte) 0);
+        }
+        return ol1.f;
+    }
 
-import org.telegram.tgnet.TLRPC;
-public final class ul1 implements Runnable {
-    public final byte a;
-    public final TLRPC.TL_error b;
-
-    public ul1(TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = tL_error;
+    public static String d(char c) {
+        char[] cArr = new char[6];
+        cArr[0] = '\\';
+        cArr[1] = 'u';
+        cArr[2] = 0;
+        cArr[3] = 0;
+        cArr[4] = 0;
+        cArr[5] = 0;
+        for (int i = 0; i < 4; i++) {
+            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
+            c = (char) (c >> 4);
+        }
+        return String.copyValueOf(cArr);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.b;
-        switch (b) {
-            case 0:
-                x51.e0(tL_error);
-                return;
-            default:
-                if (tL_error != null) {
-                    x51.e0(tL_error);
-                    return;
-                }
-                return;
-        }
+    public final boolean apply(Object obj) {
+        return b(((Character) obj).charValue());
+    }
+
+    public abstract boolean b(char c);
+
+    public ul1 c() {
+        return new pl1(this);
     }
 }

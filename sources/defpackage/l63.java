@@ -1,8 +1,14 @@
 package defpackage;
-public final class l63 extends t53 {
-    public final String d;
+public interface l63 {
+    dv5 C(long j);
 
-    public l63(java.lang.String r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l63.<init>(java.lang.String):void");
-    }
+    long W(long j);
+
+    void clear();
+
+    long f(long j);
+
+    boolean j(m63 m63Var, long j);
+
+    void n0(long j);
 }

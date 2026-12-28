@@ -1,4 +1,4 @@
 package defpackage;
-public interface z16 {
-    void a(String str, ew6 ew6Var);
+public final class z16 extends d73 {
+    public String g;
 }

@@ -1,47 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Callable;
-public final class pw4 implements Callable {
-    public final byte a;
-    public final String b;
-    public final Context c;
-    public final int d;
-    public final Object e;
+import android.os.Build;
+import java.util.UUID;
+public final class pw4 {
+    public static final boolean c;
+    public final UUID a;
+    public final byte[] b;
 
-    public pw4(String str, Context context, Object obj, int i, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = context;
-        this.e = obj;
-        this.d = i;
+    static {
+        boolean z;
+        if ("Amazon".equals(Build.MANUFACTURER)) {
+            String str = Build.MODEL;
+            if ("AFTM".equals(str) || "AFTB".equals(str)) {
+                z = true;
+                c = z;
+            }
+        }
+        z = false;
+        c = z;
     }
 
-    @Override
-    public final Object call() {
-        byte b = this.a;
-        int i = this.d;
-        Object obj = this.e;
-        Context context = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                Object[] objArr = {(mw4) obj};
-                ArrayList arrayList = new ArrayList(1);
-                Object obj2 = objArr[0];
-                Objects.requireNonNull(obj2);
-                arrayList.add(obj2);
-                return sw4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
-            default:
-                try {
-                    return sw4.b(str, context, (List) obj, i);
-                } catch (Throwable unused) {
-                    return new rw4(-3);
-                }
-        }
+    public pw4(UUID uuid, byte[] bArr) {
+        this.a = uuid;
+        this.b = bArr;
     }
 }

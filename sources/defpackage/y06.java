@@ -1,36 +1,23 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Map;
-public final class y06 extends jee {
-    public final jee b;
-    public Object c;
-    public jee d;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class y06 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public final g16 a0;
 
-    public y06(u06 u06Var) {
-        super((byte) 0);
-        this.b = u06Var.e.entrySet().n();
-        this.c = null;
-        this.d = i76.e;
+    public y06(g16 g16Var, Context context, wie wieVar, int i) {
+        super(2131232598, i, wieVar, context);
+        this.a0 = g16Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.d.hasNext() && !this.b.hasNext()) {
-            return false;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        g16 g16Var = this.a0;
+        if (this == g16Var.H && (i3 = g16Var.p0) > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
         }
-        return true;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((o06) entry.getValue()).n();
-        }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new p06(obj, this.d.next());
+        super.onMeasure(i, i2);
     }
 }

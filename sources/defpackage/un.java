@@ -1,36 +1,48 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class un extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ao b;
+import android.view.View;
+public final class un implements ud6, gi3 {
+    public final View a;
+    public boolean b;
+    public boolean c;
+    public byte d;
+    public int e;
 
-    public un(ao aoVar, byte b) {
-        this.a = b;
-        this.b = aoVar;
+    public un(View view) {
+        this.a = view;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ao aoVar = this.b;
-        switch (b) {
-            case 0:
-                ao.e(aoVar);
-                ao.f();
-                return;
-            case 1:
-                ao.e(aoVar);
-                if (ao.a(aoVar) != null) {
-                    ao.a(aoVar).run();
-                    ao.d(aoVar);
-                    return;
-                }
-                return;
-            default:
-                ao.b(aoVar);
-                return;
+    public final void a() {
+        if (!this.b) {
+            this.a.setVisibility(8);
         }
+        this.c = false;
+    }
+
+    @Override
+    public final int b(boolean z) {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof un) {
+            return this.a.equals(((un) obj).a);
+        }
+        return false;
+    }
+
+    @Override
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
+    }
+
+    @Override
+    public final int getWidth() {
+        return this.a.getMeasuredWidth();
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

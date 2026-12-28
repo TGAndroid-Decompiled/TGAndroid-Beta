@@ -2,25 +2,29 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class kwc extends TLMethod {
-    public String google_token;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.auth_Authorization.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class kwc extends zsc {
+    public cic peer;
+    public TLRPC.Reaction reaction;
+    public int story_id;
 
     @Override
     public final String getName() {
-        return "auth.finishFirebasePnvLogin";
+        return "updateNewStoryReaction";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.story_id = inputSerializedData.readInt32(z);
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.reaction = TLRPC.Reaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(746916172);
-        outputSerializedData.writeString(this.google_token);
+        outputSerializedData.writeInt32(405070859);
+        outputSerializedData.writeInt32(this.story_id);
+        this.peer.serializeToStream(outputSerializedData);
+        this.reaction.serializeToStream(outputSerializedData);
     }
 }

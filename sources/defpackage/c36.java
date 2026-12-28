@@ -1,36 +1,28 @@
 package defpackage;
 
-import org.telegram.ui.Components.s;
-public final class c36 implements Runnable {
+import android.content.DialogInterface;
+public final class c36 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final s b;
-    public final int c;
+    public final g36 b;
+    public final boolean c;
 
-    public c36(s sVar, int i, byte b) {
+    public c36(g36 g36Var, boolean z, byte b) {
         this.a = b;
-        this.b = sVar;
-        this.c = i;
+        this.b = g36Var;
+        this.c = z;
     }
 
     @Override
-    public final void run() {
-        l36 l36Var;
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        int i = this.c;
-        s sVar = this.b;
+        boolean z = this.c;
+        g36 g36Var = this.b;
         switch (b) {
             case 0:
-                if (i == sVar.J1 && (l36Var = sVar.a) != null) {
-                    ((bo1) l36Var).b.Md.a(false, true);
-                    return;
-                }
+                g36.A0(g36Var.getContext(), g36Var.m1, g36Var.r1, z);
                 return;
             default:
-                if (i == sVar.J1) {
-                    sVar.v();
-                    sVar.setVisibility(4);
-                    return;
-                }
+                g36.A0(g36Var.getContext(), g36Var.m1, g36Var.r1, z);
                 return;
         }
     }

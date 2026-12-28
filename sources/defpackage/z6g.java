@@ -1,17 +1,39 @@
 package defpackage;
-public final class z6g implements t68 {
-    public static final z6g a = new Object();
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)), 4)), 5)), 6)));
+import android.os.Bundle;
+public abstract class z6g {
+    public Boolean a;
+    public boolean b;
+    public final hi0 c;
+    public final int d;
+    public final Bundle e;
+    public final hi0 f;
+
+    public z6g(hi0 hi0Var, int i, Bundle bundle) {
+        this.f = hi0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = hi0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public abstract boolean a();
+
+    public abstract void b(vu2 vu2Var);
+
+    public final void c() {
+        d();
+        hi0 hi0Var = this.c;
+        synchronized (hi0Var.q) {
+            hi0Var.q.remove(this);
         }
-        throw new ClassCastException();
+    }
+
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
     }
 }

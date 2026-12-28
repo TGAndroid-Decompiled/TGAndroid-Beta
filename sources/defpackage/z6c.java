@@ -1,39 +1,33 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class z6c extends TLObject {
-    public String city;
-    public String country_iso2;
-    public String post_code;
-    public String state;
-    public String street_line1;
-    public String street_line2;
-
-    @Override
-    public final String getName() {
-        return "postAddress";
-    }
-
+import org.telegram.tgnet.Vector;
+public final class z6c extends v6c {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.street_line1 = inputSerializedData.readString(z);
-        this.street_line2 = inputSerializedData.readString(z);
-        this.city = inputSerializedData.readString(z);
-        this.state = inputSerializedData.readString(z);
-        this.country_iso2 = inputSerializedData.readString(z);
-        this.post_code = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(512535275);
-        outputSerializedData.writeString(this.street_line1);
-        outputSerializedData.writeString(this.street_line2);
-        outputSerializedData.writeString(this.city);
-        outputSerializedData.writeString(this.state);
-        outputSerializedData.writeString(this.country_iso2);
-        outputSerializedData.writeString(this.post_code);
+        this.flags = inputSerializedData.readInt32(z) & (-385);
+        this.reply_to_msg_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.reply_to_peer_id = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.quote_text = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.quote_entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.quote_offset = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.monoforum_peer_id = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.todo_item_id = inputSerializedData.readInt32(z);
+        }
     }
 }

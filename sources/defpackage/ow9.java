@@ -1,140 +1,289 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.text.Layout;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
 import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ow9 {
-    public final ix9 a;
-    public final krd b;
-    public final nw9 c;
-    public boolean d;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class ow9 implements um8 {
+    public final xm8 a = we3.b().h(this);
+    public ym8 b;
+    public yw9 c;
 
-    public ow9(Context context, krd krdVar, nw9 nw9Var) {
-        this.b = krdVar;
-        this.c = nw9Var;
-        ix9 ix9Var = new ix9(context, krdVar);
-        this.a = ix9Var;
-        ix9Var.setPadding(an.M(2.0f), an.M(4.0f), an.M(2.0f), an.M(2.0f));
-        ix9Var.setAllowNewlines(false);
-        ix9Var.setInputType(147457);
-        ix9Var.setGravity(8388659);
-        ix9Var.setTextSize(1, Math.max(8, pxa.S0 - 2));
-        ix9Var.setHint(qo6.M0(2131754447, null));
-        ix9Var.setListener(new us4(this, nw9Var, false, (byte) 26));
-        ix9Var.setDelegate(new il8(this, nw9Var, (byte) 26));
-        a();
+    @Override
+    public final void B(Rect rect) {
+        rect.setEmpty();
     }
 
-    public static void d(TL_iv.PageBlock pageBlock) {
-        if (pageBlock != null) {
-            k6c k6cVar = pageBlock.caption;
-            k6c k6cVar2 = k6cVar;
-            if (k6cVar == null) {
-                ?? tLObject = new TLObject();
-                pageBlock.caption = tLObject;
-                k6cVar2 = tLObject;
-            }
-            if (k6cVar2.text == null) {
-                k6cVar2.text = new TL_iv.textEmpty();
-            }
-            k6c k6cVar3 = pageBlock.caption;
-            if (k6cVar3.credit == null) {
-                k6cVar3.credit = new TL_iv.textEmpty();
-            }
+    @Override
+    public final View C(LaunchActivity launchActivity) {
+        return null;
+    }
+
+    @Override
+    public final boolean E() {
+        xx9 xx9Var;
+        xa7 xa7Var = MediaController.x().y0;
+        if (xa7Var != null && xa7Var.t4() && xa7Var.I0() != null) {
+            xx9Var = xa7Var.W1(wx9.a(xa7Var.I0().id));
+        } else {
+            xx9Var = null;
         }
-    }
-
-    public final void a() {
-        ix9 ix9Var = this.a;
-        ix9Var.updateColors();
-        int i = ord.A6;
-        krd krdVar = this.b;
-        ord.u0(i, krdVar);
-        qsd.Y(ix9Var, qsd.K(0.5f, i), krdVar);
-        msd K = qsd.K(0.35f, i);
-        qsd.n(ix9Var, 1, K.a, -1, 2, K.d, krdVar);
-    }
-
-    public final void b() {
-        TL_iv.PageBlock pageBlock;
-        jn0 c1 = this.c.c1();
-        if (c1 != null && (pageBlock = c1.b) != null) {
-            d(pageBlock);
-            TL_iv.RichText richText = c1.b.caption.text;
-            String l = r3a.l(richText);
-            ix9 ix9Var = this.a;
-            if (!String.valueOf(ix9Var.getText()).equals(l)) {
-                ix9Var.setTextSilently(r3a.r(richText, null, true));
-                ix9Var.f();
-            }
-        }
-    }
-
-    public final void c(Canvas canvas) {
-        nw9 nw9Var = this.c;
-        qpd F0 = nw9Var.F0();
-        if (F0 != null) {
-            ix9 ix9Var = this.a;
-            if (ix9Var.getLayout() != null) {
-                canvas.save();
-                canvas.translate(ix9Var.getPaddingLeft() + ix9Var.getLeft(), ix9Var.getPaddingTop() + ix9Var.getTop());
-                F0.Y(canvas, nw9Var.Y0(), 0);
-                canvas.restore();
-            }
-        }
-    }
-
-    public final void e(ArrayList arrayList) {
-        ix9 ix9Var = this.a;
-        Layout layout = ix9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new mw9(this, layout, ix9Var.getPaddingLeft() + ix9Var.getLeft(), ix9Var.getPaddingTop() + ix9Var.getTop()));
-    }
-
-    public final boolean f(int i, int i2) {
-        int lineForVertical;
-        ix9 ix9Var = this.a;
-        Layout layout = ix9Var.getLayout();
-        if (layout == null) {
-            return false;
-        }
-        int paddingLeft = i - (ix9Var.getPaddingLeft() + ix9Var.getLeft());
-        int paddingTop = i2 - (ix9Var.getPaddingTop() + ix9Var.getTop());
-        if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
-            float f = paddingLeft;
-            if (f >= layout.getLineLeft(lineForVertical) && f <= layout.getLineRight(lineForVertical)) {
-                return true;
-            }
+        if (xx9Var != null && MediaController.x().A(xa7Var) <= xx9Var.e + 100) {
+            return true;
         }
         return false;
     }
 
-    public final void g(int i, int i2, int i3, int i4) {
-        int M = an.M(16.0f) + i;
-        int max = Math.max(M, (i3 - i2) - an.M(16.0f));
-        ix9 ix9Var = this.a;
-        ix9Var.layout(M, i4, max, ix9Var.getMeasuredHeight() + i4);
+    @Override
+    public final View G() {
+        return null;
     }
 
-    public final int h(int i, int i2, int i3) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, ((i3 - i) - i2) - (an.M(16.0f) << 1)), 1073741824);
-        ix9 ix9Var = this.a;
-        ix9Var.measure(makeMeasureSpec, 0);
-        return ix9Var.getMeasuredHeight();
+    @Override
+    public final boolean H() {
+        return false;
     }
 
-    public final void i() {
-        TL_iv.PageBlock pageBlock;
-        jn0 c1 = this.c.c1();
-        if (c1 != null && (pageBlock = c1.b) != null) {
-            d(pageBlock);
-            c1.b.caption.text = r3a.f(this.a.getText());
+    @Override
+    public final int J() {
+        return 1;
+    }
+
+    @Override
+    public final int L() {
+        return 1;
+    }
+
+    @Override
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override
+    public final po8 S() {
+        return null;
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final void U() {
+        this.b = null;
+        MediaController x = MediaController.x();
+        boolean z = this.a.f;
+        if (x.L0 == this) {
+            x.L0 = null;
+            ccf ccfVar = x.I0;
+            if (ccfVar != null) {
+                ccfVar.z0(null);
+            }
+            if (z) {
+                x.l(true, true, false, false);
+            }
         }
+    }
+
+    @Override
+    public final int Z() {
+        return 1;
+    }
+
+    public final void a() {
+        this.a.b();
+    }
+
+    @Override
+    public final yw9 a0() {
+        xx9 xx9Var;
+        xa7 xa7Var = MediaController.x().y0;
+        if (xa7Var != null && xa7Var.t4() && xa7Var.I0() != null) {
+            xx9Var = xa7Var.W1(wx9.a(xa7Var.I0().id));
+        } else {
+            xx9Var = null;
+        }
+        if (xx9Var == null) {
+            return null;
+        }
+        yw9 yw9Var = this.c;
+        if (yw9Var == null) {
+            yw9Var = new yw9();
+            this.c = yw9Var;
+        }
+        yw9Var.f(xx9Var, Math.max(0L, MediaController.x().A(xa7Var)));
+        return this.c;
+    }
+
+    @Override
+    public final void b() {
+        xa7 xa7Var = MediaController.x().y0;
+        if (xa7Var != null) {
+            MediaController.x().P(xa7Var, true);
+        }
+    }
+
+    @Override
+    public final float b0() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void d(long j) {
+        xa7 xa7Var = MediaController.x().y0;
+        long duration = getDuration();
+        if (xa7Var != null && duration > 0) {
+            MediaController.x().f0(xa7Var, ((float) j) / ((float) duration));
+        }
+    }
+
+    @Override
+    public final boolean g() {
+        if (MediaController.x().y0 != null && !MediaController.x().G()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final long getDuration() {
+        xa7 xa7Var = MediaController.x().y0;
+        if (xa7Var != null) {
+            return (long) (xa7Var.P0() * 1000.0d);
+        }
+        return 0L;
+    }
+
+    @Override
+    public final void i() {
+        xa7 xa7Var = MediaController.x().y0;
+        if (xa7Var != null) {
+            MediaController.x().Q(xa7Var);
+        }
+    }
+
+    @Override
+    public final boolean i0() {
+        TLRPC.Document I0;
+        xa7 xa7Var = MediaController.x().y0;
+        if (xa7Var != null && (I0 = xa7Var.I0()) != null && xa7Var.W1(wx9.a(I0.id)) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean j0() {
+        return false;
+    }
+
+    @Override
+    public final long k() {
+        xa7 xa7Var = MediaController.x().y0;
+        if (xa7Var != null) {
+            return (long) (xa7Var.P0() * xa7Var.b0 * 1000.0d);
+        }
+        return 0L;
+    }
+
+    @Override
+    public final boolean k0() {
+        return false;
+    }
+
+    @Override
+    public final int q() {
+        return 0;
+    }
+
+    @Override
+    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        surfaceTexture.release();
+    }
+
+    @Override
+    public final boolean s() {
+        TLRPC.Message message;
+        xa7 xa7Var = MediaController.x().y0;
+        if (xa7Var == null) {
+            return false;
+        }
+        if (!xa7Var.s4() && ((message = xa7Var.k) == null || !message.noforwards)) {
+            long E0 = xa7.E0(message);
+            if (!fj3.B(E0) && !gj7.w1(xa7Var.K1).I2(E0)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean u() {
+        return false;
+    }
+
+    @Override
+    public final boolean x(boolean z, float f, j7a j7aVar) {
+        return false;
+    }
+
+    @Override
+    public final boolean z() {
+        return false;
+    }
+
+    @Override
+    public final void K() {
+    }
+
+    @Override
+    public final void Y() {
+    }
+
+    @Override
+    public final void D(View view) {
+    }
+
+    @Override
+    public final void F(View view) {
+    }
+
+    @Override
+    public final void I(ym8 ym8Var) {
+    }
+
+    @Override
+    public final void N(float f) {
+    }
+
+    @Override
+    public final void X(View view) {
+    }
+
+    @Override
+    public final void l(View view) {
+    }
+
+    @Override
+    public final void l0(int i) {
+    }
+
+    @Override
+    public final void d0(int i, ArrayList arrayList) {
+    }
+
+    @Override
+    public final void h0(Canvas canvas, int i, int i2) {
     }
 }

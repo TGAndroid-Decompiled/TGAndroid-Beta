@@ -1,11 +1,14 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import android.widget.TextView;
-public abstract class xs {
-    public abstract void a(StaticLayout.Builder builder, TextView textView);
+import android.util.DisplayMetrics;
+public final class xs extends ub6 {
+    @Override
+    public final int i(int i, int i2, int i3, int i4, int i5) {
+        return nm.M(16.0f) + (i3 - i);
+    }
 
-    public boolean b(TextView textView) {
-        return ((Boolean) ys.e(textView, Boolean.FALSE, "getHorizontallyScrolling")).booleanValue();
+    @Override
+    public final float l(DisplayMetrics displayMetrics) {
+        return super.l(displayMetrics) * 3.0f;
     }
 }

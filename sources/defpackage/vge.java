@@ -1,196 +1,101 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.graphics.Typeface;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-public class vge extends FrameLayout {
-    public ValueAnimator a;
-    public float b;
-    public boolean c;
-    public Boolean d;
-    public final xge e;
+import android.widget.TextView;
+public final class vge extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
 
-    public vge(xge xgeVar, Context context) {
+    public vge(Context context) {
         super(context);
-        this.e = xgeVar;
-        this.c = false;
-    }
-
-    @Override
-    public void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0, getPaddingTop(), getMeasuredWidth(), getMeasuredHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
         int i;
-        float f;
         int i2;
         int i3;
-        boolean z;
-        boolean z2;
-        canvas.save();
-        xge xgeVar = this.e;
-        Drawable drawable = xgeVar.p1;
-        RectF rectF = xgeVar.v1;
-        int M = an.M(6.0f) + (xgeVar.w1 - xgeVar.u0);
-        int M2 = (xgeVar.w1 - xgeVar.u0) - an.M(13.0f);
-        int M3 = an.M(50.0f) + getMeasuredHeight();
-        int i4 = xgeVar.u0;
-        int i5 = an.m;
-        int i6 = M2 + i5;
-        int i7 = M + i5;
-        int i8 = (M3 + i4) - i5;
-        float translationY = getTranslationY() + i4 + i6;
-        int i9 = an.m;
-        boolean z3 = true;
-        if (translationY < (i9 << 1)) {
-            int min = (int) Math.min(i9, ((i - i6) - xgeVar.u0) - getTranslationY());
-            i6 -= min;
-            i8 += min;
-            f = 1.0f - Math.min(1.0f, (min << 1) / an.m);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        vs8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (ki6.a0) {
+            i = 5;
         } else {
-            f = 1.0f;
+            i = 3;
         }
-        float translationY2 = getTranslationY() + xgeVar.u0 + i6;
-        float f2 = an.m;
-        if (translationY2 < f2) {
-            i3 = (int) Math.min(f2, ((i2 - i6) - xgeVar.u0) - getTranslationY());
+        textView.setGravity(i | 16);
+        if (ki6.a0) {
+            i2 = 5;
         } else {
-            i3 = 0;
+            i2 = 3;
         }
-        drawable.setBounds(0, i6, getMeasuredWidth(), i8);
-        drawable.draw(canvas);
-        if (!xgeVar.L1) {
-            if (f != 1.0f) {
-                ord.q0.setColor(xgeVar.y1);
-                rectF.set(xgeVar.v0, xgeVar.u0 + i6, getMeasuredWidth() - xgeVar.v0, an.M(24.0f) + xgeVar.u0 + i6);
-                canvas.drawRoundRect(rectF, an.M(12.0f) * f, an.M(12.0f) * f, ord.q0);
-            }
-            int M4 = an.M(36.0f);
-            rectF.set((getMeasuredWidth() - M4) / 2, i7, (getMeasuredWidth() + M4) / 2, an.M(4.0f) + i7);
-            ord.q0.setColor(ord.v0(null, xgeVar.B1, false));
-            canvas.drawRoundRect(rectF, an.M(2.0f), an.M(2.0f), ord.q0);
-        }
-        if (i3 > 0) {
-            ord.q0.setColor(xgeVar.y1);
-        }
-        if (i3 > an.m / 2) {
-            z = true;
+        addView(textView, nqh.d(-2, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setTypeface(nm.o());
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        if (ki6.a0) {
+            i3 = 3;
         } else {
-            z = false;
+            i3 = 5;
         }
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            if (an.B(ord.u0(ord.b5, xgeVar.K0)) > 0.721f) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (an.B(ord.s(ord.u0(ord.m8, xgeVar.K0), 855638016)) <= 0.721f) {
-                z3 = false;
-            }
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            an.s3(xgeVar.getWindow(), z2);
-        }
-        canvas.restore();
+        textView2.setGravity(i3 | 16);
+        addView(textView2, nqh.d(-2, -1.0f, (ki6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            xge xgeVar = this.e;
-            if (y < xgeVar.w1) {
-                xgeVar.dismiss();
-                return true;
-            }
+    public final void a(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        if (str2 != null) {
+            textView2.setText(str2);
+            textView2.setVisibility(0);
+        } else {
+            textView2.setVisibility(4);
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.H0();
+        if (z) {
+            int i = aje.A6;
+            setTag(Integer.valueOf(i));
+            cke.X(textView, i, null);
+            cke.X(textView2, i, null);
+            textView.setTypeface(nm.o());
+            textView2.setTypeface(nm.o());
+        } else {
+            int i2 = aje.t6;
+            setTag(Integer.valueOf(i2));
+            cke.X(textView, i2, null);
+            cke.X(textView2, i2, null);
+            Typeface typeface = Typeface.DEFAULT;
+            textView.setTypeface(typeface);
+            textView2.setTypeface(typeface);
+        }
+        requestLayout();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int M;
-        int size = View.MeasureSpec.getSize(i2);
-        this.c = true;
-        xge xgeVar = this.e;
-        tda tdaVar = xgeVar.m1;
-        int i3 = xgeVar.v0;
-        setPadding(i3, an.m, i3, 0);
-        this.c = false;
-        int paddingTop = size - getPaddingTop();
-        if (xgeVar.d) {
-            M = an.M(8.0f);
-            xgeVar.o0(false);
-            int i4 = xgeVar.w1;
-            if (i4 != 0) {
-                float f = i4;
-                this.b = f;
-                setTranslationY(f);
-                ValueAnimator valueAnimator = this.a;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    this.a.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, 0.0f);
-                this.a = ofFloat;
-                ofFloat.addUpdateListener(new yrb(this, (byte) 21));
-                this.a.setDuration(250L);
-                this.a.setInterpolator(kb.w);
-                this.a.addListener(new wcb(this, (byte) 25));
-                this.a.start();
-            } else if (this.a != null) {
-                setTranslationY(this.b);
-            }
-        } else {
-            M = (paddingTop - ((paddingTop / 5) * 3)) + an.M(8.0f);
-            xgeVar.s0 = true;
-        }
-        if (tdaVar.getPaddingTop() != M) {
-            this.c = true;
-            tdaVar.setPadding(0, M, 0, 0);
-            this.c = false;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(40.0f));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - nm.M(34.0f);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, Integer.MIN_VALUE);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
+        TextView textView = this.b;
+        textView.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - nm.M(8.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.e.L && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
-    @Override
-    public final void requestLayout() {
-        if (this.c) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        invalidate();
+    public void setTextValueColor(int i) {
+        this.b.setTextColor(i);
     }
 }

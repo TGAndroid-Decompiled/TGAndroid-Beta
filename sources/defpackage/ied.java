@@ -1,23 +1,27 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class ied extends TLMethod {
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 26));
-    }
+public final class ied extends TLObject {
+    public ArrayList<TLRPC.TL_textWithEntities> result = new ArrayList<>();
 
     @Override
     public final String getName() {
-        return "payments.getStarsGiveawayOptions";
+        return "messages.translateResult";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.result = Vector.deserialize(inputSerializedData, new ncd((byte) 7), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1122042562);
+        outputSerializedData.writeInt32(870003448);
+        Vector.serialize(outputSerializedData, this.result);
     }
 }

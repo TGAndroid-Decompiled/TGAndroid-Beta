@@ -1,17 +1,39 @@
 package defpackage;
-public final class s5g implements t68 {
-    public static final s5g a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)), 6)));
+import android.os.Bundle;
+public final class s5g implements w75, x75 {
+    public final mp a;
+    public final boolean b;
+    public b4g c;
+
+    public s5g(mp mpVar, boolean z) {
+        this.a = mpVar;
+        this.b = z;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void onConnected(Bundle bundle) {
+        dvh.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnected(bundle);
+    }
+
+    @Override
+    public final void onConnectionFailed(vu2 vu2Var) {
+        mp mpVar = this.a;
+        boolean z = this.b;
+        dvh.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        b4g b4gVar = this.c;
+        b4gVar.a.lock();
+        try {
+            b4gVar.m.p0(vu2Var, mpVar, z);
+        } finally {
+            b4gVar.a.unlock();
         }
-        throw new ClassCastException();
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        dvh.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnectionSuspended(i);
     }
 }

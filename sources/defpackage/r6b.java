@@ -1,59 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class r6b implements kt7 {
-    public final ArrayList a;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class r6b extends ClickableSpan {
+    public final dz0[] a;
+    public final Context b;
+    public final boolean c;
 
-    public r6b(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((q6b) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                } else if (((q6b) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((q6b) arrayList.get(i)).b;
-                    i++;
-                }
-            }
-        }
-        i4h.f(!z);
+    public r6b(dz0[] dz0VarArr, Context context, boolean z) {
+        this.a = dz0VarArr;
+        this.b = context;
+        this.c = z;
     }
 
     @Override
-    public final cx4 a() {
-        return null;
+    public final void onClick(View view) {
+        int i;
+        this.a[0].dismiss();
+        if (this.c) {
+            i = 2131744380;
+        } else {
+            i = 2131744377;
+        }
+        e21.u(this.b, ki6.M0(i, null));
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && r6b.class == obj.getClass()) {
-            return this.a.equals(((r6b) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override
-    public final void b(r67 r67Var) {
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

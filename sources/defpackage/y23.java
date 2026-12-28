@@ -1,58 +1,26 @@
 package defpackage;
 
-import java.util.Timer;
-import java.util.TimerTask;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-public final class y23 extends TimerTask {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class y23 extends c4 {
+    public static final Parcelable.Creator<y23> CREATOR = new x41((byte) 12);
+    public final String a;
+    public final Bundle b;
 
-    public y23(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public y23(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        this.a = str;
+        this.b = bundle;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                try {
-                    ((Timer) ((r62) this.c).h).cancel();
-                    ((r62) this.c).h = null;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                }
-                Utilities.g.b(new sz2((r62) this.c, (String) this.b, (byte) 3));
-                return;
-            case 1:
-                v46 v46Var = (v46) this.c;
-                try {
-                    v46Var.f.cancel();
-                    v46Var.f = null;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                }
-                an.h3(new u46(this, (String) this.b, (byte) 0));
-                return;
-            case 2:
-                synchronized (((MediaController) this.c).u1) {
-                    an.h3(new dt6(this, (vh7) this.b, (byte) 18));
-                }
-                return;
-            default:
-                hda hdaVar = (hda) this.c;
-                try {
-                    hdaVar.n.cancel();
-                    hdaVar.n = null;
-                } catch (Exception e3) {
-                    mk4.g(e3, true);
-                }
-                hdaVar.getClass();
-                an.h3(new wy9(hdaVar, (String) this.b, (byte) 21));
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 1, this.a);
+        wwh.b(parcel, 2, this.b);
+        wwh.s(parcel, r);
     }
 }

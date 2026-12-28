@@ -1,49 +1,43 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Locale;
-public final class q6b {
-    public final long a;
-    public final long b;
-    public final int c;
+import android.widget.LinearLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class q6b extends hl8 {
+    public final cg0 a;
+    public final LinearLayout b;
+    public final long c;
 
-    public q6b(long j, int i, long j2) {
-        boolean z;
-        if (j < j2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+    public q6b(cg0 cg0Var, LinearLayout linearLayout, long j) {
+        this.a = cg0Var;
+        this.b = linearLayout;
+        this.c = j;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && q6b.class == obj.getClass()) {
-            q6b q6bVar = (q6b) obj;
-            if (this.a == q6bVar.a && this.b == q6bVar.b && this.c == q6bVar.c) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final boolean K() {
+        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = ghe.a;
-        Locale locale = Locale.US;
-        StringBuilder o = g19.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    @Override
+    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        cg0 cg0Var = this.a;
+        ImageReceiver imageReceiver = cg0Var.getImageReceiver();
+        int[] iArr = new int[2];
+        cg0Var.getLocationInWindow(iArr);
+        ol8 ol8Var = new ol8();
+        ol8Var.b = iArr[0];
+        ol8Var.c = iArr[1];
+        ol8Var.d = this.b;
+        ol8Var.m = null;
+        ol8Var.a = imageReceiver;
+        if (z) {
+            ol8Var.e = imageReceiver.o();
+        }
+        ol8Var.h = imageReceiver.y();
+        ol8Var.f = this.c;
+        ol8Var.j = 0;
+        ol8Var.i = 0;
+        return ol8Var;
     }
 }

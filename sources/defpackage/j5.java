@@ -1,16 +1,42 @@
 package defpackage;
-public final class j5 {
-    public final String a;
-    public final String b;
 
-    public j5(String str, String str2) {
-        g4h.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        this.a = str;
-        this.b = (str2 == null || str2.length() <= 0) ? null : str2;
+import android.content.SharedPreferences;
+public final class j5 {
+    public static volatile j5[] b = new j5[4];
+    public int a;
+
+    public static j5 a(int i) {
+        j5 j5Var;
+        j5 j5Var2 = b[i];
+        if (j5Var2 == null) {
+            synchronized (j5.class) {
+                j5Var = b[i];
+                if (j5Var == null) {
+                    j5[] j5VarArr = b;
+                    ?? obj = new Object();
+                    obj.a = i;
+                    j5VarArr[i] = obj;
+                    j5Var = obj;
+                }
+            }
+            return j5Var;
+        }
+        return j5Var2;
     }
 
-    public j5(String str, String str2, boolean z) {
-        this.a = str;
-        this.b = str2;
+    public final gj7 b() {
+        return gj7.w1(this.a);
+    }
+
+    public final yv7 c() {
+        return yv7.f(this.a);
+    }
+
+    public final SharedPreferences d() {
+        return gj7.w1(this.a).c4;
+    }
+
+    public final b6f e() {
+        return b6f.h(this.a);
     }
 }

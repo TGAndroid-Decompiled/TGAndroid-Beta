@@ -1,15 +1,17 @@
 package defpackage;
+public final class i5h implements mz7 {
+    public static final i5h a = new Object();
 
-import android.view.View;
-public abstract class i5h {
-    public abstract void a();
-
-    public void b() {
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)));
     }
 
-    public void c() {
-    }
-
-    public void d(View view) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

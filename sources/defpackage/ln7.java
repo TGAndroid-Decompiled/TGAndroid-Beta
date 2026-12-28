@@ -1,54 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ln7 implements Runnable {
-    public final byte a = 3;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final Object f;
-    public final Object h;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ln7 extends c4 {
+    public static final Parcelable.Creator<ln7> CREATOR = new l3g((byte) 5);
+    public final int a;
+    public final boolean b;
 
-    public ln7(kq7 kq7Var, ArrayList arrayList, long j, long j2, int i, int i2) {
-        this.f = kq7Var;
-        this.h = arrayList;
-        this.b = j;
-        this.c = j2;
-        this.d = i;
-        this.e = i2;
+    public ln7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ln7.run():void");
-    }
-
-    public ln7(at7 at7Var, long j, int i, TLRPC.InputChannel inputChannel, int i2, long j2) {
-        this.f = at7Var;
-        this.b = j;
-        this.d = i;
-        this.h = inputChannel;
-        this.e = i2;
-        this.c = j2;
-    }
-
-    public ln7(at7 at7Var, long j, long j2, Integer num, int i, int i2) {
-        this.f = at7Var;
-        this.b = j;
-        this.c = j2;
-        this.h = num;
-        this.d = i;
-        this.e = i2;
-    }
-
-    public ln7(aa9 aa9Var, int i, at7 at7Var, long j, long j2, int i2) {
-        this.f = aa9Var;
-        this.d = i;
-        this.h = at7Var;
-        this.b = j;
-        this.c = j2;
-        this.e = i2;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        wwh.s(parcel, r);
     }
 }

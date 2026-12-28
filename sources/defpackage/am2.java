@@ -1,62 +1,51 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-public final class am2 {
-    public final LinkedHashMap a;
+import android.text.SpannableStringBuilder;
+public final class am2 extends zl2 {
+    public SpannableStringBuilder c;
 
-    public am2(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new LinkedHashMap(0, 0.75f, true);
-                return;
-            default:
-                this.a = new LinkedHashMap();
-                return;
+    @Override
+    public final int getSpanEnd(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanEnd(obj);
         }
+        return super.getSpanEnd(obj);
     }
 
-    public final void a(zl2 zl2Var) {
-        long[] jArr = zl2Var.e;
-        if (jArr.length > 0) {
-            Long valueOf = Long.valueOf(jArr[0]);
-            LinkedHashMap linkedHashMap = this.a;
-            if (!linkedHashMap.containsKey(valueOf)) {
-                linkedHashMap.put(Long.valueOf(zl2Var.e[0]), zl2Var);
-            }
+    @Override
+    public final int getSpanFlags(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanFlags(obj);
         }
+        return super.getSpanFlags(obj);
     }
 
-    public final zl2 b() {
-        boolean z;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        for (zl2 zl2Var : this.a.values()) {
-            arrayList.add(zl2Var.b);
-            arrayList2.add(zl2Var.c);
-            arrayList3.add(zl2Var.d);
-            arrayList4.add(zl2Var.e);
+    @Override
+    public final int getSpanStart(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanStart(obj);
         }
-        int[][] iArr = (int[][]) arrayList.toArray(new int[arrayList.size()]);
-        long j = 0;
-        for (int[] iArr2 : iArr) {
-            j += iArr2.length;
+        return super.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpans(i, i2, cls);
         }
-        int i = (int) j;
-        if (j == i) {
-            z = true;
-        } else {
-            z = false;
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
         }
-        i4h.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
-        int[] iArr3 = new int[i];
-        int i2 = 0;
-        for (int[] iArr4 : iArr) {
-            System.arraycopy(iArr4, 0, iArr3, i2, iArr4.length);
-            i2 += iArr4.length;
-        }
-        return new zl2(iArr3, q0h.a((long[][]) arrayList2.toArray(new long[arrayList2.size()])), q0h.a((long[][]) arrayList3.toArray(new long[arrayList3.size()])), q0h.a((long[][]) arrayList4.toArray(new long[arrayList4.size()])));
+        return super.nextSpanTransition(i, i2, cls);
     }
 }

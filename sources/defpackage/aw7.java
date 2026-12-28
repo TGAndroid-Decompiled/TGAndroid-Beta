@@ -1,27 +1,42 @@
 package defpackage;
-public final class aw7 implements Runnable {
-    public final byte a;
-    public final gw7 b;
 
-    public aw7(gw7 gw7Var, byte b) {
-        this.a = b;
-        this.b = gw7Var;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+public final class aw7 {
+    public final Bundle a;
+    public IconCompat b;
+    public final yh9[] c;
+    public final boolean d;
+    public final boolean e;
+    public final byte f;
+    public final int g;
+    public final CharSequence h;
+    public final PendingIntent i;
+
+    public aw7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, yh9[] yh9VarArr, boolean z, int i, boolean z2) {
+        this.e = true;
+        this.b = iconCompat;
+        if (iconCompat != null && iconCompat.i() == 2) {
+            this.g = iconCompat.g();
+        }
+        this.h = lw7.c(charSequence);
+        this.i = pendingIntent;
+        this.a = bundle;
+        this.c = yh9VarArr;
+        this.d = z;
+        this.f = i;
+        this.e = z2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        gw7 gw7Var = this.b;
-        switch (b) {
-            case 0:
-                gw7Var.dismiss();
-                return;
-            case 1:
-                gw7Var.X0(true, false);
-                return;
-            default:
-                gw7Var.X0(true, false);
-                return;
+    public final IconCompat a() {
+        int i;
+        IconCompat iconCompat = this.b;
+        if (iconCompat == null && (i = this.g) != 0) {
+            IconCompat e = IconCompat.e(null, "", i);
+            this.b = e;
+            return e;
         }
+        return iconCompat;
     }
 }

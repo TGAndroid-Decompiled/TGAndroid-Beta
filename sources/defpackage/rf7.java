@@ -1,93 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.FrameLayout;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
-public abstract class rf7 implements a3b, bg7, AdapterView.OnItemClickListener {
-    public Rect a;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rf7 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final Object d;
+    public final Object e;
 
-    public static int m(ListAdapter listAdapter, Context context, int i) {
-        int count = listAdapter.getCount();
-        FrameLayout frameLayout = null;
-        View view = null;
-        int i2 = 0;
-        int i3 = 0;
-        for (int i4 = 0; i4 < count; i4++) {
-            int itemViewType = listAdapter.getItemViewType(i4);
-            if (itemViewType != i3) {
-                view = null;
-                i3 = itemViewType;
-            }
-            if (frameLayout == null) {
-                frameLayout = new FrameLayout(context);
-            }
-            view = listAdapter.getView(i4, view, frameLayout);
-            view.measure(0, 0);
-            int measuredWidth = view.getMeasuredWidth();
-            if (measuredWidth >= i) {
-                return i;
-            }
-            if (measuredWidth > i2) {
-                i2 = measuredWidth;
-            }
+    public rf7(Object obj, int i, int i2, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
+        this.e = obj2;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                gj7 gj7Var = (gj7) obj2;
+                ee7 ee7Var = (ee7) obj;
+                if (tL_error == null) {
+                    ebd ebdVar = (ebd) tLObject;
+                    gj7Var.a4(ebdVar, null, null, this.b, 0, this.c, 0, false, false, false);
+                    if (ee7Var != null && ebdVar.dialogs.isEmpty()) {
+                        nm.h3(ee7Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                tpa tpaVar = (tpa) obj2;
+                String str = (String) obj;
+                ArrayList arrayList = new ArrayList();
+                if (tL_error == null) {
+                    pcd pcdVar = (pcd) tLObject;
+                    for (int i = 0; i < pcdVar.messages.size(); i++) {
+                        TLRPC.Message message = pcdVar.messages.get(i);
+                        int i2 = this.b;
+                        if (i2 == 0 || message.id <= i2) {
+                            arrayList.add(new xa7(tpaVar.w.k1.getCurrentAccount(), message, false, true));
+                        }
+                    }
+                }
+                nm.h3(new yma(tpaVar, this.c, arrayList, str, (byte) 4));
+                return;
+            default:
+                nm.h3(new y01(tLObject, (jl9) obj2, this.b, this.c, (String) obj));
+                return;
         }
-        return i2;
-    }
-
-    @Override
-    public final boolean g(lf7 lf7Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean i(lf7 lf7Var) {
-        return false;
-    }
-
-    public abstract void n(View view);
-
-    public abstract void o(boolean z);
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        ef7 ef7Var;
-        int i2;
-        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
-        if (listAdapter instanceof HeaderViewListAdapter) {
-            ef7Var = (ef7) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter();
-        } else {
-            ef7Var = (ef7) listAdapter;
-        }
-        hf7 hf7Var = ef7Var.a;
-        MenuItem menuItem = (MenuItem) listAdapter.getItem(i);
-        if (!(this instanceof eg1)) {
-            i2 = 0;
-        } else {
-            i2 = 4;
-        }
-        hf7Var.q(menuItem, this, i2);
-    }
-
-    public abstract void p(int i);
-
-    public abstract void q(int i);
-
-    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
-
-    public abstract void s(boolean z);
-
-    public abstract void t(int i);
-
-    public void l(hf7 hf7Var) {
-    }
-
-    @Override
-    public final void k(Context context, hf7 hf7Var) {
     }
 }

@@ -1,68 +1,30 @@
 package defpackage;
+public final class ng7 implements ql7 {
+    public final gj7 a;
+    public final long b;
+    public final int c;
+    public final boolean d;
+    public final p5c e;
+    public final long f;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public abstract class ng7 extends FrameLayout implements hrd {
-    public TLRPC.User a;
-    public pj6 b;
-    public it4 c;
-    public boolean d;
-    public int e;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        pj6 pj6Var = this.b;
-        it4 it4Var = this.c;
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(an.M(36.0f), 1073741824);
-        boolean z = true;
-        this.d = true;
-        if (it4Var.getVisibility() != 0) {
-            z = false;
-        }
-        pj6Var.setVisibility(8);
-        if (z) {
-            it4Var.setVisibility(8);
-        }
-        super.onMeasure(i, makeMeasureSpec);
-        if (z) {
-            it4Var.getLayoutParams().width = getMeasuredWidth();
-            it4Var.setVisibility(0);
-        }
-        pj6Var.setVisibility(0);
-        pj6Var.getLayoutParams().width = getMeasuredWidth() - an.M(24.0f);
-        this.d = false;
-        super.onMeasure(i, makeMeasureSpec);
+    public ng7(gj7 gj7Var, long j, int i, boolean z, p5c p5cVar, long j2) {
+        this.a = gj7Var;
+        this.b = j;
+        this.c = i;
+        this.d = z;
+        this.e = p5cVar;
+        this.f = j2;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.d) {
-            return;
+    public final void a(int i) {
+        gj7 gj7Var = this.a;
+        long e = gj7Var.getUserConfig().e();
+        long j = this.b;
+        if (j == e) {
+            gj7Var.J1().b();
         }
-        super.requestLayout();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int v0 = ord.v0(null, ord.C5, false);
-            if (v0 != this.e) {
-                this.e = v0;
-                ord.G1(getBackground(), v0, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        gj7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
+        gj7Var.H(1);
     }
 }

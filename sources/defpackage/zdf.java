@@ -1,19 +1,12 @@
 package defpackage;
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-public interface zdf {
-    void a();
+import android.view.View;
+public abstract class zdf {
+    public static int a(View view) {
+        return view.getImportantForAutofill();
+    }
 
-    cj0 b(cj0 cj0Var);
-
-    boolean c(zff zffVar);
-
-    void d();
-
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    public static void b(View view, int i) {
+        view.setImportantForAutofill(i);
+    }
 }

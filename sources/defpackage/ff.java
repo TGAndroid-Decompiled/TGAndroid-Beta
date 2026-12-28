@@ -1,51 +1,118 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
+import android.app.Activity;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.res.TypedArray;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-public final class ff implements s78, j3b {
-    public final byte a;
-    public final FrameLayout b;
+import java.util.WeakHashMap;
+public final class ff extends ze {
+    public static final int[] y1 = {16842932, 16842933};
+    public int o1;
+    public int p1;
+    public FrameLayout q1;
+    public View r1;
+    public View s1;
+    public DialogInterface.OnShowListener t1;
+    public DialogInterface.OnDismissListener u1;
+    public boolean v1;
+    public short w1;
+    public final b1 x1;
 
-    public ff(FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.b = frameLayout;
+    public ff(int i, wie wieVar, Context context) {
+        super(i, wieVar, context);
+        this.v1 = false;
+        this.w1 = (short) 0;
+        this.x1 = new b1(this, (byte) 13);
+    }
+
+    public static Activity t(Context context) {
+        if (context instanceof Activity) {
+            return (Activity) context;
+        }
+        if (context instanceof ContextThemeWrapper) {
+            return t(((ContextThemeWrapper) context).getBaseContext());
+        }
+        return null;
     }
 
     @Override
-    public final w9f D1(View view, w9f w9fVar) {
-        Rect rect = new Rect();
-        int i = Build.VERSION.SDK_INT;
-        t9f t9fVar = w9fVar.a;
-        if (i >= 30) {
-            t26 f = t9fVar.f(527);
-            rect.set(f.a, f.b, f.c, f.d);
+    public final void dismiss() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ff.dismiss():void");
+    }
+
+    @Override
+    public final boolean isShowing() {
+        if (u().indexOfChild(this.q1) != -1 && !this.v1) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void r(long j) {
+        if (isShowing()) {
+            return;
+        }
+        this.w1 = (int) j;
+        show();
+    }
+
+    @Override
+    public final void setOnDismissListener(DialogInterface.OnDismissListener onDismissListener) {
+        this.u1 = onDismissListener;
+    }
+
+    @Override
+    public final void setOnShowListener(DialogInterface.OnShowListener onShowListener) {
+        this.t1 = onShowListener;
+    }
+
+    @Override
+    public final void show() {
+        TypedValue typedValue = new TypedValue();
+        getContext().getTheme().resolveAttribute(16842926, typedValue, true);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(typedValue.resourceId, y1);
+        this.o1 = obtainStyledAttributes.getResourceId(0, -1);
+        this.p1 = obtainStyledAttributes.getResourceId(1, -1);
+        obtainStyledAttributes.recycle();
+        this.n0 = true;
+        View g = g(false);
+        this.r1 = g;
+        g.setClickable(true);
+        WindowManager.LayoutParams attributes = getWindow().getAttributes();
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        frameLayout.setOnClickListener(new j1(this, (byte) 9));
+        View view = new View(getContext());
+        this.s1 = view;
+        view.setBackgroundColor(aje.q1(attributes.dimAmount, -16777216));
+        frameLayout.addView(this.s1, new FrameLayout.LayoutParams(-1, -1));
+        FrameLayout frameLayout2 = new FrameLayout(getContext());
+        frameLayout2.addView(this.r1, new FrameLayout.LayoutParams(-1, -2, 17));
+        frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(attributes.width, -2, 17));
+        this.q1 = frameLayout;
+        u().addView(this.q1);
+        FrameLayout frameLayout3 = this.q1;
+        WeakHashMap weakHashMap = fef.a;
+        vdf.c(frameLayout3);
+        xdf.i(this.q1, new bf(frameLayout2, (byte) 0));
+        this.q1.setVisibility(4);
+        long j = this.w1;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        b1 b1Var = this.x1;
+        if (i == 0) {
+            b1Var.run();
         } else {
-            rect.set(t9fVar.i().a, t9fVar.i().b, t9fVar.i().c, t9fVar.i().d);
+            nm.i3(b1Var, j);
         }
-        FrameLayout frameLayout = this.b;
-        frameLayout.setPadding(rect.left, rect.top, rect.right, rect.bottom + an.n);
-        frameLayout.requestLayout();
-        return w9fVar;
     }
 
-    @Override
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 1:
-                oo9 oo9Var = (oo9) recyclerView;
-                rn0.a(oo9Var, canvas, rectF, oo9Var, frameLayout);
-                return;
-            default:
-                oo9 oo9Var2 = (oo9) recyclerView;
-                rn0.a(oo9Var2, canvas, rectF, oo9Var2, frameLayout);
-                return;
-        }
+    public final ViewGroup u() {
+        return (ViewGroup) t(getContext()).getWindow().getDecorView();
     }
 }

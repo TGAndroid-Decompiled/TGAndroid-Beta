@@ -1,42 +1,48 @@
 package defpackage;
+public final class fe6 extends x1 {
+    public final ee6 a = new wp6();
+    public final int b;
+    public boolean c;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class fe6 implements RequestDelegate {
-    public final byte a = 1;
-    public final boolean b;
-    public final int c;
-    public final long d;
-    public final Object e;
-
-    public fe6(int i, long j, qhe qheVar, boolean z) {
-        this.b = z;
-        this.c = i;
-        this.d = j;
-        this.e = qheVar;
+    public fe6(int i) {
+        this.b = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.I1;
-                an.h3(new vt3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
-                return;
-            default:
-                an.h3(new vt3(tL_error, this.b, this.c, this.d, (qhe) obj));
-                return;
+    public final boolean b(im0 im0Var) {
+        if (this.c) {
+            im0 im0Var2 = (im0) ((wp6) this.a.b);
+            return true;
         }
+        return true;
     }
 
-    public fe6(LaunchActivity launchActivity, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.c = i;
-        this.d = j;
-        this.b = z;
+    @Override
+    public final im0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final km2 h(bt3 bt3Var) {
+        boolean z = false;
+        if (bt3Var.h) {
+            if (((wp6) this.a.c) != null) {
+                im0 e = bt3Var.h().e();
+                this.c = ((e instanceof v68) || (e instanceof ee6)) ? true : true;
+                return km2.a(bt3Var.e);
+            }
+            return null;
+        }
+        int i = bt3Var.g;
+        int i2 = this.b;
+        if (i >= i2) {
+            return new km2(-1, bt3Var.c + i2, false);
+        }
+        return null;
     }
 }

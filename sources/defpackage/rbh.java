@@ -1,10 +1,17 @@
 package defpackage;
-public final class rbh {
-    public static final rbh c = new Object();
-    public volatile Thread a;
-    public volatile rbh b;
+public final class rbh implements mz7 {
+    public static final rbh a = new Object();
 
-    public rbh() {
-        sgh.f.b(this, Thread.currentThread());
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

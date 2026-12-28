@@ -14,14 +14,14 @@ public class ShutterButton extends View {
     public DecelerateInterpolator b;
     public Paint c;
     public Paint d;
-    public e3b e;
-    public f3b f;
+    public fsa e;
+    public gsa f;
     public boolean h;
     public float n;
     public long r;
     public long s;
     public boolean w;
-    public d3b x;
+    public uaa x;
 
     private void setHighlighted(boolean z) {
         AnimatorSet animatorSet = new AnimatorSet();
@@ -38,23 +38,23 @@ public class ShutterButton extends View {
         animatorSet.start();
     }
 
-    public final void a(f3b f3bVar) {
-        if (this.f != f3bVar) {
-            this.f = f3bVar;
+    public final void a(gsa gsaVar) {
+        if (this.f != gsaVar) {
+            this.f = gsaVar;
             this.r = System.currentTimeMillis();
             this.s = 0L;
-            if (this.f != f3b.b) {
+            if (this.f != gsa.b) {
                 this.n = 0.0f;
             }
             invalidate();
         }
     }
 
-    public e3b getDelegate() {
+    public fsa getDelegate() {
         return this.e;
     }
 
-    public f3b getState() {
+    public gsa getState() {
         return this.f;
     }
 
@@ -65,7 +65,7 @@ public class ShutterButton extends View {
         int measuredWidth = getMeasuredWidth() / 2;
         int measuredHeight = getMeasuredHeight() / 2;
         Drawable drawable = this.a;
-        drawable.setBounds(measuredWidth - an.M(36.0f), measuredHeight - an.M(36.0f), an.M(36.0f) + measuredWidth, an.M(36.0f) + measuredHeight);
+        drawable.setBounds(measuredWidth - nm.M(36.0f), measuredHeight - nm.M(36.0f), nm.M(36.0f) + measuredWidth, nm.M(36.0f) + measuredHeight);
         drawable.draw(canvas);
         if (!this.h && getScaleX() == 1.0f) {
             if (this.n != 0.0f) {
@@ -78,10 +78,10 @@ public class ShutterButton extends View {
         paint2.setAlpha((int) (255.0f * scaleX));
         float f = measuredWidth;
         float f2 = measuredHeight;
-        canvas.drawCircle(f, f2, an.M(26.0f), paint2);
-        f3b f3bVar = this.f;
+        canvas.drawCircle(f, f2, nm.M(26.0f), paint2);
+        gsa gsaVar = this.f;
         float f3 = this.n;
-        if (f3bVar == f3b.b) {
+        if (gsaVar == gsa.b) {
             if (f3 != 1.0f) {
                 long abs = Math.abs(System.currentTimeMillis() - this.r);
                 if (abs > 17) {
@@ -96,9 +96,9 @@ public class ShutterButton extends View {
                 this.n = this.b.getInterpolation(((float) j) / 120.0f);
                 invalidate();
             }
-            canvas.drawCircle(f, f2, an.M(26.5f) * scaleX * this.n, paint);
+            canvas.drawCircle(f, f2, nm.M(26.5f) * scaleX * this.n, paint);
         } else if (f3 != 0.0f) {
-            canvas.drawCircle(f, f2, an.M(26.5f) * scaleX, paint);
+            canvas.drawCircle(f, f2, nm.M(26.5f) * scaleX, paint);
         }
     }
 
@@ -108,13 +108,13 @@ public class ShutterButton extends View {
         accessibilityNodeInfo.setClassName("android.widget.Button");
         accessibilityNodeInfo.setClickable(true);
         accessibilityNodeInfo.setLongClickable(true);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK.getId(), qo6.M0(2131754922, null)));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK.getId(), qo6.M0(2131754924, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK.getId(), ki6.M0(2131754922, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK.getId(), ki6.M0(2131754924, null)));
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(an.M(84.0f), an.M(84.0f));
+        setMeasuredDimension(nm.M(84.0f), nm.M(84.0f));
     }
 
     @Override
@@ -122,8 +122,8 @@ public class ShutterButton extends View {
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Components.ShutterButton.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
-    public void setDelegate(e3b e3bVar) {
-        this.e = e3bVar;
+    public void setDelegate(fsa fsaVar) {
+        this.e = fsaVar;
     }
 
     @Override

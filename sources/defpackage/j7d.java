@@ -1,23 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class j7d extends TLMethod {
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class j7d extends TLObject {
+    public ArrayList<tub> chats;
+    public ArrayList<cic> my_results;
+    public ArrayList<cic> results;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "messages.getPaidReactionPrivacy";
+        return "contacts.found";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.my_results = Vector.deserialize(inputSerializedData, new j57((byte) 26), z);
+        this.results = Vector.deserialize(inputSerializedData, new j57((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1193563562);
+        outputSerializedData.writeInt32(-1290580579);
+        Vector.serialize(outputSerializedData, this.my_results);
+        Vector.serialize(outputSerializedData, this.results);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

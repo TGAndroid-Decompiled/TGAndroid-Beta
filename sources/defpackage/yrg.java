@@ -1,6 +1,11 @@
 package defpackage;
 public abstract class yrg {
-    public abstract void a(Throwable th);
+    public void b() {
+    }
 
-    public abstract void b(t5f t5fVar);
+    public void c(el0 el0Var) {
+    }
+
+    public void a(int i, CharSequence charSequence) {
+    }
 }

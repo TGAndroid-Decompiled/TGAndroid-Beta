@@ -1,5 +1,12 @@
 package defpackage;
+public abstract class uhh {
+    public boolean a(int i, int i2) {
+        return true;
+    }
 
-import android.os.IInterface;
-public interface uhh extends IInterface {
+    public abstract boolean b(int i, int i2);
+
+    public abstract int c();
+
+    public abstract int d();
 }

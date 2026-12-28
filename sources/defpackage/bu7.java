@@ -1,74 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
-import java.util.ArrayList;
-import java.util.concurrent.Executor;
-public final class bu7 {
-    public static final Object b = new Object();
-    public static bu7 c;
-    public iv2 a;
+import android.app.Activity;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.l;
+public final class bu7 implements Runnable {
+    public final byte a;
+    public final gu7 b;
+    public final String c;
 
-    public static bu7 c() {
-        boolean z;
-        bu7 bu7Var;
-        synchronized (b) {
-            if (c != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            g4h.j("MlKitContext has not been initialized", z);
-            bu7Var = c;
-            g4h.h(bu7Var);
-        }
-        return bu7Var;
+    public bu7(gu7 gu7Var, String str, byte b) {
+        this.a = b;
+        this.b = gu7Var;
+        this.c = str;
     }
 
-    public static bu7 d(Context context, Executor executor) {
-        boolean z;
-        bu7 bu7Var;
-        synchronized (b) {
-            if (c == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            g4h.j("MlKitContext is already initialized", z);
-            ?? obj = new Object();
-            c = obj;
-            Context applicationContext = context.getApplicationContext();
-            if (applicationContext != null) {
-                context = applicationContext;
-            }
-            ArrayList h = new sa7(context, new mgf(MlKitComponentDiscoveryService.class, (byte) 23), (byte) 16).h();
-            ArrayList arrayList = new ArrayList();
-            ArrayList arrayList2 = new ArrayList();
-            yr2 yr2Var = fv2.q;
-            arrayList.addAll(h);
-            arrayList2.add(qu2.c(context, Context.class, new Class[0]));
-            arrayList2.add(qu2.c(obj, bu7.class, new Class[0]));
-            iv2 iv2Var = new iv2(executor, arrayList, arrayList2, yr2Var);
-            obj.a = iv2Var;
-            iv2Var.l(true);
-            bu7Var = c;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.a.presentFragment(new nrf(this.c));
+                return;
+            case 1:
+                gu7 gu7Var = this.b;
+                String str = this.c;
+                st7 st7Var = gu7Var.a;
+                l.c(str, st7Var.getCurrentAccount(), (FrameLayout) st7Var.getFragmentView(), null, gu7Var.b);
+                return;
+            case 2:
+                e21.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
+                return;
+            case 3:
+                gu7 gu7Var2 = this.b;
+                nm.g(this.c);
+                u41.b0(gu7Var2.a).i(ki6.M0(2131746860, null)).j();
+                return;
+            case 4:
+                e21.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
+                return;
+            case 5:
+                gu7 gu7Var3 = this.b;
+                nm.g(this.c);
+                u41.b0(gu7Var3.a).i(ki6.M0(2131746860, null)).j();
+                return;
+            case 6:
+                gu7 gu7Var4 = this.b;
+                String str2 = this.c;
+                String str3 = (String) gu7Var4.a().r4.W1.g;
+                if (TextUtils.isEmpty(str3)) {
+                    str3 = "https://tonviewer.com/";
+                } else if (!str3.endsWith("/")) {
+                    str3 = str3.concat("/");
+                }
+                Activity parentActivity = gu7Var4.a.getParentActivity();
+                e21.w(parentActivity, str3 + Uri.encode(str2), false);
+                return;
+            default:
+                e21.u(this.b.a.getParentActivity(), "https://fragment.com/username/".concat(this.c));
+                return;
         }
-        return bu7Var;
-    }
-
-    public final Object a(Class cls) {
-        boolean z;
-        if (c == this) {
-            z = true;
-        } else {
-            z = false;
-        }
-        g4h.j("MlKitContext has been deleted", z);
-        g4h.h(this.a);
-        return this.a.a(cls);
-    }
-
-    public final Context b() {
-        return (Context) a(Context.class);
     }
 }

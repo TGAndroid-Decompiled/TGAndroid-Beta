@@ -1,28 +1,19 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class y9d extends TLMethod {
-    public TLRPC.InputDocument id;
-    public int listened_duration;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.reportMusicListen";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-574826471);
-        this.id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.listened_duration);
+public abstract class y9d extends TLObject {
+    public static y9d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject z9dVar;
+        if (i != -843329861) {
+            if (i != -395967805) {
+                z9dVar = null;
+            } else {
+                z9dVar = new TLObject();
+            }
+        } else {
+            z9dVar = new z9d();
+        }
+        return (y9d) TLObject.TLdeserialize("messages.AllStickers", z9dVar, inputSerializedData, i, z);
     }
 }

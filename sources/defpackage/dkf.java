@@ -1,50 +1,29 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class dkf extends tif {
-    public static final dkf w = new dkf(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class dkf extends AnimatorListenerAdapter {
+    public final byte a;
+    public final fkf b;
 
-    public dkf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+    public dkf(fkf fkfVar, byte b) {
+        this.a = b;
+        this.b = fkfVar;
     }
 
     @Override
-    public final Object get(int i) {
-        pih.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fkf fkfVar = this.b;
+        switch (b) {
+            case 0:
+                fkfVar.r = 0;
+                fkfVar.invalidate();
+                return;
+            default:
+                fkfVar.s = 0;
+                fkfVar.invalidate();
+                return;
+        }
     }
 }

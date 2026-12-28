@@ -1,38 +1,27 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class tfc extends x9c {
-    public TLRPC.SendMessageAction action;
-    private int flags;
-    public int top_msg_id;
-    public long user_id;
+public abstract class tfc extends TLObject {
+    public boolean anonymous;
+    public int count;
+    public int flags;
+    public boolean my;
+    public cic peer_id;
+    public boolean top;
 
-    @Override
-    public final String getName() {
-        return "updateUserTyping";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.user_id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
+    public static tfc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_messageReactor_old;
+        if (i != -285158328) {
+            if (i != 1269016922) {
+                tL_messageReactor_old = null;
+            } else {
+                tL_messageReactor_old = new TLObject();
+            }
+        } else {
+            tL_messageReactor_old = new TLRPC.TL_messageReactor_old();
         }
-        this.action = TLRPC.SendMessageAction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(706199388);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt64(this.user_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.top_msg_id);
-        }
-        this.action.serializeToStream(outputSerializedData);
+        return (tfc) TLObject.TLdeserialize("MessageReactor", tL_messageReactor_old, inputSerializedData, i, z);
     }
 }

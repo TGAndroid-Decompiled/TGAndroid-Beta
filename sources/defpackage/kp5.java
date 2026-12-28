@@ -1,14 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class kp5 {
-    public final boolean a;
-    public final TLRPC.TL_messages_stickerSet b;
-    public final pp5 c;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.tl.TL_iv;
+public abstract class kp5 {
+    public String J;
+    public int K;
+    public m8 L;
+    public dz0 M;
+    public ld6 b;
+    public kx d;
+    public int e;
+    public View f;
+    public boolean h;
+    public tub n;
+    public boolean r;
+    public View s;
+    public qh6 w;
+    public VideoPlayerHolderBase x;
+    public gx y;
+    public int a = 0;
+    public final hd6 c = new hd6();
+    public final xo6 H = new xo6();
+    public ArrayList I = new ArrayList();
 
-    public kp5(pp5 pp5Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        this.c = pp5Var;
-        this.a = z;
-        this.b = tL_messages_stickerSet;
-    }
+    public abstract void a(my myVar, qge qgeVar);
+
+    public abstract boolean b(my myVar, TL_iv.PageBlock pageBlock);
 }

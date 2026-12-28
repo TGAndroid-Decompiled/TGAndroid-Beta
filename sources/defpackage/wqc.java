@@ -2,29 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class wqc extends TLObject {
-    public String domain;
-    public int expires;
-    public String payload;
-
+public final class wqc extends vqc {
     @Override
     public final String getName() {
-        return "wallet.proofChallenge";
+        return "starsTransactionPeer";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.payload = inputSerializedData.readString(z);
-        this.expires = inputSerializedData.readInt32(z);
-        this.domain = inputSerializedData.readString(z);
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1713105145);
-        outputSerializedData.writeString(this.payload);
-        outputSerializedData.writeInt32(this.expires);
-        outputSerializedData.writeString(this.domain);
+        outputSerializedData.writeInt32(-670195363);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

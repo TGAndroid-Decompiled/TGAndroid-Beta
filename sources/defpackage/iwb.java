@@ -1,78 +1,31 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 public final class iwb extends fwb {
-    public final hwb a;
-    public final TL_stories.TL_mediaAreaWeather b;
-    public View c;
-    public final jwb d;
-
-    public iwb(jwb jwbVar, TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather) {
-        this.d = jwbVar;
-        this.b = tL_mediaAreaWeather;
-        ?? tLObject = new TLObject();
-        tLObject.c = tL_mediaAreaWeather.emoji;
-        tLObject.d = (float) tL_mediaAreaWeather.temperature_c;
-        hwb hwbVar = new hwb(this, a.b, an.p);
-        this.a = hwbVar;
-        hwbVar.setMaxWidth(an.q.x);
-        hwbVar.setIsVideo(false);
-        hwbVar.d(mfe.w0, tLObject.c);
-        hwbVar.setText(tLObject.a());
-        hwbVar.e(3, tL_mediaAreaWeather.color);
-        hwbVar.f();
-    }
-
     @Override
-    public final void a(Canvas canvas, float f) {
-        int widthInternal;
-        int heightInternal;
-        jwb jwbVar = this.d;
-        double d = jwbVar.d;
-        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = this.b;
-        TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaWeather.coordinates;
-        double d2 = (mediaAreaCoordinates.x * d) / 100.0d;
-        double d3 = jwbVar.e;
-        double d4 = (mediaAreaCoordinates.y * d3) / 100.0d;
-        float f2 = (float) ((d * mediaAreaCoordinates.w) / 100.0d);
-        canvas.save();
-        canvas.translate((float) (d2 + jwbVar.b), (float) (d4 + jwbVar.c));
-        hwb hwbVar = this.a;
-        float min = Math.min(f2 / ((hwbVar.getWidthInternal() - hwbVar.getPaddingLeft()) - hwbVar.getPaddingRight()), ((float) ((d3 * mediaAreaCoordinates.h) / 100.0d)) / ((hwbVar.getHeightInternal() - hwbVar.getPaddingTop()) - hwbVar.getPaddingBottom()));
-        canvas.scale(min, min);
-        double d5 = tL_mediaAreaWeather.coordinates.rotation;
-        if (d5 != 0.0d) {
-            canvas.rotate((float) d5);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-15361);
+        this.flags = readInt32;
+        this.channel = TLObject.hasFlag(readInt32, 1);
+        this.broadcast = TLObject.hasFlag(this.flags, 2);
+        this.isPublic = TLObject.hasFlag(this.flags, 4);
+        this.megagroup = TLObject.hasFlag(this.flags, 8);
+        this.request_needed = TLObject.hasFlag(this.flags, 64);
+        this.verified = TLObject.hasFlag(this.flags, 128);
+        this.scam = TLObject.hasFlag(this.flags, 256);
+        this.fake = TLObject.hasFlag(this.flags, 512);
+        this.title = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.about = inputSerializedData.readString(z);
         }
-        canvas.translate(((-widthInternal) / 2.0f) - hwbVar.getPaddingLeft(), ((-heightInternal) / 2.0f) - hwbVar.getPaddingTop());
-        hwbVar.a(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void b(boolean z) {
-        hwb hwbVar = this.a;
-        if (z) {
-            hwbVar.O = true;
-            if (hwbVar.P) {
-                hwbVar.s.H();
-                return;
-            } else {
-                hwbVar.r.H();
-                return;
-            }
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.participants_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.participants = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
         }
-        hwbVar.O = false;
-        hwbVar.r.J();
-        hwbVar.s.J();
-    }
-
-    @Override
-    public final void c(View view) {
-        this.c = view;
+        this.color = inputSerializedData.readInt32(z);
     }
 }

@@ -1,154 +1,310 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.s;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class yn0 extends ViewOutlineProvider {
-    public final byte a;
-    public final Object b;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.opengl.GLES20;
+import java.nio.Buffer;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+public final class yn0 {
+    public FloatBuffer e;
+    public FloatBuffer f;
+    public FloatBuffer g;
+    public boolean h;
+    public int l;
+    public int m;
+    public ByteBuffer o;
+    public Bitmap p;
+    public boolean q;
+    public tn0 t;
+    public int a = 1;
+    public int b = 1;
+    public boolean c = false;
+    public final un0[] d = new un0[2];
+    public final float[] i = new float[9];
+    public final float[] j = new float[16];
+    public final Object k = new Object();
+    public final Object n = new Object();
+    public final int[] r = new int[3];
+    public final int[] s = new int[3];
+    public final qz u = new qz(this, (byte) 15);
+    public final Matrix v = new Matrix();
 
-    public yn0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void a(int i, int i2, int i3, float[] fArr) {
+        char c;
+        float f;
+        Object obj;
+        if (fArr != null) {
+            c = 1;
+        } else {
+            c = 0;
+        }
+        un0 un0Var = this.d[c];
+        if (un0Var != null) {
+            GLES20.glBindFramebuffer(36160, this.r[0]);
+            GLES20.glViewport(0, 0, this.a, this.b);
+            GLES20.glClear(16384);
+            GLES20.glUseProgram(un0Var.a);
+            GLES20.glUniform1i(un0Var.e, 0);
+            GLES20.glActiveTexture(33984);
+            if (c != 0) {
+                GLES20.glBindTexture(36197, i);
+            } else {
+                GLES20.glBindTexture(3553, i);
+            }
+            GLES20.glEnableVertexAttribArray(un0Var.c);
+            GLES20.glVertexAttribPointer(un0Var.c, 2, 5126, false, 8, (Buffer) this.g);
+            GLES20.glEnableVertexAttribArray(un0Var.b);
+            GLES20.glVertexAttribPointer(un0Var.b, 2, 5126, false, 8, (Buffer) this.e);
+            GLES20.glUniform2f(un0Var.f, this.a, this.b);
+            float f2 = i2;
+            float f3 = i3;
+            GLES20.glUniform2f(un0Var.g, f2, f3);
+            GLES20.glUniform1i(un0Var.j, 0);
+            int i4 = un0Var.k;
+            float f4 = 1.0f;
+            if (c != 0) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            GLES20.glUniform1f(i4, f);
+            if (c != 0) {
+                GLES20.glUniformMatrix4fv(un0Var.l, 1, false, fArr, 0);
+            }
+            int i5 = un0Var.m;
+            if (c == 0) {
+                f4 = 0.0f;
+            }
+            GLES20.glUniform1f(i5, f4);
+            vka.a(un0Var.h, this.l);
+            vka.a(un0Var.i, this.m);
+            synchronized (this.k) {
+                GLES20.glUniformMatrix4fv(un0Var.d, 1, false, this.j, 0);
+            }
+            GLES20.glDrawArrays(5, 0, 4);
+            if (c != 0) {
+                un0Var = this.d[0];
+                if (un0Var == null) {
+                    return;
+                }
+                GLES20.glUseProgram(un0Var.a);
+                GLES20.glEnableVertexAttribArray(un0Var.c);
+                GLES20.glVertexAttribPointer(un0Var.c, 2, 5126, false, 8, (Buffer) this.g);
+                GLES20.glEnableVertexAttribArray(un0Var.b);
+                GLES20.glVertexAttribPointer(un0Var.b, 2, 5126, false, 8, (Buffer) this.e);
+                GLES20.glUniform2f(un0Var.f, this.a, this.b);
+                GLES20.glUniform2f(un0Var.g, f2, f3);
+                GLES20.glUniform1i(un0Var.j, 0);
+                vka.a(un0Var.h, this.l);
+                vka.a(un0Var.i, this.m);
+                GLES20.glUniform1f(un0Var.k, 0.0f);
+                synchronized (this.k) {
+                    GLES20.glUniformMatrix4fv(un0Var.d, 1, false, this.j, 0);
+                }
+            }
+            GLES20.glBindFramebuffer(36160, this.r[1]);
+            GLES20.glUniform1i(un0Var.j, 1);
+            GLES20.glUniform1i(un0Var.e, 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, this.s[0]);
+            GLES20.glDrawArrays(5, 0, 4);
+            GLES20.glBindFramebuffer(36160, this.r[2]);
+            int i6 = this.a;
+            int i7 = (this.c ? 1 : 0) << 1;
+            GLES20.glViewport(0, 0, i6 + i7, this.b + i7);
+            GLES20.glClear(16384);
+            GLES20.glEnableVertexAttribArray(un0Var.b);
+            GLES20.glVertexAttribPointer(un0Var.b, 2, 5126, false, 8, (Buffer) this.f);
+            GLES20.glUniform1i(un0Var.j, 2);
+            GLES20.glUniform1i(un0Var.e, 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, this.s[1]);
+            tn0 tn0Var = this.t;
+            if (tn0Var != null) {
+                obj = tn0Var.h;
+            } else {
+                obj = null;
+            }
+            if (obj != null) {
+                synchronized (obj) {
+                    GLES20.glDrawArrays(5, 0, 4);
+                }
+            } else {
+                GLES20.glDrawArrays(5, 0, 4);
+            }
+            ByteBuffer byteBuffer = this.o;
+            if (byteBuffer != null) {
+                byteBuffer.rewind();
+                int i8 = this.a;
+                int i9 = (this.c ? 1 : 0) << 1;
+                GLES20.glReadPixels(0, 0, i8 + i9, this.b + i9, 6408, 5121, this.o);
+                synchronized (this.n) {
+                    this.p.copyPixelsFromBuffer(this.o);
+                    this.q = true;
+                }
+                GLES20.glBindFramebuffer(36160, 0);
+            }
+            nm.r(this.u);
+            nm.h3(this.u);
+        }
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        float f;
-        a aVar;
-        float f2 = 0.0f;
-        switch (this.a) {
-            case 0:
-                ((eo0) this.b).getOutline(outline);
-                return;
-            case 1:
-                pga pgaVar = (pga) this.b;
-                iu0 iu0Var = (iu0) pgaVar.c;
-                RectF rectF = (RectF) pgaVar.b;
-                d93 d93Var = iu0.I;
-                iu0Var.q0(rectF);
-                dr drVar = iu0Var.s;
-                if (drVar != null) {
-                    float height = ((RectF) drVar.a).height() / 2.0f;
-                    float u0 = iu0Var.u0();
-                    f2 = Math.min(an.V1(height, u0, iu0Var.x), Math.max(height, u0));
-                }
-                outline.setRoundRect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom, f2);
-                return;
-            case 2:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ((mc1) this.b).d);
-                return;
-            case 3:
-                rx1 rx1Var = (rx1) this.b;
-                ImageReceiver imageReceiver = (ImageReceiver) view.getTag(2131296593);
-                if (imageReceiver != null) {
-                    int[] iArr = imageReceiver.a1;
-                    int i = 0;
-                    for (int i2 = 0; i2 < 4; i2++) {
-                        i = Math.max(i, iArr[i2]);
+    public final boolean b(float f, int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        this.a = (int) Math.round(Math.sqrt(f * 324.0f));
+        this.b = (int) Math.round(Math.sqrt(324.0f / f));
+        this.c = i;
+        if (!this.h) {
+            Matrix matrix = new Matrix();
+            Matrix matrix2 = this.v;
+            matrix.invert(matrix2);
+            matrix2.preScale(1.0f, 1.0f);
+            matrix2.postScale(1.0f, 1.0f);
+            c(matrix2);
+        }
+        float[] fArr = new float[8];
+        fArr[0] = -1.0f;
+        fArr[1] = 1.0f;
+        fArr[2] = 1.0f;
+        fArr[3] = 1.0f;
+        fArr[4] = -1.0f;
+        fArr[5] = -1.0f;
+        fArr[6] = 1.0f;
+        fArr[7] = -1.0f;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
+        allocateDirect.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
+        this.e = asFloatBuffer;
+        asFloatBuffer.put(fArr);
+        this.e.position(0);
+        for (int i6 = 0; i6 < 4; i6++) {
+            int i7 = i6 << 1;
+            fArr[i7] = ((i4 - i) / this.a) * fArr[i7];
+            int i8 = i7 + 1;
+            fArr[i8] = ((i5 - i) / this.b) * fArr[i8];
+        }
+        ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(32);
+        allocateDirect2.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer2 = allocateDirect2.asFloatBuffer();
+        this.f = asFloatBuffer2;
+        asFloatBuffer2.put(fArr);
+        this.f.position(0);
+        ByteBuffer allocateDirect3 = ByteBuffer.allocateDirect(32);
+        allocateDirect3.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer3 = allocateDirect3.asFloatBuffer();
+        this.g = asFloatBuffer3;
+        asFloatBuffer3.put(new float[]{0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f});
+        this.g.position(0);
+        String z2 = nm.z2(null, 2131623943);
+        String z22 = nm.z2(null, 2131623942);
+        if (z2 != null && z22 != null) {
+            int i9 = 0;
+            while (true) {
+                if (i9 < 2) {
+                    if (i9 == 1) {
+                        z22 = "#extension GL_OES_EGL_image_external : require\n" + z22.replace("sampler2D tex", "samplerExternalOES tex");
                     }
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i);
-                    return;
-                }
-                outline.setOval(0, 0, an.g3(rx1Var.p8(), pxa.B0), an.g3(rx1Var.p8(), pxa.B0));
-                return;
-            case 4:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.b;
-                t42 t42Var = chatAttachAlertPhotoLayout.d;
-                float f3 = t42Var.S1[1];
-                je1 je1Var = t42Var.J4;
-                if (je1Var != null) {
-                    f = je1Var.d() + an.M(16.0f);
-                } else {
-                    f = 0.0f;
-                }
-                int min = (int) Math.min((t42Var.d.getTranslationY() + (f3 - f)) - view.getTranslationY(), view.getMeasuredHeight());
-                if (chatAttachAlertPhotoLayout.q0) {
-                    min = view.getMeasuredHeight();
-                } else if (chatAttachAlertPhotoLayout.s0) {
-                    min = an.Y1(chatAttachAlertPhotoLayout.t0, min, view.getMeasuredHeight());
-                }
-                boolean z = chatAttachAlertPhotoLayout.s0;
-                if (z) {
-                    RectF rectF2 = an.P;
-                    rectF2.set(kl4.z(1.0f, chatAttachAlertPhotoLayout.t0, 0.0f, chatAttachAlertPhotoLayout.P1), Math.max(chatAttachAlertPhotoLayout.M1, chatAttachAlertPhotoLayout.v0(view)), chatAttachAlertPhotoLayout.O1, Math.min(chatAttachAlertPhotoLayout.N1, chatAttachAlertPhotoLayout.u0(view)));
-                    outline.setRect((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, Math.min(min, (int) rectF2.bottom));
-                    return;
-                } else if (!z && !chatAttachAlertPhotoLayout.q0) {
-                    int M = an.M(16.0f);
-                    outline.setRoundRect(0, (int) chatAttachAlertPhotoLayout.o0, view.getMeasuredWidth() + M, Math.min(min, view.getMeasuredHeight()) + M, M);
-                    return;
-                } else {
-                    outline.setRect(0, 0, view.getMeasuredWidth(), Math.min(min, view.getMeasuredHeight()));
-                    return;
-                }
-            case 5:
-                int M2 = an.M(16.0f);
-                g92 g92Var = (g92) this.b;
-                if ((view.getTag() instanceof Integer) && g92Var.O(((Integer) view.getTag()).intValue()) == 0) {
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth() + M2, view.getMeasuredHeight() + M2, M2);
-                    return;
-                } else {
-                    outline.setRoundRect(-M2, 0, view.getMeasuredWidth(), view.getMeasuredHeight() + M2, M2);
-                    return;
-                }
-            case 6:
-                if (((s) this.b).Y1 != null) {
-                    outline.setRect(0, 0, view.getWidth(), view.getHeight());
-                    return;
-                } else {
-                    outline.setOval(0, 0, view.getWidth(), view.getHeight());
-                    return;
-                }
-            case 7:
-                outline.setRoundRect(0, ((ri7) this.b).a0 + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), an.M(8.0f));
-                return;
-            case 8:
-                int M3 = an.M(12.0f);
-                aVar = ((e) ((PremiumPreviewFragment) this.b)).actionBar;
-                outline.setRoundRect(M3, an.M(12.0f) + aVar.getBottom(), view.getWidth() - an.M(12.0f), an.M(16.0f) + view.getMeasuredHeight(), an.M(16.0f));
-                return;
-            case 9:
-                gqe gqeVar = (gqe) this.b;
-                float f4 = gqeVar.U;
-                if (f4 >= 0.0f) {
-                    if (f4 < 1.0f) {
-                        outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                        return;
-                    } else {
-                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), gqeVar.U);
-                        return;
+                    int h = pk4.h(35633, z2);
+                    int h2 = pk4.h(35632, z22);
+                    if (h == 0 || h2 == 0) {
+                        break;
                     }
-                } else if (!gqeVar.Q) {
-                    outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                    return;
-                } else {
-                    int measuredWidth = view.getMeasuredWidth();
-                    int measuredHeight = view.getMeasuredHeight();
-                    if (gqeVar.Q) {
-                        f2 = an.M(4.0f);
+                    int glCreateProgram = GLES20.glCreateProgram();
+                    GLES20.glAttachShader(glCreateProgram, h);
+                    GLES20.glAttachShader(glCreateProgram, h2);
+                    GLES20.glBindAttribLocation(glCreateProgram, 0, "p");
+                    GLES20.glBindAttribLocation(glCreateProgram, 1, "inputuv");
+                    GLES20.glLinkProgram(glCreateProgram);
+                    int[] iArr = new int[1];
+                    GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+                    if (iArr[0] == 0) {
+                        GLES20.glDeleteProgram(glCreateProgram);
+                        return false;
                     }
-                    outline.setRoundRect(0, 0, measuredWidth, measuredHeight, f2);
-                    return;
-                }
-            default:
-                xse xseVar = (xse) this.b;
-                int i3 = (xseVar.b > 1.0f ? 1 : (xseVar.b == 1.0f ? 0 : -1));
-                float f5 = xseVar.S;
-                if (i3 < 0) {
-                    outline.setRect((int) f5, (int) xseVar.R, (int) (view.getMeasuredWidth() - xseVar.S), (int) (view.getMeasuredHeight() - xseVar.R));
-                    return;
+                    ?? obj = new Object();
+                    obj.a = glCreateProgram;
+                    obj.b = GLES20.glGetAttribLocation(glCreateProgram, "p");
+                    obj.c = GLES20.glGetAttribLocation(glCreateProgram, "inputuv");
+                    obj.d = GLES20.glGetUniformLocation(glCreateProgram, "matrix");
+                    obj.e = GLES20.glGetUniformLocation(glCreateProgram, "tex");
+                    obj.f = GLES20.glGetUniformLocation(glCreateProgram, "sz");
+                    obj.g = GLES20.glGetUniformLocation(glCreateProgram, "texSz");
+                    obj.h = GLES20.glGetUniformLocation(glCreateProgram, "gtop");
+                    obj.i = GLES20.glGetUniformLocation(glCreateProgram, "gbottom");
+                    obj.j = GLES20.glGetUniformLocation(glCreateProgram, "step");
+                    obj.l = GLES20.glGetUniformLocation(glCreateProgram, "videoMatrix");
+                    obj.m = GLES20.glGetUniformLocation(glCreateProgram, "hasVideoMatrix");
+                    obj.k = GLES20.glGetUniformLocation(glCreateProgram, "flipy");
+                    this.d[i9] = obj;
+                    i9++;
                 } else {
-                    outline.setRoundRect((int) f5, (int) xseVar.R, (int) (view.getMeasuredWidth() - xseVar.S), (int) (view.getMeasuredHeight() - xseVar.R), xseVar.b);
-                    return;
+                    int[] iArr2 = this.r;
+                    GLES20.glGenFramebuffers(3, iArr2, 0);
+                    int[] iArr3 = this.s;
+                    GLES20.glGenTextures(3, iArr3, 0);
+                    for (int i10 = 0; i10 < 3; i10++) {
+                        GLES20.glBindTexture(3553, iArr3[i10]);
+                        int i11 = this.a;
+                        if (i10 == 2) {
+                            i2 = i << 1;
+                        } else {
+                            i2 = 0;
+                        }
+                        int i12 = i11 + i2;
+                        int i13 = this.b;
+                        if (i10 == 2) {
+                            i3 = i << 1;
+                        } else {
+                            i3 = 0;
+                        }
+                        GLES20.glTexImage2D(3553, 0, 6408, i12, i13 + i3, 0, 6408, 5121, null);
+                        GLES20.glTexParameteri(3553, 10242, 33071);
+                        GLES20.glTexParameteri(3553, 10243, 33071);
+                        GLES20.glTexParameteri(3553, 10241, 9729);
+                        GLES20.glTexParameteri(3553, 10240, 9729);
+                        GLES20.glBindFramebuffer(36160, iArr2[i10]);
+                        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr3[i10], 0);
+                        if (GLES20.glCheckFramebufferStatus(36160) == 36053) {
+                        }
+                    }
+                    GLES20.glBindFramebuffer(36160, 0);
+                    int i14 = i << 1;
+                    this.p = Bitmap.createBitmap(this.a + i14, this.b + i14, Bitmap.Config.ARGB_8888);
+                    this.o = ByteBuffer.allocateDirect(((i14 + this.b) * (this.a + i14)) << 2);
+                    return true;
                 }
+            }
+        }
+        return false;
+    }
+
+    public final void c(Matrix matrix) {
+        this.h = true;
+        matrix.getValues(this.i);
+        synchronized (this.k) {
+            float[] fArr = this.j;
+            float[] fArr2 = this.i;
+            fArr[0] = fArr2[0];
+            fArr[1] = fArr2[3];
+            fArr[2] = 0.0f;
+            fArr[3] = fArr2[6];
+            fArr[4] = fArr2[1];
+            fArr[5] = fArr2[4];
+            fArr[6] = 0.0f;
+            fArr[7] = fArr2[7];
+            fArr[8] = 0.0f;
+            fArr[9] = 0.0f;
+            fArr[10] = 1.0f;
+            fArr[11] = 0.0f;
+            fArr[12] = fArr2[2];
+            fArr[13] = fArr2[5];
+            fArr[14] = 0.0f;
+            fArr[15] = fArr2[8];
         }
     }
 }

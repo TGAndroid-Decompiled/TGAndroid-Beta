@@ -1,24 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class wec extends x9c {
-    public TLRPC.auth_SentCode sent_code;
+import org.telegram.tgnet.Vector;
+public final class wec extends ibc {
+    public ArrayList<nsc> list;
 
     @Override
     public final String getName() {
-        return "updateSentPhoneCode";
+        return "messageActionTodoAppendTasks";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.sent_code = TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.list = Vector.deserialize(inputSerializedData, new dpb((byte) 19), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1347068303);
-        this.sent_code.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-940721021);
+        Vector.serialize(outputSerializedData, this.list);
     }
 }

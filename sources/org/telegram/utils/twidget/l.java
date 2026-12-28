@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class l implements h7f, x7f {
+public final class l implements sxf, hyf {
     public final byte a;
     public final byte[] b;
     public final Object c;
@@ -11,13 +11,13 @@ public final class l implements h7f, x7f {
     }
 
     @Override
-    public final void mo21run() {
+    public final void mo22run() {
         byte b = this.a;
         byte[] bArr = this.b;
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((i7f) obj).a(bArr);
+                ((txf) obj).a(bArr);
                 return;
             default:
                 ((WidgetEngineBackend) obj).lambda$send$11(bArr);

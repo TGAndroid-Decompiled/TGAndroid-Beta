@@ -1,51 +1,51 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-public final class ebe extends kv2 {
-    public final gva d;
-    public final Matrix e;
-    public final Matrix f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ebe extends TLMethod {
+    public h2c channel;
+    public lub filter;
+    private int flags;
+    public boolean force;
+    public int limit;
+    public int pts;
 
-    public ebe() {
-        super((byte) 3);
-        this.d = new gva(Shader.TileMode.CLAMP);
-        this.e = new Matrix();
-        this.f = new Matrix();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        bid bidVar;
+        if (i != -761405123) {
+            if (i != 364083073) {
+                if (i != 1041346555) {
+                    bidVar = null;
+                } else {
+                    bidVar = new bid();
+                }
+            } else {
+                bidVar = new bid();
+            }
+        } else {
+            bidVar = new bid();
+        }
+        return (bid) TLObject.TLdeserialize("updates.ChannelDifference", bidVar, inputSerializedData, i, z);
     }
 
     @Override
-    public final void j0(Canvas canvas, m2f m2fVar) {
-        Bitmap bitmap = m2fVar.h;
-        Paint paint = (Paint) this.a;
-        paint.setAlpha(m2fVar.a);
-        canvas.save();
-        Matrix matrix = m2fVar.c;
-        canvas.concat(matrix);
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-        canvas.restore();
-        Bitmap d = m2fVar.d();
-        gva gvaVar = this.d;
-        gvaVar.c(d);
-        Matrix matrix2 = m2fVar.d;
-        Matrix matrix3 = this.f;
-        matrix2.invert(matrix3);
-        Matrix matrix4 = this.e;
-        matrix4.set(matrix);
-        matrix4.postConcat(matrix3);
-        BitmapShader bitmapShader = gvaVar.d;
-        bitmapShader.setLocalMatrix(matrix4);
-        Paint paint2 = (Paint) this.c;
-        paint2.setShader(bitmapShader);
-        Bitmap bitmap2 = m2fVar.k;
-        paint2.setAlpha(m2fVar.a);
-        canvas.save();
-        canvas.concat(matrix2);
-        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, paint2);
-        canvas.restore();
+    public final String getName() {
+        return "updates.getChannelDifference";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(51854712);
+        int flag = TLObject.setFlag(this.flags, 1, this.force);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        ((mub) this.filter).getClass();
+        outputSerializedData.writeInt32(-1798033689);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

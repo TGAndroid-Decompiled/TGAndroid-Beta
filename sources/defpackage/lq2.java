@@ -1,259 +1,188 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class lq2 {
-    public static final lq2 h = new lq2(1, 2, 3, null, -1, -1);
-    public static final lq2 i = new lq2(1, 1, 2, null, -1, -1);
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final byte[] d;
-    public final int e;
-    public final int f;
-    public int g;
+import android.graphics.Bitmap;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class lq2 implements w7f {
+    public final byte a;
+    public final boolean b;
+    public final uv7 c;
 
-    static {
-        String str = ghe.a;
-        j = "0";
-        k = "1";
-        l = "2";
-        m = "3";
-        n = "4";
-        o = "5";
+    public lq2(uv7 uv7Var, boolean z, byte b) {
+        this.a = b;
+        this.c = uv7Var;
+        this.b = z;
     }
 
-    public lq2(int i2, int i3, int i4, byte[] bArr, int i5, int i6) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = bArr;
-        this.e = i5;
-        this.f = i6;
-    }
-
-    public static String b(int i2) {
-        if (i2 != -1) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    return ayb.i(i2, "Undefined color range ");
-                }
-                return "Limited range";
-            }
-            return "Full range";
-        }
-        return "Unset color range";
-    }
-
-    public static String c(int i2) {
-        if (i2 != -1) {
-            if (i2 != 6) {
-                if (i2 != 1) {
-                    if (i2 != 2) {
-                        return ayb.i(i2, "Undefined color space ");
-                    }
-                    return "BT601";
-                }
-                return "BT709";
-            }
-            return "BT2020";
-        }
-        return "Unset color space";
-    }
-
-    public static int d(int i2) {
-        if (i2 != 1) {
-            if (i2 != 2) {
-                if (i2 != 6) {
-                    if (i2 != 7) {
-                        if (i2 != 10) {
-                            return 1;
-                        }
-                        return 4;
-                    }
-                    return 18;
-                }
-                return 16;
-            }
-            return 13;
-        }
-        return 8;
-    }
-
-    public static String e(int i2) {
-        if (i2 != -1) {
-            if (i2 != 10) {
-                if (i2 != 1) {
-                    if (i2 != 2) {
-                        if (i2 != 3) {
-                            if (i2 != 6) {
-                                if (i2 != 7) {
-                                    return ayb.i(i2, "Undefined color transfer ");
-                                }
-                                return "HLG";
-                            }
-                            return "ST2084 PQ";
-                        }
-                        return "SDR SMPTE 170M";
-                    }
-                    return "sRGB";
-                }
-                return "Linear";
-            }
-            return "Gamma 2.2";
-        }
-        return "Unset color transfer";
-    }
-
-    public static boolean g(lq2 lq2Var) {
-        if (lq2Var == null) {
-            return true;
-        }
-        int i2 = lq2Var.a;
-        if (i2 == -1 || i2 == 1 || i2 == 2) {
-            int i3 = lq2Var.b;
-            if (i3 == -1 || i3 == 2) {
-                int i4 = lq2Var.c;
-                if ((i4 == -1 || i4 == 3) && lq2Var.d == null) {
-                    int i5 = lq2Var.f;
-                    if (i5 == -1 || i5 == 8) {
-                        int i6 = lq2Var.e;
-                        if (i6 == -1 || i6 == 8) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static boolean h(lq2 lq2Var) {
-        if (lq2Var != null) {
-            int i2 = lq2Var.c;
-            if (i2 == 7 || i2 == 6) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static int i(int i2) {
-        if (i2 == 1) {
-            return 1;
-        }
-        if (i2 == 9) {
-            return 6;
-        }
-        if (i2 != 4 && i2 != 5 && i2 != 6 && i2 != 7) {
-            return -1;
-        }
-        return 2;
-    }
-
-    public static int j(int i2) {
-        if (i2 != 1) {
-            if (i2 != 4) {
-                if (i2 != 13) {
-                    if (i2 == 16) {
-                        return 6;
-                    }
-                    if (i2 == 18) {
-                        return 7;
-                    }
-                    if (i2 != 6 && i2 != 7) {
-                        return -1;
-                    }
-                    return 3;
-                }
-                return 2;
-            }
-            return 10;
-        }
-        return 3;
-    }
-
-    public final kq2 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.c = this.c;
-        obj.e = this.d;
-        obj.d = this.e;
-        obj.f = this.f;
-        return obj;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && lq2.class == obj.getClass()) {
-            lq2 lq2Var = (lq2) obj;
-            if (this.a == lq2Var.a && this.b == lq2Var.b && this.c == lq2Var.c && Arrays.equals(this.d, lq2Var.d) && this.e == lq2Var.e && this.f == lq2Var.f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean f() {
-        if (this.a != -1 && this.b != -1 && this.c != -1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i2 = this.g;
-        if (i2 == 0) {
-            int hashCode = ((((Arrays.hashCode(this.d) + ((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31)) * 31) + this.e) * 31) + this.f;
-            this.g = hashCode;
-            return hashCode;
-        }
-        return i2;
-    }
-
-    public final String toString() {
+    @Override
+    public final void a(Object obj, Object obj2) {
         boolean z;
-        String str;
-        StringBuilder sb = new StringBuilder("ColorInfo(");
-        sb.append(c(this.a));
-        sb.append(", ");
-        sb.append(b(this.b));
-        sb.append(", ");
-        sb.append(e(this.c));
-        sb.append(", ");
-        if (this.d != null) {
-            z = true;
-        } else {
-            z = false;
+        float f;
+        uua uuaVar;
+        TLRPC.PhotoSize y;
+        byte b = this.a;
+        int i = 0;
+        boolean z2 = this.b;
+        uv7 uv7Var = this.c;
+        switch (b) {
+            case 0:
+                tq2 tq2Var = (tq2) uv7Var;
+                TLEnumObject tLEnumObject = (TLEnumObject) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    boolean equals = TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text);
+                    ViewGroup viewGroup = tq2Var.b;
+                    if (equals) {
+                        cr2.f(new u41((FrameLayout) viewGroup, tq2Var.K0), 2, z2);
+                        tq2Var.m1.E(0);
+                        return;
+                    }
+                    vs8.v((FrameLayout) viewGroup, tq2Var.K0, tL_error, false);
+                    return;
+                }
+                cr2.f(new u41((FrameLayout) tq2Var.b, tq2Var.K0), 1, z2);
+                tq2Var.m1.E(0);
+                return;
+            case 1:
+                ProfileActivity profileActivity = (ProfileActivity) uv7Var;
+                Integer num = (Integer) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                RectF rectF = ProfileActivity.o7;
+                if (!profileActivity.i2()) {
+                    if (u41.a(profileActivity)) {
+                        if (num.intValue() == 1) {
+                            u41.l(null, profileActivity, z2).j();
+                        } else if (num.intValue() == 2) {
+                            u41.l(fj3.s(profileActivity.h1), profileActivity, z2).j();
+                        } else if (tL_error2 != null) {
+                            u41.e0(tL_error2);
+                        }
+                    }
+                    h64 h64Var = profileActivity.b2;
+                    if (h64Var != null) {
+                        h64Var.k();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                xjb xjbVar = (xjb) uv7Var;
+                Bitmap bitmap = (Bitmap) obj2;
+                int i2 = xjbVar.c;
+                if (obj != null && xjbVar.t2 == null && !xjbVar.a0 && xjbVar.I()) {
+                    if (z2) {
+                        if (xjbVar.O1 != null) {
+                            xjbVar.t();
+                            xjbVar.O1.j = true;
+                            if (obj instanceof uu6) {
+                                bjb bjbVar = xjbVar.z1;
+                                bjbVar.U(bjbVar.b0(((uu6) obj).I, false));
+                            } else if (obj instanceof TLObject) {
+                                bjb bjbVar2 = xjbVar.z1;
+                                TLObject tLObject = (TLObject) obj;
+                                bjbVar2.V1 = true;
+                                u58 u58Var = bjbVar2.v0;
+                                if ((tLObject instanceof TLRPC.Photo) && (y = og4.y(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false)) != null) {
+                                    f = y.w / y.h;
+                                } else {
+                                    f = 1.0f;
+                                }
+                                if (f > 1.0f) {
+                                    float floor = (float) Math.floor(Math.max(bjbVar2.x1, u58Var.getMeasuredWidth()) * 0.5d);
+                                    uuaVar = new uua(floor, floor / f);
+                                } else {
+                                    float floor2 = (float) Math.floor(Math.max(bjbVar2.y1, u58Var.getMeasuredHeight()) * 0.5d);
+                                    uuaVar = new uua(f * floor2, floor2);
+                                }
+                                ei8 ei8Var = new ei8(bjbVar2.getContext(), bjbVar2.V(), uuaVar, tLObject);
+                                ei8Var.setDelegate(bjbVar2);
+                                u58Var.addView(ei8Var);
+                                bjbVar2.W();
+                                bjbVar2.U(ei8Var);
+                            }
+                            xjbVar.d(false);
+                        } else {
+                            return;
+                        }
+                    } else {
+                        xjbVar.i0(false, true);
+                        xjbVar.U0.a(xjbVar.S1);
+                        de9 de9Var = xjbVar.S0;
+                        if (xjbVar.S1 == 1) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        de9Var.r0 = -1.0f;
+                        de9Var.s0 = z;
+                        de9Var.invalidate();
+                        xjbVar.d(false);
+                        boolean z3 = obj instanceof uu6;
+                        if (z3) {
+                            uu6 uu6Var = (uu6) obj;
+                            if (uu6Var.b && !uu6Var.d()) {
+                                i = 1;
+                            }
+                            xjbVar.S1 = i;
+                            kgb l = kgb.l(uu6Var);
+                            l.M0 = bitmap;
+                            l.J0 = xjbVar.z0;
+                            l.K0 = xjbVar.A0;
+                            l.z();
+                            xjbVar.P1 = true;
+                            if (xjbVar.E0.i()) {
+                                xjbVar.K1 = null;
+                                l.P = 1.0f;
+                                if (xjbVar.E0.l(l)) {
+                                    xjbVar.O1 = kgb.a(xjbVar.E0.getLayout(), xjbVar.E0.getContent());
+                                }
+                                xjbVar.m0(true);
+                            } else {
+                                l.A();
+                                xjbVar.O1 = l;
+                                if (z3) {
+                                    fb1.a(i2, l);
+                                }
+                                xjbVar.J(1, true);
+                            }
+                        } else if (obj instanceof kgb) {
+                            kgb kgbVar = (kgb) obj;
+                            if (kgbVar.L == null && !kgbVar.v()) {
+                                xjbVar.i1.c("Failed to load draft");
+                                gj7.w1(i2).S1().w.b(kgbVar);
+                                return;
+                            }
+                            kgbVar.J0 = xjbVar.z0;
+                            kgbVar.K0 = xjbVar.A0;
+                            xjbVar.S1 = kgbVar.K ? 1 : 0;
+                            kgbVar.M0 = bitmap;
+                            xjbVar.P1 = false;
+                            xjbVar.E0.n(kgbVar);
+                            xjbVar.O1 = kgbVar;
+                            if (z3) {
+                                fb1.a(i2, kgbVar);
+                            }
+                            xjbVar.J(1, true);
+                        } else {
+                            return;
+                        }
+                    }
+                    jz4 jz4Var = xjbVar.Q0;
+                    if (jz4Var != null) {
+                        xjbVar.p2 = jz4Var.e.d0();
+                        xjbVar.q2 = xjbVar.Q0.getSelectedAlbum();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        sb.append(z);
-        sb.append(", ");
-        String str2 = "NA";
-        int i2 = this.e;
-        if (i2 == -1) {
-            str = "NA";
-        } else {
-            str = xr1.o(i2, "bit Luma");
-        }
-        sb.append(str);
-        sb.append(", ");
-        int i3 = this.f;
-        if (i3 != -1) {
-            str2 = xr1.o(i3, "bit Chroma");
-        }
-        return w50.k(sb, str2, ")");
     }
 }

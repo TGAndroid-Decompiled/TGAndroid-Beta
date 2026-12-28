@@ -1,26 +1,37 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class kfc extends x9c {
-    public int id;
-    public long random_id;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class kfc extends TLObject {
+    public boolean big;
+    public int date;
+    public boolean dateIsSeen;
+    public int flags;
+    public boolean my;
+    public cic peer_id;
+    public TLRPC.Reaction reaction;
+    public boolean unread;
 
-    @Override
-    public final String getName() {
-        return "updateStoryID";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt32(z);
-        this.random_id = inputSerializedData.readInt64(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(468923833);
-        outputSerializedData.writeInt32(this.id);
-        outputSerializedData.writeInt64(this.random_id);
+    public static kfc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        switch (i) {
+            case -1938180548:
+                tLObject = new TLObject();
+                break;
+            case -1826077446:
+                tLObject = new TLRPC.TL_messagePeerReaction_layer137();
+                break;
+            case -1319698788:
+                tLObject = new TLRPC.TL_messagePeerReaction_layer154();
+                break;
+            case 1370914559:
+                tLObject = new TLRPC.TL_messagePeerReaction_layer144();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        return (kfc) TLObject.TLdeserialize("MessagePeerReaction", tLObject, inputSerializedData, i, z);
     }
 }

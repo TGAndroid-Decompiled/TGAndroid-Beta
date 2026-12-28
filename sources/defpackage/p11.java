@@ -1,18 +1,23 @@
 package defpackage;
-public final class p11 {
-    public final int a;
-    public final int b;
-    public final short c;
-    public final boolean d;
-    public final int e;
-    public final int f;
 
-    public p11(int i, long j, int i2, int i3, boolean z, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
-        this.e = i4;
-        this.f = i5;
+import j$.util.function.BiFunction$CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class p11 implements BiFunction {
+    public final byte a;
+
+    public final BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$CC.$default$andThen(this, function);
+    }
+
+    @Override
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+            default:
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
+        }
     }
 }

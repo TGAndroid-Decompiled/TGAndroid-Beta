@@ -1,87 +1,236 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-public final class gwa extends b14 {
-    public boolean g0;
-    public int h0;
-    public int i0;
-    public ValueAnimator j0;
-    public final bxa k0;
+import android.graphics.Matrix;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.BitSet;
+public final class gwa implements fwa {
+    public int a;
+    public int b;
+    public int c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public final Object h;
 
-    public gwa(bxa bxaVar, Context context, nwa nwaVar, krd krdVar) {
-        super(context, nwaVar, null, 1, true, krdVar);
-        this.k0 = bxaVar;
+    public gwa(Canvas canvas) {
+        this.e = new BitSet();
+        this.f = new Matrix();
+        this.g = new ArrayList();
+        this.h = new ArrayList();
+        this.d = canvas;
     }
 
     @Override
-    public final void c() {
-        this.k0.P0();
+    public final void a(int i, ByteBuffer byteBuffer) {
+        hwa hwaVar = (hwa) this.h;
+        byteBuffer.asShortBuffer().get((short[]) this.e, hwaVar.j * hwaVar.b, i / 2);
+        byteBuffer.position(byteBuffer.position() + i);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.g0) {
-            o04 editText = this.k0.m1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.i0 - editText.getScrollY()) + (this.h0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new fga(editText, (byte) 10));
-            ValueAnimator valueAnimator = this.j0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.j0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(d93.f);
-            ofFloat.start();
-            this.g0 = false;
+    public final Object b() {
+        return (short[]) this.e;
+    }
+
+    @Override
+    public final void c(int i, ByteBuffer byteBuffer) {
+        int i2 = ((hwa) this.h).b;
+        byteBuffer.asShortBuffer().put((short[]) this.f, 0, i * i2);
+        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
+    }
+
+    @Override
+    public final void d(int i, int i2) {
+        for (int i3 = 0; i3 < ((hwa) this.h).b * i2; i3++) {
+            ((short[]) this.e)[i + i3] = 0;
         }
-        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void e(int i, int i2) {
+        short[] sArr = (short[]) this.e;
+        hwa hwaVar = (hwa) this.h;
+        int i3 = hwaVar.h / i2;
+        int i4 = hwaVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i5; i9++) {
+                i8 += sArr[(i7 * i5) + i6 + i9];
+            }
+            ((short[]) this.d)[i7] = (short) (i8 / i5);
+        }
+    }
+
+    @Override
+    public final int f(int i, int i2, int i3) {
+        return s((short[]) this.e, i, i2, i3);
+    }
+
+    @Override
+    public final void flush() {
+        this.c = 0;
+        this.a = 0;
+        this.b = 0;
     }
 
     @Override
     public final void g() {
-        super.g();
-        j94 emojiView = getEmojiView();
-        bxa bxaVar = this.k0;
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(bxaVar.A2.d);
+        this.c = this.a;
+    }
+
+    @Override
+    public final Object h() {
+        return (short[]) this.f;
+    }
+
+    @Override
+    public final void i(int i) {
+        this.f = r((short[]) this.f, ((hwa) this.h).k, i);
+    }
+
+    @Override
+    public final boolean j() {
+        int i = this.a;
+        if (i != 0 && ((hwa) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3) {
+            return true;
         }
-        FrameLayout frameLayout = bxaVar.W1;
-        if (frameLayout != null) {
-            frameLayout.bringToFront();
-        }
-        fwa fwaVar = bxaVar.l1;
-        if (fwaVar != null) {
-            fwaVar.bringToFront();
-        }
-        fwa fwaVar2 = bxaVar.o1;
-        if (fwaVar2 != null) {
-            fwaVar2.bringToFront();
+        return false;
+    }
+
+    @Override
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            hwa hwaVar = (hwa) this.h;
+            int i3 = hwaVar.b;
+            if (i2 < i3) {
+                short[] sArr = (short[]) this.g;
+                int i4 = (i * i3) + i2;
+                short s = sArr[i4];
+                short s2 = sArr[i4 + i3];
+                int i5 = hwaVar.m;
+                long j3 = (i5 + 1) * j2;
+                long j4 = j3 - (hwaVar.n * j);
+                long j5 = j3 - (i5 * j2);
+                ((short[]) this.f)[(hwaVar.k * i3) + i2] = (short) ((((j5 - j4) * s2) + (s * j4)) / j5);
+                i2++;
+            } else {
+                return;
+            }
         }
     }
 
     @Override
-    public final void t(int i, int i2) {
-        bxa bxaVar = this.k0;
-        fwa fwaVar = bxaVar.l1;
-        if (!TextUtils.isEmpty(getEditText().getText())) {
-            this.g0 = true;
-            this.h0 = getEditText().getMeasuredHeight();
-            this.i0 = getEditText().getScrollY();
-            invalidate();
-        } else {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.g0 = false;
+    public final Object l() {
+        return (short[]) this.g;
+    }
+
+    @Override
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        short[] sArr = (short[]) this.f;
+        short[] sArr2 = (short[]) this.e;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
+            }
         }
-        bxaVar.p2 = fwaVar.getTop() + bxaVar.o2;
-        fwaVar.invalidate();
+    }
+
+    @Override
+    public final void n(int i) {
+        this.g = r((short[]) this.g, ((hwa) this.h).l, i);
+    }
+
+    @Override
+    public final int o() {
+        return 2;
+    }
+
+    @Override
+    public final void p(int i) {
+        this.e = r((short[]) this.e, ((hwa) this.h).j, i);
+    }
+
+    @Override
+    public final int q(int i, int i2) {
+        return s((short[]) this.d, 0, i, i2);
+    }
+
+    public final short[] r(short[] sArr, int i, int i2) {
+        int length = sArr.length;
+        int i3 = ((hwa) this.h).b;
+        int i4 = length / i3;
+        if (i + i2 <= i4) {
+            return sArr;
+        }
+        return Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(short[] sArr, int i, int i2, int i3) {
+        int i4 = i * ((hwa) this.h).b;
+        int i5 = 255;
+        int i6 = 1;
+        int i7 = 0;
+        int i8 = 0;
+        while (i2 <= i3) {
+            int i9 = 0;
+            for (int i10 = 0; i10 < i2; i10++) {
+                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
+            }
+            if (i9 * i7 < i6 * i2) {
+                i7 = i2;
+                i6 = i9;
+            }
+            if (i9 * i5 > i8 * i2) {
+                i5 = i2;
+                i8 = i9;
+            }
+            i2++;
+        }
+        this.a = i6 / i7;
+        this.b = i8 / i5;
+        return i7;
+    }
+
+    public final void t() {
+        ((Canvas) this.d).restore();
+        ArrayList arrayList = (ArrayList) this.g;
+        ((Matrix) this.f).set((Matrix) rh4.n(1, arrayList));
+        if (((BitSet) this.e).get(arrayList.size())) {
+            this.c--;
+        }
+        this.a--;
+    }
+
+    public final void u(boolean z) {
+        ArrayList arrayList = (ArrayList) this.g;
+        ((BitSet) this.e).set(arrayList.size(), z);
+        if (z) {
+            this.c++;
+        }
+        arrayList.add(new Matrix((Matrix) this.f));
+        this.a++;
+    }
+
+    public gwa(hwa hwaVar) {
+        this.h = hwaVar;
+        int i = hwaVar.h;
+        this.d = new short[i];
+        int i2 = i * hwaVar.b;
+        this.e = new short[i2];
+        this.f = new short[i2];
+        this.g = new short[i2];
     }
 }

@@ -1,20 +1,32 @@
 package defpackage;
-public enum iwg implements yif {
-    SOURCE_UNKNOWN(0),
-    BITMAP(1),
-    BYTEARRAY(2),
-    BYTEBUFFER(3),
-    FILEPATH(4),
-    ANDROID_MEDIA_IMAGE(5);
-    
-    public final byte a;
+public final class iwg extends dxg {
+    public final int d;
 
-    iwg(int i) {
-        this.a = i;
+    public iwg(int i, byte[] bArr) {
+        super(bArr);
+        dxg.k(0, i, bArr.length);
+        this.d = i;
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final byte c(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(emb.j(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(h50.h(i, i2, "Index > length: ", ", "));
+        }
+        return this.b[i];
+    }
+
+    @Override
+    public final byte g(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int h() {
+        return this.d;
     }
 }

@@ -1,17 +1,18 @@
 package defpackage;
-public final class bgg implements t68 {
-    public static final bgg a = new Object();
+public abstract class bgg {
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new u0b((byte) 22), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
         }
-        throw new ClassCastException();
     }
 }

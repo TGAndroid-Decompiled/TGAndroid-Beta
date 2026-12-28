@@ -2,107 +2,237 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class lcb extends fpe {
-    public final geb c0;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class lcb extends FrameLayout {
+    public int a;
+    public final RectF b;
+    public boolean c;
+    public Boolean d;
+    public final tcb e;
 
-    public lcb(geb gebVar, Context context) {
-        super(context, null);
-        this.c0 = gebVar;
+    public lcb(tcb tcbVar, Context context) {
+        super(context);
+        this.e = tcbVar;
+        this.b = new RectF();
     }
 
     @Override
-    public final void F(View view, float f) {
-        View view2;
-        l85 l85Var;
-        l85 l85Var2;
-        ocb ocbVar;
-        ocb ocbVar2;
-        ocb ocbVar3;
-        if (getMeasuredWidth() <= 0) {
-            view.setTranslationX(f);
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        Paint paint;
+        boolean z;
+        boolean z2;
+        int min;
+        tcb tcbVar = this.e;
+        int M = nm.M(6.0f) + (tcbVar.X1 - tcbVar.u0);
+        int M2 = (tcbVar.X1 - tcbVar.u0) - nm.M(13.0f);
+        int i2 = nm.m;
+        int i3 = M2 + i2;
+        int i4 = M + i2;
+        boolean z3 = true;
+        if (this.c) {
+            int i5 = tcbVar.u0;
+            int i6 = i2 << 1;
+            if (i3 + i5 < i6) {
+                i3 -= Math.min(i2, (i6 - i3) - i5);
+                f = 1.0f - Math.min(1.0f, (min << 1) / nm.m);
+            } else {
+                f = 1.0f;
+            }
+            int i7 = tcbVar.u0;
+            int i8 = i3 + i7;
+            int i9 = nm.m;
+            if (i8 < i9) {
+                i = Math.min(i9, (i9 - i3) - i7);
+            } else {
+                i = 0;
+            }
+        } else {
+            i = 0;
+            f = 1.0f;
+        }
+        tcbVar.t0.setBounds(0, i3, getMeasuredWidth(), getMeasuredHeight());
+        tcbVar.t0.draw(canvas);
+        int i10 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        RectF rectF = this.b;
+        if (i10 != 0) {
+            aje.q0.setColor(aje.u0(aje.b5, tcbVar.K0));
+            rectF.set(tcbVar.v0, tcbVar.u0 + i3, getMeasuredWidth() - tcbVar.v0, nm.M(24.0f) + tcbVar.u0 + i3);
+            canvas.drawRoundRect(rectF, nm.M(12.0f) * f, nm.M(12.0f) * f, aje.q0);
+        }
+        int M3 = nm.M(36.0f);
+        rectF.set((getMeasuredWidth() - M3) / 2, i4, (getMeasuredWidth() + M3) / 2, nm.M(4.0f) + i4);
+        aje.q0.setColor(aje.u0(aje.rj, tcbVar.K0));
+        aje.q0.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, (i4 - nm.m) / nm.M(16.0f))) * paint.getAlpha()));
+        canvas.drawRoundRect(rectF, nm.M(2.0f), nm.M(2.0f), aje.q0);
+        if (i > nm.m / 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Boolean bool = this.d;
+        if (bool == null || bool.booleanValue() != z) {
+            if (nm.B(aje.u0(aje.b5, tcbVar.K0)) > 0.721f) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (nm.B(aje.s(aje.u0(aje.m8, tcbVar.K0), 855638016)) <= 0.721f) {
+                z3 = false;
+            }
+            this.d = Boolean.valueOf(z);
+            if (!z) {
+                z2 = z3;
+            }
+            nm.s3(tcbVar.getWindow(), z2);
+        }
+        if (i > 0) {
+            aje.q0.setColor(aje.u0(aje.b5, tcbVar.K0));
+            canvas.drawRect(tcbVar.v0, nm.m - i, getMeasuredWidth() - tcbVar.v0, nm.m, aje.q0);
+        }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            tcb tcbVar = this.e;
+            if (tcbVar.X1 != 0 && motionEvent.getY() < tcbVar.X1) {
+                tcbVar.dismiss();
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.a;
+        int i6 = i3 - i;
+        tcb tcbVar = this.e;
+        if (i5 != i6) {
+            this.a = i6;
+            pcb pcbVar = tcbVar.m1;
+            if (pcbVar != null && tcbVar.P1 != null) {
+                pcbVar.f();
+            }
+        }
+        super.onLayout(z, i, i2, i3, i4);
+        tcbVar.Q0();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
+        int i3;
+        int max;
+        int i4;
+        int i5;
+        int i6;
+        float f;
+        int size = View.MeasureSpec.getSize(i2);
+        tcb tcbVar = this.e;
+        ArrayList arrayList = tcbVar.Q1;
+        boolean z = true;
+        tcbVar.Z1 = true;
+        int i7 = tcbVar.v0;
+        setPadding(i7, nm.m, i7, 0);
+        tcbVar.Z1 = false;
+        if (tcbVar.G0()) {
+            int measuredWidth = tcbVar.l1.getMeasuredWidth();
+            if (measuredWidth == 0) {
+                measuredWidth = nm.q.x;
+            }
+            pcb pcbVar = tcbVar.m1;
+            if (nm.S1()) {
+                f = 60.0f;
+            } else {
+                f = 45.0f;
+            }
+            pcbVar.d = Math.max(1, measuredWidth / nm.M(f));
+            int size2 = (View.MeasureSpec.getSize(i) - nm.M(36.0f)) / tcbVar.m1.d;
+            tcbVar.H1 = size2;
+            tcbVar.I1 = size2;
+        } else {
+            tcbVar.m1.d = 5;
+            tcbVar.H1 = (View.MeasureSpec.getSize(i) - nm.M(36.0f)) / tcbVar.m1.d;
+            tcbVar.I1 = nm.M(82.0f);
+        }
+        float f2 = tcbVar.m1.d;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) tcbVar.l1.getLayoutParams();
+        int i8 = 3;
+        if (arrayList != null) {
+            i5 = (Math.max(3, (int) Math.ceil(arrayList.size() / f2)) * tcbVar.I1) + nm.M(48.0f) + marginLayoutParams.bottomMargin + tcbVar.u0 + nm.m;
+        } else {
+            if (tcbVar.P1 != null) {
+                i4 = (tcbVar.m1.n * tcbVar.I1) + (tcbVar.P1.size() * nm.M(60.0f)) + nm.M(8.0f) + marginLayoutParams.bottomMargin + tcbVar.u0;
+                max = nm.M(24.0f);
+            } else {
+                int M = nm.M(48.0f) + marginLayoutParams.bottomMargin;
+                if (tcbVar.G0()) {
+                    i8 = 2;
+                }
+                if (tcbVar.L1 != null) {
+                    i3 = (int) Math.ceil(tL_messages_stickerSet.documents.size() / f2);
+                } else {
+                    i3 = 0;
+                }
+                max = (Math.max(i8, i3) * tcbVar.I1) + M + tcbVar.u0;
+                i4 = nm.m;
+            }
+            i5 = i4 + max;
+        }
+        if (tcbVar.G0()) {
+            i5 = (int) ((tcbVar.I1 * 0.15f) + i5);
+        }
+        float f3 = size / 5.0f;
+        if (i5 < f3 * 3.2d) {
+            i6 = 0;
+        } else {
+            i6 = (int) (f3 * 2.0f);
+        }
+        if (i6 != 0 && i5 < size) {
+            i6 -= size - i5;
+        }
+        if (i6 == 0) {
+            i6 = tcbVar.u0;
+        }
+        if (tcbVar.P1 != null) {
+            i6 += nm.M(8.0f);
+        }
+        if (tcbVar.l1.getPaddingTop() != i6) {
+            tcbVar.Z1 = true;
+            tcbVar.l1.setPadding(nm.M(10.0f), i6, nm.M(10.0f), nm.M(8.0f));
+            tcbVar.D1.setPadding(0, i6, 0, 0);
+            tcbVar.Z1 = false;
+        }
+        if (i5 < size) {
+            z = false;
+        }
+        this.c = z;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(i5, size), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.e.L && super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.e.Z1) {
             return;
         }
-        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
-        geb gebVar = this.c0;
-        view.setTranslationX(((-i) * 2.0f * gebVar.v0) + f);
-        float f2 = 0.0f;
-        if (i <= 0.0f) {
-            f2 = view.getMeasuredWidth();
-        }
-        view.setPivotX(f2);
-        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
-        view.setScaleX(1.0f - Math.abs(0.25f * i));
-        view.setRotationY(i * 10.0f);
-        if (view instanceof FrameLayout) {
-            FrameLayout frameLayout = (FrameLayout) view;
-            if (frameLayout.getChildCount() > 0) {
-                view2 = frameLayout.getChildAt(0);
-                l85Var = gebVar.W1;
-                if (l85Var != null && view2 == l85Var.S1 && (ocbVar3 = l85Var.Y1) != null) {
-                    ocbVar3.invalidate();
-                }
-                if (view2 == gebVar.S1 && (ocbVar2 = gebVar.Y1) != null) {
-                    ocbVar2.invalidate();
-                }
-                l85Var2 = gebVar.X1;
-                if (l85Var2 == null && view2 == l85Var2.S1 && (ocbVar = l85Var2.Y1) != null) {
-                    ocbVar.invalidate();
-                    return;
-                }
-                return;
-            }
-        }
-        view2 = null;
-        l85Var = gebVar.W1;
-        if (l85Var != null) {
-            ocbVar3.invalidate();
-        }
-        if (view2 == gebVar.S1) {
-            ocbVar2.invalidate();
-        }
-        l85Var2 = gebVar.X1;
-        if (l85Var2 == null) {
-        }
-    }
-
-    @Override
-    public final void G() {
-        super.G();
-        int i = this.b;
-        geb gebVar = this.c0;
-        boolean z = false;
-        if (i != gebVar.B1(false)) {
-            if (this.b > gebVar.B1(false)) {
-                z = true;
-            }
-            an.h3(new vc8((byte) 16, this, z));
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        geb gebVar = this.c0;
-        canvas.clipRect(gebVar.v0, -getHeight(), getWidth() - gebVar.v0, getHeight() << 1);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean f(MotionEvent motionEvent) {
-        idb idbVar = this.c0.c3;
-        if (idbVar != null && !idbVar.c(0)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth() - (this.c0.v0 << 1));
+        super.requestLayout();
     }
 }

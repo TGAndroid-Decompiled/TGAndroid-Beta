@@ -1,62 +1,408 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.io.Serializable;
-public final class fv0 implements ag4, g3b, i3b, ve, ohe {
-    public final rv0 a;
+import android.security.keystore.KeyGenParameterSpec;
+import android.text.TextUtils;
+import android.util.Pair;
+import j$.util.Collection;
+import j$.util.stream.Collectors;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.security.KeyStore;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+public final class fv0 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public String e;
 
-    public fv0(rv0 rv0Var) {
-        this.a = rv0Var;
+    public fv0(int i, long j, long j2, boolean z) {
+        this.a = i;
+        this.b = j2;
+        this.c = j;
+        this.d = z;
     }
 
-    @Override
-    public final void P(int i, float f, float f2, bg4 bg4Var) {
-        this.a.G0();
-    }
-
-    @Override
-    public final int b() {
-        return this.a.n;
-    }
-
-    @Override
-    public final float g(RecyclerView recyclerView) {
-        return k3b.j(recyclerView);
-    }
-
-    @Override
-    public final RecyclerView i(View view) {
-        rv0 rv0Var = this.a;
-        if (rv0Var.a) {
-            return ((qv0) view).c;
+    public static File b() {
+        try {
+            File filesDir = a.b.getFilesDir();
+            if (filesDir != null) {
+                File file = new File(filesDir, "apps_storage/");
+                file.mkdirs();
+                if (filesDir.exists() || filesDir.mkdirs()) {
+                    if (filesDir.canWrite()) {
+                        return file;
+                    }
+                }
+            }
+        } catch (Exception unused) {
         }
-        rv0Var.O.getClass();
-        return ((tib) view).a;
+        return new File("");
     }
 
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.D0((lce) obj);
+    public static SecretKey g() {
+        KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+        keyStore.load(null);
+        if (!keyStore.containsAlias("MiniAppsKey")) {
+            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+            keyGenerator.init(new KeyGenParameterSpec.Builder("MiniAppsKey", 3).setBlockModes("GCM").setEncryptionPaddings("NoPadding").setUserAuthenticationRequired(false).build());
+            keyGenerator.generateKey();
+        }
+        return (SecretKey) keyStore.getKey("MiniAppsKey", null);
     }
 
-    @Override
-    public final void n(RecyclerView recyclerView) {
-        de9.a(recyclerView);
+    public static HashMap i() {
+        HashMap hashMap = new HashMap();
+        try {
+            File file = new File(b(), "secure_config.json");
+            FileInputStream fileInputStream = new FileInputStream(file);
+            try {
+                byte[] bArr = new byte[(int) file.length()];
+                fileInputStream.read(bArr);
+                fileInputStream.close();
+                JSONObject jSONObject = new JSONObject(new String(bArr));
+                Iterator<String> keys = jSONObject.keys();
+                while (keys.hasNext()) {
+                    String next = keys.next();
+                    JSONObject jSONObject2 = jSONObject.getJSONObject(next);
+                    ?? obj = new Object();
+                    obj.a = next;
+                    obj.b = jSONObject2.getLong("user_id");
+                    obj.c = jSONObject2.getString("user_name");
+                    obj.d = jSONObject2.getLong("created_at");
+                    obj.e = jSONObject2.getLong("edited_at");
+                    hashMap.put(next, obj);
+                }
+                return hashMap;
+            } catch (OutOfMemoryError e) {
+                tg4.g(e, true);
+                throw new RuntimeException("QUOTA_EXCEEDED");
+            }
+        } catch (Exception e2) {
+            tg4.g(e2, true);
+            return hashMap;
+        }
     }
 
-    @Override
-    public final void o(df dfVar, int i) {
-        rv0 rv0Var = this.a;
-        rv0Var.getClass();
-        rv0Var.presentFragment(new ybe(6, null));
+    public static void k(HashMap hashMap) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            for (Map.Entry entry : hashMap.entrySet()) {
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("user_id", ((ev0) entry.getValue()).b);
+                jSONObject2.put("user_name", ((ev0) entry.getValue()).c);
+                jSONObject2.put("created_at", ((ev0) entry.getValue()).d);
+                jSONObject2.put("edited_at", ((ev0) entry.getValue()).e);
+                jSONObject.put((String) entry.getKey(), jSONObject2);
+            }
+            File file = new File(b(), "secure_config.json");
+            byte[] bytes = jSONObject.toString().getBytes();
+            FileOutputStream fileOutputStream = new FileOutputStream(file);
+            fileOutputStream.write(bytes);
+            fileOutputStream.close();
+        } catch (Exception e) {
+            tg4.g(e, true);
+        }
     }
 
-    @Override
-    public final void e0(float f, int i) {
+    public final byte[] a(File file) {
+        byte[] bArr;
+        FileInputStream fileInputStream = new FileInputStream(file);
+        int length = (int) file.length();
+        boolean z = this.d;
+        if (z) {
+            int read = fileInputStream.read();
+            bArr = new byte[read];
+            length = (length - 1) - read;
+            fileInputStream.read(bArr);
+        } else {
+            bArr = null;
+        }
+        try {
+            byte[] bArr2 = new byte[length];
+            fileInputStream.read(bArr2);
+            fileInputStream.close();
+            if (z) {
+                try {
+                    Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                    cipher.init(2, g(), new GCMParameterSpec(128, bArr));
+                    return cipher.doFinal(bArr2);
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    this.l(file, "{}".getBytes());
+                    fn4.g("UNKNOWN_ERROR");
+                    return null;
+                }
+            }
+            return bArr2;
+        } catch (OutOfMemoryError e2) {
+            tg4.g(e2, true);
+            fn4.g("QUOTA_EXCEEDED");
+            return null;
+        }
+    }
+
+    public final File c() {
+        long j;
+        if (this.d && TextUtils.isEmpty(this.e)) {
+            HashMap i = i();
+            Iterator it = i.entrySet().iterator();
+            while (true) {
+                boolean hasNext = it.hasNext();
+                j = this.c;
+                if (!hasNext) {
+                    break;
+                }
+                Map.Entry entry = (Map.Entry) it.next();
+                if (((ev0) entry.getValue()).b == j) {
+                    this.e = (String) entry.getKey();
+                    break;
+                }
+            }
+            if (TextUtils.isEmpty(this.e)) {
+                String uuid = UUID.randomUUID().toString();
+                this.e = uuid;
+                ?? obj = new Object();
+                obj.a = uuid;
+                obj.b = j;
+                obj.c = fj3.l(b6f.h(this.a).f());
+                long currentTimeMillis = System.currentTimeMillis();
+                obj.e = currentTimeMillis;
+                obj.d = currentTimeMillis;
+                i.put(this.e, obj);
+                k(i);
+            }
+        }
+        return d(this.e);
+    }
+
+    public final File d(String str) {
+        String str2;
+        File b = b();
+        StringBuilder sb = new StringBuilder();
+        long j = this.c;
+        boolean z = this.d;
+        Object obj = str;
+        if (!z) {
+            obj = Long.valueOf(j);
+        }
+        sb.append(obj);
+        sb.append("_");
+        long j2 = this.b;
+        sb.append(j2);
+        String str3 = "";
+        if (!z) {
+            str2 = "";
+        } else {
+            str2 = "_s";
+        }
+        sb.append(str2);
+        File file = new File(b, sb.toString());
+        File b2 = b();
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append(j2);
+        if (z) {
+            str3 = "_s";
+        }
+        sb2.append(str3);
+        File file2 = new File(b2, sb2.toString());
+        if (!file.exists() && file2.exists()) {
+            file2.renameTo(file);
+            return file;
+        }
+        if (z) {
+            File b3 = b();
+            File file3 = new File(b3, j + "_" + j2 + "_s");
+            if (!file.exists() && file3.exists()) {
+                file3.renameTo(file);
+            }
+        }
+        return file;
+    }
+
+    public final JSONObject e(File file) {
+        if (file.exists() && file.length() <= 5242880) {
+            try {
+                return new JSONObject(new String(a(file)));
+            } catch (Exception e) {
+                tg4.g(e, true);
+                return new JSONObject();
+            }
+        }
+        return new JSONObject();
+    }
+
+    public final Pair f(String str) {
+        JSONObject e = e(c());
+        String optString = e.optString(str);
+        boolean z = false;
+        if (this.d && optString == null && !e.keys().hasNext()) {
+            HashSet hashSet = new HashSet();
+            for (int i = 0; i < 4; i++) {
+                b6f h = b6f.h(i);
+                if (h.o()) {
+                    hashSet.add(Long.valueOf(h.e()));
+                }
+            }
+            Iterator it = ((Set) Collection.EL.stream(i().values()).filter(new cv0(hashSet, (byte) 0)).collect(Collectors.toSet())).iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                }
+                try {
+                    File d = d(((ev0) it.next()).a);
+                    if (d.exists() && e(d).has(str)) {
+                        z = true;
+                        break;
+                    }
+                } catch (Exception e2) {
+                    tg4.g(e2, true);
+                }
+            }
+        }
+        return new Pair(optString, Boolean.valueOf(z));
+    }
+
+    public final ArrayList h(String str) {
+        if (!e(c()).keys().hasNext()) {
+            ArrayList arrayList = new ArrayList();
+            HashSet hashSet = new HashSet();
+            for (int i = 0; i < 4; i++) {
+                b6f h = b6f.h(i);
+                if (h.o()) {
+                    hashSet.add(Long.valueOf(h.e()));
+                }
+            }
+            for (ev0 ev0Var : (Set) Collection.EL.stream(i().values()).filter(new cv0(hashSet, (byte) 1)).collect(Collectors.toSet())) {
+                try {
+                    File d = d(ev0Var.a);
+                    if (d.exists() && e(d).has(str)) {
+                        arrayList.add(ev0Var);
+                    }
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                }
+            }
+            return arrayList;
+        }
+        fn4.g("STORAGE_NOT_EMPTY");
+        return null;
+    }
+
+    public final void j(String str) {
+        if (!e(c()).keys().hasNext()) {
+            HashSet hashSet = new HashSet();
+            for (int i = 0; i < 4; i++) {
+                b6f h = b6f.h(i);
+                if (h.o()) {
+                    hashSet.add(Long.valueOf(h.e()));
+                }
+            }
+            HashMap i2 = i();
+            ev0 ev0Var = (ev0) i2.get(str);
+            if (ev0Var != null) {
+                ev0Var.b = this.c;
+                ev0Var.c = fj3.l(b6f.h(this.a).f());
+                ev0Var.e = System.currentTimeMillis();
+                k(i2);
+                this.e = ev0Var.a;
+                return;
+            }
+            fn4.g("STORAGE_NOT_FOUND");
+            return;
+        }
+        fn4.g("STORAGE_NOT_EMPTY");
+    }
+
+    public final void l(File file, byte[] bArr) {
+        FileOutputStream fileOutputStream = new FileOutputStream(file);
+        if (this.d) {
+            try {
+                Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                cipher.init(1, g());
+                byte[] iv = cipher.getIV();
+                fileOutputStream.write(iv.length);
+                fileOutputStream.write(iv);
+                bArr = cipher.doFinal(bArr);
+            } catch (Exception e) {
+                tg4.g(e, true);
+                fn4.g("UNKNOWN_ERROR");
+                return;
+            }
+        }
+        fileOutputStream.write(bArr);
+        fileOutputStream.close();
+    }
+
+    public final void m(JSONObject jSONObject) {
+        try {
+            byte[] bytes = jSONObject.toString().getBytes();
+            if (bytes.length <= 5242880) {
+                try {
+                    l(c(), bytes);
+                    return;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    fn4.g("UNKNOWN_ERROR");
+                    return;
+                }
+            }
+            fn4.g("QUOTA_EXCEEDED");
+        } catch (Exception e2) {
+            tg4.g(e2, true);
+            fn4.g("UNKNOWN_ERROR");
+        } catch (OutOfMemoryError e3) {
+            tg4.g(e3, true);
+            fn4.g("QUOTA_EXCEEDED");
+        }
+    }
+
+    public final void n(String str, String str2) {
+        if (str2.length() + str.length() <= 5242880) {
+            JSONObject e = e(c());
+            try {
+                e.put(str, str2);
+                int length = e.length();
+                boolean z = this.d;
+                if (length > 10 && z) {
+                    fn4.g("QUOTA_EXCEEDED");
+                    return;
+                }
+                m(e);
+                if (z) {
+                    try {
+                        HashMap i = i();
+                        ev0 ev0Var = (ev0) i.get(this.e);
+                        if (ev0Var != null) {
+                            ev0Var.e = System.currentTimeMillis();
+                            k(i);
+                            return;
+                        }
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            } catch (Exception e2) {
+                tg4.g(e2, true);
+                fn4.g("UNKNOWN_ERROR");
+                return;
+            }
+        }
+        fn4.g("QUOTA_EXCEEDED");
     }
 }

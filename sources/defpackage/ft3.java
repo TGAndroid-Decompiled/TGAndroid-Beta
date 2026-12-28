@@ -1,42 +1,39 @@
 package defpackage;
+public final class ft3 implements m59 {
+    public static final Object c = new Object();
+    public volatile m59 a;
+    public volatile Object b;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.e;
-public final class ft3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final nt3 b;
-
-    public ft3(nt3 nt3Var, byte b) {
-        this.a = b;
-        this.b = nt3Var;
+    public static m59 a(m59 m59Var) {
+        if (m59Var instanceof ft3) {
+            return m59Var;
+        }
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = m59Var;
+        return obj;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nt3 nt3Var = this.b;
-        switch (b) {
-            case 0:
-                e eVar = nt3Var.f;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView = eVar.a;
-                chatActivityEnterView.D1 = floatValue;
-                chatActivityEnterView.E2();
-                return;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nt3Var.f0 = floatValue2;
-                nt3Var.f.e(floatValue2);
-                return;
-            default:
-                nt3Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                iw1 iw1Var = nt3Var.I0;
-                if (iw1Var != null && !iw1Var.g0()) {
-                    nt3Var.I0.e0();
-                    return;
+    public final Object mo6get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.mo6get();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
                 }
-                return;
+            }
+            return obj;
         }
+        return obj2;
     }
 }

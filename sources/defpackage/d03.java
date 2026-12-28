@@ -1,68 +1,57 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPPendingCall;
-public final class d03 implements a38 {
+import java.util.Timer;
+import java.util.TimerTask;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+public final class d03 extends TimerTask {
     public final byte a;
     public final Object b;
+    public final Object c;
 
-    public d03(Object obj, byte b) {
+    public d03(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = obj;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        za zaVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                s50 s50Var = (s50) obj;
-                if (i == 25) {
-                    s50Var.o(false);
-                    return;
+                try {
+                    ((Timer) ((t42) this.c).h).cancel();
+                    ((t42) this.c).h = null;
+                } catch (Exception e) {
+                    tg4.g(e, true);
                 }
+                Utilities.g.b(new yw2((t42) this.c, (String) this.b, (byte) 3));
                 return;
             case 1:
-                fqd fqdVar = (fqd) obj;
-                if (i == 269) {
-                    fqdVar.getTextView().invalidate();
-                    return;
+                hz5 hz5Var = (hz5) this.c;
+                try {
+                    hz5Var.f.cancel();
+                    hz5Var.f = null;
+                } catch (Exception e2) {
+                    tg4.g(e2, true);
                 }
+                nm.h3(new gz5(this, (String) this.b, (byte) 0));
                 return;
             case 2:
-                df5 df5Var = (df5) obj;
-                if (df5Var.p >= 0 && df5Var.i()) {
-                    df5Var.r();
-                    return;
+                synchronized (((MediaController) this.c).u1) {
+                    nm.h3(new vm6(this, (xa7) this.b, (byte) 17));
                 }
-                return;
-            case 3:
-                ((vz0) obj).invalidate();
-                return;
-            case 4:
-                vh9 vh9Var = (vh9) obj;
-                if (objArr.length > 1 && objArr[1] == vh9Var.n2) {
-                    vh9Var.y0();
-                    return;
-                }
-                return;
-            case 5:
-                qnd qndVar = (qnd) obj;
-                if (i == 263) {
-                    an.h3(new oub(qndVar, (byte) 9));
-                    return;
-                }
-                return;
-            case 6:
-                VoIPPendingCall.b((VoIPPendingCall) obj, i, i2, objArr);
                 return;
             default:
-                k1f k1fVar = (k1f) obj;
-                if (!k1fVar.r && (zaVar = k1fVar.a) != null) {
-                    zaVar.j3.O(true);
-                    return;
+                o3a o3aVar = (o3a) this.c;
+                try {
+                    o3aVar.n.cancel();
+                    o3aVar.n = null;
+                } catch (Exception e3) {
+                    tg4.g(e3, true);
                 }
+                o3aVar.getClass();
+                nm.h3(new or9(o3aVar, (String) this.b, (byte) 18));
                 return;
         }
     }

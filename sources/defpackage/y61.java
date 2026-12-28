@@ -1,60 +1,80 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.Editable;
-public final class y61 extends q04 {
-    public final byte I;
-    public final a71 J;
+import android.net.Uri;
+public final class y61 extends qh0 {
+    public final x61 a;
+    public Uri b;
+    public byte[] c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public y61(a71 a71Var, Context context, String str, int i, krd krdVar, byte b) {
-        super(context, str, false, false, i, krdVar);
-        this.I = b;
-        switch (b) {
-            case 1:
-                this.J = a71Var;
-                super(context, str, true, false, i, krdVar);
-                return;
-            default:
-                this.J = a71Var;
-                return;
-        }
+    public y61(byte[] bArr) {
+        super(false);
+        x61 x61Var = new x61(bArr);
+        this.a = x61Var;
+        evh.f(bArr.length > 0);
     }
 
     @Override
-    public final void a(boolean z) {
-        za zaVar;
-        za zaVar2;
-        byte b = this.I;
-        a71 a71Var = this.J;
-        switch (b) {
-            case 0:
-                if (z && (zaVar = a71Var.a) != null) {
-                    zaVar.E0(2);
-                    return;
-                }
-                return;
-            default:
-                if (z && (zaVar2 = a71Var.a) != null) {
-                    zaVar2.E0(3);
-                    return;
-                }
-                return;
+    public final void close() {
+        if (this.f) {
+            this.f = false;
+            transferEnded();
         }
+        this.b = null;
+        this.c = null;
     }
 
     @Override
-    public final void b(Editable editable) {
-        byte b = this.I;
-        a71 a71Var = this.J;
-        switch (b) {
-            case 0:
-                a71Var.n.c(a71Var.s.getText().toString(), a71Var.w.getText().toString());
-                a71Var.o0(true);
-                return;
-            default:
-                a71Var.n.c(a71Var.s.getText().toString(), a71Var.w.getText().toString());
-                a71Var.o0(true);
-                return;
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(n93 n93Var) {
+        transferInitializing(n93Var);
+        Uri uri = n93Var.a;
+        long j = n93Var.f;
+        this.b = uri;
+        byte[] bArr = this.a.a;
+        this.c = bArr;
+        long j2 = n93Var.e;
+        if (j2 <= bArr.length) {
+            int i = (int) j2;
+            this.d = i;
+            int length = bArr.length - i;
+            this.e = length;
+            int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
+            if (i2 != 0) {
+                this.e = (int) Math.min(length, j);
+            }
+            this.f = true;
+            transferStarted(n93Var);
+            if (i2 != 0) {
+                return j;
+            }
+            return this.e;
         }
+        throw new k93(2008);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.e;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.c;
+        bArr2.getClass();
+        System.arraycopy(bArr2, this.d, bArr, i, min);
+        this.d += min;
+        this.e -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

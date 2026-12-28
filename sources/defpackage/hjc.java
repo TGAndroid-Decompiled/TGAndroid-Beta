@@ -1,14 +1,21 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class hjc extends ejc {
+public final class hjc extends wic {
     @Override
     public final String getName() {
-        return "contacts.contactsNotModified";
+        return "phoneCallEmpty";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1219778094);
+        outputSerializedData.writeInt32(1399245077);
+        outputSerializedData.writeInt64(this.id);
     }
 }

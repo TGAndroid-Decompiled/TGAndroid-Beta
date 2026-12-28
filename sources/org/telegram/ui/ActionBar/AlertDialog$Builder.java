@@ -7,23 +7,23 @@ import android.widget.TextView;
 import java.util.HashMap;
 import org.telegram.ui.LaunchActivity;
 public class AlertDialog$Builder {
-    public final df a;
+    public final ze a;
     public final boolean[] b;
 
-    public AlertDialog$Builder(int i, krd krdVar, Context context) {
+    public AlertDialog$Builder(int i, wie wieVar, Context context) {
         this.b = new boolean[3];
-        if (context == null && (context = an.X(LaunchActivity.N1)) == null) {
+        if (context == null && (context = nm.X(LaunchActivity.N1)) == null) {
             context = org.telegram.messenger.a.b;
         }
-        this.a = a(i, krdVar, context);
+        this.a = a(i, wieVar, context);
     }
 
-    public df a(int i, krd krdVar, Context context) {
-        return new df(i, krdVar, context);
+    public ze a(int i, wie wieVar, Context context) {
+        return new ze(i, wieVar, context);
     }
 
     public final void b() {
-        int i = df.n1;
+        int i = ze.n1;
         this.a.getClass();
     }
 
@@ -42,35 +42,35 @@ public class AlertDialog$Builder {
     }
 
     public final void e(CharSequence[] charSequenceArr, DialogInterface.OnClickListener onClickListener) {
-        df dfVar = this.a;
-        dfVar.T = charSequenceArr;
-        dfVar.Q = onClickListener;
+        ze zeVar = this.a;
+        zeVar.T = charSequenceArr;
+        zeVar.Q = onClickListener;
     }
 
     public final void f(CharSequence charSequence) {
         this.a.X = charSequence;
     }
 
-    public final void g(String str, ve veVar) {
-        df dfVar = this.a;
-        dfVar.r0 = str;
-        dfVar.s0 = veVar;
+    public final void g(String str, re reVar) {
+        ze zeVar = this.a;
+        zeVar.r0 = str;
+        zeVar.s0 = reVar;
     }
 
-    public final void h(String str, ve veVar) {
-        df dfVar = this.a;
-        dfVar.v0 = str;
-        dfVar.w0 = veVar;
+    public final void h(String str, re reVar) {
+        ze zeVar = this.a;
+        zeVar.v0 = str;
+        zeVar.w0 = reVar;
     }
 
     public final void i(DialogInterface.OnDismissListener onDismissListener) {
         this.a.setOnDismissListener(onDismissListener);
     }
 
-    public final void j(CharSequence charSequence, ve veVar) {
-        df dfVar = this.a;
-        dfVar.p0 = charSequence;
-        dfVar.q0 = veVar;
+    public final void j(CharSequence charSequence, re reVar) {
+        ze zeVar = this.a;
+        zeVar.p0 = charSequence;
+        zeVar.q0 = reVar;
     }
 
     public final void k(CharSequence charSequence) {
@@ -78,56 +78,56 @@ public class AlertDialog$Builder {
     }
 
     public final void l(int i, int i2, int i3, HashMap hashMap) {
-        df dfVar = this.a;
-        dfVar.b0 = i;
-        dfVar.c0 = i2;
-        dfVar.T0 = false;
-        dfVar.g0 = i3;
-        dfVar.h0 = -1;
-        dfVar.d0 = hashMap;
+        ze zeVar = this.a;
+        zeVar.b0 = i;
+        zeVar.c0 = i2;
+        zeVar.T0 = false;
+        zeVar.g0 = i3;
+        zeVar.h0 = -1;
+        zeVar.d0 = hashMap;
     }
 
-    public final void m(int i, krd krdVar) {
-        df dfVar = this.a;
-        dfVar.h0 = i;
-        dfVar.i0 = krdVar;
-        dfVar.g0 = ord.u0(i, krdVar);
+    public final void m(int i, wie wieVar) {
+        ze zeVar = this.a;
+        zeVar.h0 = i;
+        zeVar.i0 = wieVar;
+        zeVar.g0 = aje.u0(i, wieVar);
     }
 
     public final void n(View view) {
-        df dfVar = this.a;
-        dfVar.b = view;
-        dfVar.e = -2;
+        ze zeVar = this.a;
+        zeVar.b = view;
+        zeVar.e = -2;
     }
 
-    public final df o() {
+    public final ze o() {
         TextView textView;
-        df dfVar = this.a;
-        dfVar.show();
+        ze zeVar = this.a;
+        zeVar.show();
         int i = 0;
         while (true) {
             boolean[] zArr = this.b;
             if (i < zArr.length) {
-                if (zArr[i] && (textView = (TextView) dfVar.d(-(i + 1))) != null) {
-                    qsd.X(textView, ord.k7, dfVar.m1);
+                if (zArr[i] && (textView = (TextView) zeVar.d(-(i + 1))) != null) {
+                    cke.X(textView, aje.k7, zeVar.m1);
                 }
                 i++;
             } else {
-                return dfVar;
+                return zeVar;
             }
         }
     }
 
     public AlertDialog$Builder setTopImage(int i, int i2) {
-        df dfVar = this.a;
-        dfVar.Y = i;
-        dfVar.g0 = i2;
-        dfVar.h0 = -1;
+        ze zeVar = this.a;
+        zeVar.Y = i;
+        zeVar.g0 = i2;
+        zeVar.h0 = -1;
         return this;
     }
 
-    public AlertDialog$Builder(Context context, krd krdVar) {
-        this(0, krdVar, context);
+    public AlertDialog$Builder(Context context, wie wieVar) {
+        this(0, wieVar, context);
     }
 
     public AlertDialog$Builder(Context context) {

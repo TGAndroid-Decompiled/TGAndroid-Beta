@@ -1,18 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-public final class q25 implements Comparator {
+import android.view.View;
+public final class q25 implements View.OnClickListener {
     public final byte a;
-    public final ArrayList b;
+    public final s25 b;
 
-    public q25(ArrayList arrayList, byte b) {
+    public q25(s25 s25Var, byte b) {
         this.a = b;
-        this.b = arrayList;
+        this.b = s25Var;
     }
 
     @Override
-    public final int compare(java.lang.Object r7, java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q25.compare(java.lang.Object, java.lang.Object):int");
+    public final void onClick(View view) {
+        byte b = this.a;
+        s25 s25Var = this.b;
+        switch (b) {
+            case 0:
+                s25Var.c(null);
+                return;
+            default:
+                s25Var.d();
+                return;
+        }
     }
 }

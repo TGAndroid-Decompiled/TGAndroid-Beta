@@ -1,115 +1,150 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SecretMediaViewer;
-public final class aga extends FrameLayout {
-    public static final int H = 0;
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public final xwd d;
-    public boolean e;
-    public long f;
-    public long h;
-    public final qj9 n;
-    public final TextPaint r;
-    public StaticLayout s;
-    public float w;
-    public float x;
-    public final SecretMediaViewer y;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+public final class aga extends jf9 {
+    public final byte c;
+    public int d;
+    public final Object e;
+    public final List f;
+    public Object h;
+    public final Object n;
 
-    public aga(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.y = secretMediaViewer;
-        this.c = new RectF();
-        this.d = new xwd();
-        this.r = new TextPaint(1);
-        setWillNotDraw(false);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeWidth(an.M(1.5f));
-        paint.setColor(-1644826);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint paint2 = new Paint(1);
-        this.a = paint2;
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setColor(-1644826);
-        paint2.setStrokeWidth(an.M(2.0f));
-        new Paint(1).setColor(2130706432);
-        qj9 qj9Var = new qj9(2131624021, an.M(16.0f), an.M(16.0f));
-        this.n = qj9Var;
-        qj9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        qj9Var.N(this);
-        qj9Var.start();
+    public aga(dse dseVar) {
+        this.c = (byte) 1;
+        this.n = dseVar;
+        this.e = new ArrayList();
+        this.f = new ArrayList();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        SecretMediaViewer secretMediaViewer;
-        float max;
-        vh7 vh7Var = this.y.j0;
-        if (vh7Var != null) {
-            TLRPC.Message message = vh7Var.k;
-            if (message.destroyTime != 0 || message.ttl == Integer.MAX_VALUE) {
-                if (this.f == 0) {
-                    max = 1.0f;
-                } else {
-                    max = ((float) Math.max(0L, this.f - (System.currentTimeMillis() + (ConnectionsManager.getInstance(secretMediaViewer.a).getTimeDifference() * 1000)))) / (((float) this.h) * 1000.0f);
-                }
-                boolean z = this.e;
-                Paint paint = this.b;
-                Paint paint2 = this.a;
-                RectF rectF = this.c;
-                if (z) {
-                    canvas.save();
-                    de9.m(this.x, 2.0f, rectF.centerY(), rectF.centerX() - (this.w / 2.0f), canvas);
-                    this.s.draw(canvas);
-                    canvas.restore();
-                    canvas.drawArc(rectF, 90.0f, 180.0f, false, paint2);
-                    float f = 19.285715f;
-                    for (int i = 0; i < 5; i++) {
-                        canvas.drawArc(rectF, f + 270.0f, 12.857143f, false, paint2);
-                        f += 32.14286f;
-                    }
-                    this.d.a(0.0f, 1.0f, canvas, paint, rectF);
-                } else {
-                    float centerX = rectF.centerX();
-                    float centerY = rectF.centerY() - an.M(1.0f);
-                    float M = an.M(8.0f);
-                    qj9 qj9Var = this.n;
-                    qj9Var.setBounds((int) (centerX - M), (int) (centerY - M), (int) (centerX + M), (int) (centerY + M));
-                    qj9Var.draw(canvas);
-                    float f2 = max * (-360.0f);
-                    canvas.drawArc(rectF, -90.0f, f2, false, paint2);
-                    this.d.a(f2, 1.0f, canvas, paint, rectF);
-                }
-                invalidate();
-            }
+    public final boolean D(kg9 kg9Var) {
+        byte b = this.c;
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return this.f.size();
+            default:
+                return ((ArrayList) this.e).size();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float measuredWidth = getMeasuredWidth() - an.M(35.0f);
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        float O = an.O(10.5f);
-        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
-        setPivotX(measuredWidth);
-        setPivotY(measuredHeight);
+    public final void t(kg9 kg9Var, int i) {
+        long j;
+        String str;
+        byte b = this.c;
+        Object obj = this.n;
+        boolean z = true;
+        List list = this.f;
+        switch (b) {
+            case 0:
+                cic cicVar = (cic) obj;
+                cga cgaVar = (cga) kg9Var.a;
+                snc sncVar = (snc) list.get(i);
+                cic cicVar2 = sncVar.peer;
+                long j2 = cicVar2.channel_id;
+                if (j2 != 0) {
+                    j = -j2;
+                } else {
+                    j = 0;
+                }
+                if (j == 0) {
+                    long j3 = cicVar2.user_id;
+                    if (j3 != 0) {
+                        j = j3;
+                    }
+                }
+                int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                gj7 gj7Var = (gj7) this.h;
+                if (i2 < 0) {
+                    tub O0 = gj7Var.O0(Long.valueOf(-j));
+                    if (O0 != null) {
+                        if (sncVar.premium_required) {
+                            StringBuilder sb = new StringBuilder();
+                            String str2 = O0.title;
+                            TextView textView = cgaVar.b;
+                            sb.append((Object) TextUtils.ellipsize(str2, textView.getPaint(), this.d - nm.M(100.0f), TextUtils.TruncateAt.END));
+                            sb.append(" d");
+                            SpannableString spannableString = new SpannableString(sb.toString());
+                            so2 so2Var = new so2(2131232260, 0);
+                            so2Var.n = 1;
+                            so2Var.c(nm.M(14.0f));
+                            so2Var.a(aje.w6);
+                            spannableString.setSpan(so2Var, spannableString.length() - 1, spannableString.length(), 33);
+                            textView.setEllipsize(null);
+                            textView.setText(spannableString);
+                        } else {
+                            cgaVar.b.setEllipsize(TextUtils.TruncateAt.END);
+                            cgaVar.b.setText(O0.title);
+                        }
+                        TextView textView2 = cgaVar.c;
+                        if (pe2.T(O0) && !O0.megagroup) {
+                            str = "Subscribers";
+                        } else {
+                            str = "Members";
+                        }
+                        textView2.setText(ki6.G(O0.participants_count, str, new Object[0]));
+                        cgaVar.a.setAvatar(O0);
+                    }
+                    xta xtaVar = cgaVar.a;
+                    if (cicVar == null ? i != 0 : cicVar.channel_id != cicVar2.channel_id) {
+                        z = false;
+                    }
+                    xtaVar.a(z, false);
+                    return;
+                }
+                qzc b2 = gj7Var.b2(Long.valueOf(j));
+                if (b2 != null) {
+                    cgaVar.b.setText(n6f.r(b2));
+                    cgaVar.c.setText(ki6.M0(2131742794, null));
+                    cgaVar.a.setAvatar(b2);
+                }
+                xta xtaVar2 = cgaVar.a;
+                if (cicVar == null ? i != 0 : cicVar.user_id != cicVar2.user_id) {
+                    z = false;
+                }
+                xtaVar2.a(z, false);
+                return;
+            default:
+                ArrayList arrayList = (ArrayList) this.e;
+                tub tubVar = (tub) arrayList.get(i);
+                String str3 = (String) ((ArrayList) list).get(i);
+                qj5 qj5Var = (qj5) kg9Var.a;
+                String str4 = tubVar.title;
+                if (i == arrayList.size() - 1) {
+                    z = false;
+                }
+                qj5Var.e(tubVar, str4, str3, z);
+                qj5Var.c(((dse) obj).x.contains(Long.valueOf(tubVar.id)), false);
+                return;
+        }
+    }
+
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        switch (this.c) {
+            case 0:
+                return new kg9(new cga(viewGroup.getContext(), (wie) this.e));
+            default:
+                return new kg9(new qj5(viewGroup.getContext(), 1, 0, false));
+        }
+    }
+
+    public aga(wie wieVar, List list, gj7 gj7Var, int i, cic cicVar) {
+        this.c = (byte) 0;
+        this.e = wieVar;
+        this.f = list;
+        this.h = gj7Var;
+        this.d = i;
+        this.n = cicVar;
     }
 }

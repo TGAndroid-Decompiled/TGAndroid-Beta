@@ -1,51 +1,75 @@
 package defpackage;
-public final class u24 implements qhe {
-    public final byte a;
-    public final y34 b;
 
-    public u24(y34 y34Var, byte b) {
-        this.a = b;
-        this.b = y34Var;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import android.widget.EditText;
+public final class u24 implements TextWatcher {
+    public final EditText a;
+    public t24 b;
+    public boolean c = true;
+
+    public u24(EditText editText) {
+        this.a = editText;
+    }
+
+    public static void a(EditText editText, int i) {
+        int length;
+        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
+            Editable editableText = editText.getEditableText();
+            int selectionStart = Selection.getSelectionStart(editableText);
+            int selectionEnd = Selection.getSelectionEnd(editableText);
+            c14 a = c14.a();
+            if (editableText == null) {
+                length = 0;
+            } else {
+                a.getClass();
+                length = editableText.length();
+            }
+            a.e(0, length, editableText);
+            if (selectionStart >= 0) {
+                if (selectionEnd >= 0) {
+                    Selection.setSelection(editableText, selectionStart, selectionEnd);
+                } else {
+                    Selection.setSelection(editableText, selectionStart);
+                }
+            } else if (selectionEnd >= 0) {
+                Selection.setSelection(editableText, selectionEnd);
+            }
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        y34 y34Var = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                uz0 uz0Var = y34Var.c;
-                boolean z = y34Var.t1;
-                boolean z2 = y34Var.d;
-                if (z != z2) {
-                    y34Var.t1 = z2;
-                    uz0Var.clearAnimation();
-                    float f = 0.0f;
-                    if (y34Var.d) {
-                        int i = an.q.y;
-                        int i2 = y34Var.e;
-                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - y34Var.w1, (-i2) / 3.0f));
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        EditText editText = this.a;
+        if (!editText.isInEditMode() && this.c && c14.j != null && i2 <= i3 && (charSequence instanceof Spannable)) {
+            int b = c14.a().b();
+            if (b != 0) {
+                if (b != 1) {
+                    if (b != 3) {
+                        return;
                     }
-                    uz0Var.animate().translationY(f).setDuration(250L).setInterpolator(kb.w).start();
+                } else {
+                    c14.a().e(i, i3 + i, (Spannable) charSequence);
                     return;
                 }
-                return;
-            case 1:
-                zt1 zt1Var = y34Var.o1;
-                if (!zt1Var.r() && zt1Var.getCurrentPosition() != num.intValue()) {
-                    zt1Var.E(num.intValue());
-                    x34 x34Var = y34Var.p1;
-                    x34Var.J = num.intValue();
-                    x34Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                int intValue = num.intValue();
-                int i3 = y34.B1;
-                y34Var.D0(intValue);
-                return;
+            }
+            c14 a = c14.a();
+            t24 t24Var = this.b;
+            if (t24Var == null) {
+                t24Var = new t24(editText);
+                this.b = t24Var;
+            }
+            a.f(t24Var);
         }
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,78 +1,51 @@
 package defpackage;
+public final class sz3 implements d8f {
+    public final byte a;
+    public final v04 b;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.media.AudioManager;
-import android.os.PowerManager;
-import org.telegram.messenger.a;
-public final class sz3 implements SensorEventListener {
-    public byte H;
-    public int I;
-    public int J;
-    public long K;
-    public boolean M;
-    public boolean N;
-    public float P;
-    public final SensorManager a;
-    public final AudioManager b;
-    public final Sensor c;
-    public final Sensor d;
-    public final Sensor e;
-    public final Sensor f;
-    public final PowerManager.WakeLock h;
-    public boolean n;
-    public boolean r;
-    public rle s;
-    public boolean w;
-    public long x;
-    public int y;
-    public long L = 0;
-    public float O = -100.0f;
-    public final float[] Q = new float[3];
-    public final float[] R = new float[3];
-    public final float[] S = new float[3];
-
-    public sz3() {
-        SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-        this.a = sensorManager;
-        this.c = sensorManager.getDefaultSensor(8);
-        Sensor defaultSensor = sensorManager.getDefaultSensor(10);
-        this.e = defaultSensor;
-        Sensor defaultSensor2 = sensorManager.getDefaultSensor(9);
-        this.f = defaultSensor2;
-        if (defaultSensor == null || defaultSensor2 == null) {
-            if (a41.a) {
-                mk4.b("gravity or linear sensor not found");
-            }
-            this.d = sensorManager.getDefaultSensor(1);
-            this.e = null;
-            this.f = null;
-        }
-        this.h = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock2");
-        this.b = (AudioManager) a.b.getSystemService("audio");
-    }
-
-    public final void a() {
-        int i;
-        rle rleVar = this.s;
-        if (rleVar == null) {
-            return;
-        }
-        if (this.r) {
-            i = 0;
-        } else {
-            i = 3;
-        }
-        rleVar.w0(i);
+    public sz3(v04 v04Var, byte b) {
+        this.a = b;
+        this.b = v04Var;
     }
 
     @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sz3.onSensorChanged(android.hardware.SensorEvent):void");
-    }
-
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        v04 v04Var = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                uy0 uy0Var = v04Var.c;
+                boolean z = v04Var.t1;
+                boolean z2 = v04Var.d;
+                if (z != z2) {
+                    v04Var.t1 = z2;
+                    uy0Var.clearAnimation();
+                    float f = 0.0f;
+                    if (v04Var.d) {
+                        int i = nm.q.y;
+                        int i2 = v04Var.e;
+                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - v04Var.w1, (-i2) / 3.0f));
+                    }
+                    uy0Var.animate().translationY(f).setDuration(250L).setInterpolator(ib.w).start();
+                    return;
+                }
+                return;
+            case 1:
+                ms1 ms1Var = v04Var.o1;
+                if (!ms1Var.s() && ms1Var.getCurrentPosition() != num.intValue()) {
+                    ms1Var.E(num.intValue());
+                    u04 u04Var = v04Var.p1;
+                    u04Var.J = num.intValue();
+                    u04Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                int intValue = num.intValue();
+                int i3 = v04.B1;
+                v04Var.D0(intValue);
+                return;
+        }
     }
 }

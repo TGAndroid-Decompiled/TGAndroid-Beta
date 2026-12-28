@@ -1,24 +1,16 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class ypc extends TLObject {
-    public int count_remains;
-
-    @Override
-    public final String getName() {
-        return "stories.canSendStoryCount";
-    }
-
+import org.telegram.tgnet.TLRPC;
+public final class ypc extends xpc {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count_remains = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1014513586);
-        outputSerializedData.writeInt32(this.count_remains);
+        this.name = inputSerializedData.readString(z);
+        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        ?? tLObject = new TLObject();
+        tLObject.permille = readInt32;
+        this.rarity = tLObject;
     }
 }

@@ -1,126 +1,128 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class tp5 extends no9 {
-    public final Context c;
-    public final oda d;
-    public rp5 e;
-    public int f;
-    public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public final up5 x;
+import java.io.EOFException;
+import java.io.InputStream;
+public final class tp5 {
+    public static final nc4 e = new nc4((byte) 1);
+    public final bb9 a;
+    public final wp5 b;
+    public final up5 c;
+    public final mk4 d;
 
-    public tp5(up5 up5Var, Context context) {
-        this.x = up5Var;
-        this.c = context;
-        oda odaVar = new oda(true);
-        this.d = odaVar;
-        odaVar.a = new sp5(this);
+    public tp5(InputStream inputStream, long j, int i, wp5 wp5Var, up5 up5Var) {
+        bb9 bb9Var = new bb9(inputStream, j, i);
+        this.a = bb9Var;
+        this.d = new mk4(bb9Var);
+        this.b = wp5Var;
+        this.c = up5Var;
     }
 
-    @Override
-    public final void A(pp9 pp9Var) {
-        View view = pp9Var.a;
-        if (view instanceof sw6) {
-            ((sw6) view).a();
-        }
-    }
-
-    @Override
-    public final boolean D(pp9 pp9Var) {
-        View view = pp9Var.a;
-        if ((!(view instanceof sw6) || !this.x.Y1.contains(Long.valueOf(((sw6) view).getUserId()))) && pp9Var.f == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.f;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 2;
-        }
-        if (i == this.r) {
-            return 3;
-        }
-        if (i != this.w && i != this.s) {
-            return 0;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void f() {
-        this.f = 1;
-        oda odaVar = this.d;
-        int size = odaVar.g.size();
-        if (size != 0) {
-            int i = this.f;
-            this.s = i;
-            this.f = size + 1 + i;
-        } else {
-            this.s = -1;
-        }
-        int size2 = odaVar.e.size();
-        if (size2 != 0) {
-            int i2 = this.f;
-            this.w = i2;
-            this.f = size2 + 1 + i2;
-        } else {
-            this.w = -1;
-        }
-        int i3 = this.f;
-        this.f = i3 + 1;
-        this.r = i3;
-        super.f();
-    }
-
-    @Override
-    public final void t(defpackage.pp9 r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tp5.t(pp9, int):void");
-    }
-
-    @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        sw6 sw6Var;
-        if (i != 0) {
-            Context context = this.c;
-            if (i != 1) {
-                if (i != 2) {
-                    sw6Var = new View(context);
+    public static String a(byte[] bArr, int i, qp5 qp5Var, boolean z) {
+        if (z) {
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                if (bArr[i3] == 0 && (qp5Var != qp5.UTF_16 || i2 != 0 || i3 % 2 == 0)) {
+                    i2++;
+                    byte b = qp5Var.b;
+                    if (i2 == b) {
+                        i = (i3 + 1) - b;
+                        break;
+                    }
                 } else {
-                    ?? view = new View(context);
-                    view.setLayoutParams(new bp9(-1, an.M(56.0f)));
-                    sw6Var = view;
+                    i2 = 0;
+                }
+            }
+        }
+        try {
+            String str = new String(bArr, 0, i, qp5Var.a.name());
+            if (str.length() > 0 && str.charAt(0) == 65279) {
+                return str.substring(1);
+            }
+            return str;
+        } catch (Exception unused) {
+            return "";
+        }
+    }
+
+    public final qp5 b() {
+        byte c2 = this.d.c2();
+        if (c2 != 0) {
+            if (c2 != 1) {
+                if (c2 != 2) {
+                    if (c2 == 3) {
+                        return qp5.UTF_8;
+                    }
+                    throw new Exception(emb.j(c2, "Invalid encoding: "));
+                }
+                return qp5.UTF_16BE;
+            }
+            return qp5.UTF_16;
+        }
+        return qp5.ISO_8859_1;
+    }
+
+    public final String c(int i, qp5 qp5Var) {
+        if (i <= this.a.f()) {
+            sp5 sp5Var = (sp5) e.get();
+            byte[] bArr = sp5Var.a;
+            if (i > bArr.length) {
+                int length = bArr.length << 1;
+                while (i > length) {
+                    length <<= 1;
+                }
+                bArr = new byte[length];
+                sp5Var.a = bArr;
+            }
+            int i2 = 0;
+            while (i2 < i) {
+                int read = ((b71) this.d.a).read(bArr, i2, i - i2);
+                if (read > 0) {
+                    i2 += read;
+                } else {
+                    throw new EOFException();
+                }
+            }
+            return a(bArr, i, qp5Var, true);
+        }
+        throw new Exception(emb.j(i, "Could not read fixed-length string of length: "));
+    }
+
+    public final String d(int i, qp5 qp5Var) {
+        int min = Math.min(i, (int) this.a.f());
+        sp5 sp5Var = (sp5) e.get();
+        byte[] bArr = sp5Var.a;
+        if (min > bArr.length) {
+            int length = bArr.length;
+            do {
+                length <<= 1;
+            } while (min > length);
+            bArr = new byte[length];
+            sp5Var.a = bArr;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < min; i3++) {
+            byte c2 = this.d.c2();
+            bArr[i3] = c2;
+            if (c2 == 0 && (qp5Var != qp5.UTF_16 || i2 != 0 || i3 % 2 == 0)) {
+                i2++;
+                byte b = qp5Var.b;
+                if (i2 == b) {
+                    return a(bArr, (i3 + 1) - b, qp5Var, false);
                 }
             } else {
-                ?? mh5Var = new mh5(context, null);
-                qsd.h(ord.Sg, null, mh5Var);
-                mh5Var.setTextColor(ord.zh);
-                sw6Var = mh5Var;
+                i2 = 0;
             }
-        } else {
-            sw6 sw6Var2 = new sw6(2, 2, null, this.c, false);
-            sw6Var2.setCustomRightImage(2131232207);
-            sw6Var2.setNameColor(ord.v0(null, ord.Wg, false));
-            int v0 = ord.v0(null, ord.Ug, false);
-            int v02 = ord.v0(null, ord.Yg, false);
-            sw6Var2.S = true;
-            sw6Var2.L = v0;
-            sw6Var2.M = v02;
-            sw6Var2.setDividerColor(ord.ch);
-            sw6Var = sw6Var2;
         }
-        return new pp9(sw6Var);
+        throw new Exception("Could not read zero-termiated string");
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("id3v2frame[pos=");
+        bb9 bb9Var = this.a;
+        sb.append(bb9Var.b);
+        sb.append(", ");
+        sb.append(bb9Var.f());
+        sb.append(" left]");
+        return sb.toString();
     }
 }

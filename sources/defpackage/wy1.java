@@ -1,70 +1,58 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import java.math.BigDecimal;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class wy1 implements InputFilter {
+public final class wy1 implements TextView.OnEditorActionListener {
     public final byte a;
+    public final Object b;
 
-    public wy1(byte b) {
+    public wy1(Object obj, byte b) {
         this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        StringBuilder sb = null;
-        switch (this.a) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                float f = ChatActivityEnterView.s9;
-                for (int i5 = i; i5 < i2; i5++) {
-                    char charAt = charSequence.charAt(i5);
-                    if (charAt == '\n' || charAt == '\r') {
-                        sb = new StringBuilder(i2 - i);
-                        while (i < i2) {
-                            char charAt2 = charSequence.charAt(i);
-                            if (charAt2 != '\n' && charAt2 != '\r') {
-                                sb.append(charAt2);
-                            }
-                            i++;
-                        }
-                        return sb;
-                    }
-                }
-                return sb;
-            default:
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(spanned.subSequence(0, i3).toString());
-                sb2.append((Object) charSequence.subSequence(i, i2));
-                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
-                String sb3 = sb2.toString();
-                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
-                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (r1f.u0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (i == i2) {
-                    return null;
-                }
-                boolean z = false;
-                for (int i6 = 0; i6 < sb3.length(); i6++) {
-                    char charAt3 = sb3.charAt(i6);
-                    if (charAt3 == '.' || charAt3 == ',') {
-                        if (z) {
-                            return spanned.subSequence(i3, i4);
-                        }
-                        z = true;
-                    }
-                }
-                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
-                    return "0" + ((Object) charSequence.subSequence(i, i2));
-                } else if (!sb3.startsWith("00")) {
-                    return null;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.K1();
+                } else if (keyEvent == null || i != 0 || keyEvent.isShiftPressed()) {
+                    return false;
                 } else {
-                    return spanned.subSequence(i3, i4);
+                    if (chatActivityEnterView.t3) {
+                        if (keyEvent.isCtrlPressed()) {
+                            return false;
+                        }
+                    } else if (!keyEvent.isCtrlPressed()) {
+                        return false;
+                    }
+                    if (keyEvent.getAction() != 0 || chatActivityEnterView.R2 != null) {
+                        return false;
+                    }
+                    chatActivityEnterView.K1();
                 }
+                return true;
+            case 1:
+                if (i != 6) {
+                    return false;
+                }
+                ((ed3) obj).run();
+                return true;
+            case 2:
+                if (i != 6) {
+                    return false;
+                }
+                ((Runnable) obj).run();
+                return true;
+            default:
+                ((SearchView) obj).p();
+                return true;
         }
     }
 }

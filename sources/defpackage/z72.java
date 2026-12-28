@@ -1,50 +1,49 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class z72 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final a82 b;
+import org.telegram.tgnet.tl.TL_stars;
+public final class z72 implements d8f {
+    public final byte a;
+    public final d8f b;
 
-    public z72(a82 a82Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = a82Var;
-        this.a = surfaceTextureListener;
+    public z72(d8f d8fVar, byte b) {
+        this.a = b;
+        this.b = d8fVar;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        a82 a82Var = this.b;
-        if (a82Var.V && ea5.f().a) {
-            a82Var.o();
+    public final void a(Object obj) {
+        byte b = this.a;
+        d8f d8fVar = this.b;
+        switch (b) {
+            case 0:
+                d8fVar.a(new qp8((String) obj));
+                return;
+            case 1:
+                qsf qsfVar = (qsf) obj;
+                if (qsfVar != null) {
+                    d8fVar.a(qsfVar);
+                    return;
+                }
+                return;
+            case 2:
+                String str = (String) obj;
+                sc5.m("disconnect session", str);
+                d8fVar.a(str);
+                return;
+            case 3:
+                int[] iArr = (int[]) obj;
+                boolean z = false;
+                if (iArr.length >= 1 && iArr[0] == 0) {
+                    z = true;
+                }
+                d8fVar.a(Boolean.valueOf(z));
+                return;
+            case 4:
+                d8fVar.a((TL_stars.StarGift) obj);
+                return;
+            default:
+                d8fVar.a((Boolean) obj);
+                return;
         }
     }
 }

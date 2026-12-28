@@ -1,20 +1,29 @@
 package defpackage;
-public final class uxd extends b76 {
-    public final StringBuilder e;
 
-    public uxd() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class uxd extends TLMethod {
+    public int limit;
+    public long max_id;
+    public b9c user_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return uad.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final b76 s() {
-        b76.t(this.e);
-        return this;
+    public final String getName() {
+        return "messages.getCommonChats";
     }
 
     @Override
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-468934396);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.max_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

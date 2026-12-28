@@ -1,3 +1,3 @@
 package defpackage;
-public interface k13 {
+public abstract class k13 {
 }

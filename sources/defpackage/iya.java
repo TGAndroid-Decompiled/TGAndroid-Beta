@@ -1,33 +1,28 @@
 package defpackage;
-public final class iya implements Runnable {
-    public final byte a;
-    public final s1b b;
-    public final boolean c;
 
-    public iya(s1b s1bVar, boolean z, byte b) {
-        this.a = b;
-        this.b = s1bVar;
-        this.c = z;
+import android.graphics.Paint;
+public final class iya extends jb6 {
+    public final Paint q;
+    public int r;
+    public final wie s;
+
+    public iya(cm1 cm1Var, wie wieVar) {
+        super(cm1Var, false, null);
+        Paint paint = new Paint();
+        this.q = paint;
+        this.r = 0;
+        this.s = wieVar;
+        this.c.setStrokeWidth(nm.O(1.0f));
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        s1b s1bVar = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    s1bVar.d0.setVisibility(8);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    s1bVar.h0.setVisibility(8);
-                    return;
-                }
-                return;
-        }
+    public final void a() {
+        super.a();
+        this.r = ro2.f(0.3f, aje.u0(aje.X5, this.s), this.m);
     }
 }

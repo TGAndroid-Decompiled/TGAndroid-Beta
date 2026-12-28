@@ -1,27 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class soc extends TLObject {
-    public byte[] code;
-    public byte[] data;
+import org.telegram.tgnet.Vector;
+public final class soc extends roc {
+    public ArrayList<qoc> backdrops;
+    public int hash;
 
     @Override
     public final String getName() {
-        return "payments.starGiftOnchainOfferTxInitState";
+        return "shareThemeBackdrops";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.code = inputSerializedData.readByteArray(z);
-        this.data = inputSerializedData.readByteArray(z);
+        this.hash = inputSerializedData.readInt32(z);
+        this.backdrops = Vector.deserialize(inputSerializedData, new dpb((byte) 26), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(148300917);
-        outputSerializedData.writeByteArray(this.code);
-        outputSerializedData.writeByteArray(this.data);
+        outputSerializedData.writeInt32(-1427448608);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.backdrops);
     }
 }

@@ -1,22 +1,29 @@
 package defpackage;
-public enum qzd extends u0e {
-    public qzd() {
-        super("MarkupDeclarationOpen", 43);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class qzd extends TLMethod {
+    public long hash;
+    public int limit;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return pcd.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        if (in1Var.k("--")) {
-            eydVar.n.s();
-            eydVar.c = u0e.l0;
-        } else if (in1Var.l("DOCTYPE")) {
-            eydVar.c = u0e.r0;
-        } else if (in1Var.k("[CDATA[")) {
-            eydVar.e();
-            eydVar.c = u0e.H0;
-        } else {
-            eydVar.m(this);
-            eydVar.a(u0e.j0);
-        }
+    public final String getName() {
+        return "messages.getRecentLocations";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1881817312);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

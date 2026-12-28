@@ -1,14 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-public final class cbc extends x9c {
+import org.telegram.tgnet.InputSerializedData;
+public final class cbc extends bbc {
     @Override
-    public final String getName() {
-        return "updateContactsReset";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1887741886);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.coordinates = vac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.geo = t0c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 }

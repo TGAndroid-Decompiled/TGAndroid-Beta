@@ -1,8 +1,14 @@
 package defpackage;
+public final class d48 {
+    public final byte a;
+    public final byte b;
+    public final byte c;
+    public final byte d;
 
-import android.app.Notification;
-public abstract class d48 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAllowGeneratedReplies(z);
+    public d48(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

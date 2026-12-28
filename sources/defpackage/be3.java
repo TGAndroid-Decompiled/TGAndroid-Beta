@@ -1,90 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Date;
-public final class be3 extends FrameLayout {
-    public final i5b a;
-    public long b;
+import android.net.Uri;
+import android.os.SystemClock;
+import java.util.HashMap;
+public final class be3 implements bo5 {
+    public final ee3 a;
 
-    public be3(Context context, krd krdVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        i5b i5bVar = new i5b(context);
-        i5bVar.setTextSize(16);
-        qsd.W(i5bVar, ord.d5, krdVar);
-        if (qo6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        i5bVar.setGravity(i);
-        addView(i5bVar);
-        i5b i5bVar2 = new i5b(context);
-        this.a = i5bVar2;
-        i5bVar2.setTextSize(16);
-        qsd.W(i5bVar2, ord.F6, krdVar);
-        if (qo6.a0) {
-            i2 = 3;
-        } else {
-            i2 = 5;
-        }
-        i5bVar2.setGravity(i2);
-        addView(i5bVar2);
-        i5bVar.l(qo6.a0("BoostingDateAndTime", null, 2131753494, new Object[0]), false);
-        boolean z = qo6.a0;
-        if (z) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        int i4 = i3 | 16;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = 21.0f;
-        }
-        if (z) {
-            f2 = 21.0f;
-        } else {
-            f2 = 0.0f;
-        }
-        i5bVar.setLayoutParams(tzg.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
-        boolean z2 = qo6.a0;
-        int i5 = (z2 ? 3 : 5) | 16;
-        if (z2) {
-            f3 = 21.0f;
-        } else {
-            f3 = 0.0f;
-        }
-        if (z2) {
-            f4 = 0.0f;
-        } else {
-            f4 = 21.0f;
-        }
-        i5bVar2.setLayoutParams(tzg.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
-        qsd.h(ord.b5, krdVar, this);
-    }
-
-    public long getSelectedTime() {
-        return this.b;
+    public be3(ee3 ee3Var) {
+        this.a = ee3Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), 1073741824));
+    public final void a() {
+        this.a.e.remove(this);
     }
 
-    public void setDate(long j) {
-        this.b = j;
-        Date date = new Date(j);
-        this.a.l(qo6.a0("formatDateAtTime", null, 2131742129, qo6.D0().p0().format(date), qo6.D0().o0().format(date)), false);
+    @Override
+    public final boolean c(Uri uri, ne neVar, boolean z) {
+        boolean z2;
+        boolean f;
+        ee3 ee3Var = this.a;
+        HashMap hashMap = ee3Var.d;
+        if (ee3Var.M == null) {
+            hn5 hn5Var = ee3Var.y;
+            if (hn5Var != null && hn5Var.k) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            de3 de3Var = (de3) hashMap.get(uri);
+            de3Var.getClass();
+            do5 do5Var = de3Var.a;
+            int size = do5Var.b.size();
+            b5f n = pv5.q(do5Var.b.values()).n();
+            int i = 0;
+            while (n.hasNext()) {
+                if (ee3Var.e(elapsedRealtime, (Uri) n.next())) {
+                    i++;
+                }
+            }
+            int size2 = ee3Var.H.size();
+            xr4 listIterator = ee3Var.H.listIterator(0);
+            int i2 = 0;
+            while (listIterator.hasNext()) {
+                do5 do5Var2 = (do5) listIterator.next();
+                if (z2) {
+                    f = ee3Var.e(elapsedRealtime, do5Var2.b());
+                } else {
+                    f = ee3Var.f(do5Var2, elapsedRealtime);
+                }
+                if (f) {
+                    i2++;
+                }
+            }
+            bh6 bh6Var = new bh6(z2, size, i, size2, i2);
+            ee3Var.c.getClass();
+            ch6 e = k4i.e(bh6Var, neVar);
+            if (e != null) {
+                long j = e.b;
+                if (z2 && e.a == 1) {
+                    hn5 hn5Var2 = ee3Var.y;
+                    hn5Var2.getClass();
+                    return hn5Var2.a(j);
+                }
+                de3 de3Var2 = (de3) hashMap.get(uri);
+                if (de3Var2 != null) {
+                    return de3Var2.a(j, uri, null);
+                }
+            }
+        }
+        return false;
     }
 }

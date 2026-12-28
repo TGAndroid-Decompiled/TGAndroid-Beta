@@ -1,36 +1,31 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.messenger.PushListenerController;
 public final class x69 implements Runnable {
     public final byte a;
-    public final TLRPC.User b;
+    public final String b;
+    public final String c;
+    public final long d;
 
-    public x69(TLRPC.User user, byte b) {
+    public x69(String str, String str2, long j, byte b) {
         this.a = b;
-        this.b = user;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.User user = this.b;
+        long j = this.d;
+        String str = this.c;
+        String str2 = this.b;
         switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.o7;
-                an.g("@" + zfe.p(user));
-                return;
-            case 1:
-                z29.c1(new ArrayList(Arrays.asList(user)));
-                return;
-            case 2:
-                z29.c1(new ArrayList(Arrays.asList(user)));
+                PushListenerController.c(j, str2, str);
                 return;
             default:
-                z29.c1(new ArrayList(Arrays.asList(user)));
+                PushListenerController.g(j, str2, str);
                 return;
         }
     }

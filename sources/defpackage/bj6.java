@@ -1,73 +1,49 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.LaunchActivity;
-public final class bj6 extends vo5 {
-    public bj6(ej6 ej6Var, Bundle bundle) {
-        super(bundle);
-    }
+import org.telegram.messenger.a;
+public final class bj6 implements Runnable {
+    public final byte a;
+    public final qj6 b;
+    public final kq5 c;
 
-    public final void H0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
-        int i = 0;
-        if (tLObject instanceof TLRPC.Updates) {
-            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-            kq7.w1(this.currentAccount).q4(updates.users, false);
-            kq7.w1(this.currentAccount).j4(updates.chats, false);
-            ArrayList A0 = kq7.A0(updates, fcc.class);
-            int size = A0.size();
-            TLRPC.GroupCall groupCall = null;
-            while (i < size) {
-                Object obj = A0.get(i);
-                i++;
-                groupCall = ((fcc) obj).call;
-            }
-            if (LaunchActivity.N1 != null && groupCall != null) {
-                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
-                tL_inputGroupCall.id = groupCall.id;
-                tL_inputGroupCall.access_hash = groupCall.access_hash;
-                lre.g(LaunchActivity.N1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
-            }
-        } else if (tLObject instanceof TL_phone.groupCall) {
-            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
-            kq7.w1(this.currentAccount).q4(groupcall.users, false);
-            kq7.w1(this.currentAccount).j4(groupcall.chats, false);
-            if (LaunchActivity.N1 != null) {
-                TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
-                TLRPC.GroupCall groupCall2 = groupcall.call;
-                tL_inputGroupCall2.id = groupCall2.id;
-                tL_inputGroupCall2.access_hash = groupCall2.access_hash;
-                lre.g(LaunchActivity.N1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
-            }
-        } else if (tL_error != null) {
-            ej6.d().g0(tL_error, false);
-        }
+    public bj6(qj6 qj6Var, kq5 kq5Var, byte b) {
+        this.a = b;
+        this.b = qj6Var;
+        this.c = kq5Var;
     }
 
     @Override
-    public final void z0(HashSet hashSet) {
-        if (hashSet.size() == 1) {
-            TLRPC.User b2 = getMessagesController().b2((Long) hashSet.iterator().next());
-            TLRPC.UserFull c2 = getMessagesController().c2(b2.id);
-            if (c2 == null) {
-                ?? tLMethod = new TLMethod();
-                tLMethod.id = getMessagesController().s1(b2.id);
-                getConnectionsManager().sendRequest(tLMethod, new l34(this, b2, (byte) 18));
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                qj6 qj6Var = this.b;
+                kq5 kq5Var = this.c;
+                if (qj6Var.K != null && qj6Var.getParentActivity() != null) {
+                    try {
+                        ((un2) kq5Var).z();
+                        ((q7i) a.j()).initializeMaps(a.b);
+                        ((un2) qj6Var.K).r(new px(qj6Var, (byte) 9));
+                        qj6Var.A0 = true;
+                        if (qj6Var.B0) {
+                            ((un2) qj6Var.K).D();
+                            return;
+                        }
+                        return;
+                    } catch (Exception e) {
+                        tg4.g(e, true);
+                        return;
+                    }
+                }
                 return;
-            }
-            lre.m(b2, false, c2.video_calls_available, getParentActivity(), c2, getAccountInstance());
-        } else {
-            ?? tLMethod2 = new TLMethod();
-            tLMethod2.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod2, new l34(this, hashSet, (byte) 19));
+            default:
+                qj6 qj6Var2 = this.b;
+                kq5 kq5Var2 = this.c;
+                try {
+                    ((un2) kq5Var2).z();
+                } catch (Exception unused) {
+                }
+                nm.h3(new bj6(qj6Var2, kq5Var2, (byte) 0));
+                return;
         }
-        finishFragment();
     }
 }

@@ -1,70 +1,124 @@
 package defpackage;
 
-import java.io.File;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class smb {
-    public String a;
-    public String b;
-    public String c;
-    public CharSequence d;
-    public TLRPC.TL_inputStickerSetItem e;
-    public TLRPC.TL_messageMediaDocument f;
-    public TLRPC.InputFile g;
-    public boolean h;
-    public long i;
-    public TLRPC.StickerSet j;
-    public TLRPC.Document k;
-    public String l;
-    public d m;
-    public pw1 n;
-    public boolean o;
-    public ArrayList p;
-    public ArrayList q;
-    public vh7 r;
-    public sje s;
-    public float t;
-    public float u;
+import java.util.List;
+public final class smb implements wb4 {
+    public final xmb a;
+    public final dt4 b;
+    public final ArrayList c;
+    public axe f;
+    public yb4 g;
+    public bw5 h;
+    public int i;
+    public byte j;
+    public long[] k;
+    public long l;
+    public byte[] e = t7f.b;
+    public final z68 d = new z68();
 
-    public final void a() {
-        ArrayList arrayList = this.q;
-        ArrayList arrayList2 = this.p;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            try {
-                ((File) obj).delete();
-            } catch (Exception e) {
-                mk4.g(e, true);
-            }
+    public smb(xmb xmbVar, dt4 dt4Var) {
+        dt4 dt4Var2;
+        this.a = xmbVar;
+        if (dt4Var != null) {
+            ct4 a = dt4Var.a();
+            a.s = sm7.n("application/x-media3-cues");
+            a.k = dt4Var.t;
+            a.T = xmbVar.r0();
+            dt4Var2 = new dt4(a);
+        } else {
+            dt4Var2 = null;
         }
-        arrayList2.clear();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            try {
-                ((File) obj2).delete();
-            } catch (Exception e2) {
-                mk4.g(e2, true);
-            }
-        }
-        arrayList.clear();
+        this.b = dt4Var2;
+        this.c = new ArrayList();
+        this.j = (byte) 0;
+        this.k = t7f.c;
+        this.l = -9223372036854775807L;
     }
 
-    public final float b() {
-        float f;
-        if (this.m == null) {
-            f = 0.9f;
+    @Override
+    public final int b(defpackage.xb4 r20, defpackage.o31 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.smb.b(xb4, o31):int");
+    }
+
+    @Override
+    public final boolean c(xb4 xb4Var) {
+        return true;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        boolean z;
+        byte b = this.j;
+        byte b2 = 1;
+        if (b != 0 && b != 5) {
+            z = true;
         } else {
-            f = 1.0f;
+            z = false;
         }
-        if (this.s == null) {
-            return f * this.u;
+        evh.q(z);
+        this.l = j2;
+        byte b3 = this.j;
+        if (b3 == 2) {
+            this.j = (byte) 1;
+        } else {
+            b2 = b3;
         }
-        return ayb.A(this.u, 0.5f, this.t * 0.5f, f);
+        if (b2 == 4) {
+            this.j = (byte) 3;
+        }
+    }
+
+    @Override
+    public final List e() {
+        xr4 xr4Var = dv5.b;
+        return oh9.e;
+    }
+
+    @Override
+    public final void f(yb4 yb4Var) {
+        boolean z;
+        if (this.j == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        evh.q(z);
+        this.g = yb4Var;
+        axe X0 = yb4Var.X0(0, 3);
+        this.f = X0;
+        dt4 dt4Var = this.b;
+        if (dt4Var != null) {
+            X0.g(dt4Var);
+            yb4Var.n0();
+            bw5 bw5Var = new bw5(-9223372036854775807L, new long[]{0}, new long[]{0});
+            this.h = bw5Var;
+            yb4Var.Z0(bw5Var);
+        }
+        this.j = (byte) 1;
+    }
+
+    public final void g(rmb rmbVar) {
+        this.f.getClass();
+        byte[] bArr = rmbVar.b;
+        int length = bArr.length;
+        int length2 = bArr.length;
+        z68 z68Var = this.d;
+        z68Var.L(length2, bArr);
+        this.f.e(length, z68Var);
+        this.f.a(rmbVar.a, 1, length, 0, null);
+    }
+
+    @Override
+    public final void release() {
+        if (this.j == 5) {
+            return;
+        }
+        this.a.reset();
+        this.j = (byte) 5;
+    }
+
+    @Override
+    public final wb4 a() {
+        return this;
     }
 }

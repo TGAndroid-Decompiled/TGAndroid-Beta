@@ -1,39 +1,26 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class b59 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a;
-    public boolean b;
-    public final sqe c;
+import java.util.HashMap;
+public abstract class b59 {
+    public static final j59 a;
 
-    public b59(sqe sqeVar) {
-        this.c = sqeVar;
-    }
-
-    @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        this.a = true;
-        return super.onDown(motionEvent);
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float x = motionEvent.getX() - motionEvent2.getX();
-        float y = motionEvent.getY() - motionEvent2.getY();
-        if (Math.abs(x) > an.d1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
-            this.a = false;
-            gv gvVar = new gv(this, x, (byte) 4);
-            sqe sqeVar = this.c;
-            ValueAnimator valueAnimator = sqeVar.b0;
-            if (valueAnimator != null) {
-                this.b = true;
-                an.i3(gvVar, (valueAnimator.getDuration() - sqeVar.b0.getCurrentPlayTime()) + 50);
-            } else {
-                gvVar.run();
-            }
-        }
-        return super.onScroll(motionEvent, motionEvent2, f, f2);
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(b59.class, m90.a);
+        hashMap2.remove(b59.class);
+        hashMap.put(al2.class, f90.a);
+        hashMap2.remove(al2.class);
+        hashMap.put(wme.class, o90.a);
+        hashMap2.remove(wme.class);
+        hashMap.put(bl6.class, i90.a);
+        hashMap2.remove(bl6.class);
+        hashMap.put(zk6.class, h90.a);
+        hashMap2.remove(zk6.class);
+        hashMap.put(n75.class, g90.a);
+        hashMap2.remove(n75.class);
+        hashMap.put(ddb.class, n90.a);
+        hashMap2.remove(ddb.class);
+        a = new j59(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

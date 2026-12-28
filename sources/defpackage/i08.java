@@ -1,33 +1,48 @@
 package defpackage;
+public final class i08 implements aa6, ic1 {
+    public final v96 a;
+    public final tu4 b;
+    public j08 c;
+    public final k08 d;
 
-import org.telegram.tgnet.TLMethod;
-public final class i08 implements Runnable {
-    public final byte a;
-    public final y08 b;
-    public final u08 c;
-
-    public i08(y08 y08Var, u08 u08Var, byte b) {
-        this.a = b;
-        this.b = y08Var;
-        this.c = u08Var;
+    public i08(k08 k08Var, v96 v96Var, tu4 tu4Var) {
+        tu4Var.getClass();
+        this.d = k08Var;
+        this.a = v96Var;
+        this.b = tu4Var;
+        v96Var.a(this);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        u08 u08Var = this.c;
-        y08 y08Var = this.b;
-        switch (b) {
-            case 0:
-                y08Var.z1(u08Var);
-                return;
-            default:
-                y08Var.getClass();
-                u08Var.K = null;
-                ?? tLMethod = new TLMethod();
-                tLMethod.max_position = u08Var.J;
-                y08Var.getConnectionsManager().sendRequest(tLMethod, new c08(y08Var, (byte) 1));
-                return;
+    public final void b(da6 da6Var, t96 t96Var) {
+        if (t96Var == t96.ON_START) {
+            k08 k08Var = this.d;
+            vt vtVar = k08Var.b;
+            tu4 tu4Var = this.b;
+            vtVar.addLast(tu4Var);
+            j08 j08Var = new j08(k08Var, tu4Var);
+            tu4Var.b.add(j08Var);
+            k08Var.c();
+            tu4Var.c = new e23(0, k08Var, k08.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
+            this.c = j08Var;
+        } else if (t96Var == t96.ON_STOP) {
+            j08 j08Var2 = this.c;
+            if (j08Var2 != null) {
+                j08Var2.cancel();
+            }
+        } else if (t96Var == t96.ON_DESTROY) {
+            cancel();
         }
+    }
+
+    @Override
+    public final void cancel() {
+        this.a.b(this);
+        this.b.b.remove(this);
+        j08 j08Var = this.c;
+        if (j08Var != null) {
+            j08Var.cancel();
+        }
+        this.c = null;
     }
 }

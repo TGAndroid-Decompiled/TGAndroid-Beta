@@ -1,65 +1,57 @@
 package defpackage;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class unf extends mpf {
-    public final byte r;
-    public final double s;
-    public final fr9 t;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class unf extends FrameLayout implements tie {
+    public final wie a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
 
-    public unf(fr9 fr9Var, double d, byte b) {
-        super(fr9Var, false);
-        this.r = b;
-        this.t = fr9Var;
-        this.s = d;
+    public unf(Context context, wie wieVar) {
+        super(context);
+        this.a = wieVar;
+        setPadding(nm.M(36.0f), nm.M(8.0f), nm.M(36.0f), nm.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, nqh.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, nqh.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        du2.t(textView, 1, 14.0f);
+        TextView l = g59.l(linearLayout, textView, nqh.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = l;
+        l.setTextSize(1, 14.0f);
+        linearLayout.addView(l, nqh.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
+    }
+
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
     }
 
     @Override
-    public final void n() {
-        byte b = this.r;
-        double d = this.s;
-        fr9 fr9Var = this.t;
-        switch (b) {
-            case 0:
-                zkf zkfVar = fr9Var.c;
-                glf o = o();
-                zkfVar.getClass();
-                if (!Double.isInfinite(d) && !Double.isNaN(d)) {
-                    JSONObject jSONObject = new JSONObject();
-                    long l = zkfVar.l();
-                    try {
-                        jSONObject.put("requestId", l);
-                        jSONObject.put("type", "SET_VOLUME");
-                        jSONObject.put("mediaSessionId", zkfVar.p());
-                        JSONObject jSONObject2 = new JSONObject();
-                        jSONObject2.put("level", d);
-                        jSONObject.put("volume", jSONObject2);
-                    } catch (JSONException unused) {
-                    }
-                    zkfVar.n(l, jSONObject.toString());
-                    zkfVar.n.a(l, o);
-                    return;
-                }
-                throw new IllegalArgumentException("Volume cannot be " + d);
-            default:
-                zkf zkfVar2 = fr9Var.c;
-                glf o2 = o();
-                if (zkfVar2.f != null) {
-                    JSONObject jSONObject3 = new JSONObject();
-                    long l2 = zkfVar2.l();
-                    try {
-                        jSONObject3.put("requestId", l2);
-                        jSONObject3.put("type", "SET_PLAYBACK_RATE");
-                        jSONObject3.put("playbackRate", d);
-                        g4h.i(zkfVar2.f, "mediaStatus should not be null");
-                        jSONObject3.put("mediaSessionId", zkfVar2.f.b);
-                    } catch (JSONException unused2) {
-                    }
-                    zkfVar2.n(l2, jSONObject3.toString());
-                    zkfVar2.u.a(l2, o2);
-                    return;
-                }
-                throw new Exception();
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.A6));
+        hashSet.add(Integer.valueOf(aje.t6));
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = aje.A6;
+        wie wieVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(aje.u0(i, wieVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(aje.u0(i, wieVar));
+        this.d.setTextColor(aje.u0(aje.t6, wieVar));
     }
 }

@@ -1,97 +1,90 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class ad1 extends nj0 {
-    public final te3 N;
-    public final te8 O;
-    public od4 P;
-    public long Q;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class ad1 extends f87 {
+    public final byte c0;
+    public final KeyEvent.Callback d0;
 
-    public ad1() {
-        super(6);
-        this.N = new te3(1, 0);
-        this.O = new te8();
+    public ad1(KeyEvent.Callback callback, Context context, long j, e eVar, wie wieVar, byte b) {
+        super(context, j, 0L, eVar, wieVar);
+        this.c0 = b;
+        this.d0 = callback;
     }
 
     @Override
-    public final void B(long j, long j2) {
-        boolean z;
-        float[] fArr;
-        while (!j() && this.Q < 100000 + j) {
-            te3 te3Var = this.N;
-            te3Var.clear();
-            ti4 ti4Var = this.c;
-            ti4Var.k();
-            if (A(ti4Var, te3Var, 0) == -4 && !te3Var.isEndOfStream()) {
-                long j3 = te3Var.e;
-                this.Q = j3;
-                if (j3 < this.x) {
-                    z = true;
-                } else {
-                    z = false;
+    public final void f(Canvas canvas, Rect rect, float f) {
+        switch (this.c0) {
+            case 0:
+                ed1 ed1Var = (ed1) this.d0;
+                Paint paint = ed1Var.e;
+                RectF rectF = ed1Var.C0;
+                rectF.set(rect);
+                boolean g = ed1Var.g();
+                xn0 xn0Var = ed1Var.a0;
+                if (g) {
+                    ed1Var.h(xn0Var, canvas, ed1Var.C0, f, false, -ed1Var.Q.getX(), -ed1Var.Q.getY(), false);
+                    return;
                 }
-                if (this.P != null && !z) {
-                    te3Var.c();
-                    ByteBuffer byteBuffer = te3Var.c;
-                    String str = ghe.a;
-                    if (byteBuffer.remaining() != 16) {
-                        fArr = null;
-                    } else {
-                        byte[] array = byteBuffer.array();
-                        int limit = byteBuffer.limit();
-                        te8 te8Var = this.O;
-                        te8Var.L(limit, array);
-                        te8Var.N(byteBuffer.arrayOffset() + 4);
-                        float[] fArr2 = new float[3];
-                        for (int i = 0; i < 3; i++) {
-                            fArr2[i] = Float.intBitsToFloat(te8Var.o());
-                        }
-                        fArr = fArr2;
-                    }
-                    if (fArr != null) {
-                        this.P.b();
-                    }
+                Paint c = xn0Var.c(1.0f);
+                if (c == null) {
+                    paint.setAlpha(128);
+                    canvas.drawRoundRect(rectF, f, f, paint);
+                    return;
                 }
-            } else {
+                canvas.drawRoundRect(rectF, f, f, c);
+                paint.setAlpha(80);
+                canvas.drawRoundRect(rectF, f, f, paint);
                 return;
-            }
+            default:
+                super.f(canvas, rect, f);
+                return;
         }
     }
 
     @Override
-    public final int G(cx4 cx4Var) {
-        if ("application/x-camera-motion".equals(cx4Var.t)) {
-            return de9.b(4, 0, 0, 0);
-        }
-        return de9.b(0, 0, 0, 0);
-    }
-
-    @Override
-    public final void d(int i, Object obj) {
-        if (i == 8) {
-            this.P = (od4) obj;
+    public final boolean h() {
+        switch (this.c0) {
+            case 0:
+                return true;
+            default:
+                return super.h();
         }
     }
 
     @Override
-    public final String i() {
-        return "CameraMotionRenderer";
-    }
-
-    @Override
-    public final void p() {
-        od4 od4Var = this.P;
-        if (od4Var != null) {
-            od4Var.c();
+    public final void i() {
+        switch (this.c0) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((v22) this.d0).s1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.m0();
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final void s(long j, boolean z, boolean z2) {
-        this.Q = Long.MIN_VALUE;
-        od4 od4Var = this.P;
-        if (od4Var != null) {
-            od4Var.c();
+    public final void n(boolean z) {
+        switch (this.c0) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((v22) this.d0).s1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.m0();
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 }

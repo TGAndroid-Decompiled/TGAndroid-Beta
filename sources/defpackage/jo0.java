@@ -1,101 +1,148 @@
 package defpackage;
-public class jo0 implements wn0 {
-    public final krd a;
-    public io0 b;
-    public io0 c;
-    public io0 d;
-    public io0 e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
 
-    public jo0(krd krdVar) {
-        this.a = krdVar;
-        float O = an.O(1.0f);
-        float O2 = an.O(0.33333334f);
-        this.n = O;
-        this.r = O2;
-        float O3 = an.O(1.0f);
-        float O4 = an.O(0.6666667f);
-        this.f = O3;
-        this.h = O4;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+public final class jo0 extends la {
+    public CharSequence c;
+    public p5c d;
+    public tub e;
+    public Object f;
+    public boolean g;
+    public long h;
+    public int i;
+    public int j;
+    public List k;
+    public byte l;
+    public TLObject m;
+
+    public static jo0 b(int i, tub tubVar, boolean z) {
+        ?? laVar = new la(9, false);
+        laVar.e = tubVar;
+        laVar.d = null;
+        laVar.g = z;
+        laVar.i = i;
+        return laVar;
     }
 
-    @Override
-    public int E1() {
-        return a(this.b);
+    public static jo0 c(CharSequence charSequence, boolean z) {
+        ?? laVar = new la(7, false);
+        laVar.c = charSequence;
+        laVar.g = z;
+        return laVar;
     }
 
-    @Override
-    public int G0() {
-        return a(this.d);
+    public static jo0 d(mqc mqcVar, int i, long j, boolean z, boolean z2) {
+        ?? laVar = new la(17, z);
+        laVar.i = i;
+        laVar.h = j;
+        laVar.m = mqcVar;
+        laVar.g = z2;
+        return laVar;
     }
 
-    @Override
-    public final float J0() {
-        return -1.0f;
-    }
-
-    @Override
-    public final float K0() {
-        return -1.0f;
-    }
-
-    public final int a(io0 io0Var) {
-        boolean z = false;
-        if (io0Var == null) {
-            return 0;
+    public static jo0 e(int i, int i2, ArrayList arrayList, boolean z) {
+        boolean z2;
+        if (i2 == i) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        krd krdVar = this.a;
-        if ((krdVar instanceof ua3) || (krdVar == null ? ord.I.o() : krdVar.a())) {
-            z = true;
+        ?? laVar = new la(11, z2);
+        laVar.l = i;
+        laVar.g = z;
+        laVar.f = arrayList;
+        return laVar;
+    }
+
+    public static jo0 f(String str) {
+        ?? laVar = new la(6, false);
+        laVar.c = str;
+        return laVar;
+    }
+
+    public static boolean g(List list, List list2) {
+        if (list == null) {
+            if (list2 == null) {
+                return true;
+            }
+        } else if (list2 == null || list.size() != list2.size()) {
+            return false;
+        } else {
+            for (int i = 0; i < list.size(); i++) {
+                if (((Integer) list.get(i)).intValue() != ((Integer) list2.get(i)).intValue()) {
+                    return false;
+                }
+            }
+            return true;
         }
-        return io0Var.f(krdVar, z);
-    }
-
-    public float b() {
-        return this.r;
-    }
-
-    public float c() {
-        return this.n;
-    }
-
-    public final void d(int i, int i2) {
-        this.b = new ho0(i2, i, (byte) 0);
-    }
-
-    public final void e(int i, int i2) {
-        this.d = new ho0(i2, i, (byte) 0);
-    }
-
-    public final void f(int i, int i2) {
-        this.c = new ho0(i2, i, (byte) 0);
+        return false;
     }
 
     @Override
-    public final int l() {
-        return a(this.e);
+    public final boolean a(la laVar) {
+        jo0 jo0Var;
+        int i;
+        int i2;
+        if (this != laVar) {
+            if (jo0.class == laVar.getClass() && (i = (jo0Var = (jo0) laVar).a) == (i2 = this.a)) {
+                if (i2 == 0) {
+                    if (this.g == jo0Var.g) {
+                        return true;
+                    }
+                    return false;
+                } else if (i == 17) {
+                    if (this.i == jo0Var.i && this.h == jo0Var.h && this.m == jo0Var.m && this.g == jo0Var.g && this.b == jo0Var.b) {
+                        return true;
+                    }
+                    return false;
+                } else if (i2 == 5) {
+                    if (this.i == jo0Var.i && g(this.k, jo0Var.k)) {
+                        return true;
+                    }
+                    return false;
+                } else if (i2 == 13 && this.i == jo0Var.i && TextUtils.equals(this.c, jo0Var.c)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public int m0() {
-        return a(this.c);
-    }
-
-    @Override
-    public float o1() {
-        return 0.0f;
-    }
-
-    @Override
-    public int p1() {
-        return 0;
-    }
-
-    @Override
-    public int z0() {
-        return 0;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && jo0.class == obj.getClass()) {
+                jo0 jo0Var = (jo0) obj;
+                int i = this.a;
+                if (i == jo0Var.a) {
+                    if (i != 0) {
+                        if (i == 17) {
+                            if (this.i == jo0Var.i && this.m == jo0Var.m) {
+                                return true;
+                            }
+                            return false;
+                        } else if (i == 5) {
+                            return g(this.k, jo0Var.k);
+                        } else {
+                            if (i == 13) {
+                                return TextUtils.equals(this.c, jo0Var.c);
+                            }
+                            if (this.e == jo0Var.e && this.f == jo0Var.f && this.d == jo0Var.d && this.m == jo0Var.m && this.g == jo0Var.g && this.i == jo0Var.i && this.j == jo0Var.j && this.h == jo0Var.h && this.l == jo0Var.l && TextUtils.equals(this.c, jo0Var.c)) {
+                                return true;
+                            }
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 }

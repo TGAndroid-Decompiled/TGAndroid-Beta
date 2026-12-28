@@ -1,47 +1,25 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
-import android.view.View;
-import org.telegram.messenger.Utilities;
 public final class i2a {
-    public float a;
-    public boolean b;
-    public float c;
-    public float d;
-    public float e;
-    public ValueAnimator f;
-    private final Path g = new Path();
+    public static final i2a a;
+    public static final i2a b;
+    public static final i2a c;
+    public static final i2a[] d;
 
-    public final void a(Canvas canvas) {
-        if (this.a > 0.0f) {
-            this.g.rewind();
-            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
-            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
-        }
+    static {
+        ?? r0 = new Enum("NETWORK_UNMETERED", 0);
+        a = r0;
+        ?? r1 = new Enum("DEVICE_IDLE", 1);
+        b = r1;
+        ?? r3 = new Enum("DEVICE_CHARGING", 2);
+        c = r3;
+        d = new i2a[]{r0, r1, r3};
     }
 
-    public final boolean b() {
-        if (this.b && this.a >= 1.0f) {
-            return true;
-        }
-        return false;
+    public static i2a valueOf(String str) {
+        return (i2a) Enum.valueOf(i2a.class, str);
     }
 
-    public final void c(View view, float f, float f2, float f3, float f4) {
-        if (!this.b && this.f == null) {
-            this.c = f;
-            this.d = f2;
-            this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.setDuration(Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
-            this.f.setInterpolator(d93.j);
-            this.f.addUpdateListener(new em(this, view, (byte) 29));
-            this.f.addListener(new ah8((Object) this, (Object) view, (byte) 12));
-            this.f.start();
-        }
+    public static i2a[] values() {
+        return (i2a[]) d.clone();
     }
 }

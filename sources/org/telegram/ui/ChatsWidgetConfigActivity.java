@@ -16,21 +16,21 @@ public class ChatsWidgetConfigActivity extends ExternalActionActivity {
             this.I = extras.getInt("appWidgetId", 0);
         }
         if (this.I != 0) {
-            kl4.k(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
-            j14 j14Var = new j14(0, this.I);
-            j14Var.H = new ue1(this, (byte) 29);
-            if (an.S1()) {
+            rh4.k(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
+            hy3 hy3Var = new hy3(0, this.I);
+            hy3Var.H = new ld1(this, (byte) 29);
+            if (nm.S1()) {
                 if (this.d.getFragmentStack().isEmpty()) {
-                    this.d.b(-1, j14Var);
+                    this.d.b(-1, hy3Var);
                 }
             } else if (this.c.getFragmentStack().isEmpty()) {
-                this.c.b(-1, j14Var);
+                this.c.b(-1, hy3Var);
             }
-            if (!an.S1()) {
+            if (!nm.S1()) {
                 this.e.setVisibility(8);
             }
             this.c.e0();
-            if (an.S1()) {
+            if (nm.S1()) {
                 this.d.e0();
             }
             intent.setAction(null);

@@ -1,152 +1,166 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class pwa extends FrameLayout {
-    public final View a;
-    public final i5b b;
-    public final i5b c;
-    public final u79 d;
-    public boolean e;
-    public AnimatorSet f;
-    public final Paint h;
-    public final RectF n;
-    public final bxa r;
+import android.media.AudioDescriptor;
+import android.media.AudioDeviceInfo;
+import android.media.AudioProfile;
+import android.os.Build;
+import j$.util.Comparator$CC;
+import j$.util.Comparator$EL;
+import j$.util.List;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.TreeSet;
+public abstract class pwa {
+    public static final oh9 a = dv5.u(12);
 
-    public pwa(bxa bxaVar, Context context) {
-        super(context);
-        this.r = bxaVar;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        View view = new View(context);
-        this.a = view;
-        int M = an.M(18.0f);
-        int i = ord.I5;
-        int i2 = bxa.S2;
-        Drawable Z = ord.Z(M, ord.u0(i, bxaVar.K0));
-        msd M2 = qsd.M(i);
-        krd krdVar = bxaVar.K0;
-        view.setBackground(Z);
-        qsd.j(view, Z, M2, null, krdVar);
-        addView(view, tzg.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        u79 u79Var = new u79((byte) 8, context, this);
-        this.d = u79Var;
-        addView(u79Var, tzg.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        i5b i5bVar = new i5b(context);
-        this.c = i5bVar;
-        int i3 = ord.Wg;
-        qsd.W(i5bVar, i3, bxaVar.K0);
-        i5bVar.setTextSize(13);
-        i5bVar.setLeftDrawable(2131232411);
-        i5bVar.l(qo6.M0(2131742820, null), false);
-        i5bVar.setGravity(17);
-        addView(i5bVar, tzg.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
-        i5bVar.setOnClickListener(new View.OnClickListener(this) {
-            public final pwa b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                pwa pwaVar = this.b;
-                switch (b) {
-                    case 0:
-                        pwaVar.a(0);
-                        return;
-                    default:
-                        pwaVar.a(1);
-                        return;
+    public static dv5 a(AudioDeviceInfo audioDeviceInfo) {
+        List<AudioProfile> audioProfiles = audioDeviceInfo.getAudioProfiles();
+        TreeSet treeSet = new TreeSet(Comparator$EL.reversed(Comparator$CC.comparing(new v10((byte) 0))));
+        for (AudioProfile audioProfile : audioProfiles) {
+            if (audioProfile.getEncapsulationType() != 1 && t7f.P(audioProfile.getFormat())) {
+                for (int i : audioProfile.getChannelMasks()) {
+                    treeSet.add(Integer.valueOf(i));
                 }
             }
-        });
-        i5b i5bVar2 = new i5b(context);
-        this.b = i5bVar2;
-        qsd.W(i5bVar2, i3, bxaVar.K0);
-        i5bVar2.setTextSize(13);
-        i5bVar2.setLeftDrawable(2131232412);
-        i5bVar2.l(qo6.M0(2131742819, null), false);
-        i5bVar2.setGravity(17);
-        addView(i5bVar2, tzg.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
-        i5bVar2.setOnClickListener(new View.OnClickListener(this) {
-            public final pwa b;
+        }
+        return dv5.q(treeSet);
+    }
 
-            {
-                this.b = this;
+    public static dv5 b(AudioDeviceInfo audioDeviceInfo) {
+        int type;
+        dv5 dv5Var;
+        int speakerLayoutChannelMask;
+        boolean a2 = fhh.a(audioDeviceInfo.getType());
+        oh9 oh9Var = a;
+        if (!a2) {
+            if (audioDeviceInfo.getType() == 1) {
+                return dv5.u(4);
             }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                pwa pwaVar = this.b;
-                switch (b) {
-                    case 0:
-                        pwaVar.a(0);
-                        return;
-                    default:
-                        pwaVar.a(1);
-                        return;
+            int type2 = audioDeviceInfo.getType();
+            int i = Build.VERSION.SDK_INT;
+            if (type2 == 2) {
+                if (i >= 36 && (speakerLayoutChannelMask = audioDeviceInfo.getSpeakerLayoutChannelMask()) != 0 && speakerLayoutChannelMask != 1) {
+                    return dv5.u(Integer.valueOf(speakerLayoutChannelMask));
+                }
+                cdg.g("SpeakerLayoutUtil", "Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.");
+                return oh9Var;
+            }
+            if (i >= 31) {
+                if (audioDeviceInfo.getType() == 10) {
+                    dv5 a3 = a(audioDeviceInfo);
+                    if (!a3.isEmpty()) {
+                        return a3;
+                    }
+                    dv5 n = vz.n(audioDeviceInfo.getAudioDescriptors());
+                    if (!n.isEmpty()) {
+                        return n;
+                    }
+                } else {
+                    int type3 = audioDeviceInfo.getType();
+                    if (i >= 31 && type3 == 29) {
+                        dv5 a4 = a(audioDeviceInfo);
+                        if (!a4.isEmpty()) {
+                            return a4;
+                        }
+                        List<AudioDescriptor> audioDescriptors = audioDeviceInfo.getAudioDescriptors();
+                        if (i >= 34) {
+                            if (i >= 34 && audioDescriptors != null) {
+                                ArrayList arrayList = new ArrayList();
+                                for (AudioDescriptor audioDescriptor : audioDescriptors) {
+                                    AudioDescriptor a5 = jz.a(audioDescriptor);
+                                    if (a5.getStandard() == 2) {
+                                        byte[] descriptor = a5.getDescriptor();
+                                        if (descriptor.length != 3) {
+                                            cdg.g("AudioDescriptorUtil", "Invalid SADB length: " + descriptor.length);
+                                        } else {
+                                            int i2 = 0;
+                                            if (Build.VERSION.SDK_INT >= 34 && descriptor.length == 3) {
+                                                byte b = descriptor[0];
+                                                if ((b & 1) != 0) {
+                                                    i2 = 12;
+                                                }
+                                                if ((b & 2) != 0) {
+                                                    i2 |= 32;
+                                                }
+                                                if ((b & 4) != 0) {
+                                                    i2 |= 16;
+                                                }
+                                                if ((b & 8) != 0) {
+                                                    i2 |= 192;
+                                                }
+                                                if ((b & 16) != 0) {
+                                                    i2 |= 1024;
+                                                }
+                                                if ((b & 32) != 0) {
+                                                    i2 |= 768;
+                                                }
+                                                if ((b & 128) != 0) {
+                                                    i2 |= 201326592;
+                                                }
+                                                byte b2 = descriptor[1];
+                                                if ((b2 & 1) != 0) {
+                                                    i2 |= 81920;
+                                                }
+                                                if ((b2 & 2) != 0) {
+                                                    i2 |= 8192;
+                                                }
+                                                if ((b2 & 4) != 0) {
+                                                    i2 |= 32768;
+                                                }
+                                                if ((b2 & 8) != 0) {
+                                                    i2 |= 6144;
+                                                }
+                                                if ((b2 & 16) != 0) {
+                                                    i2 |= 33554432;
+                                                }
+                                                if ((b2 & 32) != 0) {
+                                                    i2 |= 262144;
+                                                }
+                                                if ((b2 & 64) != 0) {
+                                                    i2 |= 6144;
+                                                }
+                                                if ((b2 & 128) != 0) {
+                                                    i2 |= 3145728;
+                                                }
+                                                byte b3 = descriptor[2];
+                                                if ((b3 & 1) != 0) {
+                                                    i2 |= 655360;
+                                                }
+                                                if ((b3 & 2) != 0) {
+                                                    i2 |= 8388608;
+                                                }
+                                                if ((b3 & 4) != 0) {
+                                                    i2 |= 20971520;
+                                                }
+                                            }
+                                            arrayList.add(Integer.valueOf(i2));
+                                        }
+                                    }
+                                }
+                                List.EL.sort(arrayList, new ua((byte) 3));
+                                dv5Var = dv5.q(arrayList);
+                            } else {
+                                xr4 xr4Var = dv5.b;
+                                dv5Var = oh9.e;
+                            }
+                            if (!dv5Var.isEmpty()) {
+                                return dv5Var;
+                            }
+                        }
+                        dv5 n2 = vz.n(audioDescriptors);
+                        if (!n2.isEmpty()) {
+                            return n2;
+                        }
+                    }
                 }
             }
-        });
-    }
-
-    public final void a(int i) {
-        float measuredWidth;
-        if (this.e == i) {
-            return;
+            if (i >= 31 && ((type = audioDeviceInfo.getType()) == 11 || type == 12 || (i >= 31 && type == 22))) {
+                dv5 a6 = a(audioDeviceInfo);
+                if (!a6.isEmpty()) {
+                    return a6;
+                }
+            }
         }
-        this.e = i;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.f = animatorSet2;
-        boolean z = this.e;
-        u79 u79Var = this.d;
-        if (!z) {
-            measuredWidth = 0.0f;
-        } else {
-            measuredWidth = u79Var.getMeasuredWidth();
-        }
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(u79Var, View.TRANSLATION_X, measuredWidth));
-        this.f.setDuration(180L);
-        this.f.setInterpolator(d93.g);
-        this.f.addListener(new e59(this, (byte) 23));
-        this.f.start();
-        this.r.R0();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int size = (View.MeasureSpec.getSize(i) - an.M(28.0f)) / 2;
-        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).width = size;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
-        layoutParams.width = size;
-        layoutParams.leftMargin = an.M(14.0f) + size;
-        u79 u79Var = this.d;
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) u79Var.getLayoutParams();
-        layoutParams2.width = size;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        if (!this.e) {
-            f = 0.0f;
-        } else {
-            f = layoutParams2.width;
-        }
-        u79Var.setTranslationX(f);
-        super.onMeasure(i, i2);
+        return oh9Var;
     }
 }

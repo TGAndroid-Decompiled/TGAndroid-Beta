@@ -1,17 +1,5 @@
 package defpackage;
-public final class pgg implements t68 {
-    public static final pgg a = new Object();
-
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class pgg {
+    public static final sc4 a = new sc4("is_user_verifying_platform_authenticator_available_for_credential", 1);
+    public static final sc4 b = new sc4("is_user_verifying_platform_authenticator_available", 1);
 }

@@ -1,36 +1,20 @@
 package defpackage;
+public interface iia {
+    void B(gha ghaVar);
 
-import android.content.Context;
-import android.view.View;
-public final class iia extends View {
-    public final byte a;
-    public final Integer b;
+    void C(gha ghaVar, boolean z);
 
-    public iia(Context context, Integer num, byte b) {
-        super(context);
-        this.a = b;
-        this.b = num;
-    }
+    void D(gha ghaVar, int i);
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        Integer num = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
-            default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
-        }
-    }
+    void S(gha ghaVar, int i);
+
+    void g(gha ghaVar, int i);
+
+    void k(gha ghaVar);
+
+    void l0(gha ghaVar, String str);
+
+    void o0(gha ghaVar, String str);
+
+    void s(gha ghaVar, int i);
 }

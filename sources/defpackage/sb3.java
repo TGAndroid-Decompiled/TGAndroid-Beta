@@ -1,48 +1,85 @@
 package defpackage;
 
 import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class sb3 extends a2 {
-    public final byte f;
-
-    public sb3(String str, byte b) {
-        super(str);
-        this.f = b;
-    }
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.logging.Logger;
+public final class sb3 extends rh0 {
+    public static final Logger m = Logger.getLogger(sb3.class.getName());
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public long h;
+    public long i;
+    public b60 j;
+    public ArrayList k;
+    public byte[] l;
 
     @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
-            case 1:
-                writableByteChannel.write(e());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                dyg.f(0, allocate);
-                dyg.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                d(writableByteChannel);
-                return;
-            default:
-                super.getBox(writableByteChannel);
-                return;
+    public final void b(ByteBuffer byteBuffer) {
+        rh0 a;
+        this.d = lph.a(byteBuffer.get());
+        int a2 = lph.a(byteBuffer.get());
+        this.e = a2 >>> 2;
+        this.f = (a2 >> 1) & 1;
+        this.g = lph.a(byteBuffer.get()) + (lph.f(byteBuffer) << 8);
+        this.h = lph.g(byteBuffer);
+        this.i = lph.g(byteBuffer);
+        int remaining = byteBuffer.remaining();
+        Logger logger = m;
+        if (remaining > 2) {
+            int position = byteBuffer.position();
+            rh0 a3 = lz7.a(this.d, byteBuffer);
+            int position2 = byteBuffer.position() - position;
+            logger.finer(a3 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a3.a()));
+            int a4 = a3.a();
+            if (position2 < a4) {
+                byte[] bArr = new byte[a4 - position2];
+                this.l = bArr;
+                byteBuffer.get(bArr);
+            }
+            if (a3 instanceof b60) {
+                this.j = (b60) a3;
+            }
+        }
+        while (byteBuffer.remaining() > 2) {
+            long position3 = byteBuffer.position();
+            logger.finer(lz7.a(this.d, byteBuffer) + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a.a()));
         }
     }
 
-    @Override
-    public final long getSize() {
-        int i;
-        switch (this.f) {
-            case 1:
-                long b = b();
-                long j = 8 + b;
-                if (b + 16 >= 4294967296L) {
-                    i = 16;
-                } else {
-                    i = 8;
-                }
-                return j + i;
-            default:
-                return super.getSize();
+    public final String toString() {
+        String obj;
+        StringBuilder sb = new StringBuilder("DecoderConfigDescriptor{objectTypeIndication=");
+        sb.append(this.d);
+        sb.append(", streamType=");
+        sb.append(this.e);
+        sb.append(", upStream=");
+        sb.append(this.f);
+        sb.append(", bufferSizeDB=");
+        sb.append(this.g);
+        sb.append(", maxBitRate=");
+        sb.append(this.h);
+        sb.append(", avgBitRate=");
+        sb.append(this.i);
+        sb.append(", decoderSpecificInfo=null, audioSpecificInfo=");
+        sb.append(this.j);
+        sb.append(", configDescriptorDeadBytes=");
+        byte[] bArr = this.l;
+        if (bArr == null) {
+            bArr = new byte[0];
         }
+        sb.append(ucg.a(0, bArr));
+        sb.append(", profileLevelIndicationDescriptors=");
+        ArrayList arrayList = this.k;
+        if (arrayList == null) {
+            obj = "null";
+        } else {
+            obj = Arrays.asList(arrayList).toString();
+        }
+        sb.append(obj);
+        sb.append('}');
+        return sb.toString();
     }
 }

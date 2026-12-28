@@ -1,19 +1,20 @@
 package defpackage;
+public final class lra extends vy2 {
+    public String a;
+    public jra b;
+    public Object c;
+    public final mra d;
+    public int e;
 
-import android.view.View;
-public final class lra implements View.OnClickListener {
-    public final tra a;
-
-    public lra(tra traVar) {
-        this.a = traVar;
+    public lra(mra mraVar, uy2 uy2Var) {
+        super(uy2Var);
+        this.d = mraVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        tj9 tj9Var = this.a.m1;
-        if (!tj9Var.b() && tj9Var.getAnimatedDrawable() != null) {
-            tj9Var.getAnimatedDrawable().I(40);
-            tj9Var.d();
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.e(null, null, this);
     }
 }

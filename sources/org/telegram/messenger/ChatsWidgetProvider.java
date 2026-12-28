@@ -28,12 +28,12 @@ public class ChatsWidgetProvider extends AppWidgetProvider {
             int i5 = sharedPreferences.getInt("account" + i, -1);
             if (i5 == -1) {
                 SharedPreferences.Editor edit = sharedPreferences.edit();
-                edit.putInt(ayb.i(i, "account"), mfe.w0);
+                edit.putInt(emb.j(i, "account"), b6f.w0);
                 edit.putInt("type" + i, 0).commit();
             }
             ArrayList arrayList = new ArrayList();
             if (i5 >= 0) {
-                at7.b0(k5.a(i5).a).q0(i, 0, arrayList, null, null, false);
+                xl7.b0(j5.a(i5).a).q0(i, 0, arrayList, null, null, false);
             }
             if (i3 != 1 && arrayList.size() > 1) {
                 i4 = (i3 == 2 || arrayList.size() <= 2) ? 2131492959 : (i3 == 3 || arrayList.size() <= 3) ? 2131492960 : 2131492961;
@@ -66,8 +66,8 @@ public class ChatsWidgetProvider extends AppWidgetProvider {
         for (int i = 0; i < iArr.length; i++) {
             int i2 = sharedPreferences.getInt("account" + iArr[i], -1);
             if (i2 >= 0) {
-                at7 b0 = at7.b0(k5.a(i2).a);
-                b0.a.b(new rq7(b0, iArr[i], (byte) 1));
+                xl7 b0 = xl7.b0(j5.a(i2).a);
+                b0.a.b(new nj7(b0, iArr[i], (byte) 1));
             }
             edit.remove("account" + iArr[i]);
             edit.remove("type" + iArr[i]);

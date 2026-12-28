@@ -2,28 +2,36 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class mac extends x9c {
-    public long channel_id;
-    public int id;
-    public int views;
+import org.telegram.tgnet.TLObject;
+public final class mac extends TLObject {
+    public long amount;
+    public String label;
+
+    public static mac a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-886477832 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (mac) TLObject.TLdeserialize("labeledPrice", tLObject, inputSerializedData, i, z);
+    }
 
     @Override
     public final String getName() {
-        return "updateChannelMessageViews";
+        return "labeledPrice";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.id = inputSerializedData.readInt32(z);
-        this.views = inputSerializedData.readInt32(z);
+        this.label = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-232346616);
-        outputSerializedData.writeInt64(this.channel_id);
-        outputSerializedData.writeInt32(this.id);
-        outputSerializedData.writeInt32(this.views);
+        outputSerializedData.writeInt32(-886477832);
+        outputSerializedData.writeString(this.label);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

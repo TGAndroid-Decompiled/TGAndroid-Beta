@@ -1,24 +1,34 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public interface z76 extends a23 {
-    el2 attachChild(hl2 hl2Var);
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class z76 implements RequestDelegate {
+    public final byte a;
+    public final LaunchActivity b;
 
-    void cancel(CancellationException cancellationException);
+    public z76(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+    }
 
-    CancellationException getCancellationException();
-
-    lqa getChildren();
-
-    uv3 invokeOnCompletion(w05 w05Var);
-
-    uv3 invokeOnCompletion(boolean z, boolean z2, w05 w05Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(p13 p13Var);
-
-    boolean start();
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.I1;
+                if (tLObject != null) {
+                    nm.h3(new j66(launchActivity, (p3d) tLObject, (byte) 6));
+                    return;
+                }
+                return;
+            default:
+                String str2 = LaunchActivity.I1;
+                nm.h3(new j66(launchActivity, tLObject, (byte) 1));
+                return;
+        }
+    }
 }

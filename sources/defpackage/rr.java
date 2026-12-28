@@ -2,114 +2,317 @@ package defpackage;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
-import android.graphics.Canvas;
+import android.content.res.Resources;
 import android.graphics.PorterDuff;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-public final class rr extends sl2 {
-    public boolean H;
-    public final qr r;
-    public Drawable s;
-    public ColorStateList w;
-    public PorterDuff.Mode x;
-    public boolean y;
+import android.os.Parcelable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.ListAdapter;
+import android.widget.Spinner;
+import android.widget.SpinnerAdapter;
+import android.widget.ThemedSpinnerAdapter;
+public final class rr extends Spinner {
+    public static final int[] r = {16843505};
+    public final sz4 a;
+    public final Context b;
+    public final fr c;
+    public SpinnerAdapter d;
+    public final boolean e;
+    public final qr f;
+    public int h;
+    public final Rect n;
 
-    public rr(qr qrVar) {
-        super(qrVar, (byte) 1);
-        this.w = null;
-        this.x = null;
-        this.y = false;
-        this.H = false;
-        this.r = qrVar;
+    public rr(android.content.Context r13, android.util.AttributeSet r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr.<init>(android.content.Context, android.util.AttributeSet):void");
+    }
+
+    public final int a(SpinnerAdapter spinnerAdapter, Drawable drawable) {
+        int i = 0;
+        if (spinnerAdapter == null) {
+            return 0;
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), 0);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 0);
+        int max = Math.max(0, getSelectedItemPosition());
+        int min = Math.min(spinnerAdapter.getCount(), max + 15);
+        View view = null;
+        int i2 = 0;
+        for (int max2 = Math.max(0, max - (15 - (min - max))); max2 < min; max2++) {
+            int itemViewType = spinnerAdapter.getItemViewType(max2);
+            if (itemViewType != i) {
+                view = null;
+                i = itemViewType;
+            }
+            view = spinnerAdapter.getView(max2, view, this);
+            if (view.getLayoutParams() == null) {
+                view.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
+            }
+            view.measure(makeMeasureSpec, makeMeasureSpec2);
+            i2 = Math.max(i2, view.getMeasuredWidth());
+        }
+        if (drawable != null) {
+            Rect rect = this.n;
+            drawable.getPadding(rect);
+            return rect.left + rect.right + i2;
+        }
+        return i2;
     }
 
     @Override
-    public final void W(AttributeSet attributeSet, int i) {
-        super.W(attributeSet, 2130968924);
-        qr qrVar = this.r;
-        Context context = qrVar.getContext();
-        int[] iArr = lj9.g;
-        sh8 T = sh8.T(context, attributeSet, iArr, 2130968924);
-        TypedArray typedArray = (TypedArray) T.c;
-        sne.k(qrVar, qrVar.getContext(), iArr, attributeSet, (TypedArray) T.c, 2130968924);
-        Drawable L = T.L(0);
-        if (L != null) {
-            qrVar.setThumb(L);
-        }
-        Drawable J = T.J(1);
-        Drawable drawable = this.s;
-        if (drawable != null) {
-            drawable.setCallback(null);
-        }
-        this.s = J;
-        if (J != null) {
-            J.setCallback(qrVar);
-            J.setLayoutDirection(qrVar.getLayoutDirection());
-            if (J.isStateful()) {
-                J.setState(qrVar.getDrawableState());
-            }
-            h0();
-        }
-        qrVar.invalidate();
-        if (typedArray.hasValue(3)) {
-            this.x = tx3.b(typedArray.getInt(3, -1), this.x);
-            this.H = true;
-        }
-        if (typedArray.hasValue(2)) {
-            this.w = T.H(2);
-            this.y = true;
-        }
-        T.X();
-        h0();
-    }
-
-    public final void h0() {
-        Drawable drawable = this.s;
-        if (drawable != null) {
-            if (this.y || this.H) {
-                Drawable mutate = drawable.mutate();
-                this.s = mutate;
-                if (this.y) {
-                    mutate.setTintList(this.w);
-                }
-                if (this.H) {
-                    this.s.setTintMode(this.x);
-                }
-                if (this.s.isStateful()) {
-                    this.s.setState(this.r.getDrawableState());
-                }
-            }
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            sz4Var.b();
         }
     }
 
-    public final void i0(Canvas canvas) {
-        qr qrVar;
-        int i;
-        if (this.s != null) {
-            int max = this.r.getMax();
-            int i2 = 1;
-            if (max > 1) {
-                int intrinsicWidth = this.s.getIntrinsicWidth();
-                int intrinsicHeight = this.s.getIntrinsicHeight();
-                if (intrinsicWidth >= 0) {
-                    i = intrinsicWidth / 2;
-                } else {
-                    i = 1;
-                }
-                if (intrinsicHeight >= 0) {
-                    i2 = intrinsicHeight / 2;
-                }
-                this.s.setBounds(-i, -i2, i, i2);
-                float width = ((qrVar.getWidth() - qrVar.getPaddingLeft()) - qrVar.getPaddingRight()) / max;
-                int save = canvas.save();
-                canvas.translate(qrVar.getPaddingLeft(), qrVar.getHeight() / 2);
-                for (int i3 = 0; i3 <= max; i3++) {
-                    this.s.draw(canvas);
-                    canvas.translate(width, 0.0f);
-                }
-                canvas.restoreToCount(save);
+    @Override
+    public int getDropDownHorizontalOffset() {
+        qr qrVar = this.f;
+        if (qrVar != null) {
+            return qrVar.b();
+        }
+        return super.getDropDownHorizontalOffset();
+    }
+
+    @Override
+    public int getDropDownVerticalOffset() {
+        qr qrVar = this.f;
+        if (qrVar != null) {
+            return qrVar.o();
+        }
+        return super.getDropDownVerticalOffset();
+    }
+
+    @Override
+    public int getDropDownWidth() {
+        if (this.f != null) {
+            return this.h;
+        }
+        return super.getDropDownWidth();
+    }
+
+    public final qr getInternalPopup() {
+        return this.f;
+    }
+
+    @Override
+    public Drawable getPopupBackground() {
+        qr qrVar = this.f;
+        if (qrVar != null) {
+            return qrVar.h();
+        }
+        return super.getPopupBackground();
+    }
+
+    @Override
+    public Context getPopupContext() {
+        return this.b;
+    }
+
+    @Override
+    public CharSequence getPrompt() {
+        qr qrVar = this.f;
+        if (qrVar != null) {
+            return qrVar.e();
+        }
+        return super.getPrompt();
+    }
+
+    public ColorStateList getSupportBackgroundTintList() {
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            return sz4Var.f();
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            return sz4Var.g();
+        }
+        return null;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        qr qrVar = this.f;
+        if (qrVar != null && qrVar.a()) {
+            qrVar.dismiss();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.f != null && View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            setMeasuredDimension(Math.min(Math.max(getMeasuredWidth(), a(getAdapter(), getBackground())), View.MeasureSpec.getSize(i)), getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void onRestoreInstanceState(Parcelable parcelable) {
+        ViewTreeObserver viewTreeObserver;
+        pr prVar = (pr) parcelable;
+        super.onRestoreInstanceState(prVar.getSuperState());
+        if (prVar.a && (viewTreeObserver = getViewTreeObserver()) != null) {
+            viewTreeObserver.addOnGlobalLayoutListener(new gr(this, (byte) 0));
+        }
+    }
+
+    @Override
+    public final Parcelable onSaveInstanceState() {
+        boolean z;
+        ?? baseSavedState = new View.BaseSavedState(super.onSaveInstanceState());
+        qr qrVar = this.f;
+        if (qrVar != null && qrVar.a()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        baseSavedState.a = z;
+        return baseSavedState;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        fr frVar = this.c;
+        if (frVar != null && frVar.onTouch(this, motionEvent)) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean performClick() {
+        qr qrVar = this.f;
+        if (qrVar != null) {
+            if (!qrVar.a()) {
+                qrVar.n(ir.b(this), ir.a(this));
+                return true;
             }
+            return true;
+        }
+        return super.performClick();
+    }
+
+    @Override
+    public void setAdapter(SpinnerAdapter spinnerAdapter) {
+        if (!this.e) {
+            this.d = spinnerAdapter;
+            return;
+        }
+        super.setAdapter(spinnerAdapter);
+        qr qrVar = this.f;
+        if (qrVar != 0) {
+            Context context = this.b;
+            if (context == null) {
+                context = getContext();
+            }
+            Resources.Theme theme = context.getTheme();
+            ?? obj = new Object();
+            obj.a = spinnerAdapter;
+            if (spinnerAdapter instanceof ListAdapter) {
+                obj.b = (ListAdapter) spinnerAdapter;
+            }
+            if (theme != null && (spinnerAdapter instanceof ThemedSpinnerAdapter)) {
+                jr.a((ThemedSpinnerAdapter) spinnerAdapter, theme);
+            }
+            qrVar.p(obj);
+        }
+    }
+
+    @Override
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            sz4Var.i();
+        }
+    }
+
+    @Override
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            sz4Var.j(i);
+        }
+    }
+
+    @Override
+    public void setDropDownHorizontalOffset(int i) {
+        qr qrVar = this.f;
+        if (qrVar != null) {
+            qrVar.m(i);
+            qrVar.d(i);
+            return;
+        }
+        super.setDropDownHorizontalOffset(i);
+    }
+
+    @Override
+    public void setDropDownVerticalOffset(int i) {
+        qr qrVar = this.f;
+        if (qrVar != null) {
+            qrVar.l(i);
+        } else {
+            super.setDropDownVerticalOffset(i);
+        }
+    }
+
+    @Override
+    public void setDropDownWidth(int i) {
+        if (this.f != null) {
+            this.h = i;
+        } else {
+            super.setDropDownWidth(i);
+        }
+    }
+
+    @Override
+    public void setPopupBackgroundDrawable(Drawable drawable) {
+        qr qrVar = this.f;
+        if (qrVar != null) {
+            qrVar.j(drawable);
+        } else {
+            super.setPopupBackgroundDrawable(drawable);
+        }
+    }
+
+    @Override
+    public void setPopupBackgroundResource(int i) {
+        setPopupBackgroundDrawable(ypg.a(getPopupContext(), i));
+    }
+
+    @Override
+    public void setPrompt(CharSequence charSequence) {
+        qr qrVar = this.f;
+        if (qrVar != null) {
+            qrVar.i(charSequence);
+        } else {
+            super.setPrompt(charSequence);
+        }
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            sz4Var.p(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        sz4 sz4Var = this.a;
+        if (sz4Var != null) {
+            sz4Var.q(mode);
         }
     }
 }

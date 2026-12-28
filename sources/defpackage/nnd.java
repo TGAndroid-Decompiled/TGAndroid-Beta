@@ -1,34 +1,25 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-public abstract class nnd {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final ihh f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class nnd extends TLMethod {
+    public String username;
 
-    static {
-        String str;
-        int i = g1c.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
-        }
-        if (str == null) {
-            str = "DefaultDispatcher";
-        }
-        a = str;
-        b = u7h.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = g1c.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = u7h.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = u7h.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(u7h.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = ihh.d;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return qzc.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "account.updateUsername";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1040964988);
+        outputSerializedData.writeString(this.username);
     }
 }

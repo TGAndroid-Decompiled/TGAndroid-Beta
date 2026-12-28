@@ -1,21 +1,31 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class v3e implements ve {
-    public final x3e a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+public final class v3e extends TLMethod {
+    public TL_stars.PaidReactionPrivacy isPrivate;
+    public int msg_id;
+    public p5c peer;
 
-    public v3e(x3e x3eVar) {
-        this.a = x3eVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void o(df dfVar, int i) {
-        a4e a4eVar = this.a.a;
-        Iterator it = a4eVar.e.iterator();
-        while (it.hasNext()) {
-            a4eVar.h0(((Integer) it.next()).intValue());
-        }
-        a4eVar.e.clear();
-        a4eVar.i0();
+    public final String getName() {
+        return "messages.togglePaidReactionPrivacy";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1129874869);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        this.isPrivate.serializeToStream(outputSerializedData);
     }
 }

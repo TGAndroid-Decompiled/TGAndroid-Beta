@@ -1,57 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.View;
-import java.util.HashMap;
-public abstract class kce {
-    public final int a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class kce extends TLMethod {
+    public String dapp_client_id;
+    public String manifest_url;
 
-    public kce() {
-        int i = lce.K;
-        lce.K = i + 1;
-        this.a = i;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ssc.a(inputSerializedData, i, z);
     }
 
-    public static void h(kce kceVar) {
-        if (lce.M == null) {
-            lce.M = new HashMap();
-        }
-        if (lce.L == null) {
-            lce.L = new LongSparseArray();
-        }
-        Class<?> cls = kceVar.getClass();
-        if (!lce.M.containsKey(cls)) {
-            lce.M.put(cls, kceVar);
-            lce.L.put(kceVar.a, kceVar);
-        }
+    @Override
+    public final String getName() {
+        return "wallet.tonConnectCreateSession";
     }
 
-    public boolean c(lce lceVar, lce lceVar2) {
-        return lceVar.K(lceVar2);
-    }
-
-    public View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        o5 o5Var = new o5(i, krdVar, context);
-        o5Var.setLayoutParams(tzg.c(-2.0f, -1));
-        return o5Var;
-    }
-
-    public boolean e(lce lceVar, lce lceVar2) {
-        return lceVar.L(lceVar2);
-    }
-
-    public boolean f() {
-        return !(this instanceof d1a);
-    }
-
-    public boolean g() {
-        return this instanceof b52;
-    }
-
-    public void a(oo9 oo9Var, View view, lce lceVar) {
-    }
-
-    public void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-862777274);
+        outputSerializedData.writeString(this.dapp_client_id);
+        outputSerializedData.writeString(this.manifest_url);
     }
 }

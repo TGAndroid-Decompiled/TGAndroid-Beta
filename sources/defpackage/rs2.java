@@ -1,22 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class rs2 implements ohe, s78 {
-    public final us2 a;
+import android.os.StrictMode;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.util.Collections;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+public final class rs2 implements n59 {
+    public final byte a;
 
-    @Override
-    public final w9f D1(View view, w9f w9fVar) {
-        this.a.h0(w9fVar.a.f(519).d);
-        return w9f.b;
+    public rs2(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.i0((lce) obj);
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return Collections.EMPTY_SET;
+            case 1:
+                return ExecutorsRegistrar.a();
+            case 2:
+                d96 d96Var = ExecutorsRegistrar.a;
+                return new lh3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new n73("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 3:
+                d96 d96Var2 = ExecutorsRegistrar.a;
+                return new lh3(Executors.newCachedThreadPool(new n73("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 4:
+                d96 d96Var3 = ExecutorsRegistrar.a;
+                return Executors.newSingleThreadScheduledExecutor(new n73("Firebase Scheduler", 0, null));
+            case 5:
+            default:
+                return null;
+        }
     }
 }

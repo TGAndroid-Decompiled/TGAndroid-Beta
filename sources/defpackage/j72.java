@@ -1,24 +1,28 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class j72 implements TextWatcher {
-    public final m72 a;
+import android.animation.ValueAnimator;
+public final class j72 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final n72 b;
 
-    public j72(m72 m72Var) {
-        this.a = m72Var;
+    public j72(n72 n72Var, byte b) {
+        this.a = b;
+        this.b = n72Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a.x0();
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        n72 n72Var = this.b;
+        switch (b) {
+            case 0:
+                n72Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n72Var.invalidate();
+                return;
+            default:
+                n72Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n72Var.invalidate();
+                return;
+        }
     }
 }

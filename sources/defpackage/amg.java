@@ -1,17 +1,10 @@
 package defpackage;
-public final class amg implements t68 {
-    public static final amg a = new Object();
+public final class amg {
+    public static final amg c = new Object();
+    public volatile Thread a;
+    public volatile amg b;
 
-    static {
-        ayb.w(ayb.o(ijf.class, new hif(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public amg() {
+        gmg.h.d(this, Thread.currentThread());
     }
 }

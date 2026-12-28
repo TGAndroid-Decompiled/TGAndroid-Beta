@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class jph {
+public final class jph {
+    static {
+        smh.a();
+    }
 }

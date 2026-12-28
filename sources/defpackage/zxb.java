@@ -1,247 +1,56 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public abstract class zxb {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class zxb extends TLObject {
+    public boolean bots;
+    public boolean broadcasts;
+    public int color;
+    public boolean contacts;
+    public boolean exclude_archived;
+    public boolean exclude_muted;
+    public boolean exclude_read;
+    public int flags;
+    public boolean groups;
+    public boolean has_my_invites;
+    public int id;
+    public boolean non_contacts;
+    public boolean title_noanimate;
+    public TLRPC.TL_textWithEntities title = new TLRPC.TL_textWithEntities();
+    public ArrayList<p5c> pinned_peers = new ArrayList<>();
+    public ArrayList<p5c> include_peers = new ArrayList<>();
+    public ArrayList<p5c> exclude_peers = new ArrayList<>();
 
-    static {
-        String[] strArr = {"get", "has", "literal", "match", "case", "coalesce", "interpolate", "step", "zoom", "geometry-type", "in", "boolean", "number", "string", "to-string", "to-number", "to-boolean", "!", "==", "!=", "<", "<=", ">", ">=", "all", "any", "+", "-", "*", "/", "%", "min", "max", "upcase", "downcase", "concat", "to-color", "id"};
-        for (int i = 0; i < 38; i++) {
-            a.put(strArr[i], 0);
+    public static zxb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject zxbVar;
+        switch (i) {
+            case -1772913705:
+                zxbVar = new zxb();
+                break;
+            case -1612542300:
+                zxbVar = new TLRPC.TL_dialogFilterChatlist_layer195();
+                break;
+            case -1438177711:
+                zxbVar = new zxb();
+                break;
+            case -699792216:
+                zxbVar = new TLRPC.TL_dialogFilterChatlist_layer175();
+                break;
+            case 909284270:
+                zxbVar = new zxb();
+                break;
+            case 1605718587:
+                zxbVar = new TLRPC.TL_dialogFilter_layer195();
+                break;
+            case 1949890536:
+                zxbVar = new TLRPC.TL_dialogFilter_layer175();
+                break;
+            default:
+                zxbVar = null;
+                break;
         }
-        b = new HashMap();
-    }
-
-    public static zxb a(Object obj) {
-        txb d;
-        int length;
-        double d2 = 1.0d;
-        int i = 0;
-        if (obj instanceof JSONArray) {
-            JSONArray jSONArray = (JSONArray) obj;
-            if (jSONArray.length() > 0 && (jSONArray.opt(0) instanceof String) && a.containsKey(jSONArray.optString(0))) {
-                String optString = jSONArray.optString(0);
-                optString.getClass();
-                char c = 65535;
-                switch (optString.hashCode()) {
-                    case -2010588927:
-                        if (optString.equals("interpolate")) {
-                            c = 0;
-                            break;
-                        }
-                        break;
-                    case 3540684:
-                        if (optString.equals("step")) {
-                            c = 1;
-                            break;
-                        }
-                        break;
-                    case 3744723:
-                        if (optString.equals("zoom")) {
-                            c = 2;
-                            break;
-                        }
-                        break;
-                    case 103668165:
-                        if (optString.equals("match")) {
-                            c = 3;
-                            break;
-                        }
-                        break;
-                    case 182460591:
-                        if (optString.equals("literal")) {
-                            c = 4;
-                            break;
-                        }
-                        break;
-                }
-                switch (c) {
-                    case 0:
-                        JSONArray optJSONArray = jSONArray.optJSONArray(1);
-                        if (optJSONArray != null && "exponential".equals(optJSONArray.optString(0))) {
-                            d2 = optJSONArray.optDouble(1, 1.0d);
-                        }
-                        double d3 = d2;
-                        zxb a2 = a(jSONArray.opt(2));
-                        int length2 = (jSONArray.length() - 3) / 2;
-                        double[] dArr = new double[length2];
-                        zxb[] zxbVarArr = new zxb[length2];
-                        while (i < length2) {
-                            int i2 = i << 1;
-                            dArr[i] = jSONArray.optDouble(i2 + 3);
-                            zxbVarArr[i] = a(jSONArray.opt(i2 + 4));
-                            i++;
-                        }
-                        return new uxb(a2, d3, dArr, zxbVarArr);
-                    case 1:
-                        zxb a3 = a(jSONArray.opt(1));
-                        zxb a4 = a(jSONArray.opt(2));
-                        int length3 = (jSONArray.length() - 3) / 2;
-                        double[] dArr2 = new double[length3];
-                        zxb[] zxbVarArr2 = new zxb[length3];
-                        while (i < length3) {
-                            int i3 = i << 1;
-                            dArr2[i] = jSONArray.optDouble(i3 + 3);
-                            zxbVarArr2[i] = a(jSONArray.opt(i3 + 4));
-                            i++;
-                        }
-                        return new xxb(a3, a4, dArr2, zxbVarArr2);
-                    case 2:
-                        return new Object();
-                    case 3:
-                        zxb a5 = a(jSONArray.opt(1));
-                        int length4 = (jSONArray.length() - 3) / 2;
-                        Object[][] objArr = new Object[length4];
-                        zxb[] zxbVarArr3 = new zxb[length4];
-                        for (int i4 = 0; i4 < length4; i4++) {
-                            int i5 = i4 << 1;
-                            Object opt = jSONArray.opt(i5 + 2);
-                            if (opt instanceof JSONArray) {
-                                JSONArray jSONArray2 = (JSONArray) opt;
-                                objArr[i4] = new Object[jSONArray2.length()];
-                                for (int i6 = 0; i6 < jSONArray2.length(); i6++) {
-                                    objArr[i4][i6] = e(jSONArray2.opt(i6));
-                                }
-                            } else {
-                                Object[] objArr2 = new Object[1];
-                                objArr2[0] = e(opt);
-                                objArr[i4] = objArr2;
-                            }
-                            zxbVarArr3[i4] = a(jSONArray.opt(i5 + 3));
-                        }
-                        return new wxb(a5, objArr, zxbVarArr3, a(jSONArray.opt(jSONArray.length() - 1)));
-                    case 4:
-                        return new vxb(e(jSONArray.opt(1)));
-                    default:
-                        zxb[] zxbVarArr4 = new zxb[jSONArray.length() - 1];
-                        for (int i7 = 1; i7 < jSONArray.length(); i7++) {
-                            zxbVarArr4[i7 - 1] = a(jSONArray.opt(i7));
-                        }
-                        return new sxb(optString, zxbVarArr4);
-                }
-            }
-            return new vxb(e(jSONArray));
-        }
-        if (obj instanceof JSONObject) {
-            JSONObject jSONObject = (JSONObject) obj;
-            if (jSONObject.has("stops")) {
-                JSONArray optJSONArray2 = jSONObject.optJSONArray("stops");
-                if (optJSONArray2 == null) {
-                    length = 0;
-                } else {
-                    length = optJSONArray2.length();
-                }
-                double[] dArr3 = new double[length];
-                zxb[] zxbVarArr5 = new zxb[length];
-                for (int i8 = 0; i8 < length; i8++) {
-                    JSONArray optJSONArray3 = optJSONArray2.optJSONArray(i8);
-                    dArr3[i8] = optJSONArray3.optDouble(0);
-                    zxbVarArr5[i8] = a(optJSONArray3.opt(1));
-                }
-                return new uxb(new Object(), jSONObject.optDouble("base", 1.0d), dArr3, zxbVarArr5);
-            }
-        }
-        if (obj instanceof String) {
-            String str = (String) obj;
-            if (!str.startsWith("#") && !str.startsWith("rgb") && !str.startsWith("hsl")) {
-                d = null;
-            } else {
-                d = d(str);
-            }
-            if (d != null) {
-                obj = d;
-            }
-            return new vxb(obj);
-        }
-        return new vxb(e(obj));
-    }
-
-    public static boolean b(Object obj, Object obj2) {
-        if (obj != null && obj2 != null) {
-            if ((obj instanceof Double) && (obj2 instanceof Double)) {
-                if (((Double) obj).doubleValue() != ((Double) obj2).doubleValue()) {
-                    return false;
-                }
-                return true;
-            }
-            return obj.equals(obj2);
-        } else if (obj != obj2) {
-            return false;
-        } else {
-            return true;
-        }
-    }
-
-    public static defpackage.txb d(java.lang.String r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zxb.d(java.lang.String):txb");
-    }
-
-    public static Object e(Object obj) {
-        if (obj != null && obj != JSONObject.NULL) {
-            if (obj instanceof Number) {
-                return Double.valueOf(((Number) obj).doubleValue());
-            }
-            if (obj instanceof JSONArray) {
-                JSONArray jSONArray = (JSONArray) obj;
-                ArrayList arrayList = new ArrayList(jSONArray.length());
-                for (int i = 0; i < jSONArray.length(); i++) {
-                    arrayList.add(e(jSONArray.opt(i)));
-                }
-                return arrayList;
-            }
-            return obj;
-        }
-        return null;
-    }
-
-    public static float f(Object obj, float f) {
-        if (obj instanceof Double) {
-            return ((Double) obj).floatValue();
-        }
-        if (obj instanceof Boolean) {
-            if (((Boolean) obj).booleanValue()) {
-                return 1.0f;
-            }
-            return 0.0f;
-        }
-        return f;
-    }
-
-    public static String g(Object obj) {
-        if (obj instanceof Double) {
-            double doubleValue = ((Double) obj).doubleValue();
-            if (doubleValue == Math.rint(doubleValue) && Math.abs(doubleValue) < 1.0E15d) {
-                return Long.toString((long) doubleValue);
-            }
-            return Double.toString(doubleValue);
-        }
-        return String.valueOf(obj);
-    }
-
-    public static boolean h(Object obj) {
-        if (obj instanceof Boolean) {
-            return ((Boolean) obj).booleanValue();
-        }
-        if (obj instanceof Double) {
-            if (((Double) obj).doubleValue() == 0.0d) {
-                return false;
-            }
-            return true;
-        } else if (obj instanceof String) {
-            return !((String) obj).isEmpty();
-        } else {
-            if (obj == null) {
-                return false;
-            }
-            return true;
-        }
-    }
-
-    public Object c(m65 m65Var) {
-        return Double.valueOf(m65Var.a);
+        return (zxb) TLObject.TLdeserialize("DialogFilter", zxbVar, inputSerializedData, i, z);
     }
 }

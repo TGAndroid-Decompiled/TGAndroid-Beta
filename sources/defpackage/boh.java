@@ -1,18 +1,9 @@
 package defpackage;
 
-import java.util.concurrent.locks.AbstractOwnableSynchronizer;
-public final class boh extends AbstractOwnableSynchronizer implements Runnable {
-    public final rae a;
-
-    public boh(rae raeVar) {
-        this.a = raeVar;
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override
-    public final void run() {
+import android.content.Context;
+public abstract class boh {
+    public static c6g a(Context context) {
+        dvh.h(context);
+        return new c6g(context, new Object());
     }
 }

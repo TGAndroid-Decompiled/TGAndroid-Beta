@@ -1,17 +1,26 @@
 package defpackage;
-public final class ahg implements t68 {
-    public static final ahg a = new Object();
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)), 4)), 5)), 6)));
+import java.io.Serializable;
+import java.util.Arrays;
+public final class ahg implements Serializable {
+    public final Object a;
+
+    public ahg(Object obj) {
+        this.a = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj instanceof ahg) {
+            return w3i.a(this.a, ((ahg) obj).a);
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return ss6.o("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

@@ -1,39 +1,31 @@
 package defpackage;
-public final class pvd implements uaa {
-    public final uaa a;
-    public final long b;
 
-    public pvd(uaa uaaVar, long j) {
-        this.a = uaaVar;
-        this.b = j;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class pvd extends TLMethod {
+    public ArrayList<nsc> list;
+    public int msg_id;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final int a() {
-        return this.a.a();
+    public final String getName() {
+        return "messages.appendTodoList";
     }
 
     @Override
-    public final void b() {
-        this.a.b();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.a.j();
-    }
-
-    @Override
-    public final int n(long j) {
-        return this.a.n(j - this.b);
-    }
-
-    @Override
-    public final int u(ti4 ti4Var, te3 te3Var, int i) {
-        int u = this.a.u(ti4Var, te3Var, i);
-        if (u == -4) {
-            te3Var.e += this.b;
-        }
-        return u;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(564531287);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        Vector.serialize(outputSerializedData, this.list);
     }
 }

@@ -1,26 +1,10 @@
 package defpackage;
-public final class ps4 extends hs {
-    public static final ps4 e;
+public final class ps4 {
+    public final b14 a;
+    public boolean b = false;
+    public final ud3 c = new ud3();
 
-    static {
-        int[] iArr = new int[288];
-        int i = 0;
-        while (i < 144) {
-            iArr[i] = 8;
-            i++;
-        }
-        while (i < 256) {
-            iArr[i] = 9;
-            i++;
-        }
-        while (i < 280) {
-            iArr[i] = 7;
-            i++;
-        }
-        while (i < 288) {
-            iArr[i] = 8;
-            i++;
-        }
-        e = new hs(iArr);
+    public ps4(b14 b14Var) {
+        this.a = b14Var;
     }
 }

@@ -1,168 +1,195 @@
 package defpackage;
 
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PhotoViewer;
-public final class l40 extends rp {
-    public final byte b;
-    public final Object c;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public final class l40 {
+    public final dv5 a;
+    public final ArrayList b = new ArrayList();
+    public ByteBuffer[] c = new ByteBuffer[0];
+    public m40 d;
+    public m40 e;
+    public boolean f;
 
-    public l40(k2f k2fVar) {
-        super("progress", (byte) 0);
-        this.b = (byte) 5;
-        this.c = k2fVar;
+    public l40(dv5 dv5Var) {
+        this.a = dv5Var;
+        m40 m40Var = m40.e;
+        this.d = m40Var;
+        this.e = m40Var;
+        this.f = false;
     }
 
-    @Override
-    public final void c(Object obj, float f) {
-        float f2;
-        byte b = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                a aVar = (a) obj;
-                y40 y40Var = (y40) obj2;
-                y40Var.J2 = f;
-                i5b titleTextView = aVar.getTitleTextView();
-                ImageView backButton = aVar.getBackButton();
-                float f3 = 1.0f - f;
-                titleTextView.setTranslationX(an.M(-52.0f) * f3);
-                backButton.setTranslationX(an.M(-52.0f) * f3);
-                t7 t7Var = y40Var.d2;
-                if (t7Var != null && t7Var.getSearchContainer() != null) {
-                    t7Var.getSearchContainer().setClipChildren(false);
-                    t7Var.getSearchContainer().setClipToPadding(false);
-                    FrameLayout searchContainer = t7Var.getSearchContainer();
-                    float f4 = 66.0f;
-                    if (an.S1()) {
-                        f2 = 74.0f;
+    public final m40 a(m40 m40Var) {
+        if (!m40Var.equals(m40.e)) {
+            int i = 0;
+            while (true) {
+                dv5 dv5Var = this.a;
+                if (i < dv5Var.size()) {
+                    q40 q40Var = (q40) dv5Var.get(i);
+                    m40 g = q40Var.g(m40Var);
+                    if (q40Var.isActive()) {
+                        evh.q(!g.equals(m40.e));
+                        m40Var = g;
+                    }
+                    i++;
+                } else {
+                    this.e = m40Var;
+                    return m40Var;
+                }
+            }
+        } else {
+            throw new p40(m40Var);
+        }
+    }
+
+    public final void b(o40 o40Var) {
+        ArrayList arrayList = this.b;
+        arrayList.clear();
+        this.d = this.e;
+        this.f = false;
+        int i = 0;
+        while (true) {
+            dv5 dv5Var = this.a;
+            if (i >= dv5Var.size()) {
+                break;
+            }
+            q40 q40Var = (q40) dv5Var.get(i);
+            q40Var.e(o40Var);
+            if (q40Var.isActive()) {
+                ?? obj = new Object();
+                long j = o40Var.a;
+                obj.a = j;
+                obj.b = o40Var.b;
+                obj.c = o40Var.c;
+                obj.a = q40Var.i(j);
+                o40Var = obj.a();
+                arrayList.add(q40Var);
+            }
+            i++;
+        }
+        this.c = new ByteBuffer[arrayList.size()];
+        for (int i2 = 0; i2 <= c(); i2++) {
+            this.c[i2] = ((q40) arrayList.get(i2)).d();
+        }
+    }
+
+    public final int c() {
+        return this.c.length - 1;
+    }
+
+    public final ByteBuffer d() {
+        if (!f()) {
+            return q40.a;
+        }
+        ByteBuffer byteBuffer = this.c[c()];
+        if (byteBuffer.hasRemaining()) {
+            return byteBuffer;
+        }
+        g(q40.a);
+        return this.c[c()];
+    }
+
+    public final boolean e() {
+        if (this.f && ((q40) this.b.get(c())).c() && !this.c[c()].hasRemaining()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof l40)) {
+            return false;
+        }
+        dv5 dv5Var = ((l40) obj).a;
+        dv5 dv5Var2 = this.a;
+        if (dv5Var2.size() != dv5Var.size()) {
+            return false;
+        }
+        for (int i = 0; i < dv5Var2.size(); i++) {
+            if (dv5Var2.get(i) != dv5Var.get(i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final boolean f() {
+        return !this.b.isEmpty();
+    }
+
+    public final void g(ByteBuffer byteBuffer) {
+        boolean z;
+        ByteBuffer byteBuffer2;
+        boolean z2;
+        for (boolean z3 = true; z3; z3 = z) {
+            z = false;
+            for (int i = 0; i <= c(); i++) {
+                if (!this.c[i].hasRemaining()) {
+                    ArrayList arrayList = this.b;
+                    q40 q40Var = (q40) arrayList.get(i);
+                    if (q40Var.c()) {
+                        if (!this.c[i].hasRemaining() && i < c()) {
+                            ((q40) arrayList.get(i + 1)).h();
+                        }
                     } else {
-                        f2 = 66.0f;
-                    }
-                    searchContainer.setPadding(0, 0, an.M(f2), 0);
-                    FrameLayout searchContainer2 = t7Var.getSearchContainer();
-                    if (an.S1()) {
-                        f4 = 74.0f;
-                    }
-                    searchContainer2.setTranslationX((an.M(-52.0f) * f3) + an.M(f4));
-                    if (t7Var.getSearchClearButton() != null) {
-                        t7Var.getSearchClearButton().setTranslationX(an.M(52.0f) * f3);
+                        if (i > 0) {
+                            byteBuffer2 = this.c[i - 1];
+                        } else if (byteBuffer.hasRemaining()) {
+                            byteBuffer2 = byteBuffer;
+                        } else {
+                            byteBuffer2 = q40.a;
+                        }
+                        q40Var.f(byteBuffer2);
+                        this.c[i] = q40Var.d();
+                        if (byteBuffer2.remaining() - byteBuffer2.remaining() <= 0 && !this.c[i].hasRemaining()) {
+                            z2 = false;
+                        } else {
+                            z2 = true;
+                        }
+                        z |= z2;
                     }
                 }
-                backButton.setScaleX(an.V1(0.6f, 1.0f, f));
-                backButton.setScaleY(an.V1(0.6f, 1.0f, f));
-                backButton.setAlpha(an.V1(0.0f, 1.0f, f));
-                y40Var.b.invalidate();
-                return;
-            case 1:
-                rx1.Zd = f;
-                rx1 rx1Var = (rx1) obj2;
-                ColorMatrix colorMatrix = rx1Var.o7;
-                colorMatrix.setSaturation(f);
-                rx1Var.n7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                return;
-            case 2:
-                l13 l13Var = (l13) obj;
-                l13 l13Var2 = (l13) obj2;
-                l13Var2.l0 = f;
-                l13Var2.invalidate();
-                return;
-            case 3:
-                so4 so4Var = (so4) obj2;
-                so4Var.B0 = f;
-                int i = so4Var.c0;
-                krd krdVar = so4Var.a;
-                so4Var.b0.setColor(gr2.f(f, ord.u0(i, krdVar), ord.u0(so4Var.h0, krdVar)));
-                cw cwVar = so4Var.J;
-                cwVar.n1();
-                cwVar.invalidate();
-                ((so4) obj).invalidate();
-                return;
-            case 4:
-                ((View) obj).setAlpha(f);
-                bp8 bp8Var = ((PhotoViewer) obj2).G1;
-                if (bp8Var != null) {
-                    bp8Var.setVideoThumbFlashAlpha(f);
-                    return;
-                }
-                return;
-            case 5:
-                k2f k2fVar = (k2f) obj;
-                k2f k2fVar2 = (k2f) obj2;
-                k2fVar2.H = f;
-                k2fVar2.invalidate();
-                return;
-            default:
-                abf abfVar = (abf) obj;
-                abf abfVar2 = (abf) obj2;
-                abfVar2.I = f;
-                zaf zafVar = abfVar2.P;
-                if (zafVar != null) {
-                    zafVar.b(f);
-                }
-                abfVar2.invalidate();
-                return;
+            }
         }
     }
 
-    @Override
-    public final Object get(Object obj) {
-        byte b = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                a aVar = (a) obj;
-                return Float.valueOf(((y40) obj2).J2);
-            case 1:
-                return Float.valueOf(rx1.Zd);
-            case 2:
-                l13 l13Var = (l13) obj;
-                return Float.valueOf(((l13) obj2).l0);
-            case 3:
-                so4 so4Var = (so4) obj;
-                return Float.valueOf(((so4) obj2).B0);
-            case 4:
-                return Float.valueOf(((View) obj).getAlpha());
-            case 5:
-                k2f k2fVar = (k2f) obj;
-                return Float.valueOf(((k2f) obj2).H);
-            default:
-                abf abfVar = (abf) obj;
-                return Float.valueOf(((abf) obj2).I);
+    public final void h() {
+        if (f() && !this.f) {
+            this.f = true;
+            ((q40) this.b.get(0)).h();
         }
     }
 
-    public l40(FrameLayout frameLayout, byte b) {
-        super("animationValue", (byte) 0);
-        this.b = b;
-        this.c = frameLayout;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    public l40(abf abfVar) {
-        super("clipProgress", (byte) 0);
-        this.b = (byte) 6;
-        this.c = abfVar;
+    public final void i(ByteBuffer byteBuffer) {
+        if (f() && !this.f) {
+            g(byteBuffer);
+        }
     }
 
-    public l40(PhotoViewer photoViewer) {
-        super("flashViewAlpha", (byte) 0);
-        this.b = (byte) 4;
-        this.c = photoViewer;
-    }
-
-    public l40(rx1 rx1Var) {
-        super("", (byte) 0);
-        this.b = (byte) 1;
-        this.c = rx1Var;
-    }
-
-    public l40(y40 y40Var) {
-        super("actionBarSlide", (byte) 0);
-        this.b = (byte) 0;
-        this.c = y40Var;
+    public final void j() {
+        int i = 0;
+        while (true) {
+            dv5 dv5Var = this.a;
+            if (i < dv5Var.size()) {
+                q40 q40Var = (q40) dv5Var.get(i);
+                q40Var.e(o40.d);
+                q40Var.reset();
+                i++;
+            } else {
+                this.b.clear();
+                this.c = new ByteBuffer[0];
+                m40 m40Var = m40.e;
+                this.d = m40Var;
+                this.e = m40Var;
+                this.f = false;
+                return;
+            }
+        }
     }
 }

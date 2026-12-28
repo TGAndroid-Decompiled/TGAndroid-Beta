@@ -1,25 +1,61 @@
 package defpackage;
-public final class bu1 implements Runnable {
-    public final rx1 a;
 
-    public bu1(rx1 rx1Var) {
-        this.a = rx1Var;
+import android.text.style.CharacterStyle;
+import android.view.View;
+public final class bu1 extends d21 {
+    public final byte d = 0;
+    public final View e;
+    public final Object f;
+
+    public bu1(eu1 eu1Var, om1 om1Var) {
+        this.f = eu1Var;
+        this.e = om1Var;
     }
 
     @Override
-    public final void run() {
-        String G;
-        rx1 rx1Var = this.a;
-        vh7 vh7Var = rx1Var.A5;
-        if (vh7Var != null && rx1Var.u9 != null) {
-            int max = Math.max(0, vh7Var.k.ttl_period - (rx1Var.getConnectionsManager().getCurrentTime() - rx1Var.A5.k.date));
-            if (max < 86400) {
-                G = an.h0(max, false, true);
-            } else {
-                G = qo6.G(Math.round(max / 86400.0f), "Days", new Object[0]);
-            }
-            rx1Var.u9.setSubtext(qo6.a0(null, null, 2131753807, G));
-            an.i3(rx1Var.v9, 1000L);
+    public final void c(boolean z) {
+        byte b = this.d;
+        View view = this.e;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    nm.i3(new nj1(this, (om1) view, (byte) 22), 250L);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    nm.i3(new av6((kd6) view, (byte) 29), 240L);
+                    return;
+                }
+                return;
         }
+    }
+
+    @Override
+    public final void d() {
+        byte b = this.d;
+        Object obj = this.f;
+        View view = this.e;
+        switch (b) {
+            case 0:
+                ku1 ku1Var = ((eu1) obj).a;
+                om1 om1Var = (om1) view;
+                ku1Var.U.Gc = om1Var.getMessageObject().j1();
+                yv1 yv1Var = ku1Var.U;
+                yv1Var.Hc = 4;
+                yv1Var.Ic = null;
+                om1Var.getMessageObject().r = true;
+                om1Var.invalidate();
+                return;
+            default:
+                ((kd6) view).setLoading((CharacterStyle) obj);
+                return;
+        }
+    }
+
+    public bu1(kd6 kd6Var, CharacterStyle characterStyle) {
+        this.e = kd6Var;
+        this.f = characterStyle;
     }
 }

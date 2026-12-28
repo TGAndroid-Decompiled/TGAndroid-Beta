@@ -1,45 +1,35 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-public final class qp extends rp {
-    public final byte b;
+import android.os.Build;
+import java.util.HashSet;
+public abstract class qp {
+    public static final HashSet c = new HashSet();
+    public final String a;
+    public final String b;
 
-    public qp(String str, byte b) {
-        super(str, (byte) 1);
-        this.b = b;
+    public qp(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        c.add(this);
     }
 
-    @Override
-    public final void b(int i, Object obj) {
-        switch (this.b) {
-            case 0:
-                ((Paint) obj).setAlpha(i);
-                return;
-            case 1:
-                ((Paint) obj).setColor(i);
-                return;
-            case 2:
-                ((Drawable) obj).setAlpha(i);
-                return;
-            default:
-                ((ShapeDrawable) obj).getPaint().setAlpha(i);
-                return;
+    public boolean a() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Integer.valueOf(((Paint) obj).getAlpha());
-            case 1:
-                return Integer.valueOf(((Paint) obj).getColor());
-            case 2:
-                return Integer.valueOf(((Drawable) obj).getAlpha());
-            default:
-                return Integer.valueOf(((ShapeDrawable) obj).getPaint().getAlpha());
+    public boolean b() {
+        HashSet hashSet = op.a;
+        String str = this.b;
+        if (!hashSet.contains(str)) {
+            String str2 = Build.TYPE;
+            if ((!"eng".equals(str2) && !"userdebug".equals(str2)) || !hashSet.contains(str.concat(":dev"))) {
+                return false;
+            }
+            return true;
         }
+        return true;
     }
 }

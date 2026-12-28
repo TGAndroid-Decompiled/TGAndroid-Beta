@@ -1,28 +1,14 @@
 package defpackage;
 
 import org.telegram.tgnet.OutputSerializedData;
-public final class t2c extends s2c {
-    public final byte a;
-
+public final class t2c extends r2c {
     @Override
     public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "emailVerifyPurposeLoginChange";
-            default:
-                return "emailVerifyPurposePassport";
-        }
+        return "inputChatThemeEmpty";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(1383932651);
-                return;
-            default:
-                outputSerializedData.writeInt32(-1141565819);
-                return;
-        }
+        outputSerializedData.writeInt32(-2094627709);
     }
 }

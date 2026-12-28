@@ -1,273 +1,57 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class tp7 {
-    public final long a;
-    public boolean e;
-    public final kq7 h;
-    public final ArrayList b = new ArrayList();
-    public boolean c = true;
-    public boolean d = false;
-    public int f = -1;
-    public int g = -1;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class tp7 extends r3 {
+    public final r3 e;
+    public final bf3 f;
 
-    public tp7(kq7 kq7Var, long j) {
-        this.h = kq7Var;
-        this.a = j;
+    public tp7(r3 r3Var, bf3 bf3Var) {
+        r3Var.getClass();
+        this.e = r3Var;
+        this.f = bf3Var;
     }
 
-    public final void a(final int i, final int i2) {
-        if (!this.e && i2 > 0 && i >= 0) {
-            if (i2 != this.g || i != this.f) {
-                this.e = true;
-                this.f = i;
-                this.g = i2;
-                long j = this.a;
-                int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                kq7 kq7Var = this.h;
-                if (i3 >= 0) {
-                    TLRPC.User b2 = kq7Var.b2(Long.valueOf(j));
-                    if (b2 == null) {
-                        this.e = false;
-                        return;
-                    }
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.offset = i;
-                    tLMethod.limit = i2;
-                    tLMethod.max_id = 0L;
-                    tLMethod.user_id = kq7Var.u1(b2);
-                    kq7Var.getConnectionsManager().sendRequest(tLMethod, new RequestDelegate(this) {
-                        public final tp7 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                            switch (r4) {
-                                case 0:
-                                    if (tL_error == null) {
-                                        TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
-                                        tp7 tp7Var = this.b;
-                                        tp7Var.h.getMessagesStorage().r1(photos_photos.users, null, true, true);
-                                        an.h3(new us1(tp7Var, photos_photos, i, i2, (byte) 8));
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (tL_error == null) {
-                                        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                                        tp7 tp7Var2 = this.b;
-                                        tp7Var2.h.getMessagesStorage().r1(messages_messages.users, messages_messages.chats, true, true);
-                                        an.h3(new us1(tp7Var2, messages_messages, i, i2, (byte) 9));
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                pad padVar = new pad();
-                padVar.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
-                padVar.add_offset = i;
-                padVar.limit = i2;
-                padVar.offset_id = 0;
-                padVar.q = "";
-                padVar.peer = kq7Var.n1(j);
-                kq7Var.getConnectionsManager().sendRequest(padVar, new RequestDelegate(this) {
-                    public final tp7 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        switch (r4) {
-                            case 0:
-                                if (tL_error == null) {
-                                    TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
-                                    tp7 tp7Var = this.b;
-                                    tp7Var.h.getMessagesStorage().r1(photos_photos.users, null, true, true);
-                                    an.h3(new us1(tp7Var, photos_photos, i, i2, (byte) 8));
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tL_error == null) {
-                                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                                    tp7 tp7Var2 = this.b;
-                                    tp7Var2.h.getMessagesStorage().r1(messages_messages.users, messages_messages.chats, true, true);
-                                    an.h3(new us1(tp7Var2, messages_messages, i, i2, (byte) 9));
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            }
-        }
+    @Override
+    public final void b() {
+        this.e.b();
     }
 
-    public final void b(int i, boolean z) {
-        ArrayList arrayList = this.b;
-        int i2 = 0;
-        if (arrayList.isEmpty()) {
-            a(0, 80);
-            return;
-        }
-        if (i < 0) {
-            i += arrayList.size();
-        }
-        if (i >= arrayList.size()) {
-            i -= arrayList.size();
-        }
-        if (i >= 0 && i < arrayList.size()) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                if (arrayList.get(i3) == null) {
-                    if (z) {
-                        while (arrayList.get(i) != null) {
-                            i++;
-                            if (i >= arrayList.size()) {
-                                i = 0;
-                            }
-                        }
-                        while (i2 <= 80) {
-                            int i4 = i + i2;
-                            if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
-                                break;
-                            }
-                            i2++;
-                        }
-                        if (i2 > 0) {
-                            a(i, i2);
-                            return;
-                        }
-                        return;
-                    }
-                    while (arrayList.get(i) != null) {
-                        i--;
-                        if (i < 0) {
-                            i = arrayList.size() - 1;
-                        }
-                    }
-                    while (i2 <= 80) {
-                        int i5 = i - i2;
-                        if (i5 < 0 || arrayList.get(i5) != null) {
-                            break;
-                        }
-                        i2++;
-                    }
-                    if (i2 > 0) {
-                        a(i - i2, i2);
-                        return;
-                    }
-                    return;
-                }
-            }
-        }
+    @Override
+    public final Map d() {
+        return new nr6(this.e.a(), new vl6(this, (byte) 18));
     }
 
-    public final void c(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
-                g();
-                this.h.getNotificationCenter().k(e38.k3, this);
-            }
-        }
+    @Override
+    public final Collection e() {
+        return new q3(this, (byte) 0);
     }
 
-    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
-        boolean z;
-        TLRPC.Photo photo;
-        boolean z2 = this.d;
-        this.e = false;
-        this.d = true;
-        this.c = false;
-        int max = Math.max(photos_photos.count, photos_photos.photos.size());
-        photos_photos.count = max;
-        ArrayList arrayList = this.b;
-        if (max == arrayList.size() && i + i2 <= arrayList.size()) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            int i3 = 0;
-            while (true) {
-                if (i3 >= photos_photos.photos.size()) {
-                    break;
-                }
-                int i4 = i + i3;
-                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
-                    z = true;
-                    break;
-                }
-                i3++;
-            }
-        }
-        if (z) {
-            arrayList.clear();
-            for (int i5 = 0; i5 < photos_photos.count; i5++) {
-                int i6 = i5 - i;
-                if (i6 >= 0 && i6 < photos_photos.photos.size()) {
-                    photo = photos_photos.photos.get(i6);
-                } else {
-                    photo = null;
-                }
-                arrayList.add(photo);
-            }
-        } else {
-            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
-                arrayList.set(i + i7, photos_photos.photos.get(i7));
-            }
-        }
-        g();
-        this.h.getNotificationCenter().k(e38.k3, this);
-        if (!z2 && i == 0 && i2 < arrayList.size() && arrayList.size() - i2 > 80) {
-            a(arrayList.size() - 80, 80);
-        }
+    @Override
+    public final Set f() {
+        return this.e.j();
     }
 
-    public final void e(long j) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
-            if (photo != null && photo.id == j) {
-                arrayList.remove(i);
-                i--;
-                z = true;
-            }
-            i++;
-        }
-        if (z) {
-            g();
-            this.h.getNotificationCenter().k(e38.k3, this);
-        }
+    @Override
+    public final Iterator h() {
+        return new p16(this.e.g().iterator(), new kr6(this.f));
     }
 
-    public final void f() {
-        this.b.clear();
-        this.f = -1;
-        this.g = -1;
-        this.c = true;
-        g();
+    @Override
+    public final Collection i(Object obj) {
+        return zqh.b((List) this.e.i(obj), new ir6(this.f, obj));
     }
 
-    public final void g() {
-        this.h.getMessagesStorage().a.b(new rp7(this, (byte) 1));
+    @Override
+    public final boolean k(Object obj, Object obj2) {
+        return i(obj).remove(obj2);
+    }
+
+    @Override
+    public final int l() {
+        return this.e.l();
     }
 }

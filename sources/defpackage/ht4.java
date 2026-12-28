@@ -1,140 +1,151 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
 import android.view.View;
-public final class ht4 extends View {
-    public int H;
-    public int I;
-    public RectF J;
-    public float K;
-    public ValueAnimator L;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public TextPaint e;
-    public Paint f;
-    public Paint h;
-    public Paint n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public int y;
+import java.util.ArrayList;
+public final class ht4 extends Drawable {
+    public static lob j;
+    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
+    public static final SparseArray l;
+    public final lob a;
+    public LinearGradient b;
+    public int e;
+    public final Paint f;
+    public final Paint g;
+    public int[] h;
+    public final Matrix c = new Matrix();
+    public final ArrayList d = new ArrayList();
+    public int i = -1;
 
-    public final void a(boolean z, boolean z2) {
-        this.b = z;
-        float f = 0.0f;
-        if (this.a && z2) {
-            ValueAnimator valueAnimator = this.L;
-            if (valueAnimator != null) {
-                valueAnimator.removeAllListeners();
-                this.L.cancel();
-            }
-            float f2 = this.K;
-            if (z) {
-                f = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.L = ofFloat;
-            ofFloat.addUpdateListener(new gh4(this, (byte) 10));
-            this.L.setDuration(300L);
-            this.L.start();
+    static {
+        SparseArray sparseArray = new SparseArray();
+        l = sparseArray;
+        sparseArray.put(7322096, new int[]{-16687423, -11814913});
+        sparseArray.put(16766590, new int[]{-1419264, -9380});
+        sparseArray.put(13338331, new int[]{-6014789, -1737985});
+        sparseArray.put(9367192, new int[]{-15617007, -6823116});
+        sparseArray.put(16749490, new int[]{-1826470, -34407});
+        sparseArray.put(16478047, new int[]{-3795707, -36532});
+    }
+
+    public ht4(int i) {
+        lob lobVar = j;
+        if (lobVar == null) {
+            lobVar = mob.g(2131624306, -1);
+            j = lobVar;
+        }
+        lob clone = lobVar.clone();
+        SparseArray sparseArray = clone.q;
+        this.a = clone;
+        ArrayList arrayList = clone.a;
+        arrayList.add(arrayList.get(0));
+        Paint paint = new Paint(1);
+        this.g = paint;
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        paint2.setStrokeWidth(nm.M(1.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        sparseArray.put(1, paint);
+        sparseArray.put(2, paint2);
+        b(i);
+    }
+
+    public static int a(int i, int i2) {
+        int abs = Math.abs(Color.red(i) - Color.red(i2));
+        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + abs;
+    }
+
+    public final void b(int i) {
+        int[] iArr;
+        int i2 = this.i;
+        if (i2 == i && i2 == -1) {
             return;
         }
-        if (z) {
-            f = 1.0f;
+        this.i = i;
+        int[] iArr2 = k;
+        int a = a(iArr2[0], i);
+        this.e = 0;
+        for (int i3 = 0; i3 < 6; i3++) {
+            int a2 = a(iArr2[i3], i);
+            if (a2 < a) {
+                this.e = i3;
+                a = a2;
+            }
         }
-        this.K = f;
+        int[] iArr3 = (int[]) l.get(iArr2[this.e]);
+        if (aje.I.o()) {
+            iArr = new int[]{ro2.f(0.2f, iArr3[0], -1), ro2.f(0.2f, iArr3[1], -1)};
+        } else {
+            iArr = iArr3;
+        }
+        this.h = iArr;
+        Paint paint = new Paint(1);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
+        this.b = linearGradient;
+        linearGradient.setLocalMatrix(this.c);
+        paint.setShader(this.b);
+        this.a.q.put(0, paint);
+        this.g.setColor(ro2.f(0.1f, iArr[1], -1));
+        this.f.setColor(ro2.f(0.1f, iArr[0], -16777216));
     }
 
     @Override
     public final void draw(Canvas canvas) {
-        float f;
-        Canvas canvas2;
-        int i = this.x;
-        RectF rectF = this.J;
-        Paint paint = this.h;
-        Paint paint2 = this.n;
-        Paint paint3 = this.f;
-        TextPaint textPaint = this.e;
-        super.draw(canvas);
-        float f2 = this.K;
-        if (f2 <= 0.5f) {
-            f = f2 / 0.5f;
-            paint3.setColor(Color.rgb(Color.red(this.r) + ((int) ((Color.red(this.s) - Color.red(this.r)) * f)), Color.green(this.r) + ((int) ((Color.green(this.s) - Color.green(this.r)) * f)), Color.blue(this.r) + ((int) ((Color.blue(this.s) - Color.blue(this.r)) * f))));
-            textPaint.setColor(Color.rgb(Color.red(this.s) + ((int) ((Color.red(this.w) - Color.red(this.s)) * f)), Color.green(this.s) + ((int) ((Color.green(this.w) - Color.green(this.s)) * f)), Color.blue(this.s) + ((int) ((Color.blue(this.w) - Color.blue(this.s)) * f))));
-        } else {
-            textPaint.setColor(this.w);
-            paint3.setColor(this.s);
-            f = 1.0f;
-        }
-        int measuredHeight = getMeasuredHeight() >> 1;
-        paint.setColor(this.s);
-        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint3);
-        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint);
-        String str = this.d;
-        if (str != null) {
-            canvas.drawText(str, (f * this.H) + (getMeasuredWidth() >> 1), (textPaint.getTextSize() * 0.35f) + measuredHeight, textPaint);
-        }
-        float f3 = 2.0f - (this.K / 0.5f);
-        canvas.save();
-        canvas.scale(0.9f, 0.9f, an.O(7.0f), measuredHeight);
-        canvas.translate(an.M(12.0f), measuredHeight - an.M(9.0f));
-        if (this.K > 0.5f) {
-            paint2.setColor(this.w);
-            float f4 = 1.0f - f3;
-            canvas2 = canvas;
-            canvas2.drawLine(an.O(7.0f), (int) an.O(13.0f), (int) (an.O(7.0f) - (an.M(4.0f) * f4)), (int) (an.O(13.0f) - (an.M(4.0f) * f4)), paint2);
-            canvas2.drawLine((int) an.O(7.0f), (int) an.O(13.0f), (int) ((an.M(8.0f) * f4) + an.O(7.0f)), (int) (an.O(13.0f) - (an.M(8.0f) * f4)), paint2);
-        } else {
-            canvas2 = canvas;
-        }
-        canvas2.restore();
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, getBounds().height() / 100.0f);
+        this.b.setLocalMatrix(matrix);
+        Rect bounds = getBounds();
+        lob lobVar = this.a;
+        lobVar.setBounds(bounds);
+        lobVar.draw(canvas);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a = true;
+    public final int getIntrinsicHeight() {
+        return nm.M(24.0f);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a = false;
+    public final int getIntrinsicWidth() {
+        return nm.M(24.0f);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int measureText;
-        Paint paint = this.h;
-        RectF rectF = this.J;
-        int i3 = this.I;
-        String str = this.d;
-        if (str == null) {
-            measureText = 0;
-        } else {
-            measureText = (int) this.e.measureText(str);
-        }
-        setMeasuredDimension(measureText + (this.y << 1) + (i3 << 1), an.M(4.0f) + this.x);
-        if (getMeasuredWidth() != 0) {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            rectF.inset((paint.getStrokeWidth() / 2.0f) + i3, (paint.getStrokeWidth() / 2.0f) + i3);
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((View) arrayList.get(i)).invalidate();
+                i++;
+            } else {
+                return;
+            }
         }
     }
 
-    public void setChecked(boolean z) {
-        a(z, true);
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
-    public void setText(String str) {
-        this.d = str;
-        requestLayout();
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

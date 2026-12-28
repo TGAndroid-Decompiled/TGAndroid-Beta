@@ -1,38 +1,45 @@
 package defpackage;
-public enum szd extends u0e {
-    public szd() {
-        super("CommentStartDash", 45);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class szd extends TLMethod {
+    public boolean attached;
+    private int flags;
+    public long hash;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1999405994) {
+            if (i != 186120336) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.packs = new ArrayList<>();
+            tLObject2.stickers = new ArrayList<>();
+            tLObject2.dates = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (edd) TLObject.TLdeserialize("messages.RecentStickers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        uxd uxdVar = eydVar.n;
-        char d = in1Var.d();
-        tzd tzdVar = u0e.n0;
-        if (d != 0) {
-            if (d != '-') {
-                pyd pydVar = u0e.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        uxdVar.e.append(d);
-                        eydVar.c = tzdVar;
-                        return;
-                    }
-                    eydVar.l(this);
-                    eydVar.i();
-                    eydVar.c = pydVar;
-                    return;
-                }
-                eydVar.m(this);
-                eydVar.i();
-                eydVar.c = pydVar;
-                return;
-            }
-            eydVar.c = u0e.m0;
-            return;
-        }
-        eydVar.m(this);
-        uxdVar.e.append((char) 65533);
-        eydVar.c = tzdVar;
+    public final String getName() {
+        return "messages.getRecentStickers";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1649852357);
+        int flag = TLObject.setFlag(this.flags, 1, this.attached);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

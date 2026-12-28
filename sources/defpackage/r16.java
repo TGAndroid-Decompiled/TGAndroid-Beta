@@ -1,84 +1,80 @@
 package defpackage;
-public final class r16 implements aha {
-    public final re a;
-    public final re b;
-    public long c;
 
-    public r16(long j, long[] jArr, long[] jArr2) {
-        boolean z;
-        re reVar;
-        re reVar2;
-        if (jArr.length == jArr2.length) {
-            z = true;
-        } else {
-            z = false;
+import java.util.ArrayDeque;
+import java.util.Iterator;
+public final class r16 implements Iterator {
+    public Iterator a;
+    public Iterator b;
+    public Iterator c;
+    public ArrayDeque d;
+
+    @Override
+    public final boolean hasNext() {
+        Iterator it;
+        while (true) {
+            Iterator it2 = this.b;
+            it2.getClass();
+            if (!it2.hasNext()) {
+                while (true) {
+                    Iterator it3 = this.c;
+                    if (it3 != null && it3.hasNext()) {
+                        it = this.c;
+                        break;
+                    }
+                    ArrayDeque arrayDeque = this.d;
+                    if (arrayDeque == null || arrayDeque.isEmpty()) {
+                        break;
+                    }
+                    this.c = (Iterator) this.d.removeFirst();
+                }
+                it = null;
+                this.c = it;
+                if (it == null) {
+                    return false;
+                }
+                Iterator it4 = (Iterator) it.next();
+                this.b = it4;
+                if (it4 instanceof r16) {
+                    r16 r16Var = (r16) it4;
+                    this.b = r16Var.b;
+                    ArrayDeque arrayDeque2 = this.d;
+                    if (arrayDeque2 == null) {
+                        arrayDeque2 = new ArrayDeque();
+                        this.d = arrayDeque2;
+                    }
+                    arrayDeque2.addFirst(this.c);
+                    if (r16Var.d != null) {
+                        while (!r16Var.d.isEmpty()) {
+                            this.d.addFirst((Iterator) r16Var.d.removeLast());
+                        }
+                    }
+                    this.c = r16Var.c;
+                }
+            } else {
+                return true;
+            }
         }
-        i4h.f(z);
-        int length = jArr2.length;
-        if (length > 0 && jArr2[0] > 0) {
-            int i = length + 1;
-            reVar = new re(i, (byte) 7);
-            this.a = reVar;
-            reVar2 = new re(i, (byte) 7);
-            this.b = reVar2;
-            reVar.c0(0L);
-            reVar2.c0(0L);
-        } else {
-            reVar = new re(length, (byte) 7);
-            this.a = reVar;
-            reVar2 = new re(length, (byte) 7);
-            this.b = reVar2;
-        }
-        reVar.d0(jArr);
-        reVar2.d0(jArr2);
-        this.c = j;
     }
 
     @Override
-    public final boolean c() {
-        if (this.b.b > 0) {
-            return true;
+    public final Object next() {
+        if (hasNext()) {
+            Iterator it = this.b;
+            this.a = it;
+            return it.next();
         }
-        return false;
+        ua5.n();
+        return null;
     }
 
     @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final zga e(long j) {
-        re reVar = this.b;
-        if (reVar.b == 0) {
-            cha chaVar = cha.c;
-            return new zga(chaVar, chaVar);
+    public final void remove() {
+        Iterator it = this.a;
+        if (it != null) {
+            it.remove();
+            this.a = null;
+            return;
         }
-        int c = ghe.c(reVar, j);
-        long n0 = reVar.n0(c);
-        re reVar2 = this.a;
-        cha chaVar2 = new cha(n0, reVar2.n0(c));
-        if (n0 != j && c != reVar.b - 1) {
-            int i = c + 1;
-            return new zga(chaVar2, new cha(reVar.n0(i), reVar2.n0(i)));
-        }
-        return new zga(chaVar2, chaVar2);
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
-    }
-
-    public final void i(long j, long j2) {
-        re reVar = this.b;
-        int i = reVar.b;
-        re reVar2 = this.a;
-        if (i == 0 && j > 0) {
-            reVar2.c0(0L);
-            reVar.c0(0L);
-        }
-        reVar2.c0(j2);
-        reVar.c0(j);
+        vce.b("no calls to next() since the last call to remove()");
     }
 }

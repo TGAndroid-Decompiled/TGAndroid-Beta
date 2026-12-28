@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class hlg {
-    public static final Object a(Object obj) {
-        if (obj instanceof ju2) {
-            return q5h.a(((ju2) obj).a);
+public final class hlg implements mz7 {
+    public static final hlg a = new Object();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

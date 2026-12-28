@@ -1,48 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class ij4 implements Runnable {
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class ij4 implements d8f {
     public final byte a;
-    public final rj4 b;
-    public final sj4 c;
+    public final hk4 b;
 
-    public ij4(rj4 rj4Var, sj4 sj4Var, byte b) {
+    public ij4(hk4 hk4Var, byte b) {
         this.a = b;
-        this.b = rj4Var;
-        this.c = sj4Var;
+        this.b = hk4Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        hk4 hk4Var = this.b;
+        switch (b) {
             case 0:
-                rj4 rj4Var = this.b;
-                sj4 sj4Var = this.c;
-                ArrayList arrayList = rj4Var.n;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                    rj4Var.n = arrayList;
-                }
-                if (sj4Var != null && !arrayList.contains(sj4Var)) {
-                    rj4Var.n.add(sj4Var);
-                }
-                if (!rj4Var.n.isEmpty()) {
-                    Utilities.d.a(rj4Var.g1);
-                }
-                if (sj4Var != null && rj4Var.Z != 1 && rj4Var.Z != 0) {
-                    sj4Var.a();
-                    return;
-                }
+                Boolean bool = (Boolean) obj;
+                hk4Var.finishFragment();
                 return;
+            case 1:
+            case 3:
+                hk4Var.A0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                return;
+            case 2:
             default:
-                rj4 rj4Var2 = this.b;
-                sj4 sj4Var2 = this.c;
-                if (rj4Var2.n != null) {
-                    mk4.d("FileLoadOperation " + rj4Var2.s + " removing stream listener " + sj4Var2);
-                    rj4Var2.n.remove(sj4Var2);
-                    return;
-                }
+                hk4Var.z0((TL_chatlists.TL_exportedChatlistInvite) obj);
                 return;
         }
     }

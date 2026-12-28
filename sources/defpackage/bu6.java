@@ -1,26 +1,32 @@
 package defpackage;
 
-import java.util.TimerTask;
-public final class bu6 extends TimerTask {
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+public final class bu6 implements Runnable {
     public final byte a;
-    public final cu6 b;
+    public final d8f b;
+    public final Uri c;
 
-    public bu6(cu6 cu6Var, byte b) {
+    public bu6(d8f d8fVar, Uri uri, byte b) {
         this.a = b;
-        this.b = cu6Var;
+        this.b = d8fVar;
+        this.c = uri;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        Uri uri = this.c;
+        d8f d8fVar = this.b;
+        switch (b) {
             case 0:
-                an.h3(new m46(this, (byte) 20));
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                d8fVar.a(uri);
                 return;
             default:
-                if (this.b.a0 != null) {
-                    an.h3(new m46(this, (byte) 21));
-                    return;
-                }
+                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
+                d8fVar.a(uri);
                 return;
         }
     }

@@ -1,46 +1,35 @@
 package defpackage;
-
-import j$.util.function.Predicate$CC;
-import java.util.function.Predicate;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class yf5 implements Predicate {
+public final class yf5 implements Runnable {
     public final byte a;
-    public final TL_wallet.tonConnectSession b;
+    public final zf5 b;
 
-    public yf5(TL_wallet.tonConnectSession tonconnectsession, byte b) {
+    public yf5(zf5 zf5Var, byte b) {
         this.a = b;
-        this.b = tonconnectsession;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+        this.b = zf5Var;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        zf5 zf5Var = this.b;
+        switch (b) {
             case 0:
-                if (tonconnectsession.id == this.b.id) {
-                    return true;
+                ub ubVar = zf5Var.b;
+                if (ubVar != null) {
+                    ubVar.setVisibility(0);
                 }
-                return false;
+                nm.i3(new yf5(zf5Var, (byte) 2), 16L);
+                return;
+            case 1:
+                ub ubVar2 = zf5Var.b;
+                if (ubVar2 != null) {
+                    ubVar2.setVisibility(4);
+                    return;
+                }
+                return;
             default:
-                if (tonconnectsession.id == this.b.id) {
-                    return true;
-                }
-                return false;
+                zf5Var.b();
+                return;
         }
     }
 }

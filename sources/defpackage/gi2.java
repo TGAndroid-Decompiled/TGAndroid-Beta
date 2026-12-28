@@ -1,31 +1,32 @@
 package defpackage;
+public final class gi2 extends xj2 {
+    public final byte i = 1;
 
-import android.animation.ValueAnimator;
-public final class gi2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final pud b;
-    public final float c;
-    public final boolean d;
-    public final ti2 e;
-
-    public gi2(ti2 ti2Var, pud pudVar, float f, boolean z) {
-        this.e = ti2Var;
-        this.b = pudVar;
-        this.c = f;
-        this.d = z;
+    public gi2(float f, float f2, int i) {
+        super(f, f2, i);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        ti2 ti2Var = this.e;
-        ti2Var.K1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
+    public final int getIntrinsicHeight() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return nm.M(26.0f);
         }
-        this.b.setRadius(this.c * floatValue);
-        if (!this.a && ti2Var.K1 > 0.5f) {
-            this.a = true;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return nm.M(26.0f);
         }
+    }
+
+    public gi2(int i) {
+        super(i);
     }
 }

@@ -1,32 +1,125 @@
 package defpackage;
+public final class m8b {
+    public static final m8b f = new m8b(bpe.b, 0, 0, 0);
+    public final int a;
+    public final bpe b;
+    public final int c;
+    public final int d;
+    public final byte e;
 
-import android.graphics.Path;
-import android.text.Layout;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Stack;
-public class m8b extends Path {
-    public final View a;
-    public final Layout b;
-    public final Stack c;
-    public final List d;
-    public final int e;
-    public final int f;
-    public final ArrayList g;
-
-    public m8b(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
-        this.a = view;
-        this.b = layout;
-        this.c = stack;
-        this.d = list;
-        this.e = i;
-        this.f = i2;
-        this.g = arrayList;
+    public m8b(bpe bpeVar, int i, int i2, int i3) {
+        byte b;
+        this.b = bpeVar;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
+        if (i2 > 62) {
+            b = 21;
+        } else if (i2 > 31) {
+            b = 20;
+        } else if (i2 > 0) {
+            b = 10;
+        } else {
+            b = 0;
+        }
+        this.e = b;
     }
 
-    @Override
-    public final void addRect(float r7, float r8, float r9, float r10, android.graphics.Path.Direction r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m8b.addRect(float, float, float, float, android.graphics.Path$Direction):void");
+    public final m8b a(int i) {
+        int i2;
+        bpe bpeVar = this.b;
+        int i3 = this.a;
+        int i4 = this.d;
+        if (i3 == 4 || i3 == 2) {
+            int[] iArr = om5.b[i3];
+            i3 = 0;
+            int i5 = iArr[0];
+            int i6 = 65535 & i5;
+            int i7 = i5 >> 16;
+            bpeVar.getClass();
+            i4 += i7;
+            bpeVar = new iua(bpeVar, i6, i7);
+        }
+        int i8 = this.c;
+        if (i8 != 0 && i8 != 31) {
+            if (i8 == 62) {
+                i2 = 9;
+            } else {
+                i2 = 8;
+            }
+        } else {
+            i2 = 18;
+        }
+        int i9 = i8 + 1;
+        m8b m8bVar = new m8b(bpeVar, i3, i9, i4 + i2);
+        if (i9 == 2078) {
+            return m8bVar.b(i + 1);
+        }
+        return m8bVar;
+    }
+
+    public final m8b b(int i) {
+        int i2 = this.c;
+        if (i2 == 0) {
+            return this;
+        }
+        bpe bpeVar = this.b;
+        bpeVar.getClass();
+        return new m8b(new nk0(bpeVar, i - i2, i2), this.a, 0, this.d);
+    }
+
+    public final boolean c(m8b m8bVar) {
+        int i = this.d + (om5.b[this.a][m8bVar.a] >> 16);
+        int i2 = m8bVar.c;
+        int i3 = this.c;
+        if (i3 < i2) {
+            i += m8bVar.e - this.e;
+        } else if (i3 > i2 && i2 > 0) {
+            i += 10;
+        }
+        if (i <= m8bVar.d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final m8b d(int i, int i2) {
+        int i3;
+        int i4 = this.d;
+        bpe bpeVar = this.b;
+        int i5 = this.a;
+        if (i != i5) {
+            int i6 = om5.b[i5][i];
+            int i7 = 65535 & i6;
+            int i8 = i6 >> 16;
+            bpeVar.getClass();
+            i4 += i8;
+            bpeVar = new iua(bpeVar, i7, i8);
+        }
+        if (i == 2) {
+            i3 = 4;
+        } else {
+            i3 = 5;
+        }
+        bpeVar.getClass();
+        return new m8b(new iua(bpeVar, i2, i3), i, 0, i4 + i3);
+    }
+
+    public final m8b e(int i, int i2) {
+        int i3;
+        int i4 = this.a;
+        if (i4 == 2) {
+            i3 = 4;
+        } else {
+            i3 = 5;
+        }
+        int i5 = om5.d[i4][i];
+        bpe bpeVar = this.b;
+        bpeVar.getClass();
+        return new m8b(new iua(new iua(bpeVar, i5, i3), i2, 5), i4, 0, this.d + i3 + 5);
+    }
+
+    public final String toString() {
+        return String.format("%s bits=%d bytes=%d", om5.a[this.a], Integer.valueOf(this.d), Integer.valueOf(this.c));
     }
 }

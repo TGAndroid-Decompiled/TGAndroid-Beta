@@ -1,26 +1,55 @@
 package defpackage;
-public final class xa2 implements Runnable {
-    public final byte a;
-    public final q04 b;
 
-    public xa2(q04 q04Var, byte b) {
-        this.a = b;
-        this.b = q04Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class xa2 extends tfe {
+    public final byte e0 = 0;
+
+    public xa2(i09 i09Var, Context context, wie wieVar) {
+        super(18, wieVar, context, false, false);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        q04 q04Var = this.b;
-        switch (b) {
+    public final int e(int i) {
+        switch (this.e0) {
+            case 1:
+                RectF rectF = ProfileActivity.o7;
+                return i;
+            default:
+                return i;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        switch (this.e0) {
             case 0:
-                p04 p04Var = q04Var.d;
-                p04Var.requestFocus();
-                an.J3(p04Var);
+                if (ki6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = nm.M(20.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (ki6.a0) {
+                    i = nm.M(20.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
                 return;
             default:
-                an.x1(q04Var.d);
+                super.onDraw(canvas);
                 return;
         }
+    }
+
+    public xa2(Context context) {
+        super(context);
     }
 }

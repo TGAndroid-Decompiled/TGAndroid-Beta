@@ -2,34 +2,51 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class lwc extends TLMethod {
-    public TL_account.inputPasskeyCredentialPublicKey credential;
-    public int flags;
-    public long from_auth_key_id;
-    public int from_dc_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.auth_Authorization.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class lwc extends zsc {
+    public hic notify_settings;
+    public ugc peer;
 
     @Override
     public final String getName() {
-        return "auth.finishPasskeyLogin";
+        return "updateNotifySettings";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        switch (readInt32) {
+            case -1613493288:
+                tLObject = new TLObject();
+                break;
+            case -1261946036:
+                tLObject = new TLObject();
+                break;
+            case -1103664743:
+                tLObject = new TLObject();
+                break;
+            case -1073230141:
+                tLObject = new TLObject();
+                break;
+            case -703403793:
+                tLObject = new TLObject();
+                break;
+            case 577659656:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
+        }
+        this.peer = (ugc) TLObject.TLdeserialize("NotifyPeer", tLObject, inputSerializedData, readInt32, z);
+        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1739084537);
-        outputSerializedData.writeInt32(this.flags);
-        this.credential.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.from_dc_id);
-            outputSerializedData.writeInt64(this.from_auth_key_id);
-        }
+        outputSerializedData.writeInt32(-1094555409);
+        this.peer.serializeToStream(outputSerializedData);
+        this.notify_settings.serializeToStream(outputSerializedData);
     }
 }

@@ -1,96 +1,147 @@
 package defpackage;
-public final class wj7 implements bca {
-    public final c45 a;
-    public final fee b;
-    public final cf4 c;
 
-    public wj7(fee feeVar, cf4 cf4Var, c45 c45Var) {
-        this.b = feeVar;
-        cf4Var.getClass();
-        this.c = cf4Var;
-        this.a = c45Var;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
+public final class wj7 implements Runnable {
+    public final byte a;
+    public final xl7 b;
+    public final int c;
+    public final long d;
+
+    public wj7(xl7 xl7Var, int i, long j, byte b) {
+        this.a = b;
+        this.b = xl7Var;
+        this.c = i;
+        this.d = j;
     }
 
     @Override
-    public final c45 a() {
-        c45 c45Var = this.a;
-        if (g19.B(c45Var)) {
-            return c45Var.i();
+    public final void run() {
+        byte b = this.a;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        long j = this.d;
+        int i = this.c;
+        xl7 xl7Var = this.b;
+        try {
+            try {
+                try {
+                    switch (b) {
+                        case 0:
+                            xl7Var.D0(i, j);
+                            return;
+                        case 1:
+                            try {
+                                SQLiteDatabase sQLiteDatabase = xl7Var.b;
+                                Locale locale = Locale.US;
+                                sQLiteDatabase.executeFast("UPDATE dialogs SET ttl_period = " + i + " WHERE did = " + j).stepThis().dispose();
+                                return;
+                            } catch (SQLiteException e) {
+                                xl7Var.p(e, true);
+                                return;
+                            }
+                        case 2:
+                            try {
+                                sQLitePreparedStatement = xl7Var.b.executeFast("UPDATE chat_settings_v2 SET links = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e2) {
+                                xl7Var.p(e2, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        case 3:
+                            try {
+                                sQLitePreparedStatement = xl7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e3) {
+                                xl7Var.p(e3, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        case 4:
+                            xl7Var.getClass();
+                            try {
+                                SQLiteDatabase sQLiteDatabase2 = xl7Var.b;
+                                Locale locale2 = Locale.US;
+                                sQLiteDatabase2.executeFast("UPDATE messages_v2 SET mention = 1, read_state = read_state & ~2 WHERE mid = " + i + " AND uid = " + j).stepThis().dispose();
+                                return;
+                            } catch (Exception e4) {
+                                xl7Var.p(e4, true);
+                                return;
+                            }
+                        case 5:
+                            try {
+                                SQLitePreparedStatement executeFast = xl7Var.b.executeFast("UPDATE dialogs SET pts = ? WHERE did = ?");
+                                executeFast.bindInteger(1, i);
+                                executeFast.bindLong(2, -j);
+                                executeFast.step();
+                                executeFast.dispose();
+                                return;
+                            } catch (Exception e5) {
+                                xl7Var.p(e5, true);
+                                return;
+                            }
+                        case 6:
+                            try {
+                                SQLiteDatabase sQLiteDatabase3 = xl7Var.b;
+                                Locale locale3 = Locale.US;
+                                sQLiteDatabase3.executeFast("DELETE FROM download_queue WHERE uid = " + j + " AND type = " + i).stepThis().dispose();
+                                return;
+                            } catch (Exception e6) {
+                                xl7Var.p(e6, true);
+                                return;
+                            }
+                        default:
+                            try {
+                                sQLitePreparedStatement = xl7Var.b.executeFast("UPDATE chat_settings_v2 SET online = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e7) {
+                                xl7Var.p(e7, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                    }
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            } catch (Throwable th2) {
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+                throw th2;
+            }
+        } catch (Throwable th3) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th3;
         }
-        return ((a45) c45Var.c(5)).b();
-    }
-
-    @Override
-    public final void b(Object obj, Object obj2) {
-        eca.k(this.b, obj, obj2);
-    }
-
-    @Override
-    public final void c(Object obj) {
-        this.b.getClass();
-        eee eeeVar = ((c45) obj).unknownFields;
-        if (eeeVar.e) {
-            eeeVar.e = false;
-        }
-        this.c.getClass();
-        sw2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final boolean d(Object obj) {
-        this.c.getClass();
-        sw2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final boolean e(c45 c45Var, c45 c45Var2) {
-        this.b.getClass();
-        if (!c45Var.unknownFields.equals(c45Var2.unknownFields)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int f(c45 c45Var) {
-        this.b.getClass();
-        return c45Var.unknownFields.hashCode();
-    }
-
-    @Override
-    public final void g(Object obj, g4a g4aVar) {
-        this.c.getClass();
-        sw2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final int h(c45 c45Var) {
-        this.b.getClass();
-        eee eeeVar = c45Var.unknownFields;
-        int i = eeeVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < eeeVar.a; i3++) {
-            int h = gp2.h(eeeVar.b[i3] >>> 3) + gp2.g(2);
-            int g = gp2.g(3);
-            int size = ((k81) eeeVar.c[i3]).size();
-            i2 += gp2.h(size) + size + g + h + (gp2.g(1) << 1);
-        }
-        eeeVar.d = i2;
-        return i2;
-    }
-
-    @Override
-    public final void i(Object obj, uh0 uh0Var, bf4 bf4Var) {
-        this.b.getClass();
-        fee.a(obj);
-        this.c.getClass();
-        obj.getClass();
-        throw new ClassCastException();
     }
 }

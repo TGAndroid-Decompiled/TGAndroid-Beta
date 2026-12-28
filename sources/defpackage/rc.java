@@ -1,33 +1,35 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class rc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final wc b;
+import android.graphics.Color;
+import org.telegram.messenger.Utilities;
+public final class rc {
+    public final float a;
+    public final fj2 b;
+    public final fj2 c;
 
-    public rc(wc wcVar, byte b) {
-        this.a = b;
-        this.b = wcVar;
+    public rc(float f) {
+        this.a = f;
+        this.b = a(10.0f * f, new qc(f, (byte) 0));
+        this.c = a(4.0f * f, new qc(f, (byte) 1));
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        wc wcVar = this.b;
-        switch (b) {
-            case 0:
-                wcVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wcVar.invalidate();
-                return;
-            case 1:
-                wcVar.f(valueAnimator);
-                return;
-            case 2:
-                wcVar.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            default:
-                wcVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
+    public static fj2 a(float f, qc qcVar) {
+        float pow;
+        float[] fArr = new float[32];
+        int[] iArr = new int[32];
+        for (int i = 0; i < 32; i++) {
+            float f2 = (i * f) / 31.0f;
+            fArr[i] = f2;
+            switch (qcVar.a) {
+                case 0:
+                    pow = (float) Math.pow(Math.max(0.0d, 1.0d - (f2 / (qcVar.b * 10.0f))), 2.2d);
+                    break;
+                default:
+                    pow = (((float) Math.exp((-f2) / (qcVar.b * 0.9f))) - 0.011743626f) / 0.9882564f;
+                    break;
+            }
+            iArr[i] = Color.argb(Math.round(Utilities.i(pow, 1.0f, 0.0f) * 255.0f), 255, 255, 255);
         }
+        return new fj2(fArr, iArr, (byte) 4);
     }
 }

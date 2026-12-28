@@ -2,30 +2,23 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class dxc extends TLMethod {
-    public boolean additional;
-    private int flags;
-    public String username;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class dxc extends zsc {
+    public TLRPC.Message message;
 
     @Override
     public final String getName() {
-        return "bots.checkUsername";
+        return "updateQuickReplyMessage";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-475247519);
-        int flag = TLObject.setFlag(this.flags, 1, this.additional);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.username);
+        outputSerializedData.writeInt32(1040518415);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

@@ -1,7 +1,10 @@
 package defpackage;
+public final class y28 extends xd6 {
+    public int g;
+    public char h;
 
-import android.os.SystemClock;
-public final class y28 {
-    public int[] a;
-    public final long b = SystemClock.elapsedRealtime();
+    @Override
+    public final void a(eog eogVar) {
+        eogVar.m(this);
+    }
 }

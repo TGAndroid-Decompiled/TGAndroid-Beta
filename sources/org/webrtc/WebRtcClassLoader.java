@@ -5,7 +5,7 @@ class WebRtcClassLoader {
         if (classLoader != null) {
             return classLoader;
         }
-        ar4.i("Failed to get WebRTC class loader.");
+        fn4.g("Failed to get WebRTC class loader.");
         return null;
     }
 }

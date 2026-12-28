@@ -1,304 +1,241 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Typeface;
-import android.os.SystemClock;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.graphics.Bitmap;
 import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class c22 extends View {
-    public StaticLayout H;
-    public float I;
-    public TextPaint J;
-    public final float K;
-    public float L;
-    public StaticLayout M;
-    public String N;
-    public int O;
-    public final ChatActivityEnterView P;
-    public boolean a;
-    public boolean b;
-    public String c;
-    public long d;
-    public long e;
-    public long f;
-    public long h;
-    public long n;
-    public boolean r;
-    public final SpannableStringBuilder s;
-    public final SpannableStringBuilder w;
-    public SpannableStringBuilder x;
-    public StaticLayout y;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
+public final class c22 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public c22(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.P = chatActivityEnterView;
-        this.s = new SpannableStringBuilder();
-        this.w = new SpannableStringBuilder();
-        this.x = new SpannableStringBuilder();
-        this.K = an.M(15.0f);
-    }
-
-    public final StaticLayout a() {
-        String spannableStringBuilder = this.x.toString();
-        if (this.M == null || this.O != getMeasuredWidth() || !spannableStringBuilder.equals(this.N)) {
-            this.N = spannableStringBuilder;
-            this.O = getMeasuredWidth();
-            this.M = new StaticLayout(spannableStringBuilder, this.J, this.O, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        return this.M;
-    }
-
-    public final void b(long j) {
-        this.a = true;
-        long currentTimeMillis = System.currentTimeMillis() - j;
-        this.d = currentTimeMillis;
-        this.h = j;
-        this.f = currentTimeMillis;
-        invalidate();
-    }
-
-    public final void c() {
-        if (this.a) {
-            this.a = false;
-            if (this.d > 0) {
-                this.e = System.currentTimeMillis();
-            }
-            invalidate();
-        }
-        this.f = 0L;
-    }
-
-    public float getLeftProperty() {
-        return this.L;
+    public c22(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = obj2;
+        this.c = obj3;
+        this.d = obj4;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        long j;
-        long j2;
-        SpannableStringBuilder spannableStringBuilder;
-        long min;
-        String str;
-        int threadMessageId;
-        int i;
-        int i2;
-        TextPaint textPaint = this.J;
-        ChatActivityEnterView chatActivityEnterView = this.P;
-        if (textPaint == null) {
-            TextPaint textPaint2 = new TextPaint(1);
-            this.J = textPaint2;
-            textPaint2.setTextSize(an.M(14.0f));
-            this.J.setTypeface(an.o());
-            this.J.setFontFeatureSettings("tnum");
-            TextPaint textPaint3 = this.J;
-            int i3 = ord.A6;
-            float f = ChatActivityEnterView.s9;
-            textPaint3.setColor(chatActivityEnterView.M0(i3));
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        if (this.a) {
-            if (this.r) {
-                j = this.h;
-            } else {
-                j = currentTimeMillis - this.d;
-            }
-        } else {
-            j = this.e - this.d;
-        }
-        long j3 = j / 1000;
-        int i4 = ((int) (j % 1000)) / 10;
-        long j4 = 0;
-        if (chatActivityEnterView.g1 && j >= 59500 && !this.b) {
-            chatActivityEnterView.v3 = -1.0f;
-            if (chatActivityEnterView.o3()) {
-                chatActivityEnterView.T2(true);
-            }
-            t12 t12Var = chatActivityEnterView.R3;
-            if (chatActivityEnterView.S) {
-                i2 = Integer.MAX_VALUE;
-            } else {
-                i2 = 0;
-            }
-            t12Var.p1(3, 0, i2, chatActivityEnterView.G8, 0L, true);
-            xz1 xz1Var = chatActivityEnterView.N0;
-            chatActivityEnterView.G8 = 0L;
-            xz1Var.setEffect(0L);
-            this.b = true;
-        }
-        if (this.a && currentTimeMillis > this.f + 5000) {
-            this.f = currentTimeMillis;
-            kq7 w1 = kq7.w1(chatActivityEnterView.U);
-            long j5 = chatActivityEnterView.I3;
-            threadMessageId = chatActivityEnterView.getThreadMessageId();
-            long j6 = threadMessageId;
-            if (chatActivityEnterView.g1) {
-                i = 7;
-            } else {
-                i = 1;
-            }
-            w1.W4(i, 0, j5, j6, null);
-        }
-        long j7 = (int) j3;
-        Typeface typeface = an.a;
-        StringBuilder sb = new StringBuilder();
-        long j8 = j7 / 60;
-        if (j8 >= 60) {
-            sb.append(j8 / 60);
-            sb.append(":");
-            an.s2(j8 % 60, sb);
-            sb.append(":");
-            an.s2(j7 % 60, sb);
-            sb.append(",");
-            sb.append(i4 / 10);
-        } else {
-            sb.append(j8);
-            sb.append(":");
-            an.s2(j7 % 60, sb);
-            sb.append(",");
-            sb.append(i4 / 10);
-        }
-        String sb2 = sb.toString();
-        if (sb2.length() >= 3 && (str = this.c) != null && str.length() >= 3 && sb2.length() == this.c.length() && sb2.charAt(sb2.length() - 3) != this.c.charAt(sb2.length() - 3)) {
-            int length = sb2.length();
-            SpannableStringBuilder spannableStringBuilder2 = this.s;
-            spannableStringBuilder2.clear();
-            SpannableStringBuilder spannableStringBuilder3 = this.w;
-            spannableStringBuilder3.clear();
-            this.x.clear();
-            spannableStringBuilder2.append((CharSequence) sb2);
-            spannableStringBuilder3.append((CharSequence) this.c);
-            this.x.append((CharSequence) sb2);
-            int i5 = -1;
-            int i6 = -1;
-            int i7 = 0;
-            int i8 = 0;
-            int i9 = 0;
-            while (true) {
-                j2 = j4;
-                if (i7 >= length - 1) {
-                    break;
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                View view = (View) this.c;
+                view.setTranslationY(0.0f);
+                if (view instanceof od2) {
+                    ((od2) view).getTransitionParams().i = false;
+                    return;
                 }
-                if (this.c.charAt(i7) != sb2.charAt(i7)) {
-                    if (i9 == 0) {
-                        i6 = i7;
-                    }
-                    i9++;
-                    if (i8 != 0) {
-                        v23 v23Var = new v23((byte) 1);
-                        if (i7 == length - 2) {
-                            i8++;
-                        }
-                        int i10 = i8 + i5;
-                        spannableStringBuilder2.setSpan(v23Var, i5, i10, 33);
-                        spannableStringBuilder3.setSpan(v23Var, i5, i10, 33);
-                        i8 = 0;
-                    }
-                } else {
-                    if (i8 == 0) {
-                        i5 = i7;
-                    }
-                    i8++;
-                    if (i9 != 0) {
-                        this.x.setSpan(new v23((byte) 1), i6, i9 + i6, 33);
-                        i9 = 0;
-                    }
-                }
-                i7++;
-                j4 = j2;
-            }
-            if (i8 != 0) {
-                v23 v23Var2 = new v23((byte) 1);
-                int i11 = i8 + i5 + 1;
-                spannableStringBuilder2.setSpan(v23Var2, i5, i11, 33);
-                spannableStringBuilder3.setSpan(v23Var2, i5, i11, 33);
-            }
-            if (i9 != 0) {
-                this.x.setSpan(new v23((byte) 1), i6, i9 + i6, 33);
-            }
-            TextPaint textPaint4 = this.J;
-            int measuredWidth = getMeasuredWidth();
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            this.y = new StaticLayout(spannableStringBuilder2, textPaint4, measuredWidth, alignment, 1.0f, 0.0f, false);
-            this.H = new StaticLayout(spannableStringBuilder3, this.J, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
-            this.I = 1.0f;
-        } else {
-            j2 = 0;
-            SpannableStringBuilder spannableStringBuilder4 = this.x;
-            if (spannableStringBuilder4 == null) {
-                spannableStringBuilder4 = new SpannableStringBuilder(sb2);
-                this.x = spannableStringBuilder4;
-            }
-            if (spannableStringBuilder4.length() != 0 && this.x.length() == sb2.length()) {
-                this.x.replace(spannableStringBuilder.length() - 1, this.x.length(), (CharSequence) sb2, (sb2.length() - 1) - (sb2.length() - this.x.length()), sb2.length());
-            } else {
-                this.x.clear();
-                this.x.append((CharSequence) sb2);
-            }
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j9 = this.n;
-        if (j9 == j2) {
-            min = 16;
-        } else {
-            min = Math.min(50L, elapsedRealtime - j9);
-        }
-        this.n = elapsedRealtime;
-        float f2 = this.I;
-        if (f2 != 0.0f) {
-            float f3 = f2 - (((float) min) / 116.0f);
-            this.I = f3;
-            if (f3 < 0.0f) {
-                this.I = 0.0f;
-            }
-        }
-        float measuredHeight = getMeasuredHeight() / 2;
-        if (this.I == 0.0f) {
-            this.x.clearSpans();
-            StaticLayout a = a();
-            canvas.save();
-            de9.m(a.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
-            a.draw(canvas);
-            canvas.restore();
-            this.L = a.getLineWidth(0) + 0.0f;
-        } else {
-            StaticLayout staticLayout = this.y;
-            float f4 = this.K;
-            if (staticLayout != null) {
-                canvas.save();
-                this.J.setAlpha((int) ((1.0f - this.I) * 255.0f));
-                canvas.translate(0.0f, (measuredHeight - (this.y.getHeight() / 2.0f)) - (this.I * f4));
-                this.y.draw(canvas);
-                canvas.restore();
-            }
-            if (this.H != null) {
-                canvas.save();
-                this.J.setAlpha((int) (this.I * 255.0f));
-                canvas.translate(0.0f, kl4.z(1.0f, this.I, f4, measuredHeight - (this.H.getHeight() / 2.0f)));
-                this.H.draw(canvas);
-                canvas.restore();
-            }
-            canvas.save();
-            this.J.setAlpha(255);
-            StaticLayout a2 = a();
-            de9.m(a2.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
-            a2.draw(canvas);
-            canvas.restore();
-            this.L = a2.getLineWidth(0) + 0.0f;
-        }
-        this.c = sb2;
-        if ((this.a || this.I != 0.0f) && !this.r) {
-            invalidate();
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
-    public void setExternalFrameClock(boolean z) {
-        this.r = z;
-        this.n = SystemClock.elapsedRealtime();
-        invalidate();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                final yz yzVar = (yz) obj3;
+                v22 v22Var = (v22) obj4;
+                if (v22Var.C2 == animator) {
+                    d22 d22Var = v22Var.m1;
+                    j22 j22Var = v22Var.K1;
+                    Float valueOf = Float.valueOf(1.0f);
+                    d22Var.getClass();
+                    d22Var.a(j22Var, valueOf);
+                    v22Var.l2.b(0.0f);
+                    final float M = nm.M(78.0f);
+                    xxa xxaVar = new xxa(new op4(M));
+                    yxa yxaVar = new yxa(0.0f);
+                    xxaVar.m = yxaVar;
+                    yxaVar.a(0.75f);
+                    xxaVar.m.b(500.0f);
+                    xxaVar.b(new fw3() {
+                        @Override
+                        public final void a(xxa xxaVar2, float f, float f2) {
+                            yzVar.o = f / M;
+                            ((v22) c22.this.e).d.invalidate();
+                        }
+                    });
+                    final rs0 rs0Var = (rs0) obj2;
+                    final j22 j22Var2 = (j22) obj;
+                    xxaVar.a(new ew3() {
+                        @Override
+                        public final void a(xxa xxaVar2, boolean z, float f, float f2) {
+                            v22 v22Var2 = (v22) c22.this.e;
+                            if (v22Var2.C2 != xxaVar2) {
+                                return;
+                            }
+                            yz yzVar2 = yzVar;
+                            yzVar2.m = false;
+                            yzVar2.o = 0.0f;
+                            v22Var2.L1.setTranslationY(0.0f);
+                            v22Var2.L1.u();
+                            v22Var2.d.invalidate();
+                            rs0Var.run();
+                            j22Var2.setTranslationY(0.0f);
+                            v22Var2.u1();
+                        }
+                    });
+                    v22Var.C2 = xxaVar;
+                    xxaVar.h();
+                    return;
+                }
+                return;
+            case 1:
+                kg9 kg9Var = (kg9) obj3;
+                qc2 qc2Var = (qc2) obj4;
+                View view = (View) obj2;
+                if (view instanceof od2) {
+                    ((od2) view).getTransitionParams().i = false;
+                }
+                ((ViewPropertyAnimator) obj).setListener(null);
+                if (qc2Var.y.remove(kg9Var)) {
+                    qc2Var.u(kg9Var);
+                    qc2Var.G();
+                    return;
+                }
+                return;
+            case 2:
+                ((kg9) obj2).a.setAlpha(1.0f);
+                ((AnimatorSet) obj).removeAllListeners();
+                al3 al3Var = (al3) obj4;
+                do3 do3Var = (do3) obj3;
+                al3Var.d(do3Var.a);
+                ArrayList arrayList = al3Var.y;
+                arrayList.remove(do3Var.a);
+                al3Var.A();
+                al3Var.d(do3Var.b);
+                arrayList.remove(do3Var.b);
+                al3Var.A();
+                return;
+            case 3:
+                ((ViewPropertyAnimator) obj2).setListener(null);
+                View view2 = (View) obj;
+                view2.setAlpha(1.0f);
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
+                view2.setScaleX(1.0f);
+                view2.setScaleY(1.0f);
+                gm4 gm4Var = (gm4) obj4;
+                kg9 kg9Var2 = (kg9) obj3;
+                gm4Var.d(kg9Var2);
+                gm4Var.A.remove(kg9Var2);
+                gm4Var.G();
+                return;
+            case 4:
+                Runnable runnable = (Runnable) obj;
+                ProfileActivity profileActivity = (ProfileActivity) obj4;
+                a aVar = (a) obj3;
+                if (aVar != null) {
+                    aVar.setSkipDrawChild(false);
+                }
+                r7 r7Var = (r7) obj2;
+                if (r7Var != null) {
+                    r7Var.setAlpha(1.0f);
+                }
+                if (profileActivity.fragmentView == null) {
+                    runnable.run();
+                    return;
+                }
+                profileActivity.i0.setProgressToExpand(0.0f);
+                profileActivity.a.setLayerType(0, null);
+                runnable.run();
+                if (profileActivity.M1 == 2) {
+                    profileActivity.M1 = (byte) 1;
+                    profileActivity.i0.setForegroundAlpha(1.0f);
+                    profileActivity.b0.setVisibility(8);
+                    profileActivity.r0.setAlpha(1.0f);
+                    profileActivity.r0.L();
+                    profileActivity.r0.setVisibility(0);
+                }
+                profileActivity.i5 = null;
+                profileActivity.j5 = 0.0f;
+                profileActivity.k5 = null;
+                profileActivity.c0.invalidate();
+                profileActivity.v5 = null;
+                profileActivity.u5 = null;
+                profileActivity.fragmentView.invalidate();
+                return;
+            case 5:
+                ((uqa) obj4).x1 = false;
+                View view3 = (View) obj3;
+                if (view3.getParent() != null) {
+                    ((spa) obj2).removeView(view3);
+                    ((Bitmap) obj).recycle();
+                    return;
+                }
+                return;
+            default:
+                gjf gjfVar = (gjf) obj4;
+                TextView[] textViewArr = gjfVar.a;
+                View view4 = (View) obj3;
+                view4.setVisibility(8);
+                view4.setAlpha(1.0f);
+                view4.setTranslationY(0.0f);
+                view4.setScaleY(1.0f);
+                view4.setScaleX(1.0f);
+                View view5 = (View) obj2;
+                view5.setAlpha(1.0f);
+                view5.setTranslationY(0.0f);
+                view5.setVisibility(0);
+                view5.setScaleY(1.0f);
+                view5.setScaleX(1.0f);
+                Runnable runnable2 = (Runnable) obj;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                gjfVar.f = false;
+                CharSequence charSequence = gjfVar.e;
+                if (charSequence != null) {
+                    if (charSequence.equals("timer")) {
+                        gjfVar.e(true);
+                    } else {
+                        textViewArr[1].setText(gjfVar.e);
+                        gjfVar.a(textViewArr[0], textViewArr[1], new ehf(this, (byte) 9));
+                    }
+                    gjfVar.e = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+            case 2:
+            case 3:
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
+    }
+
+    private final void c(Animator animator) {
     }
 }

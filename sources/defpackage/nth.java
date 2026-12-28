@@ -1,56 +1,17 @@
 package defpackage;
+public final class nth implements mz7 {
+    public static final nth a = new Object();
 
-import java.util.HashSet;
-import java.util.Iterator;
-public final class nth {
-    public final lg1 a;
-
-    public nth(lg1 lg1Var) {
-        this.a = lg1Var;
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)));
     }
 
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((nth) it.next()).a();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-    }
-
-    public final void b(int i) {
-        lg1 lg1Var = this.a;
-        lg1.g(lg1Var, i);
-        lg1Var.d(i);
-        Iterator it = new HashSet(lg1Var.d).iterator();
-        while (it.hasNext()) {
-            ((nth) it.next()).b(i);
-        }
-    }
-
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((nth) it.next()).c();
-        }
-    }
-
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((nth) it.next()).d();
-        }
-    }
-
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((nth) it.next()).e();
-        }
-    }
-
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((nth) it.next()).f();
-        }
+        throw new ClassCastException();
     }
 }

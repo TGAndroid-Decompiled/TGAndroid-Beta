@@ -1,92 +1,127 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
-public final class uj4 implements Runnable {
-    public final byte a = 0;
-    public final long b;
-    public final boolean c;
-    public final long d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class uj4 extends ma {
+    public final vj4 d;
 
-    public uj4(hk4 hk4Var, boolean z, String str, long j, long j2, Float f) {
-        this.e = hk4Var;
-        this.c = z;
-        this.f = str;
-        this.b = j;
-        this.d = j2;
-        this.h = f;
+    public uj4(vj4 vj4Var) {
+        this.d = vj4Var;
     }
 
     @Override
-    public final void run() {
-        am4 am4Var;
-        switch (this.a) {
-            case 0:
-                hk4 hk4Var = (hk4) this.e;
-                boolean z = this.c;
-                String str = (String) this.f;
-                long j = this.b;
-                long j2 = this.d;
-                Float f = (Float) this.h;
-                if (z) {
-                    am4Var = (am4) hk4Var.n.get(str);
-                } else {
-                    am4Var = (am4) hk4Var.h.get(str);
+    public final boolean D(kg9 kg9Var) {
+        int i = kg9Var.f;
+        if (i != 8 && i != 7) {
+            return false;
+        }
+        return true;
+    }
+
+    public final of9 F() {
+        return this.d.m1.getAdapter();
+    }
+
+    @Override
+    public final int b() {
+        return this.d.Y1.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        return ((zj4) this.d.Y1.get(i)).a;
+    }
+
+    @Override
+    public final void f() {
+        F().f();
+    }
+
+    @Override
+    public final void g(int i) {
+        F().g(i + 1);
+    }
+
+    @Override
+    public final void j(int i, int i2) {
+        F().j(i + 1, i2);
+    }
+
+    @Override
+    public final void m(int i, int i2) {
+        F().m(i + 1, i2);
+    }
+
+    @Override
+    public final void n(int i, int i2, Object obj) {
+        F().n(i + 1, i2, obj);
+    }
+
+    @Override
+    public final void p(int i, int i2) {
+        F().p(i + 1, i2);
+    }
+
+    @Override
+    public final void q(int i, int i2) {
+        F().q(i + 1, i2);
+    }
+
+    @Override
+    public final void t(kg9 kg9Var, int i) {
+        boolean z;
+        int i2;
+        int i3 = kg9Var.f;
+        View view = kg9Var.a;
+        ArrayList arrayList = this.d.Y1;
+        zj4 zj4Var = (zj4) arrayList.get(i);
+        int i4 = i + 1;
+        if (i4 < arrayList.size() && (i2 = ((zj4) arrayList.get(i4)).a) != 3 && i2 != 6) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (i3 == 7) {
+            ((bk4) view).e(zj4Var.m, z);
+        } else if (i3 != 6 && i3 != 3) {
+            if (i3 != 0 && i3 == 8) {
+                qj4 qj4Var = (qj4) view;
+                qj4Var.a.setText(ki6.M0(2131751637, null));
+                if (qj4Var.c != z) {
+                    qj4Var.c = z;
+                    qj4Var.setWillNotDraw(!z);
                 }
-                am4 am4Var2 = am4Var;
-                if (am4Var2 != null) {
-                    Utilities.d.b(new e60(am4Var2, f, j2, j, (byte) 3));
-                    return;
-                } else if (j2 != 0) {
-                    hk4Var.y.put(str, Long.valueOf(j2));
-                    return;
-                } else {
-                    return;
-                }
-            default:
-                npb npbVar = (npb) this.e;
-                long j3 = this.b;
-                boolean z2 = this.c;
-                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
-                long j4 = this.d;
-                TLObject tLObject = (TLObject) this.h;
-                npbVar.D.remove(Long.valueOf(j3));
-                if (!z2) {
-                    peerStories = npbVar.x(j4);
-                }
-                if (peerStories != null) {
-                    if (tLObject instanceof TL_stories.TL_stories_stories) {
-                        TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                        for (int i = 0; i < tL_stories_stories.stories.size(); i++) {
-                            for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
-                                if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
-                                    peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
-                                    npbVar.Y(j4, tL_stories_stories.stories.get(i));
-                                }
-                            }
-                        }
-                        if (!z2) {
-                            ypb ypbVar = npbVar.k;
-                            ypbVar.b.a.b(new xpb(ypbVar, peerStories, (byte) 0));
-                        }
-                    }
-                    e38.f(npbVar.a).k(334, new Object[0]);
-                    return;
-                }
+            }
+        } else {
+            jge jgeVar = (jge) view;
+            if (i3 == 6) {
+                jgeVar.setFixedSize(0);
+                jgeVar.setText(zj4Var.d);
                 return;
+            }
+            jgeVar.setFixedSize(12);
+            jgeVar.setText("");
         }
     }
 
-    public uj4(npb npbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
-        this.e = npbVar;
-        this.b = j;
-        this.c = z;
-        this.f = peerStories;
-        this.d = j2;
-        this.h = tLObject;
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View jgeVar;
+        vj4 vj4Var = this.d;
+        if (i == 8) {
+            jgeVar = new qj4(vj4Var.getContext());
+            cke.h(aje.b5, null, jgeVar);
+        } else if (i == 7) {
+            tj4 tj4Var = new tj4(this, vj4Var.getContext(), vj4Var.a, vj4Var.S1.a);
+            cke.h(aje.b5, null, tj4Var);
+            jgeVar = tj4Var;
+        } else if (i != 6 && i != 3) {
+            jgeVar = new ie(vj4Var, vj4Var.getContext());
+        } else {
+            jgeVar = new jge(vj4Var.getContext());
+            cke.h(aje.U6, null, jgeVar);
+        }
+        return new kg9(jgeVar);
     }
 }

@@ -1,59 +1,60 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class f8d extends TLMethod {
-    public TLRPC.MessagesFilter filter;
+public final class f8d extends TLObject {
+    public static final int a = 0;
+    public String emoji;
+    public long emoji_document_id;
     private int flags;
-    public int offset_date;
-    public int offset_id;
-    public TLRPC.InputPeer peer;
-    public TLRPC.InputPeer saved_peer_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (343859772 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.periods = new ArrayList<>();
-            tLObject2.messages = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (hnc) TLObject.TLdeserialize("messages.searchResultsCalendar", tLObject, inputSerializedData, i, z);
-    }
+    public int id;
+    public String title;
 
     @Override
     public final String getName() {
-        return "messages.getSearchResultsCalendar";
+        return "feed.interestCategory";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.title = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.emoji = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.emoji_document_id = inputSerializedData.readInt64(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
         boolean z;
-        outputSerializedData.writeInt32(1789130429);
+        outputSerializedData.writeInt32(1816553187);
         int i = this.flags;
-        if (this.saved_peer_id != null) {
+        boolean z2 = false;
+        if (this.emoji != null) {
             z = true;
         } else {
             z = false;
         }
-        int flag = TLObject.setFlag(i, 4, z);
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.saved_peer_id.serializeToStream(outputSerializedData);
+        if (this.emoji_document_id != 0) {
+            z2 = true;
         }
-        this.filter.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.offset_date);
+        int flag2 = TLObject.setFlag(flag, 2, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeString(this.title);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.emoji);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.emoji_document_id);
+        }
     }
 }

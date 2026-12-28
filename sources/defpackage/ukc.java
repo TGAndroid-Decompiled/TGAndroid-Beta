@@ -1,37 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class ukc extends TLObject {
-    public int pts;
-    public int pts_count;
-
-    public static ukc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-2066640507 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (ukc) TLObject.TLdeserialize("messages.affectedMessages", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class ukc extends kkc {
+    public ArrayList<Long> chats;
 
     @Override
     public final String getName() {
-        return "messages.affectedMessages";
+        return "privacyValueDisallowChatParticipants";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+        this.chats = Vector.deserializeLong(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2066640507);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(1103656293);
+        Vector.serializeLong(outputSerializedData, this.chats);
     }
 }

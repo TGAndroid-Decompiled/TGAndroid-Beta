@@ -1,87 +1,22 @@
 package defpackage;
-public final class s6h implements q8h {
-    public final kpg a;
-    public final fbh b;
-    public final qwg c;
-
-    public s6h(fbh fbhVar, qwg qwgVar, kpg kpgVar) {
-        this.b = fbhVar;
-        qwgVar.getClass();
-        this.c = qwgVar;
-        this.a = kpgVar;
-    }
+public final class s6h implements mz7 {
+    public static final s6h a = new Object();
+    public static final kf4 b = new kf4("maxMs", h50.o(fhg.i(qmg.class, new ilg(1))));
+    public static final kf4 c = new kf4("minMs", h50.o(fhg.i(qmg.class, new ilg(2))));
+    public static final kf4 d = new kf4("avgMs", h50.o(fhg.i(qmg.class, new ilg(3))));
+    public static final kf4 e = new kf4("firstQuartileMs", h50.o(fhg.i(qmg.class, new ilg(4))));
+    public static final kf4 f = new kf4("medianMs", h50.o(fhg.i(qmg.class, new ilg(5))));
+    public static final kf4 g = new kf4("thirdQuartileMs", h50.o(fhg.i(qmg.class, new ilg(6))));
 
     @Override
-    public final boolean a(Object obj) {
-        this.c.getClass();
-        sw2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((hzg) obj).zzb.e = false;
-        this.c.getClass();
-        sw2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final void c(Object obj, byte[] bArr, int i, int i2, tmf tmfVar) {
-        hzg hzgVar = (hzg) obj;
-        if (hzgVar.zzb == jbh.f) {
-            hzgVar.zzb = jbh.b();
-        }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final void d(hzg hzgVar, hzg hzgVar2) {
-        y8h.h(this.b, hzgVar, hzgVar2);
-    }
-
-    @Override
-    public final void e(Object obj, tgf tgfVar) {
-        this.c.getClass();
-        sw2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final boolean f(hzg hzgVar, hzg hzgVar2) {
-        this.b.getClass();
-        if (!hzgVar.zzb.equals(hzgVar2.zzb)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int g(hzg hzgVar) {
-        this.b.getClass();
-        return hzgVar.zzb.hashCode();
-    }
-
-    @Override
-    public final Object zza() {
-        return ((dzg) ((hzg) this.a).d(5)).e();
-    }
-
-    @Override
-    public final int zzb(Object obj) {
-        this.b.getClass();
-        jbh jbhVar = ((hzg) obj).zzb;
-        int i = jbhVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < jbhVar.a; i3++) {
-            i2 += fvg.i(3, (mug) jbhVar.c[i3]) + fvg.s(2, jbhVar.b[i3] >>> 3) + (fvg.t(8) << 1);
-        }
-        jbhVar.d = i2;
-        return i2;
+    public final void a(Object obj, Object obj2) {
+        urh urhVar = (urh) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, urhVar.a);
+        nz7Var.a(c, urhVar.b);
+        nz7Var.a(d, urhVar.c);
+        nz7Var.a(e, urhVar.d);
+        nz7Var.a(f, urhVar.e);
+        nz7Var.a(g, urhVar.f);
     }
 }

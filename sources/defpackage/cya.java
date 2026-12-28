@@ -1,36 +1,45 @@
 package defpackage;
-public final class cya implements Runnable {
-    public final byte a;
-    public final s1b b;
-    public final int c;
 
-    public cya(s1b s1bVar, int i, byte b) {
-        this.a = b;
-        this.b = s1bVar;
-        this.c = i;
+import android.graphics.PointF;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class cya {
+    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
+    public static final Pattern b;
+    public static final Pattern c;
+    public static final Pattern d;
+
+    static {
+        String str = t7f.a;
+        Locale locale = Locale.US;
+        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        d = Pattern.compile("\\\\an(\\d+)");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        s1b s1bVar = this.b;
-        switch (b) {
-            case 0:
-                s1bVar.a1(i, s1bVar.c1, s1bVar.k1);
-                return;
-            case 1:
-                s1bVar.t1(i, false);
-                return;
-            case 2:
-                s1bVar.u1(i);
-                return;
-            case 3:
-                s1bVar.b1(i, s1bVar.c1, s1bVar.k1);
-                return;
-            default:
-                s1bVar.u1(i);
-                return;
+    public static PointF a(String str) {
+        String group;
+        String group2;
+        Matcher matcher = b.matcher(str);
+        Matcher matcher2 = c.matcher(str);
+        boolean find = matcher.find();
+        boolean find2 = matcher2.find();
+        if (find) {
+            if (find2) {
+                cdg.f("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
+            }
+            group = matcher.group(1);
+            group2 = matcher.group(2);
+        } else if (find2) {
+            group = matcher2.group(1);
+            group2 = matcher2.group(2);
+        } else {
+            return null;
         }
+        group.getClass();
+        float parseFloat = Float.parseFloat(group.trim());
+        group2.getClass();
+        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

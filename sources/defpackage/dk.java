@@ -1,10 +1,7 @@
 package defpackage;
-
-import android.widget.Button;
-import android.widget.TextView;
-public final class dk extends TextView {
+public final class dk extends wy7 {
     @Override
-    public final CharSequence getAccessibilityClassName() {
-        return Button.class.getName();
+    public final CharSequence d(int i) {
+        return ki6.G(i + 1, "Times", new Object[0]);
     }
 }

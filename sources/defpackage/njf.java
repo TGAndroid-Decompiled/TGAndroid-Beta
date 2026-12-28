@@ -1,30 +1,19 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class njf extends c4 {
-    public static final Parcelable.Creator<njf> CREATOR = new zgf((byte) 20);
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
+import org.webrtc.VideoFrame;
+public abstract class njf {
+    public static final int[] a;
 
-    public njf(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 2, this.a);
-        g6h.l(parcel, 3, this.b);
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        g6h.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        g6h.s(parcel, r);
+    static {
+        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
+        a = iArr;
+        try {
+            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
     }
 }

@@ -1,37 +1,23 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class rg0 extends c26 {
-    public static final Pattern e = yy6.m;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rg0 extends c4 {
+    public static final Parcelable.Creator<rg0> CREATOR = new u0h((byte) 9);
+    public int a;
+    public String b;
+    public String c;
+    public String d;
 
     @Override
-    public final ew6 b() {
-        int i = this.d + 1;
-        this.d = i;
-        yy6 yy6Var = this.a;
-        yy6Var.g = i;
-        if (yy6Var.d() == '\n') {
-            k94 k94Var = new k94((byte) 1);
-            this.d++;
-            return k94Var;
-        }
-        if (this.d < this.c.length()) {
-            String str = this.c;
-            int i2 = this.d;
-            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
-                String str2 = this.c;
-                int i3 = this.d;
-                this.a.getClass();
-                fod fodVar = new fod(str2.substring(i3, i3 + 1));
-                this.d++;
-                return fodVar;
-            }
-        }
-        return e("\\");
-    }
-
-    @Override
-    public final char c() {
-        return '\\';
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        int i2 = this.a;
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        wwh.l(parcel, 3, this.b);
+        wwh.l(parcel, 4, this.c);
+        wwh.l(parcel, 5, this.d);
+        wwh.s(parcel, r);
     }
 }

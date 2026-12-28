@@ -1,9 +1,14 @@
 package defpackage;
 public final class s20 {
-    public final v20 a;
-    public int b = -1;
-
-    public s20(v20 v20Var) {
-        this.a = v20Var;
-    }
+    public int a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public n10 g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
 }

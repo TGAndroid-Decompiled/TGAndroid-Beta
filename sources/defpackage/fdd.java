@@ -1,26 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class fdd extends TLMethod {
-    public int offer_msg_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class fdd extends edd {
+    public ArrayList<Integer> dates;
+    public long hash;
+    public ArrayList<qrc> packs;
+    public ArrayList<TLRPC.Document> stickers;
 
     @Override
     public final String getName() {
-        return "payments.declineStarGiftOnchainOffer";
+        return "messages.recentStickers";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.packs = Vector.deserialize(inputSerializedData, new wbe((byte) 24), z);
+        this.stickers = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
+        this.dates = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1511098022);
-        outputSerializedData.writeInt32(this.offer_msg_id);
+        outputSerializedData.writeInt32(-1999405994);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.packs);
+        Vector.serialize(outputSerializedData, this.stickers);
+        Vector.serializeInt(outputSerializedData, this.dates);
     }
 }

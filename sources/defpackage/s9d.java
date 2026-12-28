@@ -2,27 +2,22 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class s9d extends TLMethod {
-    public ArrayList<Integer> order;
+public abstract class s9d extends TLObject {
+    public int hash;
+    public ArrayList<ksc> timezones = new ArrayList<>();
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.reorderQuickReplies";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1613961479);
-        Vector.serializeInt(outputSerializedData, this.order);
+    public static s9d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        s9d s9dVar;
+        if (i != -1761146676) {
+            if (i != 2071260529) {
+                s9dVar = null;
+            } else {
+                s9dVar = new s9d();
+            }
+        } else {
+            s9dVar = new s9d();
+        }
+        return (s9d) TLObject.TLdeserialize("help.TimezonesList", s9dVar, inputSerializedData, i, z);
     }
 }

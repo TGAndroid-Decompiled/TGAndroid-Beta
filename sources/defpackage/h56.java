@@ -1,32 +1,46 @@
 package defpackage;
+public final class h56 implements a68 {
+    public final byte a;
+    public final tge b;
+    public final float c;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class h56 extends ClickableSpan {
-    public final d01[] a;
-    public final TLRPC.TL_chatInviteImporter b;
-
-    public h56(d01[] d01VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
-        this.a = d01VarArr;
-        this.b = tL_chatInviteImporter;
+    public h56(tge tgeVar, float f, byte b) {
+        this.a = b;
+        this.b = tgeVar;
+        this.c = f;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e T = LaunchActivity.T();
-        if (T != null) {
-            T.presentFragment(ProfileActivity.m3(this.b.user_id));
+    public final void K0(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        tge tgeVar = this.b;
+        switch (b) {
+            case 0:
+                tgeVar.E0 = true;
+                tgeVar.setBaseFontSize((int) (f2 * f));
+                return;
+            default:
+                tgeVar.E0 = true;
+                tgeVar.setBaseFontSize((int) (f2 * f));
+                return;
         }
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

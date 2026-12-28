@@ -1,143 +1,153 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.TextUtils;
+import android.animation.ObjectAnimator;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class rs6 extends h6b {
-    public final xu6 H;
-    public final EditTextBoldCursor a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public final tj9 e;
-    public Bundle f;
-    public boolean h;
-    public TL_account.Password n;
-    public String r;
-    public String s;
-    public String w;
-    public String x;
-    public final wa8 y;
+import java.util.ArrayList;
+public abstract class rs6 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public s01 c;
+    public long d;
 
-    public rs6(defpackage.xu6 r21, android.content.Context r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rs6.<init>(xu6, android.content.Context):void");
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final boolean c(boolean z) {
-        this.h = false;
-        this.H.O1(true, true);
-        this.f = null;
-        return true;
-    }
-
-    @Override
-    public final void d() {
-        this.h = false;
-    }
-
-    @Override
-    public String getHeaderName() {
-        return qo6.M0(2131748365, "LoginPassword");
-    }
-
-    @Override
-    public final void h(String str) {
-        if (!this.h && this.n != null) {
-            String obj = this.a.getText().toString();
-            if (obj.length() == 0) {
-                if (this.H.getParentActivity() == null) {
-                    return;
-                }
-                xu6.U1(this.y, true);
-                return;
+    public final void a(ArrayList arrayList, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        TextView textView = this.b;
+        s01 s01Var = this.c;
+        super.setEnabled(z);
+        TextView textView2 = this.a;
+        float f5 = 0.5f;
+        if (arrayList != null) {
+            if (z) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.5f;
             }
-            this.h = true;
-            this.H.R1(0, true);
-            Utilities.e.b(new hc6(this, obj, (byte) 28));
-        }
-    }
-
-    @Override
-    public final void j() {
-        an.i3(new m46(this, (byte) 17), xu6.G0);
-    }
-
-    @Override
-    public final void k(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("passview_params");
-        this.f = bundle2;
-        if (bundle2 != null) {
-            m(bundle2, true);
-        }
-        String string = bundle.getString("passview_code");
-        if (string != null) {
-            this.a.setText(string);
-        }
-    }
-
-    @Override
-    public final void l(Bundle bundle) {
-        String obj = this.a.getText().toString();
-        if (obj.length() != 0) {
-            bundle.putString("passview_code", obj);
-        }
-        Bundle bundle2 = this.f;
-        if (bundle2 != null) {
-            bundle.putBundle("passview_params", bundle2);
-        }
-    }
-
-    @Override
-    public final void m(Bundle bundle, boolean z) {
-        if (bundle == null) {
+            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", f3));
+            if (z) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.5f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(s01Var, "alpha", f4));
+            if (z) {
+                f5 = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", f5));
             return;
         }
-        boolean isEmpty = bundle.isEmpty();
-        EditTextBoldCursor editTextBoldCursor = this.a;
-        if (isEmpty) {
-            an.x1(editTextBoldCursor);
-            return;
-        }
-        editTextBoldCursor.setText("");
-        this.f = bundle;
-        String string = bundle.getString("password");
-        this.r = string;
-        if (string != null) {
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            this.n = TL_account.Password.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-        }
-        this.s = bundle.getString("phoneFormated");
-        this.w = bundle.getString("phoneHash");
-        this.x = bundle.getString("code");
-        TL_account.Password password = this.n;
-        if (password != null && !TextUtils.isEmpty(password.hint)) {
-            editTextBoldCursor.setHint(this.n.hint);
+        if (z) {
+            f = 1.0f;
         } else {
-            editTextBoldCursor.setHint((CharSequence) null);
+            f = 0.5f;
         }
+        textView2.setAlpha(f);
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.5f;
+        }
+        s01Var.setAlpha(f2);
+        if (z) {
+            f5 = 1.0f;
+        }
+        textView.setAlpha(f5);
     }
 
     @Override
-    public final void updateColors() {
-        int i = ord.A6;
-        this.d.setTextColor(ord.v0(null, i, false));
-        this.b.setTextColor(ord.v0(null, ord.x6, false));
-        int v0 = ord.v0(null, i, false);
-        EditTextBoldCursor editTextBoldCursor = this.a;
-        editTextBoldCursor.setTextColor(v0);
-        editTextBoldCursor.setCursorColor(ord.v0(null, i, false));
-        editTextBoldCursor.setHintTextColor(ord.v0(null, ord.B6, false));
-        this.c.setTextColor(ord.v0(null, ord.k6, false));
-        this.y.f();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public long getSize() {
+        return this.d;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (ki6.a0) {
+            M = 0.0f;
+        } else {
+            M = nm.M(20.0f);
+        }
+        float f = M;
+        float measuredHeight = getMeasuredHeight() - 1;
+        int measuredWidth = getMeasuredWidth();
+        if (ki6.a0) {
+            i = nm.M(20.0f);
+        } else {
+            i = 0;
+        }
+        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(80.0f), 1073741824));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(80.0f));
+        int measuredWidth = getMeasuredWidth() - nm.M(42.0f);
+        TextView textView = this.b;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), 1073741824));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(h50.d(8.0f, measuredWidth - textView.getMeasuredWidth(), nm.M(10.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), 1073741824));
+        this.c.measure(vs8.g(20.0f, getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(30.0f), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setSize(long j) {
+        float max;
+        float f;
+        float f2;
+        this.d = j;
+        this.b.setText(ki6.a0("AutodownloadSizeLimitUpTo", null, 2131753726, nm.j0(j, false, false)));
+        long j2 = j - 512000;
+        if (j2 < 536576) {
+            f2 = Math.max(0.0f, ((float) j2) / 536576.0f) * 0.25f;
+        } else {
+            long j3 = j - 1048576;
+            if (j3 < 9437184) {
+                f2 = (Math.max(0.0f, ((float) j3) / 9437184.0f) * 0.25f) + 0.25f;
+            } else {
+                long j4 = j - 10485760;
+                if (j4 < 94371840) {
+                    max = Math.max(0.0f, ((float) j4) / 9.437184E7f) * 0.25f;
+                    f = 0.5f;
+                } else {
+                    max = Math.max(0.0f, ((float) (j - 104857600)) / 1.9922944E9f) * 0.25f;
+                    f = 0.75f;
+                }
+                f2 = max + f;
+            }
+        }
+        this.c.setProgress(Math.min(1.0f, f2));
+    }
+
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

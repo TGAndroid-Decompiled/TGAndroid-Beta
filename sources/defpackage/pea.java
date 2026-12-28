@@ -1,59 +1,46 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class pea implements TextWatcher {
-    public final h40 a;
-    public final n7 b;
-    public String c;
-    public boolean d;
-    public boolean e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class pea implements RequestDelegate {
+    public final byte a;
+    public final vfa b;
+    public final TLRPC.InputMedia c;
+    public final hfa d;
 
-    public pea(n7 n7Var, h40 h40Var) {
-        this.a = h40Var;
-        this.b = n7Var;
-    }
-
-    public final void a() {
-        this.e = true;
+    public pea(vfa vfaVar, TLRPC.InputMedia inputMedia, hfa hfaVar, byte b) {
+        this.a = b;
+        this.b = vfaVar;
+        this.c = inputMedia;
+        this.d = hfaVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable.toString();
-        boolean isEmpty = TextUtils.isEmpty(this.c);
-        boolean isEmpty2 = TextUtils.isEmpty(obj);
-        if (isEmpty && !isEmpty2) {
-            b(true);
-        }
-        this.c = obj;
-        this.a.l(this.b);
-        if (!isEmpty && isEmpty2 && !this.e) {
-            b(false);
-        }
-    }
-
-    public final void b(boolean z) {
-        if (this.d != z) {
-            h40 h40Var = this.a;
-            if (!h40Var.c()) {
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                final vfa vfaVar = this.b;
+                final TLRPC.InputMedia inputMedia = this.c;
+                final hfa hfaVar = this.d;
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.vea.run():void");
+                    }
+                });
                 return;
-            }
-            if (z) {
-                h40Var.i();
-            } else {
-                h40Var.h();
-            }
-            this.d = z;
+            default:
+                final vfa vfaVar2 = this.b;
+                final TLRPC.InputMedia inputMedia2 = this.c;
+                final hfa hfaVar2 = this.d;
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.vea.run():void");
+                    }
+                });
+                return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,78 +1,91 @@
 package defpackage;
 
-import java.util.Hashtable;
-import java.util.StringTokenizer;
-public final class cg4 {
-    public static final Hashtable b;
-    public static final Object[] c;
-    public static Class d;
-    public final ClassLoader a;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+public final class cg4 implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final boolean c;
+    public final long d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    static {
-        Hashtable hashtable = new Hashtable();
-        b = hashtable;
-        hashtable.put("void", Void.TYPE);
-        hashtable.put("boolean", Boolean.TYPE);
-        hashtable.put("byte", Byte.TYPE);
-        hashtable.put("char", Character.TYPE);
-        hashtable.put("short", Short.TYPE);
-        hashtable.put("int", Integer.TYPE);
-        hashtable.put("long", Long.TYPE);
-        hashtable.put("float", Float.TYPE);
-        hashtable.put("double", Double.TYPE);
-        c = new Object[0];
+    public cg4(og4 og4Var, boolean z, String str, long j, long j2, Float f) {
+        this.e = og4Var;
+        this.c = z;
+        this.f = str;
+        this.b = j;
+        this.d = j2;
+        this.h = f;
     }
 
-    public cg4(Class cls, String str) {
-        this.a = cls.getClassLoader();
-    }
-
-    public static java.lang.Class a(java.lang.ClassLoader r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cg4.a(java.lang.ClassLoader, java.lang.String):java.lang.Class");
-    }
-
-    public static t5f b(zo4 zo4Var, Object obj, Object obj2) {
-        return new t5f(zo4Var, obj, obj2, c);
-    }
-
-    public static t5f c(zo4 zo4Var, Object obj, Object obj2, Object obj3) {
-        return new t5f(zo4Var, obj, obj2, new Object[]{obj3});
-    }
-
-    public final la d(String str, String str2, String str3, String str4, String str5) {
-        ClassLoader classLoader = this.a;
-        Class a = a(classLoader, str2);
-        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
-        int countTokens = stringTokenizer.countTokens();
-        Class[] clsArr = new Class[countTokens];
-        for (int i = 0; i < countTokens; i++) {
-            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
+    @Override
+    public final void run() {
+        hi4 hi4Var;
+        switch (this.a) {
+            case 0:
+                og4 og4Var = (og4) this.e;
+                boolean z = this.c;
+                String str = (String) this.f;
+                long j = this.b;
+                long j2 = this.d;
+                Float f = (Float) this.h;
+                if (z) {
+                    hi4Var = (hi4) og4Var.n.get(str);
+                } else {
+                    hi4Var = (hi4) og4Var.h.get(str);
+                }
+                hi4 hi4Var2 = hi4Var;
+                if (hi4Var2 != null) {
+                    Utilities.d.b(new p50(hi4Var2, f, j2, j, (byte) 3));
+                    return;
+                } else if (j2 != 0) {
+                    og4Var.y.put(str, Long.valueOf(j2));
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                deb debVar = (deb) this.e;
+                long j3 = this.b;
+                boolean z2 = this.c;
+                nic nicVar = (nic) this.f;
+                long j4 = this.d;
+                TLObject tLObject = (TLObject) this.h;
+                debVar.D.remove(Long.valueOf(j3));
+                if (!z2) {
+                    nicVar = debVar.x(j4);
+                }
+                if (nicVar != null) {
+                    if (tLObject instanceof uhd) {
+                        uhd uhdVar = (uhd) tLObject;
+                        for (int i = 0; i < uhdVar.stories.size(); i++) {
+                            for (int i2 = 0; i2 < nicVar.stories.size(); i2++) {
+                                if (nicVar.stories.get(i2).id == uhdVar.stories.get(i).id) {
+                                    nicVar.stories.set(i2, uhdVar.stories.get(i));
+                                    debVar.Y(j4, uhdVar.stories.get(i));
+                                }
+                            }
+                        }
+                        if (!z2) {
+                            peb pebVar = debVar.k;
+                            pebVar.b.a.b(new neb(pebVar, nicVar, (byte) 0));
+                        }
+                    }
+                    yv7.f(debVar.a).k(334, new Object[0]);
+                    return;
+                }
+                return;
         }
-        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
-        int countTokens2 = stringTokenizer2.countTokens();
-        String[] strArr = new String[countTokens2];
-        for (int i2 = 0; i2 < countTokens2; i2++) {
-            strArr[i2] = stringTokenizer2.nextToken();
-        }
-        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
-        int countTokens3 = stringTokenizer3.countTokens();
-        Class[] clsArr2 = new Class[countTokens3];
-        for (int i3 = 0; i3 < countTokens3; i3++) {
-            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
-        }
-        Class a2 = a(classLoader, str5);
-        la laVar = new la((byte) 2);
-        laVar.b = 1;
-        laVar.c = str;
-        laVar.e = a;
-        laVar.g = clsArr;
-        laVar.h = a2;
-        return laVar;
     }
 
-    public final zo4 e(la laVar) {
-        zo4 zo4Var = new zo4((byte) 11, false);
-        zo4Var.b = laVar;
-        return zo4Var;
+    public cg4(deb debVar, long j, boolean z, nic nicVar, long j2, TLObject tLObject) {
+        this.e = debVar;
+        this.b = j;
+        this.c = z;
+        this.f = nicVar;
+        this.d = j2;
+        this.h = tLObject;
     }
 }

@@ -1,133 +1,138 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.view.View;
-public final class mwa extends kb {
-    public final nwa x;
+import java.util.Arrays;
+public final class mwa implements Cloneable {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public mwa(nwa nwaVar, nwa nwaVar2) {
-        super(nwaVar2);
-        this.x = nwaVar;
+    public mwa() {
+        int i;
+        int i2 = 4;
+        while (true) {
+            i = 40;
+            if (i2 >= 32) {
+                break;
+            }
+            int i3 = (1 << i2) - 12;
+            if (40 <= i3) {
+                i = i3;
+                break;
+            }
+            i2++;
+        }
+        int i4 = i / 4;
+        this.a = new int[i4];
+        this.b = new Object[i4];
     }
 
-    @Override
-    public final boolean b() {
-        bxa bxaVar = this.x.k0;
-        if (!bxaVar.L && bxaVar.S1) {
-            return !bxaVar.m1.o();
+    public final void a(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 != 0 && i <= this.a[i2 - 1]) {
+            c(i, obj);
+            return;
         }
-        return false;
-    }
-
-    @Override
-    public final void e(float f, float f2, boolean z) {
-        nwa nwaVar = this.x;
-        bxa bxaVar = nwaVar.k0;
-        int i = bxa.S2;
-        for (int i2 = 0; i2 < bxaVar.b.getChildCount(); i2++) {
-            View childAt = bxaVar.b.getChildAt(i2);
-            if (childAt != bxaVar.p1 && childAt != bxaVar.u1 && childAt != bxaVar.M1[1] && childAt != bxaVar.w1 && childAt != bxaVar.l1 && childAt != bxaVar.W1 && childAt != bxaVar.o1) {
-                childAt.setTranslationY(f);
-            }
-        }
-        cwa cwaVar = bxaVar.z1;
-        bxaVar.n2 = f;
-        int i3 = nwaVar.f0;
-        if (i3 != -1) {
-            if (!z) {
-                f2 = 1.0f - f2;
-            }
-            float f3 = 1.0f - f2;
-            int i4 = nwaVar.g0;
-            bxaVar.j2 = (int) ((i4 * f2) + (i3 * f3));
-            float f4 = ((i3 - i4) * f3) + f;
-            cwaVar.setTranslationY(f4);
-            if (z) {
-                bxaVar.A1.setTranslationY(f4);
-            } else {
-                bxaVar.A1.setTranslationY(f4 + bxaVar.z1.getPaddingTop());
-            }
-        } else {
-            int i5 = nwaVar.h0;
-            if (i5 != -1) {
-                float f5 = 1.0f - f2;
-                int i6 = nwaVar.i0;
-                bxaVar.j2 = (int) ((i6 * f2) + (i5 * f5));
-                if (!z) {
-                    f5 = f2;
+        if (i2 >= this.a.length) {
+            int i3 = (i2 + 1) << 2;
+            int i4 = 4;
+            while (true) {
+                if (i4 >= 32) {
+                    break;
                 }
-                if (z) {
-                    cwaVar.setTranslationY(f - ((i5 - i6) * f2));
-                } else {
-                    cwaVar.setTranslationY(((i6 - i5) * f5) + f);
+                int i5 = (1 << i4) - 12;
+                if (i3 <= i5) {
+                    i3 = i5;
+                    break;
                 }
+                i4++;
+            }
+            int i6 = i3 / 4;
+            this.a = Arrays.copyOf(this.a, i6);
+            this.b = Arrays.copyOf(this.b, i6);
+        }
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c = i2 + 1;
+    }
+
+    public final mwa clone() {
+        Object clone = super.clone();
+        clone.getClass();
+        mwa mwaVar = (mwa) clone;
+        mwaVar.a = (int[]) this.a.clone();
+        mwaVar.b = (Object[]) this.b.clone();
+        return mwaVar;
+    }
+
+    public final void c(int i, Object obj) {
+        int b = uy5.b(this.c, i, this.a);
+        if (b >= 0) {
+            this.b[b] = obj;
+            return;
+        }
+        int i2 = ~b;
+        int i3 = this.c;
+        if (i2 < i3) {
+            Object[] objArr = this.b;
+            if (objArr[i2] == tfg.a) {
+                this.a[i2] = i;
+                objArr[i2] = obj;
+                return;
             }
         }
-        bxaVar.z1.setTopGlowOffset((int) (bxaVar.j2 + bxaVar.n2));
-        bxaVar.k1.setTranslationY(bxaVar.j2 + bxaVar.n2);
-        bxaVar.K1.setTranslationY(bxaVar.j2 + bxaVar.n2);
-        bxaVar.l1.invalidate();
-        bxaVar.G0 = bxaVar.n2;
-        bxaVar.c.invalidate();
-        bxaVar.P0();
-        nwaVar.invalidate();
+        if (i3 >= this.a.length) {
+            int i4 = (i3 + 1) << 2;
+            int i5 = 4;
+            while (true) {
+                if (i5 >= 32) {
+                    break;
+                }
+                int i6 = (1 << i5) - 12;
+                if (i4 <= i6) {
+                    i4 = i6;
+                    break;
+                }
+                i5++;
+            }
+            int i7 = i4 / 4;
+            this.a = Arrays.copyOf(this.a, i7);
+            this.b = Arrays.copyOf(this.b, i7);
+        }
+        int i8 = this.c;
+        if (i8 - i2 != 0) {
+            int[] iArr = this.a;
+            int i9 = i2 + 1;
+            eu.b(i9, i2, i8, iArr, iArr);
+            Object[] objArr2 = this.b;
+            eu.c(i9, i2, this.c, objArr2, objArr2);
+        }
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c++;
     }
 
-    @Override
-    public final void f() {
-        bxa bxaVar = this.x.k0;
-        gwa gwaVar = bxaVar.m1;
-        if (gwaVar == null || !gwaVar.o()) {
-            Typeface typeface = an.a;
+    public final String toString() {
+        int i = this.c;
+        if (i <= 0) {
+            return "{}";
         }
-        bxaVar.l2 = false;
-        int i = bxaVar.j2;
-        bxaVar.k2 = i;
-        bxaVar.z1.setTopGlowOffset(i);
-        bxaVar.k1.setTranslationY(bxaVar.j2);
-        bxaVar.K1.setTranslationY(bxaVar.j2);
-        bxaVar.z1.setTranslationY(0.0f);
-        bxaVar.A1.setTranslationY(0.0f);
-        bxaVar.P0();
-    }
-
-    @Override
-    public final void g(boolean z) {
-        nwa nwaVar = this.x;
-        bxa bxaVar = nwaVar.k0;
-        int i = bxaVar.k2;
-        int i2 = bxaVar.j2;
-        if (i != i2) {
-            nwaVar.f0 = i;
-            nwaVar.g0 = i2;
-            bxaVar.l2 = true;
-            bxaVar.j2 = i;
-            i2 = i;
-        } else {
-            nwaVar.f0 = -1;
-            i = -1;
-        }
-        int i3 = nwaVar.d0;
-        int i4 = nwaVar.e0;
-        if (i3 != i4) {
-            nwaVar.h0 = 0;
-            nwaVar.i0 = 0;
-            bxaVar.l2 = true;
-            int i5 = i3 - i4;
-            if (!z) {
-                nwaVar.i0 = 0 - i5;
-                i = nwaVar.g0;
+        StringBuilder sb = new StringBuilder(i * 28);
+        sb.append('{');
+        int i2 = this.c;
+        for (int i3 = 0; i3 < i2; i3++) {
+            if (i3 > 0) {
+                sb.append(", ");
+            }
+            sb.append(this.a[i3]);
+            sb.append('=');
+            Object obj = this.b[i3];
+            if (obj != this) {
+                sb.append(obj);
             } else {
-                nwaVar.i0 = i5;
+                sb.append("(this Map)");
             }
-            bxaVar.j2 = i;
-            i2 = i;
-        } else {
-            nwaVar.h0 = -1;
         }
-        bxaVar.z1.setTopGlowOffset((int) (bxaVar.n2 + i2));
-        bxaVar.k1.setTranslationY(bxaVar.n2 + bxaVar.j2);
-        bxaVar.K1.setTranslationY(bxaVar.n2 + bxaVar.j2);
-        nwaVar.invalidate();
+        sb.append('}');
+        return sb.toString();
     }
 }

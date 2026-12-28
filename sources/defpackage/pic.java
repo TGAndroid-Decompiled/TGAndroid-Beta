@@ -2,27 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class pic extends oic {
+public class pic extends cic {
     @Override
     public final String getName() {
-        return "channels.channelParticipants";
+        return "peerChannel";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.count = inputSerializedData.readInt32(z);
-        this.participants = Vector.deserialize(inputSerializedData, new b1c((byte) 24), z);
-        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1699676497);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.participants);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-1566230754);
+        outputSerializedData.writeInt64(this.channel_id);
     }
 }

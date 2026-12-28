@@ -1,44 +1,48 @@
 package defpackage;
-
-import android.content.Intent;
-import org.telegram.messenger.voip.VoIPService;
-public final class wqe implements n4 {
-    public final yqe a;
-
-    public wqe(yqe yqeVar) {
-        this.a = yqeVar;
+public enum wqe extends vre {
+    public wqe() {
+        super("CommentEnd", 48);
     }
 
-    public final void a() {
-        yqe yqeVar = this.a;
-        if (yqeVar.s0 == 17) {
-            Intent intent = new Intent(yqeVar.b, VoIPService.class);
-            intent.putExtra("user_id", yqeVar.d.id);
-            intent.putExtra("is_outgoing", true);
-            intent.putExtra("start_incall_activity", false);
-            intent.putExtra("video_call", yqeVar.X0);
-            intent.putExtra("can_video_call", yqeVar.X0);
-            intent.putExtra("account", yqeVar.a);
-            try {
-                yqeVar.b.startService(intent);
-            } catch (Throwable th) {
-                mk4.g(th, true);
+    @Override
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        voe voeVar = fpeVar.n;
+        char d = xl1Var.d();
+        uqe uqeVar = vre.n0;
+        if (d != 0) {
+            if (d != '!') {
+                if (d != '-') {
+                    qpe qpeVar = vre.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            fpeVar.m(this);
+                            StringBuilder sb = voeVar.e;
+                            sb.append("--");
+                            sb.append(d);
+                            fpeVar.c = uqeVar;
+                            return;
+                        }
+                        fpeVar.l(this);
+                        fpeVar.i();
+                        fpeVar.c = qpeVar;
+                        return;
+                    }
+                    fpeVar.i();
+                    fpeVar.c = qpeVar;
+                    return;
+                }
+                fpeVar.m(this);
+                voeVar.e.append('-');
+                return;
             }
-        } else if (yqeVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-            yqeVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
-        } else if (VoIPService.getSharedState() != null) {
-            yqeVar.i(new g8e(this, (byte) 29));
+            fpeVar.m(this);
+            fpeVar.c = vre.q0;
+            return;
         }
-    }
-
-    public final void b() {
-        yqe yqeVar = this.a;
-        if (yqeVar.s0 == 17) {
-            yqeVar.x0.b();
-        } else if (VoIPService.getSharedState() != null) {
-            VoIPService.getSharedState().declineIncomingCall();
-        } else {
-            yqeVar.x0.b();
-        }
+        fpeVar.m(this);
+        StringBuilder sb2 = voeVar.e;
+        sb2.append("--");
+        sb2.append((char) 65533);
+        fpeVar.c = uqeVar;
     }
 }

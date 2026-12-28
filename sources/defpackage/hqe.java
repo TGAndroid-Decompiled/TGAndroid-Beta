@@ -1,40 +1,59 @@
 package defpackage;
-
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class hqe implements View.OnClickListener {
-    public final byte a;
-    public final yqe b;
-    public final VoIPService c;
-
-    public hqe(yqe yqeVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = yqeVar;
-        this.c = voIPService;
+public enum hqe extends vre {
+    public hqe() {
+        super("AttributeName", 34);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        yqe yqeVar = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new jqe(yqeVar, (byte) 8));
-                int i = yqeVar.P;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    return;
-                }
-                return;
-            default:
-                an.h3(new jqe(yqeVar, (byte) 10));
-                int i2 = yqeVar.P;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    return;
-                }
-                return;
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        String h = xl1Var.h(vre.K0);
+        ape apeVar = fpeVar.i;
+        String str = apeVar.g;
+        if (str != null) {
+            h = str.concat(h);
         }
+        apeVar.g = h;
+        char d = xl1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '\'') {
+                    if (d != '/') {
+                        qpe qpeVar = vre.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                switch (d) {
+                                    case '<':
+                                        break;
+                                    case '=':
+                                        fpeVar.c = vre.d0;
+                                        return;
+                                    case '>':
+                                        fpeVar.k();
+                                        fpeVar.c = qpeVar;
+                                        return;
+                                    default:
+                                        fpeVar.i.u(d);
+                                        return;
+                                }
+                            }
+                        } else {
+                            fpeVar.l(this);
+                            fpeVar.c = qpeVar;
+                            return;
+                        }
+                    } else {
+                        fpeVar.c = vre.i0;
+                        return;
+                    }
+                }
+                fpeVar.m(this);
+                fpeVar.i.u(d);
+                return;
+            }
+            fpeVar.c = vre.c0;
+            return;
+        }
+        fpeVar.m(this);
+        fpeVar.i.u((char) 65533);
     }
 }

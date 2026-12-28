@@ -1,17 +1,32 @@
 package defpackage;
+public final class k38 implements ck2 {
+    public final Class a;
 
-import android.app.Notification;
-import android.graphics.drawable.Icon;
-public abstract class k38 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigPicture(icon);
+    public k38(Class cls) {
+        cls.getClass();
+        this.a = cls;
     }
 
-    public static void b(Notification.BigPictureStyle bigPictureStyle, CharSequence charSequence) {
-        bigPictureStyle.setContentDescription(charSequence);
+    @Override
+    public final Class a() {
+        return this.a;
     }
 
-    public static void c(Notification.BigPictureStyle bigPictureStyle, boolean z) {
-        bigPictureStyle.showBigPictureWhenCollapsed(z);
+    public final boolean equals(Object obj) {
+        if (obj instanceof k38) {
+            if (uy5.a(this.a, ((k38) obj).a)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + " (Kotlin reflection is not available)";
     }
 }

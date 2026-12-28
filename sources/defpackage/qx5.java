@@ -1,110 +1,74 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.FloatBuffer;
-import java.nio.charset.StandardCharsets;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class qx5 {
-    public static final String[] e0 = {"models/star.binobj"};
-    public static final String[] f0 = {"models/coin_outer.binobj", "models/coin_inner.binobj", "models/coin_logo.binobj", "models/coin_stars.binobj"};
-    public static final String[] g0 = {"models/coin_outer.binobj", "models/coin_inner.binobj", "models/deal_logo.binobj", "models/coin_stars.binobj"};
-    public int E;
-    public int F;
-    public boolean J;
-    public final int K;
-    public final int L;
-    public final int M;
-    public final int N;
-    public final int O;
-    public final int P;
-    public final int Q;
-    public final int R;
-    public final int S;
-    public final int T;
-    public final int U;
-    public final int V;
-    public final int W;
-    public final int X;
-    public final Bitmap Y;
-    public Bitmap Z;
-    public zr3 a;
-    public final int a0;
-    public float b;
-    public final byte b0;
-    public float c;
-    public final int[] c0;
-    public float d;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final FloatBuffer[] i;
-    public final FloatBuffer[] j;
-    public final FloatBuffer[] k;
-    public final int l;
-    public final int m;
-    public final int n;
-    public final int o;
-    public final int p;
-    public final int q;
-    public final int r;
-    public final int s;
-    public final int t;
-    public final int u;
-    public final int v;
-    public final int w;
-    public float x;
-    public final int[] y;
-    public float e = 1.0f;
-    public float z = 0.0f;
-    public float A = 1.0f;
-    public float B = 2.0f;
-    public float C = 0.13f;
-    public final float D = 1.0f;
-    public final float G = 0.2f;
-    public final int H = -1;
-    public final int I = -1;
-    public float d0 = 0.0f;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.Components.s;
+public final class qx5 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    private final Path d;
+    private final Path e;
+    public final s f;
 
-    public qx5(android.content.Context r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qx5.<init>(android.content.Context, int):void");
+    public qx5(s sVar, Context context) {
+        super(context);
+        this.f = sVar;
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new Path();
+        this.e = new Path();
     }
 
-    public static String a(Context context, String str) {
-        StringBuilder sb = new StringBuilder();
-        try {
-            InputStream open = context.getAssets().open(str);
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(open, StandardCharsets.UTF_8));
-            while (true) {
-                String readLine = bufferedReader.readLine();
-                if (readLine == null) {
-                    break;
-                }
-                sb.append(readLine);
-                sb.append("\n");
+    @Override
+    public final void onDraw(Canvas canvas) {
+        s sVar = this.f;
+        int[] iArr = sVar.z2;
+        gp4 gp4Var = sVar.M;
+        if (sVar.I2 > 0.001f) {
+            gp4Var.getLocationInWindow(iArr);
+            int i = iArr[0];
+            int i2 = iArr[1];
+            getLocationInWindow(iArr);
+            float width = (gp4Var.getWidth() / 2.0f) + (i - iArr[0]);
+            float height = (gp4Var.getHeight() + (i2 - iArr[1])) - nm.M(3.0f);
+            float M = nm.M(44.0f);
+            float M2 = ((nm.M(160.0f) - M) * sVar.I2) + M;
+            float f = M / 2.0f;
+            RectF rectF = this.c;
+            rectF.set(width - f, height - M2, width + f, height);
+            Paint paint = this.b;
+            paint.setColor(-218959120);
+            paint.setShadowLayer(nm.M(8.0f), 0.0f, nm.M(2.0f), 687865856);
+            canvas.drawRoundRect(rectF, f, f, paint);
+            this.d.rewind();
+            Path path = this.d;
+            Path.Direction direction = Path.Direction.CW;
+            path.addRoundRect(rectF, f, f, direction);
+            this.e.rewind();
+            this.e.addRect(rectF.left - 1.0f, rectF.bottom - (rectF.height() * sVar.H2), rectF.right + 1.0f, rectF.bottom + 1.0f, direction);
+            this.d.op(this.e, Path.Op.INTERSECT);
+            LinearGradient linearGradient = new LinearGradient(0.0f, rectF.top, 0.0f, rectF.bottom, -167772169, -167775545, Shader.TileMode.CLAMP);
+            Paint paint2 = this.a;
+            paint2.setShader(linearGradient);
+            canvas.drawPath(this.d, paint2);
+            Drawable drawable = gp4Var.getDrawable();
+            if (drawable != null) {
+                int intrinsicWidth = drawable.getIntrinsicWidth();
+                int intrinsicHeight = drawable.getIntrinsicHeight();
+                canvas.save();
+                g59.m(intrinsicHeight, 2.0f, height - f, width - (intrinsicWidth / 2.0f), canvas);
+                drawable.draw(canvas);
+                canvas.restore();
             }
-            bufferedReader.close();
-            open.close();
-        } catch (IOException e) {
-            e.printStackTrace();
         }
-        return sb.toString();
-    }
-
-    public static String b(String str) {
-        Matcher matcher = Pattern.compile("RGB#([0-9a-fA-F]{6})").matcher(str);
-        StringBuffer stringBuffer = new StringBuffer();
-        while (matcher.find()) {
-            String group = matcher.group(1);
-            matcher.appendReplacement(stringBuffer, String.format(Locale.US, "vec3(%.3f, %.3f, %.3f)", Double.valueOf(Integer.parseInt(group.substring(0, 2), 16) / 255.0d), Double.valueOf(Integer.parseInt(group.substring(2, 4), 16) / 255.0d), Double.valueOf(Integer.parseInt(group.substring(4, 6), 16) / 255.0d)));
-        }
-        matcher.appendTail(stringBuffer);
-        return stringBuffer.toString();
     }
 }

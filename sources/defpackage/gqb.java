@@ -1,35 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class gqb extends FrameLayout {
-    public fn8 a;
-    public long b;
-    public ArrayList c;
-    public boolean d;
-    public final uvb e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class gqb extends TLObject {
+    public int day;
+    public int flags;
+    public int month;
+    public int year;
 
-    public gqb(uvb uvbVar, Context context) {
-        super(context);
-        this.e = uvbVar;
+    public static gqb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1821253126 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (gqb) TLObject.TLdeserialize("birthday", tLObject, inputSerializedData, i, z);
     }
 
-    public final void a(boolean z) {
-        if (this.d != z) {
-            this.d = z;
-            invalidate();
-            this.a.setIsVisible(z);
-            this.e.A();
+    @Override
+    public final String getName() {
+        return "birthday";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.day = inputSerializedData.readInt32(z);
+        this.month = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.year = inputSerializedData.readInt32(z);
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (!this.d) {
-            return;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1821253126);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.day);
+        outputSerializedData.writeInt32(this.month);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.year);
         }
-        super.dispatchDraw(canvas);
     }
 }

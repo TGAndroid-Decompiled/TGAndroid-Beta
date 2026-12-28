@@ -1,17 +1,15 @@
 package defpackage;
-public final class npg implements t68 {
-    public static final npg a = new Object();
 
-    static {
-        ayb.w(kuf.i(jwf.class, new bvf(1)));
-    }
+import java.lang.ref.PhantomReference;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+public final class npg extends PhantomReference {
+    public final Set a;
+    public final bx b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public npg(jk2 jk2Var, ReferenceQueue referenceQueue, Set set, bx bxVar) {
+        super(jk2Var, referenceQueue);
+        this.a = set;
+        this.b = bxVar;
     }
 }

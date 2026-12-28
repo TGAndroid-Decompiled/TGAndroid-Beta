@@ -1,17 +1,16 @@
 package defpackage;
-public final class s7g implements t68 {
-    public static final s7g a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class s7g implements IInterface {
+    public final IBinder a;
+
+    public s7g(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

@@ -1,24 +1,15 @@
 package defpackage;
-public final class gu8 implements Runnable {
+public final class gu8 {
     public final byte a;
-    public final ku8 b;
+    public final int b;
+    public final String c;
+    public final String d;
+    public int e;
 
-    public gu8(ku8 ku8Var, byte b) {
-        this.a = b;
-        this.b = ku8Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ku8 ku8Var = this.b;
-        switch (b) {
-            case 0:
-                ku8Var.d();
-                return;
-            default:
-                ku8Var.f();
-                return;
-        }
+    public gu8(int i, int i2, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
     }
 }

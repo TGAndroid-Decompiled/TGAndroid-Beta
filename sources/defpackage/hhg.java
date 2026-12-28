@@ -1,17 +1,11 @@
 package defpackage;
-public final class hhg implements t68 {
-    public static final hhg a = new Object();
+public final class hhg {
+    public static final int a = 0;
 
     static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+        try {
+            Class.forName("com.google.protobuf.Extension");
+        } catch (ClassNotFoundException unused) {
         }
-        throw new ClassCastException();
     }
 }

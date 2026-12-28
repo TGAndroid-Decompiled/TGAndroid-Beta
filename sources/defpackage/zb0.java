@@ -1,32 +1,65 @@
 package defpackage;
 public final class zb0 {
-    public bc0 a;
-    public String b;
-    public String c;
-    public long d;
-    public byte e;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public final ac0 a() {
-        bc0 bc0Var;
-        String str;
-        String str2;
-        if (this.e == 1 && (bc0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
-            return new ac0(bc0Var, str, str2, this.d);
+    public zb0(String str, String str2, String str3) {
+        if (str != null) {
+            this.a = str;
+            this.b = str2;
+            this.c = str3;
+            return;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" rolloutVariant");
+        i1g.h("Null crashlyticsInstallId");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (this.b == null) {
-            sb.append(" parameterKey");
+        if (obj instanceof zb0) {
+            zb0 zb0Var = (zb0) obj;
+            if (this.a.equals(zb0Var.a)) {
+                String str = zb0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = zb0Var.c;
+                    String str4 = this.c;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        return true;
+                    }
+                }
+            }
         }
-        if (this.c == null) {
-            sb.append(" parameterValue");
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
+        int i = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
         }
-        if ((this.e & 1) == 0) {
-            sb.append(" templateVersion");
+        int i2 = (hashCode2 ^ hashCode) * 1000003;
+        String str2 = this.c;
+        if (str2 != null) {
+            i = str2.hashCode();
         }
-        dld.b(sw2.o("Missing required properties:", sb));
-        return null;
+        return i2 ^ i;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
+        sb.append(this.a);
+        sb.append(", firebaseInstallationId=");
+        sb.append(this.b);
+        sb.append(", firebaseAuthenticationToken=");
+        return h50.k(sb, this.c, "}");
     }
 }

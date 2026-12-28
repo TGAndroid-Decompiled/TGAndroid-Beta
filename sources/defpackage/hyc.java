@@ -2,29 +2,33 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hyc extends TLMethod {
-    public TLRPC.TL_chatBannedRights banned_rights;
-    public TLRPC.InputChannel channel;
-    public TLRPC.InputPeer participant;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class hyc extends zsc {
+    public cic peer;
+    public pqc status;
 
     @Override
     public final String getName() {
-        return "channels.editBanned";
+        return "updateStarsRevenueStatus";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        pqc pqcVar;
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (-21080943 != readInt32) {
+            pqcVar = null;
+        } else {
+            pqcVar = new pqc();
+        }
+        this.status = (pqc) TLObject.TLdeserialize("starsRevenueStatus", pqcVar, inputSerializedData, readInt32, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1763259007);
-        this.channel.serializeToStream(outputSerializedData);
-        this.participant.serializeToStream(outputSerializedData);
-        this.banned_rights.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1518030823);
+        this.peer.serializeToStream(outputSerializedData);
+        this.status.serializeToStream(outputSerializedData);
     }
 }

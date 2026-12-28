@@ -1,25 +1,23 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class m85 extends uu9 {
-    public final ViewTreeObserver W;
-    public final e85 X;
+import android.view.MotionEvent;
+public final class m85 {
+    public final byte a;
+    public final u6a b;
 
-    public m85(long j, String str, long j2, krd krdVar, ViewTreeObserver viewTreeObserver, e85 e85Var) {
-        super(j, str, j2, krdVar);
-        this.W = viewTreeObserver;
-        this.X = e85Var;
+    public m85(u6a u6aVar, byte b) {
+        this.a = b;
+        this.b = u6aVar;
     }
 
-    @Override
-    public final void onPause() {
-        super.onPause();
-        this.W.removeOnPreDrawListener(this.X);
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        this.W.addOnPreDrawListener(this.X);
+    public final Boolean a(MotionEvent motionEvent) {
+        byte b = this.a;
+        u6a u6aVar = this.b;
+        switch (b) {
+            case 0:
+                return u6aVar.c(motionEvent);
+            default:
+                return u6aVar.d(motionEvent);
+        }
     }
 }

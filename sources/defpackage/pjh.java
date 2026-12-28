@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class pjh {
+public interface pjh {
+    byte[] a(int i, int i2, byte[] bArr);
 }

@@ -1,14 +1,16 @@
 package defpackage;
 
-import android.view.ActionMode;
-import android.view.SearchEvent;
-import android.view.Window;
-public abstract class v8f {
-    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
-        return callback.onSearchRequested(searchEvent);
+import org.telegram.messenger.ImageReceiver;
+public final class v8f extends ImageReceiver {
+    public final w8f Q1;
+
+    public v8f(w8f w8fVar) {
+        super(null);
+        this.Q1 = w8fVar;
     }
 
-    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
-        return callback.onWindowStartingActionMode(callback2, i);
+    @Override
+    public final void invalidate() {
+        this.Q1.invalidate();
     }
 }

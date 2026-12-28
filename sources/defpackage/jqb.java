@@ -1,40 +1,49 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class jqb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final qqb b;
-    public final float c;
-    public final float d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class jqb extends iqb {
+    public String description;
+    public TLRPC.Document document;
+    private int flags;
+    public long hash;
+    public TLRPC.Photo photo;
 
-    public jqb(qqb qqbVar, float f, float f2, byte b) {
-        this.a = b;
-        this.b = qqbVar;
-        this.c = f;
-        this.d = f2;
+    @Override
+    public final String getName() {
+        return "botApp";
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        qqb qqbVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qqbVar.setScrollY((int) an.V1(f2, 0.0f, floatValue));
-                pqb pqbVar = qqbVar.e0;
-                pqbVar.x = an.V1(f, 0.0f, floatValue);
-                pqbVar.invalidate();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qqbVar.setScrollY((int) an.V1(f2, Math.min((qqbVar.getMeasuredHeight() - qqbVar.x0) - an.M(64.0f), qqbVar.u0.getBottom() - qqbVar.getMeasuredHeight()), floatValue2));
-                pqb pqbVar2 = qqbVar.e0;
-                pqbVar2.x = an.V1(f, 1.0f, floatValue2);
-                pqbVar2.invalidate();
-                return;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.short_name = inputSerializedData.readString(z);
+        this.title = inputSerializedData.readString(z);
+        this.description = inputSerializedData.readString(z);
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
+        this.hash = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1778593322);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeString(this.short_name);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.description);
+        this.photo.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.document.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt64(this.hash);
     }
 }

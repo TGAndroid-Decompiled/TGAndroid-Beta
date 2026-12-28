@@ -1,36 +1,34 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class scf implements Runnable {
-    private final TaskCompletionSource a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class scf extends ry {
+    private final Path h;
+    public final ucf n;
 
-    public scf() {
-        this.a = null;
-    }
-
-    public void a(Exception exc) {
-        TaskCompletionSource taskCompletionSource = this.a;
-        if (taskCompletionSource != null) {
-            taskCompletionSource.trySetException(exc);
-        }
-    }
-
-    public abstract void b();
-
-    public final TaskCompletionSource c() {
-        return this.a;
+    public scf(ucf ucfVar, Context context) {
+        super(context);
+        this.n = ucfVar;
+        this.h = new Path();
     }
 
     @Override
-    public final void run() {
-        try {
-            b();
-        } catch (Exception e) {
-            a(e);
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.h);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public scf(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        RectF rectF = nm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        Path path = this.h;
+        ucf ucfVar = this.n;
+        ucf.a(path, rectF, ucfVar.U, 0.6f, ucfVar.n);
     }
 }

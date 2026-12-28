@@ -1,33 +1,66 @@
 package defpackage;
-public enum zyd extends u0e {
-    public zyd() {
-        super("ScriptDataDoubleEscaped", 28);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class zyd extends TLMethod {
+    private int flags;
+    public int id;
+    public int limit;
+    public String offset;
+    public p5c peer;
+    public TLRPC.Reaction reaction;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (834488621 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.reactions = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (mcd) TLObject.TLdeserialize("messages.messageReactionsList", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char i = in1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        eydVar.h(in1Var.g('-', '<', 0));
-                        return;
-                    }
-                    eydVar.l(this);
-                    eydVar.c = u0e.a;
-                    return;
-                }
-                eydVar.f(i);
-                eydVar.a(u0e.Y);
-                return;
-            }
-            eydVar.f(i);
-            eydVar.a(u0e.W);
-            return;
+    public final String getName() {
+        return "messages.getMessageReactionsList";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1176190792);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.reaction != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        eydVar.m(this);
-        in1Var.a();
-        eydVar.f((char) 65533);
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        if (this.offset != null) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.reaction.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.offset);
+        }
+        outputSerializedData.writeInt32(this.limit);
     }
 }

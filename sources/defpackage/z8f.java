@@ -1,146 +1,229 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import androidx.appcompat.widget.ActionBarContextView;
-import java.lang.ref.WeakReference;
-public final class z8f extends i9 implements ff7 {
-    public final Context c;
-    public final hf7 d;
-    public sa7 e;
-    public WeakReference f;
-    public final a9f h;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import java.util.ArrayList;
+public final class z8f extends a9f {
+    public final Matrix a;
+    public final ArrayList b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public final Matrix j;
+    public String k;
 
-    public z8f(a9f a9fVar, Context context, sa7 sa7Var) {
-        this.h = a9fVar;
-        this.c = context;
-        this.e = sa7Var;
-        hf7 hf7Var = new hf7(context);
-        hf7Var.l = true;
-        this.d = hf7Var;
-        hf7Var.e = this;
+    public z8f(z8f z8fVar, bu buVar) {
+        b9f b9fVar;
+        this.a = new Matrix();
+        this.b = new ArrayList();
+        this.c = 0.0f;
+        this.d = 0.0f;
+        this.e = 0.0f;
+        this.f = 1.0f;
+        this.g = 1.0f;
+        this.h = 0.0f;
+        this.i = 0.0f;
+        Matrix matrix = new Matrix();
+        this.j = matrix;
+        this.k = null;
+        this.c = z8fVar.c;
+        this.d = z8fVar.d;
+        this.e = z8fVar.e;
+        this.f = z8fVar.f;
+        this.g = z8fVar.g;
+        this.h = z8fVar.h;
+        this.i = z8fVar.i;
+        String str = z8fVar.k;
+        this.k = str;
+        if (str != null) {
+            buVar.put(str, this);
+        }
+        matrix.set(z8fVar.j);
+        ArrayList arrayList = z8fVar.b;
+        for (int i = 0; i < arrayList.size(); i++) {
+            Object obj = arrayList.get(i);
+            if (obj instanceof z8f) {
+                this.b.add(new z8f((z8f) obj, buVar));
+            } else {
+                if (obj instanceof y8f) {
+                    y8f y8fVar = (y8f) obj;
+                    ?? b9fVar2 = new b9f(y8fVar);
+                    b9fVar2.e = 0.0f;
+                    b9fVar2.g = 1.0f;
+                    b9fVar2.h = 1.0f;
+                    b9fVar2.i = 0.0f;
+                    b9fVar2.j = 1.0f;
+                    b9fVar2.k = 0.0f;
+                    b9fVar2.l = Paint.Cap.BUTT;
+                    b9fVar2.m = Paint.Join.MITER;
+                    b9fVar2.n = 4.0f;
+                    b9fVar2.d = y8fVar.d;
+                    b9fVar2.e = y8fVar.e;
+                    b9fVar2.g = y8fVar.g;
+                    b9fVar2.f = y8fVar.f;
+                    b9fVar2.c = y8fVar.c;
+                    b9fVar2.h = y8fVar.h;
+                    b9fVar2.i = y8fVar.i;
+                    b9fVar2.j = y8fVar.j;
+                    b9fVar2.k = y8fVar.k;
+                    b9fVar2.l = y8fVar.l;
+                    b9fVar2.m = y8fVar.m;
+                    b9fVar2.n = y8fVar.n;
+                    b9fVar = b9fVar2;
+                } else if (obj instanceof x8f) {
+                    b9fVar = new b9f((x8f) obj);
+                } else {
+                    vce.b("Unknown object in the tree!");
+                    throw null;
+                }
+                this.b.add(b9fVar);
+                Object obj2 = b9fVar.b;
+                if (obj2 != null) {
+                    buVar.put(obj2, b9fVar);
+                }
+            }
+        }
     }
 
     @Override
-    public final void b() {
-        a9f a9fVar = this.h;
-        if (a9fVar.i != this) {
-            return;
+    public final boolean a() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return false;
+            }
+            if (((a9f) arrayList.get(i)).a()) {
+                return true;
+            }
+            i++;
         }
-        if (a9fVar.p) {
-            a9fVar.j = this;
-            a9fVar.k = this.e;
-        } else {
-            this.e.t(this);
-        }
-        this.e = null;
-        a9fVar.a(false);
-        ActionBarContextView actionBarContextView = a9fVar.f;
-        if (actionBarContextView.w == null) {
-            actionBarContextView.e();
-        }
-        a9fVar.c.setHideOnContentScrollEnabled(a9fVar.t);
-        a9fVar.i = null;
     }
 
     @Override
-    public final View c() {
-        WeakReference weakReference = this.f;
-        if (weakReference != null) {
-            return (View) weakReference.get();
+    public final boolean b(int[] iArr) {
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                z |= ((a9f) arrayList.get(i)).b(iArr);
+                i++;
+            } else {
+                return z;
+            }
         }
-        return null;
     }
 
-    @Override
-    public final hf7 d() {
+    public final void c() {
+        Matrix matrix = this.j;
+        matrix.reset();
+        matrix.postTranslate(-this.d, -this.e);
+        matrix.postScale(this.f, this.g);
+        matrix.postRotate(this.c, 0.0f, 0.0f);
+        matrix.postTranslate(this.h + this.d, this.i + this.e);
+    }
+
+    public String getGroupName() {
+        return this.k;
+    }
+
+    public Matrix getLocalMatrix() {
+        return this.j;
+    }
+
+    public float getPivotX() {
         return this.d;
     }
 
-    @Override
-    public final vzb e() {
-        return new vzb(this.c);
+    public float getPivotY() {
+        return this.e;
     }
 
-    @Override
-    public final CharSequence f() {
-        return this.h.f.getSubtitle();
+    public float getRotation() {
+        return this.c;
     }
 
-    @Override
-    public final CharSequence g() {
-        return this.h.f.getTitle();
+    public float getScaleX() {
+        return this.f;
     }
 
-    @Override
-    public final void h() {
-        if (this.h.i != this) {
-            return;
+    public float getScaleY() {
+        return this.g;
+    }
+
+    public float getTranslateX() {
+        return this.h;
+    }
+
+    public float getTranslateY() {
+        return this.i;
+    }
+
+    public void setPivotX(float f) {
+        if (f != this.d) {
+            this.d = f;
+            c();
         }
-        hf7 hf7Var = this.d;
-        hf7Var.w();
-        try {
-            this.e.A(this, hf7Var);
-        } finally {
-            hf7Var.v();
+    }
+
+    public void setPivotY(float f) {
+        if (f != this.e) {
+            this.e = f;
+            c();
         }
     }
 
-    @Override
-    public final boolean i() {
-        return this.h.f.M;
-    }
-
-    @Override
-    public final void l(View view) {
-        this.h.f.setCustomView(view);
-        this.f = new WeakReference(view);
-    }
-
-    @Override
-    public final void m(int i) {
-        n(this.h.a.getResources().getString(i));
-    }
-
-    @Override
-    public final void n(CharSequence charSequence) {
-        this.h.f.setSubtitle(charSequence);
-    }
-
-    @Override
-    public final void o(int i) {
-        p(this.h.a.getResources().getString(i));
-    }
-
-    @Override
-    public final void p(CharSequence charSequence) {
-        this.h.f.setTitle(charSequence);
-    }
-
-    @Override
-    public final void q(boolean z) {
-        this.a = z;
-        this.h.f.setTitleOptional(z);
-    }
-
-    @Override
-    public final boolean s(hf7 hf7Var, MenuItem menuItem) {
-        sa7 sa7Var = this.e;
-        if (sa7Var != null) {
-            return ((t5f) sa7Var.b).D(this, menuItem);
+    public void setRotation(float f) {
+        if (f != this.c) {
+            this.c = f;
+            c();
         }
-        return false;
     }
 
-    @Override
-    public final void u0(hf7 hf7Var) {
-        if (this.e != null) {
-            h();
-            e9 e9Var = this.h.f.d;
-            if (e9Var != null) {
-                e9Var.l();
-            }
+    public void setScaleX(float f) {
+        if (f != this.f) {
+            this.f = f;
+            c();
         }
+    }
+
+    public void setScaleY(float f) {
+        if (f != this.g) {
+            this.g = f;
+            c();
+        }
+    }
+
+    public void setTranslateX(float f) {
+        if (f != this.h) {
+            this.h = f;
+            c();
+        }
+    }
+
+    public void setTranslateY(float f) {
+        if (f != this.i) {
+            this.i = f;
+            c();
+        }
+    }
+
+    public z8f() {
+        this.a = new Matrix();
+        this.b = new ArrayList();
+        this.c = 0.0f;
+        this.d = 0.0f;
+        this.e = 0.0f;
+        this.f = 1.0f;
+        this.g = 1.0f;
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = new Matrix();
+        this.k = null;
     }
 }

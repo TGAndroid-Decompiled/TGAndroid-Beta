@@ -1,174 +1,151 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.ScaleGestureDetector;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
-public final class g83 {
-    public final ScaleGestureDetector a;
-    public u83 b;
-    public float c;
-    public float d;
-    public final float f;
-    public VelocityTracker g;
-    public boolean h;
-    public long k;
-    public boolean l;
-    public final float e = an.M(1.0f);
-    public int i = -1;
-    public int j = 0;
+import java.util.List;
+public final class g83 extends cne {
+    public final long e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final z73 l;
+    public final nz6 m;
+    public final hz6 n;
 
-    public g83(Context context) {
-        this.f = ViewConfiguration.get(context).getScaledMinimumFlingVelocity();
-        this.a = new ScaleGestureDetector(context, new f83(this, (byte) 0));
+    public g83(long j, long j2, long j3, int i, long j4, long j5, long j6, z73 z73Var, nz6 nz6Var, hz6 hz6Var) {
+        boolean z;
+        boolean z2 = z73Var.d;
+        if (hz6Var != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        evh.q(z2 == z);
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = i;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = z73Var;
+        this.m = nz6Var;
+        this.n = hz6Var;
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float x;
-        float y;
-        float x2;
-        float y2;
-        float x3;
-        float y3;
-        t83 t83Var;
-        int i;
-        this.a.onTouchEvent(motionEvent);
-        int action = motionEvent.getAction() & 255;
-        boolean z = true;
-        if (action != 0) {
-            if (action != 1 && action != 3) {
-                if (action == 6) {
-                    int action2 = (motionEvent.getAction() & 65280) >> 8;
-                    if (motionEvent.getPointerId(action2) == this.i) {
-                        if (action2 == 0) {
-                            i = 1;
-                        } else {
-                            i = 0;
-                        }
-                        this.i = motionEvent.getPointerId(i);
-                        this.c = motionEvent.getX(i);
-                        this.d = motionEvent.getY(i);
+    @Override
+    public final int b(Object obj) {
+        int intValue;
+        if (!(obj instanceof Integer) || (intValue = ((Integer) obj).intValue() - this.h) < 0 || intValue >= h()) {
+            return -1;
+        }
+        return intValue;
+    }
+
+    @Override
+    public final zme f(int i, zme zmeVar, boolean z) {
+        String str;
+        Integer num;
+        evh.j(i, h());
+        z73 z73Var = this.l;
+        if (z) {
+            str = z73Var.b(i).a;
+            num = Integer.valueOf(this.h + i);
+        } else {
+            str = null;
+            num = null;
+        }
+        long d = z73Var.d(i);
+        long X = t7f.X(z73Var.b(i).b - z73Var.b(0).b) - this.i;
+        fa faVar = fa.c;
+        zmeVar.h(str, num, 0, d, X, false);
+        return zmeVar;
+    }
+
+    @Override
+    public final int h() {
+        return this.l.l.size();
+    }
+
+    @Override
+    public final Object l(int i) {
+        evh.j(i, h());
+        return Integer.valueOf(this.h + i);
+    }
+
+    @Override
+    public final bne m(int i, bne bneVar, long j) {
+        boolean z;
+        long j2;
+        boolean z2;
+        boolean z3;
+        long j3;
+        j83 c;
+        evh.j(i, 1);
+        z73 z73Var = this.l;
+        boolean z4 = z73Var.d;
+        long j4 = this.k;
+        if (z4 && z73Var.e != -9223372036854775807L && z73Var.b == -9223372036854775807L) {
+            long j5 = 0;
+            if (j > 0) {
+                j4 += j;
+                if (j4 > this.j) {
+                    z = true;
+                    z2 = false;
+                    j4 = -9223372036854775807L;
+                    j2 = -9223372036854775807L;
+                    Object obj = bne.p;
+                    if (!z73Var.d && z73Var.e != j2 && z73Var.b == j2) {
+                        z3 = z;
+                    } else {
+                        z3 = z2;
                     }
+                    bneVar.b(obj, this.m, z73Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
+                    return bneVar;
                 }
-            } else {
-                if (!this.h && SystemClock.elapsedRealtime() - this.k < 800 && (t83Var = this.b.Q) != null) {
-                    t83Var.A0();
+            }
+            long j6 = this.i + j4;
+            long d = z73Var.d(0);
+            int i2 = 0;
+            while (i2 < z73Var.l.size() - 1 && j6 >= d) {
+                j6 -= d;
+                i2++;
+                d = z73Var.d(i2);
+            }
+            if8 b = z73Var.b(i2);
+            List list = b.c;
+            z = true;
+            int size = list.size();
+            j2 = -9223372036854775807L;
+            int i3 = 0;
+            while (true) {
+                if (i3 < size) {
+                    j3 = j5;
+                    if (((ga) list.get(i3)).b == 2) {
+                        break;
+                    }
+                    i3++;
+                    j5 = j3;
+                } else {
+                    j3 = j5;
+                    i3 = -1;
+                    break;
                 }
-                this.i = -1;
+            }
+            if (i3 != -1 && (c = ((bk9) ((ga) b.c.get(i3)).c.get(0)).c()) != null && c.M0(d) != j3) {
+                j4 = (c.b(c.p0(j6, d)) + j4) - j6;
             }
         } else {
-            this.i = motionEvent.getPointerId(0);
-            this.k = SystemClock.elapsedRealtime();
+            z = true;
+            j2 = -9223372036854775807L;
         }
-        int i2 = this.i;
-        if (i2 == -1) {
-            i2 = 0;
+        z2 = false;
+        Object obj2 = bne.p;
+        if (!z73Var.d) {
         }
-        this.j = motionEvent.findPointerIndex(i2);
-        int action3 = motionEvent.getAction();
-        if (action3 != 0) {
-            if (action3 != 1) {
-                if (action3 != 2) {
-                    if (action3 == 3) {
-                        VelocityTracker velocityTracker = this.g;
-                        if (velocityTracker != null) {
-                            velocityTracker.recycle();
-                            this.g = null;
-                        }
-                        this.l = false;
-                        this.h = false;
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                if (this.h) {
-                    if (this.g != null) {
-                        try {
-                            x3 = motionEvent.getX(this.j);
-                        } catch (Exception unused) {
-                            x3 = motionEvent.getX();
-                        }
-                        this.c = x3;
-                        try {
-                            y3 = motionEvent.getY(this.j);
-                        } catch (Exception unused2) {
-                            y3 = motionEvent.getY();
-                        }
-                        this.d = y3;
-                        this.g.addMovement(motionEvent);
-                        this.g.computeCurrentVelocity(1000);
-                        if (Math.max(Math.abs(this.g.getXVelocity()), Math.abs(this.g.getYVelocity())) >= this.f) {
-                            this.b.getClass();
-                        }
-                    }
-                    this.h = false;
-                }
-                VelocityTracker velocityTracker2 = this.g;
-                if (velocityTracker2 != null) {
-                    velocityTracker2.recycle();
-                    this.g = null;
-                }
-                this.l = false;
-                return;
-            }
-        }
-        if (!this.l) {
-            VelocityTracker obtain = VelocityTracker.obtain();
-            this.g = obtain;
-            if (obtain != null) {
-                obtain.addMovement(motionEvent);
-            }
-            try {
-                x2 = motionEvent.getX(this.j);
-            } catch (Exception unused3) {
-                x2 = motionEvent.getX();
-            }
-            this.c = x2;
-            try {
-                y2 = motionEvent.getY(this.j);
-            } catch (Exception unused4) {
-                y2 = motionEvent.getY();
-            }
-            this.d = y2;
-            this.h = false;
-            this.l = true;
-            return;
-        }
-        try {
-            x = motionEvent.getX(this.j);
-        } catch (Exception unused5) {
-            x = motionEvent.getX();
-        }
-        try {
-            y = motionEvent.getY(this.j);
-        } catch (Exception unused6) {
-            y = motionEvent.getY();
-        }
-        float f = x - this.c;
-        float f2 = y - this.d;
-        boolean z2 = this.h;
-        if (!z2) {
-            if (((float) Math.sqrt((f2 * f2) + (f * f))) < this.e) {
-                z = false;
-            }
-            this.h = z;
-            z2 = z;
-        }
-        if (z2) {
-            u83 u83Var = this.b;
-            if (!u83Var.J) {
-                u83Var.P.g(f, f2);
-                u83Var.r(false);
-            }
-            this.c = x;
-            this.d = y;
-            VelocityTracker velocityTracker3 = this.g;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-            }
-        }
+        z3 = z2;
+        bneVar.b(obj2, this.m, z73Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
+        return bneVar;
     }
 }

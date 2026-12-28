@@ -2,28 +2,44 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-public final class cwc extends TLMethod {
-    public TL_aicompose.InputAiComposeTone tone;
-    public boolean unsave;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class cwc extends zsc {
+    public long bot_id;
+    public boolean confirmed;
+    public int date;
+    public String device;
+    private int flags;
+    public String location;
 
     @Override
     public final String getName() {
-        return "aicompose.saveTone";
+        return "updateNewBotConnection";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.confirmed = TLObject.hasFlag(readInt32, 1);
+        this.bot_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.date = inputSerializedData.readInt32(z);
+            this.device = inputSerializedData.readString(z);
+            this.location = inputSerializedData.readString(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(394447793);
-        this.tone.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.unsave);
+        outputSerializedData.writeInt32(-1306491994);
+        int flag = TLObject.setFlag(this.flags, 1, this.confirmed);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.bot_id);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.date);
+            outputSerializedData.writeString(this.device);
+            outputSerializedData.writeString(this.location);
+        }
     }
 }

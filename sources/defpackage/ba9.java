@@ -1,225 +1,225 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public abstract class ba9 extends FrameLayout implements hrd {
-    public final krd a;
-    public final TextView b;
-    public final mn2 c;
-    public final vl3 d;
-    public boolean e;
-    public final go f;
-    public final wn6 h;
-    public boolean n;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+public final class ba9 {
+    public final rx3 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final fa9 e;
+    public final TextPaint f;
+    public RectF g;
 
-    public ba9(e eVar) {
-        super(eVar.getContext());
-        d93 d93Var = d93.h;
-        this.f = new go(320L, d93Var);
-        this.n = false;
-        Context context = eVar.getContext();
-        krd resourceProvider = eVar.getResourceProvider();
-        this.a = resourceProvider;
-        LinearLayout j = de9.j(context, 0);
-        addView(j, tzg.d(-1, -2.0f, 55, 16.66f, 11.6f, 16.66f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTypeface(an.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setText(qo6.M0(2131746249, null));
-        j.addView(textView, tzg.r(-2, -2, 51));
-        mn2 mn2Var = new mn2(context);
-        this.c = mn2Var;
-        mn2Var.getDrawable().r(true, true);
-        mn2Var.b(0.3f, 165L, d93Var);
-        mn2Var.setTypeface(an.o());
-        mn2Var.setTextSize(an.M(11.0f));
-        mn2Var.setPadding(an.M(4.33f), 0, an.M(4.33f), 0);
-        mn2Var.setGravity(3);
-        j.addView(mn2Var, tzg.t(-1, 17, 51, 4, 1, 4, 0));
-        vl3 vl3Var = new vl3(null, context, true, mfe.w0, resourceProvider);
-        this.d = vl3Var;
-        vl3Var.setBackgroundColor(0);
-        vl3Var.setDialogCellDelegate(new y99((r89) this, eVar, context));
-        vl3Var.K = (byte) 15;
-        vl3Var.L = (byte) 83;
-        addView(vl3Var, tzg.e(-1, -2, 87));
-        updateColors();
-        setWillNotDraw(false);
-        wn6 wn6Var = new wn6();
-        this.h = wn6Var;
-        int i = ord.c6;
-        wn6Var.g(ord.q1(1.25f, ord.u0(i, resourceProvider)), ord.q1(0.8f, ord.u0(i, resourceProvider)));
-        wn6Var.k(8.0f);
-    }
-
-    public final void a(ArrayList arrayList, TLRPC.Chat chat) {
+    public ba9(rx3 rx3Var, Layout layout, Spanned spanned, fa9 fa9Var) {
         boolean z;
-        float f;
-        float f2;
-        String S;
         boolean z2;
-        float f3;
-        boolean z3 = this.n;
-        if (chat != null && chat.participants_count <= 0) {
-            z = false;
-        } else {
+        boolean z3;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        this.a = rx3Var;
+        this.e = fa9Var;
+        this.f = layout.getPaint();
+        fa9Var.c = spanned.getSpanStart(fa9Var);
+        boolean z4 = fa9Var.a;
+        int spanEnd = spanned.getSpanEnd(fa9Var);
+        fa9Var.d = spanEnd;
+        if (spanEnd - 1 >= 0 && spanEnd < spanned.length() && spanned.charAt(fa9Var.d) != '\n' && spanned.charAt(fa9Var.d - 1) == '\n') {
+            fa9Var.d--;
+        }
+        int lineForOffset = layout.getLineForOffset(fa9Var.c);
+        int lineForOffset2 = layout.getLineForOffset(fa9Var.d);
+        if (lineForOffset2 - lineForOffset < 1) {
             z = true;
-        }
-        mn2 mn2Var = this.c;
-        mn2Var.a();
-        float f4 = 0.0f;
-        mn2Var.setPivotX(0.0f);
-        float f5 = 1.0f;
-        if (z3) {
-            ViewPropertyAnimator animate = mn2Var.animate();
-            if (z) {
-                f4 = 1.0f;
-            }
-            ViewPropertyAnimator alpha = animate.alpha(f4);
-            if (z) {
-                f3 = 1.0f;
-            } else {
-                f3 = 0.8f;
-            }
-            ViewPropertyAnimator scaleX = alpha.scaleX(f3);
-            if (!z) {
-                f5 = 0.8f;
-            }
-            scaleX.scaleY(f5).setDuration(420L).setInterpolator(d93.h).start();
         } else {
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            mn2Var.setAlpha(f);
-            if (z) {
-                f2 = 1.0f;
-            } else {
-                f2 = 0.0f;
-            }
-            mn2Var.setScaleX(f2);
-            if (z) {
-                f4 = 1.0f;
-            }
-            mn2Var.setScaleY(f4);
+            z = false;
         }
-        if (chat != null) {
-            int[] iArr = new int[1];
-            boolean E1 = an.E1();
-            int i = chat.participants_count;
-            if (E1) {
-                iArr[0] = i;
-                S = String.valueOf(i);
+        fa9Var.f = z;
+        if (lineForOffset <= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        fa9Var.h = z2;
+        if (lineForOffset2 + 1 >= layout.getLineCount()) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        fa9Var.n = z3;
+        if (z4) {
+            int lineTop = layout.getLineTop(lineForOffset);
+            if (fa9Var.f) {
+                i4 = 0;
             } else {
-                S = qo6.S(iArr, i);
-            }
-            mn2Var.c(qo6.G(iArr[0], "Subscribers", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S), true, true);
-            if (arrayList != null && !arrayList.isEmpty()) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            this.e = z2;
-            vl3 vl3Var = this.d;
-            if (z2) {
-                vl3Var.b0(-chat.id, null, 0, false, z3);
-            } else {
-                vh7 vh7Var = (vh7) w50.g(1, arrayList);
-                long j = -chat.id;
-                int i2 = vh7Var.k.date;
-                if (vl3Var.K0 != j) {
-                    vl3Var.B4 = -1;
+                if (fa9Var.h) {
+                    i3 = 2;
+                } else {
+                    i3 = 0;
                 }
-                vl3Var.K0 = j;
-                vl3Var.F4 = System.currentTimeMillis();
-                vl3Var.i1 = vh7Var;
-                vl3Var.y2 = false;
-                vl3Var.Q0 = false;
-                vl3Var.U0 = i2;
-                int i3 = vh7Var.k.edit_date;
-                vl3Var.V0 = 0;
-                vl3Var.W0 = false;
-                vl3Var.o1 = vh7Var.i1();
-                vl3Var.X0 = 0;
-                vl3Var.Y0 = 0;
-                vl3Var.Z0 = 0;
-                vl3Var.a1 = vh7Var.R4();
-                vl3Var.j1 = arrayList;
-                vh7 vh7Var2 = vl3Var.i1;
-                if (vh7Var2 != null) {
-                    vl3Var.b1 = vh7Var2.k.send_state;
-                }
-                vl3Var.i0(0, z3);
+                i4 = i3 + 3;
             }
+            this.b = nm.M(3 - i4) + lineTop;
+            int lineBottom = layout.getLineBottom(lineForOffset2);
+            if (fa9Var.f) {
+                i6 = 0;
+            } else {
+                if (fa9Var.n) {
+                    i5 = 2;
+                } else {
+                    i5 = 0;
+                }
+                i6 = i5 + 3;
+            }
+            this.c = lineBottom - nm.M(2 - i6);
+        } else {
+            int lineTop2 = layout.getLineTop(lineForOffset);
+            if (fa9Var.f) {
+                i = 1;
+            } else {
+                i = 2;
+            }
+            this.b = nm.M(3 - i) + lineTop2;
+            int lineBottom2 = layout.getLineBottom(lineForOffset2);
+            if (fa9Var.f) {
+                i2 = 1;
+            } else {
+                i2 = 2;
+            }
+            this.c = lineBottom2 - nm.M(2 - i2);
         }
-        if (!z3) {
-            this.f.g(this.e, true);
+        fa9Var.r = false;
+        float f = 0.0f;
+        while (lineForOffset <= lineForOffset2) {
+            f = Math.max(f, layout.getLineRight(lineForOffset));
+            if (layout.getLineLeft(lineForOffset) > 0.0f) {
+                fa9Var.r = true;
+            }
+            lineForOffset++;
         }
-        invalidate();
-        this.n = true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.F6));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float e = this.f.e(this.e);
-        if (e > 0.0f) {
-            wn6 wn6Var = this.h;
-            wn6Var.setAlpha((int) (e * 255.0f));
-            RectF rectF = an.P;
-            vl3 vl3Var = this.d;
-            rectF.set(vl3Var.getX() + an.M(vl3Var.L + 6), vl3Var.getY() + an.M(38.0f), (getWidth() * 0.5f) + vl3Var.getX() + an.M(vl3Var.L + 6), vl3Var.getY() + an.M(46.33f));
-            wn6Var.f(rectF);
-            wn6Var.draw(canvas);
-            rectF.set(vl3Var.getX() + an.M(vl3Var.L + 6), vl3Var.getY() + an.M(56.0f), (getWidth() * 0.36f) + vl3Var.getX() + an.M(vl3Var.L + 6), vl3Var.getY() + an.M(64.33f));
-            wn6Var.f(rectF);
-            wn6Var.draw(canvas);
-            rectF.set(((vl3Var.getX() + vl3Var.getWidth()) - an.M(16.0f)) - an.M(43.0f), vl3Var.getY() + an.M(12.0f), (vl3Var.getX() + vl3Var.getWidth()) - an.M(16.0f), vl3Var.getY() + an.M(20.33f));
-            wn6Var.f(rectF);
-            wn6Var.draw(canvas);
-            invalidate();
+        this.d = (int) Math.ceil(f);
+        if (z4 && rx3Var != null && fa9Var.N == null) {
+            fa9Var.N = new qg4(rx3Var);
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(102.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        int u0 = ord.u0(ord.F6, this.a);
-        RectF rectF = ProfileActivity.o7;
-        mn2 mn2Var = this.c;
-        mn2Var.setTextColor(u0);
-        mn2Var.setBackground(ord.a0(an.M(9.0f), an.M(9.0f), ord.q1(0.1f, u0)));
-        this.b.setTextColor(u0);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.h != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void a(Canvas canvas, int i, int i2) {
+        int M;
+        int i3;
+        Path path;
+        Path path2;
+        Path path3;
+        int i4;
+        float f;
+        Path path4;
+        Path path5;
+        Path path6;
+        fa9 fa9Var = this.e;
+        int i5 = fa9Var.M;
+        float[] fArr = fa9Var.H;
+        boolean z = fa9Var.a;
+        Paint paint = fa9Var.y;
+        Paint paint2 = fa9Var.J;
+        float[] fArr2 = fa9Var.K;
+        Drawable drawable = fa9Var.x;
+        if (i5 != i2) {
+            fa9Var.M = i2;
+            drawable.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+            paint2.setColor(i2);
+            paint.setColor(ro2.p(i2, 30));
         }
-        return true;
+        if (z) {
+            M = i;
+        } else {
+            M = nm.M(32.0f) + this.d;
+        }
+        if (M >= i * 0.95d) {
+            i3 = i;
+        } else {
+            i3 = M;
+        }
+        canvas.save();
+        canvas.translate(0.0f, 0.0f);
+        RectF rectF = nm.P;
+        int i6 = this.b;
+        float f2 = i6;
+        float f3 = i3;
+        int i7 = i3;
+        int i8 = this.c;
+        float f4 = i8;
+        rectF.set(0.0f, f2, f3, f4);
+        fArr[7] = 0.0f;
+        fArr[6] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float M2 = nm.M(4.0f);
+        fArr[5] = M2;
+        fArr[4] = M2;
+        fArr[3] = M2;
+        fArr[2] = M2;
+        path = fa9Var.I;
+        path.rewind();
+        path2 = fa9Var.I;
+        Path.Direction direction = Path.Direction.CW;
+        path2.addRoundRect(rectF, fArr, direction);
+        path3 = fa9Var.I;
+        canvas.drawPath(path3, paint);
+        if (z && this.a != null && fa9Var.N != null) {
+            if (this.g == null) {
+                this.g = new RectF();
+            }
+            int M3 = nm.M(3.333f);
+            i4 = i8;
+            f = f2;
+            fa9Var.N.c(canvas, this.g, i7 - M3, i8 - M3, i2, fa9Var.e, b());
+        } else {
+            i4 = i8;
+            f = f2;
+        }
+        rectF.set(-nm.M(3.0f), f, 0.0f, f4);
+        float M4 = nm.M(4.0f);
+        fArr2[7] = M4;
+        fArr2[6] = M4;
+        fArr2[1] = M4;
+        fArr2[0] = M4;
+        fArr2[5] = 0.0f;
+        fArr2[4] = 0.0f;
+        fArr2[3] = 0.0f;
+        fArr2[2] = 0.0f;
+        path4 = fa9Var.L;
+        path4.rewind();
+        path5 = fa9Var.L;
+        path5.addRoundRect(rectF, fArr2, direction);
+        path6 = fa9Var.L;
+        canvas.drawPath(path6, paint2);
+        if (!fa9Var.r) {
+            int intrinsicHeight = (int) (((i6 + i4) - drawable.getIntrinsicHeight()) / 2.0f);
+            if (intrinsicHeight > nm.M(8.0f) + i6) {
+                intrinsicHeight = nm.M(4.0f) + i6;
+            }
+            drawable.setBounds((i7 - drawable.getIntrinsicWidth()) - nm.M(4.0f), intrinsicHeight, i7 - nm.M(4.0f), drawable.getIntrinsicHeight() + intrinsicHeight);
+            drawable.setAlpha(255);
+            drawable.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    public final boolean b() {
+        if (this.e.a && this.c - this.b > this.f.getTextSize() * 1.3f * 3.0f) {
+            return true;
+        }
+        return false;
     }
 }

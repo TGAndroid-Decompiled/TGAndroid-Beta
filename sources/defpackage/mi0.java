@@ -1,33 +1,47 @@
 package defpackage;
-public final class mi0 extends oi0 {
-    public final char[] e;
 
-    public mi0(li0 li0Var) {
-        super(li0Var, (Character) null);
-        boolean z;
-        this.e = new char[512];
-        char[] cArr = li0Var.b;
-        if (cArr.length == 16) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        for (int i = 0; i < 256; i++) {
-            char[] cArr2 = this.e;
-            cArr2[i] = cArr[i >>> 4];
-            cArr2[i | 256] = cArr[i & 15];
-        }
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+public final class mi0 implements Runnable {
+    public final byte a;
+    public final sj6 b;
+    public final String c;
+
+    public mi0(sj6 sj6Var, String str, byte b) {
+        this.a = b;
+        this.b = sj6Var;
+        this.c = str;
     }
 
     @Override
-    public final void b(StringBuilder sb, byte[] bArr, int i) {
-        i4h.n(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+    public final void run() {
+        Locale locale;
+        switch (this.a) {
+            case 0:
+                sj6 sj6Var = this.b;
+                String str = this.c;
+                sj6Var.getClass();
+                nm.h3(new mi0(sj6Var, str, (byte) 1));
+                return;
+            default:
+                sj6 sj6Var2 = this.b;
+                String str2 = this.c;
+                Locale locale2 = null;
+                sj6Var2.r = null;
+                int i = sj6Var2.s + 1;
+                sj6Var2.s = i;
+                Locale locale3 = ki6.D0().y;
+                if (sj6Var2.d) {
+                    if (locale3.getLanguage().contains("en")) {
+                        locale = locale3;
+                        Utilities.e.b(new qd7(sj6Var2, locale3, str2, locale, i, (byte) 5));
+                        return;
+                    }
+                    locale2 = Locale.US;
+                }
+                locale = locale2;
+                Utilities.e.b(new qd7(sj6Var2, locale3, str2, locale, i, (byte) 5));
+                return;
         }
     }
 }

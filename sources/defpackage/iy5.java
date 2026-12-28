@@ -1,42 +1,61 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.Build;
-public final class iy5 implements y15 {
-    public final jy5 a;
+import java.util.Iterator;
+public final class iy5 implements Iterable {
+    public static final iy5 d = new iy5(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public iy5(jy5 jy5Var) {
-        this.a = jy5Var;
+    public iy5(int i, int i2, int i3) {
+        if (i3 != 0) {
+            if (i3 != Integer.MIN_VALUE) {
+                this.a = i;
+                this.b = nvh.a(i, i2, i3);
+                this.c = i3;
+                return;
+            }
+            ji6.l("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
+        }
+        ji6.l("Step must be non-zero.");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof iy5) {
+            if (!isEmpty() || !((iy5) obj).isEmpty()) {
+                iy5 iy5Var = (iy5) obj;
+                if (this.a == iy5Var.a && this.b == iy5Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        if (this.a > this.b) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void g(Throwable th) {
-        this.a.d.a(qe4.a(2000, th));
+    public final Iterator iterator() {
+        return new hy5(this.a, this.b, this.c);
     }
 
-    @Override
-    public final void onSuccess(Object obj) {
-        cx4 cx4Var;
-        Bitmap bitmap = (Bitmap) obj;
-        this.a.i = (byte) 50;
-        bx4 bx4Var = new bx4();
-        bx4Var.A = bitmap.getHeight();
-        bx4Var.z = bitmap.getWidth();
-        bx4Var.s = vt7.n("image/raw");
-        bx4Var.K = lq2.i;
-        cx4 cx4Var2 = new cx4(bx4Var);
-        if (this.a.e && Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
-            bx4 a = cx4Var2.a();
-            a.s = vt7.n("image/jpeg_r");
-            cx4Var = new cx4(a);
-        } else {
-            cx4Var = cx4Var2;
-        }
-        try {
-            this.a.d.g(2, cx4Var2);
-            this.a.f.submit(new jn4(this, bitmap, cx4Var, (byte) 25));
-        } catch (RuntimeException e) {
-            this.a.d.a(qe4.a(1000, e));
-        }
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

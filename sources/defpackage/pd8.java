@@ -1,47 +1,42 @@
 package defpackage;
+public final class pd8 implements d8f {
+    public final byte a;
+    public final bf8 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class pd8 extends FrameLayout {
-    Path a;
-    public final qd8 b;
-
-    public pd8(qd8 qd8Var, Context context) {
-        super(context);
-        this.b = qd8Var;
-        this.a = new Path();
+    public pd8(bf8 bf8Var, byte b) {
+        this.a = b;
+        this.b = bf8Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        qd8 qd8Var = this.b;
-        if (qd8Var.h != null) {
-            if (qd8Var.f) {
-                if (view == qd8Var.d) {
-                    f = qd8Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
+    public final void a(Object obj) {
+        byte b = this.a;
+        bf8 bf8Var = this.b;
+        switch (b) {
+            case 0:
+                bf8Var.getClass();
+                bf8Var.o3 = ((Long) obj).longValue();
+                vd8 vd8Var = bf8Var.F1;
+                if (vd8Var != null) {
+                    vd8Var.Q(true);
+                    bf8Var.F1.Q2();
                 }
-            } else if (view == qd8Var.c) {
-                f = 1.0f - qd8Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
+                bf8Var.b0(true);
+                return;
+            default:
+                ahd ahdVar = (ahd) obj;
+                if (ahdVar == null) {
+                    qkb qkbVar = bf8Var.n0;
+                    if (qkbVar != null) {
+                        qkbVar.n1 = false;
+                        qkbVar.U();
+                        return;
+                    }
+                    return;
+                }
+                bf8Var.m3 = ahdVar;
+                gj7.w1(bf8Var.g2).I0().b(bf8Var.f1, ahdVar, new aa5(bf8Var, ahdVar, (byte) 23));
+                return;
         }
-        return super.drawChild(canvas, view, j);
     }
 }

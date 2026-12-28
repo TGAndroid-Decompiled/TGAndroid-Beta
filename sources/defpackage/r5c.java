@@ -2,22 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class r5c extends n5c {
-    public String url;
-
+public class r5c extends p5c {
     @Override
     public final String getName() {
-        return "joinChatBotResultWebView";
+        return "inputPeerChannel";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-689719277);
-        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(666680316);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

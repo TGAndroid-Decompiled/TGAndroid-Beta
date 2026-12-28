@@ -1,18 +1,19 @@
 package defpackage;
-public enum gdg implements vzg {
-    MODE_UNKNOWN(0),
-    MODE_ACCURATE(1),
-    MODE_FAST(2),
-    MODE_SELFIE(3);
-    
-    public final byte a;
+public final class gdg extends vfg {
+    public static final gdg a = new Object();
 
-    gdg(int i) {
-        this.a = i;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
+    public final int hashCode() {
+        return 2040732332;
+    }
+
     public final String toString() {
-        return "<" + gdg.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+        return "Optional.absent()";
     }
 }

@@ -1,39 +1,24 @@
 package defpackage;
-public final class f0c {
-    public char a;
-    public String b;
-    public int c;
-    public int d;
 
-    public static void c(char c) {
-        throw new RuntimeException("Unexpected char '" + c + "'.");
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class f0c extends TLObject {
+    public String link;
+
+    @Override
+    public final String getName() {
+        return "exportedStoryLink";
     }
 
-    public final float a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f0c.a():float");
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.link = inputSerializedData.readString(z);
     }
 
-    public final char b() {
-        int i = this.c;
-        int i2 = this.d;
-        if (i < i2) {
-            i++;
-            this.c = i;
-        }
-        if (i == i2) {
-            return (char) 0;
-        }
-        return this.b.charAt(i);
-    }
-
-    public final void d() {
-        while (true) {
-            int i = this.c;
-            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
-                this.a = b();
-            } else {
-                return;
-            }
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1070138683);
+        outputSerializedData.writeString(this.link);
     }
 }

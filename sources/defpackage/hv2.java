@@ -1,64 +1,73 @@
 package defpackage;
+public class hv2 implements f7a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final long f;
+    public final boolean g;
+    public final boolean h;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
-public final class hv2 implements ke9 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-
-    public hv2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public hv2(long j, long j2, int i, int i2, boolean z, boolean z2) {
+        this.a = j;
+        this.b = j2;
+        this.c = i2 == -1 ? 1 : i2;
+        this.e = i;
+        this.g = z;
+        this.h = z2;
+        if (j == -1) {
+            this.d = -1L;
+            this.f = -9223372036854775807L;
+            return;
+        }
+        long j3 = j - j2;
+        this.d = j3;
+        this.f = ((Math.max(0L, j3) << 3) * 1000000) / i;
     }
 
     @Override
-    public final Object get() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                qu2 qu2Var = (qu2) obj;
-                return qu2Var.f.x(new jq2(qu2Var, (iv2) obj2));
-            case 1:
-                return new wr5((Context) obj2, (String) obj);
-            default:
-                yq4 yq4Var = (yq4) obj2;
-                Context context = (Context) obj;
-                String d = yq4Var.d();
-                rf9 rf9Var = (rf9) yq4Var.d.a(rf9.class);
-                ?? obj3 = new Object();
-                int i = Build.VERSION.SDK_INT;
-                if (i >= 24) {
-                    if (i >= 24) {
-                        context = dk0.d(context);
-                    } else {
-                        context = null;
-                    }
-                }
-                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
-                boolean z = true;
-                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
-                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
-                } else {
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
-                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
-                    }
-                }
-                obj3.a = z;
-                return obj3;
+    public final boolean d() {
+        if (this.d == -1 && !this.g) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final boolean e() {
+        return this.h;
+    }
+
+    @Override
+    public e7a f(long j) {
+        long j2 = this.d;
+        int i = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
+        long j3 = this.b;
+        if (i == 0 && !this.g) {
+            h7a h7aVar = new h7a(0L, j3);
+            return new e7a(h7aVar, h7aVar);
+        }
+        int i2 = this.e;
+        long j4 = this.c;
+        long j5 = (((i2 * j) / 8000000) / j4) * j4;
+        if (i != 0) {
+            j5 = Math.min(j5, j2 - j4);
+        }
+        long max = Math.max(j5, 0L) + j3;
+        long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i2;
+        h7a h7aVar2 = new h7a(max2, max);
+        if (i != 0 && max2 < j) {
+            long j6 = max + j4;
+            if (j6 < this.a) {
+                return new e7a(h7aVar2, new h7a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
+            }
+        }
+        return new e7a(h7aVar2, h7aVar2);
+    }
+
+    @Override
+    public long h() {
+        return this.f;
     }
 }

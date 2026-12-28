@@ -1,37 +1,61 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class gq {
-    public final int a;
-    public final zp b;
-    public final wp c;
-    public final String d;
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+public final class gq implements OnBackInvokedCallback {
+    public final byte a;
+    public final Object b;
 
-    public gq(zp zpVar, wp wpVar, String str) {
-        this.b = zpVar;
-        this.c = wpVar;
-        this.d = str;
-        this.a = Arrays.hashCode(new Object[]{zpVar, wpVar, str});
+    public gq(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+    public final void onBackInvoked() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((nq) obj).t();
+                return;
+            case 1:
+                ((uw4) obj).invoke();
+                return;
+            case 2:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                Activity activity = photoViewer.H;
+                if (activity instanceof LaunchActivity) {
+                    ((LaunchActivity) activity).onBackPressed();
+                    return;
+                } else if (photoViewer.W0()) {
+                    photoViewer.A(true, false);
+                    return;
+                } else {
+                    return;
+                }
+            case 3:
+                ((xjb) obj).L();
+                return;
+            case 4:
+                qkb qkbVar = (qkb) obj;
+                LaunchActivity launchActivity = LaunchActivity.N1;
+                if (launchActivity != null) {
+                    launchActivity.onBackPressed();
+                    return;
+                } else {
+                    qkbVar.p();
+                    return;
+                }
+            case 5:
+                ((Runnable) obj).run();
+                return;
+            default:
+                ((xgf) obj).run();
+                return;
         }
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof gq)) {
-            return false;
-        }
-        gq gqVar = (gq) obj;
-        if (!a3h.a(this.b, gqVar.b) || !a3h.a(this.c, gqVar.c) || !a3h.a(this.d, gqVar.d)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.a;
     }
 }

@@ -1,42 +1,54 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.ResultReceiver;
-public final class e73 {
-    public static n53 a(String str, String str2) {
-        if (i46.a(str, "CREATE_CANCELED")) {
-            return new l53(str2);
-        }
-        if (i46.a(str, "CREATE_INTERRUPTED")) {
-            return new p53(str2);
-        }
-        return new m53(str2, (byte) 2);
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.EditText;
+public final class e73 implements Runnable {
+    public final byte a;
+    public final h73 b;
+
+    public e73(h73 h73Var, byte b) {
+        this.a = b;
+        this.b = h73Var;
     }
 
-    public static r45 b(String str, String str2) {
-        if (str != null) {
-            int hashCode = str.hashCode();
-            if (hashCode != -1567968963) {
-                if (hashCode != -154594663) {
-                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        return new h28(str2);
+    @Override
+    public final void run() {
+        View view;
+        byte b = this.a;
+        h73 h73Var = this.b;
+        switch (b) {
+            case 0:
+                if (h73Var.b == null && (view = h73Var.d) != null) {
+                    View findFocus = view.findFocus();
+                    if (findFocus instanceof EditText) {
+                        h73Var.b = (EditText) findFocus;
                     }
-                } else if (str.equals("GET_INTERRUPTED")) {
-                    return new s45(str2);
                 }
-            } else if (str.equals("GET_CANCELED_TAG")) {
-                return new o45(str2);
-            }
+                EditText editText = h73Var.b;
+                if (editText != null) {
+                    if (editText.length() != 0 || h73Var.e) {
+                        try {
+                            h73Var.performHapticFeedback(3, 2);
+                            h73Var.playSoundEffect(0);
+                        } catch (Exception unused) {
+                        }
+                        h73Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
+                        h73Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
+                        if (h73Var.f) {
+                            h73Var.postDelayed(h73Var.h, 50L);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                h73Var.n = false;
+                h73Var.f = true;
+                h73Var.h.run();
+                return;
         }
-        return new q45(str2, (byte) 2);
-    }
-
-    public static void c(ResultReceiver resultReceiver, String str, String str2) {
-        resultReceiver.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("FAILURE_RESPONSE", true);
-        bundle.putString("EXCEPTION_TYPE", str);
-        bundle.putString("EXCEPTION_MESSAGE", str2);
-        resultReceiver.send(Integer.MAX_VALUE, bundle);
     }
 }

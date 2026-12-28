@@ -1,57 +1,63 @@
 package defpackage;
+public final class on0 implements mn0 {
+    public final byte a;
+    public final wie b;
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class on0 implements View.OnClickListener {
-    public final byte a = 0;
-    public final pn0 b;
-
-    public on0(pn0 pn0Var) {
-        this.b = pn0Var;
+    public on0(wie wieVar, byte b) {
+        this.a = b;
+        this.b = wieVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final int e(wie wieVar, boolean z) {
+        float f;
+        float f2;
+        int i;
+        float f3;
+        int i2;
         byte b = this.a;
-        pn0 pn0Var = this.b;
+        wie wieVar2 = this.b;
         switch (b) {
             case 0:
-                int i = pn0Var.w + 1;
-                pn0Var.w = i;
-                if (i >= 10) {
-                    pn0Var.setVisibility(8);
-                    pxa.f1 = null;
-                    pxa.z();
-                    return;
+                if (!ksg.d(b6f.w0, wieVar2)) {
+                    return ro2.p(aje.u0(aje.De, wieVar), 255);
                 }
-                return;
-            default:
-                a.t();
-                boolean z = a41.a;
-                if (a.a.b(pn0Var.getContext())) {
-                    TLRPC.TL_help_appUpdate tL_help_appUpdate = pn0Var.n;
-                    if (tL_help_appUpdate.document instanceof TLRPC.TL_document) {
-                        if (!a.a.u((Activity) pn0Var.getContext(), pn0Var.n.document)) {
-                            hk4.I(pn0Var.s).a0(pn0Var.n.document, "update", 3, 1);
-                            pn0Var.a(true);
-                            return;
-                        }
-                        return;
-                    } else if (tL_help_appUpdate.url != null) {
-                        g31.u(pn0Var.getContext(), pn0Var.n.url);
-                        return;
+                if (crh.e(262144)) {
+                    f = 0.85f;
+                } else {
+                    f = 0.76f;
+                }
+                return aje.q1(f, aje.u0(aje.De, wieVar));
+            case 1:
+                if (!ksg.d(b6f.w0, wieVar2)) {
+                    if (z) {
+                        i = aje.m8;
                     } else {
-                        return;
+                        i = aje.Ne;
                     }
+                    return ro2.p(aje.u0(i, wieVar), 255);
                 }
-                return;
+                if (crh.e(262144)) {
+                    f2 = 0.85f;
+                } else {
+                    f2 = 0.76f;
+                }
+                return aje.q1(f2, aje.u0(aje.Ne, wieVar));
+            default:
+                if (!ksg.d(b6f.w0, wieVar2)) {
+                    if (z) {
+                        i2 = aje.m8;
+                    } else {
+                        i2 = aje.Ne;
+                    }
+                    return aje.E(ro2.p(aje.u0(i2, wieVar), 255), wieVar);
+                }
+                if (crh.e(262144)) {
+                    f3 = 0.85f;
+                } else {
+                    f3 = 0.76f;
+                }
+                return aje.E(aje.q1(f3, aje.u0(aje.Ne, wieVar)), wieVar);
         }
-    }
-
-    public on0(pn0 pn0Var, LaunchActivity launchActivity) {
-        this.b = pn0Var;
     }
 }

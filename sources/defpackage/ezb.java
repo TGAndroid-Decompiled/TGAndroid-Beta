@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class ezb {
+
+import org.telegram.tgnet.TLObject;
+public abstract class ezb extends TLObject {
+    public static final int a = 0;
 }

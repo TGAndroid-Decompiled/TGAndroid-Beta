@@ -1,95 +1,190 @@
 package defpackage;
-
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-public final class nyg implements Runnable {
-    public final byte a;
-    public final ejh b;
-
-    public nyg(ejh ejhVar, byte b) {
-        this.a = b;
-        this.b = ejhVar;
-    }
-
-    private final void a() {
-        while (true) {
-            ejh ejhVar = this.b;
-            synchronized (ejhVar) {
-                if (ejhVar.a == 2) {
-                    ArrayDeque arrayDeque = ejhVar.d;
-                    if (arrayDeque.isEmpty()) {
-                        ejhVar.d();
-                        return;
-                    }
-                    wmh wmhVar = (wmh) arrayDeque.poll();
-                    SparseArray sparseArray = ejhVar.e;
-                    int i = wmhVar.a;
-                    sparseArray.put(i, wmhVar);
-                    ((ScheduledExecutorService) ejhVar.f.c).schedule(new sxf(ejhVar, wmhVar, (byte) 20), 30L, TimeUnit.SECONDS);
-                    if (Log.isLoggable("MessengerIpcClient", 3)) {
-                        Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(wmhVar)));
-                    }
-                    bsh bshVar = ejhVar.f;
-                    Messenger messenger = ejhVar.b;
-                    byte b = wmhVar.c;
-                    Message obtain = Message.obtain();
-                    obtain.what = b;
-                    obtain.arg1 = i;
-                    obtain.replyTo = messenger;
-                    Bundle bundle = new Bundle();
-                    bundle.putBoolean("oneWay", wmhVar.a());
-                    bundle.putString("pkg", ((Context) bshVar.b).getPackageName());
-                    bundle.putBundle("data", wmhVar.d);
-                    obtain.setData(bundle);
-                    try {
-                        l8b l8bVar = ejhVar.c;
-                        Messenger messenger2 = (Messenger) l8bVar.b;
-                        if (messenger2 != null) {
-                            messenger2.send(obtain);
-                        } else {
-                            fzf fzfVar = (fzf) l8bVar.c;
-                            if (fzfVar != null) {
-                                fzfVar.a.send(obtain);
-                            } else {
-                                throw new IllegalStateException("Both messengers are null");
-                                break;
-                            }
-                        }
-                    } catch (RemoteException e) {
-                        ejhVar.b(e.getMessage());
-                    }
-                } else {
-                    return;
-                }
-            }
-        }
-    }
+public final class nyg implements mz7 {
+    public static final nyg a = new Object();
+    public static final kf4 b = new kf4("systemInfo", h50.o(emb.p(p9g.class, new o8g(1))));
+    public static final kf4 c = new kf4("eventName", h50.o(emb.p(p9g.class, new o8g(2))));
+    public static final kf4 d = new kf4("isThickClient", h50.o(emb.p(p9g.class, new o8g(37))));
+    public static final kf4 e = new kf4("clientType", h50.o(emb.p(p9g.class, new o8g(61))));
+    public static final kf4 f = new kf4("modelDownloadLogEvent", h50.o(emb.p(p9g.class, new o8g(3))));
+    public static final kf4 g = new kf4("customModelLoadLogEvent", h50.o(emb.p(p9g.class, new o8g(20))));
+    public static final kf4 h = new kf4("customModelInferenceLogEvent", h50.o(emb.p(p9g.class, new o8g(4))));
+    public static final kf4 i = new kf4("customModelCreateLogEvent", h50.o(emb.p(p9g.class, new o8g(29))));
+    public static final kf4 j = new kf4("onDeviceFaceDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(5))));
+    public static final kf4 k = new kf4("onDeviceFaceLoadLogEvent", h50.o(emb.p(p9g.class, new o8g(59))));
+    public static final kf4 l = new kf4("onDeviceTextDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(6))));
+    public static final kf4 m = new kf4("onDeviceTextDetectionLoadLogEvent", h50.o(emb.p(p9g.class, new o8g(79))));
+    public static final kf4 n = new kf4("onDeviceBarcodeDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(7))));
+    public static final kf4 o = new kf4("onDeviceBarcodeLoadLogEvent", h50.o(emb.p(p9g.class, new o8g(58))));
+    public static final kf4 p = new kf4("onDeviceImageLabelCreateLogEvent", h50.o(emb.p(p9g.class, new o8g(48))));
+    public static final kf4 q = new kf4("onDeviceImageLabelLoadLogEvent", h50.o(emb.p(p9g.class, new o8g(49))));
+    public static final kf4 r = new kf4("onDeviceImageLabelDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(18))));
+    public static final kf4 s = new kf4("onDeviceObjectCreateLogEvent", h50.o(emb.p(p9g.class, new o8g(26))));
+    public static final kf4 t = new kf4("onDeviceObjectLoadLogEvent", h50.o(emb.p(p9g.class, new o8g(27))));
+    public static final kf4 u = new kf4("onDeviceObjectInferenceLogEvent", h50.o(emb.p(p9g.class, new o8g(28))));
+    public static final kf4 v = new kf4("onDevicePoseDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(44))));
+    public static final kf4 w = new kf4("onDeviceSegmentationLogEvent", h50.o(emb.p(p9g.class, new o8g(45))));
+    public static final kf4 x = new kf4("onDeviceSmartReplyLogEvent", h50.o(emb.p(p9g.class, new o8g(19))));
+    public static final kf4 y = new kf4("onDeviceLanguageIdentificationLogEvent", h50.o(emb.p(p9g.class, new o8g(21))));
+    public static final kf4 z = new kf4("onDeviceTranslationLogEvent", h50.o(emb.p(p9g.class, new o8g(22))));
+    public static final kf4 A = new kf4("cloudFaceDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(8))));
+    public static final kf4 B = new kf4("cloudCropHintDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(9))));
+    public static final kf4 C = new kf4("cloudDocumentTextDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(10))));
+    public static final kf4 D = new kf4("cloudImagePropertiesDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(11))));
+    public static final kf4 E = new kf4("cloudImageLabelDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(12))));
+    public static final kf4 F = new kf4("cloudLandmarkDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(13))));
+    public static final kf4 G = new kf4("cloudLogoDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(14))));
+    public static final kf4 H = new kf4("cloudSafeSearchDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(15))));
+    public static final kf4 I = new kf4("cloudTextDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(16))));
+    public static final kf4 J = new kf4("cloudWebSearchDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(17))));
+    public static final kf4 K = new kf4("automlImageLabelingCreateLogEvent", h50.o(emb.p(p9g.class, new o8g(23))));
+    public static final kf4 L = new kf4("automlImageLabelingLoadLogEvent", h50.o(emb.p(p9g.class, new o8g(24))));
+    public static final kf4 M = new kf4("automlImageLabelingInferenceLogEvent", h50.o(emb.p(p9g.class, new o8g(25))));
+    public static final kf4 N = new kf4("isModelDownloadedLogEvent", h50.o(emb.p(p9g.class, new o8g(39))));
+    public static final kf4 O = new kf4("deleteModelLogEvent", h50.o(emb.p(p9g.class, new o8g(40))));
+    public static final kf4 P = new kf4("aggregatedAutomlImageLabelingInferenceLogEvent", h50.o(emb.p(p9g.class, new o8g(30))));
+    public static final kf4 Q = new kf4("aggregatedCustomModelInferenceLogEvent", h50.o(emb.p(p9g.class, new o8g(31))));
+    public static final kf4 R = new kf4("aggregatedOnDeviceFaceDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(32))));
+    public static final kf4 S = new kf4("aggregatedOnDeviceBarcodeDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(33))));
+    public static final kf4 T = new kf4("aggregatedOnDeviceImageLabelDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(34))));
+    public static final kf4 U = new kf4("aggregatedOnDeviceObjectInferenceLogEvent", h50.o(emb.p(p9g.class, new o8g(35))));
+    public static final kf4 V = new kf4("aggregatedOnDeviceTextDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(36))));
+    public static final kf4 W = new kf4("aggregatedOnDevicePoseDetectionLogEvent", h50.o(emb.p(p9g.class, new o8g(46))));
+    public static final kf4 X = new kf4("aggregatedOnDeviceSegmentationLogEvent", h50.o(emb.p(p9g.class, new o8g(47))));
+    public static final kf4 Y = new kf4("pipelineAccelerationInferenceEvents", h50.o(emb.p(p9g.class, new o8g(69))));
+    public static final kf4 Z = new kf4("remoteConfigLogEvent", h50.o(emb.p(p9g.class, new o8g(42))));
+    public static final kf4 a0 = new kf4("inputImageConstructionLogEvent", h50.o(emb.p(p9g.class, new o8g(50))));
+    public static final kf4 b0 = new kf4("leakedHandleEvent", h50.o(emb.p(p9g.class, new o8g(51))));
+    public static final kf4 c0 = new kf4("cameraSourceLogEvent", h50.o(emb.p(p9g.class, new o8g(52))));
+    public static final kf4 d0 = new kf4("imageLabelOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(53))));
+    public static final kf4 e0 = new kf4("languageIdentificationOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(54))));
+    public static final kf4 f0 = new kf4("faceDetectionOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(60))));
+    public static final kf4 g0 = new kf4("documentDetectionOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(85))));
+    public static final kf4 h0 = new kf4("documentCroppingOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(86))));
+    public static final kf4 i0 = new kf4("documentEnhancementOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(87))));
+    public static final kf4 j0 = new kf4("nlClassifierOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(55))));
+    public static final kf4 k0 = new kf4("nlClassifierClientLibraryLogEvent", h50.o(emb.p(p9g.class, new o8g(56))));
+    public static final kf4 l0 = new kf4("accelerationAllowlistLogEvent", h50.o(emb.p(p9g.class, new o8g(57))));
+    public static final kf4 m0 = new kf4("toxicityDetectionCreateEvent", h50.o(emb.p(p9g.class, new o8g(62))));
+    public static final kf4 n0 = new kf4("toxicityDetectionLoadEvent", h50.o(emb.p(p9g.class, new o8g(63))));
+    public static final kf4 o0 = new kf4("toxicityDetectionInferenceEvent", h50.o(emb.p(p9g.class, new o8g(64))));
+    public static final kf4 p0 = new kf4("barcodeDetectionOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(65))));
+    public static final kf4 q0 = new kf4("customImageLabelOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(66))));
+    public static final kf4 r0 = new kf4("codeScannerScanApiEvent", h50.o(emb.p(p9g.class, new o8g(67))));
+    public static final kf4 s0 = new kf4("codeScannerOptionalModuleEvent", h50.o(emb.p(p9g.class, new o8g(68))));
+    public static final kf4 t0 = new kf4("onDeviceExplicitContentCreateLogEvent", h50.o(emb.p(p9g.class, new o8g(70))));
+    public static final kf4 u0 = new kf4("onDeviceExplicitContentLoadLogEvent", h50.o(emb.p(p9g.class, new o8g(71))));
+    public static final kf4 v0 = new kf4("onDeviceExplicitContentInferenceLogEvent", h50.o(emb.p(p9g.class, new o8g(72))));
+    public static final kf4 w0 = new kf4("aggregatedOnDeviceExplicitContentLogEvent", h50.o(emb.p(p9g.class, new o8g(73))));
+    public static final kf4 x0 = new kf4("onDeviceFaceMeshCreateLogEvent", h50.o(emb.p(p9g.class, new o8g(74))));
+    public static final kf4 y0 = new kf4("onDeviceFaceMeshLoadLogEvent", h50.o(emb.p(p9g.class, new o8g(75))));
+    public static final kf4 z0 = new kf4("onDeviceFaceMeshLogEvent", h50.o(emb.p(p9g.class, new o8g(76))));
+    public static final kf4 A0 = new kf4("aggregatedOnDeviceFaceMeshLogEvent", h50.o(emb.p(p9g.class, new o8g(77))));
+    public static final kf4 B0 = new kf4("smartReplyOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(78))));
+    public static final kf4 C0 = new kf4("textDetectionOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(80))));
+    public static final kf4 D0 = new kf4("onDeviceImageQualityAnalysisCreateLogEvent", h50.o(emb.p(p9g.class, new o8g(81))));
+    public static final kf4 E0 = new kf4("onDeviceImageQualityAnalysisLoadLogEvent", h50.o(emb.p(p9g.class, new o8g(82))));
+    public static final kf4 F0 = new kf4("onDeviceImageQualityAnalysisLogEvent", h50.o(emb.p(p9g.class, new o8g(83))));
+    public static final kf4 G0 = new kf4("aggregatedOnDeviceImageQualityAnalysisLogEvent", h50.o(emb.p(p9g.class, new o8g(84))));
+    public static final kf4 H0 = new kf4("imageQualityAnalysisOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(88))));
+    public static final kf4 I0 = new kf4("imageCaptioningOptionalModuleLogEvent", h50.o(emb.p(p9g.class, new o8g(89))));
+    public static final kf4 J0 = new kf4("onDeviceImageCaptioningCreateLogEvent", h50.o(emb.p(p9g.class, new o8g(90))));
+    public static final kf4 K0 = new kf4("onDeviceImageCaptioningLoadLogEvent", h50.o(emb.p(p9g.class, new o8g(91))));
+    public static final kf4 L0 = new kf4("onDeviceImageCaptioningInferenceLogEvent", h50.o(emb.p(p9g.class, new o8g(92))));
+    public static final kf4 M0 = new kf4("aggregatedOnDeviceImageCaptioningInferenceLogEvent", h50.o(emb.p(p9g.class, new o8g(93))));
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ejh ejhVar = this.b;
-                synchronized (ejhVar) {
-                    if (ejhVar.a == 1) {
-                        ejhVar.b("Timed out while binding");
-                    }
-                }
-                return;
-            case 1:
-                a();
-                return;
-            default:
-                this.b.b("Service disconnected");
-                return;
-        }
+    public final void a(Object obj, Object obj2) {
+        goh gohVar = (goh) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, gohVar.a);
+        nz7Var.a(c, gohVar.b);
+        nz7Var.a(d, null);
+        nz7Var.a(e, null);
+        nz7Var.a(f, null);
+        nz7Var.a(g, null);
+        nz7Var.a(h, null);
+        nz7Var.a(i, null);
+        nz7Var.a(j, null);
+        nz7Var.a(k, null);
+        nz7Var.a(l, null);
+        nz7Var.a(m, null);
+        nz7Var.a(n, null);
+        nz7Var.a(o, null);
+        nz7Var.a(p, null);
+        nz7Var.a(q, null);
+        nz7Var.a(r, null);
+        nz7Var.a(s, null);
+        nz7Var.a(t, null);
+        nz7Var.a(u, null);
+        nz7Var.a(v, null);
+        nz7Var.a(w, null);
+        nz7Var.a(x, null);
+        nz7Var.a(y, null);
+        nz7Var.a(z, null);
+        nz7Var.a(A, null);
+        nz7Var.a(B, null);
+        nz7Var.a(C, null);
+        nz7Var.a(D, null);
+        nz7Var.a(E, null);
+        nz7Var.a(F, null);
+        nz7Var.a(G, null);
+        nz7Var.a(H, null);
+        nz7Var.a(I, null);
+        nz7Var.a(J, null);
+        nz7Var.a(K, null);
+        nz7Var.a(L, null);
+        nz7Var.a(M, null);
+        nz7Var.a(N, null);
+        nz7Var.a(O, null);
+        nz7Var.a(P, null);
+        nz7Var.a(Q, null);
+        nz7Var.a(R, null);
+        nz7Var.a(S, null);
+        nz7Var.a(T, null);
+        nz7Var.a(U, null);
+        nz7Var.a(V, null);
+        nz7Var.a(W, null);
+        nz7Var.a(X, null);
+        nz7Var.a(Y, null);
+        nz7Var.a(Z, null);
+        nz7Var.a(a0, gohVar.c);
+        nz7Var.a(b0, null);
+        nz7Var.a(c0, null);
+        nz7Var.a(d0, null);
+        nz7Var.a(e0, null);
+        nz7Var.a(f0, null);
+        nz7Var.a(g0, null);
+        nz7Var.a(h0, null);
+        nz7Var.a(i0, null);
+        nz7Var.a(j0, null);
+        nz7Var.a(k0, null);
+        nz7Var.a(l0, null);
+        nz7Var.a(m0, null);
+        nz7Var.a(n0, null);
+        nz7Var.a(o0, null);
+        nz7Var.a(p0, null);
+        nz7Var.a(q0, null);
+        nz7Var.a(r0, null);
+        nz7Var.a(s0, null);
+        nz7Var.a(t0, null);
+        nz7Var.a(u0, null);
+        nz7Var.a(v0, null);
+        nz7Var.a(w0, null);
+        nz7Var.a(x0, null);
+        nz7Var.a(y0, null);
+        nz7Var.a(z0, null);
+        nz7Var.a(A0, null);
+        nz7Var.a(B0, null);
+        nz7Var.a(C0, null);
+        nz7Var.a(D0, null);
+        nz7Var.a(E0, null);
+        nz7Var.a(F0, null);
+        nz7Var.a(G0, null);
+        nz7Var.a(H0, null);
+        nz7Var.a(I0, null);
+        nz7Var.a(J0, null);
+        nz7Var.a(K0, null);
+        nz7Var.a(L0, null);
+        nz7Var.a(M0, null);
     }
 }

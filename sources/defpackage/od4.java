@@ -1,45 +1,77 @@
 package defpackage;
 
-import android.media.MediaFormat;
-public final class od4 implements zje, hx8 {
-    public zje a;
-    public od4 b;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+public final class od4 extends HorizontalScrollView {
+    public final byte a;
+
+    public od4(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
 
     @Override
-    public final void a(long j, long j2, cx4 cx4Var, MediaFormat mediaFormat) {
-        zje zjeVar = this.a;
-        if (zjeVar != null) {
-            zjeVar.a(j, j2, cx4Var, mediaFormat);
-        }
-    }
-
-    public final void b() {
-        od4 od4Var = this.b;
-        if (od4Var != null) {
-            od4Var.b();
-        }
-    }
-
-    public final void c() {
-        od4 od4Var = this.b;
-        if (od4Var != null) {
-            od4Var.c();
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
         }
     }
 
     @Override
-    public final void d(int i, Object obj) {
-        if (i != 7) {
-            if (i != 8) {
-                if (i != 10000 || obj == null) {
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                int mode = View.MeasureSpec.getMode(i);
+                int size = View.MeasureSpec.getSize(i);
+                if (mode == 1073741824) {
+                    super.onMeasure(i, i2);
                     return;
                 }
-                zwd.f();
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
+                int measuredWidth = getMeasuredWidth();
+                if (mode == Integer.MIN_VALUE) {
+                    measuredWidth = Math.min(measuredWidth, size);
+                }
+                setMeasuredDimension(measuredWidth, getMeasuredHeight());
                 return;
-            }
-            this.b = (od4) obj;
-            return;
+            case 2:
+                int mode2 = View.MeasureSpec.getMode(i);
+                int size2 = View.MeasureSpec.getSize(i);
+                if (mode2 == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
+                int measuredWidth2 = getMeasuredWidth();
+                if (mode2 == Integer.MIN_VALUE) {
+                    measuredWidth2 = Math.min(measuredWidth2, size2);
+                }
+                setMeasuredDimension(measuredWidth2, getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        this.a = (zje) obj;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

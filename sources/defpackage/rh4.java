@@ -1,291 +1,444 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.SystemClock;
+import android.opengl.Matrix;
+import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
-public final class rh4 extends View {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public long d;
-    public final krd e;
-    public final Paint f;
-    public final Paint h;
-    public final RectF n;
-    private final Path r;
-    public long s;
-    public float w;
-    public static final d93 x = new d93(0.4d, 0.0d, 0.2d, 1.0d);
-    public static final float[] y = {69.1f, 53.9f, 89.5f, 41.6f};
-    public static final float[] H = {35.0f, 74.4f, 123.7f, 21.1f};
-
-    public rh4(krd krdVar, Context context, boolean z) {
-        super(context);
-        this.d = -1L;
-        this.f = new Paint(1);
-        this.h = new Paint(1);
-        this.n = new RectF();
-        this.r = new Path();
-        this.s = SystemClock.uptimeMillis();
-        this.w = 1.0f;
-        this.a = z;
-        this.e = krdVar;
-        setLayoutParams(new ViewGroup.LayoutParams(an.M(143.0f), an.M(86.0f)));
-        setImportantForAccessibility(2);
-    }
-
-    public static float c(float f, float f2, float f3) {
-        return kl4.z(f2, f, f3, f);
-    }
-
-    public static float d(float f) {
-        return an.O(f * 0.9f);
-    }
-
-    public static float e(float f, float f2, float f3) {
-        return sw2.j(f, f2, f3, 1.0f, 0.0f);
-    }
-
-    public final void a(Canvas canvas, int i, float f, float f2, float f3, float f4, float f5, float f6) {
-        if (f > 0.0f && f4 > 0.0f && f5 > 0.0f) {
-            int q1 = ord.q1(f, i);
-            Paint paint = this.f;
-            paint.setColor(q1);
-            float d = d(f2);
-            float d2 = d(f3);
-            float d3 = d(f2 + f4);
-            float d4 = d(f3 + f5);
-            RectF rectF = this.n;
-            rectF.set(d, d2, d3, d4);
-            canvas.drawRoundRect(rectF, d(f6), d(f6), paint);
-        }
-    }
-
-    public final void b(Canvas canvas, boolean z, long j, long j2) {
-        boolean z2;
-        boolean z3;
-        float f;
-        float e;
-        float f2;
-        float f3;
-        boolean z4;
-        float f4;
-        float f5;
-        int i;
-        float f6;
-        float f7;
-        float[] fArr;
-        float f8;
-        int i2;
-        float f9;
-        rh4 rh4Var = this;
-        Canvas canvas2 = canvas;
-        float f10 = (float) ((j2 - j) % 3200);
-        if (f10 < 1500.0f) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2 == z) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (z2) {
-            f = f10;
-        } else {
-            f = f10 - 1500.0f;
-        }
-        float f11 = f + 567.0f;
-        float f12 = f10 - 1500.0f;
-        int u0 = ord.u0(ord.xi, rh4Var.e);
-        RectF rectF = rh4Var.n;
-        rectF.set(0.0f, 0.0f, rh4Var.getWidth(), rh4Var.getHeight());
-        float f13 = rh4Var.w;
-        if (z2) {
-            e = e(f11, 1033.0f, 633.0f);
-        } else {
-            e = e(f12, 440.0f, 250.0f);
-        }
-        float interpolation = x.getInterpolation(e);
-        if (z3) {
-            f2 = interpolation;
-        } else {
-            f2 = 1.0f - interpolation;
-        }
-        canvas2.save();
-        rh4Var.r.rewind();
-        rh4Var.r.addRoundRect(rectF, d(18.0f), d(18.0f), Path.Direction.CW);
-        canvas2.clipPath(rh4Var.r);
-        if (f13 > 0.0f) {
-            float f14 = f2 * 60.0f;
-            float f15 = (1.0f - f2) * f13;
-            i = u0;
-            float f16 = f15 * 0.47f;
-            float f17 = f2;
-            f4 = 0.0f;
-            f5 = interpolation;
-            rh4Var.a(canvas2, i, f16, 9.7f, 10.3f - f14, 7.3f, 7.3f, 3.65f);
-            float f18 = f15 * 0.35f;
-            a(canvas, i, f18, 19.7f, 12.0f - f14, 34.3f, 4.3f, 2.15f);
-            float f19 = f15 * 0.2f;
-            a(canvas, i, f19, 10.0f, 20.0f - f14, 107.3f, 3.3f, 1.65f);
-            a(canvas, i, f19, 10.0f, 26.0f - f14, 83.7f, 3.3f, 1.65f);
-            f3 = 1.0f;
-            a(canvas, i, f15 * 0.275f, 127.3f, 10.0f - f14, 22.0f, 22.0f, 5.3f);
-            float f20 = f15 * 0.153f;
-            a(canvas, i, f20, 10.0f, 35.0f - f14, 139.0f, 0.5f, 0.0f);
-            a(canvas, i, f20, 10.0f, f14 + 62.7f, 139.0f, 0.5f, 0.0f);
-            a(canvas, i, f16, 9.7f, f14 + 66.0f, 7.3f, 7.3f, 3.65f);
-            a(canvas, i, f18, 19.7f, f14 + 67.7f, 40.3f, 4.3f, 2.15f);
-            a(canvas, i, f19, 10.0f, f14 + 75.7f, 129.3f, 3.7f, 1.85f);
-            a(canvas, i, f19, 10.0f, f14 + 81.7f, 99.7f, 3.3f, 1.65f);
-            float c = c(7.3f, 14.3f, f17);
-            a(canvas, i, f13 * 0.47f, 9.7f, c(38.0f, 7.7f, f17), c, c, c / 2.0f);
-            float c2 = c(4.3f, 5.3f, f17);
-            a(canvas, i, f13 * 0.35f, c(19.7f, 29.7f, f17), c(39.7f, 10.7f, f17), c(34.3f, 46.0f, f17), c2, c2 / 2.0f);
-            float c3 = c(3.7f, 4.7f, f17);
-            float f21 = f13 * 0.2f;
-            float f22 = c3 / 2.0f;
-            z4 = z2;
-            a(canvas, i, f21, c(10.0f, 30.0f, f17), c(47.7f, 21.0f, f17), c(107.7f, 117.3f, f17), c3, f22);
-            a(canvas, i, f21, c(10.0f, 30.0f, f17), c(53.7f, 28.7f, f17), c(83.7f, 111.3f, f17), c3, f22);
-            a(canvas, i, f21 * f17, c(10.0f, 30.0f, f17), c(53.7f, 36.7f, f17), c(83.7f, 79.7f, f17), c3, f22);
-            rh4Var = this;
-            canvas2 = canvas;
-            rh4Var.a(canvas2, i, f13 * 0.275f, c(127.3f, 29.7f, f17), c(37.7f, 46.7f, f17), c(22.0f, 100.0f, f17), c(22.0f, 41.0f, f17), c(5.3f, 7.3f, f17));
-        } else {
-            f3 = 1.0f;
-            z4 = z2;
-            f4 = 0.0f;
-            f5 = interpolation;
-            i = u0;
-        }
-        canvas2.restore();
-        float interpolation2 = d93.g.getInterpolation(e(f11, 567.0f, 200.0f));
-        float e2 = e(f11, 600.0f, 400.0f);
-        float e3 = e(f11, 1733.0f, 150.0f);
-        float e4 = f3 - e(f11, 1733.0f, 233.0f);
-        if (z4 && interpolation2 > f4 && e3 < f3) {
-            float[] fArr2 = H;
-            float[] fArr3 = y;
-            if (!z3) {
-                fArr3 = fArr2;
-                fArr2 = fArr3;
-            }
-            int i3 = 0;
-            while (i3 < 2) {
-                int i4 = i3 << 1;
-                float f23 = fArr3[i4];
-                int i5 = i4 + 1;
-                float f24 = fArr3[i5];
-                float c4 = c(f23, fArr2[i4], f5);
-                float c5 = c(f24, fArr2[i5], f5);
-                float f25 = e4;
-                float[] fArr4 = fArr2;
-                float f26 = interpolation2;
-                float A = ayb.A(e3, 0.15f, f3, c(6.7f, 9.6f, interpolation2));
-                int i6 = (e2 > f4 ? 1 : (e2 == f4 ? 0 : -1));
-                Paint paint = rh4Var.f;
-                if (i6 > 0 && e2 < f3) {
-                    paint.setColor(ord.q1(rh4Var.w * (f3 - e2) * 0.22f, i));
-                    f6 = e3;
-                    f7 = A;
-                    fArr = fArr3;
-                    canvas2.drawCircle(d(c4), d(c5), d(c(1.2f, 1.65f, e2) * 9.6f), paint);
-                } else {
-                    f6 = e3;
-                    f7 = A;
-                    fArr = fArr3;
-                }
-                float f27 = (1.0f - f6) * f26 * rh4Var.w;
-                if (f27 <= f4) {
-                    f8 = e2;
-                    i2 = i3;
-                    f3 = 1.0f;
-                } else {
-                    float f28 = c4 - f23;
-                    f8 = e2;
-                    float f29 = c5 - f24;
-                    float hypot = (float) Math.hypot(f28, f29);
-                    f3 = 1.0f;
-                    rectF.set(d((Math.min(f23, c4) - f7) - 1.0f), d((Math.min(f24, c5) - f7) - 1.0f), d(Math.max(f23, c4) + f7 + 1.0f), d(Math.max(f24, c5) + f7 + 1.0f));
-                    int saveLayerAlpha = canvas2.saveLayerAlpha(rectF, Math.round(f27 * 255.0f));
-                    if (hypot > 0.5f && f25 > f4) {
-                        float f30 = f28 / hypot;
-                        float f31 = f29 / hypot;
-                        float f32 = hypot + f23;
-                        LinearGradient linearGradient = new LinearGradient(d(f23), d(f24), d(f32), d(f24), ord.q1(f4, i), ord.q1(f25 * 0.45f, i), Shader.TileMode.CLAMP);
-                        Paint paint2 = rh4Var.h;
-                        paint2.setShader(linearGradient);
-                        canvas2.save();
-                        i2 = i3;
-                        f9 = c4;
-                        canvas2.rotate((float) Math.toDegrees(Math.atan2(f31, f30)), d(f23), d(f24));
-                        rectF.set(d(f23), d(f24 - f7), d(f32), d(f24 + f7));
-                        canvas2.drawRoundRect(rectF, d(f7), d(f7), paint2);
-                        canvas2.restore();
-                    } else {
-                        i2 = i3;
-                        f9 = c4;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public abstract class rh4 {
+    public static String A(int i) {
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        return "null";
                     }
-                    paint.setColor(i);
-                    canvas2.drawCircle(d(f9), d(c5), d(f7), paint);
-                    canvas2.restoreToCount(saveLayerAlpha);
+                    return "FROSTED_FILTERED";
                 }
-                i3 = i2 + 1;
-                e4 = f25;
-                fArr2 = fArr4;
-                e2 = f8;
-                interpolation2 = f26;
-                e3 = f6;
-                fArr3 = fArr;
-                f4 = 0.0f;
+                return "FROSTED_GLASS";
             }
+            return "GLASS";
+        }
+        return "BLURRED";
+    }
+
+    public static float[] a(ls6 ls6Var, long j) {
+        int i;
+        int i2;
+        float[] fArr = new float[9];
+        ls6Var.a().getValues(fArr);
+        float[] fArr2 = new float[16];
+        fArr2[10] = 1.0f;
+        for (int i3 = 0; i3 < 3; i3++) {
+            for (int i4 = 0; i4 < 3; i4++) {
+                if (i3 == 2) {
+                    i = 3;
+                } else {
+                    i = i3;
+                }
+                if (i4 == 2) {
+                    i2 = 3;
+                } else {
+                    i2 = i4;
+                }
+                fArr2[(i << 2) + i2] = fArr[(i3 * 3) + i4];
+            }
+        }
+        float[] fArr3 = new float[16];
+        Matrix.transposeM(fArr3, 0, fArr2, 0);
+        return fArr3;
+    }
+
+    public static void b(f16 f16Var, boolean z) {
+        int i;
+        View view = (View) f16Var;
+        if (z) {
+            i = 4;
+        } else {
+            i = 0;
+        }
+        view.setVisibility(i);
+    }
+
+    public static mf3 c(ls6 ls6Var, Context context, boolean z) {
+        int i;
+        oh9 u = dv5.u(ls6Var);
+        oh9 oh9Var = oh9.e;
+        oh9 oh9Var2 = mf3.w;
+        if (oh9Var.isEmpty()) {
+            i = 2131624032;
+        } else {
+            i = 2131624038;
+        }
+        return new mf3(mf3.k(context, 2131624343, i), dv5.q(u), dv5.q(oh9Var), z);
+    }
+
+    public static int d(int i) {
+        int[] G = vs8.G(126);
+        if (i >= 0 && i < G.length) {
+            return G[i];
+        }
+        return 0;
+    }
+
+    public static final boolean e(int i) {
+        if (i != 3 && i != 4) {
+            return false;
+        }
+        return true;
+    }
+
+    public static int f(float f, int i) {
+        return Math.round(Math.max(0.0f, Math.min(1.0f, f)) * i);
+    }
+
+    public static String g(int i) {
+        switch (i) {
+            case 1:
+                return "Blues";
+            case 2:
+                return "Classic Rock";
+            case 3:
+                return "Country";
+            case 4:
+                return "Dance";
+            case 5:
+                return "Disco";
+            case 6:
+                return "Funk";
+            case 7:
+                return "Grunge";
+            case 8:
+                return "Hip-Hop";
+            case 9:
+                return "Jazz";
+            case 10:
+                return "Metal";
+            case 11:
+                return "New Age";
+            case 12:
+                return "Oldies";
+            case 13:
+                return "Other";
+            case 14:
+                return "Pop";
+            case 15:
+                return "R&B";
+            case 16:
+                return "Rap";
+            case 17:
+                return "Reggae";
+            case 18:
+                return "Rock";
+            case 19:
+                return "Techno";
+            case 20:
+                return "Industrial";
+            case 21:
+                return "Alternative";
+            case 22:
+                return "Ska";
+            case 23:
+                return "Death Metal";
+            case 24:
+                return "Pranks";
+            case 25:
+                return "Soundtrack";
+            case 26:
+                return "Euro-Techno";
+            case 27:
+                return "Ambient";
+            case 28:
+                return "Trip-Hop";
+            case 29:
+                return "Vocal";
+            case 30:
+                return "Jazz+Funk";
+            case 31:
+                return "Fusion";
+            case 32:
+                return "Trance";
+            case 33:
+                return "Classical";
+            case 34:
+                return "Instrumental";
+            case 35:
+                return "Acid";
+            case 36:
+                return "House";
+            case 37:
+                return "Game";
+            case 38:
+                return "Sound Clip";
+            case 39:
+                return "Gospel";
+            case 40:
+                return "Noise";
+            case 41:
+                return "AlternRock";
+            case 42:
+                return "Bass";
+            case 43:
+                return "Soul";
+            case 44:
+                return "Punk";
+            case 45:
+                return "Space";
+            case 46:
+                return "Meditative";
+            case 47:
+                return "Instrumental Pop";
+            case 48:
+                return "Instrumental Rock";
+            case 49:
+                return "Ethnic";
+            case 50:
+                return "Gothic";
+            case 51:
+                return "Darkwave";
+            case 52:
+                return "Techno-Industrial";
+            case 53:
+                return "Electronic";
+            case 54:
+                return "Pop-Folk";
+            case 55:
+                return "Eurodance";
+            case 56:
+                return "Dream";
+            case 57:
+                return "Southern Rock";
+            case 58:
+                return "Comedy";
+            case 59:
+                return "Cult";
+            case 60:
+                return "Gangsta";
+            case 61:
+                return "Top 40";
+            case 62:
+                return "Christian Rap";
+            case 63:
+                return "Pop/Funk";
+            case 64:
+                return "Jungle";
+            case 65:
+                return "Native American";
+            case 66:
+                return "Cabaret";
+            case 67:
+                return "New Wave";
+            case 68:
+                return "Psychadelic";
+            case 69:
+                return "Rave";
+            case 70:
+                return "Showtunes";
+            case 71:
+                return "Trailer";
+            case 72:
+                return "Lo-Fi";
+            case 73:
+                return "Tribal";
+            case 74:
+                return "Acid Punk";
+            case 75:
+                return "Acid Jazz";
+            case 76:
+                return "Polka";
+            case 77:
+                return "Retro";
+            case 78:
+                return "Musical";
+            case 79:
+                return "Rock & Roll";
+            case 80:
+                return "Hard Rock";
+            case 81:
+                return "Folk";
+            case 82:
+                return "Folk-Rock";
+            case 83:
+                return "National Folk";
+            case 84:
+                return "Swing";
+            case 85:
+                return "Fast Fusion";
+            case 86:
+                return "Bebop";
+            case 87:
+                return "Latin";
+            case 88:
+                return "Revival";
+            case 89:
+                return "Celtic";
+            case 90:
+                return "Bluegrass";
+            case 91:
+                return "Avantgarde";
+            case 92:
+                return "Gothic Rock";
+            case 93:
+                return "Progressive Rock";
+            case 94:
+                return "Psychedelic Rock";
+            case 95:
+                return "Symphonic Rock";
+            case 96:
+                return "Slow Rock";
+            case 97:
+                return "Big Band";
+            case 98:
+                return "Chorus";
+            case 99:
+                return "Easy Listening";
+            case 100:
+                return "Acoustic";
+            case 101:
+                return "Humour";
+            case 102:
+                return "Speech";
+            case 103:
+                return "Chanson";
+            case 104:
+                return "Opera";
+            case 105:
+                return "Chamber Music";
+            case 106:
+                return "Sonata";
+            case 107:
+                return "Symphony";
+            case 108:
+                return "Booty Bass";
+            case 109:
+                return "Primus";
+            case 110:
+                return "Porn Groove";
+            case 111:
+                return "Satire";
+            case 112:
+                return "Slow Jam";
+            case 113:
+                return "Club";
+            case 114:
+                return "Tango";
+            case 115:
+                return "Samba";
+            case 116:
+                return "Folklore";
+            case 117:
+                return "Ballad";
+            case 118:
+                return "Power Ballad";
+            case 119:
+                return "Rhythmic Soul";
+            case 120:
+                return "Freestyle";
+            case 121:
+                return "Duet";
+            case 122:
+                return "Punk Rock";
+            case 123:
+                return "Drum Solo";
+            case 124:
+                return "A capella";
+            case 125:
+                return "Euro-House";
+            case 126:
+                return "Dance Hall";
+            default:
+                throw null;
         }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float min;
-        rh4 rh4Var;
-        Canvas canvas2;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j = this.d;
-        if (j < 0) {
-            min = 1.0f;
-        } else {
-            min = Math.min(1.0f, ((float) (uptimeMillis - j)) / 250.0f);
-        }
-        if (min >= 1.0f) {
-            this.d = -1L;
-        }
-        int u0 = ord.u0(ord.xi, this.e);
-        RectF rectF = this.n;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        int q1 = ord.q1(0.106f, u0);
-        Paint paint = this.f;
-        paint.setColor(q1);
-        canvas.drawRoundRect(rectF, d(18.0f), d(18.0f), paint);
-        if (min < 1.0f) {
-            this.w = 1.0f - min;
-            rh4Var = this;
-            canvas2 = canvas;
-            rh4Var.b(canvas2, this.b, this.c, uptimeMillis);
-        } else {
-            rh4Var = this;
-            canvas2 = canvas;
-        }
-        rh4Var.w = min;
-        rh4Var.b(canvas2, rh4Var.a, rh4Var.s, uptimeMillis);
-        rh4Var.w = 1.0f;
-        rh4Var.invalidate();
+    public static float h(float f, float f2, float f3, float f4) {
+        return (f - f2) * f3 * f4;
+    }
+
+    public static int i(kp4 kp4Var, int i) {
+        return kp4Var.c(kp4Var.getMeasuredWidth()) + i;
+    }
+
+    public static int j(Float f, float f2) {
+        return nm.M(f.floatValue() * f2);
+    }
+
+    public static Bundle k(int i, String str, String str2, boolean z) {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(str, z);
+        bundle.putInt(str2, i);
+        return bundle;
+    }
+
+    public static ImageView l(Context context, int i) {
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(i);
+        return imageView;
+    }
+
+    public static LinearLayout m(Activity activity, int i) {
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(i);
+        return linearLayout;
+    }
+
+    public static Object n(int i, ArrayList arrayList) {
+        return arrayList.remove(arrayList.size() - i);
+    }
+
+    public static String o(int i, int i2, String str) {
+        return i + str + i2;
+    }
+
+    public static String p(int i, String str, String str2) {
+        return str + i + str2;
+    }
+
+    public static String q(String str, String str2) {
+        return str + str2;
+    }
+
+    public static String r(String str, String str2, String str3) {
+        return str + str2 + str3;
+    }
+
+    public static StringBuilder s(String str) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(str);
+        return sb;
+    }
+
+    public static void t() {
+    }
+
+    public static void u(float f, int i, int i2, TextView textView, String str) {
+        textView.setText(ki6.M0(i, str));
+        textView.setTextSize(i2, f);
+    }
+
+    public static void v(int i, ArrayList arrayList) {
+        arrayList.remove(arrayList.size() - i);
+    }
+
+    public static void w(TextView textView, int i, wie wieVar, int i2, float f) {
+        cke.X(textView, i, wieVar);
+        textView.setTextSize(i2, f);
+        textView.setTypeface(nm.o());
+    }
+
+    public static float x(float f, float f2, float f3, float f4) {
+        return ((f + f2) / f3) + f4;
+    }
+
+    public static float y(float f, float f2, float f3, float f4) {
+        return f4 - ((f - f2) / f3);
+    }
+
+    public static float z(float f, float f2, float f3, float f4) {
+        return ((f - f2) * f3) + f4;
     }
 }

@@ -1,81 +1,63 @@
 package defpackage;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class lh2 implements ve, wp7, us7 {
-    public final byte a;
-    public final uh2 b;
+public final class lh2 implements nh2 {
+    public final uh2 a;
 
-    public lh2(uh2 uh2Var, byte b) {
-        this.a = b;
-        this.b = uh2Var;
+    public lh2(uh2 uh2Var) {
+        this.a = uh2Var;
     }
 
     @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        uh2 uh2Var = this.b;
-        switch (b) {
-            case 2:
-                uh2Var.y0(false);
-                return true;
-            case 3:
-                uh2Var.y0(false);
-                return true;
-            default:
-                return uh2Var.v0(tL_error);
+    public final void a(qzc qzcVar) {
+        this.a.E0(qzcVar);
+    }
+
+    @Override
+    public final void b(long j) {
+        uh2 uh2Var = this.a;
+        gj7 messagesController = uh2Var.getMessagesController();
+        ArrayList arrayList = uh2Var.I;
+        xo6 xo6Var = uh2Var.N;
+        qzc b2 = messagesController.b2(Long.valueOf(j));
+        if (b2 != null) {
+            nm.i3(new zb2(this, b2, (byte) 16), 200L);
+        }
+        if (xo6Var.f(j) == null) {
+            oh2 I0 = uh2Var.I0();
+            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
+            ?? tLObject = new TLObject();
+            tL_channelParticipantAdmin.peer = tLObject;
+            tLObject.user_id = b2.id;
+            tL_channelParticipantAdmin.date = uh2Var.getConnectionsManager().getCurrentTime();
+            tL_channelParticipantAdmin.promoted_by = b6f.h(uh2Var.getAccountInstance().a).n;
+            arrayList.add(tL_channelParticipantAdmin);
+            xo6Var.k(b2.id, tL_channelParticipantAdmin);
+            Collections.sort(arrayList, new ua((byte) 26));
+            uh2Var.L0(I0);
         }
     }
 
     @Override
-    public final void o(df dfVar, int i) {
-        TLRPC.TL_chatAdminRights m0;
-        byte b = this.a;
-        uh2 uh2Var = this.b;
-        switch (b) {
-            case 0:
-                uh2Var.w0(true);
-                return;
-            case 1:
-                uh2 uh2Var2 = this.b;
-                uh2Var2.y0(true);
-                nh2 nh2Var = new nh2(uh2Var2, (byte) 0);
-                if (!uh2Var2.O && !uh2Var2.P) {
-                    uh2Var2.getMessagesController().k(uh2Var2.x.id, uh2Var2.w, uh2Var2.c1, uh2Var2, true, nh2Var, new lh2(uh2Var2, (byte) 3));
-                    return;
-                }
-                kq7 messagesController = uh2Var2.getMessagesController();
-                long j = uh2Var2.x.id;
-                TLRPC.User user = uh2Var2.w;
-                if (uh2Var2.O) {
-                    m0 = uh2Var2.Q;
-                } else {
-                    m0 = uh2.m0(false);
-                }
-                messagesController.k5(j, user, m0, uh2Var2.W, false, uh2Var2, uh2Var2.d1, uh2Var2.O, uh2Var2.c1, nh2Var, new lh2(uh2Var2, (byte) 2));
-                return;
-            case 2:
-            case 3:
-            default:
-                uh2Var.getClass();
-                uh2Var.presentFragment(new ybe(6, null));
-                return;
-            case 4:
-                uh2Var.finishFragment();
-                return;
-            case 5:
-                uh2Var.getClass();
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                eb2 eb2Var = new eb2(uh2Var, twoStepVerificationActivity, (byte) 5);
-                twoStepVerificationActivity.c0 = (byte) 0;
-                twoStepVerificationActivity.e0 = eb2Var;
-                uh2Var.presentFragment(twoStepVerificationActivity);
-                return;
+    public final void c(long j, TLObject tLObject) {
+        if (tLObject != null) {
+            uh2 uh2Var = this.a;
+            xo6 xo6Var = uh2Var.N;
+            ArrayList arrayList = uh2Var.I;
+            if (xo6Var.f(j) == null) {
+                oh2 I0 = uh2Var.I0();
+                arrayList.add(tLObject);
+                uh2Var.N.k(j, tLObject);
+                Collections.sort(arrayList, new ua((byte) 26));
+                uh2Var.L0(I0);
+            }
         }
     }
 
     @Override
-    public final void run(long j) {
-        this.b.u0(j);
+    public final void d(long j) {
     }
 }

@@ -1,26 +1,37 @@
 package defpackage;
-public final class cmd extends gmd {
-    public int d;
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class cmd extends TLMethod {
+    public h3c id;
+    public boolean unsave;
 
     @Override
-    public final int a(pmd pmdVar, imd imdVar, bmd bmdVar, int i, boolean z) {
-        return Math.max(0, this.a - bmdVar.a(imdVar, i));
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1222230163) {
+            if (i != 523271863) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (d4d) TLObject.TLdeserialize("account.SavedRingtone", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    public final String getName() {
+        return "account.saveRingtone";
     }
 
     @Override
-    public final void c() {
-        super.c();
-        this.d = Integer.MIN_VALUE;
-    }
-
-    @Override
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1038768899);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unsave);
     }
 }

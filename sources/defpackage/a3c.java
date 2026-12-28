@@ -2,26 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class a3c extends TLObject {
-    public int expires;
-    public String url;
+public final class a3c extends z2c {
+    public String phone;
 
     @Override
     public final String getName() {
-        return "exportedContactToken";
+        return "inputCollectiblePhone";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.expires = inputSerializedData.readInt32(z);
+        this.phone = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1103040667);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt32(this.expires);
+        outputSerializedData.writeInt32(-1562241884);
+        outputSerializedData.writeString(this.phone);
     }
 }

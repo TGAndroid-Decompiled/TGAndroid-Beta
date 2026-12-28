@@ -1,23 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class y7c extends w7c {
-    public byte[] salt;
-
+public final class y7c extends x7c {
     @Override
     public final String getName() {
-        return "securePasswordKdfAlgoSHA512";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.salt = inputSerializedData.readByteArray(z);
+        return "inputStickerSetAnimatedEmoji";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2042159726);
-        outputSerializedData.writeByteArray(this.salt);
+        outputSerializedData.writeInt32(42402760);
     }
 }

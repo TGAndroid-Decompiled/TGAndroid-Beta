@@ -1,36 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class gsb implements Runnable {
-    public final byte a;
-    public final ksb b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class gsb extends esb {
+    public qwb new_value;
+    public qwb prev_value;
 
-    public gsb(ksb ksbVar, byte b) {
-        this.a = b;
-        this.b = ksbVar;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionChangeAvailableReactions";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ksb ksbVar = this.b;
-        switch (b) {
-            case 0:
-                t8d t8dVar = new t8d();
-                t8dVar.message = ksbVar.S1.d.getText().toString();
-                ksbVar.c2 = ConnectionsManager.getInstance(ksbVar.a).sendRequest(t8dVar, new sja(ksbVar, (byte) 12));
-                return;
-            case 1:
-                ksbVar.Y0();
-                return;
-            default:
-                q04 q04Var = ksbVar.S1;
-                if (ksbVar.isShowing()) {
-                    q04Var.d.requestFocus();
-                    an.J3(q04Var.d);
-                    return;
-                }
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = qwb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_value = qwb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1102180616);
+        this.prev_value.serializeToStream(outputSerializedData);
+        this.new_value.serializeToStream(outputSerializedData);
     }
 }

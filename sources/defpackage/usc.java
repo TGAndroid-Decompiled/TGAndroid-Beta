@@ -1,26 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
-public final class usc extends TLMethod {
-    public long hash;
+public enum usc implements TLEnum {
+    topPeerCategoryBotsApp(-39945236),
+    topPeerCategoryBotsGuestChat(1814361053),
+    topPeerCategoryBotsInline(344356834),
+    topPeerCategoryBotsPM(-1419371685),
+    topPeerCategoryChannels(371037736),
+    topPeerCategoryCorrespondents(104314861),
+    topPeerCategoryForwardChats(-68239120),
+    topPeerCategoryForwardUsers(-1472172887),
+    topPeerCategoryGroups(-1122524854),
+    topPeerCategoryPhoneCalls(511092620);
+    
+    private final int constructor;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_account.SavedMusicIds.TLdeserialize(inputSerializedData, i, z);
+    usc(int i) {
+        this.constructor = i;
     }
 
     @Override
-    public final String getName() {
-        return "account.getSavedMusicIds";
+    public final boolean is(TLObject tLObject) {
+        return emb.d(this, tLObject);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-526557265);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

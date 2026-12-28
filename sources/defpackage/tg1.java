@@ -1,195 +1,66 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
-import java.util.ArrayList;
-public final class tg1 {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final StringBuilder c;
-    public int d;
-    public int e;
-    public int f;
-    public byte g;
-    public byte h;
+import j$.util.function.Function$CC;
+import java.util.List;
+import java.util.function.Function;
+public final class tg1 implements Function {
+    public final byte a;
+    public final Object b;
 
-    public tg1(int i, int i2) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        StringBuilder sb = new StringBuilder();
-        this.c = sb;
-        this.g = i;
-        arrayList.clear();
-        arrayList2.clear();
-        sb.setLength(0);
-        this.d = 15;
-        this.e = 0;
-        this.f = 0;
-        this.h = i2;
+    public tg1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(char c) {
-        StringBuilder sb = this.c;
-        if (sb.length() < 32) {
-            sb.append(c);
-        }
+    public final Function andThen(Function function) {
+        byte b = this.a;
+        return Function$CC.$default$andThen(this, function);
     }
 
-    public final void b() {
-        StringBuilder sb = this.c;
-        int length = sb.length();
-        if (length > 0) {
-            sb.delete(length - 1, length);
-            ArrayList arrayList = this.a;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                sg1 sg1Var = (sg1) arrayList.get(size);
-                int i = sg1Var.c;
-                if (i == length) {
-                    sg1Var.c = i - 1;
-                } else {
-                    return;
-                }
-            }
-        }
-    }
-
-    public final f93 c(int i) {
-        float f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
-            spannableStringBuilder.append('\n');
-            i2++;
-        }
-        spannableStringBuilder.append((CharSequence) d());
-        if (spannableStringBuilder.length() == 0) {
-            return null;
-        }
-        int i3 = this.e + this.f;
-        int length = (32 - i3) - spannableStringBuilder.length();
-        int i4 = i3 - length;
-        int i5 = i;
-        if (i5 == Integer.MIN_VALUE) {
-            if (this.g == 2 && (Math.abs(i4) < 3 || length < 0)) {
-                i5 = 1;
-            } else if (this.g == 2 && i4 > 0) {
-                i5 = 2;
-            } else {
-                i5 = 0;
-            }
-        }
-        if (i5 != 1) {
-            if (i5 != 2) {
-                f = w50.B(i3, 32.0f, 0.8f, 0.1f);
-            } else {
-                f = w50.B(32 - length, 32.0f, 0.8f, 0.1f);
-            }
-        } else {
-            f = 0.5f;
-        }
-        int i6 = this.d;
-        if (i6 > 7) {
-            i6 -= 17;
-        } else if (this.g == 1) {
-            i6 -= this.h - 1;
-        }
-        return new f93(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, Integer.MIN_VALUE, f, i5, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
-    }
-
-    public final SpannableString d() {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
-        int length = spannableStringBuilder.length();
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        int i6 = -1;
-        int i7 = 0;
-        int i8 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i7 >= arrayList.size()) {
-                break;
-            }
-            sg1 sg1Var = (sg1) arrayList.get(i7);
-            boolean z2 = sg1Var.b;
-            int i9 = sg1Var.a;
-            if (i9 != 8) {
-                if (i9 == 7) {
-                    z = true;
-                } else {
-                    i6 = ug1.B[i9];
-                    z = false;
-                }
-            }
-            int i10 = sg1Var.c;
-            i7++;
-            if (i7 < arrayList.size()) {
-                i = ((sg1) arrayList.get(i7)).c;
-            } else {
-                i = length;
-            }
-            if (i10 != i) {
-                if (i3 != -1) {
-                    if (!z2) {
-                        i2 = 33;
-                        spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i10, 33);
-                        i3 = -1;
-                    } else {
-                        i2 = 33;
+    @Override
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                jh1 jh1Var = (jh1) obj2;
+                Long l = (Long) obj;
+                if (l.longValue() < 0) {
+                    tub O0 = jh1Var.getMessagesController().O0(Long.valueOf(-l.longValue()));
+                    if (O0 == null) {
+                        return null;
                     }
-                } else {
-                    i2 = 33;
-                    if (z2) {
-                        i3 = i10;
-                    }
+                    return O0.title;
                 }
-                if (i4 != -1) {
-                    if (!z) {
-                        spannableStringBuilder.setSpan(new StyleSpan(2), i4, i10, i2);
-                        i4 = -1;
+                return n6f.l(jh1Var.getMessagesController().b2(l));
+            default:
+                va0 va0Var = (va0) obj2;
+                c13 c13Var = (c13) obj;
+                ua0 a = va0Var.a();
+                xa0 xa0Var = va0Var.c;
+                wa0 a2 = xa0Var.a();
+                ya0 ya0Var = xa0Var.a;
+                List list = ya0Var.a;
+                ab0 ab0Var = ya0Var.b;
+                x03 x03Var = ya0Var.c;
+                bb0 bb0Var = ya0Var.e;
+                List list2 = ya0Var.f;
+                if (list2 == null) {
+                    StringBuilder sb = new StringBuilder();
+                    if (list2 == null) {
+                        sb.append(" binaries");
                     }
-                } else if (z) {
-                    i4 = i10;
+                    vce.b(du2.o("Missing required properties:", sb));
+                    return null;
                 }
-                if (i6 != i5) {
-                    if (i5 != -1) {
-                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, i10, 33);
-                    }
-                    i5 = i6;
-                    i8 = i10;
-                }
-            }
+                a2.a = new ya0(list, ab0Var, x03Var, c13Var, bb0Var, list2);
+                a.d = a2.a();
+                return a.a();
         }
-        if (i3 != -1 && i3 != length) {
-            spannableStringBuilder.setSpan(new UnderlineSpan(), i3, length, 33);
-        }
-        if (i4 != -1 && i4 != length) {
-            spannableStringBuilder.setSpan(new StyleSpan(2), i4, length, 33);
-        }
-        if (i8 != length && i5 != -1) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, length, 33);
-        }
-        return new SpannableString(spannableStringBuilder);
     }
 
-    public final boolean e() {
-        if (this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0) {
-            return true;
-        }
-        return false;
+    public final Function compose(Function function) {
+        byte b = this.a;
+        return Function$CC.$default$compose(this, function);
     }
 }

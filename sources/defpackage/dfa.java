@@ -1,31 +1,36 @@
 package defpackage;
 
-import android.app.Activity;
-public final class dfa extends yr3 {
-    public final zp3 M0;
-    public final Activity N0;
-    public final gp3 O0;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class dfa implements Runnable {
+    public final byte a;
+    public final vfa b;
+    public final TLRPC.TL_error c;
+    public final e d;
+    public final cxd e;
 
-    public dfa(gp3 gp3Var, Activity activity, zp3 zp3Var, int i, int i2, lh3 lh3Var, boolean z, zp3 zp3Var2, Activity activity2) {
-        super(activity, zp3Var, i, i2, lh3Var, z);
-        this.O0 = gp3Var;
-        this.M0 = zp3Var2;
-        this.N0 = activity2;
+    public dfa(vfa vfaVar, TLRPC.TL_error tL_error, e eVar, cxd cxdVar, byte b) {
+        this.a = b;
+        this.b = vfaVar;
+        this.c = tL_error;
+        this.d = eVar;
+        this.e = cxdVar;
     }
 
     @Override
-    public final void f() {
-        tda tdaVar;
-        int i = this.F0;
-        super.f();
-        gp3 gp3Var = this.O0;
-        if (!gp3Var.O0 && (tdaVar = gp3Var.e0) != null) {
-            tdaVar.B0(0);
-            gp3Var.O0 = true;
+    public final void run() {
+        byte b = this.a;
+        cxd cxdVar = this.e;
+        e eVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        vfa vfaVar = this.b;
+        switch (b) {
+            case 0:
+                qk.c0(vfaVar.currentAccount, tL_error, eVar, cxdVar, new Object[0]);
+                return;
+            default:
+                qk.c0(vfaVar.currentAccount, tL_error, eVar, cxdVar, new Object[0]);
+                return;
         }
-        if (b() != 0 || i == 0 || this.H0 > 0) {
-            return;
-        }
-        gp3Var.f0.e(false, false);
     }
 }

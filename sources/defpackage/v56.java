@@ -1,3 +1,17 @@
 package defpackage;
-public final class v56 extends lh3 {
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class v56 extends c4 {
+    public static final Parcelable.Creator<v56> CREATOR = new oig((byte) 22);
+    public String a;
+    public String b;
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.l(parcel, 3, this.b);
+        wwh.s(parcel, r);
+    }
 }

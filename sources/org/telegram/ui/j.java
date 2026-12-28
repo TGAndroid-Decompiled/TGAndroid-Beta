@@ -1,189 +1,137 @@
 package org.telegram.ui;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.os.Looper;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.webkit.CookieManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class j extends FrameLayout implements ppd {
-    public final i a;
-    public final p5f b;
-    public yx c;
-    public yx d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public boolean s;
-    public TL_iv.pageBlockEmbed w;
-    public final bz x;
-    public final o y;
+import android.content.Context;
+import android.net.Uri;
+import android.widget.TextView;
+public final class j extends hx0 {
+    public final k X0;
 
-    public j(o oVar, Activity activity, bz bzVar) {
-        super(activity);
-        this.y = oVar;
-        this.x = bzVar;
-        setWillNotDraw(false);
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            p5f p5fVar = new p5f(activity, false, new nw(this));
-            this.b = p5fVar;
-            addView(p5fVar);
-            oVar.R.add(this);
-            i iVar = new i(this, activity);
-            this.a = iVar;
-            iVar.getSettings().setJavaScriptEnabled(true);
-            iVar.getSettings().setDomStorageEnabled(true);
-            iVar.getSettings().setAllowContentAccess(true);
-            iVar.getSettings().setMediaPlaybackRequiresUserGesture(false);
-            iVar.addJavascriptInterface(new ArticleViewer$BlockEmbedCell$TelegramWebviewProxy(this), "TelegramWebviewProxy");
-            iVar.getSettings().setMixedContentMode(0);
-            CookieManager.getInstance().setAcceptThirdPartyCookies(iVar, true);
-            iVar.setWebChromeClient(new ow(this, (byte) 0));
-            iVar.setWebViewClient(new pw(this, (byte) 0));
-            addView(iVar);
-            return;
-        }
-        this.b = null;
-        this.a = null;
+    public j(k kVar, Context context, int i) {
+        super(i, null, context, false);
+        this.X0 = kVar;
     }
 
-    public final void a(boolean z) {
-        i iVar = this.a;
-        if (iVar != null) {
-            try {
-                iVar.stopLoading();
-                iVar.loadUrl("about:blank");
-                if (z) {
-                    iVar.destroy();
+    @Override
+    public final void B(boolean z, String str) {
+        String str2;
+        String M0;
+        boolean z2;
+        k kVar = this.X0;
+        if (z) {
+            if (kVar.r == null) {
+                rx rxVar = kVar.e;
+                lx lxVar = new lx(kVar.getContext());
+                kVar.r = lxVar;
+                rxVar.addView(lxVar, nqh.c(-1.0f, -1));
+                kVar.r.h.setOnClickListener(new j1(kVar, (byte) 13));
+                nm.Y3(kVar.r, kVar.n, 1.0f, true, false);
+            }
+            lx lxVar2 = kVar.r;
+            if (getWebView() != null) {
+                str2 = getWebView().getUrl();
+            } else {
+                str2 = null;
+            }
+            TextView textView = lxVar2.e;
+            lxVar2.d.setText(ki6.M0(2131742268, null));
+            String r = hx0.r(str2);
+            if (r != null && Uri.parse(r) != null && Uri.parse(r).getAuthority() != null) {
+                M0 = ki6.a0(null, null, 2131742269, Uri.parse(r).getAuthority());
+            } else {
+                M0 = ki6.M0(2131742271, null);
+            }
+            textView.setText(nz3.m(nm.X2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            lxVar2.f.setText(str);
+            lx lxVar3 = kVar.r;
+            int i = aje.yl;
+            if (nm.B(aje.v0(null, i, false)) <= 0.721f) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            lxVar3.b(z2, false);
+            cke.h(i, null, kVar.r);
+        }
+        lx lxVar4 = kVar.r;
+        kVar.n = z;
+        nm.Y3(lxVar4, z, 1.0f, true, false);
+        invalidate();
+    }
+
+    @Override
+    public final void F() {
+        this.X0.P.g0(true);
+    }
+
+    @Override
+    public final void G(boolean z, boolean z2) {
+        float f;
+        boolean z3;
+        boolean z4;
+        boolean z5 = true;
+        k kVar = this.X0;
+        kVar.s = !z;
+        kVar.w = !z2;
+        l lVar = kVar.P;
+        lVar.g0(true);
+        if (kVar == lVar.y0[0]) {
+            fv fvVar = lVar.l0;
+            if (!fvVar.d0 && !fvVar.a0) {
+                ArticleViewer$WindowView articleViewer$WindowView = lVar.j0;
+                if (!articleViewer$WindowView.e && !articleViewer$WindowView.f) {
+                    if (!lVar.G() && lVar.h0.size() <= 1) {
+                        lVar.l0.setBackButtonCached(false);
+                        lVar.l0.T.a();
+                    } else {
+                        ff0 ff0Var = lVar.l0.Q;
+                        if (!kVar.s && lVar.h0.size() <= 1) {
+                            f = 1.0f;
+                        } else {
+                            f = 0.0f;
+                        }
+                        ff0Var.c(true, f);
+                        fv fvVar2 = lVar.l0;
+                        if (!kVar.s && lVar.h0.size() <= 1) {
+                            z3 = false;
+                        } else {
+                            z3 = true;
+                        }
+                        fvVar2.setBackButtonCached(z3);
+                        lVar.l0.T.a();
+                    }
+                    lVar.l0.setHasForward(kVar.w);
+                    fv fvVar3 = lVar.l0;
+                    k kVar2 = lVar.y0[0];
+                    if (kVar2 != null && kVar2.d()) {
+                        z4 = true;
+                    } else {
+                        z4 = false;
+                    }
+                    fvVar3.setIsTonsite(z4);
+                    fv fvVar4 = lVar.l0;
+                    k kVar3 = lVar.y0[0];
+                    if (kVar3 == null || !kVar3.c()) {
+                        z5 = false;
+                    }
+                    fvVar4.setIsLocal(z5);
                 }
-            } catch (Exception e) {
-                mk4.g(e, true);
-            }
-        }
-        this.w = null;
-        p5f p5fVar = this.b;
-        if (p5fVar != null) {
-            p5fVar.b();
-        }
-    }
-
-    @Override
-    public final void g(ArrayList arrayList) {
-        yx yxVar = this.c;
-        if (yxVar != null) {
-            arrayList.add(yxVar);
-        }
-        yx yxVar2 = this.d;
-        if (yxVar2 != null) {
-            arrayList.add(yxVar2);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yx yxVar = this.c;
-        if (yxVar != null) {
-            yxVar.k(this);
-        }
-        yx yxVar2 = this.d;
-        if (yxVar2 != null) {
-            yxVar2.k(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (!this.y.Z) {
-            this.w = null;
-        }
-        yx yxVar = this.c;
-        if (yxVar != null) {
-            yxVar.h(this);
-        }
-        yx yxVar2 = this.d;
-        if (yxVar2 != null) {
-            yxVar2.h(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.w != null) {
-            yx yxVar = this.c;
-            o oVar = this.y;
-            int i = 0;
-            if (yxVar != null) {
-                canvas.save();
-                canvas.translate(this.e, this.f);
-                o.s(oVar, canvas, this, 0);
-                this.c.d(canvas, this);
-                canvas.restore();
-                i = 1;
-            }
-            if (this.d != null) {
-                canvas.save();
-                canvas.translate(this.e, this.f + this.h);
-                o.s(oVar, canvas, this, i);
-                this.d.d(canvas, this);
-                canvas.restore();
             }
         }
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(qo6.M0(2131754863, null));
-        if (this.c != null) {
-            sb.append(", ");
-            sb.append(this.c.d.getText());
-        }
-        if (this.d != null) {
-            sb.append(", ");
-            sb.append(this.d.d.getText());
-        }
-        accessibilityNodeInfo.setText(sb);
+    public final void H(cx0 cx0Var) {
+        this.X0.e.setWebView(cx0Var);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        i iVar = this.a;
-        if (iVar != null) {
-            int i5 = this.n;
-            iVar.layout(i5, 0, iVar.getMeasuredWidth() + i5, iVar.getMeasuredHeight());
+    public final void S(String str, boolean z) {
+        hvf hvfVar;
+        k kVar = this.X0;
+        l lVar = kVar.P;
+        if (lVar.l0 != null && kVar == lVar.y0[0] && (hvfVar = kVar.I) != null && hvfVar.b() == null) {
+            kVar.I.d(getWebView());
         }
-        p5f p5fVar = this.b;
-        if (p5fVar != null && p5fVar.getParent() == this) {
-            int i6 = this.n;
-            p5fVar.layout(i6, 0, p5fVar.getMeasuredWidth() + i6, p5fVar.getMeasuredHeight());
-        }
-    }
-
-    @Override
-    public final void onMeasure(int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.j.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yx yxVar = this.c;
-        int i = this.e;
-        int i2 = this.f;
-        o oVar = this.y;
-        if (!o.i(oVar, this.x, motionEvent, this, yxVar, i, i2)) {
-            if (!o.i(oVar, this.x, motionEvent, this, this.d, this.e, this.f + this.h) && !super.onTouchEvent(motionEvent)) {
-                return false;
-            }
-            return true;
-        }
-        return true;
+        super.S(str, z);
     }
 }

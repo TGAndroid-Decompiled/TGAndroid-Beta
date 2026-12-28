@@ -1,46 +1,22 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.ui.p;
-public final class oj8 implements TextWatcher {
-    public int a = -1;
-    public boolean b;
-    public int c;
-    public final p d;
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PhotoViewer;
+public final class oj8 extends tcb {
+    public final pj8 p2;
 
-    public oj8(p pVar) {
-        this.d = pVar;
+    public oj8(pj8 pj8Var, Context context, Object obj, TLObject tLObject, wie wieVar) {
+        super(context, obj, tLObject, wieVar);
+        this.p2 = pj8Var;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oj8.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        boolean z = false;
-        if (i2 == 0 && i3 == 1) {
-            if (TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1) {
-                z = true;
-            }
-            this.b = z;
-            this.a = 1;
-        } else if (i2 == 1 && i3 == 0) {
-            if (charSequence.charAt(i) == '/' && i > 0) {
-                this.b = false;
-                this.a = 3;
-                this.c = i - 1;
-                return;
-            }
-            this.a = 2;
-        } else {
-            this.a = -1;
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.p2.b;
+        if (photoViewer.X3 == this) {
+            photoViewer.X3 = null;
         }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,114 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class xsb extends FrameLayout {
-    public final go a;
-    public float b;
-    private final Path c;
-    public final ptb d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class xsb extends esb {
+    public TLRPC.TL_chatBannedRights new_banned_rights;
+    public TLRPC.TL_chatBannedRights prev_banned_rights;
 
-    public xsb(ptb ptbVar, Context context) {
-        super(context);
-        this.d = ptbVar;
-        this.a = new go(250L, this, d93.h);
-        this.c = new Path();
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionDefaultBannedRights";
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float paddingTop;
-        float y;
-        ptb ptbVar = this.d;
-        View[] viewPages = ptbVar.k1.getViewPages();
-        float f3 = 0.0f;
-        this.b = 0.0f;
-        int i = 0;
-        while (i < viewPages.length) {
-            View view = viewPages[i];
-            if (view != null) {
-                ktb ktbVar = (ktb) view;
-                float i2 = Utilities.i(1.0f - Math.abs(ktbVar.getTranslationX() / ktbVar.getMeasuredWidth()), 1.0f, f3);
-                float f4 = this.b;
-                oo9 oo9Var = ktbVar.f;
-                FrameLayout frameLayout = ktbVar.e;
-                xh6 xh6Var = ktbVar.h;
-                if (!xh6Var.t && ktbVar.a != 0) {
-                    f2 = f3;
-                } else {
-                    f2 = an.q.y;
-                }
-                for (int i3 = 0; i3 < oo9Var.getChildCount(); i3++) {
-                    View childAt = oo9Var.getChildAt(i3);
-                    if (xh6Var.t) {
-                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
-                        float alpha = childAt.getAlpha();
-                        if (y2 < f2) {
-                            f2 = an.V1(f2, y2, alpha);
-                        }
-                    } else if (ktbVar.a == 0) {
-                        if (!(childAt instanceof jtb)) {
-                            f2 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f2);
-                        }
-                    } else {
-                        if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
-                            paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
-                            y = childAt.getTranslationY();
-                        } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
-                            paddingTop = frameLayout.getPaddingTop();
-                            y = childAt.getY();
-                        }
-                        f2 = y + paddingTop;
-                        break;
-                    }
-                }
-                this.b = (f2 * i2) + f4;
-                if (ktbVar.getVisibility() == 0) {
-                    ktbVar.k();
-                }
-            }
-            i++;
-            f3 = 0.0f;
-        }
-        if (this.b <= an.m) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f5 = this.a.f(false, f);
-        float max = Math.max(an.m, this.b) - (an.m * f5);
-        this.b = max;
-        RectF rectF = an.P;
-        rectF.set(ptbVar.v0, max, getWidth() - ptbVar.v0, an.M(8.0f) + getHeight());
-        float Y1 = an.Y1(f5, an.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, Y1, Y1, ptbVar.K1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
-            this.d.dismiss();
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(771095562);
+        this.prev_banned_rights.serializeToStream(outputSerializedData);
+        this.new_banned_rights.serializeToStream(outputSerializedData);
     }
 }

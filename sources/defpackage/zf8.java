@@ -1,65 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.animation.AnimatorSet;
+import android.graphics.Paint;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-public final class zf8 extends kce {
-    public static final int b = 0;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class zf8 extends dz0 {
+    public static final int H1 = 0;
+    public final int A1;
+    public final int B1;
+    public final boolean C1;
+    public z32 D1;
+    public final ArrayList E1;
+    public final ArrayList F1;
+    public final TLRPC.TL_userContact_old2 G1;
+    public final mk4 k1;
+    public final wf8 l1;
+    public final LinearLayout m1;
+    public final y30 n1;
+    public final View o1;
+    public final View p1;
+    public final TextView q1;
+    public final e r1;
+    public boolean s1;
+    public final Paint t1;
+    public int u1;
+    public AnimatorSet v1;
+    public AnimatorSet w1;
+    public final int x1;
+    public final int y1;
+    public final int z1;
 
-    static {
-        kce.h(new kce());
+    public zf8(org.telegram.ui.ActionBar.e r19, defpackage.ex2 r20, defpackage.qzc r21, android.net.Uri r22, java.io.File r23, java.lang.String r24, java.lang.String r25, java.lang.String r26, final defpackage.wie r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zf8.<init>(org.telegram.ui.ActionBar.e, ex2, qzc, android.net.Uri, java.io.File, java.lang.String, java.lang.String, java.lang.String, wie):void");
+    }
+
+    public final void A0(boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zf8.A0(boolean):void");
     }
 
     @Override
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        ag8 ag8Var = (ag8) view;
-        m6c m6cVar = (m6c) lceVar.H;
-        View.OnClickListener onClickListener = lceVar.E;
-        krd krdVar = ag8Var.d;
-        FrameLayout frameLayout = ag8Var.e;
-        vg0 vg0Var = ag8Var.f;
-        ag8Var.w = m6cVar.id;
-        long j = m6cVar.software_emoji_id;
-        if (j != 0) {
-            vg0Var.setAnimatedEmojiDrawable(pn.m(ag8Var.c, j, null, 3));
-            frameLayout.setBackground(null);
-            vg0Var.setColorFilter(null);
-            ag8Var.a = false;
-            vg0Var.setScaleX(1.0f);
-            vg0Var.setScaleY(1.0f);
-        } else {
-            int M = an.M(4.0f);
-            int i = ord.A6;
-            qsd.B(frameLayout, ord.Z(M, ord.q1(0.04f, ord.u0(i, krdVar))), qsd.K(0.04f, i), krdVar);
-            ag8Var.a();
-            vg0Var.setImageResource(2131232047);
-            vg0Var.setScaleX(0.666f);
-            vg0Var.setScaleY(0.666f);
-            vg0Var.setAnimatedEmojiDrawable(null);
+    public final void m0() {
+        super.m0();
+        try {
+            z0();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-        boolean isEmpty = TextUtils.isEmpty(m6cVar.name);
-        TextView textView = ag8Var.h;
-        if (isEmpty) {
-            textView.setText(qo6.M0(2131747193, null));
-        } else {
-            textView.setText(m6cVar.name);
-        }
-        int i2 = m6cVar.last_usage_date;
-        TextView textView2 = ag8Var.n;
-        if (i2 != 0) {
-            textView2.setText(qo6.a0(null, null, 2131747199, qo6.x(i2, false)));
-        } else {
-            textView2.setText(qo6.a0(null, null, 2131747212, qo6.x(m6cVar.date, false)));
-        }
-        ag8Var.r.setOnClickListener(onClickListener);
-        ag8Var.s = z;
-        ag8Var.setWillNotDraw(!z);
     }
 
     @Override
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new ag8(i, krdVar, context);
+    public final void onStart() {
+        super.onStart();
+        n41.a((FrameLayout) this.b, new o00((byte) 10));
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        n41.h((FrameLayout) this.b);
+    }
+
+    @Override
+    public final boolean z() {
+        return false;
+    }
+
+    public final void z0() {
+        TextView textView = this.q1;
+        if (textView != null) {
+            int u0 = aje.u0(aje.Bi, this.K0);
+            if (!textView.isEnabled()) {
+                u0 &= Integer.MAX_VALUE;
+            }
+            if (textView.getCurrentTextColor() != u0) {
+                textView.setTextColor(u0);
+            }
+        }
     }
 }

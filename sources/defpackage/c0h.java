@@ -1,22 +1,17 @@
 package defpackage;
-public abstract class c0h {
-    public static final void a(xne xneVar, nq nqVar, xf6 xf6Var) {
-        AutoCloseable autoCloseable;
-        nqVar.getClass();
-        xf6Var.getClass();
-        yne yneVar = xneVar.a;
-        synchronized (yneVar.a) {
-            autoCloseable = (AutoCloseable) yneVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+public final class c0h implements mz7 {
+    public static final c0h a = new Object();
+
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        kba kbaVar = (kba) autoCloseable;
-        if (kbaVar != null && !kbaVar.c) {
-            kbaVar.a(nqVar, xf6Var);
-            wf6 wf6Var = ((hg6) xf6Var).b;
-            if (wf6Var != wf6.b && wf6Var.compareTo(wf6.d) < 0) {
-                xf6Var.a(new nh3(xf6Var, nqVar, (byte) 1));
-            } else {
-                nqVar.g();
-            }
-        }
+        throw new ClassCastException();
     }
 }

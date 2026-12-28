@@ -1,56 +1,38 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class nrh extends rrh {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
-
-    @Override
-    public final void b(long j, Object obj, Object obj2) {
-        jrh jrhVar;
-        List list = (List) zsh.g(obj2, j);
-        int size = list.size();
-        List list2 = (List) zsh.g(obj, j);
-        if (list2.isEmpty()) {
-            if (list2 instanceof lrh) {
-                list2 = new jrh(size);
-            } else if ((list2 instanceof ish) && (list2 instanceof wqh)) {
-                list2 = ((wqh) list2).zzg(size);
-            } else {
-                list2 = new ArrayList(size);
-            }
-            zsh.i(obj, j, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList = new ArrayList(list2.size() + size);
-                arrayList.addAll(list2);
-                zsh.i(obj, j, arrayList);
-                jrhVar = arrayList;
-            } else if (list2 instanceof xsh) {
-                xsh xshVar = (xsh) list2;
-                jrh jrhVar2 = new jrh(xshVar.size() + size);
-                jrhVar2.addAll(jrhVar2.b.size(), xshVar);
-                zsh.i(obj, j, jrhVar2);
-                jrhVar = jrhVar2;
-            } else if ((list2 instanceof ish) && (list2 instanceof wqh)) {
-                wqh wqhVar = (wqh) list2;
-                if (!((dph) wqhVar).a) {
-                    list2 = wqhVar.zzg(list2.size() + size);
-                    zsh.i(obj, j, list2);
+public abstract class nrh {
+    public static int a(pl0 pl0Var, boolean z) {
+        byte b;
+        int i = pl0Var.b;
+        int i2 = pl0Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
+        }
+        byte[][] bArr = (byte[][]) pl0Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b2 = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                if (z) {
+                    b = bArr[i4][i6];
+                } else {
+                    b = bArr[i6][i4];
+                }
+                if (b == b2) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b2 = b;
                 }
             }
-            list2 = jrhVar;
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
+            }
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        zsh.i(obj, j, list);
+        return i3;
     }
 }

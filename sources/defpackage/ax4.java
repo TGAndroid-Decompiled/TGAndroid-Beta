@@ -1,6 +1,3 @@
 package defpackage;
-public interface ax4 {
-    void a();
-
-    void b();
+public interface ax4 extends lx4 {
 }

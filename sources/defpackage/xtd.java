@@ -1,47 +1,28 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import org.telegram.messenger.Utilities;
-public final class xtd extends st8 {
-    public final t17 a;
-    public final ytd b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class xtd extends TLMethod {
+    public int id;
+    public p5c peer;
 
-    public xtd(ytd ytdVar, t17 t17Var) {
-        this.b = ytdVar;
-        this.a = t17Var;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void L(int i, sje sjeVar, boolean z, int i2, int i3, boolean z2) {
-        jud judVar = this.b.a;
-        t17 t17Var = this.a;
-        if (t17Var.h != null) {
-            File B = hk4.B(4);
-            File file = new File(B, Utilities.b.nextInt() + ".jpg");
-            Point f1 = an.f1();
-            Bitmap H = nz5.H(t17Var.h, null, (float) f1.x, (float) f1.y, true);
-            try {
-                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-            }
-            File file2 = new File(t17Var.h);
-            judVar.G1 = new h3f(file2, file2, "");
-            judVar.H1 = H;
-            judVar.g2 = 0;
-            judVar.C0.requestLayout();
-            judVar.o1(false);
-            judVar.B1 = null;
-            judVar.v1();
-        }
+    public final String getName() {
+        return "ephemeral.deleteWelcomeMessage";
     }
 
     @Override
-    public final boolean y() {
-        return false;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-394090015);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

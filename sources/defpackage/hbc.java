@@ -1,31 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class hbc extends x9c {
-    public ArrayList<Integer> messages = new ArrayList<>();
-    public int pts;
-    public int pts_count;
+public final class hbc extends uac {
+    public int color;
+    public String emoji;
+    public double temperature_c;
 
     @Override
     public final String getName() {
-        return "updateDeleteMessages";
+        return "mediaAreaWeather";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.messages = Vector.deserializeInt(inputSerializedData, z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
+        this.coordinates = vac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.emoji = inputSerializedData.readString(z);
+        this.temperature_c = inputSerializedData.readDouble(z);
+        this.color = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1576161051);
-        Vector.serializeInt(outputSerializedData, this.messages);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        outputSerializedData.writeInt32(1235637404);
+        this.coordinates.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.emoji);
+        outputSerializedData.writeDouble(this.temperature_c);
+        outputSerializedData.writeInt32(this.color);
     }
 }

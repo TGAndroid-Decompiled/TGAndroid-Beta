@@ -2,27 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class myc extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public String title;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class myc extends zsc {
+    public int id;
+    public long random_id;
 
     @Override
     public final String getName() {
-        return "channels.editTitle";
+        return "updateStoryID";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
+        this.random_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1450044624);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(468923833);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

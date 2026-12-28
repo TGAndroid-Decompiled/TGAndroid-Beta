@@ -1,40 +1,27 @@
 package defpackage;
-public final class hvd implements kt7 {
-    public final long a;
 
-    public hvd(long j) {
-        this.a = j;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class hvd extends TLMethod {
+    public String lang_code;
+    public String lang_pack;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return nac.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final cx4 a() {
-        return null;
+    public final String getName() {
+        return "langpack.getLangPack";
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && hvd.class == obj.getClass() && this.a == ((hvd) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return q0h.b(this.a) + 527;
-    }
-
-    public final String toString() {
-        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
-    }
-
-    @Override
-    public final void b(r67 r67Var) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-219008246);
+        outputSerializedData.writeString(this.lang_pack);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

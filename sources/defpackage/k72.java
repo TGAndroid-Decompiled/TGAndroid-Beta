@@ -1,227 +1,189 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class k72 extends EditTextBoldCursor {
-    public final byte Q1 = 2;
-    public final en R1;
-    public int S1;
-    public final hp T1;
-    public final Object U1;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class k72 extends hl8 {
+    public ArrayList a = new ArrayList();
+    public final n72 b;
 
-    public k72(c1f c1fVar, Activity activity) {
-        super(activity);
-        this.U1 = c1fVar;
-        this.S1 = 960;
-        this.R1 = new en(this);
-        hp hpVar = new hp(false, true, true);
-        this.T1 = hpVar;
-        hpVar.n(0.2f, 160L, d93.h);
-        hpVar.w(an.M(15.33f));
-        hpVar.b = 5;
-        hpVar.setCallback(this);
+    public k72(n72 n72Var) {
+        this.b = n72Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        byte b = this.Q1;
-        Object obj = this.U1;
-        en enVar = this.R1;
-        hp hpVar = this.T1;
-        switch (b) {
-            case 0:
-                super.dispatchDraw(canvas);
-                if (this.S1 <= 0) {
-                    i = ord.j7;
-                } else {
-                    i = ord.J5;
+    public final void C() {
+        n72 n72Var = this.b;
+        n72Var.c();
+        n72Var.i(n72Var.T.h0, false);
+    }
+
+    @Override
+    public final int D(int i, daf dafVar) {
+        if (i >= 0 && i < this.a.size()) {
+            Integer valueOf = Integer.valueOf(((uu6) this.a.get(i)).C);
+            n72 n72Var = this.b;
+            int indexOf = n72Var.h.indexOf(valueOf);
+            ArrayList arrayList = n72Var.h;
+            if (indexOf >= 0) {
+                if (arrayList.size() > 1) {
+                    n72Var.h.remove(indexOf);
+                    n72Var.c();
+                    return indexOf;
                 }
-                hpVar.u(enVar.a(ord.u0(i, ((m72) obj).c), false));
-                int M = an.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height = getHeight() + getScrollY();
-                hpVar.setBounds(M - an.M(48.0f), height - Math.min(an.M(44.0f), getHeight()), M, height);
-                hpVar.draw(canvas);
-                return;
-            case 1:
-                super.dispatchDraw(canvas);
-                if (this.S1 < 0) {
-                    i2 = ord.j7;
-                } else {
-                    i2 = ord.J5;
+                return -1;
+            }
+            arrayList.add(valueOf);
+            n72Var.c();
+            return n72Var.h.size() - 1;
+        }
+        return -1;
+    }
+
+    @Override
+    public final int G() {
+        return this.b.h.size();
+    }
+
+    @Override
+    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        uu6 uu6Var;
+        ArrayList arrayList;
+        n72 n72Var = this.b;
+        o72 o72Var = n72Var.T;
+        ArrayList arrayList2 = n72Var.b;
+        if (i >= 0 && i < this.a.size() && w(i) && (uu6Var = (uu6) this.a.get(i)) != null) {
+            int size = arrayList2.size();
+            m72 m72Var = null;
+            l72 l72Var = null;
+            for (int i2 = 0; i2 < size; i2++) {
+                m72Var = (m72) arrayList2.get(i2);
+                if (m72Var != null && (arrayList = m72Var.h) != null) {
+                    int size2 = arrayList.size();
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= size2) {
+                            break;
+                        }
+                        l72 l72Var2 = (l72) arrayList.get(i3);
+                        if (l72Var2 != null && l72Var2.b == uu6Var && l72Var2.k > 0.5d) {
+                            l72Var = (l72) arrayList.get(i3);
+                            break;
+                        }
+                        i3++;
+                    }
+                    if (l72Var != null) {
+                        break;
+                    }
                 }
-                hpVar.u(enVar.a(ord.u0(i2, ((wp6) obj).getResourceProvider()), false));
-                hpVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                hpVar.draw(canvas);
-                return;
-            case 2:
-                super.dispatchDraw(canvas);
-                if (this.S1 < 0) {
-                    i3 = ord.j7;
-                } else {
-                    i3 = ord.J5;
+            }
+            if (m72Var != null && l72Var != null) {
+                ol8 ol8Var = new ol8();
+                int[] iArr = new int[2];
+                n72Var.getLocationInWindow(iArr);
+                ol8Var.b = iArr[0];
+                ol8Var.c = iArr[1] + ((int) m72Var.a);
+                ol8Var.k = 1.0f;
+                ol8Var.d = n72Var;
+                ImageReceiver imageReceiver = l72Var.c;
+                ol8Var.a = imageReceiver;
+                ol8Var.e = imageReceiver.o();
+                ol8Var.h = r4;
+                RectF rectF = l72Var.q;
+                int[] iArr2 = {(int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom};
+                ol8Var.j = (int) (-n72Var.getY());
+                ol8Var.i = n72Var.getHeight() - ((int) (((-n72Var.getY()) + o72Var.N.getHeight()) - o72Var.d.i0()));
+                return ol8Var;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final int R(Object obj) {
+        int indexOf;
+        Integer valueOf = Integer.valueOf(((uu6) obj).C);
+        n72 n72Var = this.b;
+        if (n72Var.h.size() > 1 && (indexOf = n72Var.h.indexOf(valueOf)) >= 0) {
+            n72Var.h.remove(indexOf);
+            n72Var.c();
+            return indexOf;
+        }
+        return -1;
+    }
+
+    @Override
+    public final int S(int i) {
+        uu6 uu6Var;
+        if (i >= 0 && i < this.a.size() && (uu6Var = (uu6) this.a.get(i)) != null) {
+            return this.b.h.indexOf(Integer.valueOf(uu6Var.C));
+        }
+        return -1;
+    }
+
+    @Override
+    public final void X(int i) {
+        uu6 uu6Var;
+        ArrayList arrayList;
+        boolean z;
+        n72 n72Var = this.b;
+        ArrayList arrayList2 = n72Var.b;
+        if (i >= 0 && i < this.a.size() && (uu6Var = (uu6) this.a.get(i)) != null) {
+            int i2 = uu6Var.C;
+            n72Var.invalidate();
+            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                m72 m72Var = (m72) arrayList2.get(i3);
+                if (m72Var != null && (arrayList = m72Var.h) != null) {
+                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                        l72 l72Var = (l72) arrayList.get(i4);
+                        if (l72Var != null && l72Var.b.C == i2) {
+                            l72Var.f(uu6Var);
+                        }
+                    }
+                    i72 i72Var = m72Var.k;
+                    if (i72Var != null && ((ArrayList) i72Var.f) != null) {
+                        z = false;
+                        for (int i5 = 0; i5 < ((ArrayList) m72Var.k.f).size(); i5++) {
+                            if (((uu6) ((ArrayList) m72Var.k.f).get(i5)).C == i2) {
+                                ((ArrayList) m72Var.k.f).set(i5, uu6Var);
+                                z = true;
+                            }
+                        }
+                    } else {
+                        z = false;
+                    }
+                    if (z) {
+                        m72Var.b(m72Var.k, true);
+                    }
                 }
-                hpVar.u(enVar.a(ord.u0(i3, (krd) obj), false));
-                hpVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                hpVar.draw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                if (this.S1 <= 0) {
-                    i4 = ord.j7;
-                } else {
-                    i4 = ord.J5;
-                }
-                hpVar.u(enVar.a(ord.u0(i4, ((c1f) obj).getResourceProvider()), false));
-                int M2 = an.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height2 = getHeight() + getScrollY();
-                hpVar.setBounds(M2 - an.M(48.0f), height2 - Math.min(an.M(44.0f), getHeight()), M2, height2);
-                hpVar.draw(canvas);
-                return;
+            }
+            n72Var.g();
+            n72Var.invalidate();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.Q1) {
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(36.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final ArrayList d() {
+        return this.b.h;
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.Q1;
-        String str = "";
-        hp hpVar = this.T1;
-        switch (b) {
-            case 0:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (hpVar != null) {
-                    this.S1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    hpVar.a();
-                    int i4 = this.S1;
-                    if (i4 <= 100) {
-                        str = Integer.toString(i4);
-                    }
-                    hpVar.t(str, isAttachedToWindow(), true);
-                    invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (hpVar != null) {
-                    this.S1 = 96 - charSequence.length();
-                    hpVar.a();
-                    if (this.S1 <= 12) {
-                        str = String.valueOf(this.S1);
-                    }
-                    hpVar.t(str, true, true);
-                    return;
-                }
-                return;
-            case 2:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (hpVar != null) {
-                    this.S1 = 32 - charSequence.length();
-                    hpVar.a();
-                    if (this.S1 <= 4) {
-                        str = String.valueOf(this.S1);
-                    }
-                    hpVar.t(str, true, true);
-                    return;
-                }
-                return;
-            default:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (hpVar != null) {
-                    this.S1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    hpVar.a();
-                    int i5 = this.S1;
-                    if (i5 <= 100) {
-                        str = Integer.toString(i5);
-                    }
-                    hpVar.t(str, isAttachedToWindow(), true);
-                    invalidate();
-                    return;
-                }
-                return;
-        }
+    public final boolean t() {
+        return false;
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.Q1) {
-            case 0:
-                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
-            case 1:
-                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
-            case 2:
-                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
-            default:
-                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
+    public final HashMap u() {
+        return this.b.d;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        if (i >= 0 && i < this.a.size()) {
+            return this.b.h.contains(Integer.valueOf(((uu6) this.a.get(i)).C));
         }
-    }
-
-    public k72(Activity activity, krd krdVar) {
-        super(activity);
-        this.U1 = krdVar;
-        this.R1 = new en(this);
-        hp hpVar = new hp(false, true, true);
-        this.T1 = hpVar;
-        hpVar.n(0.2f, 160L, d93.h);
-        hpVar.w(an.M(15.33f));
-        hpVar.setCallback(this);
-        hpVar.b = 5;
-    }
-
-    public k72(m72 m72Var, Context context) {
-        super(context);
-        this.U1 = m72Var;
-        this.S1 = 960;
-        this.R1 = new en(this);
-        hp hpVar = new hp(false, true, true);
-        this.T1 = hpVar;
-        hpVar.n(0.2f, 160L, d93.h);
-        hpVar.w(an.M(15.33f));
-        hpVar.b = 5;
-        hpVar.setCallback(this);
-    }
-
-    public k72(wp6 wp6Var, Activity activity) {
-        super(activity);
-        this.U1 = wp6Var;
-        this.R1 = new en(this);
-        hp hpVar = new hp(false, true, true);
-        this.T1 = hpVar;
-        hpVar.n(0.2f, 160L, d93.h);
-        hpVar.w(an.M(15.33f));
-        hpVar.setCallback(this);
-        hpVar.b = 5;
+        return false;
     }
 }

@@ -1,39 +1,11 @@
 package defpackage;
-public final class gw3 implements ie9 {
-    public static final Object c = new Object();
-    public volatile ie9 a;
-    public volatile Object b;
 
-    public static ie9 a(ie9 ie9Var) {
-        if (ie9Var instanceof gw3) {
-            return ie9Var;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = ie9Var;
-        return obj;
+import dalvik.system.DelegateLastClassLoader;
+public abstract class gw3 {
+    public static DelegateLastClassLoader a(ClassLoader classLoader, String str) {
+        return new DelegateLastClassLoader(str, classLoader);
     }
 
-    @Override
-    public final Object mo11get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.mo11get();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
-            }
-            return obj;
-        }
-        return obj2;
+    public static void b() {
     }
 }

@@ -1,10 +1,4 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.lang.ref.ReferenceQueue;
-import java.util.HashSet;
-import java.util.Set;
-public final class xm2 {
-    public final ReferenceQueue a = new ReferenceQueue();
-    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
+public final class xm2 extends roe {
+    public int s;
 }

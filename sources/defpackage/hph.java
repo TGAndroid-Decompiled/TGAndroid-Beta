@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class hph {
+
+import java.util.RandomAccess;
+public abstract class hph extends pgh implements ayh, RandomAccess {
 }

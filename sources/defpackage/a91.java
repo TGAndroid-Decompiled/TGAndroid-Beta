@@ -1,107 +1,92 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
 import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public class a91 extends e {
-    public y81 a;
-    public oo9 b;
-    public final ArrayList c;
-    public ArrayList d;
-    public int e;
+public final class a91 extends lff {
+    public m8 a;
+    public final Context b;
+    public final c65 c;
+    public final e d;
+    public final msa e;
+    public final p91 f;
 
-    public a91(Bundle bundle) {
-        super(bundle);
-        this.c = new ArrayList();
-        this.d = new ArrayList();
+    public a91(p91 p91Var, Context context, c65 c65Var, e eVar, msa msaVar) {
+        this.f = p91Var;
+        this.b = context;
+        this.c = c65Var;
+        this.d = eVar;
+        this.e = msaVar;
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new yf0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 14));
-        this.simpleActionBar.setTitle(qo6.M0(2131747477, null));
-        oo9 oo9Var = new oo9(context, null);
-        this.b = oo9Var;
-        oo9Var.z1();
-        this.b.setSectionsDrawBackground(true);
-        lh3 lh3Var = new lh3();
-        lh3Var.C = false;
-        lh3Var.m = false;
-        this.b.setItemAnimator(lh3Var);
-        this.b.setLayoutManager(new xh6());
-        oo9 oo9Var2 = this.b;
-        y81 y81Var = new y81(this);
-        this.a = y81Var;
-        oo9Var2.setAdapter(y81Var);
-        this.b.setOnItemClickListener(new tg0(this, (byte) 22));
-        frameLayout.addView(this.b);
-        h0();
-        return this.fragmentView;
-    }
-
-    @Override
-    public final oo9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    public final void h0() {
-        ArrayList arrayList;
-        boolean z = this.isPaused;
-        ArrayList arrayList2 = this.c;
-        if (!z && this.a != null) {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
+    public final void b(View view, int i, int i2) {
+        p91 p91Var = this.f;
+        kf9 a = p91Var.a(view);
+        ArrayList arrayList = p91Var.f;
+        a.setAdapter(((n91) arrayList.get(i)).c);
+        if (((n91) arrayList.get(i)).b != 1 && ((n91) arrayList.get(i)).b != 4) {
+            view.getContext();
+            a.setLayoutManager(new tb6());
         } else {
-            arrayList = null;
+            view.getContext();
+            a.setLayoutManager(new nd5(3));
         }
-        arrayList2.clear();
-        arrayList2.add(new z81(1, null));
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        boolean z2 = false;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList3.get(i);
-            i++;
-            arrayList2.add(new z81(2, (r81) obj));
-            z2 = true;
-        }
-        if (z2) {
-            arrayList2.add(new z81(3, null));
-            arrayList2.add(new z81(4, null));
-        }
-        arrayList2.add(new z81(3, null));
-        y81 y81Var = this.a;
-        if (y81Var != null) {
-            if (arrayList != null) {
-                y81Var.E(arrayList, arrayList2);
-            } else {
-                y81Var.f();
-            }
+        a.setTag(Integer.valueOf(((n91) arrayList.get(i)).b));
+        view.setTag(Integer.valueOf(((n91) arrayList.get(i)).b));
+        if (this.e != null) {
+            ((mf9) p91Var.n).L(view);
         }
     }
 
     @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public final View d(int i) {
+        Context context = this.b;
+        kf9 kf9Var = new kf9(context, null);
+        c65 c65Var = this.c;
+        if (c65Var != null) {
+            c65Var.b(kf9Var);
+        }
+        qe3 qe3Var = (qe3) kf9Var.getItemAnimator();
+        qe3Var.C = false;
+        qe3Var.m = false;
+        kf9Var.setClipToPadding(false);
+        if (i != 1 && i != 4 && c65Var != null) {
+            kf9Var.setSections(false);
+        }
+        kf9Var.setCaptureSectionsDecoratorAllowed(true);
+        p91 p91Var = this.f;
+        if (i == 1) {
+            kf9Var.setPadding(nm.M(2.0f), 0, 0, p91Var.w);
+        } else {
+            kf9Var.setPadding(0, 0, 0, p91Var.w);
+        }
+        kf9Var.setOnItemClickListener(new z81(this, kf9Var));
+        kf9Var.setOnItemLongClickListener(new ag(this, kf9Var, this.d, (byte) 9));
+        if (this.e == null) {
+            return kf9Var;
+        }
+        return new o91(kf9Var, context);
     }
 
     @Override
-    public final boolean onFragmentCreate() {
-        this.e = getArguments().getInt("type");
-        h0();
-        return super.onFragmentCreate();
+    public final int e() {
+        return this.f.f.size();
     }
 
     @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final int f(int i) {
+        return ((n91) this.f.f.get(i)).b;
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        return ((n91) this.f.f.get(i)).a;
+    }
+
+    @Override
+    public final int h(int i) {
+        return ((n91) this.f.f.get(i)).b;
     }
 }

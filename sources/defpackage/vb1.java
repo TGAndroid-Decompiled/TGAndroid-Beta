@@ -1,40 +1,32 @@
 package defpackage;
+public final class vb1 implements fw3 {
+    public final byte a;
+    public final bc1 b;
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class vb1 extends fp9 {
-    public boolean a;
-    public final gc1 b;
-
-    public vb1(gc1 gc1Var) {
-        this.b = gc1Var;
+    public vb1(bc1 bc1Var, byte b) {
+        this.a = b;
+        this.b = bc1Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int abs;
-        gc1 gc1Var = this.b;
-        ArrayList arrayList = gc1Var.x;
-        int K0 = gc1Var.b.K0();
-        boolean z = false;
-        if (K0 == -1) {
-            abs = 0;
-        } else {
-            abs = Math.abs(gc1Var.b.M0() - K0) + 1;
+    public final void a(xxa xxaVar, float f, float f2) {
+        float f3;
+        byte b = this.a;
+        bc1 bc1Var = this.b;
+        switch (b) {
+            case 0:
+                if (bc1Var.S) {
+                    f3 = f / 500.0f;
+                } else {
+                    f3 = 1.0f - (f / 500.0f);
+                }
+                bc1Var.g0 = f3;
+                bc1Var.fragmentView.invalidate();
+                return;
+            default:
+                bc1Var.J = f / 500.0f;
+                bc1Var.fragmentView.invalidate();
+                return;
         }
-        if (abs > 0) {
-            int size = gc1Var.c.j3.H.size();
-            if (!gc1Var.I && !gc1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
-                an.h3(new b31(this, (dc1) w50.g(1, arrayList), (byte) 9));
-            }
-        }
-        if (i2 != 0 && this.a) {
-            qy4 qy4Var = gc1Var.f;
-            if (i2 < 0) {
-                z = true;
-            }
-            qy4Var.e(z, true);
-        }
-        this.a = true;
     }
 }

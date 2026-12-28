@@ -1,76 +1,111 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
+import android.content.Context;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class npa {
-    public String a;
-    public TLRPC.InputPeer g;
-    public long h;
-    public long i;
-    public long j;
-    public long k;
-    public int l;
-    public double m;
-    public long n;
-    public long o;
-    public final wpa q;
-    public ArrayList b = new ArrayList();
-    public final HashSet c = new HashSet();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final ArrayList f = new ArrayList();
-    public int p = Integer.MAX_VALUE;
+public final class npa extends jf9 {
+    public final Context c;
+    public final uqa d;
 
-    public npa(wpa wpaVar) {
-        this.q = wpaVar;
+    public npa(uqa uqaVar, Context context) {
+        this.d = uqaVar;
+        this.c = context;
     }
 
-    public final void a(String str, long j, float f) {
-        this.d.put(str, Float.valueOf(f));
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.e;
-        hashMap.put(str, valueOf);
-        this.i = 0L;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            this.i = ((Long) entry.getValue()).longValue() + this.i;
+    @Override
+    public final boolean D(kg9 kg9Var) {
+        kqa[] kqaVarArr = this.d.i1;
+        if (kqaVarArr[5].a.size() == 0 && !kqaVarArr[5].g) {
+            return false;
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!str.equals(this.a)) {
-            long j2 = this.i;
-            long j3 = this.o;
-            if (j2 != j3) {
-                long j4 = this.n;
-                if (elapsedRealtime != j4) {
-                    double d = (j2 - j3) / ((elapsedRealtime - j4) / 1000.0d);
-                    double d2 = this.m;
-                    if (d2 == 0.0d) {
-                        this.m = d;
-                    } else {
-                        d = (d * 0.01d) + (0.99d * d2);
-                        this.m = d;
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        kqa[] kqaVarArr = this.d.i1;
+        if (kqaVarArr[5].a.size() == 0 && !kqaVarArr[5].g) {
+            return 1;
+        }
+        return kqaVarArr[5].a.size();
+    }
+
+    @Override
+    public final long c(int i) {
+        return i;
+    }
+
+    @Override
+    public final int d(int i) {
+        kqa[] kqaVarArr = this.d.i1;
+        if (kqaVarArr[5].a.size() == 0 && !kqaVarArr[5].g) {
+            return 11;
+        }
+        return 12;
+    }
+
+    @Override
+    public final void t(kg9 kg9Var, int i) {
+        char c;
+        if (kg9Var.f == 12) {
+            uqa uqaVar = this.d;
+            xa7 xa7Var = (xa7) uqaVar.i1[5].a.get(i);
+            TLRPC.Document I0 = xa7Var.I0();
+            if (I0 != null) {
+                View view = kg9Var.a;
+                if (view instanceof qy2) {
+                    qy2 qy2Var = (qy2) view;
+                    qy2Var.d(xa7Var.k.date, xa7Var, I0);
+                    boolean z = false;
+                    if (uqaVar.r1) {
+                        SparseArray[] sparseArrayArr = uqaVar.S0;
+                        if (xa7.E0(xa7Var.k) == uqaVar.c1) {
+                            c = 0;
+                        } else {
+                            c = 1;
+                        }
+                        if (sparseArrayArr[c].indexOfKey(xa7Var.j1()) >= 0) {
+                            z = true;
+                        }
+                        qy2Var.c(z, !uqaVar.U0);
+                        return;
                     }
-                    this.p = (int) (((this.h - j2) * 1000) / d);
-                    this.o = j2;
-                    this.n = elapsedRealtime;
+                    qy2Var.c(false, !uqaVar.U0);
                 }
             }
         }
-        int i = (int) ((((float) this.i) / ((float) this.h)) * 100.0f);
-        if (this.l != i) {
-            this.l = i;
-            this.q.getNotificationCenter().k(e38.x1, Long.valueOf(this.j));
-        }
     }
 
-    public final void b(int i) {
-        wpa wpaVar = this.q;
-        if (i == 100) {
-            wpaVar.H.l(this.j);
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        uqa uqaVar = this.d;
+        wie wieVar = uqaVar.u1;
+        Context context = this.c;
+        if (i == 11) {
+            nj G = uqa.G(5, uqaVar.c1, wieVar, context);
+            G.setLayoutParams(new wf9(-1, -1));
+            return new kg9(G);
         }
-        wpaVar.getNotificationCenter().k(e38.x1, Long.valueOf(this.j));
+        qy2 qy2Var = new qy2(wieVar, context, true);
+        qy2Var.setCanPreviewGif(true);
+        return new kg9(qy2Var);
+    }
+
+    @Override
+    public final void y(kg9 kg9Var) {
+        View view = kg9Var.a;
+        if (view instanceof qy2) {
+            ImageReceiver photoImage = ((qy2) view).getPhotoImage();
+            if (this.d.b0[0].y == 5) {
+                photoImage.x0 = true;
+                photoImage.u0(false);
+                return;
+            }
+            photoImage.x0 = false;
+            photoImage.v0();
+        }
     }
 }

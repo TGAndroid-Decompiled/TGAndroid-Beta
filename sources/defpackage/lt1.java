@@ -1,31 +1,37 @@
 package defpackage;
-public final class lt1 implements q7, aw1 {
-    public final rx1 a;
+public final class lt1 implements Runnable {
+    public final byte a;
+    public final mt1 b;
 
-    public lt1(rx1 rx1Var) {
-        this.a = rx1Var;
+    public lt1(mt1 mt1Var, byte b) {
+        this.a = b;
+        this.b = mt1Var;
     }
 
     @Override
-    public final void f() {
-        ica.d(new lo1(this.a, (byte) 0));
-    }
-
-    @Override
-    public final void m(String str) {
-        this.a.Da(str, false);
-    }
-
-    @Override
-    public final void n(int i) {
-        this.a.l(i, 0, true, 0, true, 0);
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void l(boolean z, boolean z2) {
+    public final void run() {
+        byte b = this.a;
+        mt1 mt1Var = this.b;
+        switch (b) {
+            case 0:
+                rs1 rs1Var = mt1Var.L.e0;
+                if (rs1Var != null) {
+                    rs1Var.X0 = false;
+                    oz1 oz1Var = rs1Var.Y0;
+                    if (oz1Var != null) {
+                        oz1Var.s(false);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                rs1 rs1Var2 = mt1Var.L.e0;
+                if (rs1Var2 != null) {
+                    rs1Var2.u1();
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,31 +1,17 @@
 package defpackage;
-public abstract class tdh {
-    public static rah a;
+public final class tdh implements mz7 {
+    public static final tdh a = new Object();
 
-    public static int a(luf lufVar) {
-        int i;
-        int i2 = 0;
-        for (Object obj : lufVar) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
+    static {
+        fhg.l(fhg.i(qmg.class, new ilg(1)));
     }
 
-    public static synchronized zch b(dch dchVar) {
-        zch zchVar;
-        synchronized (tdh.class) {
-            rah rahVar = a;
-            if (rahVar == null) {
-                rahVar = new rah((byte) 1);
-                a = rahVar;
-            }
-            zchVar = (zch) rahVar.c(dchVar);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return zchVar;
+        throw new ClassCastException();
     }
 }

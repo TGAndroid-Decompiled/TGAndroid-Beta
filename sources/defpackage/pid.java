@@ -1,31 +1,39 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class pid extends TLMethod {
-    public int limit;
-    public int offset_id;
-    public TLRPC.InputPeer peer;
+public final class pid extends oid {
+    public NativeByteBuffer bytes;
+    public int mtime;
+    public khd type;
 
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_stories.TL_stories_stories.TLdeserialize(inputSerializedData, i, z);
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
+            nativeByteBuffer.reuse();
+            this.bytes = null;
+        }
     }
 
     @Override
     public final String getName() {
-        return "stories.getStoriesArchive";
+        return "upload.file";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.type = khd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.mtime = inputSerializedData.readInt32(z);
+        this.bytes = inputSerializedData.readByteBuffer(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1271586794);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.offset_id);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(157948117);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.mtime);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

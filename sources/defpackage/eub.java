@@ -1,31 +1,23 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class eub implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final lvb b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class eub extends esb {
+    public boolean new_value;
 
-    public eub(lvb lvbVar, byte b) {
-        this.a = b;
-        this.b = lvbVar;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionToggleSignatures";
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        lvb lvbVar = this.b;
-        switch (b) {
-            case 0:
-                lvbVar.b1.x(3, false);
-                lvbVar.u0 = null;
-                return;
-            default:
-                bvb bvbVar = lvbVar.b1;
-                if (bvbVar != null) {
-                    bvbVar.x(4, false);
-                    return;
-                }
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.new_value = inputSerializedData.readBool(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(648939889);
+        outputSerializedData.writeBool(this.new_value);
     }
 }

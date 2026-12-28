@@ -1,473 +1,276 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ih2 extends e implements a38 {
-    public xj9 H;
-    public final ArrayList I;
-    public TLRPC.Chat a;
-    public TLRPC.ChatFull b;
-    public final long c;
-    public ArrayList d;
-    public FrameLayout e;
-    public oo9 f;
-    public hh2 h;
-    public final ArrayList n;
-    public LinearLayout r;
-    public int s;
-    public byte w;
-    public xj9 x;
-    public xj9 y;
+import android.animation.ValueAnimator;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.StickersActivity;
+public final class ih2 extends tb6 {
+    public final byte I;
+    public final Object J;
 
-    public ih2(Bundle bundle) {
-        super(bundle);
-        this.d = new ArrayList();
-        this.n = new ArrayList();
-        this.s = -1;
-        this.I = new ArrayList();
-        this.c = bundle.getLong("chat_id", 0L);
+    public ih2(ViewGroup viewGroup, byte b) {
+        super(0, false);
+        this.I = b;
+        this.J = viewGroup;
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(qo6.M0(2131745951, null));
-        this.simpleActionBar.setBackButtonImage(2131231249);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 27));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.n.addAll(getMediaDataController().n);
-        or5 or5Var = new or5(context);
-        or5Var.setText(qo6.M0(2131753713, null));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.r = linearLayout;
-        linearLayout.setOrientation(1);
-        this.r.setClickable(true);
-        xj9 xj9Var = new xj9(context, null);
-        this.x = xj9Var;
-        xj9Var.c(qo6.M0(2131754244, null), false, true);
-        xj9 xj9Var2 = new xj9(context, null);
-        this.y = xj9Var2;
-        xj9Var2.c(qo6.M0(2131744819, null), false, true);
-        xj9 xj9Var3 = new xj9(context, null);
-        this.H = xj9Var3;
-        xj9Var3.c(qo6.M0(2131747744, null), false, false);
-        this.r.addView(or5Var, tzg.o(-1, -2));
-        this.r.addView(this.x, tzg.o(-1, -2));
-        this.r.addView(this.y, tzg.o(-1, -2));
-        this.r.addView(this.H, tzg.o(-1, -2));
-        ArrayList arrayList = this.I;
-        arrayList.clear();
-        arrayList.add(this.x);
-        arrayList.add(this.y);
-        arrayList.add(this.H);
-        this.x.setOnClickListener(new View.OnClickListener(this) {
-            public final ih2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                final ih2 ih2Var = this.b;
-                switch (b) {
-                    case 0:
-                        an.h3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r2;
-                                ih2 ih2Var2 = ih2Var;
-                                switch (b2) {
-                                    case 0:
-                                        ih2Var2.i0(2, true);
-                                        return;
-                                    case 1:
-                                        ih2Var2.i0(1, true);
-                                        return;
-                                    default:
-                                        ih2Var2.i0(0, true);
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    case 1:
-                        an.h3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r2;
-                                ih2 ih2Var2 = ih2Var;
-                                switch (b2) {
-                                    case 0:
-                                        ih2Var2.i0(2, true);
-                                        return;
-                                    case 1:
-                                        ih2Var2.i0(1, true);
-                                        return;
-                                    default:
-                                        ih2Var2.i0(0, true);
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    default:
-                        an.h3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r2;
-                                ih2 ih2Var2 = ih2Var;
-                                switch (b2) {
-                                    case 0:
-                                        ih2Var2.i0(2, true);
-                                        return;
-                                    case 1:
-                                        ih2Var2.i0(1, true);
-                                        return;
-                                    default:
-                                        ih2Var2.i0(0, true);
-                                        return;
-                                }
-                            }
-                        });
-                        return;
+    public final void R(ij2 ij2Var, hg9 hg9Var, v4 v4Var) {
+        byte b = this.I;
+        Object obj = this.J;
+        switch (b) {
+            case 2:
+                super.R(ij2Var, hg9Var, v4Var);
+                if (!((mm4) obj).isEnabled()) {
+                    v4Var.p(false);
+                    return;
                 }
-            }
-        });
-        this.y.setOnClickListener(new View.OnClickListener(this) {
-            public final ih2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                final ih2 ih2Var = this.b;
-                switch (b) {
-                    case 0:
-                        an.h3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r2;
-                                ih2 ih2Var2 = ih2Var;
-                                switch (b2) {
-                                    case 0:
-                                        ih2Var2.i0(2, true);
-                                        return;
-                                    case 1:
-                                        ih2Var2.i0(1, true);
-                                        return;
-                                    default:
-                                        ih2Var2.i0(0, true);
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    case 1:
-                        an.h3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r2;
-                                ih2 ih2Var2 = ih2Var;
-                                switch (b2) {
-                                    case 0:
-                                        ih2Var2.i0(2, true);
-                                        return;
-                                    case 1:
-                                        ih2Var2.i0(1, true);
-                                        return;
-                                    default:
-                                        ih2Var2.i0(0, true);
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    default:
-                        an.h3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r2;
-                                ih2 ih2Var2 = ih2Var;
-                                switch (b2) {
-                                    case 0:
-                                        ih2Var2.i0(2, true);
-                                        return;
-                                    case 1:
-                                        ih2Var2.i0(1, true);
-                                        return;
-                                    default:
-                                        ih2Var2.i0(0, true);
-                                        return;
-                                }
-                            }
-                        });
-                        return;
+                return;
+            case 9:
+                super.R(ij2Var, hg9Var, v4Var);
+                if (((sff) obj).c0) {
+                    v4Var.p(false);
+                    return;
                 }
-            }
-        });
-        this.H.setOnClickListener(new View.OnClickListener(this) {
-            public final ih2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                final ih2 ih2Var = this.b;
-                switch (b) {
-                    case 0:
-                        an.h3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r2;
-                                ih2 ih2Var2 = ih2Var;
-                                switch (b2) {
-                                    case 0:
-                                        ih2Var2.i0(2, true);
-                                        return;
-                                    case 1:
-                                        ih2Var2.i0(1, true);
-                                        return;
-                                    default:
-                                        ih2Var2.i0(0, true);
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    case 1:
-                        an.h3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r2;
-                                ih2 ih2Var2 = ih2Var;
-                                switch (b2) {
-                                    case 0:
-                                        ih2Var2.i0(2, true);
-                                        return;
-                                    case 1:
-                                        ih2Var2.i0(1, true);
-                                        return;
-                                    default:
-                                        ih2Var2.i0(0, true);
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    default:
-                        an.h3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r2;
-                                ih2 ih2Var2 = ih2Var;
-                                switch (b2) {
-                                    case 0:
-                                        ih2Var2.i0(2, true);
-                                        return;
-                                    case 1:
-                                        ih2Var2.i0(1, true);
-                                        return;
-                                    default:
-                                        ih2Var2.i0(0, true);
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                }
-            }
-        });
-        xj9 xj9Var4 = this.x;
-        int i = ord.X5;
-        int v0 = ord.v0(null, i, false);
-        int i2 = ord.c6;
-        qsd.R(xj9Var4, ord.e0(v0, ord.v0(null, i2, false)), qsd.M(i), qsd.M(i2), null);
-        qsd.R(this.y, ord.e0(ord.v0(null, i, false), ord.v0(null, i2, false)), qsd.M(i), qsd.M(i2), null);
-        qsd.R(this.H, ord.e0(ord.v0(null, i, false), ord.v0(null, i2, false)), qsd.M(i), qsd.M(i2), null);
-        i0(this.w, false);
-        oo9 oo9Var = new oo9(context, null);
-        this.f = oo9Var;
-        oo9Var.setLayoutManager(new xh6());
-        oo9 oo9Var2 = this.f;
-        hh2 hh2Var = new hh2(this, context);
-        this.h = hh2Var;
-        oo9Var2.setAdapter(hh2Var);
-        this.f.setOnItemClickListener(new t(this, (byte) 12));
-        frameLayout.addView(this.f, tzg.g());
-        this.f.z1();
-        this.f.setSectionsDrawBackground(true);
-        this.e = frameLayout;
-        this.fragmentView = frameLayout;
-        this.h.f();
-        return this.e;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i2 == this.currentAccount) {
-            if (i == e38.e5) {
-                ArrayList arrayList = this.n;
-                arrayList.clear();
-                arrayList.addAll(getMediaDataController().n);
-                this.h.f();
-            } else if (i == e38.A1 && ((Long) objArr[0]).longValue() == (-this.c)) {
-                yw5 yw5Var = this.parentLayout;
-                if (yw5Var != null && yw5Var.getLastFragment() == this) {
-                    finishFragment();
-                } else {
-                    removeSelfFromStack();
-                }
-            }
+                return;
+            default:
+                super.R(ij2Var, hg9Var, v4Var);
+                return;
         }
     }
 
     @Override
-    public final oo9 getListViewForSimpleGlass() {
-        return this.f;
+    public final int V0(hg9 hg9Var) {
+        byte b = this.I;
+        Object obj = this.J;
+        switch (b) {
+            case 7:
+                if (((t4f) obj).l3) {
+                    return nm.q.y;
+                }
+                return super.V0(hg9Var);
+            case 8:
+                if (((awe) obj).l3) {
+                    return nm.q.y;
+                }
+                return super.V0(hg9Var);
+            default:
+                return super.V0(hg9Var);
+        }
     }
 
     @Override
-    public final ArrayList getThemeDescriptions() {
-        return c7h.a(new k30(this, (byte) 4), ord.X5, ord.A6, ord.t6, ord.c6, ord.U6, ord.v6, ord.j7, ord.Z5, ord.a6, ord.I6, ord.J6, ord.K6, ord.L6);
+    public final void j1(boolean z) {
+        int i;
+        switch (this.I) {
+            case 3:
+                super.j1(z);
+                e87 e87Var = ((f87) this.J).b;
+                if (z) {
+                    i = -1;
+                } else {
+                    i = 1;
+                }
+                e87Var.setTranslationY(nm.M(6.0f) * i);
+                return;
+            default:
+                super.j1(z);
+                return;
+        }
     }
 
-    public final void i0(int i, boolean z) {
-        if (this.s != i) {
-            this.s = i;
-            int i2 = 0;
-            while (true) {
-                ArrayList arrayList = this.I;
-                boolean z2 = true;
-                if (i2 >= arrayList.size()) {
-                    break;
+    @Override
+    public final int l0(int i, ij2 ij2Var, hg9 hg9Var) {
+        float f;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        byte b = this.I;
+        Object obj = this.J;
+        boolean z4 = false;
+        switch (b) {
+            case 1:
+                if (((bl4) obj).N.h()) {
+                    i = 0;
                 }
-                xj9 xj9Var = (xj9) arrayList.get(i2);
-                if (i != i2) {
-                    z2 = false;
-                }
-                xj9Var.a(z2, z);
-                i2++;
-            }
-            ArrayList arrayList2 = this.n;
-            if (i == 1) {
-                if (z) {
-                    this.d.clear();
-                    int size = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        Object obj = arrayList2.get(i3);
-                        i3++;
-                        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) obj;
-                        if (tL_availableReaction.reaction.equals("👍") || tL_availableReaction.reaction.equals("👎")) {
-                            this.d.add(tL_availableReaction.reaction);
+                return super.l0(i, ij2Var, hg9Var);
+            case 4:
+                vc9 vc9Var = (vc9) obj;
+                sc8 sc8Var = vc9Var.b;
+                if (i < 0 && vc9Var.F0 != 0.0f) {
+                    float pullingLeftProgress = vc9Var.getPullingLeftProgress();
+                    vc9Var.F0 += i;
+                    float pullingLeftProgress2 = vc9Var.getPullingLeftProgress();
+                    if (pullingLeftProgress > 1.0f) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (pullingLeftProgress2 > 1.0f) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    if (z2 != z3) {
+                        try {
+                            sc8Var.performHapticFeedback(3);
+                        } catch (Exception unused) {
                         }
                     }
-                    if (this.d.isEmpty() && arrayList2.size() >= 2) {
-                        this.d.add(((TLRPC.TL_availableReaction) arrayList2.get(0)).reaction);
-                        this.d.add(((TLRPC.TL_availableReaction) arrayList2.get(1)).reaction);
+                    float f2 = vc9Var.F0;
+                    if (f2 < 0.0f) {
+                        i = (int) f2;
+                        vc9Var.F0 = 0.0f;
+                    } else {
+                        i = 0;
                     }
+                    u6a u6aVar = vc9Var.W;
+                    if (u6aVar != null) {
+                        u6aVar.invalidate();
+                    }
+                    sc8Var.invalidate();
                 }
-                hh2 hh2Var = this.h;
-                if (hh2Var != null && z) {
-                    hh2Var.p(2, arrayList2.size() + 1);
+                int l0 = super.l0(i, ij2Var, hg9Var);
+                if (i > 0 && l0 == 0 && sc8Var.getScrollState() == 1 && vc9Var.n()) {
+                    ValueAnimator valueAnimator = vc9Var.C0;
+                    if (valueAnimator != null) {
+                        valueAnimator.removeAllListeners();
+                        vc9Var.C0.cancel();
+                    }
+                    int i2 = (vc9Var.getPullingLeftProgress() > 1.0f ? 1 : (vc9Var.getPullingLeftProgress() == 1.0f ? 0 : -1));
+                    if (i2 > 0) {
+                        f = 0.05f;
+                    } else {
+                        f = 0.6f;
+                    }
+                    vc9Var.F0 = (i * f) + vc9Var.F0;
+                    float pullingLeftProgress3 = vc9Var.getPullingLeftProgress();
+                    if (i2 > 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (pullingLeftProgress3 > 1.0f) {
+                        z4 = true;
+                    }
+                    if (z != z4) {
+                        try {
+                            sc8Var.performHapticFeedback(3);
+                        } catch (Exception unused2) {
+                        }
+                    }
+                    u6a u6aVar2 = vc9Var.W;
+                    if (u6aVar2 != null) {
+                        u6aVar2.invalidate();
+                    }
+                    sc8Var.invalidate();
                 }
-            } else if (!this.d.isEmpty()) {
-                this.d.clear();
-                hh2 hh2Var2 = this.h;
-                if (hh2Var2 != null && z) {
-                    hh2Var2.q(2, arrayList2.size() + 1);
-                }
-            }
-            hh2 hh2Var3 = this.h;
-            if (hh2Var3 != null && z) {
-                hh2Var3.g(1);
-            }
-            hh2 hh2Var4 = this.h;
-            if (hh2Var4 != null && !z) {
-                hh2Var4.f();
-            }
+                return l0;
+            default:
+                return super.l0(i, ij2Var, hg9Var);
         }
     }
 
     @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public final int n0(int i, ij2 ij2Var, hg9 hg9Var) {
+        byte b = this.I;
+        Object obj = this.J;
+        switch (b) {
+            case 0:
+                uh2 uh2Var = (uh2) obj;
+                if (!uh2Var.U && uh2Var.R == 0 && uh2Var.I.size() == 0) {
+                    return 0;
+                }
+                return super.n0(i, ij2Var, hg9Var);
+            case 5:
+                msa msaVar = (msa) obj;
+                if (i > 0 && msaVar.R != null) {
+                    int i2 = 0;
+                    while (i2 < i) {
+                        int min = Math.min(i - i2, Math.max(1, Math.round((msaVar.getHeight() - msaVar.b0) * 0.5f)));
+                        float p = msaVar.p();
+                        if (!Float.isInfinite(p)) {
+                            min = Math.min(min, Math.max(0, Math.round(p - msaVar.b0)));
+                        }
+                        if (min != 0) {
+                            int n0 = super.n0(min, ij2Var, hg9Var);
+                            i2 += n0;
+                            if (n0 < min) {
+                                return i2;
+                            }
+                        } else {
+                            return i2;
+                        }
+                    }
+                    return i2;
+                }
+                return super.n0(i, ij2Var, hg9Var);
+            default:
+                return super.n0(i, ij2Var, hg9Var);
+        }
     }
 
     @Override
-    public final boolean onFragmentCreate() {
-        kq7 messagesController = getMessagesController();
-        long j = this.c;
-        TLRPC.Chat O0 = messagesController.O0(Long.valueOf(j));
-        this.a = O0;
-        if (O0 == null) {
-            TLRPC.Chat R = at7.b0(this.currentAccount).R(j);
-            this.a = R;
-            if (R != null) {
-                getMessagesController().h4(this.a, true);
-                if (this.b == null) {
-                    TLRPC.ChatFull I0 = at7.b0(this.currentAccount).I0(this.c, yg2.T(this.a), new CountDownLatch(1), false, false, 0);
-                    this.b = I0;
-                    if (I0 == null) {
-                        return false;
-                    }
-                }
-            } else {
+    public final void u0(RecyclerView recyclerView, hg9 hg9Var, int i) {
+        switch (this.I) {
+            case 1:
+                tk4 tk4Var = new tk4(this, recyclerView.getContext());
+                tk4Var.a = i;
+                v0(tk4Var);
+                return;
+            case 9:
+                nff nffVar = new nff(this, recyclerView.getContext());
+                nffVar.a = i;
+                v0(nffVar);
+                return;
+            default:
+                super.u0(recyclerView, hg9Var, i);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x0() {
+        switch (this.I) {
+            case 1:
+                return true;
+            case 2:
+            case 3:
+            case 6:
                 return false;
-            }
+            case 4:
+            case 5:
+            default:
+                return super.x0();
         }
-        getNotificationCenter().b(this, e38.e5);
-        getNotificationCenter().b(this, e38.A1);
-        return super.onFragmentCreate();
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        kq7 messagesController = getMessagesController();
-        int i = this.s;
-        ArrayList arrayList = this.d;
-        messagesController.getClass();
-        ?? tLMethod = new TLMethod();
-        long j = this.c;
-        tLMethod.peer = messagesController.n1(-j);
-        if (i == 2) {
-            tLMethod.available_reactions = new TLObject();
-        } else if (i == 0) {
-            tLMethod.available_reactions = new TLObject();
-        } else {
-            h2c h2cVar = new h2c();
-            tLMethod.available_reactions = h2cVar;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
-                tL_reactionEmoji.emoticon = (String) arrayList.get(i2);
-                h2cVar.reactions.add(tL_reactionEmoji);
-            }
+    public final void y0(hg9 hg9Var, int[] iArr) {
+        switch (this.I) {
+            case 6:
+                iArr[1] = ((StickersActivity) this.J).a.getHeight();
+                return;
+            default:
+                super.y0(hg9Var, iArr);
+                return;
         }
-        messagesController.getConnectionsManager().sendRequest(tLMethod, new zl7(messagesController, j, (Object) tLMethod, (byte) 5));
-        getNotificationCenter().n(this, e38.e5);
-        getNotificationCenter().n(this, e38.A1);
     }
 
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public ih2(Object obj, byte b) {
+        super(1, false);
+        this.I = b;
+        this.J = obj;
+    }
+
+    public ih2(Object obj, byte b, boolean z) {
+        this.I = b;
+        this.J = obj;
+    }
+
+    public ih2(t4f t4fVar, int i) {
+        super(i, false);
+        this.I = (byte) 7;
+        this.J = t4fVar;
     }
 }

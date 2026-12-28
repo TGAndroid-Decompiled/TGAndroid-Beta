@@ -1,67 +1,37 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class hg8 implements Runnable {
-    public final byte a;
-    public final rh8 b;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class hg8 extends cg0 {
+    public final Paint K;
+    public long L;
+    public Drawable M;
+    public Drawable N;
+    public final lg8 O;
 
-    public hg8(rh8 rh8Var, byte b) {
-        this.a = b;
-        this.b = rh8Var;
+    public hg8(lg8 lg8Var, Context context) {
+        super(context);
+        this.O = lg8Var;
+        this.K = new Paint(1);
     }
 
     @Override
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
-        int i = 0;
-        rh8 rh8Var = this.b;
-        switch (b) {
-            case 0:
-                ViewGroup[] viewGroupArr = rh8Var.d0;
-                if (viewGroupArr != null && (viewGroup = viewGroupArr[0]) != null && viewGroup.getVisibility() == 0) {
-                    rh8Var.c0[0].requestFocus();
-                    an.J3(rh8Var.c0[0]);
-                    return;
-                }
-                return;
-            case 1:
-                rh8Var.presentFragment(rh8Var.l1, true);
-                rh8Var.l1 = null;
-                return;
-            case 2:
-                EditTextBoldCursor[] editTextBoldCursorArr = rh8Var.e0;
-                if (editTextBoldCursorArr != null) {
-                    rh8Var.T1(editTextBoldCursorArr[0]);
-                    return;
-                }
-                return;
-            case 3:
-                an.J3(rh8Var.c0[2]);
-                return;
-            case 4:
-                break;
-            case 5:
-                rh8Var.I1();
-                return;
-            default:
-                rh8Var.finishFragment();
-                return;
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hg8.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        super.onMeasure(i, i2);
+        lg8 lg8Var = this.O;
+        uu6 uu6Var = lg8Var.N;
+        if (uu6Var != null && uu6Var.M) {
+            z = true;
+        } else {
+            z = false;
         }
-        while (i < rh8Var.g0.getChildCount()) {
-            View childAt = rh8Var.g0.getChildAt(i);
-            if (childAt instanceof qh8) {
-                rh8Var.g0.removeView(childAt);
-                i--;
-            }
-            i++;
-        }
-        rh8Var.I1();
-        rh8Var.u1.clear();
-        rh8Var.t1.clear();
-        rh8Var.H.values.clear();
-        rh8Var.c2();
+        lg8Var.l(z);
     }
 }

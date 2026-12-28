@@ -1,62 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ui4 {
-    public final pi4 a;
-    public final long c;
-    public long d;
-    public long e;
-    public long f;
-    public long g;
-    public boolean h;
-    public float j;
-    public float k;
-    public float m;
-    public float n;
-    public float o;
-    public long p;
-    public final vi4 q;
-    public final long b = vi4.g.nextLong();
-    public final ArrayList i = new ArrayList();
-    public float l = Float.MAX_VALUE;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import android.widget.PopupWindow;
+public final class ui4 implements PopupWindow.OnDismissListener {
+    public final byte a;
+    public final FrameLayout b;
+    public final View c;
+    public final ViewTreeObserver.OnPreDrawListener d;
+    public final ViewGroup e;
 
-    public ui4(vi4 vi4Var, pi4 pi4Var, long j) {
-        this.q = vi4Var;
-        this.a = pi4Var;
-        this.p = j;
-        this.f = j;
-        this.c = j;
-        b(pi4Var, j);
+    public ui4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
+        this.a = b;
+        this.e = viewGroup;
+        this.c = view;
+        this.b = frameLayout;
+        this.d = onPreDrawListener;
     }
 
-    public final void a(long j) {
-        long j2 = this.f;
-        if (j2 >= 0 && !this.h) {
-            this.d = (j - j2) + this.d;
-            this.e = Math.max(0L, Math.min(j, this.q.f + 15000) - this.f) + this.e;
-            this.f = j;
+    @Override
+    public final void onDismiss() {
+        byte b = this.a;
+        View view = this.c;
+        ViewGroup viewGroup = this.e;
+        switch (b) {
+            case 0:
+                ((cj4) viewGroup).y = null;
+                t91 t91Var = (t91) view;
+                t91Var.animate().cancel();
+                t91Var.animate().alpha(0.0f).setDuration(150L).setListener(new ti4(this, (byte) 0));
+                return;
+            default:
+                ((fc6) viewGroup).s = null;
+                t91 t91Var2 = (t91) view;
+                t91Var2.animate().cancel();
+                t91Var2.animate().alpha(0.0f).setDuration(150L).setListener(new ti4(this, (byte) 22));
+                return;
         }
-    }
-
-    public final void b(pi4 pi4Var, long j) {
-        float f = pi4Var.g;
-        float f2 = pi4Var.f;
-        float f3 = this.m;
-        if (f3 > 0.0f && (f2 > this.o || f < this.n)) {
-            if (j - this.p >= 300) {
-                this.i.add(new float[]{this.l, f3});
-            }
-            this.l = Float.MAX_VALUE;
-            this.m = 0.0f;
-            this.p = j;
-        }
-        float f4 = this.l;
-        this.n = f2;
-        this.l = Math.min(f4, f2);
-        float f5 = this.m;
-        this.o = f;
-        this.m = Math.max(f5, f);
-        this.j = pi4Var.h;
-        this.k = pi4Var.i;
     }
 }

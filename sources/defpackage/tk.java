@@ -1,9 +1,10 @@
 package defpackage;
+public final class tk {
+    public final byte[] a;
+    public final int b;
 
-import android.widget.TextView;
-public final class tk extends pj6 {
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+    public tk(int i, byte[] bArr) {
+        this.a = bArr;
+        this.b = i;
     }
 }

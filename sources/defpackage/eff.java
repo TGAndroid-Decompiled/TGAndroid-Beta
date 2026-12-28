@@ -1,12 +1,16 @@
 package defpackage;
 
-import android.app.AlertDialog;
-public final class eff extends hch {
-    public final AlertDialog a;
-    public final d3b b;
+import org.telegram.ui.ActionBar.e;
+public final class eff {
+    public final e a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public float g;
 
-    public eff(d3b d3bVar, AlertDialog alertDialog) {
-        this.a = alertDialog;
-        this.b = d3bVar;
+    public eff(e eVar) {
+        this.a = eVar;
     }
 }

@@ -1,25 +1,29 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class shg extends c4 implements qv9 {
-    public static final Parcelable.Creator<shg> CREATOR = new mag((byte) 20);
-    public final Status a;
+import java.util.AbstractMap;
+public final class shg extends teg {
+    public final xhg h;
 
-    public shg(Status status) {
-        this.a = status;
+    public shg(xhg xhgVar) {
+        super((byte) 1);
+        this.h = xhgVar;
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final Object get(int i) {
+        xhg xhgVar = this.h;
+        u9i.a(i, xhgVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = xhgVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.k(parcel, 1, this.a, i);
-        g6h.s(parcel, r);
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

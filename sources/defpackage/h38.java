@@ -1,32 +1,30 @@
 package defpackage;
 
-import android.app.Notification;
-import android.media.session.MediaSession;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-public abstract class h38 {
-    public static Notification.MediaStyle a() {
-        return new Notification.MediaStyle();
-    }
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.animation.Interpolator;
+public final class h38 {
+    public final BitmapDrawable a;
+    public final Rect c;
+    public Interpolator d;
+    public long e;
+    public final Rect f;
+    public int g;
+    public long i;
+    public boolean j;
+    public boolean k;
+    public jf4 l;
+    public float b = 1.0f;
+    public float h = 1.0f;
 
-    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
-        if (iArr != null) {
-            e(mediaStyle, iArr);
+    public h38(BitmapDrawable bitmapDrawable, Rect rect) {
+        this.a = bitmapDrawable;
+        this.f = rect;
+        Rect rect2 = new Rect(rect);
+        this.c = rect2;
+        if (bitmapDrawable != null) {
+            bitmapDrawable.setAlpha((int) (this.b * 255.0f));
+            bitmapDrawable.setBounds(rect2);
         }
-        if (mediaSessionCompat$Token != null) {
-            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
-        }
-        return mediaStyle;
-    }
-
-    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
-        mediaStyle.setMediaSession(token);
-    }
-
-    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
-        builder.setStyle(mediaStyle);
-    }
-
-    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
-        mediaStyle.setShowActionsInCompactView(iArr);
     }
 }

@@ -1,47 +1,26 @@
 package defpackage;
 
-import android.view.View;
-public final class zg5 implements View.OnClickListener {
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+public final class zg5 implements Runnable {
     public final byte a;
-    public final jh5 b;
+    public final GroupCallMessage b;
 
-    public zg5(jh5 jh5Var, byte b) {
+    public zg5(GroupCallMessage groupCallMessage, byte b) {
         this.a = b;
-        this.b = jh5Var;
+        this.b = groupCallMessage;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        jh5 jh5Var = this.b;
+        GroupCallMessage groupCallMessage = this.b;
         switch (b) {
             case 0:
-                if (!jh5Var.a() && !jh5Var.d) {
-                    jh5Var.d = false;
-                    if (!jh5Var.f) {
-                        jh5Var.f = true;
-                        jh5Var.b.c();
-                    }
-                    if (!jh5Var.e) {
-                        jh5Var.a.dismiss();
-                        return;
-                    }
-                    return;
-                }
+                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
                 return;
             default:
-                if (!jh5Var.a() && !jh5Var.d) {
-                    jh5Var.d = false;
-                    if (!jh5Var.f) {
-                        jh5Var.f = true;
-                        jh5Var.b.c();
-                    }
-                    if (!jh5Var.e) {
-                        jh5Var.a.dismiss();
-                        return;
-                    }
-                    return;
-                }
+                groupCallMessage.notifyStateUpdate();
                 return;
         }
     }

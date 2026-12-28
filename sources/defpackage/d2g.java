@@ -1,56 +1,30 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public abstract class d2g {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public abstract class d2g extends Binder implements IInterface {
+    public d2g(String str) {
+        attachInterface(this, str);
+    }
 
-    public static ArrayList a(qhe qheVar) {
-        boolean z;
-        if (qheVar != null && !b) {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
             }
-            arrayList.add(qheVar);
-            z = true;
         } else {
-            z = false;
+            parcel.enforceInterface(getInterfaceDescriptor());
         }
-        b();
-        if (z) {
-            return null;
-        }
-        return c;
+        return a(i, parcel, parcel2, i2);
     }
 
-    public static void b() {
-        if (!a && !b) {
-            a = true;
-            c = new ArrayList();
-            d = new LongSparseArray();
-            Utilities.e.b(new wd((byte) 12));
-        }
-    }
-
-    public static void c(h31 h31Var) {
-        if (h31Var != null && h31Var.d != null) {
-            b();
-            h31 h31Var2 = (h31) d.get(h31Var.a);
-            if (h31Var2 != null) {
-                h31Var2.d = h31Var.d;
-            } else {
-                c.add(h31Var);
-                d.put(h31Var.a, h31Var);
-            }
-            an.r(new wd((byte) 11));
-            an.i3(new wd((byte) 11), 1000L);
-        }
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

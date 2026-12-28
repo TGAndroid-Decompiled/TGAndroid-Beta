@@ -1,15 +1,30 @@
 package defpackage;
-public final class yl9 extends gja {
-    public final am9 e;
 
-    public yl9(am9 am9Var, xl9 xl9Var) {
-        super(xl9Var);
-        this.e = am9Var;
+import android.content.res.Resources;
+import j$.util.Objects;
+public final class yl9 {
+    public final Resources a;
+    public final Resources.Theme b;
+
+    public yl9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
     }
 
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.e.n = null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && yl9.class == obj.getClass()) {
+            yl9 yl9Var = (yl9) obj;
+            if (this.a.equals(yl9Var.a) && Objects.equals(this.b, yl9Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 }

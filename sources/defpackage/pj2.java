@@ -1,37 +1,79 @@
 package defpackage;
+public final class pj2 implements f1a {
+    public final qj2 a;
+    public final d1a b;
+    public final int c;
+    public boolean d;
+    public final qj2 e;
 
-import org.telegram.tgnet.TLRPC;
-public final class pj2 extends uh2 {
-    public final boolean[] g1;
-    public final long h1;
-    public final hk2 i1;
-
-    public pj2(hk2 hk2Var, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, long j3) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.i1 = hk2Var;
-        this.g1 = zArr;
-        this.h1 = j3;
+    public pj2(qj2 qj2Var, qj2 qj2Var2, d1a d1aVar, int i) {
+        this.e = qj2Var;
+        this.a = qj2Var2;
+        this.b = d1aVar;
+        this.c = i;
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            hk2 hk2Var = this.i1;
-            if (x51.a(hk2Var)) {
-                long j = this.h1;
-                if (j > 0) {
-                    TLRPC.User b2 = getMessagesController().b2(Long.valueOf(j));
-                    if (b2 != null) {
-                        x51.C(b2.first_name, hk2Var).j();
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.Chat O0 = getMessagesController().O0(Long.valueOf(-j));
-                if (O0 != null) {
-                    x51.C(O0.title, hk2Var).j();
-                }
-            }
+    public final int a() {
+        return 0;
+    }
+
+    public final void b() {
+        if (!this.d) {
+            qj2 qj2Var = this.e;
+            wq wqVar = qj2Var.h;
+            int[] iArr = qj2Var.b;
+            int i = this.c;
+            wqVar.i(iArr[i], qj2Var.c[i], 0, null, qj2Var.N);
+            this.d = true;
         }
+    }
+
+    @Override
+    public final boolean d() {
+        qj2 qj2Var = this.e;
+        if (!qj2Var.z() && this.b.A(qj2Var.V)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int o(long j) {
+        qj2 qj2Var = this.e;
+        if (qj2Var.z()) {
+            return 0;
+        }
+        boolean z = qj2Var.V;
+        d1a d1aVar = this.b;
+        int x = d1aVar.x(j, z);
+        pi0 pi0Var = qj2Var.P;
+        if (pi0Var != null) {
+            x = Math.min(x, pi0Var.d(this.c + 1) - d1aVar.v());
+        }
+        d1aVar.L(x);
+        if (x > 0) {
+            b();
+        }
+        return x;
+    }
+
+    @Override
+    public final int p(dy3 dy3Var, wb3 wb3Var, int i) {
+        qj2 qj2Var = this.e;
+        if (!qj2Var.z()) {
+            pi0 pi0Var = qj2Var.P;
+            d1a d1aVar = this.b;
+            if (pi0Var != null && pi0Var.d(this.c + 1) <= d1aVar.v()) {
+                return -3;
+            }
+            b();
+            return d1aVar.F(dy3Var, wb3Var, i, qj2Var.V);
+        }
+        return -3;
+    }
+
+    @Override
+    public final void e() {
     }
 }

@@ -1,37 +1,47 @@
 package defpackage;
-public abstract class s3g {
-    public static u31 a(int i, s31 s31Var, int i2) {
-        int i3 = i2 & 2;
-        s31 s31Var2 = s31.a;
-        if (i3 != 0) {
-            s31Var = s31Var2;
-        }
-        if (i != -2) {
-            if (i != -1) {
-                if (i != 0) {
-                    if (i != Integer.MAX_VALUE) {
-                        if (s31Var == s31Var2) {
-                            return new u31(i);
-                        }
-                        return new gx2(i, s31Var);
-                    }
-                    return new u31(Integer.MAX_VALUE);
-                } else if (s31Var == s31Var2) {
-                    return new u31(0);
-                } else {
-                    return new gx2(1, s31Var);
-                }
-            } else if (s31Var == s31Var2) {
-                return new gx2(1, s31.b);
+
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
+public final class s3g implements w75, x75 {
+    public final t3g a;
+
+    public s3g(t3g t3gVar) {
+        this.a = t3gVar;
+    }
+
+    @Override
+    public final void onConnected(Bundle bundle) {
+        t3g t3gVar = this.a;
+        dvh.h(t3gVar.L);
+        nsa nsaVar = t3gVar.w;
+        dvh.h(nsaVar);
+        nsaVar.B(new r3g(t3gVar));
+    }
+
+    @Override
+    public final void onConnectionFailed(vu2 vu2Var) {
+        boolean z;
+        t3g t3gVar = this.a;
+        ReentrantLock reentrantLock = t3gVar.b;
+        reentrantLock.lock();
+        try {
+            if (t3gVar.x && !vu2Var.b()) {
+                z = true;
             } else {
-                po6.j("CONFLATED capacity cannot be used with non-default onBufferOverflow");
-                return null;
+                z = false;
             }
-        } else if (s31Var == s31Var2) {
-            wh1.p.getClass();
-            return new u31(vh1.b);
-        } else {
-            return new gx2(1, s31Var);
+            if (z) {
+                t3gVar.f();
+                t3gVar.a();
+            } else {
+                t3gVar.g(vu2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
         }
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
     }
 }

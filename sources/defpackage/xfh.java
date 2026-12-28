@@ -1,66 +1,28 @@
 package defpackage;
-public final class xfh extends oqh {
-    private static final xfh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
 
-    static {
-        ?? oqhVar = new oqh();
-        zzb = oqhVar;
-        oqh.e(xfh.class, oqhVar);
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class xfh extends c4 {
+    public static final Parcelable.Creator<xfh> CREATOR = new u0h((byte) 28);
+    public final int a;
+    public final long b;
+    public final ArrayList c;
 
-    public static vfh l() {
-        return (vfh) zzb.j();
-    }
-
-    public static void m(xfh xfhVar, int i) {
-        xfhVar.zzd |= 2;
-        xfhVar.zzf = i;
-    }
-
-    public static void n(xfh xfhVar, int i) {
-        xfhVar.zzd |= 4;
-        xfhVar.zzg = i;
-    }
-
-    public static void o(xfh xfhVar, int i) {
-        xfhVar.zzd |= 8;
-        xfhVar.zzh = i;
-    }
-
-    public static void p(xfh xfhVar, int i) {
-        xfhVar.zzd |= 16;
-        xfhVar.zzi = i;
-    }
-
-    public static void q(xfh xfhVar, int i) {
-        xfhVar.zze = i - 1;
-        xfhVar.zzd |= 1;
+    public xfh(int i, long j, ArrayList arrayList) {
+        this.a = i;
+        this.b = j;
+        this.c = arrayList;
     }
 
     @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new nqh(zzb);
-                }
-                return new oqh();
-            }
-            return new lsh(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", sr5.w, "zzf", "zzg", "zzh", "zzi"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        wwh.p(parcel, 4, this.c);
+        wwh.s(parcel, r);
     }
 }

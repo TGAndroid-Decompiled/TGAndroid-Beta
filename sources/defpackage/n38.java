@@ -1,34 +1,24 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
-public abstract class n38 {
-    public static Notification.BubbleMetadata a(p38 p38Var) {
-        PendingIntent pendingIntent;
-        boolean z;
-        if (p38Var == null || (pendingIntent = p38Var.a) == null) {
-            return null;
-        }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = p38Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder deleteIntent = builder.setIcon(gxg.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null);
-        boolean z2 = true;
-        if ((p38Var.d & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
-        if ((p38Var.d & 2) == 0) {
-            z2 = false;
-        }
-        Notification.BubbleMetadata.Builder suppressNotification = autoExpandBubble.setSuppressNotification(z2);
-        int i = p38Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
-        }
-        return suppressNotification.build();
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+public final class n38 {
+    public Paint a;
+    public Paint b;
+    public View c;
+    public ir1 d;
+    public long e;
+    public RectF f;
+    public float g;
+    public float h;
+    public float i;
+    private Path j;
+    public boolean k;
+    public boolean l;
+
+    public final void a(android.graphics.Canvas r28, int r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n38.a(android.graphics.Canvas, int):void");
     }
 }

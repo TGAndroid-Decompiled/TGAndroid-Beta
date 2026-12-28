@@ -1,61 +1,70 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class gn3 implements co9 {
-    public final byte a;
-    public final zp3 b;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public final class gn3 extends jge {
+    public long H;
+    public int I;
+    public int J;
+    public final kn3 K;
+    public boolean x;
+    public float y;
 
-    public gn3(zp3 zp3Var, byte b) {
-        this.a = b;
-        this.b = zp3Var;
+    public gn3(kn3 kn3Var, Context context) {
+        super(context);
+        this.K = kn3Var;
     }
 
     @Override
-    public final void e(int i, View view) {
-        eq4 eq4Var;
-        byte b = this.a;
-        zp3 zp3Var = this.b;
-        switch (b) {
-            case 0:
-                Object obj = zp3Var.G0.B0.G(i).H;
-                if (obj instanceof vh7) {
-                    vh7 vh7Var = (vh7) obj;
-                    Bundle bundle = new Bundle();
-                    int i2 = (vh7.E0(vh7Var.k) > 0L ? 1 : (vh7.E0(vh7Var.k) == 0L ? 0 : -1));
-                    TLRPC.Message message = vh7Var.k;
-                    if (i2 >= 0) {
-                        bundle.putLong("user_id", vh7.E0(message));
-                    } else {
-                        bundle.putLong("chat_id", -vh7.E0(message));
-                    }
-                    bundle.putInt("message_id", vh7Var.i1());
-                    rx1 rx1Var = new rx1(bundle);
-                    zp3.J3(rx1Var, vh7Var);
-                    zp3Var.presentFragment(rx1Var);
-                    return;
-                } else if (obj instanceof apb) {
-                    apb apbVar = (apb) obj;
-                    Bundle i3 = de9.i(3, "type");
-                    i3.putString("hashtag", apbVar.C);
-                    i3.putInt("storiesCount", apbVar.J);
-                    zp3Var.presentFragment(new xz6(i3, null));
-                    return;
-                } else {
-                    return;
+    public final void a() {
+        kn3 kn3Var = this.K;
+        Drawable drawable = kn3Var.S;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            Drawable drawable2 = kn3Var.S;
+            int i = this.I;
+            drawable2.setBounds(i, this.J, bounds.width() + i, bounds.height() + this.J);
+        }
+    }
+
+    @Override
+    public final void b() {
+        kn3 kn3Var = this.K;
+        Drawable drawable = kn3Var.S;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            int M = (int) (this.y * nm.M(3.0f));
+            int i = bounds.left;
+            this.I = i;
+            int i2 = bounds.top;
+            this.J = i2;
+            kn3Var.S.setBounds(i + M, nm.M(1.0f) + i2, bounds.width() + this.I + M, bounds.height() + nm.M(1.0f) + this.J);
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.H;
+            if (j > 17) {
+                j = 17;
+            }
+            this.H = elapsedRealtime;
+            boolean z = this.x;
+            float f = this.y;
+            if (!z) {
+                float f2 = (((float) j) / 664.0f) + f;
+                this.y = f2;
+                if (f2 >= 1.0f) {
+                    this.x = true;
+                    this.y = 1.0f;
                 }
-            default:
-                zp3Var.f0.P0(true);
-                ArrayList arrayList = zp3Var.f0.i3;
-                if (arrayList.isEmpty()) {
-                    eq4Var = gq4.n3[i];
-                } else {
-                    eq4Var = (eq4) arrayList.get(i);
+            } else {
+                float f3 = f - (((float) j) / 664.0f);
+                this.y = f3;
+                if (f3 <= 0.0f) {
+                    this.x = false;
+                    this.y = 0.0f;
                 }
-                zp3Var.I2(eq4Var);
-                return;
+            }
+            getTextView().invalidate();
         }
     }
 }

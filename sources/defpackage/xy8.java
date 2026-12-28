@@ -1,48 +1,52 @@
 package defpackage;
-public final class xy8 implements Runnable {
-    public final byte a;
-    public final fz8 b;
 
-    public xy8(fz8 fz8Var, boolean z) {
-        this.a = (byte) 0;
-        this.b = fz8Var;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ProfileActivity;
+public final class xy8 implements if2 {
+    public final tub a;
+    public final lf2 b;
+    public final ProfileActivity c;
+
+    public xy8(ProfileActivity profileActivity, tub tubVar, lf2 lf2Var) {
+        this.c = profileActivity;
+        this.a = tubVar;
+        this.b = lf2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        fz8 fz8Var = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new xy8(fz8Var, (byte) 3));
-                wf2 wf2Var = fz8Var.P;
-                if (wf2Var != null) {
-                    wf2Var.setVisibility(0);
-                    wf2 wf2Var2 = fz8Var.P;
-                    wf2Var2.j6 = null;
-                    wf2Var2.invalidate();
-                }
-                jw1 jw1Var = fz8Var.i0;
-                if (jw1Var != null) {
-                    an.h3(jw1Var);
-                    fz8Var.i0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                fz8Var.b(false);
-                return;
-            case 2:
-                fz8Var.b(false);
-                return;
-            default:
-                fz8Var.c();
-                return;
+    public final void a(qzc qzcVar) {
+        int i;
+        ProfileActivity profileActivity = this.c;
+        UndoView undoView = profileActivity.P;
+        long j = -profileActivity.i1;
+        if (profileActivity.I2.megagroup) {
+            i = 10;
+        } else {
+            i = 9;
         }
+        undoView.m(j, qzcVar, i);
     }
 
-    public xy8(fz8 fz8Var, byte b) {
-        this.a = b;
-        this.b = fz8Var;
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        tub tubVar;
+        ProfileActivity profileActivity = this.c;
+        profileActivity.removeSelfFromStack();
+        qzc b2 = profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1));
+        if (b2 != null && (tubVar = this.a) != null && profileActivity.h1 != 0) {
+            lf2 lf2Var = this.b;
+            if (lf2Var.U && lf2Var.getParentLayout() != null) {
+                for (e eVar : lf2Var.getParentLayout().getFragmentStack()) {
+                    if (eVar instanceof jh1) {
+                        jh1 jh1Var = (jh1) eVar;
+                        jh1Var.h1();
+                        nm.h3(new o28(jh1Var, b2, tubVar, (byte) 25));
+                        return;
+                    }
+                }
+            }
+        }
     }
 }

@@ -1,14 +1,26 @@
 package defpackage;
 
-import android.text.Editable;
-public interface zp8 {
-    void Q();
+import android.animation.ValueAnimator;
+public final class zp8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final iq8 b;
 
-    void U(int i, boolean z, boolean z2);
+    public zp8(iq8 iq8Var, byte b) {
+        this.a = b;
+        this.b = iq8Var;
+    }
 
-    boolean g();
-
-    void u();
-
-    void x(Editable editable);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        iq8 iq8Var = this.b;
+        switch (b) {
+            case 0:
+                iq8Var.V.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                iq8Var.V.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+        }
+    }
 }

@@ -1,7 +1,11 @@
 package defpackage;
-public final class ijb {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public long d;
+
+import android.content.Context;
+public final class ijb extends i53 {
+    public final xjb I;
+
+    public ijb(xjb xjbVar, Context context, mjb mjbVar) {
+        super(context, mjbVar);
+        this.I = xjbVar;
+    }
 }

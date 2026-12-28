@@ -1,33 +1,37 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-import android.widget.TextView;
-public final class ppb implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final TextView a;
-    public final svb b;
-    public final TextView c;
-    public final zv9 d;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class ppb extends TLObject {
+    public long bot_id;
+    public int flags;
+    public boolean has_settings;
+    public boolean inactive;
+    public boolean request_write_access;
+    public String short_name;
+    public boolean show_in_attach_menu;
+    public boolean show_in_side_menu;
+    public boolean side_menu_disclaimer_needed;
+    public ArrayList<ypb> peer_types = new ArrayList<>();
+    public ArrayList<qpb> icons = new ArrayList<>();
 
-    public ppb(zv9 zv9Var, TextView textView, svb svbVar, TextView textView2) {
-        this.d = zv9Var;
-        this.a = textView;
-        this.b = svbVar;
-        this.c = textView2;
-    }
-
-    @Override
-    public final void onGlobalLayout() {
-        int[] iArr = new int[2];
-        TextView textView = this.a;
-        textView.getLocationOnScreen(iArr);
-        int M = an.M(24.0f) + iArr[1];
-        int measuredHeight = this.b.getMeasuredHeight();
-        zv9 zv9Var = this.d;
-        if (M > measuredHeight) {
-            textView.setLayoutParams(tzg.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
-            this.c.setLayoutParams(tzg.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
-            zv9Var.requestLayout();
+    public static ppb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_attachMenuBot_layer162;
+        if (i != -928371502) {
+            if (i != -653423106) {
+                if (i != -381896846) {
+                    tL_attachMenuBot_layer162 = null;
+                } else {
+                    tL_attachMenuBot_layer162 = new ppb();
+                }
+            } else {
+                tL_attachMenuBot_layer162 = new ppb();
+            }
+        } else {
+            tL_attachMenuBot_layer162 = new TLRPC.TL_attachMenuBot_layer162();
         }
-        zv9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        return (ppb) TLObject.TLdeserialize("AttachMenuBot", tL_attachMenuBot_layer162, inputSerializedData, i, z);
     }
 }

@@ -1,22 +1,32 @@
 package defpackage;
 
-import android.os.Handler;
-public final class b70 {
-    public final Handler a;
-    public final a70 b;
-    public final c70 c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class b70 extends c4 {
+    public static final Parcelable.Creator<b70> CREATOR = new urg((byte) 13);
+    public final boolean a;
 
-    public b70(c70 c70Var) {
-        this.c = c70Var;
-        Handler r = ghe.r(null);
-        this.a = r;
-        a70 a70Var = new a70(this);
-        this.b = a70Var;
-        c70Var.a.registerStreamEventCallback(new z60(r, (byte) 0), a70Var);
+    public b70(boolean z) {
+        this.a = z;
     }
 
-    public final void a() {
-        this.c.a.unregisterStreamEventCallback(this.b);
-        this.a.removeCallbacksAndMessages(null);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof b70) || this.a != ((b70) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        wwh.s(parcel, r);
     }
 }

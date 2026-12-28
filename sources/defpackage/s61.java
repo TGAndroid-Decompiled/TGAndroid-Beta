@@ -1,82 +1,76 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-public final class s61 {
-    public static volatile s61[] g = new s61[4];
-    public static final Object[] h = new Object[4];
-    public final int a;
-    public long b;
-    public zgc c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.SpannableString;
+import android.text.style.ReplacementSpan;
+public final class s61 extends ReplacementSpan {
+    public final wie a;
+    public final qfe c;
+    public final Runnable d;
+    public l61 e;
+    public Integer f;
+    public int n;
+    public final Paint b = new Paint(1);
+    public float h = 0.15f;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            h[i] = new Object();
-        }
+    public s61(String str, Runnable runnable, wie wieVar) {
+        this.a = wieVar;
+        this.d = runnable;
+        this.c = new qfe(str, 12.0f, null);
     }
 
-    public s61(int i) {
-        this.a = i;
+    public static SpannableString b(String str, Runnable runnable, wie wieVar, Integer num) {
+        SpannableString spannableString = new SpannableString("btn");
+        s61 s61Var = new s61(str, runnable, wieVar);
+        spannableString.setSpan(s61Var, 0, spannableString.length(), 33);
+        s61Var.f = num;
+        return spannableString;
     }
 
-    public static s61 a(int i) {
-        s61 s61Var;
-        s61 s61Var2 = g[i];
-        if (s61Var2 == null) {
-            synchronized (h[i]) {
-                s61Var = g[i];
-                if (s61Var == null) {
-                    s61[] s61VarArr = g;
-                    s61 s61Var3 = new s61(i);
-                    s61VarArr[i] = s61Var3;
-                    s61Var = s61Var3;
-                }
-            }
-            return s61Var;
-        }
-        return s61Var2;
+    public final int a() {
+        return (int) (this.c.c + nm.M(14.0f));
     }
 
-    public final void b() {
-        this.f = false;
-        c(null);
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float a;
+        int u0;
+        float O = nm.O(17.0f);
+        float f2 = (i3 + i5) / 2.0f;
+        float f3 = f + this.n;
+        RectF rectF = nm.P;
+        float f4 = O / 2.0f;
+        rectF.set(f3, f2 - f4, a() + f3, f2 + f4);
+        l61 l61Var = this.e;
+        if (l61Var == null) {
+            a = 1.0f;
+        } else {
+            a = l61Var.a(0.025f);
+        }
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Integer num = this.f;
+        if (num != null) {
+            u0 = num.intValue();
+        } else {
+            u0 = aje.u0(aje.xi, this.a);
+        }
+        int i6 = u0;
+        int q1 = aje.q1(this.h, i6);
+        Paint paint2 = this.b;
+        paint2.setColor(q1);
+        canvas.drawRoundRect(rectF, f4, f4, paint2);
+        this.c.c(f3 + nm.M(7.0f), f2, 1.0f, i6, canvas);
+        canvas.restore();
     }
 
-    public final void c(qhe qheVar) {
-        boolean z;
-        if (qheVar != null) {
-            this.d.add(qheVar);
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        if (!this.e) {
-            if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
-                if (z) {
-                    d();
-                    return;
-                }
-                return;
-            }
-            this.e = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new asc((byte) 3), new sg(this, (byte) 8));
-        }
-    }
-
-    public final void d() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i < arrayList.size()) {
-                if (arrayList.get(i) != null) {
-                    ((qhe) arrayList.get(i)).a(this.c);
-                }
-                i++;
-            } else {
-                arrayList.clear();
-                e38.f(this.a).k(e38.h4, new Object[0]);
-                return;
-            }
-        }
+        return a() + this.n;
     }
 }

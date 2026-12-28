@@ -1,10 +1,9 @@
 package defpackage;
-public final class gxb {
-    public final sh8 a;
-    public final jxb b;
 
-    public gxb(sh8 sh8Var, jxb jxbVar) {
-        this.b = jxbVar;
-        this.a = sh8Var;
+import org.telegram.tgnet.InputSerializedData;
+public final class gxb extends fxb {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
     }
 }

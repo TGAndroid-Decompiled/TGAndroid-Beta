@@ -1,25 +1,23 @@
 package defpackage;
-public final class wld {
-    public static final wld a;
-    public static final wld b;
-    public static final wld c;
-    public static final wld[] d;
 
-    static {
-        ?? r0 = new Enum("LEFT", 0);
-        a = r0;
-        ?? r1 = new Enum("CENTER", 1);
-        b = r1;
-        ?? r3 = new Enum("RIGHT", 2);
-        c = r3;
-        d = new wld[]{r0, r1, r3};
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class wld extends TLMethod {
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public static wld valueOf(String str) {
-        return (wld) Enum.valueOf(wld.class, str);
+    @Override
+    public final String getName() {
+        return "account.resetWallPapers";
     }
 
-    public static wld[] values() {
-        return (wld[]) d.clone();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1153722364);
     }
 }

@@ -1,304 +1,217 @@
 package defpackage;
 
-import android.content.Intent;
-import android.view.KeyEvent;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.MusicPlayerService;
-public final class ix7 extends fa7 {
-    public final byte g;
-    public final Object h;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class ix7 extends dz0 implements uv7 {
+    public final hx7 k1;
+    public final sa9 l1;
+    public d8f m1;
 
-    public ix7(Object obj, byte b) {
-        super((byte) 1);
-        this.g = b;
-        this.h = obj;
-    }
+    public ix7(Context context, boolean z, d8f d8fVar) {
+        super(context, false);
+        int i;
+        this.m1 = d8fVar;
+        LinearLayout j = g59.j(context, 1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        ?? imageView = new ImageView(context);
+        this.l1 = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.f(2131624206, 46, 46, null);
+        imageView.d();
+        int M = nm.M(72.0f);
+        int i2 = aje.xi;
+        ShapeDrawable I = aje.I(M, aje.v0(null, i2, false));
+        yje M2 = cke.M(i2);
+        imageView.setBackground(I);
+        cke.j(imageView, I, M2, null, null);
+        frameLayout.addView((View) imageView, nqh.e(72, 72, 17));
+        hx7 hx7Var = new hx7(context);
+        this.k1 = hx7Var;
+        frameLayout.addView(hx7Var, nqh.d(64, 32.0f, 49, 29.0f, 16.0f, 0.0f, 0.0f));
+        hx7Var.a(0);
+        frameLayout.setOnClickListener(new View.OnClickListener(this) {
+            public final ix7 b;
 
-    @Override
-    public final void G(long j) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                vh7 vh7Var = MediaController.x().y0;
-                if (vh7Var != null) {
-                    MediaController.x().f0(vh7Var, ((float) (j / 1000)) / ((float) vh7Var.P0()));
-                    boolean z = MusicPlayerService.s;
-                    ((MusicPlayerService) obj).f(j);
-                    return;
-                }
-                return;
-            default:
-                dsh.v.b("onSeekTo %d", Long.valueOf(j));
-                fr9 fr9Var = ((dsh) obj).n;
-                if (fr9Var != null) {
-                    fr9Var.q(new u97(j));
-                    return;
-                }
-                return;
-        }
-    }
+            {
+                this.b = this;
+            }
 
-    @Override
-    public final void M(int i) {
-        switch (this.g) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
-                int i2 = 2;
-                if (i != 1) {
-                    if (i != 2 && i != 3) {
-                        i2 = 0;
-                    } else {
-                        i2 = 1;
-                    }
-                }
-                pxa.F(i2);
-                MusicPlayerService.g();
-                vh7 vh7Var = MediaController.x().y0;
-                if (vh7Var != null) {
-                    musicPlayerService.a(vh7Var, false);
-                    return;
-                }
-                return;
-            default:
-                super.M(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void P(int i) {
-        switch (this.g) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
-                if (i != 1 && i != 2) {
-                    if (pxa.J0) {
-                        MediaController.x().j0(0);
-                    }
-                } else if (!pxa.J0) {
-                    MediaController.x().j0(2);
-                }
-                ta7 ta7Var = MusicPlayerService.w;
-                if (ta7Var != null) {
-                    ta7Var.y0(pxa.J0 ? 1 : 0);
-                }
-                vh7 vh7Var = MediaController.x().y0;
-                if (vh7Var != null) {
-                    musicPlayerService.a(vh7Var, false);
-                    return;
-                }
-                return;
-            default:
-                super.P(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void S() {
-        switch (this.g) {
-            case 0:
-                vh7 vh7Var = MediaController.x().y0;
-                if (vh7Var != null && vh7Var.U3()) {
-                    MediaController.x().S(false);
-                    return;
-                }
-                return;
-            default:
-                dsh.v.b("onSkipToNext", new Object[0]);
-                fr9 fr9Var = ((dsh) this.h).n;
-                if (fr9Var != null) {
-                    g4h.e("Must be called from the main thread.");
-                    if (!fr9Var.w()) {
-                        fr9.t();
-                        return;
-                    } else {
-                        fr9.x(new cif(fr9Var, (byte) 2));
-                        return;
-                    }
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void V() {
-        switch (this.g) {
-            case 0:
-                vh7 vh7Var = MediaController.x().y0;
-                if (vh7Var != null && vh7Var.U3()) {
-                    MediaController.x().T();
-                    return;
-                }
-                return;
-            default:
-                dsh.v.b("onSkipToPrevious", new Object[0]);
-                fr9 fr9Var = ((dsh) this.h).n;
-                if (fr9Var != null) {
-                    g4h.e("Must be called from the main thread.");
-                    if (!fr9Var.w()) {
-                        fr9.t();
-                        return;
-                    } else {
-                        fr9.x(new cif(fr9Var, (byte) 1));
-                        return;
-                    }
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void f(String str) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
-                if ("org.telegram.android.musicplayer.repeat".equals(str)) {
-                    pxa.F((pxa.O0 + 1) % 3);
-                    MusicPlayerService.g();
-                    y40 y40Var = y40.R2;
-                    if (y40Var != null) {
-                        y40Var.T0();
-                    }
-                } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
-                    if (pxa.J0) {
-                        MediaController.x().j0(0);
-                    } else {
-                        MediaController.x().j0(2);
-                    }
-                    ta7 ta7Var = MusicPlayerService.w;
-                    if (ta7Var != null) {
-                        ta7Var.y0(pxa.J0 ? 1 : 0);
-                    }
-                    y40 y40Var2 = y40.R2;
-                    if (y40Var2 != null) {
-                        y40Var2.T0();
-                    }
-                }
-                vh7 vh7Var = MediaController.x().y0;
-                if (vh7Var != null) {
-                    boolean z = MusicPlayerService.s;
-                    musicPlayerService.a(vh7Var, false);
-                    return;
-                }
-                return;
-            default:
-                dsh dshVar = (dsh) obj;
-                dsh.v.b("onCustomAction with action = %s", str);
-                switch (str.hashCode()) {
-                    case -1699820260:
-                        if (str.equals("com.google.android.gms.cast.framework.action.REWIND")) {
-                            long j = -dshVar.e.c;
-                            fr9 fr9Var = dshVar.n;
-                            if (fr9Var != null) {
-                                long min = Math.min(fr9Var.g(), Math.max(0L, fr9Var.a() + j));
-                                fr9 fr9Var2 = dshVar.n;
-                                if (fr9Var2 != null) {
-                                    fr9Var2.q(new u97(min));
-                                    return;
-                                }
-                                return;
-                            }
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                ix7 ix7Var = this.b;
+                switch (b) {
+                    case 0:
+                        sa9 sa9Var = ix7Var.l1;
+                        if (!sa9Var.b()) {
+                            sa9Var.setProgress(0.0f);
+                            sa9Var.d();
                             return;
                         }
-                        break;
-                    case -668151673:
-                        if (str.equals("com.google.android.gms.cast.framework.action.STOP_CASTING")) {
-                            psa psaVar = dshVar.d;
-                            if (psaVar != null) {
-                                psaVar.b(true);
-                                return;
-                            }
-                            return;
+                        return;
+                    default:
+                        d8f d8fVar2 = ix7Var.m1;
+                        if (d8fVar2 != null) {
+                            d8fVar2.a(Boolean.TRUE);
+                            ix7Var.m1 = null;
                         }
-                        break;
-                    case -124479363:
-                        if (str.equals("com.google.android.gms.cast.framework.action.DISCONNECT")) {
-                            psa psaVar2 = dshVar.d;
-                            if (psaVar2 != null) {
-                                psaVar2.b(false);
-                                return;
-                            }
-                            return;
-                        }
-                        break;
-                    case 1362116196:
-                        if (str.equals("com.google.android.gms.cast.framework.action.FORWARD")) {
-                            long j2 = dshVar.e.c;
-                            fr9 fr9Var3 = dshVar.n;
-                            if (fr9Var3 != null) {
-                                long min2 = Math.min(fr9Var3.g(), Math.max(0L, fr9Var3.a() + j2));
-                                fr9 fr9Var4 = dshVar.n;
-                                if (fr9Var4 != null) {
-                                    fr9Var4.q(new u97(min2));
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        break;
+                        ix7Var.dismiss();
+                        return;
                 }
-                Intent intent = new Intent(str);
-                intent.setComponent(dshVar.g);
-                dshVar.a.sendBroadcast(intent);
-                return;
+            }
+        });
+        j.addView(frameLayout, nqh.o(-1, 110));
+        TextView textView = new TextView(context);
+        int i3 = aje.d5;
+        cke.X(textView, i3, null);
+        textView.setTypeface(nm.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(1);
+        textView.setText(ki6.M0(2131747451, null));
+        textView.setPadding(nm.M(30.0f), 0, nm.M(30.0f), 0);
+        j.addView(textView, nqh.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        cke.X(textView2, i3, null);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        textView2.setText(ki6.M0(2131747452, null));
+        textView2.setPadding(nm.M(30.0f), nm.M(10.0f), nm.M(30.0f), nm.M(21.0f));
+        j.addView(textView2, nqh.o(-1, -2));
+        j.addView(new a6(2131232240, context, ki6.M0(2131747455, null)), nqh.o(-1, -2));
+        j.addView(new a6(2131232236, context, ki6.M0(2131747454, null)), nqh.o(-1, -2));
+        j.addView(new a6(2131232122, context, ki6.M0(2131747453, null)), nqh.o(-1, -2));
+        this.Q = j;
+        F(aje.b5);
+        TextView textView3 = new TextView(context);
+        if (z) {
+            i = 2131747449;
+        } else {
+            i = 2131747450;
+        }
+        textView3.setText(ki6.M0(i, null));
+        textView3.setGravity(17);
+        textView3.setTypeface(nm.o());
+        textView3.setTextSize(1, 14.0f);
+        cke.X(textView3, aje.Bi, null);
+        wu9 e = sie.e(aje.v0(null, i2, false), 24.0f);
+        yje M3 = cke.M(i2);
+        yje e2 = cke.e(i2);
+        textView3.setBackground(e);
+        cke.j(textView3, e, M3, e2, null);
+        textView3.setOnClickListener(new View.OnClickListener(this) {
+            public final ix7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                ix7 ix7Var = this.b;
+                switch (b) {
+                    case 0:
+                        sa9 sa9Var = ix7Var.l1;
+                        if (!sa9Var.b()) {
+                            sa9Var.setProgress(0.0f);
+                            sa9Var.d();
+                            return;
+                        }
+                        return;
+                    default:
+                        d8f d8fVar2 = ix7Var.m1;
+                        if (d8fVar2 != null) {
+                            d8fVar2.a(Boolean.TRUE);
+                            ix7Var.m1 = null;
+                        }
+                        ix7Var.dismiss();
+                        return;
+                }
+            }
+        });
+        j.addView(textView3, nqh.k(14.0f, 14.0f, 14.0f, 10.0f, -1, 48));
+        for (int i4 = 0; i4 < 4; i4++) {
+            try {
+                yv7.f(i4).b(this, 2);
+            } catch (Exception unused) {
+            }
         }
     }
 
-    @Override
-    public final boolean i(Intent intent) {
-        fr9 fr9Var;
-        switch (this.g) {
-            case 1:
-                dsh.v.b("onMediaButtonEvent", new Object[0]);
-                KeyEvent keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT");
-                if (keyEvent != null) {
-                    if ((keyEvent.getKeyCode() == 127 || keyEvent.getKeyCode() == 126) && (fr9Var = ((dsh) this.h).n) != null) {
-                        fr9Var.r();
-                        return true;
-                    }
+    public static boolean A0(Activity activity) {
+        if (activity.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0) {
+            long j = gj7.g1().getLong("askNotificationsAfter", -1L);
+            if (j != -2) {
+                if (j < 0 || System.currentTimeMillis() >= j) {
                     return true;
                 }
-                return true;
-            default:
-                return super.i(intent);
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static void z0() {
+        long j = gj7.g1().getLong("askNotificationsDuration", 86400000L);
+        long currentTimeMillis = System.currentTimeMillis() + j;
+        long j2 = 259200000;
+        if (j >= 259200000) {
+            j2 = 604800000;
+            if (j >= 604800000) {
+                j2 = 2592000000L;
+            }
+        }
+        gj7.g1().edit().putLong("askNotificationsAfter", currentTimeMillis).putLong("askNotificationsDuration", j2).apply();
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == 2) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int i3 = gj7.A5;
+            if ((intValue & 256) >= 0) {
+                int i4 = 0;
+                for (int i5 = 0; i5 < 4; i5++) {
+                    i4 += xl7.b0(i5).O;
+                }
+                if (this.k1.a(i4)) {
+                    sa9 sa9Var = this.l1;
+                    if (!sa9Var.b()) {
+                        sa9Var.setProgress(0.0f);
+                        sa9Var.d();
+                    }
+                }
+            }
         }
     }
 
     @Override
-    public final void k() {
-        switch (this.g) {
-            case 0:
-                MediaController.x().P(MediaController.x().y0, true);
-                return;
-            default:
-                dsh.v.b("onPause", new Object[0]);
-                fr9 fr9Var = ((dsh) this.h).n;
-                if (fr9Var != null) {
-                    fr9Var.r();
-                    return;
-                }
-                return;
+    public final void dismiss() {
+        super.dismiss();
+        d8f d8fVar = this.m1;
+        if (d8fVar != null) {
+            d8fVar.a(Boolean.FALSE);
+            this.m1 = null;
+            z0();
+        }
+        for (int i = 0; i < 4; i++) {
+            try {
+                yv7.f(i).n(this, 2);
+            } catch (Exception unused) {
+            }
         }
     }
 
     @Override
-    public final void n() {
-        switch (this.g) {
-            case 0:
-                MediaController.x().Q(MediaController.x().y0);
-                return;
-            default:
-                dsh.v.b("onPlay", new Object[0]);
-                fr9 fr9Var = ((dsh) this.h).n;
-                if (fr9Var != null) {
-                    fr9Var.r();
-                    return;
-                }
-                return;
-        }
+    public final void show() {
+        super.show();
+        System.currentTimeMillis();
     }
 }

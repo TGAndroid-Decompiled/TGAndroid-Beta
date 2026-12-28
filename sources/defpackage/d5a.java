@@ -1,59 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import java.io.File;
-public final class d5a implements g95 {
-    public volatile g7a a;
-    public volatile long b;
-    public final boolean c;
+import android.app.Activity;
+import java.util.ArrayList;
+public final class d5a extends rn3 {
+    public final hm3 o0;
 
-    public d5a(g7a g7aVar, long j, boolean z) {
-        this.a = g7aVar;
-        this.b = j;
-        this.c = z;
+    public d5a(hm3 hm3Var, kf9 kf9Var, Activity activity, int i, int i2) {
+        super(kf9Var, activity, i, i2, false, null);
+        this.o0 = hm3Var;
     }
 
-    public static d5a h(vh7 vh7Var, File file) {
-        long j;
-        long j2;
-        if (vh7Var != null && vh7Var.s4() && vh7Var.I0() != null) {
-            long j3 = vh7Var.I0().id;
-            g7a V1 = vh7Var.V1(f7a.a(j3));
-            if (V1 != null) {
-                long[] jArr = (long[]) f7a.a.get(Long.valueOf(j3));
-                if (jArr != null) {
-                    j = jArr[1];
-                    j2 = 0;
-                } else {
-                    j = 0;
-                    j2 = 0;
-                }
-                if (j <= j2) {
-                    j = (long) (vh7Var.P0() * 1000.0d);
-                }
-                d5a d5aVar = new d5a(V1, j, false);
-                if (f7a.a(j3) <= 0) {
-                    f7a.b(j3, file, new zo6(d5aVar, vh7Var, j3, (byte) 26));
-                }
-                return d5aVar;
-            }
-            return null;
+    @Override
+    public final void O(boolean z) {
+        boolean z2;
+        ArrayList arrayList;
+        super.O(z);
+        c5a c5aVar = this.o0.r0;
+        if (!this.f0 && !this.g0 && (arrayList = this.Z) != null && arrayList.isEmpty()) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
-        return null;
-    }
-
-    @Override
-    public final boolean d(int i, int i2) {
-        return false;
-    }
-
-    @Override
-    public final n95 f(Context context, boolean z) {
-        return new c5a(this);
-    }
-
-    @Override
-    public final long g(long j) {
-        return j;
+        c5aVar.e(z2, z);
+        c5aVar.d.setText(ki6.M0(2131747736, null));
+        c5aVar.e.setVisibility(8);
     }
 }

@@ -1,33 +1,36 @@
 package defpackage;
-public final class j2g extends ydg {
-    private static final j2g zzb;
-    private int zzd;
-    private String zze = "";
+public final class j2g {
+    public final byte a;
+    public final long b;
 
-    static {
-        j2g j2gVar = new j2g();
-        zzb = j2gVar;
-        ydg.k(j2g.class, j2gVar);
+    public j2g(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new acg(zzb);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof j2g) {
+                j2g j2gVar = (j2g) obj;
+                if (this.a == j2gVar.a && this.b == j2gVar.b) {
+                    return true;
                 }
-                return new j2g();
+                return false;
             }
-            return new pmg(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+            return false;
         }
-        return (byte) 1;
+        return true;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return ss6.r(sb, this.b, "}");
     }
 }

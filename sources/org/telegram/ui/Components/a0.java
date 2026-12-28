@@ -16,7 +16,7 @@ public final class a0 extends AnimatorListenerAdapter {
         if (editorAlert.l1.getAdapter() == editorAlert.r1) {
             g0 g0Var = editorAlert.o1.b;
             g0Var.requestFocus();
-            an.J3(g0Var);
+            nm.J3(g0Var);
         }
         editorAlert.k1.setVisibility(8);
         editorAlert.t1.setVisibility(8);

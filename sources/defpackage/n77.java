@@ -1,84 +1,35 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$TransferCallback;
-import android.text.TextUtils;
-import android.util.Log;
 import java.util.ArrayList;
-import java.util.List;
-public final class n77 extends MediaRouter2$TransferCallback {
-    public final o77 a;
+public final class n77 implements py6, py2 {
+    public final x77 a;
 
-    public n77(o77 o77Var) {
-        this.a = o77Var;
+    public n77(x77 x77Var) {
+        this.a = x77Var;
     }
 
-    public final void onStop(MediaRouter2.RoutingController routingController) {
-        o77 o77Var = this.a;
-        d97 d97Var = (d97) o77Var.w.remove(routingController);
-        if (d97Var != null) {
-            pb5 pb5Var = (pb5) o77Var.s.b;
-            if (d97Var == pb5Var.e) {
-                l97 c = pb5Var.c();
-                if (pb5Var.e() != c) {
-                    pb5Var.j(c, 2);
-                    return;
-                }
-                return;
-            }
-            int i = pb5.F;
-            return;
-        }
-        Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
-    }
-
-    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
-        l97 l97Var;
-        o77 o77Var = this.a;
-        o77Var.w.remove(routingController);
-        if (routingController2 == o77Var.r.getSystemController()) {
-            pb5 pb5Var = (pb5) o77Var.s.b;
-            l97 c = pb5Var.c();
-            if (pb5Var.e() != c) {
-                pb5Var.j(c, 3);
-                return;
-            }
-            return;
-        }
-        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
-        if (selectedRoutes.isEmpty()) {
-            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
-            return;
-        }
-        int i = 0;
-        String id = po6.f(selectedRoutes.get(0)).getId();
-        o77Var.w.put(routingController2, new k77(o77Var, routingController2, id));
-        pb5 pb5Var2 = (pb5) o77Var.s.b;
-        ArrayList arrayList = pb5Var2.j;
-        int size = arrayList.size();
-        while (true) {
-            if (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                l97Var = (l97) obj;
-                if (l97Var.c() == pb5Var2.r && TextUtils.equals(id, l97Var.b)) {
-                    break;
-                }
-            } else {
-                l97Var = null;
-                break;
-            }
-        }
-        if (l97Var == null) {
-            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+    @Override
+    public final void c(String str, ArrayList arrayList) {
+        boolean z;
+        x77 x77Var = this.a;
+        x77Var.R = arrayList;
+        x77Var.M = null;
+        x77Var.E0 = null;
+        x77Var.y = null;
+        x77Var.H = null;
+        x77Var.N = null;
+        x77Var.U = null;
+        x77Var.Q = null;
+        x77Var.O = null;
+        x77Var.T = null;
+        x77Var.f();
+        jf4 jf4Var = x77Var.Z;
+        ArrayList arrayList2 = x77Var.R;
+        if (arrayList2 != null && !arrayList2.isEmpty()) {
+            z = true;
         } else {
-            pb5Var2.j(l97Var, 3);
+            z = false;
         }
-        o77Var.r(routingController2);
-    }
-
-    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
-        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
+        jf4Var.O(z);
     }
 }

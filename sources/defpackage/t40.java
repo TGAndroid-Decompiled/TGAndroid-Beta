@@ -1,179 +1,179 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-public final class t40 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
+public final class t40 extends jf9 {
+    public final byte c;
+    public final Context d;
 
-    public t40(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    public t40(Context context, byte b) {
+        this.c = b;
+        this.d = context;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        ViewGroup viewGroup;
-        hga hgaVar;
-        d93 d93Var;
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
+    public final boolean D(kg9 kg9Var) {
+        switch (this.c) {
             case 0:
-                vg0 vg0Var = (vg0) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vg0Var.setScaleX(floatValue);
-                vg0Var.setScaleY(floatValue);
-                if (!z) {
-                    vg0Var.setAlpha(valueAnimator.getAnimatedFraction());
-                    return;
+                if (kg9Var.b() != 1) {
+                    return false;
                 }
-                return;
-            case 1:
-                ge0 ge0Var = (ge0) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ge0Var.x0(false, floatValue2);
-                if (z) {
-                    xd0 xd0Var = ge0Var.a;
-                    xd0Var.x = floatValue2;
-                    xd0Var.invalidate();
-                    return;
+                return true;
+            default:
+                int b = kg9Var.b();
+                if (b != 1 && b != 2 && b != 3 && b != 4 && b != 7) {
+                    return false;
                 }
-                return;
-            case 2:
-                wf2 wf2Var = (wf2) obj;
-                wf2Var.Rb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wf2Var.invalidate();
-                if (z && wf2Var.getParent() != null) {
-                    ((View) wf2Var.getParent()).invalidate();
-                    return;
+                return true;
+        }
+    }
+
+    @Override
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return 3;
+            default:
+                return 6;
+        }
+    }
+
+    @Override
+    public final int d(int i) {
+        switch (this.c) {
+            case 0:
+                if (i == 0) {
+                    return 0;
                 }
-                return;
-            case 3:
-                x93 x93Var = (x93) obj;
-                x93Var.y = null;
-                x93Var.j = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                x93Var.k();
-                x93Var.l();
-                x93Var.n.setCustomEmojiEnterProgress(Utilities.i(x93Var.j, 1.0f, 0.0f));
-                x93Var.a.invalidate();
-                x93Var.m.invalidateOutline();
-                if (x93Var.x) {
-                    x93Var.j(z, x93Var.j);
-                    return;
+                if (i == 1) {
+                    return 1;
                 }
-                return;
-            case 4:
-                pb6 pb6Var = (pb6) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pb6Var.e = floatValue3;
-                if (!z) {
-                    pb6Var.c.setAlpha(1.0f - floatValue3);
-                }
-                pb6Var.b.invalidate();
-                return;
-            case 5:
-                rg7 rg7Var = (rg7) obj;
-                rg7Var.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rg7Var.invalidate();
-                if (z) {
-                    rg7Var.requestLayout();
-                    return;
-                }
-                return;
-            case 6:
-                vj7 vj7Var = (vj7) obj;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vj7Var.H = floatValue4;
-                vj7Var.K.setAlpha(floatValue4);
-                vj7Var.N.setAlpha(vj7Var.H);
-                if (!z && (viewGroup = vj7Var.c0) != null) {
-                    viewGroup.setAlpha(vj7Var.H);
-                }
-                vj7Var.I.invalidate();
-                vj7Var.J.invalidate();
-                return;
-            case 7:
-                qd8 qd8Var = (qd8) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qd8Var.e = floatValue5;
-                if (!z) {
-                    qd8Var.c.setAlpha(1.0f - floatValue5);
-                }
-                qd8Var.b.invalidate();
-                return;
-            case 8:
-                iga igaVar = (iga) obj;
-                igaVar.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                igaVar.b.invalidate();
-                igaVar.c.invalidate();
-                if (igaVar.W) {
-                    igaVar.R.invalidate();
-                }
-                igaVar.e();
-                TextView textView = igaVar.H;
-                if (textView != null) {
-                    textView.setAlpha(igaVar.s);
-                }
-                if (!igaVar.W && (hgaVar = igaVar.R) != null && hgaVar.getSeekBarWaveform() != null) {
-                    yga seekBarWaveform = igaVar.R.getSeekBarWaveform();
-                    if (z) {
-                        d93Var = d93.g;
-                    } else {
-                        d93Var = d93.i;
+                return 2;
+            default:
+                if (i != 0 && i != 6) {
+                    if (i == 7) {
+                        return 1;
                     }
-                    seekBarWaveform.L = d93Var.getInterpolation(Utilities.i(igaVar.s * 1.25f, 1.0f, 0.0f));
-                    wf2 wf2Var2 = seekBarWaveform.n;
-                    if (wf2Var2 != null) {
-                        wf2Var2.invalidate();
+                    if (i != 5 && i != 8) {
+                        return 2;
+                    }
+                    return 3;
+                }
+                return 0;
+        }
+    }
+
+    @Override
+    public final void t(kg9 kg9Var, int i) {
+        int i2;
+        String M0;
+        String M02;
+        String M03;
+        switch (this.c) {
+            case 0:
+                int i3 = kg9Var.f;
+                View view = kg9Var.a;
+                if (i3 == 0) {
+                    ((zl5) view).setText(ki6.M0(2131753877, null));
+                    return;
+                } else if (i3 == 1) {
+                    rhe rheVar = (rhe) view;
+                    String M04 = ki6.M0(2131753875, null);
+                    if (((f50) kfg.a.a()) == f50.b) {
+                        i2 = 2131753873;
+                    } else {
+                        i2 = 2131753874;
+                    }
+                    rheVar.c(M04, ki6.M0(i2, null), false, false);
+                    return;
+                } else {
+                    ((jge) view).setText(ki6.M0(2131753876, null));
+                    return;
+                }
+            default:
+                int i4 = kg9Var.f;
+                View view2 = kg9Var.a;
+                if (i4 == 0) {
+                    zl5 zl5Var = (zl5) view2;
+                    if (i == 0) {
+                        M03 = ki6.M0(2131745549, null);
+                    } else {
+                        M03 = ki6.M0(2131745553, null);
+                    }
+                    zl5Var.setText(M03);
+                    return;
+                } else if (i4 == 1) {
+                    ((xfe) view2).f(ki6.M0(2131745552, null), kfg.f.a(), false);
+                    return;
+                } else if (i4 == 2) {
+                    rhe rheVar2 = (rhe) view2;
+                    if (i == 1) {
+                        rheVar2.c(ki6.M0(2131745547, null), emb.k(new StringBuilder(), ((mx9) kfg.b.a()).a, "p"), false, true);
+                        return;
+                    } else if (i == 2) {
+                        String M05 = ki6.M0(2131745557, null);
+                        jx9 jx9Var = (jx9) kfg.c.a();
+                        if (jx9Var == jx9.a) {
+                            M02 = ki6.M0(2131745556, null);
+                        } else if (jx9Var == jx9.b) {
+                            M02 = ki6.M0(2131745554, null);
+                        } else {
+                            M02 = ki6.M0(2131745555, null);
+                        }
+                        rheVar2.c(M05, M02, false, true);
+                        return;
+                    } else if (i == 3) {
+                        rheVar2.c(ki6.M0(2131745550, null), emb.k(new StringBuilder(), ((kx9) kfg.d.a()).a, " FPS"), false, true);
+                        return;
+                    } else {
+                        rheVar2.c(ki6.M0(2131745558, null), px9.h0(kfg.e.a()), false, false);
                         return;
                     }
+                } else {
+                    jge jgeVar = (jge) view2;
+                    if (i == 5) {
+                        M0 = ki6.M0(2131745548, null);
+                    } else {
+                        M0 = ki6.M0(2131745551, null);
+                    }
+                    jgeVar.setText(M0);
                     return;
                 }
-                return;
-            case 9:
-                mrb mrbVar = (mrb) obj;
-                mrbVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mrbVar.invalidate();
-                if (z) {
-                    mrbVar.requestLayout();
-                    return;
+        }
+    }
+
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View jgeVar;
+        View jgeVar2;
+        switch (this.c) {
+            case 0:
+                Context context = this.d;
+                if (i == 0) {
+                    jgeVar = new zl5(context);
+                } else if (i == 1) {
+                    jgeVar = new rhe(context);
+                } else {
+                    jgeVar = new jge(context);
                 }
-                return;
-            case 10:
-                rpd rpdVar = (rpd) obj;
-                rpdVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bqd bqdVar = rpdVar.C;
-                if (bqdVar != null) {
-                    bqdVar.invalidate();
-                }
-                xpd xpdVar = rpdVar.W;
-                if (xpdVar != null && ((wf2) xpdVar).getCurrentMessagesGroup() == null && z) {
-                    ((wf2) rpdVar.W).setSelectedBackgroundProgress(1.0f - rpdVar.U);
-                    return;
-                }
-                return;
+                jgeVar.setLayoutParams(new wf9(-1, -2));
+                return new kg9(jgeVar);
             default:
-                ate ateVar = (ate) obj;
-                TextView[] textViewArr = ateVar.h;
-                ateVar.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ateVar.invalidate();
-                if (z) {
-                    textViewArr[0].setAlpha(1.0f - ateVar.s);
-                    textViewArr[0].setScaleX(1.0f - ateVar.s);
-                    textViewArr[0].setScaleY(1.0f - ateVar.s);
-                    textViewArr[1].setAlpha(ateVar.s);
-                    textViewArr[1].setScaleX(ateVar.s);
-                    textViewArr[1].setScaleY(ateVar.s);
-                    return;
+                Context context2 = this.d;
+                if (i == 0) {
+                    jgeVar2 = new zl5(context2);
+                } else if (i == 1) {
+                    jgeVar2 = new xfe(context2);
+                } else if (i == 2) {
+                    rhe rheVar = new rhe(context2);
+                    rheVar.setCanDisable(true);
+                    jgeVar2 = rheVar;
+                } else {
+                    jgeVar2 = new jge(context2);
                 }
-                return;
+                jgeVar2.setLayoutParams(new wf9(-1, -2));
+                return new kg9(jgeVar2);
         }
     }
 }

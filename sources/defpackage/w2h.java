@@ -1,15 +1,15 @@
 package defpackage;
-public final class w2h implements t68 {
+public final class w2h implements mz7 {
     public static final w2h a = new Object();
 
     static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)));
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            u68 u68Var = (u68) obj2;
+            nz7 nz7Var = (nz7) obj2;
             throw null;
         }
         throw new ClassCastException();

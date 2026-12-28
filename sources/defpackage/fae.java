@@ -1,30 +1,33 @@
 package defpackage;
 
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-public final class fae extends xq {
-    public final nae c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class fae extends TLMethod {
+    public int id;
+    public p5c peer;
 
-    public fae(nae naeVar) {
-        this.c = naeVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1070138683 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (f0c) TLObject.TLdeserialize("exportedStoryLink", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final int i(int i) {
-        nae naeVar = this.c;
-        to9 adapter = naeVar.n.getAdapter();
-        mae maeVar = naeVar.s;
-        if (adapter == maeVar) {
-            if ((maeVar.d.get(i) instanceof Integer) || i >= maeVar.x) {
-                return maeVar.w;
-            }
-            return 1;
-        }
-        iob iobVar = naeVar.w;
-        SparseArray sparseArray = iobVar.s;
-        if (i != iobVar.H && (sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
-            return 1;
-        }
-        return iobVar.e.a();
+    public final String getName() {
+        return "stories.exportStoryLink";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2072899360);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

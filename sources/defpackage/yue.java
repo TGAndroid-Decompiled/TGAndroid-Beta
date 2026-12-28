@@ -1,108 +1,119 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.animation.LinearInterpolator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class yue {
-    public final nn a;
-    public ValueAnimator b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public final jte k;
-    public final int l;
-    public int m = 0;
-    public float n = 0.0f;
-    public int o;
-    public int p;
-    public boolean q;
-    public ValueAnimator r;
+public final class yue extends ma {
+    public final ave d;
 
-    public yue(TLRPC.User user, jte jteVar, int i) {
-        this.k = jteVar;
-        this.l = i;
-        boolean e = il6.e(512);
-        long o = zfe.o(user);
-        if (e && o != 0) {
-            nn nnVar = new nn(i, 13, jteVar, false);
-            this.a = nnVar;
-            nnVar.j(o, false);
-            nnVar.k(-16777216);
-            nnVar.w = this.m;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.b = ofFloat;
-            ofFloat.addUpdateListener(new kob(this, jteVar, (byte) 6));
-            this.e = an.M(12.0f) + this.c;
-            this.f = an.M(12.0f) + this.d;
-            SecureRandom secureRandom = Utilities.b;
-            this.c = an.M(12.0f) + secureRandom.nextInt(an.M(16.0f));
-            this.d = an.M(12.0f) + secureRandom.nextInt(an.M(16.0f));
-            this.b.setInterpolator(new LinearInterpolator());
-            this.b.addListener(new xue(this));
-            this.b.setDuration(2000L);
-        }
+    public yue(ave aveVar) {
+        this.d = aveVar;
     }
 
-    public final void a(Canvas canvas) {
-        nn nnVar = this.a;
-        if (nnVar == null) {
-            return;
+    @Override
+    public final boolean D(kg9 kg9Var) {
+        int i = kg9Var.f;
+        if (i == 1 || i == 2 || i == 4) {
+            return true;
         }
-        canvas.save();
-        float f = this.n;
-        canvas.scale(f, f, this.o / 2.0f, an.M(300.0f));
-        canvas.translate(this.i - this.p, this.j);
-        int i = this.g;
-        int i2 = this.h;
-        int i3 = this.l;
-        nnVar.setBounds(i, i2, i + i3, i3 + i2);
-        nnVar.w = this.m;
-        nnVar.draw(canvas);
-        canvas.restore();
+        return false;
     }
 
-    public final void b(int i, int i2) {
-        int i3;
-        gn gnVar;
-        nn nnVar = this.a;
-        if (nnVar != null) {
-            this.i = i;
-            this.j = i2;
-            this.k.invalidate();
-            if (!this.q) {
-                Drawable drawable = nnVar.f[0];
-                if ((drawable instanceof pn) && ((gnVar = ((pn) drawable).k) == null || !gnVar.B())) {
-                    return;
-                }
-                this.q = true;
-                if (this.i > this.o / 2) {
-                    i3 = an.M(12.0f);
-                } else {
-                    i3 = -an.M(12.0f);
-                }
-                this.p = i3;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.setInterpolator(new d93(0.34d, 1.36d, 0.64d, 1.0d));
-                ofFloat.addUpdateListener(new wue(this, (byte) 0));
-                ofFloat.setDuration(350L);
-                ofFloat.setStartDelay(180L);
-                ofFloat.start();
-                ValueAnimator ofInt = ValueAnimator.ofInt(0, 255, 255);
-                ofInt.setInterpolator(d93.f);
-                ofInt.addUpdateListener(new wue(this, (byte) 1));
-                ofInt.setStartDelay(180L);
-                ofInt.setDuration(350L);
-                ofInt.start();
+    @Override
+    public final int b() {
+        return this.d.d.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        return ((zue) this.d.d.get(i)).a;
+    }
+
+    @Override
+    public final void t(kg9 kg9Var, int i) {
+        long j;
+        String M0;
+        ave aveVar = this.d;
+        ArrayList arrayList = aveVar.d;
+        if (((zue) arrayList.get(i)).a == 2) {
+            ate ateVar = (ate) kg9Var.a;
+            long j2 = aveVar.c;
+            TLRPC.TL_forumTopic tL_forumTopic = ((zue) arrayList.get(i)).c;
+            cg0 cg0Var = ateVar.b;
+            boolean z = false;
+            kt4.p(cg0Var, tL_forumTopic, false, false, null);
+            if (cg0Var != null && cg0Var.getImageReceiver() != null && (cg0Var.getImageReceiver().s() instanceof jt4)) {
+                ((jt4) cg0Var.getImageReceiver().s()).a(aje.v0(null, aje.W8, false));
             }
+            ateVar.c.setText(tL_forumTopic.title);
+            TextView textView = ateVar.d;
+            gj7 w1 = gj7.w1(b6f.w0);
+            if (w1.getMessagesController().t2(j2, tL_forumTopic.id, null)) {
+                int i2 = w1.c4.getInt("notifyuntil_" + xx7.p(j2, j, false), 0);
+                if (i2 >= w1.getConnectionsManager().getCurrentTime()) {
+                    M0 = ki6.a0("NotificationsMutedForHint", null, 2131747465, ki6.c0(i2));
+                } else {
+                    M0 = ki6.M0(2131747466, null);
+                }
+            } else {
+                M0 = ki6.M0(2131747421, null);
+            }
+            textView.setText(M0);
+            if (i == arrayList.size() - 1 || ((zue) arrayList.get(i + 1)).a == 2) {
+                z = true;
+            }
+            ateVar.a = z;
         }
+    }
+
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        tfe tfeVar;
+        View view = null;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i == 4) {
+                        tfe tfeVar2 = new tfe(viewGroup.getContext());
+                        tfeVar2.k(ki6.M0(2131747480, null), false);
+                        tfeVar2.g(-1, aje.j7);
+                        cke.h(aje.X5, null, tfeVar2);
+                        tfeVar = tfeVar2;
+                    }
+                    return ss6.i(view, view, -1, -2);
+                }
+                tfeVar = new yka(viewGroup.getContext(), (g59) null);
+            } else {
+                Context context = viewGroup.getContext();
+                ?? frameLayout = new FrameLayout(context);
+                cg0 cg0Var = new cg0(context);
+                frameLayout.b = cg0Var;
+                frameLayout.addView(cg0Var, nqh.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
+                TextView textView = new TextView(context);
+                frameLayout.c = textView;
+                rh4.w(textView, aje.A6, null, 1, 16.0f);
+                textView.setMaxLines(1);
+                frameLayout.addView(textView, nqh.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
+                TextView textView2 = new TextView(context);
+                frameLayout.d = textView2;
+                cke.X(textView2, aje.s6, null);
+                textView2.setTextSize(1, 14.0f);
+                frameLayout.addView(textView2, nqh.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
+                cke.h(aje.X5, null, frameLayout);
+                tfeVar = frameLayout;
+            }
+        } else {
+            tfe tfeVar3 = new tfe(viewGroup.getContext());
+            tfeVar3.o(2131232114, ki6.M0(2131747488, null), true);
+            tfeVar3.g(aje.p6, aje.o6);
+            cke.h(aje.X5, null, tfeVar3);
+            tfeVar = tfeVar3;
+        }
+        view = tfeVar;
+        return ss6.i(view, view, -1, -2);
     }
 }

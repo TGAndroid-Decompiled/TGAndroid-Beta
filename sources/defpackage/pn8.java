@@ -1,56 +1,55 @@
 package defpackage;
+public final class pn8 extends ip6 {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import android.app.Activity;
-public final class pn8 implements qhe {
-    public final byte a;
-    public final String[] b;
-    public final Activity c;
-    public final qhe d;
-
-    public pn8(String[] strArr, Activity activity, qhe qheVar, byte b) {
-        this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = qheVar;
+    public pn8(int i, int i2, int i3, int i4, int i5, int i6) {
+        super(i5, i6);
+        if (i3 >= 0 && i4 >= 0 && i5 >= 0 && i6 >= 0 && i5 <= i - i3 && i6 <= i2 - i4) {
+            this.c = i;
+            this.d = i2;
+            this.e = i3;
+            this.f = i4;
+            return;
+        }
+        ji6.l("Crop rectangle does not fit within image data.");
+        throw null;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        qhe qheVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
-        int[] iArr = (int[]) obj;
-        switch (b) {
-            case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    }
-                }
-                qheVar.a(Boolean.valueOf(z));
-                return;
-            default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < length2) {
-                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                            i2++;
-                        }
-                    } else {
-                        z = true;
-                    }
-                }
-                qheVar.a(Boolean.valueOf(z));
-                return;
+    public final byte[] a() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i == i3 && i2 == this.d) {
+            return null;
         }
+        int i4 = i * i2;
+        byte[] bArr = new byte[i4];
+        int i5 = (this.f * i3) + this.e;
+        if (i != i3) {
+            if (i2 <= 0) {
+                return bArr;
+            }
+            System.arraycopy(null, i5, bArr, 0, i);
+            throw null;
+        }
+        System.arraycopy(null, i5, bArr, 0, i4);
+        throw null;
+    }
+
+    @Override
+    public final byte[] b(int i, byte[] bArr) {
+        if (i >= 0 && i < this.b) {
+            int i2 = this.a;
+            if (bArr == null || bArr.length < i2) {
+                bArr = new byte[i2];
+            }
+            System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
+            throw null;
+        }
+        throw new IllegalArgumentException(emb.j(i, "Requested row is outside the image: "));
     }
 }

@@ -1,13 +1,43 @@
 package defpackage;
-public abstract class twf {
-    public static final ig4 a;
-    public static final ig4[] b;
 
-    static {
-        ig4 ig4Var = new ig4("wallet", 1L);
-        ig4 ig4Var2 = new ig4("wallet_biometric_auth_keys", 1L);
-        ig4 ig4Var3 = new ig4("wallet_payment_dynamic_update", 2L);
-        a = ig4Var3;
-        b = new ig4[]{ig4Var, ig4Var2, ig4Var3, new ig4("wallet_1p_initialize_buyflow", 1L), new ig4("wallet_warm_up_ui_process", 1L), new ig4("wallet_get_setup_wizard_intent", 4L), new ig4("wallet_get_payment_card_recognition_intent", 1L)};
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class twf extends qp {
+    public final Pattern d;
+
+    public twf() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
+    }
+
+    @Override
+    public final boolean b() {
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (b && (i = Build.VERSION.SDK_INT) < 29) {
+            boolean z = swf.a;
+            if (i >= 26) {
+                packageInfo = hx5.c();
+            } else {
+                try {
+                    packageInfo = swf.b();
+                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                    packageInfo = null;
+                }
+            }
+            if (packageInfo == null) {
+                return false;
+            }
+            Matcher matcher = this.d.matcher(packageInfo.versionName);
+            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
+                return false;
+            }
+            return true;
+        }
+        return b;
     }
 }

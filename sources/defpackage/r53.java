@@ -1,88 +1,65 @@
 package defpackage;
-
-import android.content.Context;
-import android.util.Log;
-import java.io.IOException;
-import java.io.InputStream;
 public final class r53 {
-    public final byte a;
-    public String b;
-    public String c;
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public boolean h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
 
-    public r53(sa7 sa7Var) {
-        this.a = (byte) 1;
-        Context context = (Context) sa7Var.b;
-        int e = tr2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
-        if (e != 0) {
-            this.b = "Unity";
-            String string = context.getResources().getString(e);
-            this.c = string;
-            String i = w50.i("Unity Editor version is: ", string);
-            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                Log.v("FirebaseCrashlytics", i, null);
+    public final r53 clone() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        obj.h = this.h;
+        obj.i = this.i;
+        obj.j = this.j;
+        obj.k = this.k;
+        obj.l = this.l;
+        obj.m = this.m;
+        return obj;
+    }
+
+    public final void b(boolean z, float f, float f2, float f3, int i, float f4, float f5, float f6, float f7, float f8, float f9, float f10, boolean z2) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.f = f4;
+        this.g = f3;
+        this.i = i;
+        while (true) {
+            int i2 = this.i;
+            if (i2 >= 0) {
+                break;
+            }
+            this.i = i2 + 360;
+        }
+        while (true) {
+            int i3 = this.i;
+            if (i3 >= 360) {
+                this.i = i3 - 360;
+            } else {
+                this.j = f7;
+                this.k = f8;
+                this.d = f9;
+                this.e = f10;
+                this.l = f5;
+                this.m = f6;
+                this.h = z2;
                 return;
             }
-            return;
         }
-        if (context.getAssets() != null) {
-            try {
-                InputStream open = context.getAssets().open("flutter_assets/NOTICES.Z");
-                if (open != null) {
-                    open.close();
-                }
-                this.b = "Flutter";
-                this.c = null;
-                if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                    Log.v("FirebaseCrashlytics", "Development platform is: Flutter", null);
-                    return;
-                }
-                return;
-            } catch (IOException unused) {
-            }
-        }
-        this.b = null;
-        this.c = null;
-    }
-
-    public final zh9 a() {
-        if (!"first_party".equals(this.c)) {
-            if (this.b != null) {
-                if (this.c != null) {
-                    return new zh9(this);
-                }
-                po6.j("Product type must be provided.");
-                return null;
-            }
-            po6.j("Product id must be provided.");
-            return null;
-        }
-        po6.j("Serialized doc id must be provided for first party products.");
-        return null;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 4:
-                return this.b + ", " + this.c;
-            default:
-                return super.toString();
-        }
-    }
-
-    public r53(String str, String str2, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = str2;
-    }
-
-    public r53(String str, String str2) {
-        this.a = (byte) 0;
-        this.b = str;
-        this.c = str2;
-        if (str.length() > 0) {
-            return;
-        }
-        po6.j("userId should not be empty");
-        throw null;
     }
 }

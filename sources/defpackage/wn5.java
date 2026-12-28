@@ -1,102 +1,94 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
+import android.net.Uri;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-public final class wn5 extends no9 {
-    public wg2 c;
-    public final int d;
-    public ArrayList f;
-    public kj5 h;
-    public final pl5 n;
-    public final ArrayList e = new ArrayList();
-    public boolean r = false;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+public final class wn5 extends xn5 {
+    public static final wn5 o;
+    public final List d;
+    public final List e;
+    public final List f;
+    public final List g;
+    public final List h;
+    public final List i;
+    public final dt4 j;
+    public final List k;
+    public final Map l;
+    public final List m;
+    public final dy3 n;
 
-    public wn5(wg2 wg2Var, int i, pl5 pl5Var) {
-        this.c = wg2Var;
-        this.d = i;
-        this.n = pl5Var;
+    static {
+        List list = Collections.EMPTY_LIST;
+        o = new wn5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
     }
 
-    @Override
-    public final boolean D(pp9 pp9Var) {
-        return false;
-    }
-
-    public final void E(wl5 wl5Var, boolean z) {
-        if (z) {
-            if (wl5Var.getRenderer() == null) {
-                wl5Var.setRenderer(pm5.c(this.f, this.h, null, null, wl5Var, wl5Var.getParticipant(), this.c, this.n));
+    public wn5(String str, List list, List list2, List list3, List list4, List list5, List list6, dt4 dt4Var, List list7, boolean z, Map map, List list8, dy3 dy3Var) {
+        super(str, list, z);
+        List list9;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list2.size(); i++) {
+            Uri uri = ((vn5) list2.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
             }
-        } else if (wl5Var.getRenderer() != null) {
-            wl5Var.getRenderer().setTabletGridView(null);
-            wl5Var.setRenderer(null);
+        }
+        b(arrayList, list3);
+        b(arrayList, list4);
+        b(arrayList, list5);
+        b(arrayList, list6);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
+        this.g = DesugarCollections.unmodifiableList(list4);
+        this.h = DesugarCollections.unmodifiableList(list5);
+        this.i = DesugarCollections.unmodifiableList(list6);
+        this.j = dt4Var;
+        if (list7 != null) {
+            list9 = DesugarCollections.unmodifiableList(list7);
+        } else {
+            list9 = null;
+        }
+        this.k = list9;
+        this.l = DesugarCollections.unmodifiableMap(map);
+        this.m = DesugarCollections.unmodifiableList(list8);
+        this.n = dy3Var;
+    }
+
+    public static void b(ArrayList arrayList, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            Uri uri = ((un5) list.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
+            }
         }
     }
 
-    public final int F() {
-        oo9 oo9Var = this.n.e4;
-        int size = this.e.size();
-        if (size <= 1) {
-            return oo9Var.getMeasuredHeight();
-        }
-        if (size <= 4) {
-            return oo9Var.getMeasuredHeight() / 2;
-        }
-        return (int) (oo9Var.getMeasuredHeight() / 2.5f);
-    }
-
-    public final void G(ArrayList arrayList, kj5 kj5Var) {
-        this.f = arrayList;
-        this.h = kj5Var;
-    }
-
-    public final void H(oo9 oo9Var, boolean z, boolean z2) {
-        this.r = z;
-        if (z2) {
-            for (int i = 0; i < oo9Var.getChildCount(); i++) {
-                View childAt = oo9Var.getChildAt(i);
-                if (childAt instanceof wl5) {
-                    wl5 wl5Var = (wl5) childAt;
-                    if (wl5Var.getParticipant() != null) {
-                        E(wl5Var, z);
+    public static ArrayList c(List list, int i, List list2) {
+        ArrayList arrayList = new ArrayList(list2.size());
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            int i3 = 0;
+            while (true) {
+                if (i3 < list2.size()) {
+                    xkb xkbVar = (xkb) list2.get(i3);
+                    if (xkbVar.b == i && xkbVar.c == i2) {
+                        arrayList.add(obj);
+                        break;
                     }
+                    i3++;
                 }
             }
         }
-    }
-
-    public final void I(oo9 oo9Var, boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        if (z) {
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.addAll(arrayList);
-            arrayList.clear();
-            arrayList.addAll(this.c.f);
-            re8.a(new s82(this, arrayList2, (byte) 3), true).c(this);
-            an.a4(oo9Var);
-            return;
-        }
-        arrayList.clear();
-        arrayList.addAll(this.c.f);
-        f();
+        return arrayList;
     }
 
     @Override
-    public final int b() {
-        return this.e.size();
-    }
-
-    @Override
-    public final void t(defpackage.pp9 r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wn5.t(pp9, int):void");
-    }
-
-    @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        return new pp9(new jl5(this, viewGroup.getContext()));
+    public final Object a(List list) {
+        ArrayList c = c(this.e, 0, list);
+        List list2 = Collections.EMPTY_LIST;
+        return new wn5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
     }
 }

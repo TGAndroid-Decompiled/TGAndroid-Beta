@@ -1,65 +1,105 @@
 package defpackage;
-public final class g61 implements z5e {
-    public final int a;
-    public final cx4 b;
-    public final fv3 c = new fv3();
-    public cx4 d;
-    public z5e e;
-    public long f;
 
-    public g61(int i, int i2, cx4 cx4Var) {
-        this.a = i2;
-        this.b = cx4Var;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class g61 implements RequestDelegate {
+    public final byte a;
+    public final i61 b;
+
+    public g61(i61 i61Var, byte b) {
+        this.a = b;
+        this.b = i61Var;
     }
 
     @Override
-    public final void a(long j, int i, int i2, int i3, y5e y5eVar) {
-        long j2 = this.f;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            this.e = this.c;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final i61 i61Var = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        i61 i61Var2 = i61Var;
+                        switch (b2) {
+                            case 0:
+                                int i = i61Var2.a;
+                                if (tLObject2 instanceof wrb) {
+                                    wrb wrbVar = (wrb) tLObject2;
+                                    i61Var2.b.add(wrbVar);
+                                    yv7.f(i).k(128, new Object[0]);
+                                    yv7.f(i).k(129, wrbVar);
+                                    i61Var2.f();
+                                    return;
+                                }
+                                return;
+                            default:
+                                ArrayList arrayList = i61Var2.b;
+                                int i2 = i61Var2.a;
+                                if (tLObject2 instanceof a3d) {
+                                    a3d a3dVar = (a3d) tLObject2;
+                                    arrayList.clear();
+                                    arrayList.addAll(a3dVar.links);
+                                    gj7.w1(i2).q4(a3dVar.users, false);
+                                    gj7.w1(i2).j4(a3dVar.chats, false);
+                                    xl7.b0(i2).r1(a3dVar.users, a3dVar.chats, true, true);
+                                    yv7.f(i2).k(128, new Object[0]);
+                                    i61Var2.f();
+                                } else {
+                                    tg4.g(new RuntimeException("Unexpected response from server!"), true);
+                                }
+                                i61Var2.c = false;
+                                i61Var2.d = true;
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        i61 i61Var2 = i61Var;
+                        switch (b2) {
+                            case 0:
+                                int i = i61Var2.a;
+                                if (tLObject2 instanceof wrb) {
+                                    wrb wrbVar = (wrb) tLObject2;
+                                    i61Var2.b.add(wrbVar);
+                                    yv7.f(i).k(128, new Object[0]);
+                                    yv7.f(i).k(129, wrbVar);
+                                    i61Var2.f();
+                                    return;
+                                }
+                                return;
+                            default:
+                                ArrayList arrayList = i61Var2.b;
+                                int i2 = i61Var2.a;
+                                if (tLObject2 instanceof a3d) {
+                                    a3d a3dVar = (a3d) tLObject2;
+                                    arrayList.clear();
+                                    arrayList.addAll(a3dVar.links);
+                                    gj7.w1(i2).q4(a3dVar.users, false);
+                                    gj7.w1(i2).j4(a3dVar.chats, false);
+                                    xl7.b0(i2).r1(a3dVar.users, a3dVar.chats, true, true);
+                                    yv7.f(i2).k(128, new Object[0]);
+                                    i61Var2.f();
+                                } else {
+                                    tg4.g(new RuntimeException("Unexpected response from server!"), true);
+                                }
+                                i61Var2.c = false;
+                                i61Var2.d = true;
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        z5e z5eVar = this.e;
-        String str = ghe.a;
-        z5eVar.a(j, i, i2, i3, y5eVar);
-    }
-
-    @Override
-    public final void b(te8 te8Var, int i, int i2) {
-        z5e z5eVar = this.e;
-        String str = ghe.a;
-        z5eVar.e(i, te8Var);
-    }
-
-    @Override
-    public final int c(wb3 wb3Var, int i, boolean z) {
-        z5e z5eVar = this.e;
-        String str = ghe.a;
-        return z5eVar.f(wb3Var, i, z);
-    }
-
-    @Override
-    public final void e(int i, te8 te8Var) {
-        ayb.e(this, te8Var, i);
-    }
-
-    @Override
-    public final int f(wb3 wb3Var, int i, boolean z) {
-        return c(wb3Var, i, z);
-    }
-
-    @Override
-    public final void g(cx4 cx4Var) {
-        cx4 cx4Var2 = this.b;
-        if (cx4Var2 != null) {
-            cx4Var = cx4Var.e(cx4Var2);
-        }
-        this.d = cx4Var;
-        z5e z5eVar = this.e;
-        String str = ghe.a;
-        z5eVar.g(cx4Var);
-    }
-
-    @Override
-    public final void d(long j) {
     }
 }

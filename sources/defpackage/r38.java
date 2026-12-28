@@ -1,195 +1,46 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-public final class r38 {
-    public cr6 A;
-    public long B;
-    public boolean C;
-    public final boolean D;
-    public p38 E;
-    public final Notification F;
-    public final ArrayList G;
-    public final Context a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public CharSequence e;
-    public CharSequence f;
-    public PendingIntent g;
-    public IconCompat h;
-    public int i;
-    public int j;
-    public boolean k;
-    public a48 l;
-    public CharSequence m;
-    public byte n;
-    public int o;
-    public boolean p;
-    public String q;
-    public boolean r;
-    public String s;
-    public boolean t;
-    public String u;
-    public Bundle v;
-    public int w;
-    public int x;
-    public String y;
-    public String z;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+public final class r38 extends TextView {
+    public final s38 a;
 
-    public r38(Context context, String str) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.k = true;
-        this.t = false;
-        this.w = 0;
-        this.x = 0;
-        this.C = false;
-        Notification notification = new Notification();
-        this.F = notification;
-        this.a = context;
-        this.y = str;
-        notification.when = System.currentTimeMillis();
-        notification.audioStreamType = -1;
-        this.j = 0;
-        this.G = new ArrayList();
-        this.D = true;
+    public r38(s38 s38Var, Context context, int i) {
+        super(context);
+        this.a = s38Var;
     }
 
-    public static CharSequence c(CharSequence charSequence) {
-        if (charSequence == null) {
-            return charSequence;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        s38 s38Var = this.a;
+        if (s38Var.e.getAdapter() instanceof o44) {
+            ((o44) s38Var.e.getAdapter()).getClass();
         }
-        if (charSequence.length() > 5120) {
-            return charSequence.subSequence(0, 5120);
-        }
-        return charSequence;
     }
 
-    public final void a(int i, PendingIntent pendingIntent, String str) {
-        IconCompat iconCompat = null;
-        if (i != 0) {
-            iconCompat = IconCompat.e(null, "", i);
-        }
-        this.b.add(new g38(iconCompat, str, pendingIntent, new Bundle(), null, true, 0, true));
-    }
-
-    public final Notification b() {
-        Notification build;
-        k61 k61Var = new k61(this);
-        r38 r38Var = (r38) k61Var.d;
-        a48 a48Var = r38Var.l;
-        if (a48Var != null) {
-            a48Var.b(k61Var);
-        }
-        Notification.Builder builder = (Notification.Builder) k61Var.c;
-        boolean z = k61Var.a;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 26) {
-            build = builder.build();
-        } else if (i >= 24) {
-            build = builder.build();
+    @Override
+    public final void setSelected(boolean z) {
+        float f;
+        float f2;
+        super.setSelected(z);
+        Drawable background = getBackground();
+        s38 s38Var = this.a;
+        if (background != null) {
             if (z) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
-                    k61.o(build);
-                }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
-                    k61.o(build);
-                }
+                f2 = 0.1f;
+            } else {
+                f2 = 0.05f;
             }
-        } else {
-            builder.setExtras((Bundle) k61Var.e);
-            build = builder.build();
-            if (z) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
-                    k61.o(build);
-                }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
-                    k61.o(build);
-                }
-            }
+            aje.G1(background, s38Var.b(f2), true);
         }
-        if (a48Var != null) {
-            r38Var.l.getClass();
-            Bundle bundle = build.extras;
-            if (bundle != null) {
-                a48Var.a(bundle);
-            }
-        }
-        return build;
-    }
-
-    public final void d(String str) {
-        this.f = c(str);
-    }
-
-    public final void e(CharSequence charSequence) {
-        this.e = c(charSequence);
-    }
-
-    public final void f(int i, boolean z) {
-        Notification notification = this.F;
         if (z) {
-            notification.flags |= i;
+            f = 0.8f;
         } else {
-            notification.flags &= ~i;
+            f = 0.6f;
         }
-    }
-
-    public final void g(Bitmap bitmap) {
-        IconCompat c;
-        if (bitmap == null) {
-            c = null;
-        } else {
-            if (Build.VERSION.SDK_INT < 27) {
-                Resources resources = this.a.getResources();
-                int dimensionPixelSize = resources.getDimensionPixelSize(2131165308);
-                int dimensionPixelSize2 = resources.getDimensionPixelSize(2131165307);
-                if (bitmap.getWidth() > dimensionPixelSize || bitmap.getHeight() > dimensionPixelSize2) {
-                    double min = Math.min(dimensionPixelSize / Math.max(1, bitmap.getWidth()), dimensionPixelSize2 / Math.max(1, bitmap.getHeight()));
-                    bitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * min), (int) Math.ceil(bitmap.getHeight() * min), true);
-                }
-            }
-            c = IconCompat.c(bitmap);
-        }
-        this.h = c;
-    }
-
-    public final void h(Uri uri) {
-        Notification notification = this.F;
-        notification.sound = uri;
-        notification.audioStreamType = 5;
-        notification.audioAttributes = q38.a(q38.d(q38.c(q38.b(), 4), 5));
-    }
-
-    public final void i(a48 a48Var) {
-        if (this.l != a48Var) {
-            this.l = a48Var;
-            if (a48Var.a != this) {
-                a48Var.a = this;
-                i(a48Var);
-            }
-        }
-    }
-
-    public final void j(String str) {
-        this.m = c(str);
-    }
-
-    public final void k(String str) {
-        this.F.tickerText = c(str);
-    }
-
-    public r38(Context context) {
-        this(context, null);
+        setTextColor(s38Var.b(f));
     }
 }

@@ -1,35 +1,36 @@
 package defpackage;
-public final class bl5 implements Runnable {
-    public final byte a;
-    public final cl5 b;
 
-    public bl5(cl5 cl5Var, byte b) {
-        this.a = b;
-        this.b = cl5Var;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+public final class bl5 implements Executor {
+    public final byte a;
+    public final Object b;
+
+    public bl5(Looper looper) {
+        this.a = (byte) 0;
+        this.b = new gh9(looper, (byte) 4);
     }
 
     @Override
-    public final void run() {
+    public final void execute(Runnable runnable) {
         byte b = this.a;
-        cl5 cl5Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                wb wbVar = cl5Var.b;
-                if (wbVar != null) {
-                    wbVar.setVisibility(0);
-                }
-                an.i3(new bl5(cl5Var, (byte) 2), 16L);
+                ((gh9) obj).post(runnable);
                 return;
             case 1:
-                wb wbVar2 = cl5Var.b;
-                if (wbVar2 != null) {
-                    wbVar2.setVisibility(4);
-                    return;
-                }
+                ((ExecutorService) obj).execute(new s0a(runnable, (byte) 0));
                 return;
             default:
-                cl5Var.b();
+                ((gh9) obj).post(runnable);
                 return;
         }
+    }
+
+    public bl5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

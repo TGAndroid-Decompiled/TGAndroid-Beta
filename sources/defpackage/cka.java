@@ -1,15 +1,18 @@
 package defpackage;
+public final class cka extends vy2 {
+    public Object a;
+    public final dka b;
+    public int c;
 
-import android.view.View;
-public final class cka implements View.OnLayoutChangeListener {
-    public final gka a;
-
-    public cka(gka gkaVar) {
-        this.a = gkaVar;
+    public cka(dka dkaVar, vy2 vy2Var) {
+        super(vy2Var);
+        this.b = dkaVar;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.W0();
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.c(null, this);
     }
 }

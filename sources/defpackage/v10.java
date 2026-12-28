@@ -1,73 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-public final class v10 extends ceb {
-    Path L0;
-    public final float[] M0;
-    public final short N0;
-    public final a20 O0;
+import android.util.JsonReader;
+import android.util.Log;
+import j$.util.DesugarArrays;
+import j$.util.Optional;
+import j$.util.function.Function$CC;
+import java.io.File;
+import java.io.IOException;
+import java.io.StringReader;
+import java.util.function.Function;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLRPC;
+public final class v10 implements Function {
+    public final byte a;
 
-    public v10(a20 a20Var, Context context, krd krdVar, f00 f00Var, o30 o30Var, o30 o30Var2, o30 o30Var3, o30 o30Var4, o30 o30Var5, o30 o30Var6, int i) {
-        super(context, krdVar, f00Var, o30Var, null, o30Var2, o30Var3, o30Var4, o30Var5, o30Var6);
-        this.O0 = a20Var;
-        this.N0 = i;
-        this.L0 = new Path();
-        this.M0 = new float[8];
+    public v10(byte b) {
+        this.a = b;
+    }
+
+    public final Function andThen(Function function) {
+        byte b = this.a;
+        return Function$CC.$default$andThen(this, function);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.L0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.b) {
-            return true;
+    public final Object apply(Object obj) {
+        String lambda$poll$9;
+        int[] array;
+        long j;
+        switch (this.a) {
+            case 0:
+                return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
+            case 1:
+                return Long.valueOf(fj3.n((cic) obj));
+            case 2:
+                return Long.valueOf(((xa7) obj).d1());
+            case 3:
+                lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
+                return lambda$poll$9;
+            case 4:
+                String name = ((File) obj).getName();
+                name.getClass();
+                if (!name.equals("trigger-type-anomaly")) {
+                    if (!name.equals("trigger-type-oom")) {
+                        return 0;
+                    }
+                    return 7;
+                }
+                return 8;
+            case 5:
+                File file = (File) obj;
+                try {
+                    z13 z13Var = b23.g;
+                    String f = b23.f(file);
+                    z13Var.getClass();
+                    try {
+                        JsonReader jsonReader = new JsonReader(new StringReader(f));
+                        try {
+                            ma0 h = z13.h(jsonReader);
+                            jsonReader.close();
+                            return Optional.of(h);
+                        } catch (Throwable th) {
+                            try {
+                                jsonReader.close();
+                            } catch (Throwable th2) {
+                                th.addSuppressed(th2);
+                            }
+                            throw th;
+                        }
+                    } catch (IllegalStateException e) {
+                        throw new IOException(e);
+                    }
+                } catch (IOException e2) {
+                    Log.w("FirebaseCrashlytics", "Unable to read the Profiling Manager file ", e2);
+                    return Optional.empty();
+                }
+            case 6:
+                return Integer.valueOf(((xa7) obj).j1());
+            case 7:
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
+                if (channelParticipant == null) {
+                    return null;
+                }
+                return channelParticipant.banned_rights;
+            case 8:
+                return Long.valueOf(fj3.n(((d1c) obj).peer));
+            case 9:
+                return Long.valueOf(fj3.n(((d1c) obj).peer));
+            case 10:
+                return ((b03) obj).a;
+            case 11:
+                array = DesugarArrays.stream(((String) obj).split(",")).mapToInt(new tn((byte) 8)).toArray();
+                return array;
+            case 12:
+                return String.valueOf((Long) obj);
+            case 13:
+                return gj7.Z2((int[]) obj);
+            case 14:
+                String str = (String) obj;
+                Pattern pattern = Utilities.a;
+                try {
+                    j = Long.parseLong(str);
+                } catch (Exception unused) {
+                    j = 0;
+                }
+                return Long.valueOf(j);
+            case 15:
+                return ((b03) obj).a;
+            default:
+                return ((a0f) obj).b;
         }
-        return super.drawChild(canvas, view, j);
     }
 
-    @Override
-    public final int getFinalHeight() {
-        return an.M(this.N0);
-    }
-
-    @Override
-    public final float getRealHeight() {
-        return an.M(this.N0);
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        x10 x10Var = this.O0.W1;
-        if (x10Var != null) {
-            x10Var.invalidate();
-        }
-    }
-
-    @Override
-    public final void k(int i) {
-        this.O0.W1.setRibbonColor(i);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = an.M(12.0f);
-        float[] fArr = this.M0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.L0.rewind();
-        this.L0.addRoundRect(0.0f, 0.0f, i, i2, this.M0, Path.Direction.CW);
+    public final Function compose(Function function) {
+        byte b = this.a;
+        return Function$CC.$default$compose(this, function);
     }
 }

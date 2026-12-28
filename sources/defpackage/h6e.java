@@ -1,18 +1,31 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-public final class h6e extends ShapeDrawable.ShaderFactory {
-    public final rx5 a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class h6e extends TLMethod {
+    public p5c peer;
 
-    public h6e(rx5 rx5Var) {
-        this.a = rx5Var;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (961445665 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (dgd) TLObject.TLdeserialize("payments.starsRevenueAdsAccountUrl", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final Shader resize(int i, int i2) {
-        rx5 rx5Var = this.a;
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, rx5Var.a, rx5Var.b, Shader.TileMode.CLAMP);
+    public final String getName() {
+        return "payments.getStarsRevenueAdsAccountUrl";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-774377531);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

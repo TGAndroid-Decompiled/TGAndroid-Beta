@@ -1,72 +1,70 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.q;
-public final class pq2 extends EditTextBoldCursor {
-    public final byte Q1;
-    public final int R1;
-    public final q S1;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class pq2 extends FrameLayout {
+    public final sn a;
+    public float b;
+    private final Path c;
+    public final tq2 d;
 
-    public pq2(q qVar, Context context, int i, byte b) {
+    public pq2(tq2 tq2Var, Context context) {
         super(context);
-        this.Q1 = b;
-        this.S1 = qVar;
-        this.R1 = i;
+        this.d = tq2Var;
+        this.a = new sn(250L, this, h63.h);
+        this.c = new Path();
     }
 
     @Override
-    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
-        switch (this.Q1) {
-            case 1:
-                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
-                rect.bottom = an.M(40.0f) + rect.bottom;
-                return globalVisibleRect;
-            default:
-                return super.getGlobalVisibleRect(rect, point);
+    public final void dispatchDraw(Canvas canvas) {
+        tq2 tq2Var = this.d;
+        View[] viewPages = tq2Var.m1.getViewPages();
+        float f = 0.0f;
+        this.b = 0.0f;
+        for (View view : viewPages) {
+            if (view != null) {
+                rq2 rq2Var = (rq2) view;
+                this.b = (rq2Var.b() * Utilities.i(1.0f - Math.abs(rq2Var.getTranslationX() / rq2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
+                if (rq2Var.getVisibility() == 0) {
+                    rq2Var.c();
+                }
+            }
         }
+        if (this.b <= nm.m) {
+            f = 1.0f;
+        }
+        float f2 = this.a.f(false, f);
+        float max = (Math.max(nm.m, this.b) - (nm.m * f2)) - (nm.M(10.0f) * Math.max(tq2Var.k1.e, tq2Var.l1.e));
+        this.b = max;
+        RectF rectF = nm.P;
+        rectF.set(tq2Var.v0, max, getWidth() - tq2Var.v0, nm.M(8.0f) + getHeight());
+        float Y1 = nm.Y1(f2, nm.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, Y1, Y1, tq2Var.I1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.Q1) {
-            case 1:
-                super.invalidate();
-                this.S1.I[this.R1 - 1].invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
+            this.d.dismiss();
+            return true;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.Q1) {
-            case 0:
-                EditTextBoldCursor[] editTextBoldCursorArr = this.S1.I;
-                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
-                    int i = this.R1 + 1;
-                    if (editTextBoldCursorArr[i].isFocused()) {
-                        an.J3(editTextBoldCursorArr[i]);
-                    } else {
-                        editTextBoldCursorArr[i].requestFocus();
-                    }
-                }
-                return false;
-            default:
-                if (getAlpha() != 1.0f) {
-                    return false;
-                }
-                if (!isFocused()) {
-                    requestFocus();
-                    return false;
-                }
-                an.J3(this);
-                return super.onTouchEvent(motionEvent);
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

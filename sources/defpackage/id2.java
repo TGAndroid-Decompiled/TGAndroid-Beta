@@ -1,51 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class id2 extends d6 {
-    public final Context a;
-    public final qd2 b;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
+public final class id2 {
+    public final boolean a;
+    public final ImageReceiver b;
+    public final sd0 c;
+    public final RectF d;
+    public final l61 e;
+    public StaticLayout f;
+    public StaticLayout g;
+    public StaticLayout h;
+    public StaticLayout i;
+    public boolean j;
+    public int k;
+    public float l;
+    public int[] m;
+    public int[] n;
+    public boolean o;
+    public int p;
+    public int q;
+    public float r;
+    public wu9 s;
+    public int t;
+    public qh6 u;
+    public boolean v;
+    public final float[] w;
+    public final od2 x;
 
-    public id2(qd2 qd2Var, Context context) {
-        this.b = qd2Var;
-        this.a = context;
+    public id2(od2 od2Var, boolean z) {
+        this.x = od2Var;
+        ImageReceiver imageReceiver = new ImageReceiver(od2Var);
+        this.b = imageReceiver;
+        this.c = new sd0((wie) null);
+        this.d = new RectF();
+        this.e = new l61(od2Var);
+        this.w = new float[8];
+        this.a = z;
+        imageReceiver.o0(nm.M(16.0f) / 2);
+        if (od2Var.R0) {
+            imageReceiver.H();
+        }
     }
 
-    @Override
-    public final void b(int i) {
-        int i2;
-        int i3;
-        qd2 qd2Var = this.b;
-        if (i == -1) {
-            qd2Var.finishFragment();
-        } else if (i == 1) {
-            q4b q4bVar = qd2Var.r;
-            if (q4bVar == null || !q4bVar.y.f) {
-                String K = yg2.K(qd2Var.b0, false);
-                if (qd2Var.Z && !TextUtils.isEmpty(K)) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, qd2Var.getResourceProvider(), this.a);
-                    if (qd2Var.e0) {
-                        i2 = 2131748341;
-                    } else {
-                        i2 = 2131748339;
-                    }
-                    String M0 = qo6.M0(i2, null);
-                    df dfVar = alertDialog$Builder.a;
-                    dfVar.V = M0;
-                    if (qd2Var.e0) {
-                        i3 = 2131748342;
-                    } else {
-                        i3 = 2131748340;
-                    }
-                    dfVar.X = an.X2(qo6.a0(null, null, i3, qz6.p(qd2Var.getMessagesController().S2, "/", K, new StringBuilder())));
-                    alertDialog$Builder.j(qo6.M0(2131751694, null), new ue1(this, (byte) 24));
-                    alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-                    qd2Var.showDialog(dfVar);
-                    return;
-                }
-                qd2Var.n0();
-            }
-        }
+    public final void a(java.lang.String r20, org.telegram.tgnet.TLObject r21, java.lang.CharSequence r22, android.text.TextPaint r23, java.lang.CharSequence r24, int r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.id2.a(java.lang.String, org.telegram.tgnet.TLObject, java.lang.CharSequence, android.text.TextPaint, java.lang.CharSequence, int, boolean):void");
     }
 }

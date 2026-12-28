@@ -1,52 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
-public abstract class vif {
-    public static final lr6 a = new lr6("CastDynamiteModule", null);
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
+public final class vif implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final HashSet c;
+    public final String d;
 
-    public static ojf a(Context context, kg1 kg1Var, oof oofVar, HashMap hashMap) {
-        ojf ebfVar;
-        qjf b = b(context);
-        v68 v68Var = new v68(context.getApplicationContext());
-        Parcel R = b.R();
-        hsf.d(R, v68Var);
-        hsf.c(R, kg1Var);
-        hsf.d(R, oofVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = kjf.b;
-        if (readStrongBinder == null) {
-            ebfVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            if (queryLocalInterface instanceof ojf) {
-                ebfVar = (ojf) queryLocalInterface;
-            } else {
-                ebfVar = new ebf(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-            }
-        }
-        T.recycle();
-        return ebfVar;
+    public vif(VoIPService voIPService, HashSet hashSet, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = hashSet;
+        this.d = str;
     }
 
-    public static qjf b(Context context) {
-        try {
-            IBinder b = lz3.c(context, lz3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
-            }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            if (queryLocalInterface instanceof qjf) {
-                return (qjf) queryLocalInterface;
-            }
-            return new ebf(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (iz3 e) {
-            throw new Exception(e);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        HashSet hashSet = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                return;
+            default:
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                return;
         }
     }
 }

@@ -1,30 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class qlc extends TLObject {
-    public byte[] seed;
-    public long stake_ton_amount;
-    public long ton_amount;
+import org.telegram.tgnet.Vector;
+public final class qlc extends olc {
+    public ArrayList<yfc> options;
+    public String title;
 
     @Override
     public final String getName() {
-        return "messages.emojiGameOutcome";
+        return "reportResultChooseOption";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.seed = inputSerializedData.readByteArray(z);
-        this.stake_ton_amount = inputSerializedData.readInt64(z);
-        this.ton_amount = inputSerializedData.readInt64(z);
+        this.title = inputSerializedData.readString(z);
+        this.options = Vector.deserialize(inputSerializedData, new dpb((byte) 23), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-634726841);
-        outputSerializedData.writeByteArray(this.seed);
-        outputSerializedData.writeInt64(this.stake_ton_amount);
-        outputSerializedData.writeInt64(this.ton_amount);
+        outputSerializedData.writeInt32(-253435722);
+        outputSerializedData.writeString(this.title);
+        Vector.serialize(outputSerializedData, this.options);
     }
 }

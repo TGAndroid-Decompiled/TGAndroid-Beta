@@ -1,110 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class ax9 extends fw9 implements hrd, ppd {
-    public final krd n;
-    public final Paint r;
-    public final Paint s;
-    public ty9 w;
-    public boolean x;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.IOException;
+public final class ax9 implements Runnable {
+    public final byte a;
+    public final ox9 b;
 
-    public ax9(Context context, krd krdVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-        this.n = krdVar;
-        setWillNotDraw(false);
-        updateColors();
+    public ax9(ox9 ox9Var, byte b) {
+        this.a = b;
+        this.b = ox9Var;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.el));
-        hashSet.add(Integer.valueOf(ord.fg));
-    }
-
-    @Override
-    public final void e(int i) {
-        invalidate();
-    }
-
-    @Override
-    public final void g(ArrayList arrayList) {
-        int i;
-        if (this.x) {
-            i = 0;
-        } else {
-            i = this.c;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ox9 ox9Var = this.b;
+                iw9 iw9Var = ox9Var.c0;
+                File file = ox9Var.d0;
+                if (iw9Var != null) {
+                    try {
+                        synchronized (iw9Var) {
+                            iw9Var.y = true;
+                            try {
+                                iw9Var.g();
+                            } finally {
+                                iw9Var.y = false;
+                            }
+                        }
+                    } catch (IOException unused) {
+                    }
+                    owh.c(iw9Var.a);
+                }
+                if (file != null) {
+                    owh.c(file);
+                    return;
+                }
+                return;
+            case 1:
+                ox9 ox9Var2 = this.b;
+                if (ox9Var2.l0 == 3) {
+                    ox9Var2.x();
+                    return;
+                }
+                return;
+            case 2:
+                ox9 ox9Var3 = this.b;
+                int i = ox9Var3.l0;
+                if (i == 2 || i == 6) {
+                    ox9Var3.O = SystemClock.elapsedRealtime();
+                    rv9 rv9Var = ox9Var3.o;
+                    rv9Var.b("recording started: retainedDurationMs=" + ox9Var3.N);
+                    ox9Var3.F(3);
+                    long j = ((long) ox9Var3.t) - ox9Var3.N;
+                    if (j > 0 && !ox9Var3.I) {
+                        ox9Var3.i.postDelayed(ox9Var3.f0, j);
+                        return;
+                    }
+                    ox9Var3.I = false;
+                    ox9Var3.x();
+                    return;
+                }
+                return;
+            default:
+                ox9 ox9Var4 = this.b;
+                ox9Var4.J = false;
+                ox9Var4.i0 = false;
+                rv9 rv9Var2 = ox9Var4.o;
+                rv9Var2.b("recording segment stopped: state=" + g59.B(ox9Var4.l0) + ", retainedDurationMs=" + ox9Var4.N);
+                if (ox9Var4.H) {
+                    ox9Var4.H = false;
+                    ox9Var4.m();
+                    return;
+                } else if (ox9Var4.F) {
+                    ox9Var4.F = false;
+                    boolean z = ox9Var4.G;
+                    ox9Var4.j.execute(new ki7(ox9Var4, ox9Var4.c0, z, ox9Var4.b0, (byte) 13));
+                    return;
+                } else if (ox9Var4.l0 == 4) {
+                    ox9Var4.f();
+                    return;
+                } else {
+                    return;
+                }
         }
-        int h = (h() - i) / 4;
-        arrayList.add(t5h.a((i + h) - an.M(12.0f), 0, an.M(12.0f) + (h() - h), an.M(12.0f)));
-    }
-
-    public jn0 getRow() {
-        return this.a;
-    }
-
-    public final int h() {
-        int i;
-        int measuredWidth = getMeasuredWidth();
-        if (this.x) {
-            i = this.c;
-        } else {
-            i = 0;
-        }
-        return measuredWidth - i;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        Canvas canvas2;
-        qpd textSelectionHelper;
-        if (this.x) {
-            i = 0;
-        } else {
-            i = this.c;
-        }
-        int h = (h() - i) / 4;
-        int i2 = i + h;
-        int h2 = h() - h;
-        ty9 ty9Var = this.w;
-        if (ty9Var != null && (textSelectionHelper = ty9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
-            ((RecyclerView) getParent()).getClass();
-            int U = RecyclerView.U(this);
-            if (U >= 0 && U >= textSelectionHelper.p0 && U <= textSelectionHelper.s0) {
-                canvas2 = canvas;
-                canvas2.drawRoundRect(i2 - an.M(12.0f), 0.0f, an.M(12.0f) + h2, an.M(12.0f), an.M(6.0f), an.M(6.0f), this.s);
-                float M = (an.M(12.0f) - an.M(1.0f)) / 2.0f;
-                RectF rectF = an.P;
-                rectF.set(i2, M, h2, an.M(1.0f) + M);
-                canvas2.drawRoundRect(rectF, an.M(0.5f), an.M(0.5f), this.r);
-            }
-        }
-        canvas2 = canvas;
-        float M2 = (an.M(12.0f) - an.M(1.0f)) / 2.0f;
-        RectF rectF2 = an.P;
-        rectF2.set(i2, M2, h2, an.M(1.0f) + M2);
-        canvas2.drawRoundRect(rectF2, an.M(0.5f), an.M(0.5f), this.r);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(12.0f));
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = ord.el;
-        krd krdVar = this.n;
-        this.r.setColor(ord.u0(i, krdVar));
-        this.s.setColor(ord.u0(ord.fg, krdVar));
     }
 }

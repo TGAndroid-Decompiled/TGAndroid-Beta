@@ -1,35 +1,22 @@
 package defpackage;
+public final class flb implements d46 {
+    public static final flb a = new Object();
+    public static final cv8 b = new cv8("kotlin.String", bv8.f);
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class flb extends vg0 {
-    public final krd K;
-    public final hlb L;
-
-    public flb(hlb hlbVar, Context context, krd krdVar) {
-        super(context);
-        this.L = hlbVar;
-        this.K = krdVar;
+    @Override
+    public final void b(d50 d50Var, Object obj) {
+        String str = (String) obj;
+        str.getClass();
+        d50Var.k(str);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        hlb hlbVar = this.L;
-        aqb aqbVar = hlbVar.r;
-        clb clbVar = hlbVar.w;
-        if (clbVar != null && (clbVar.a instanceof c7c)) {
-            float M2 = an.M(1.0f);
-            aqbVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
-            aqbVar.a = false;
-            aqbVar.b = false;
-            aqbVar.v = true;
-            aqbVar.o = false;
-            aqbVar.z = 1;
-            aqbVar.J = this.K;
-            dqb.h(0L, canvas, this.a, aqbVar);
-            return;
-        }
-        super.onDraw(canvas);
+    public final Object c(iii iiiVar) {
+        return iiiVar.m();
+    }
+
+    @Override
+    public final uga d() {
+        return b;
     }
 }

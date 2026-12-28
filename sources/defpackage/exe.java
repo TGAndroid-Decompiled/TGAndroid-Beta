@@ -1,149 +1,129 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-public final class exe extends View {
-    public ValueAnimator H;
-    public final Paint a;
-    private final Path b;
-    public final PathMeasure c;
-    public final String d;
-    public final RectF e;
-    public final float[] f;
-    public final float[] h;
-    public String n;
-    public float[] r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+import java.util.HashMap;
+import java.util.HashSet;
+public class exe {
+    public boolean A;
+    public oh9 B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public HashMap H;
+    public HashSet I;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public oh9 m;
+    public oh9 n;
+    public oh9 o;
+    public int p;
+    public oh9 q;
+    public oh9 r;
+    public int s;
+    public int t;
+    public int u;
+    public oh9 v;
+    public dxe w;
+    public boolean x;
+    public oh9 y;
+    public int z;
+    public int a = Integer.MAX_VALUE;
+    public int b = Integer.MAX_VALUE;
+    public int c = Integer.MAX_VALUE;
+    public int d = Integer.MAX_VALUE;
+    public int i = Integer.MAX_VALUE;
+    public int j = Integer.MAX_VALUE;
+    public boolean k = true;
+    public boolean l = true;
 
-    public exe(Context context, String str) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = new PathMeasure();
-        this.e = new RectF();
-        this.f = new float[2];
-        this.h = new float[2];
-        this.d = pxe.v0(str.toUpperCase().replace('_', ' ').replace('-', ' ')).concat("   ·   ");
-        paint.setColor(-16747826);
-        paint.setTextSize(an.M(12.0f));
-        paint.setTypeface(an.r1("fonts/rmono.ttf"));
+    public exe() {
+        xr4 xr4Var = dv5.b;
+        oh9 oh9Var = oh9.e;
+        this.m = oh9Var;
+        this.n = oh9Var;
+        this.o = oh9Var;
+        this.p = 0;
+        this.q = oh9Var;
+        this.r = oh9Var;
+        this.s = 0;
+        this.t = Integer.MAX_VALUE;
+        this.u = Integer.MAX_VALUE;
+        this.v = oh9Var;
+        this.w = dxe.d;
+        this.x = false;
+        this.y = oh9Var;
+        this.z = 0;
+        this.A = true;
+        this.B = oh9Var;
+        this.C = 0;
+        this.D = false;
+        this.E = false;
+        this.F = false;
+        this.G = false;
+        this.H = new HashMap();
+        this.I = new HashSet();
     }
 
-    public final void a() {
-        if (isAttachedToWindow() && this.x > 0.0f) {
-            ValueAnimator valueAnimator = this.H;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, this.x);
-            this.H = ofFloat;
-            ofFloat.setDuration(Math.max(1L, (this.x / an.M(24.0f)) * 1000.0f));
-            this.H.setInterpolator(new LinearInterpolator());
-            this.H.setRepeatCount(-1);
-            this.H.addUpdateListener(new yrb(this, (byte) 26));
-            this.H.start();
+    public static oh9 e(String[] strArr) {
+        bv5 p = dv5.p();
+        for (String str : strArr) {
+            str.getClass();
+            p.c(t7f.Y(str));
         }
+        return p.g();
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
+    public void a(cxe cxeVar) {
+        this.H.put(cxeVar.a, cxeVar);
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        ValueAnimator valueAnimator = this.H;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.H = null;
-        }
-        super.onDetachedFromWindow();
+    public fxe b() {
+        return new fxe(this);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float[] fArr;
-        super.onDraw(canvas);
-        if (this.r != null && this.w > 0.0f && this.x > 0.0f) {
-            int i = 0;
-            float f = 0.0f;
-            while (i < this.n.length()) {
-                float f2 = this.r[i] * this.s;
-                float f3 = ((f2 / 2.0f) + f) - this.y;
-                float f4 = this.w;
-                float f5 = f3 % f4;
-                if (f5 < 0.0f) {
-                    f5 += f4;
-                }
-                if (this.n.charAt(i) != ' ') {
-                    PathMeasure pathMeasure = this.c;
-                    float[] fArr2 = this.f;
-                    if (pathMeasure.getPosTan(f5, fArr2, this.h)) {
-                        canvas.save();
-                        canvas.translate(fArr2[0], fArr2[1]);
-                        canvas.rotate((float) Math.toDegrees(Math.atan2(fArr[1], fArr[0])));
-                        canvas2 = canvas;
-                        canvas2.drawText(this.n, i, i + 1, (-this.r[i]) / 2.0f, an.M(3.0f), this.a);
-                        canvas2.restore();
-                        f += f2;
-                        i++;
-                        canvas = canvas2;
-                    }
-                }
-                canvas2 = canvas;
-                f += f2;
-                i++;
-                canvas = canvas2;
-            }
-        }
+    public exe c() {
+        this.H.clear();
+        return this;
     }
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = an.M(12.0f) + an.M(266.0f);
-        RectF rectF = this.e;
-        rectF.set(((i - an.M(212.0f)) / 2.0f) - an.M(12.0f), an.M(22.0f) - an.M(12.0f), ((an.M(212.0f) + i) / 2.0f) + an.M(12.0f), M);
-        this.b.reset();
-        this.b.addRoundRect(rectF, an.M(32.0f), an.M(32.0f), Path.Direction.CW);
-        Path path = this.b;
-        PathMeasure pathMeasure = this.c;
-        pathMeasure.setPath(path, true);
-        this.w = pathMeasure.getLength();
-        Paint paint = this.a;
-        String str = this.d;
-        int e = de9.e(this.w, paint.measureText(str), 1);
-        StringBuilder sb = new StringBuilder(str.length() * e);
-        int i5 = 0;
-        for (int i6 = 0; i6 < e; i6++) {
-            sb.append(str);
-        }
-        String sb2 = sb.toString();
-        this.n = sb2;
-        this.r = new float[sb2.length()];
-        float f = 0.0f;
-        while (i5 < this.n.length()) {
-            int i7 = i5 + 1;
-            this.r[i5] = paint.measureText(this.n, i5, i7);
-            f += this.r[i5];
-            i5 = i7;
-        }
-        float f2 = this.w;
-        this.s = f2 / f;
-        this.x = f2 / e;
-        a();
+    public final void d(fxe fxeVar) {
+        this.a = fxeVar.a;
+        this.b = fxeVar.b;
+        this.c = fxeVar.c;
+        this.d = fxeVar.d;
+        this.e = fxeVar.e;
+        this.f = fxeVar.f;
+        this.g = fxeVar.g;
+        this.h = fxeVar.h;
+        this.i = fxeVar.i;
+        this.j = fxeVar.j;
+        this.k = fxeVar.k;
+        this.l = fxeVar.l;
+        this.n = fxeVar.n;
+        this.m = fxeVar.m;
+        this.o = fxeVar.o;
+        this.p = fxeVar.p;
+        this.q = fxeVar.q;
+        this.s = fxeVar.s;
+        this.r = fxeVar.r;
+        this.t = fxeVar.t;
+        this.u = fxeVar.u;
+        this.v = fxeVar.v;
+        this.w = fxeVar.w;
+        this.x = fxeVar.x;
+        this.y = fxeVar.y;
+        this.z = fxeVar.A;
+        this.A = fxeVar.B;
+        this.B = fxeVar.z;
+        this.C = fxeVar.C;
+        this.D = fxeVar.D;
+        this.E = fxeVar.E;
+        this.F = fxeVar.F;
+        this.G = fxeVar.G;
+        this.I = new HashSet(fxeVar.I);
+        this.H = new HashMap(fxeVar.H);
     }
 }

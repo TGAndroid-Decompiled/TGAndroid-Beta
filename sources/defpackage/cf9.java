@@ -1,90 +1,51 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class cf9 implements TextWatcher {
-    public final byte a;
-    public final df9 b;
+import android.view.View;
+public final class cf9 implements Runnable {
+    public final View a;
+    public final int b;
+    public final float c;
+    public final float d;
+    public final df9 e;
 
-    public cf9(df9 df9Var, byte b) {
-        this.a = b;
-        this.b = df9Var;
+    public cf9(df9 df9Var, View view, int i, float f, float f2) {
+        this.e = df9Var;
+        this.a = view;
+        this.b = i;
+        this.c = f;
+        this.d = f2;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        df9 df9Var = this.b;
-        switch (b) {
-            case 0:
-                df9Var.h0(true);
-                return;
-            case 1:
-                if (!df9Var.O) {
-                    EditTextBoldCursor editTextBoldCursor = df9Var.a[1];
-                    int selectionStart = editTextBoldCursor.getSelectionStart();
-                    String obj = editTextBoldCursor.getText().toString();
-                    StringBuilder sb = new StringBuilder(obj.length());
-                    int i = 0;
-                    while (i < obj.length()) {
-                        int i2 = i + 1;
-                        String substring = obj.substring(i, i2);
-                        if ("0123456789".contains(substring)) {
-                            sb.append(substring);
-                        }
-                        i = i2;
-                    }
-                    df9Var.O = true;
-                    int intValue = Utilities.z(sb.toString()).intValue();
-                    if (intValue >= 0 && intValue <= 65535 && obj.equals(sb.toString())) {
-                        if (selectionStart >= 0) {
-                            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-                        }
-                    } else if (intValue < 0) {
-                        editTextBoldCursor.setText("0");
-                    } else if (intValue > 65535) {
-                        editTextBoldCursor.setText("65535");
-                    } else {
-                        editTextBoldCursor.setText(sb.toString());
-                    }
-                    df9Var.O = false;
-                    df9Var.h0(true);
-                    return;
-                }
-                return;
-            default:
-                df9Var.h0(true);
-                return;
+    public final void run() {
+        h16 h16Var = this.e.b;
+        kf9 kf9Var = (kf9) h16Var.b;
+        if (this == kf9Var.U1) {
+            kf9Var.U1 = null;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+        View view = this.a;
+        if (view != null) {
+            kf9Var.s1(view, 0.0f, 0.0f, false);
+            if (!((kf9) h16Var.b).T1) {
+                try {
+                    view.playSoundEffect(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(1);
+                int i = this.b;
+                if (i != -1) {
+                    kf9 kf9Var2 = (kf9) h16Var.b;
+                    ye9 ye9Var = kf9Var2.X0;
+                    if (ye9Var != null) {
+                        ye9Var.f(i, view);
+                        return;
+                    }
+                    ze9 ze9Var = kf9Var2.Y0;
+                    if (ze9Var != null) {
+                        ze9Var.e(this.c - view.getX(), this.d - view.getY(), i, view);
+                    }
+                }
+            }
+        }
     }
 }

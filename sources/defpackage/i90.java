@@ -1,19 +1,14 @@
 package defpackage;
-public final class i90 implements t68 {
+public final class i90 implements mz7 {
     public static final i90 a = new Object();
-    public static final cj4 b = cj4.c("platform");
-    public static final cj4 c = cj4.c("version");
-    public static final cj4 d = cj4.c("buildVersion");
-    public static final cj4 e = cj4.c("jailbroken");
+    public static final kf4 b = new kf4("logSource", h50.o(h50.n(e59.class, new hz(1))));
+    public static final kf4 c = new kf4("logEventDropped", h50.o(h50.n(e59.class, new hz(2))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        p43 p43Var = (p43) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.e(b, ((ec0) p43Var).a);
-        ec0 ec0Var = (ec0) p43Var;
-        u68Var.a(c, ec0Var.b);
-        u68Var.a(d, ec0Var.c);
-        u68Var.d(e, ec0Var.d);
+        bl6 bl6Var = (bl6) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, bl6Var.a);
+        nz7Var.a(c, bl6Var.b);
     }
 }

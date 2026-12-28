@@ -1,56 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_stars;
 public final class epc extends TLObject {
-    public ArrayList<TLRPC.Chat> chats;
-    public int count;
-    private int flags;
-    public ArrayList<TL_stars.StarGift> gifts;
-    public String next_offset;
-    public ArrayList<TLRPC.User> users;
+    public static final int a = 0;
+    public TL_stars.StarGift gift;
+    public cqc state;
+    public gqc user_state;
 
     @Override
     public final String getName() {
-        return "payments.unlistedStarGifts";
+        return "starGiftActiveAuctionState";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.count = inputSerializedData.readInt32(z);
-        this.gifts = Vector.deserialize(inputSerializedData, new dld((byte) 14), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
-        }
-        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.state = cqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.user_state = gqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-16212822);
-        int i = this.flags;
-        if (this.next_offset != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.gifts);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-753154979);
+        this.gift.serializeToStream(outputSerializedData);
+        this.state.serializeToStream(outputSerializedData);
+        this.user_state.serializeToStream(outputSerializedData);
     }
 }

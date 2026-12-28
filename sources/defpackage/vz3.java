@@ -1,31 +1,50 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.AttributeSet;
-import android.widget.EdgeEffect;
-public abstract class vz3 {
-    public static EdgeEffect a(Context context, AttributeSet attributeSet) {
-        try {
-            return new EdgeEffect(context, attributeSet);
-        } catch (Throwable unused) {
-            return new EdgeEffect(context);
-        }
+import android.view.View;
+public final class vz3 extends lff {
+    public final boolean a;
+    public final Context b;
+    public final v04 c;
+
+    public vz3(v04 v04Var, boolean z, Context context) {
+        this.c = v04Var;
+        this.a = z;
+        this.b = context;
     }
 
-    public static float b(EdgeEffect edgeEffect) {
-        try {
-            return edgeEffect.getDistance();
-        } catch (Throwable unused) {
-            return 0.0f;
+    @Override
+    public final void b(View view, int i, int i2) {
+        f04 f04Var = (f04) view;
+        if (this.a) {
+            i = 1;
         }
+        f04Var.a(i);
     }
 
-    public static float c(EdgeEffect edgeEffect, float f, float f2) {
-        try {
-            return edgeEffect.onPullDistance(f, f2);
-        } catch (Throwable unused) {
-            edgeEffect.onPull(f, f2);
-            return 0.0f;
+    @Override
+    public final View d(int i) {
+        Context context = this.b;
+        v04 v04Var = this.c;
+        if (i == 1) {
+            return new e04(v04Var, context);
         }
+        return new k04(v04Var, context);
+    }
+
+    @Override
+    public final int e() {
+        if (this.a) {
+            return 1;
+        }
+        return 3;
+    }
+
+    @Override
+    public final int h(int i) {
+        if (i != 0 && i != 1) {
+            return 1;
+        }
+        return 0;
     }
 }

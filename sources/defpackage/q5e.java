@@ -1,35 +1,54 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class q5e {
-    public final int a;
-    public final cx4 b;
-    public boolean i;
-    public byte[] j;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
-    public final HashMap h = new HashMap();
-    public long k = -9223372036854775807L;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class q5e extends TLMethod {
+    private int flags;
+    public l4c invoice;
+    public vxb theme_params;
 
-    public q5e(int i, cx4 cx4Var) {
-        this.a = i;
-        this.b = cx4Var;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        yed yedVar;
+        if (i != -1610250415) {
+            if (i != -1272590367) {
+                if (i != 2079764828) {
+                    yedVar = null;
+                } else {
+                    yedVar = new yed();
+                }
+            } else {
+                yedVar = new yed();
+            }
+        } else {
+            yedVar = new yed();
+        }
+        return (yed) TLObject.TLdeserialize("payments.PaymentForm", yedVar, inputSerializedData, i, z);
     }
 
-    public final int a() {
-        cx4 cx4Var = this.b;
-        if (vt7.i(cx4Var.t)) {
-            int i = cx4Var.P;
-            if (i != -1) {
-                return i;
-            }
-            return 48000;
+    @Override
+    public final String getName() {
+        return "payments.getPaymentForm";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(924093883);
+        int i = this.flags;
+        if (this.theme_params != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        return 90000;
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.invoice.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.theme_params.serializeToStream(outputSerializedData);
+        }
     }
 }

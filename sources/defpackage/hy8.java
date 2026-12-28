@@ -1,46 +1,43 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public abstract class hy8 extends Drawable {
-    public final e4a a;
-    public int b;
-    public int c = 255;
+import android.graphics.RectF;
+import java.util.List;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class hy8 implements ol7, aw2 {
+    public final ProfileActivity a;
+    public final qzc b;
 
-    public hy8(krd krdVar) {
-        int u0 = ord.u0(ord.c6, krdVar);
-        this.b = u0;
-        this.a = ord.W(u0, 0, 0);
-    }
-
-    public abstract void a(int i);
-
-    @Override
-    public final int getAlpha() {
-        return this.c;
+    public hy8(ProfileActivity profileActivity, qzc qzcVar) {
+        this.a = profileActivity;
+        this.b = qzcVar;
     }
 
     @Override
-    public final int getOpacity() {
-        return 0;
+    public final void b() {
+        RectF rectF = ProfileActivity.o7;
+        this.a.d3(this.b);
     }
 
     @Override
-    public void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.a.setBounds(rect);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a(i);
+    public final void n(boolean z) {
+        e eVar;
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (fragmentStack != null && fragmentStack.size() >= 2) {
+                eVar = (e) mq1.n(2, fragmentStack);
+            } else {
+                eVar = null;
+            }
+            if (eVar instanceof yv1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+            }
         }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        profileActivity.Q1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(yv7.L2, Long.valueOf(profileActivity.l1), this.b, profileActivity.I2, Boolean.valueOf(z));
     }
 }

@@ -2,29 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class idc extends x9c {
-    public TLRPC.Peer peer;
-    public TLRPC.Reaction reaction;
-    public int story_id;
+public final class idc extends ibc {
+    public int count;
+    public long stars;
 
     @Override
     public final String getName() {
-        return "updateNewStoryReaction";
+        return "messageActionPaidMessagesRefunded";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.story_id = inputSerializedData.readInt32(z);
-        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.reaction = TLRPC.Reaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.count = inputSerializedData.readInt32(z);
+        this.stars = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(405070859);
-        outputSerializedData.writeInt32(this.story_id);
-        this.peer.serializeToStream(outputSerializedData);
-        this.reaction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1407246387);
+        outputSerializedData.writeInt32(this.count);
+        outputSerializedData.writeInt64(this.stars);
     }
 }

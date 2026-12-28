@@ -1,10 +1,14 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class kqb extends CharacterStyle {
+import org.telegram.tgnet.OutputSerializedData;
+public final class kqb extends iqb {
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.66f));
+    public final String getName() {
+        return "botAppNotModified";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1571189943);
     }
 }

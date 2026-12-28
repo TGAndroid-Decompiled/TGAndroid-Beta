@@ -1,122 +1,116 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ka1 extends ga1 {
-    public final ArrayList f;
-    public final ua1 h;
+import org.telegram.ui.WallpapersListActivity;
+import org.telegram.ui.m;
+public final class ka1 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
 
-    public ka1(ua1 ua1Var) {
-        super(0);
-        this.h = ua1Var;
-        this.f = new ArrayList();
+    public ka1(Object obj, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
     @Override
-    public final boolean D(pp9 pp9Var) {
-        return true;
-    }
-
-    @Override
-    public final void F() {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.e;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        ua1 ua1Var = this.h;
-        if (ua1Var.h != null) {
-            for (int i = 0; i < ua1Var.h.b.size(); i++) {
-                ?? naVar = new na(1, true);
-                naVar.c = (q91) ua1Var.h.b.get(i);
-                arrayList2.add(naVar);
-            }
-        }
-        E(arrayList, arrayList2);
-    }
-
-    @Override
-    public final void t(pp9 pp9Var, int i) {
-        boolean z;
-        String G;
-        float f;
-        boolean z2;
-        if (pp9Var.f == 1) {
-            w91 w91Var = (w91) pp9Var.a;
-            ArrayList arrayList = this.e;
-            q91 q91Var = ((na1) arrayList.get(i)).c;
-            ua1 ua1Var = this.h;
-            TLObject f2 = ua1Var.e.getMessagesController().f2(q91Var.a);
-            q91 q91Var2 = w91Var.a;
-            if (q91Var2 != null && q91Var2.a == q91Var.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (q91Var.a == Long.MAX_VALUE) {
-                G = qo6.M0(2131752590, null);
-                w91Var.getImageView().getAvatarDrawable().f(14);
-                w91Var.getImageView().g(null, w91Var.getImageView().getAvatarDrawable());
-            } else {
-                vg0 imageView = w91Var.getImageView();
-                if (imageView != null) {
-                    G = dm3.G(imageView.getImageReceiver(), imageView.getAvatarDrawable(), f2);
-                } else {
-                    G = dm3.G(null, null, f2);
-                }
-            }
-            w91Var.a = q91Var;
-            vg0 imageView2 = w91Var.getImageView();
-            if ((f2 instanceof TLRPC.Chat) && ((TLRPC.Chat) f2).forum) {
-                f = 12.0f;
-            } else {
-                f = 19.0f;
-            }
-            imageView2.setRoundRadius(an.M(f));
-            String j0 = an.j0(q91Var.c, false, false);
-            if (i < arrayList.size() - 1) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            TextView textView = w91Var.c;
-            textView.setText(p24.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
-            ip ipVar = w91Var.d;
-            ipVar.c(j0, false, true);
-            ipVar.setVisibility(0);
-            w91Var.f = z2;
-            w91Var.setWillNotDraw(!z2);
-            w91Var.requestLayout();
-            boolean contains = ua1Var.h.l.contains(Long.valueOf(q91Var.a));
-            if (w91Var.n == null) {
-                if (!contains) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ojc ojcVar;
+        byte b = this.a;
+        boolean z = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                za1 za1Var = (za1) obj;
+                if (tLObject != null) {
+                    v9d v9dVar = (v9d) tLObject;
+                    juc jucVar = new juc();
+                    jucVar.messages = v9dVar.messages;
+                    jucVar.pts = v9dVar.pts;
+                    jucVar.pts_count = v9dVar.pts_count;
+                    ezc ezcVar = new ezc();
+                    ezcVar.updates.add(jucVar);
+                    za1Var.getMessagesController().f4(ezcVar, false);
+                    if (v9dVar.offset != 0) {
+                        ?? tLMethod = new TLMethod();
+                        tLMethod.revoke = z;
+                        za1Var.getConnectionsManager().sendRequest(tLMethod, new ka1(za1Var, z, (byte) 0));
+                        return;
+                    }
                     return;
                 }
-                wk2 wk2Var = new wk2(21, w91Var.b, w91Var.getContext());
-                w91Var.n = wk2Var;
-                wk2Var.b(-1, ord.X5, ord.e7);
-                w91Var.n.setDrawUnchecked(false);
-                int i2 = 3;
-                w91Var.n.setDrawBackgroundAsArc(3);
-                wk2 wk2Var2 = w91Var.n;
-                if (qo6.a0) {
-                    i2 = 5;
+                return;
+            case 1:
+                nm.h3(new eg7((kv1) obj, tLObject, z, (byte) 10));
+                return;
+            case 2:
+                ab2 ab2Var = (ab2) obj;
+                if (tLObject instanceof ezc) {
+                    ab2Var.getMessagesController().f4((ezc) tLObject, false);
+                    nm.h3(new a6f(ab2Var, z, (byte) 11));
+                    return;
                 }
-                w91Var.addView(wk2Var2, tzg.d(24, 24.0f, i2 | 48, 38.0f, 25.0f, 38.0f, 0.0f));
-            }
-            w91Var.n.a(contains, z);
+                nm.h3(new ta2(ab2Var, (byte) 4));
+                return;
+            case 3:
+                nm.h3(new di((nb2) obj, tL_error, tLObject, this.b, (byte) 9));
+                return;
+            case 4:
+                nm.h3(new eg7((bz4) obj, tLObject, z, (byte) 22));
+                return;
+            case 5:
+                nm.h3(new di((rj5) obj, tL_error, tLObject, this.b, (byte) 21));
+                return;
+            case 6:
+                gj7 gj7Var = (gj7) obj;
+                if (tL_error == null) {
+                    ezc ezcVar2 = (ezc) tLObject;
+                    if (z) {
+                        for (int i = 0; i < ezcVar2.updates.size(); i++) {
+                            zsc zscVar = ezcVar2.updates.get(i);
+                            if ((zscVar instanceof vvc) && (ojcVar = ((vvc) zscVar).poll) != null && !ojcVar.closed) {
+                                gj7Var.I0 = System.currentTimeMillis() - 4000;
+                            }
+                        }
+                    }
+                    gj7Var.f4(ezcVar2, false);
+                    return;
+                }
+                return;
+            case 7:
+                nm.h3(new ki7((Object) ((l98) obj), (Object) tL_error, (Object) tLObject, this.b, (byte) 8));
+                return;
+            case 8:
+                m mVar = (m) obj;
+                mVar.getClass();
+                nm.h3(new ki7((Object) mVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 10));
+                return;
+            case 9:
+                nm.h3(new o28((jf8) obj, tL_error, tLObject, z));
+                return;
+            case 10:
+                sh8 sh8Var = (sh8) obj;
+                if (tLObject != null) {
+                    nm.h3(new dy6(sh8Var, tLObject, z, (byte) 12));
+                    return;
+                }
+                return;
+            case 11:
+                q2f q2fVar = (q2f) obj;
+                q2fVar.getClass();
+                nm.h3(new ki7((Object) q2fVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
+                return;
+            case 12:
+                ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
+                return;
+            default:
+                nm.h3(new c2f((WallpapersListActivity) obj, tLObject, z, (byte) 6));
+                return;
         }
-    }
-
-    @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        w91 w91Var = null;
-        if (i == 1) {
-            w91Var = new w91(this.h.getContext(), null);
-        }
-        return new pp9(w91Var);
     }
 }

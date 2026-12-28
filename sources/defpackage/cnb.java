@@ -1,20 +1,25 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class cnb extends CharacterStyle implements UpdateAppearance {
-    public final int a;
-    public final krd b;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public interface cnb {
+    boolean a();
 
-    public cnb(int i, krd krdVar) {
-        this.a = i;
-        this.b = krdVar;
-    }
+    void c(TextWatcher textWatcher);
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(ord.u0(this.a, this.b));
-        textPaint.setUnderlineText(true);
-    }
+    EditTextBoldCursor getEditField();
+
+    float getEditFieldBottomOffset();
+
+    Editable getEditText();
+
+    CharSequence getFieldText();
+
+    e getParentFragment();
+
+    int getVisibility();
+
+    void setFieldText(CharSequence charSequence);
 }

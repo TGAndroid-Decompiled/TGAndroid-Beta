@@ -1,19 +1,19 @@
 package defpackage;
+public final class qz2 {
+    public static final qz2 a;
+    public static final qz2[] b;
 
-import java.util.ArrayList;
-public final class qz2 implements Runnable {
-    public final byte a;
-    public final b03 b;
-    public final ArrayList c;
-
-    public qz2(b03 b03Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = b03Var;
-        this.c = arrayList;
+    static {
+        ?? r0 = new Enum("COROUTINE_SUSPENDED", 0);
+        a = r0;
+        b = new qz2[]{r0, new Enum("UNDECIDED", 1), new Enum("RESUMED", 2)};
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qz2.run():void");
+    public static qz2 valueOf(String str) {
+        return (qz2) Enum.valueOf(qz2.class, str);
+    }
+
+    public static qz2[] values() {
+        return (qz2[]) b.clone();
     }
 }

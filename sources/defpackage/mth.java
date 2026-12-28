@@ -1,26 +1,16 @@
 package defpackage;
-public final class mth extends yih {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class mth {
+    public final Long a;
+    public final zuh b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    public mth(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
-    }
-
-    @Override
-    public final Object get(int i) {
-        jeh.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public mth(un2 un2Var) {
+        this.a = (Long) un2Var.b;
+        this.b = (zuh) un2Var.c;
+        this.c = (Boolean) un2Var.d;
+        this.d = (Boolean) un2Var.e;
+        this.e = (Boolean) un2Var.f;
     }
 }

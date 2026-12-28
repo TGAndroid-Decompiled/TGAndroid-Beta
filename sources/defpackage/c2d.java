@@ -1,53 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class c2d extends TLMethod {
+public final class c2d extends a2d {
+    public boolean creating;
     private int flags;
-    public int limit;
-    public String offset;
-    public String query;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (173820154 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.items = new ArrayList<>();
-            tLObject2.chats = new ArrayList<>();
-            tLObject2.users = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (xjc) TLObject.TLdeserialize("feed.hiddenChannels", tLObject, inputSerializedData, i, z);
-    }
 
     @Override
     public final String getName() {
-        return "feed.getHiddenChannels";
+        return "walletStateEmpty";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.creating = TLObject.hasFlag(readInt32, 1);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-310642645);
-        int i = this.flags;
-        if (this.query != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 1, z);
+        outputSerializedData.writeInt32(-1665551636);
+        int flag = TLObject.setFlag(this.flags, 1, this.creating);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.query);
-        }
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
     }
 }

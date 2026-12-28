@@ -1,65 +1,65 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.style.CharacterStyle;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-public final class bv1 extends UndoView {
-    public final byte n0 = 1;
-    public final Object o0;
+import android.view.View;
+public final class bv1 implements a8f {
+    public final byte a;
+    public final xjb b;
+    public final View c;
+    public final dz0 d;
 
-    public bv1(rx1 rx1Var, Activity activity, rx1 rx1Var2, krd krdVar) {
-        super(activity, rx1Var2, true, krdVar);
-        this.o0 = rx1Var;
+    public bv1(dz0 dz0Var, xjb xjbVar, View view, byte b) {
+        this.a = b;
+        this.d = dz0Var;
+        this.b = xjbVar;
+        this.c = view;
     }
 
     @Override
-    public final void b(CharacterStyle characterStyle) {
-        switch (this.n0) {
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        qjb qjbVar = null;
+        View view = this.c;
+        xjb xjbVar = this.b;
+        dz0 dz0Var = this.d;
+        switch (b) {
             case 0:
-                ((rx1) this.o0).t6(characterStyle, false, null, null);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.n0) {
-            case 1:
-                super.invalidate();
-                ((kj5) this.o0).invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        float f;
-        int i2;
-        switch (this.n0) {
-            case 0:
-                yt1 yt1Var = ((rx1) this.o0).q2;
-                if (yt1Var != null && (((i2 = yt1Var.a0) == 1 || i2 == 3) && yt1Var.W)) {
-                    f = an.M(yt1Var.getStyleHeight());
+                gv1 gv1Var = (gv1) dz0Var;
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    nm.h3(new nj1(gv1Var, l2, (byte) 24));
+                    gv1Var.dismiss();
+                    xjbVar.Y(null);
                 } else {
-                    f = 0.0f;
+                    if ((view instanceof uma) && view.isAttachedToWindow()) {
+                        qjbVar = sjb.b((uma) view);
+                    }
+                    xjbVar.Y(qjbVar);
                 }
-                setAdditionalTranslationY(f);
-                super.k(j, i, obj, obj2, runnable, runnable2);
+                nm.h3(runnable);
                 return;
             default:
-                super.k(j, i, obj, obj2, runnable, runnable2);
+                c3b c3bVar = (c3b) dz0Var;
+                Long l3 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l4 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    nm.h3(new mda(c3bVar, l4, (byte) 26));
+                    xjbVar.Y(null);
+                    c1b c1bVar = c3bVar.a3;
+                    if (c1bVar != null) {
+                        c1bVar.dismiss();
+                        c3bVar.a3 = null;
+                    }
+                } else {
+                    if ((view instanceof uma) && view.isAttachedToWindow()) {
+                        qjbVar = sjb.b((uma) view);
+                    }
+                    xjbVar.Y(qjbVar);
+                }
+                nm.h3(runnable2);
                 return;
         }
-    }
-
-    public bv1(kj5 kj5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.o0 = kj5Var;
     }
 }

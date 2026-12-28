@@ -1,20 +1,12 @@
 package defpackage;
-public abstract class bng {
-    public static final void a(c23 c23Var, Throwable th) {
-        try {
-            xl xlVar = (xl) c23Var.get(ju7.a);
-            if (xlVar != null) {
-                xlVar.d(th);
-            } else {
-                wmg.a(c23Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                qsg.a(runtimeException, th);
-                th = runtimeException;
-            }
-            wmg.a(c23Var, th);
-        }
+
+import java.io.IOException;
+public final class bng extends IOException {
+    public static bng a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    }
+
+    public static bng b() {
+        return new IOException("Failed to parse the message.");
     }
 }

@@ -1,13 +1,17 @@
 package defpackage;
-public final class vhg {
-    public final Throwable a;
+public final class vhg implements mz7 {
+    public static final vhg a = new Object();
 
     static {
-        new vhg(new i2("Failure occurred while trying to finish a future.", (byte) 3));
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
     }
 
-    public vhg(Throwable th) {
-        boolean z = sgh.d;
-        this.a = th;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

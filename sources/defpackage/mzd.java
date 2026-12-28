@@ -1,63 +1,60 @@
 package defpackage;
-public enum mzd extends u0e {
-    public mzd() {
-        super("AttributeValue_unquoted", 39);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class mzd extends TLMethod {
+    private int flags;
+    public int id;
+    public int limit;
+    public String offset;
+    public byte[] option;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        jed jedVar;
+        if (1218005070 != i) {
+            jedVar = null;
+        } else {
+            jedVar = new jed();
+        }
+        return (jed) TLObject.TLdeserialize("messages.votesList", jedVar, inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        String h = in1Var.h(u0e.L0);
-        if (h.length() > 0) {
-            eydVar.i.w(h);
+    public final String getName() {
+        return "messages.getPollVotes";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1200736242);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.option != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        char d = in1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '`') {
-                    pyd pydVar = u0e.a;
-                    if (d != 65535) {
-                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                            if (d != '&') {
-                                if (d != '\'') {
-                                    switch (d) {
-                                        case '<':
-                                        case '=':
-                                            break;
-                                        case '>':
-                                            eydVar.k();
-                                            eydVar.c = pydVar;
-                                            return;
-                                        default:
-                                            eydVar.i.v(d);
-                                            return;
-                                    }
-                                }
-                            } else {
-                                int[] c = eydVar.c('>', true);
-                                zxd zxdVar = eydVar.i;
-                                if (c != null) {
-                                    zxdVar.x(c);
-                                    return;
-                                } else {
-                                    zxdVar.v('&');
-                                    return;
-                                }
-                            }
-                        }
-                    } else {
-                        eydVar.l(this);
-                        eydVar.c = pydVar;
-                        return;
-                    }
-                }
-                eydVar.m(this);
-                eydVar.i.v(d);
-                return;
-            }
-            eydVar.c = u0e.a0;
-            return;
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        if (this.offset != null) {
+            z2 = true;
         }
-        eydVar.m(this);
-        eydVar.i.v((char) 65533);
+        int flag2 = TLObject.setFlag(flag, 2, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.option);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.offset);
+        }
+        outputSerializedData.writeInt32(this.limit);
     }
 }

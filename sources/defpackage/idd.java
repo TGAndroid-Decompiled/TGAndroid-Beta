@@ -1,39 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class idd extends TLMethod {
-    private int flags;
-    public boolean hide_sender;
-    public TLRPC.InputPeer peer;
-    public String slug;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1918612715 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (qoc) TLObject.TLdeserialize("payments.starGiftDepositPayload", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class idd extends hdd {
+    public ArrayList<tub> chats;
+    public ArrayList<zlc> dialogs;
+    public ArrayList<TLRPC.Message> messages;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "payments.depositStarGift";
+        return "messages.savedDialogs";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.dialogs = Vector.deserialize(inputSerializedData, new ncd((byte) 1), z);
+        this.messages = Vector.deserialize(inputSerializedData, new wbe((byte) 23), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1063064929);
-        int flag = TLObject.setFlag(this.flags, 1, this.hide_sender);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(-130358751);
+        Vector.serialize(outputSerializedData, this.dialogs);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

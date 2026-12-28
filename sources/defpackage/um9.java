@@ -1,20 +1,39 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class um9 extends AnimatorListenerAdapter {
-    public final tm9 a;
-    public final vm9 b;
+import java.io.Serializable;
+public final class um9 extends z28 implements Serializable {
+    public final z28 a;
 
-    public um9(vm9 vm9Var, tm9 tm9Var) {
-        this.b = vm9Var;
-        this.a = tm9Var;
+    public um9(z28 z28Var) {
+        this.a = z28Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        tm9 tm9Var = this.a;
-        tm9Var.setLayerType(0, null);
-        this.b.d.removeView(tm9Var);
+    public final z28 a() {
+        return this.a;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof um9) {
+            return this.a.equals(((um9) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + ".reverse()";
     }
 }

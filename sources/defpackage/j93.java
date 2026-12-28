@@ -1,48 +1,46 @@
 package defpackage;
 
-import java.util.List;
-public final class j93 implements jyb {
-    public static final a81 c = new a81(new j61((byte) 3), ry7.b);
-    public final t06 a;
-    public final long[] b;
+import android.content.Context;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+public final class j93 implements ul0 {
+    public static final qnb e = czh.a(new o60((byte) 1));
+    public final on7 a;
+    public final fj2 b;
+    public final BitmapFactory.Options c;
+    public final int d;
 
-    public j93(defpackage.tq9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j93.<init>(tq9):void");
-    }
-
-    @Override
-    public final List C(long j) {
-        int f = ghe.f(this.b, j, false);
-        if (f == -1) {
-            vv4 vv4Var = t06.b;
-            return tq9.e;
+    public j93(iii iiiVar) {
+        this.b = new fj2((Context) iiiVar.b, (byte) 24);
+        on7 on7Var = (on7) iiiVar.c;
+        if (on7Var == null) {
+            on7Var = (on7) e.get();
+            on7Var.getClass();
         }
-        return (t06) this.a.get(f);
+        this.a = on7Var;
+        this.c = (BitmapFactory.Options) iiiVar.d;
+        this.d = iiiVar.a;
     }
 
     @Override
-    public final int Q() {
-        return this.a.size();
-    }
-
-    @Override
-    public final int d(long j) {
-        int b = ghe.b(this.b, j, false);
-        if (b < this.a.size()) {
-            return b;
+    public final se6 W(vz6 vz6Var) {
+        byte[] bArr = vz6Var.k;
+        if (bArr != null) {
+            return p0(bArr);
         }
-        return -1;
+        Uri uri = vz6Var.n;
+        if (uri != null) {
+            return a(uri);
+        }
+        return null;
+    }
+
+    public final se6 a(Uri uri) {
+        return this.a.a(new i93(this, uri, (byte) 1));
     }
 
     @Override
-    public final long u(int i) {
-        boolean z;
-        if (i < this.a.size()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        return this.b[i];
+    public final se6 p0(byte[] bArr) {
+        return this.a.a(new i93(this, bArr, (byte) 0));
     }
 }

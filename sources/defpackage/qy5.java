@@ -1,35 +1,36 @@
 package defpackage;
+public final class qy5 extends ks5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-import java.util.Arrays;
-public final class qy5 {
-    public static final qy5 b;
-    public final float a;
-
-    static {
-        ?? obj = new Object();
-        obj.a = 0.5f;
-        b = new qy5(obj);
-    }
-
-    public qy5(mt4 mt4Var) {
-        this.a = mt4Var.a;
+    public qy5(String str, String str2, String str3) {
+        super("----");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof qy5)) {
+        if (this != obj) {
+            if (obj != null && qy5.class == obj.getClass()) {
+                qy5 qy5Var = (qy5) obj;
+                if (this.c.equals(qy5Var.c) && this.b.equals(qy5Var.b) && this.d.equals(qy5Var.d)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        qy5 qy5Var = (qy5) obj;
-        if (qy5.class.equals(qy5.class) && Float.compare(this.a, qy5Var.a) == 0 && a3h.a(null, null)) {
-            return true;
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{qy5.class, Float.valueOf(this.a), null});
+        return this.d.hashCode() + du2.k(du2.k(527, 31, this.b), 31, this.c);
+    }
+
+    @Override
+    public final String toString() {
+        return this.a + ": domain=" + this.b + ", description=" + this.c;
     }
 }

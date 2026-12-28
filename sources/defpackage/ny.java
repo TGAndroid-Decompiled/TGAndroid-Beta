@@ -1,40 +1,57 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ny implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final qy b;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import sun.misc.Unsafe;
+public abstract class ny {
+    public static final Unsafe a;
 
-    public ny(qy qyVar, byte b) {
-        this.a = b;
-        this.b = qyVar;
+    static {
+        Field field;
+        try {
+            field = Unsafe.class.getDeclaredField("theUnsafe");
+        } catch (NoSuchFieldException e) {
+            Field[] declaredFields = Unsafe.class.getDeclaredFields();
+            int length = declaredFields.length;
+            int i = 0;
+            while (true) {
+                if (i < length) {
+                    Field field2 = declaredFields[i];
+                    if (Modifier.isStatic(field2.getModifiers()) && Unsafe.class.isAssignableFrom(field2.getType())) {
+                        field = field2;
+                        break;
+                    }
+                    i++;
+                } else {
+                    field = null;
+                    break;
+                }
+            }
+            if (field != null) {
+                throw new UnsupportedOperationException("Couldn't find the Unsafe", e);
+            }
+        }
+        field.setAccessible(true);
+        try {
+            a = (Unsafe) field.get(null);
+        } catch (IllegalAccessException e2) {
+            wte.l(e2);
+        }
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qy qyVar = this.b;
-        switch (b) {
-            case 0:
-                qyVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qyVar.c.invalidate();
-                qyVar.u();
-                qyVar.r();
-                return;
-            case 1:
-                qyVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qyVar.A();
-                qyVar.u();
-                qyVar.r();
-                return;
-            default:
-                qyVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!qyVar.n) {
-                    qyVar.A();
-                }
-                qyVar.u();
-                qyVar.r();
-                return;
+    public static Object a(long j, Object obj, Object obj2) {
+        while (true) {
+            Unsafe unsafe = a;
+            Object objectVolatile = unsafe.getObjectVolatile(obj, j);
+            long j2 = j;
+            Object obj3 = obj;
+            Object obj4 = obj2;
+            if (unsafe.compareAndSwapObject(obj3, j2, objectVolatile, obj4)) {
+                return objectVolatile;
+            }
+            obj = obj3;
+            j = j2;
+            obj2 = obj4;
         }
     }
 }

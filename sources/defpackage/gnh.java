@@ -1,13 +1,14 @@
 package defpackage;
-public final class gnh {
-    public final Throwable a;
+public abstract class gnh {
+    public static final xmh a = new Object();
+    public static final xmh b;
 
     static {
-        new gnh(new i2("Failure occurred while trying to finish a future.", (byte) 5));
-    }
-
-    public gnh(Throwable th) {
-        th.getClass();
-        this.a = th;
+        xmh xmhVar = null;
+        try {
+            xmhVar = (xmh) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        b = xmhVar;
     }
 }

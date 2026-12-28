@@ -16,22 +16,22 @@ public final class e {
     }
 
     public final void a(Canvas canvas) {
-        pt1 pt1Var;
+        cs1 cs1Var;
         ChatActivityEnterView chatActivityEnterView = this.a;
         Drawable backgroundImage = chatActivityEnterView.e2.getBackgroundImage();
         if (backgroundImage != null) {
             backgroundImage.draw(canvas);
         }
-        rx1 rx1Var = chatActivityEnterView.H3;
-        if (rx1Var != null) {
-            pt1Var = rx1Var.E0;
+        yv1 yv1Var = chatActivityEnterView.H3;
+        if (yv1Var != null) {
+            cs1Var = yv1Var.E0;
         } else {
-            pt1Var = null;
+            cs1Var = null;
         }
-        if (pt1Var != null && pt1Var.getWidth() > 0) {
+        if (cs1Var != null && cs1Var.getWidth() > 0) {
             canvas.save();
-            canvas.translate(pt1Var.getX(), pt1Var.getY());
-            pt1Var.draw(canvas);
+            canvas.translate(cs1Var.getX(), cs1Var.getY());
+            cs1Var.draw(canvas);
             canvas.restore();
         }
     }
@@ -40,56 +40,56 @@ public final class e {
         boolean z;
         Editable text;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        oz1 oz1Var = chatActivityEnterView.U0;
-        if (oz1Var != null) {
-            oz1Var.invalidate();
+        ux1 ux1Var = chatActivityEnterView.U0;
+        if (ux1Var != null) {
+            ux1Var.invalidate();
         }
         chatActivityEnterView.G2(chatActivityEnterView.t7);
-        nt3 nt3Var = chatActivityEnterView.m1;
+        mq3 mq3Var = chatActivityEnterView.m1;
         boolean z2 = true;
-        if (nt3Var != null && nt3Var.q()) {
+        if (mq3Var != null && mq3Var.o()) {
             z = true;
         } else {
             z = false;
         }
-        p02 p02Var = chatActivityEnterView.I0;
-        if (p02Var == null) {
+        uy1 uy1Var = chatActivityEnterView.I0;
+        if (uy1Var == null) {
             text = null;
         } else {
-            text = p02Var.getText();
+            text = uy1Var.getText();
         }
-        p02 p02Var2 = chatActivityEnterView.I0;
-        if (p02Var2 == null || p02Var2.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) {
+        uy1 uy1Var2 = chatActivityEnterView.I0;
+        if (uy1Var2 == null || uy1Var2.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) {
             z2 = false;
         }
         chatActivityEnterView.q2(z2);
         chatActivityEnterView.y6 = z;
-        rx1 rx1Var = chatActivityEnterView.H3;
-        if (rx1Var != null) {
-            rx1Var.wd();
-            czb czbVar = rx1Var.w1;
-            if (czbVar != null) {
-                czbVar.e();
+        yv1 yv1Var = chatActivityEnterView.H3;
+        if (yv1Var != null) {
+            yv1Var.wd();
+            enb enbVar = yv1Var.w1;
+            if (enbVar != null) {
+                enbVar.e();
             }
         }
     }
 
     public final void c(float f, int i) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        oz1 oz1Var = chatActivityEnterView.U0;
+        ux1 ux1Var = chatActivityEnterView.U0;
         SparseArray sparseArray = chatActivityEnterView.F1;
-        int i2 = ord.Fl;
+        int i2 = aje.Fl;
         float f2 = ChatActivityEnterView.s9;
         int M0 = chatActivityEnterView.M0(i2);
         if (f <= 0.004f) {
             if (chatActivityEnterView.E1 != 0) {
                 chatActivityEnterView.E1 = 0;
-                oz1Var.setColorFilter(new PorterDuffColorFilter(M0, PorterDuff.Mode.SRC_IN));
+                ux1Var.setColorFilter(new PorterDuffColorFilter(M0, PorterDuff.Mode.SRC_IN));
                 return;
             }
             return;
         }
-        int f3 = gr2.f(Math.min(1.0f, f), M0, i | (-16777216)) & (-117901064);
+        int f3 = ro2.f(Math.min(1.0f, f), M0, i | (-16777216)) & (-117901064);
         if (f3 == chatActivityEnterView.E1) {
             return;
         }
@@ -102,23 +102,23 @@ public final class e {
             }
             sparseArray.put(f3, colorFilter);
         }
-        oz1Var.setColorFilter(colorFilter);
+        ux1Var.setColorFilter(colorFilter);
     }
 
     public final void d(String str) {
         ChatActivityEnterView chatActivityEnterView = this.a;
         if (str == null) {
-            p02 p02Var = chatActivityEnterView.I0;
-            if (p02Var != null) {
-                p02Var.r(null);
+            uy1 uy1Var = chatActivityEnterView.I0;
+            if (uy1Var != null) {
+                uy1Var.r(null);
             }
             chatActivityEnterView.c2(null, true);
             return;
         }
         chatActivityEnterView.c2("", true);
-        p02 p02Var2 = chatActivityEnterView.I0;
-        if (p02Var2 != null) {
-            p02Var2.r(str);
+        uy1 uy1Var2 = chatActivityEnterView.I0;
+        if (uy1Var2 != null) {
+            uy1Var2.r(str);
         }
     }
 
@@ -136,13 +136,13 @@ public final class e {
             chatActivityEnterView.j2(z);
         }
         chatActivityEnterView.E2();
-        csd csdVar = chatActivityEnterView.h2;
-        if (csdVar != null) {
-            csdVar.invalidate();
+        oje ojeVar = chatActivityEnterView.h2;
+        if (ojeVar != null) {
+            ojeVar.invalidate();
         }
-        qz1 qz1Var = chatActivityEnterView.j2;
-        if (qz1Var != null) {
-            qz1Var.invalidate();
+        vx1 vx1Var = chatActivityEnterView.j2;
+        if (vx1Var != null) {
+            vx1Var.invalidate();
         }
         chatActivityEnterView.s2.setAlpha((1.0f - f) * chatActivityEnterView.C1);
     }

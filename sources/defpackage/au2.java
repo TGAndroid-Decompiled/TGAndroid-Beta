@@ -1,32 +1,31 @@
 package defpackage;
 
-import java.util.Comparator;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
 public abstract class au2 {
-    public static final yt2 a = new Object();
-    public static final zt2 b = new zt2(-1);
-    public static final zt2 c = new zt2(1);
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
 
-    public au2 a(int i, int i2) {
-        return yt2.g(Integer.compare(i, i2));
+    public au2(String str) {
+        this.a = str;
     }
 
-    public au2 b(long j, long j2) {
-        return yt2.g(Long.compare(j, j2));
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
     }
 
-    public au2 c(Object obj, Object obj2, Comparator comparator) {
-        return yt2.g(comparator.compare(obj, obj2));
-    }
+    public abstract boolean b(SharedPreferences.Editor editor, y9c y9cVar);
 
-    public au2 d(boolean z, boolean z2) {
-        return yt2.g(Boolean.compare(z, z2));
-    }
+    public abstract boolean c(SharedPreferences.Editor editor);
 
-    public au2 e(boolean z, boolean z2) {
-        return yt2.g(Boolean.compare(z2, z));
-    }
+    public abstract void d(SharedPreferences sharedPreferences);
 
-    public int f() {
-        return 0;
+    public final String e() {
+        String str = this.b;
+        if (str != null) {
+            return str;
+        }
+        return this.a;
     }
 }

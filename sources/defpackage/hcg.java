@@ -1,47 +1,46 @@
 package defpackage;
-public abstract class hcg {
-    public static final scg a;
+public final class hcg extends jcg {
+    public final transient int h;
+    public final transient int n;
+    public final jcg r;
 
-    static {
-        scg scgVar;
-        if (qbg.f && qbg.e) {
-            scgVar = new scg((byte) 1);
-        } else {
-            scgVar = new scg((byte) 0);
-        }
-        a = scgVar;
+    public hcg(jcg jcgVar, int i, int i2) {
+        super((byte) 0);
+        this.r = jcgVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 != 0) {
-            if (i5 != 1) {
-                if (i5 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i4 > -12 || i6 > -65 || i7 > -65) {
-                        return -1;
-                    }
-                    i4 ^= i6 << 8;
-                    i3 = i7 << 16;
-                } else {
-                    ye5.i();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i4 > -12 || i8 > -65) {
-                    return -1;
-                }
-                i3 = i8 << 8;
-            }
-            return i4 ^ i3;
-        } else if (i4 > -12) {
-            return -1;
-        } else {
-            return i4;
-        }
+    @Override
+    public final int g() {
+        return this.r.h() + this.h + this.n;
+    }
+
+    @Override
+    public final Object get(int i) {
+        l8i.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int h() {
+        return this.r.h() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final jcg subList(int i, int i2) {
+        l8i.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

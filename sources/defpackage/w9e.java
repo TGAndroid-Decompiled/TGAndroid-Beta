@@ -1,72 +1,28 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class w9e extends fp9 {
-    public final byte a = 1;
-    public int b;
-    public final Object c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class w9e extends TLMethod {
+    public x7c stickerset;
+    public String title;
 
-    public w9e(wp0 wp0Var, int i) {
-        this.c = wp0Var;
-        this.b = i;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        k0f k0fVar;
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    this.b = 0;
-                    return;
-                }
-                return;
-            default:
-                if (i == 1 && (k0fVar = ((pxe) ((wp0) this.c).c).r0) != null) {
-                    k0fVar.a();
-                    return;
-                }
-                return;
-        }
+    public final String getName() {
+        return "stickers.renameStickerSet";
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                z9e z9eVar = (z9e) obj;
-                nae naeVar = z9eVar.m1;
-                this.b += i2;
-                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > an.M(96.0f)) {
-                    View findFocus = naeVar.findFocus();
-                    if (findFocus == null) {
-                        findFocus = naeVar;
-                    }
-                    an.x1(findFocus);
-                }
-                if (i2 != 0 && naeVar.c()) {
-                    z9eVar.n1 = naeVar.getContentTopOffset();
-                    z9eVar.b.invalidate();
-                    return;
-                }
-                return;
-            default:
-                int i3 = this.b;
-                pxe pxeVar = (pxe) ((wp0) obj).c;
-                if (i3 == 0) {
-                    pxeVar.S0();
-                    return;
-                } else {
-                    recyclerView.post(new xve(pxeVar, (byte) 9));
-                    return;
-                }
-        }
-    }
-
-    public w9e(z9e z9eVar) {
-        this.c = z9eVar;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(306912256);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
     }
 }

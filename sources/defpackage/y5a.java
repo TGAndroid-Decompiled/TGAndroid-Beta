@@ -1,120 +1,536 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class y5a extends Drawable {
-    public long a;
-    public boolean b;
-    public Paint c;
-    public float d;
-    public float e;
-    public float f;
-    public int g;
-    public int h;
-    public int i;
-    public wf2 j;
-    public float k;
-    public int l;
-    public int m;
-    public krd n;
+import android.app.Activity;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class y5a extends ph0 {
+    public static volatile y5a[] r = new y5a[4];
+    public final ArrayList a;
+    public final SparseArray b;
+    public final SparseArray c;
+    public final SparseArray d;
+    public final SparseArray e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public boolean n;
 
-    public final void a() {
-        if (this.b) {
+    public y5a(int i) {
+        super(i);
+        this.a = new ArrayList();
+        this.b = new SparseArray();
+        this.c = new SparseArray();
+        this.d = new SparseArray();
+        this.e = new SparseArray();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
+        this.n = false;
+    }
+
+    public static boolean h(org.telegram.tgnet.NativeByteBuffer r23, byte[] r24, byte[] r25, int r26, boolean r27, boolean r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y5a.h(org.telegram.tgnet.NativeByteBuffer, byte[], byte[], int, boolean, boolean):boolean");
+    }
+
+    public static y5a i(int i) {
+        y5a y5aVar;
+        y5a y5aVar2 = r[i];
+        if (y5aVar2 == null) {
+            synchronized (y5a.class) {
+                y5aVar = r[i];
+                if (y5aVar == null) {
+                    y5a[] y5aVarArr = r;
+                    y5a y5aVar3 = new y5a(i);
+                    y5aVarArr[i] = y5aVar3;
+                    y5aVar = y5aVar3;
+                }
+            }
+            return y5aVar;
+        }
+        return y5aVar2;
+    }
+
+    public final void A(Activity activity, qzc qzcVar) {
+        if (qzcVar != null && activity != null) {
+            if (getMessagesController().B2()) {
+                jog.b(this.currentAccount);
+                return;
+            }
+            this.n = true;
+            ze zeVar = new ze(3, null, activity);
+            ?? tLMethod = new TLMethod();
+            tLMethod.random_length = 256;
+            xl7 messagesStorage = getMessagesStorage();
+            messagesStorage.J();
+            tLMethod.version = messagesStorage.x;
+            zeVar.setOnCancelListener(new xu0(this, getConnectionsManager().sendRequest(tLMethod, new rv0(this, activity, zeVar, qzcVar, (byte) 18), 2), (byte) 8));
+            try {
+                zeVar.show();
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    public final void a(TLRPC.EncryptedChat encryptedChat, int i) {
+        int Z0 = nm.Z0(encryptedChat.layer);
+        if (i <= Z0) {
             return;
         }
-        this.a = System.currentTimeMillis();
-        this.b = true;
-        this.j.invalidate();
+        if (encryptedChat.key_hash.length == 16) {
+            try {
+                byte[] bArr = encryptedChat.auth_key;
+                byte[] o = Utilities.o(bArr.length, bArr, 0);
+                byte[] bArr2 = new byte[36];
+                System.arraycopy(encryptedChat.key_hash, 0, bArr2, 0, 16);
+                System.arraycopy(o, 0, bArr2, 16, 20);
+                encryptedChat.key_hash = bArr2;
+                getMessagesStorage().b2(encryptedChat);
+            } catch (Throwable th) {
+                tg4.g(th, true);
+            }
+        }
+        encryptedChat.layer = (encryptedChat.layer & 65535) | (i << 16);
+        xl7 messagesStorage = getMessagesStorage();
+        messagesStorage.a.b(new tj7(messagesStorage, encryptedChat, (byte) 2));
+        if (Z0 < 151) {
+            w(encryptedChat, null);
+        }
+        nm.h3(new q5a(this, encryptedChat, (byte) 2));
     }
 
-    public final void b() {
-        if (!this.b) {
+    public final void b(TLRPC.EncryptedChat encryptedChat, ArrayList arrayList) {
+        x5a x5aVar;
+        TLRPC.TL_decryptedMessageLayer tL_decryptedMessageLayer;
+        int i;
+        int i2;
+        int i3 = encryptedChat.id;
+        SparseArray sparseArray = this.b;
+        ArrayList arrayList2 = (ArrayList) sparseArray.get(i3);
+        if (arrayList2 != null) {
+            Collections.sort(arrayList2, new v5a((byte) 1));
+            boolean z = false;
+            while (arrayList2.size() > 0 && ((i = (tL_decryptedMessageLayer = (x5aVar = (x5a) arrayList2.get(0)).b).out_seq_no) == (i2 = encryptedChat.seq_in) || i2 == i - 2)) {
+                this.a(encryptedChat, tL_decryptedMessageLayer.layer);
+                TLRPC.TL_decryptedMessageLayer tL_decryptedMessageLayer2 = x5aVar.b;
+                encryptedChat.seq_in = tL_decryptedMessageLayer2.out_seq_no;
+                encryptedChat.in_seq_no = tL_decryptedMessageLayer2.in_seq_no;
+                arrayList2.remove(0);
+                if (x5aVar.e == 2) {
+                    encryptedChat.mtproto_seq = Math.min(encryptedChat.mtproto_seq, encryptedChat.seq_in);
+                }
+                y5a y5aVar = this;
+                TLRPC.EncryptedChat encryptedChat2 = encryptedChat;
+                TLRPC.Message l = y5aVar.l(encryptedChat2, x5aVar.c, x5aVar.a, x5aVar.b.message, x5aVar.d);
+                if (l != null) {
+                    arrayList.add(l);
+                }
+                z = true;
+                this = y5aVar;
+                encryptedChat = encryptedChat2;
+            }
+            y5a y5aVar2 = this;
+            TLRPC.EncryptedChat encryptedChat3 = encryptedChat;
+            if (arrayList2.isEmpty()) {
+                sparseArray.remove(encryptedChat3.id);
+            }
+            if (z) {
+                xl7 messagesStorage = y5aVar2.getMessagesStorage();
+                messagesStorage.a.b(new dy6((Object) messagesStorage, (Object) encryptedChat3, true, (byte) 4));
+            }
+        }
+    }
+
+    public final TLRPC.TL_messageService c(int i, int i2, int i3, long j, TLRPC.EncryptedChat encryptedChat) {
+        TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+        TLRPC.TL_messageEncryptedAction tL_messageEncryptedAction = new TLRPC.TL_messageEncryptedAction();
+        tL_messageService.action = tL_messageEncryptedAction;
+        tL_messageEncryptedAction.encryptedAction = new TLRPC.TL_decryptedMessageActionDeleteMessages();
+        tL_messageService.action.encryptedAction.random_ids.add(Long.valueOf(j));
+        tL_messageService.id = i;
+        tL_messageService.local_id = i;
+        ?? tLObject = new TLObject();
+        tL_messageService.from_id = tLObject;
+        tLObject.user_id = getUserConfig().e();
+        tL_messageService.unread = true;
+        tL_messageService.out = true;
+        tL_messageService.flags = 256;
+        tL_messageService.dialog_id = fj3.E(encryptedChat.id);
+        tL_messageService.send_state = 1;
+        tL_messageService.seq_in = i3;
+        tL_messageService.seq_out = i2;
+        tL_messageService.peer_id = new TLObject();
+        int i4 = (encryptedChat.participant_id > getUserConfig().e() ? 1 : (encryptedChat.participant_id == getUserConfig().e() ? 0 : -1));
+        cic cicVar = tL_messageService.peer_id;
+        if (i4 == 0) {
+            cicVar.user_id = encryptedChat.admin_id;
+        } else {
+            cicVar.user_id = encryptedChat.participant_id;
+        }
+        tL_messageService.date = 0;
+        tL_messageService.random_id = j;
+        return tL_messageService;
+    }
+
+    public final TLRPC.TL_messageService d(TLRPC.EncryptedChat encryptedChat, TLRPC.DecryptedMessageAction decryptedMessageAction) {
+        TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+        TLRPC.TL_messageEncryptedAction tL_messageEncryptedAction = new TLRPC.TL_messageEncryptedAction();
+        tL_messageService.action = tL_messageEncryptedAction;
+        tL_messageEncryptedAction.encryptedAction = decryptedMessageAction;
+        int i = getUserConfig().i();
+        tL_messageService.id = i;
+        tL_messageService.local_id = i;
+        ?? tLObject = new TLObject();
+        tL_messageService.from_id = tLObject;
+        tLObject.user_id = getUserConfig().e();
+        tL_messageService.unread = true;
+        tL_messageService.out = true;
+        tL_messageService.flags = 256;
+        tL_messageService.dialog_id = fj3.E(encryptedChat.id);
+        tL_messageService.peer_id = new TLObject();
+        tL_messageService.send_state = 1;
+        int i2 = (encryptedChat.participant_id > getUserConfig().e() ? 1 : (encryptedChat.participant_id == getUserConfig().e() ? 0 : -1));
+        cic cicVar = tL_messageService.peer_id;
+        if (i2 == 0) {
+            cicVar.user_id = encryptedChat.admin_id;
+        } else {
+            cicVar.user_id = encryptedChat.participant_id;
+        }
+        if (!(decryptedMessageAction instanceof TLRPC.TL_decryptedMessageActionScreenshotMessages) && !(decryptedMessageAction instanceof TLRPC.TL_decryptedMessageActionSetMessageTTL)) {
+            tL_messageService.date = 0;
+        } else {
+            tL_messageService.date = getConnectionsManager().getCurrentTime();
+        }
+        getSendMessagesHelper().getClass();
+        tL_messageService.random_id = vfa.D();
+        getUserConfig().u(false);
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(tL_messageService);
+        getMessagesStorage().o1(arrayList, false, true, true, 0, false, 0, 0L);
+        return tL_messageService;
+    }
+
+    public final void e(int i, long j, boolean z) {
+        NativeByteBuffer nativeByteBuffer;
+        Exception e;
+        if (j == 0) {
+            try {
+                nativeByteBuffer = new NativeByteBuffer(12);
+            } catch (Exception e2) {
+                nativeByteBuffer = null;
+                e = e2;
+            }
+            try {
+                nativeByteBuffer.writeInt32(100);
+                nativeByteBuffer.writeInt32(i);
+                nativeByteBuffer.writeBool(z);
+            } catch (Exception e3) {
+                e = e3;
+                tg4.g(e, true);
+                j = getMessagesStorage().B(nativeByteBuffer);
+                ?? tLMethod = new TLMethod();
+                tLMethod.chat_id = i;
+                tLMethod.delete_history = z;
+                getConnectionsManager().sendRequest(tLMethod, new vw2(this, j, (byte) 5));
+            }
+            j = getMessagesStorage().B(nativeByteBuffer);
+        }
+        ?? tLMethod2 = new TLMethod();
+        tLMethod2.chat_id = i;
+        tLMethod2.delete_history = z;
+        getConnectionsManager().sendRequest(tLMethod2, new vw2(this, j, (byte) 5));
+    }
+
+    public final void f(int i, boolean z) {
+        e(i, 0L, z);
+    }
+
+    public final java.util.ArrayList g(defpackage.qzb r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y5a.g(qzb):java.util.ArrayList");
+    }
+
+    public final void j(TLRPC.DecryptedMessage decryptedMessage, TLRPC.Message message, TLRPC.EncryptedChat encryptedChat, k3c k3cVar, String str, xa7 xa7Var) {
+        if (decryptedMessage != null && encryptedChat.auth_key != null && !(encryptedChat instanceof TLRPC.TL_encryptedChatRequested) && !(encryptedChat instanceof TLRPC.TL_encryptedChatWaiting)) {
+            getSendMessagesHelper().e0(message, false);
+            Utilities.d.b(new xg7(this, encryptedChat, decryptedMessage, message, k3cVar, xa7Var, str, (byte) 16));
+        }
+    }
+
+    public final void k(TLRPC.TL_messages_sendEncryptedMultiMedia tL_messages_sendEncryptedMultiMedia, hfa hfaVar) {
+        for (int i = 0; i < tL_messages_sendEncryptedMultiMedia.files.size(); i++) {
+            j(tL_messages_sendEncryptedMultiMedia.messages.get(i), (TLRPC.Message) hfaVar.z.get(i), hfaVar.n, tL_messages_sendEncryptedMultiMedia.files.get(i), (String) hfaVar.B.get(i), (xa7) hfaVar.x.get(i));
+        }
+    }
+
+    public final org.telegram.tgnet.TLRPC.Message l(org.telegram.tgnet.TLRPC.EncryptedChat r18, defpackage.mzb r19, int r20, org.telegram.tgnet.TLObject r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y5a.l(org.telegram.tgnet.TLRPC$EncryptedChat, mzb, int, org.telegram.tgnet.TLObject, boolean):org.telegram.tgnet.TLRPC$Message");
+    }
+
+    public final void m() {
+        ArrayList arrayList = this.h;
+        if (!arrayList.isEmpty()) {
+            nm.h3(new w5a(this, new ArrayList(arrayList), (byte) 1));
+            ArrayList arrayList2 = new ArrayList(arrayList);
+            xl7 messagesStorage = getMessagesStorage();
+            messagesStorage.getClass();
+            if (!arrayList2.isEmpty()) {
+                messagesStorage.a.b(new h61(messagesStorage, arrayList2, (byte) 2));
+            }
+            arrayList.clear();
+        }
+    }
+
+    public final void n(defpackage.bvc r20, j$.util.concurrent.ConcurrentHashMap r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y5a.n(bvc, j$.util.concurrent.ConcurrentHashMap):void");
+    }
+
+    public final void o(TLRPC.EncryptedChat encryptedChat) {
+        byte[] bArr = new byte[256];
+        Utilities.b.nextBytes(bArr);
+        xl7 messagesStorage = getMessagesStorage();
+        messagesStorage.J();
+        BigInteger valueOf = BigInteger.valueOf(messagesStorage.H);
+        BigInteger bigInteger = new BigInteger(1, bArr);
+        xl7 messagesStorage2 = getMessagesStorage();
+        messagesStorage2.J();
+        byte[] byteArray = valueOf.modPow(bigInteger, new BigInteger(1, messagesStorage2.y)).toByteArray();
+        if (byteArray.length > 256) {
+            byte[] bArr2 = new byte[256];
+            System.arraycopy(byteArray, 1, bArr2, 0, 256);
+            byteArray = bArr2;
+        }
+        getSendMessagesHelper().getClass();
+        encryptedChat.exchange_id = vfa.D();
+        encryptedChat.a_or_b = bArr;
+        encryptedChat.g_a = byteArray;
+        getMessagesStorage().b2(encryptedChat);
+        x(encryptedChat, null);
+    }
+
+    public final void p(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message, long j) {
+        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
             return;
         }
-        this.b = false;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Paint paint = this.c;
-        paint.setColor(gr2.f(this.k, ord.u0(ord.Tc, this.n), this.l));
-        int i = this.m;
-        if (i != 255) {
-            paint.setAlpha((int) ((paint.getAlpha() / 255.0f) * i));
+        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
+        if (message != null) {
+            tL_decryptedMessageService.action = message.action.encryptedAction;
+        } else {
+            TLRPC.TL_decryptedMessageActionAbortKey tL_decryptedMessageActionAbortKey = new TLRPC.TL_decryptedMessageActionAbortKey();
+            tL_decryptedMessageService.action = tL_decryptedMessageActionAbortKey;
+            tL_decryptedMessageActionAbortKey.exchange_id = j;
+            message = d(encryptedChat, tL_decryptedMessageActionAbortKey);
         }
-        int i2 = getBounds().left;
-        int i3 = getBounds().top;
-        int i4 = 0;
-        while (i4 < 3) {
-            Canvas canvas2 = canvas;
-            canvas2.drawRect(an.M(2.0f) + i2, an.M((this.d * 7.0f) + 2.0f) + i3, an.M(4.0f) + i2, an.M(10.0f) + i3, paint);
-            canvas2.drawRect(an.M(5.0f) + i2, an.M((this.e * 7.0f) + 2.0f) + i3, an.M(7.0f) + i2, an.M(10.0f) + i3, paint);
-            canvas2.drawRect(an.M(8.0f) + i2, an.M((this.f * 7.0f) + 2.0f) + i3, an.M(10.0f) + i2, an.M(10.0f) + i3, paint);
-            i4++;
-            canvas = canvas2;
+        TLRPC.Message message2 = message;
+        tL_decryptedMessageService.random_id = message2.random_id;
+        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
+    }
+
+    public final void q(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
+        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
+            return;
         }
-        if (this.b) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.a;
-            this.a = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
+        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
+        if (message != null) {
+            tL_decryptedMessageService.action = message.action.encryptedAction;
+        } else {
+            TLRPC.TL_decryptedMessageActionAcceptKey tL_decryptedMessageActionAcceptKey = new TLRPC.TL_decryptedMessageActionAcceptKey();
+            tL_decryptedMessageService.action = tL_decryptedMessageActionAcceptKey;
+            tL_decryptedMessageActionAcceptKey.exchange_id = encryptedChat.exchange_id;
+            tL_decryptedMessageActionAcceptKey.key_fingerprint = encryptedChat.future_key_fingerprint;
+            tL_decryptedMessageActionAcceptKey.g_b = encryptedChat.g_a_or_b;
+            message = d(encryptedChat, tL_decryptedMessageActionAcceptKey);
+        }
+        TLRPC.Message message2 = message;
+        tL_decryptedMessageService.random_id = message2.random_id;
+        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
+    }
+
+    public final void r(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
+        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
+            return;
+        }
+        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
+        if (message != null) {
+            tL_decryptedMessageService.action = message.action.encryptedAction;
+        } else {
+            TLRPC.TL_decryptedMessageActionFlushHistory tL_decryptedMessageActionFlushHistory = new TLRPC.TL_decryptedMessageActionFlushHistory();
+            tL_decryptedMessageService.action = tL_decryptedMessageActionFlushHistory;
+            message = d(encryptedChat, tL_decryptedMessageActionFlushHistory);
+        }
+        TLRPC.Message message2 = message;
+        tL_decryptedMessageService.random_id = message2.random_id;
+        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
+    }
+
+    public final void s(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
+        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
+            return;
+        }
+        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
+        if (message != null) {
+            tL_decryptedMessageService.action = message.action.encryptedAction;
+        } else {
+            TLRPC.TL_decryptedMessageActionCommitKey tL_decryptedMessageActionCommitKey = new TLRPC.TL_decryptedMessageActionCommitKey();
+            tL_decryptedMessageService.action = tL_decryptedMessageActionCommitKey;
+            tL_decryptedMessageActionCommitKey.exchange_id = encryptedChat.exchange_id;
+            tL_decryptedMessageActionCommitKey.key_fingerprint = encryptedChat.future_key_fingerprint;
+            message = d(encryptedChat, tL_decryptedMessageActionCommitKey);
+        }
+        TLRPC.Message message2 = message;
+        tL_decryptedMessageService.random_id = message2.random_id;
+        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
+    }
+
+    public final void t(TLRPC.EncryptedChat encryptedChat, ArrayList arrayList, TLRPC.Message message) {
+        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
+            return;
+        }
+        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
+        if (message != null) {
+            tL_decryptedMessageService.action = message.action.encryptedAction;
+        } else {
+            TLRPC.TL_decryptedMessageActionDeleteMessages tL_decryptedMessageActionDeleteMessages = new TLRPC.TL_decryptedMessageActionDeleteMessages();
+            tL_decryptedMessageService.action = tL_decryptedMessageActionDeleteMessages;
+            tL_decryptedMessageActionDeleteMessages.random_ids = arrayList;
+            message = d(encryptedChat, tL_decryptedMessageActionDeleteMessages);
+        }
+        TLRPC.Message message2 = message;
+        tL_decryptedMessageService.random_id = message2.random_id;
+        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
+    }
+
+    public final void u(TLRPC.EncryptedChat encryptedChat, ArrayList arrayList, TLRPC.Message message) {
+        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
+            return;
+        }
+        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
+        if (message != null) {
+            tL_decryptedMessageService.action = message.action.encryptedAction;
+        } else {
+            TLRPC.TL_decryptedMessageActionReadMessages tL_decryptedMessageActionReadMessages = new TLRPC.TL_decryptedMessageActionReadMessages();
+            tL_decryptedMessageService.action = tL_decryptedMessageActionReadMessages;
+            tL_decryptedMessageActionReadMessages.random_ids = arrayList;
+            message = d(encryptedChat, tL_decryptedMessageActionReadMessages);
+        }
+        TLRPC.Message message2 = message;
+        tL_decryptedMessageService.random_id = message2.random_id;
+        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
+    }
+
+    public final void v(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
+        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
+            return;
+        }
+        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
+        if (message != null) {
+            tL_decryptedMessageService.action = message.action.encryptedAction;
+        } else {
+            TLRPC.TL_decryptedMessageActionNoop tL_decryptedMessageActionNoop = new TLRPC.TL_decryptedMessageActionNoop();
+            tL_decryptedMessageService.action = tL_decryptedMessageActionNoop;
+            message = d(encryptedChat, tL_decryptedMessageActionNoop);
+        }
+        TLRPC.Message message2 = message;
+        tL_decryptedMessageService.random_id = message2.random_id;
+        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
+    }
+
+    public final void w(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
+        if (encryptedChat instanceof TLRPC.TL_encryptedChat) {
+            Integer valueOf = Integer.valueOf(encryptedChat.id);
+            ArrayList arrayList = this.a;
+            if (arrayList.contains(valueOf)) {
+                return;
             }
-            float f = (float) j;
-            float f2 = ((f / 300.0f) * this.g) + this.d;
-            this.d = f2;
-            if (f2 > 1.0f) {
-                this.g = -1;
-                this.d = 1.0f;
-            } else if (f2 < 0.0f) {
-                this.g = 1;
-                this.d = 0.0f;
+            arrayList.add(Integer.valueOf(encryptedChat.id));
+            TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
+            if (message != null) {
+                tL_decryptedMessageService.action = message.action.encryptedAction;
+            } else {
+                TLRPC.TL_decryptedMessageActionNotifyLayer tL_decryptedMessageActionNotifyLayer = new TLRPC.TL_decryptedMessageActionNotifyLayer();
+                tL_decryptedMessageService.action = tL_decryptedMessageActionNotifyLayer;
+                tL_decryptedMessageActionNotifyLayer.layer = 151;
+                message = d(encryptedChat, tL_decryptedMessageActionNotifyLayer);
             }
-            float f3 = ((f / 310.0f) * this.h) + this.e;
-            this.e = f3;
-            if (f3 > 1.0f) {
-                this.h = -1;
-                this.e = 1.0f;
-            } else if (f3 < 0.0f) {
-                this.h = 1;
-                this.e = 0.0f;
-            }
-            float f4 = ((f / 320.0f) * this.i) + this.f;
-            this.f = f4;
-            if (f4 > 1.0f) {
-                this.i = -1;
-                this.f = 1.0f;
-            } else if (f4 < 0.0f) {
-                this.i = 1;
-                this.f = 0.0f;
-            }
-            this.j.invalidate();
+            TLRPC.Message message2 = message;
+            tL_decryptedMessageService.random_id = message2.random_id;
+            j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return an.M(12.0f);
+    public final void x(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
+        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
+            return;
+        }
+        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
+        if (message != null) {
+            tL_decryptedMessageService.action = message.action.encryptedAction;
+        } else {
+            TLRPC.TL_decryptedMessageActionRequestKey tL_decryptedMessageActionRequestKey = new TLRPC.TL_decryptedMessageActionRequestKey();
+            tL_decryptedMessageService.action = tL_decryptedMessageActionRequestKey;
+            tL_decryptedMessageActionRequestKey.exchange_id = encryptedChat.exchange_id;
+            tL_decryptedMessageActionRequestKey.g_a = encryptedChat.g_a;
+            message = d(encryptedChat, tL_decryptedMessageActionRequestKey);
+        }
+        TLRPC.Message message2 = message;
+        tL_decryptedMessageService.random_id = message2.random_id;
+        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return an.M(12.0f);
+    public final void y(TLRPC.EncryptedChat encryptedChat, int i, int i2, TLRPC.Message message) {
+        if (encryptedChat instanceof TLRPC.TL_encryptedChat) {
+            int i3 = encryptedChat.id;
+            SparseArray sparseArray = this.d;
+            SparseIntArray sparseIntArray = (SparseIntArray) sparseArray.get(i3);
+            if (sparseIntArray != null) {
+                if (sparseIntArray.indexOfKey(i) >= 0) {
+                    return;
+                }
+            } else {
+                sparseIntArray = new SparseIntArray();
+                sparseArray.put(encryptedChat.id, sparseIntArray);
+            }
+            sparseIntArray.put(i, i2);
+            TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
+            if (message != null) {
+                tL_decryptedMessageService.action = message.action.encryptedAction;
+            } else {
+                TLRPC.TL_decryptedMessageActionResend tL_decryptedMessageActionResend = new TLRPC.TL_decryptedMessageActionResend();
+                tL_decryptedMessageService.action = tL_decryptedMessageActionResend;
+                tL_decryptedMessageActionResend.start_seq_no = i;
+                tL_decryptedMessageActionResend.end_seq_no = i2;
+                message = d(encryptedChat, tL_decryptedMessageActionResend);
+            }
+            TLRPC.Message message2 = message;
+            tL_decryptedMessageService.random_id = message2.random_id;
+            j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
+        }
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.m = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void z(TLRPC.EncryptedChat encryptedChat, TLRPC.Message message) {
+        if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
+            return;
+        }
+        TLRPC.TL_decryptedMessageService tL_decryptedMessageService = new TLRPC.TL_decryptedMessageService();
+        if (message != null) {
+            tL_decryptedMessageService.action = message.action.encryptedAction;
+        } else {
+            TLRPC.TL_decryptedMessageActionSetMessageTTL tL_decryptedMessageActionSetMessageTTL = new TLRPC.TL_decryptedMessageActionSetMessageTTL();
+            tL_decryptedMessageService.action = tL_decryptedMessageActionSetMessageTTL;
+            tL_decryptedMessageActionSetMessageTTL.ttl_seconds = encryptedChat.ttl;
+            message = d(encryptedChat, tL_decryptedMessageActionSetMessageTTL);
+            xa7 xa7Var = new xa7(this.currentAccount, message, false, false);
+            xa7Var.k.send_state = 1;
+            xa7Var.Y1 = true;
+            getMessagesController().G5(0, message.dialog_id, ss6.t(xa7Var));
+            getNotificationCenter().k(yv7.r, new Object[0]);
+        }
+        TLRPC.Message message2 = message;
+        tL_decryptedMessageService.random_id = message2.random_id;
+        j(tL_decryptedMessageService, message2, encryptedChat, null, null, null);
     }
 }

@@ -1,44 +1,19 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class hhf extends cth {
-    public final transient hjf h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import android.content.Context;
+public final class hhf extends rw8 {
+    public final lhf c0;
 
-    public hhf(hjf hjfVar, Object[] objArr) {
-        super((byte) 3);
-        this.h = hjfVar;
-        this.n = objArr;
-        this.r = true;
+    public hhf(lhf lhfVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.c0 = lhfVar;
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        return l().c(objArr);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return l().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        lhf lhfVar = this.c0;
+        lhfVar.c0.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], lhfVar.c0.getMeasuredWidth()};
     }
 }

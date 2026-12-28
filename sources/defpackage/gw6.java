@@ -1,75 +1,56 @@
 package defpackage;
 
-import android.os.Build;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 public final class gw6 implements Runnable {
-    public final byte a;
-    public final lw6 b;
+    public final byte a = 0;
+    public final sy6 b;
+    public final wl7 c;
+    public final TLRPC.Message d;
 
-    public gw6(lw6 lw6Var, byte b) {
-        this.a = b;
-        this.b = lw6Var;
+    public gw6(sy6 sy6Var, wl7 wl7Var, TLRPC.Message message) {
+        this.b = sy6Var;
+        this.c = wl7Var;
+        this.d = message;
     }
 
     @Override
     public final void run() {
-        fb5 fb5Var;
-        ib5[] ib5VarArr;
         byte b = this.a;
-        lw6 lw6Var = this.b;
+        TLRPC.Message message = this.d;
+        wl7 wl7Var = this.c;
+        sy6 sy6Var = this.b;
         switch (b) {
             case 0:
-                if (Build.VERSION.SDK_INT >= 31 && (fb5Var = lw6Var.a0) != null) {
-                    fb5Var.c.d = 0L;
-                    lw6Var.b0.c.d = 0L;
-                    lw6Var.l0();
-                    return;
-                }
-                return;
-            case 1:
-                an.F2(lw6Var.X);
-                return;
-            case 2:
-                lw6Var.x0();
-                return;
-            case 3:
-                gc1.s0(lw6Var);
-                return;
-            case 4:
-                lw6Var.y0();
-                return;
-            case 5:
-                new rz7(lw6Var, lw6Var.getParentActivity()).show();
-                return;
-            case 6:
-                lw6Var.presentFragment(new gc1(sw2.m("needFinishFragment", false)));
-                return;
-            case 7:
-                lw6Var.p0();
-                return;
-            case 8:
-                lw6Var.q0(false);
+                sy6Var.getNotificationCenter().k(72, message, wl7Var);
                 return;
             default:
-                if (lw6Var.getParentActivity() != null && (ib5VarArr = lw6Var.R) != null) {
-                    ib5 ib5Var = ib5VarArr[5];
-                    float width = ((ib5Var.getWidth() / 2.0f) + (lw6Var.b.getWidth() - ((ib5Var.getX() + lw6Var.M.getX()) + ib5Var.getWidth()))) / an.p;
-                    ns5 ns5Var = new ns5(lw6Var.getParentActivity(), 3);
-                    lw6Var.X = ns5Var;
-                    ns5Var.setTranslationY(an.M(4.0f) + (-lw6Var.S));
-                    lw6Var.X.setPadding(an.M(7.33f), 0, an.M(7.33f), 0);
-                    lw6Var.X.r(false);
-                    lw6Var.X.j(true);
-                    lw6Var.X.v(qo6.M0(2131743750, null));
-                    lw6Var.X.p(1.0f, (-width) + 7.33f);
-                    lw6Var.b.addView(lw6Var.X, tzg.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
-                    ns5 ns5Var2 = lw6Var.X;
-                    ns5Var2.u0 = new gw6(lw6Var, (byte) 1);
-                    ns5Var2.d = 8000L;
-                    ns5Var2.y();
-                    ps5.r.b();
-                    return;
+                xo6 xo6Var = sy6Var.E1;
+                HashMap hashMap = sy6Var.D1;
+                TLRPC.Message message2 = (TLRPC.Message) hashMap.get(wl7Var);
+                hashMap.put(wl7Var, message);
+                xo6 xo6Var2 = sy6Var.C1;
+                ArrayList arrayList = (ArrayList) xo6Var2.f(wl7Var.a);
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
                 }
+                arrayList.add(message);
+                xo6Var2.k(wl7Var.a, arrayList);
+                if (xa7.w0(message) == 0) {
+                    if (message2 != null) {
+                        xo6Var.e(message2.id);
+                    }
+                    xo6Var.k(message.id, wl7Var);
+                }
+                sy6Var.getNotificationCenter().k(72, message, wl7Var);
                 return;
         }
+    }
+
+    public gw6(sy6 sy6Var, TLRPC.Message message, wl7 wl7Var) {
+        this.b = sy6Var;
+        this.d = message;
+        this.c = wl7Var;
     }
 }

@@ -1,28 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class t4d extends TLMethod {
-    public TLRPC.TL_chatBannedRights banned_rights;
-    public TLRPC.InputPeer peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class t4d extends TLObject {
+    public ArrayList<e2d> authorizations;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "messages.editChatDefaultBannedRights";
+        return "account.webAuthorizations";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.authorizations = Vector.deserialize(inputSerializedData, new vsc((byte) 19), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1517917375);
-        this.peer.serializeToStream(outputSerializedData);
-        this.banned_rights.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-313079300);
+        Vector.serialize(outputSerializedData, this.authorizations);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

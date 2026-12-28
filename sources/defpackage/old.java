@@ -1,22 +1,30 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public abstract class old {
-    public int a;
-    public ByteBuffer b;
-    public int c;
-    public int d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class old extends TLMethod {
+    public String message;
+    public p5c peer;
+    public nlc reason;
 
-    public old() {
-        if (ceh.J == null) {
-            ceh.J = new ceh((byte) 29);
-        }
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public final int a(int i) {
-        if (i < this.d) {
-            return this.b.getShort(this.c + i);
-        }
-        return 0;
+    @Override
+    public final String getName() {
+        return "account.reportPeer";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-977650298);
+        this.peer.serializeToStream(outputSerializedData);
+        this.reason.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.message);
     }
 }

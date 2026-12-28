@@ -1,86 +1,240 @@
 package defpackage;
 
-import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.ServiceConfigurationError;
+import java.util.Locale;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-public abstract class gyg {
-    public static final Logger a = Logger.getLogger(fvg.class.getName());
-    public static final String b = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+public final class gyg {
+    public static final Logger e = Logger.getLogger(gyg.class.getName());
+    public static final boolean f = ohh.e;
+    public vrf a;
+    public final byte[] b;
+    public final int c;
+    public int d;
 
-    public static lwg a() {
-        String str;
-        String str2;
-        ClassLoader classLoader = gyg.class.getClassLoader();
-        if (!lwg.class.equals(lwg.class)) {
-            if (!lwg.class.getPackage().equals(gyg.class.getPackage())) {
-                po6.j(lwg.class.getName());
-                return null;
-            }
-            str = lwg.class.getPackage().getName() + ".BlazeGenerated" + lwg.class.getSimpleName() + "Loader";
-        } else {
-            str = b;
+    public gyg(int i, byte[] bArr) {
+        int length = bArr.length;
+        if (((length - i) | i) >= 0) {
+            this.b = bArr;
+            this.d = 0;
+            this.c = i;
+            return;
         }
+        Locale locale = Locale.US;
+        ji6.l(h50.h(length, i, "Array range is invalid. Buffer.length=", ", offset=0, length="));
+        throw null;
+    }
+
+    public static int a(String str) {
+        int length;
         try {
-            try {
-                try {
-                    sw2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
-                    throw null;
-                } catch (IllegalAccessException e) {
-                    throw new IllegalStateException(e);
-                } catch (InstantiationException e2) {
-                    throw new IllegalStateException(e2);
-                }
-            } catch (NoSuchMethodException e3) {
-                throw new IllegalStateException(e3);
-            } catch (InvocationTargetException e4) {
-                throw new IllegalStateException(e4);
+            length = dih.c(str);
+        } catch (yhh unused) {
+            length = str.getBytes(l5h.a).length;
+        }
+        return b(length) + length;
+    }
+
+    public static int b(int i) {
+        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
+    }
+
+    public static int c(long j) {
+        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
+    }
+
+    public static int r(int i, vtg vtgVar, cdh cdhVar) {
+        return vtgVar.b(cdhVar) + (b(i << 3) << 1);
+    }
+
+    public final void d(int i, byte[] bArr) {
+        try {
+            System.arraycopy(bArr, 0, this.b, this.d, i);
+            this.d += i;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new qm2(this.d, this.c, i, e2);
+        }
+    }
+
+    public final void e(int i, dxg dxgVar) {
+        o((i << 3) | 2);
+        o(dxgVar.h());
+        d(dxgVar.h(), dxgVar.b);
+    }
+
+    public final void f(int i, int i2) {
+        o((i << 3) | 5);
+        g(i2);
+    }
+
+    public final void g(int i) {
+        int i2 = this.d;
+        try {
+            byte[] bArr = this.b;
+            bArr[i2] = (byte) i;
+            bArr[i2 + 1] = (byte) (i >> 8);
+            bArr[i2 + 2] = (byte) (i >> 16);
+            bArr[i2 + 3] = (byte) (i >> 24);
+            this.d = i2 + 4;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new qm2(i2, this.c, 4, e2);
+        }
+    }
+
+    public final void h(int i, long j) {
+        o((i << 3) | 1);
+        i(j);
+    }
+
+    public final void i(long j) {
+        int i = this.d;
+        try {
+            byte[] bArr = this.b;
+            bArr[i] = (byte) j;
+            bArr[i + 1] = (byte) (j >> 8);
+            bArr[i + 2] = (byte) (j >> 16);
+            bArr[i + 3] = (byte) (j >> 24);
+            bArr[i + 4] = (byte) (j >> 32);
+            bArr[i + 5] = (byte) (j >> 40);
+            bArr[i + 6] = (byte) (j >> 48);
+            bArr[i + 7] = (byte) (j >> 56);
+            this.d = i + 8;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new qm2(i, this.c, 8, e2);
+        }
+    }
+
+    public final void j(int i, int i2) {
+        o(i << 3);
+        k(i2);
+    }
+
+    public final void k(int i) {
+        if (i >= 0) {
+            o(i);
+        } else {
+            q(i);
+        }
+    }
+
+    public final void l(int i, String str) {
+        o((i << 3) | 2);
+        int i2 = this.d;
+        try {
+            int b = b(str.length() * 3);
+            int b2 = b(str.length());
+            int i3 = this.c;
+            byte[] bArr = this.b;
+            if (b2 == b) {
+                int i4 = i2 + b2;
+                this.d = i4;
+                int b3 = dih.b(str, bArr, i4, i3 - i4);
+                this.d = i2;
+                o((b3 - i2) - b2);
+                this.d = b3;
+                return;
             }
-        } catch (ClassNotFoundException unused) {
+            o(dih.c(str));
+            int i5 = this.d;
+            this.d = dih.b(str, bArr, i5, i3 - i5);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new qm2(e2);
+        } catch (yhh e3) {
+            this.d = i2;
+            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
+            byte[] bytes = str.getBytes(l5h.a);
             try {
-                ArrayList arrayList = new ArrayList();
-                for (Object obj : Arrays.asList(new gyg[0])) {
-                    try {
-                        if (obj == null) {
-                            throw null;
-                        }
-                        throw new ClassCastException();
-                        break;
-                    } catch (ServiceConfigurationError e5) {
-                        Level level = Level.SEVERE;
-                        String simpleName = lwg.class.getSimpleName();
-                        if (simpleName.length() != 0) {
-                            str2 = "Unable to load ".concat(simpleName);
-                        } else {
-                            str2 = new String("Unable to load ");
-                        }
-                        a.logp(level, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", str2, (Throwable) e5);
-                    }
-                }
-                if (arrayList.size() == 1) {
-                    return (lwg) arrayList.get(0);
-                }
-                if (arrayList.size() == 0) {
-                    return null;
-                }
-                try {
-                    return (lwg) lwg.class.getMethod("combine", Collection.class).invoke(null, arrayList);
-                } catch (IllegalAccessException e6) {
-                    oga.r(e6);
-                    return null;
-                } catch (NoSuchMethodException e7) {
-                    oga.r(e7);
-                    return null;
-                } catch (InvocationTargetException e8) {
-                    oga.r(e8);
-                    return null;
-                }
-            } catch (Throwable th) {
-                throw new ServiceConfigurationError(th.getMessage(), th);
+                int length = bytes.length;
+                o(length);
+                d(length, bytes);
+            } catch (IndexOutOfBoundsException e4) {
+                throw new qm2(e4);
             }
         }
+    }
+
+    public final void m(int i, int i2) {
+        o((i << 3) | i2);
+    }
+
+    public final void n(int i, int i2) {
+        o(i << 3);
+        o(i2);
+    }
+
+    public final void o(int i) {
+        IndexOutOfBoundsException indexOutOfBoundsException;
+        int i2 = this.d;
+        while (true) {
+            int i3 = i & (-128);
+            try {
+                byte[] bArr = this.b;
+                int i4 = i2 + 1;
+                if (i3 == 0) {
+                    bArr[i2] = (byte) i;
+                    this.d = i4;
+                    return;
+                }
+                try {
+                    bArr[i2] = (byte) (i | 128);
+                    i >>>= 7;
+                    i2 = i4;
+                } catch (IndexOutOfBoundsException e2) {
+                    indexOutOfBoundsException = e2;
+                    i2 = i4;
+                }
+                indexOutOfBoundsException = e2;
+                i2 = i4;
+            } catch (IndexOutOfBoundsException e3) {
+                indexOutOfBoundsException = e3;
+            }
+            throw new qm2(i2, this.c, 1, indexOutOfBoundsException);
+        }
+    }
+
+    public final void p(int i, long j) {
+        o(i << 3);
+        q(j);
+    }
+
+    public final void q(long j) {
+        int i;
+        int i2 = this.d;
+        boolean z = f;
+        byte[] bArr = this.b;
+        int i3 = this.c;
+        if (z && i3 - i2 >= 10) {
+            int i4 = i2;
+            long j2 = j;
+            while ((j2 & (-128)) != 0) {
+                ohh.c.u(bArr, ohh.f + i4, (byte) (((int) j2) | 128));
+                j2 >>>= 7;
+                i4++;
+            }
+            i = i4 + 1;
+            ohh.c.u(bArr, ohh.f + i4, (byte) j2);
+        } else {
+            int i5 = i2;
+            long j3 = j;
+            while ((j3 & (-128)) != 0) {
+                int i6 = i5 + 1;
+                try {
+                    bArr[i5] = (byte) (((int) j3) | 128);
+                    j3 >>>= 7;
+                    i5 = i6;
+                } catch (IndexOutOfBoundsException e2) {
+                    e = e2;
+                    i = i6;
+                    throw new qm2(i, i3, 1, e);
+                }
+            }
+            i = i5 + 1;
+            try {
+                bArr[i5] = (byte) j3;
+            } catch (IndexOutOfBoundsException e3) {
+                e = e3;
+                throw new qm2(i, i3, 1, e);
+            }
+        }
+        this.d = i;
     }
 }

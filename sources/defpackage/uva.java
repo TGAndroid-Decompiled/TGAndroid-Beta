@@ -1,32 +1,46 @@
 package defpackage;
+public final class uva implements hm7 {
+    public final float a;
+    public final short b;
 
-import android.view.View;
-public final class uva implements gz3 {
-    public final byte a;
-    public final int[] b;
-    public final a38 c;
-    public final View d;
-
-    public uva(a38 a38Var, View view, int[] iArr, byte b) {
-        this.a = b;
-        this.c = a38Var;
-        this.d = view;
-        this.b = iArr;
+    public uva(float f, int i) {
+        this.a = f;
+        this.b = i;
     }
 
     @Override
-    public final void a(z8b z8bVar, float f, float f2) {
-        byte b = this.a;
-        int[] iArr = this.b;
-        View view = this.d;
-        a38 a38Var = this.c;
-        switch (b) {
-            case 0:
-                ((bxa) a38Var).G0((exa) view, iArr, f / 1000.0f);
-                return;
-            default:
-                ((jwa) a38Var).d.G0(view, iArr, f / 1000.0f);
-                return;
+    public final dt4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && uva.class == obj.getClass()) {
+                uva uvaVar = (uva) obj;
+                if (this.a == uvaVar.a && this.b == uvaVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
+    }
+
+    public final String toString() {
+        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+    }
+
+    @Override
+    public final void b(tz6 tz6Var) {
     }
 }

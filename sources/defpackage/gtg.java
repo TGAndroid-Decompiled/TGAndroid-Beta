@@ -1,17 +1,10 @@
 package defpackage;
-public final class gtg implements t68 {
-    public static final gtg a = new Object();
-
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+public abstract class gtg {
+    public static final d46 a(d46 d46Var) {
+        d46Var.getClass();
+        if (d46Var.d().c()) {
+            return d46Var;
         }
-        throw new ClassCastException();
+        return new qy7(d46Var);
     }
 }

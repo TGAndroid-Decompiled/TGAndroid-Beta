@@ -1,22 +1,17 @@
 package defpackage;
-public final class e66 extends d86 {
-    public static final long f = cz.a.objectFieldOffset(e66.class.getDeclaredField("_invoked$volatile"));
-    private volatile int _invoked$volatile = 0;
-    public final w05 e;
+public final class e66 {
+    public final uzh a;
+    public final h8h b;
+    public final w84 c;
 
-    public e66(w05 w05Var) {
-        this.e = w05Var;
-    }
-
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        if (cz.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
+    public e66(h8h h8hVar, w84 w84Var) {
+        uzh b;
+        this.b = h8hVar;
+        this.c = w84Var;
+        h8hVar.getClass();
+        synchronized (g1i.class) {
+            b = g1i.b(new iyh("language-id"));
         }
+        this.a = b;
     }
 }

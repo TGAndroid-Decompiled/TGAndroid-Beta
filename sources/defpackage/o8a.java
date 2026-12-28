@@ -1,17 +1,36 @@
 package defpackage;
 
-import android.graphics.Outline;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class o8a extends ViewOutlineProvider {
-    public final y8a a;
+public final class o8a extends View {
+    public final byte a;
+    public final Integer b;
 
-    public o8a(y8a y8aVar) {
-        this.a = y8aVar;
+    public o8a(Context context, Integer num, byte b) {
+        super(context);
+        this.a = b;
+        this.b = num;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.X) * an.M(12.0f));
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        Integer num = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
+        }
     }
 }

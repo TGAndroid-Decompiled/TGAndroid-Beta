@@ -1,36 +1,23 @@
 package defpackage;
+public final class q93 extends vy2 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public ug9 d;
+    public oa3 e;
+    public Object f;
+    public final r93 h;
+    public int n;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public class q93 extends x63 {
-    public q93(String str, Bundle bundle, byte b) {
-        super(str, bundle);
-        switch (b) {
-            case 2:
-                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
-                if (str.length() > 0) {
-                    return;
-                }
-                po6.j("password should not be empty");
-                throw null;
-            case 3:
-                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-                if (str.length() != 0) {
-                    try {
-                        new JSONObject(str);
-                        return;
-                    } catch (Exception unused) {
-                    }
-                }
-                po6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
-                throw null;
-            default:
-                bundle.getClass();
-                if (str.length() > 0) {
-                    return;
-                }
-                po6.j("type should not be empty");
-                throw null;
-        }
+    public q93(r93 r93Var, vy2 vy2Var) {
+        super(vy2Var);
+        this.h = r93Var;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= Integer.MIN_VALUE;
+        return this.h.a(null, this);
     }
 }

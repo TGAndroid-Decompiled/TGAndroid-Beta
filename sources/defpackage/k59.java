@@ -1,87 +1,99 @@
 package defpackage;
+public final class k59 implements n8f {
+    public final byte a;
+    public boolean b = false;
+    public boolean c = false;
+    public kf4 d;
+    public final nz7 e;
 
-import android.content.Context;
-import android.os.Process;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-public final class k59 {
-    public final Context a;
-    public final w0c b;
-    public final int c;
-    public final w0c d;
-    public final w0c e;
-    public boolean f;
-
-    public k59(Context context, whe wheVar) {
-        context.getClass();
-        wheVar.getClass();
-        this.a = context;
-        this.b = new w0c(new u05(this) {
-            public final k59 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                byte b = r2;
-                k59 k59Var = this.b;
-                switch (b) {
-                    case 0:
-                        return ((m59) k59Var.e.getValue()).a;
-                    default:
-                        return t4.f(k59Var.a);
-                }
-            }
-        });
-        this.c = Process.myPid();
-        this.d = new w0c(new ru2(wheVar, (byte) 2));
-        this.e = new w0c(new u05(this) {
-            public final k59 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                byte b = r2;
-                k59 k59Var = this.b;
-                switch (b) {
-                    case 0:
-                        return ((m59) k59Var.e.getValue()).a;
-                    default:
-                        return t4.f(k59Var.a);
-                }
-            }
-        });
+    public k59(nz7 nz7Var, byte b) {
+        this.a = b;
+        this.e = nz7Var;
     }
 
-    public final String a() {
-        return (String) this.b.getValue();
-    }
-
-    public final Map b(Map map) {
-        w0c w0cVar = this.d;
-        if (map != null) {
-            LinkedHashMap linkedHashMap = new LinkedHashMap(map);
-            linkedHashMap.put(a(), new i59(Process.myPid(), (String) w0cVar.getValue()));
-            int size = linkedHashMap.size();
-            if (size != 0) {
-                if (size != 1) {
-                    return new LinkedHashMap(linkedHashMap);
+    @Override
+    public final n8f b(String str) {
+        byte b = this.a;
+        nz7 nz7Var = this.e;
+        switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((i59) nz7Var).i(this.d, str, this.c);
+                    return this;
                 }
-                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-                Map singletonMap = Collections.singletonMap(entry.getKey(), entry.getValue());
-                singletonMap.getClass();
-                return singletonMap;
-            }
-            return t94.a;
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((hag) nz7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((xag) nz7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((vkg) nz7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((zmg) nz7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
         }
-        Map singletonMap2 = Collections.singletonMap(a(), new i59(Process.myPid(), (String) w0cVar.getValue()));
-        singletonMap2.getClass();
-        return singletonMap2;
+    }
+
+    @Override
+    public final n8f c(boolean z) {
+        byte b = this.a;
+        nz7 nz7Var = this.e;
+        switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((i59) nz7Var).c(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((hag) nz7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((xag) nz7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((vkg) nz7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((zmg) nz7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+        }
     }
 }

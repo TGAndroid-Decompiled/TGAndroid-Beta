@@ -1,35 +1,15 @@
 package defpackage;
+public final class lk8 implements Runnable {
+    public final byte a;
+    public final e51 b;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class lk8 extends fp9 {
-    public final boolean a;
-    public final rk8 b;
-
-    public lk8(rk8 rk8Var, int i) {
-        this.b = rk8Var;
-        this.a = i;
+    public lk8(e51 e51Var, byte b) {
+        this.a = b;
+        this.b = e51Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        jgb jgbVar;
-        rk8 rk8Var = this.b;
-        rk8Var.h();
-        if (rk8Var.O != null) {
-            if (rk8Var.N != null && rk8Var.b()) {
-                rk8Var.N.q(false);
-                return;
-            }
-            return;
-        }
-        yk8 yk8Var = rk8Var.t0;
-        if (this.a) {
-            jgbVar = yk8Var.c;
-        } else {
-            jgbVar = yk8Var.b;
-        }
-        if (jgbVar != null && rk8Var.b()) {
-            jgbVar.a();
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lk8.run():void");
     }
 }

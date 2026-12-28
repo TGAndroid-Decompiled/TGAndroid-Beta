@@ -1,14 +1,15 @@
 package defpackage;
-public interface qu3 {
-    void e(String str, String str2);
+public final class qu3 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    void f(String[] strArr, float[] fArr, int i);
+    public qu3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    void g(float f);
-
-    void i(String str);
-
-    void j(int i, String str);
-
-    void m(String str);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qu3.run():void");
+    }
 }

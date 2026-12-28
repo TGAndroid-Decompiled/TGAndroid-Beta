@@ -1,252 +1,205 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-public final class d75 implements t12 {
-    public final TL_stars.TL_starGiftUnique a;
-    public final g75 b;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.os.Build;
+public final class d75 implements u65, jn0, d65 {
+    public final u65 a;
+    public li9 c;
+    public iu3 d;
+    public int e;
+    public u65 f;
+    public q55 h;
+    public boolean n;
+    public boolean r;
+    public RecordingCanvas s;
+    public final wg9 w = new wg9(0, false);
+    public final RenderNode b = aw1.k();
 
-    public d75(g75 g75Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.b = g75Var;
-        this.a = tL_starGiftUnique;
+    public d75(u65 u65Var) {
+        this.a = u65Var;
     }
 
     @Override
-    public final void A0(CharSequence charSequence, boolean z, boolean z2) {
-        b(charSequence);
-    }
-
-    @Override
-    public final gx1 D() {
-        return null;
-    }
-
-    @Override
-    public final boolean E0() {
-        return false;
-    }
-
-    @Override
-    public final void K0(CharSequence charSequence) {
-        b(charSequence);
-    }
-
-    @Override
-    public final boolean N() {
-        return true;
-    }
-
-    @Override
-    public final boolean V0() {
-        return false;
-    }
-
-    public final void b(CharSequence charSequence) {
-        int i;
-        boolean z;
-        g75 g75Var = this.b;
-        ip ipVar = g75Var.v1;
-        g75Var.k1.a(this.a, mfe.h(g75Var.a).e(), g75Var.r1.getTextWithEntities(), qo6.M0(2131749593, null), true);
-        int codePointCount = Character.codePointCount(charSequence, 0, charSequence.length());
-        g75Var.z1 = codePointCount;
-        int i2 = g75Var.y1;
-        if (i2 > 0 && (i = i2 - codePointCount) <= 15) {
-            if (i < -9999) {
-                i = -9999;
-            }
-            String E = qo6.E(i, ',');
-            if (ipVar.getVisibility() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            ipVar.c(E, z, true);
-            if (ipVar.getVisibility() != 0) {
-                ipVar.setVisibility(0);
-                ipVar.setAlpha(0.0f);
-                ipVar.setScaleX(0.5f);
-                ipVar.setScaleY(0.5f);
-            }
-            ipVar.animate().setListener(null).cancel();
-            ipVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-            if (i < 0) {
-                qsd.U(ipVar, ord.j7, g75Var.K0);
-                return;
-            } else {
-                qsd.U(ipVar, ord.s6, g75Var.K0);
-                return;
-            }
+    public final int a() {
+        q55 q55Var = this.h;
+        if (q55Var == null) {
+            q55Var = null;
         }
-        ipVar.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new jo4(this, (byte) 6));
+        if (q55Var != null) {
+            return q55Var.a();
+        }
+        return 0;
     }
 
     @Override
-    public final boolean d() {
-        return false;
+    public final in0 b() {
+        in0 in0Var = new in0(this, this, this);
+        c(in0Var);
+        return in0Var;
+    }
+
+    @Override
+    public final void c(in0 in0Var) {
+        this.w.add(in0Var);
+    }
+
+    @Override
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        iu3 iu3Var;
+        q55 q55Var = this.h;
+        if (q55Var == null) {
+            q55Var = null;
+        }
+        if (this.f != null || q55Var == null) {
+            canvas.save();
+            float f3 = 1.0f / i;
+            canvas.scale(f3, f3);
+            canvas.translate(-f, -f2);
+            u65 u65Var = this.f;
+            if (u65Var != null) {
+                float f4 = i << 1;
+                u65Var.n(rectF.left - f4, rectF.top - f4, rectF.right + f4, rectF.bottom + f4, canvas);
+            }
+            if (q55Var == null && Build.VERSION.SDK_INT >= 31 && (iu3Var = this.d) != null) {
+                iu3Var.c(canvas, this.e);
+            }
+            canvas.restore();
+        }
+        if (q55Var != null) {
+            q55Var.d(f, f2, i, canvas, rectF);
+        }
     }
 
     @Override
     public final int e() {
+        iu3 iu3Var;
+        gu3 gu3Var;
+        q55 q55Var = this.h;
+        if (q55Var == null) {
+            q55Var = null;
+        }
+        if (q55Var != null) {
+            return q55Var.e();
+        }
+        if (Build.VERSION.SDK_INT >= 31 && (iu3Var = this.d) != null) {
+            int i = this.e;
+            if (iu3Var.a && iu3Var.k != 0) {
+                hu3 hu3Var = (hu3) iu3Var.j.get(0);
+                if ((i == -2 || i == -4) && (gu3Var = hu3Var.c) != null) {
+                    return gu3Var.e;
+                }
+                return hu3Var.b.e;
+            }
+            return 1;
+        }
+        return 1;
+    }
+
+    @Override
+    public final int f() {
+        q55 q55Var = this.h;
+        if (q55Var == null) {
+            q55Var = null;
+        }
+        if (q55Var != null) {
+            return q55Var.f();
+        }
         return 0;
     }
 
     @Override
-    public final TLRPC.Peer f() {
-        return null;
-    }
-
-    @Override
-    public final TLRPC.TL_channels_sendAsPeers p() {
-        return null;
-    }
-
-    @Override
-    public final int s0() {
-        return 0;
-    }
-
-    @Override
-    public final TL_stories.StoryItem w0() {
-        return null;
-    }
-
-    @Override
-    public final boolean x0(long j) {
+    public final boolean h() {
+        if (e() > 1) {
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public final boolean z0() {
-        return false;
+    public final RecordingCanvas i(int i, int i2) {
+        if (!this.r) {
+            this.r = true;
+            this.b.setPosition(0, 0, i, i2);
+            RecordingCanvas beginRecording = this.b.beginRecording(i, i2);
+            this.s = beginRecording;
+            return beginRecording;
+        }
+        vce.a();
+        return null;
+    }
+
+    public final void j() {
+        if (this.r) {
+            this.b.endRecording();
+            this.r = false;
+            this.s = null;
+            return;
+        }
+        vce.a();
+    }
+
+    public final boolean k(int i, int i2) {
+        if (this.b.hasDisplayList() && this.b.getWidth() == i && this.b.getHeight() == i2) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void l(float f) {
+        RenderEffect renderEffect;
+        RenderNode renderNode = this.b;
+        if (f > 0.0f) {
+            renderEffect = RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP);
+        } else {
+            renderEffect = null;
+        }
+        renderNode.setRenderEffect(renderEffect);
+    }
+
+    public final void m(float f, RenderEffect renderEffect) {
+        this.b.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP), renderEffect));
     }
 
     @Override
-    public final void C0() {
+    public final void n(float f, float f2, float f3, float f4, Canvas canvas) {
+        if (!canvas.isHardwareAccelerated()) {
+            u65 u65Var = this.a;
+            if (u65Var != null) {
+                u65Var.n(f, f2, f3, f4, canvas);
+            }
+        } else if (!this.r) {
+            u65 u65Var2 = this.f;
+            if (u65Var2 != null) {
+                u65Var2.n(f, f2, f3, f4, canvas);
+            }
+            canvas.save();
+            if (!this.n) {
+                canvas.clipRect(f, f2, f3, f4);
+            }
+            if (Build.VERSION.SDK_INT >= 31) {
+                q55 q55Var = this.h;
+                if (q55Var != null) {
+                    q55Var.n(f, f2, f3, f4, canvas);
+                } else {
+                    iu3 iu3Var = this.d;
+                    if (iu3Var != null) {
+                        iu3Var.c(canvas, this.e);
+                    }
+                }
+                canvas.restore();
+            }
+            canvas.drawRenderNode(this.b);
+            canvas.restore();
+        } else {
+            vce.a();
+        }
     }
 
-    @Override
-    public final void F0() {
-    }
-
-    @Override
-    public final void G0() {
-    }
-
-    @Override
-    public final void H0() {
-    }
-
-    @Override
-    public final void I() {
-    }
-
-    @Override
-    public final void S() {
-    }
-
-    @Override
-    public final void X0() {
-    }
-
-    @Override
-    public final void Y() {
-    }
-
-    @Override
-    public final void a() {
-    }
-
-    @Override
-    public final void a1() {
-    }
-
-    @Override
-    public final void c() {
-    }
-
-    @Override
-    public final void c0() {
-    }
-
-    @Override
-    public final void d1() {
-    }
-
-    @Override
-    public final void g() {
-    }
-
-    @Override
-    public final void l() {
-    }
-
-    @Override
-    public final void m() {
-    }
-
-    @Override
-    public final void n1() {
-    }
-
-    @Override
-    public final void q1() {
-    }
-
-    @Override
-    public final void t1() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void z() {
-    }
-
-    @Override
-    public final void z1() {
-    }
-
-    @Override
-    public final void e1(int i) {
-    }
-
-    @Override
-    public final void h(float f) {
-    }
-
-    @Override
-    public final void k(boolean z) {
-    }
-
-    @Override
-    public final void m0(int i) {
-    }
-
-    @Override
-    public final void o1(boolean z) {
-    }
-
-    @Override
-    public final void x(boolean z) {
-    }
-
-    @Override
-    public final void s(float f, int i) {
-    }
-
-    @Override
-    public final void J0(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override
-    public final void o(CharSequence charSequence, boolean z, int i, int i2, long j) {
-    }
-
-    @Override
-    public final void p1(int i, int i2, int i3, long j, long j2, boolean z) {
+    public final void o(int i, int i2) {
+        this.b.setPosition(0, 0, i, i2);
     }
 }

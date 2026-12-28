@@ -1,6 +1,23 @@
 package defpackage;
-public final class xw2 extends gv6 {
-    public final String toString() {
-        return this.a + "=" + f();
+
+import java.io.Serializable;
+public final class xw2 implements Runnable {
+    public final byte a;
+    public final byte b;
+    public final Object c;
+    public final Object d;
+    public final Serializable e;
+
+    public xw2(Object obj, Object obj2, int i, Serializable serializable, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = serializable;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xw2.run():void");
     }
 }

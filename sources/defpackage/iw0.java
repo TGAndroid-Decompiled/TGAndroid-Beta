@@ -1,34 +1,50 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class iw0 implements View.OnFocusChangeListener {
-    public final byte a;
-    public final wa8 b;
-    public final EditTextBoldCursor c;
+import android.os.Bundle;
+public final class iw0 extends yv1 {
+    public final byte je = 1;
+    public boolean ke;
+    public final qzc le;
+    public final long me;
+    public final Object ne;
 
-    public iw0(wa8 wa8Var, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = wa8Var;
-        this.c = editTextBoldCursor;
+    public iw0(Bundle bundle, qzc qzcVar, qzc[] qzcVarArr, long j) {
+        super(bundle);
+        this.le = qzcVar;
+        this.ne = qzcVarArr;
+        this.me = j;
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        wa8 wa8Var = this.b;
+    public final void onBecomeFullyVisible() {
+        byte b = this.je;
+        long j = this.me;
+        Object obj = this.ne;
+        qzc qzcVar = this.le;
         switch (b) {
             case 0:
-                wa8Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-                return;
-            case 1:
-                wa8Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                super.onBecomeFullyVisible();
+                if (!this.ke) {
+                    this.ke = true;
+                    u41.b0(this).I(2131623990, ki6.a0(null, null, 2131751662, n6f.r(qzcVar)), nm.S2(ki6.a0(null, null, 2131751663, n6f.r(((hx0) obj).b0)), -1, 0, new tu(this, j, (byte) 3), null)).j();
+                    return;
+                }
                 return;
             default:
-                wa8Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                super.onBecomeFullyVisible();
+                if (!this.ke) {
+                    this.ke = true;
+                    u41.b0(this).I(2131623990, ki6.a0(null, null, 2131751662, n6f.r(qzcVar)), nm.S2(ki6.a0(null, null, 2131751663, n6f.r(((qzc[]) obj)[0])), -1, 0, new tu(this, j, (byte) 18), null)).j();
+                    return;
+                }
                 return;
         }
+    }
+
+    public iw0(hx0 hx0Var, Bundle bundle, qzc qzcVar, long j) {
+        super(bundle);
+        this.ne = hx0Var;
+        this.le = qzcVar;
+        this.me = j;
     }
 }

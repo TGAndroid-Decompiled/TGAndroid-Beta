@@ -1,73 +1,36 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class cvd extends d86 {
-    public static final long h = cz.a.objectFieldOffset(cvd.class.getDeclaredField("_state$volatile"));
-    private volatile int _state$volatile;
-    public final Thread e = Thread.currentThread();
-    public uv3 f;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class cvd extends TLMethod {
+    public String referer;
 
-    public static void n(int i) {
-        throw new IllegalStateException(("Illegal state " + i).toString());
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (235081943 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.urls = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (m9d) TLObject.TLdeserialize("help.recentMeUrls", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean k() {
-        return true;
+    public final String getName() {
+        return "help.getRecentMeUrls";
     }
 
     @Override
-    public final void l(Throwable th) {
-        while (true) {
-            Unsafe unsafe = cz.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 1 && intVolatile != 2 && intVolatile != 3) {
-                    n(intVolatile);
-                    throw null;
-                }
-                return;
-            }
-            cvd cvdVar = this;
-            if (unsafe.compareAndSwapInt(cvdVar, h, intVolatile, 2)) {
-                cvdVar.e.interrupt();
-                unsafe.putIntVolatile(cvdVar, j, 3);
-                return;
-            }
-            this = cvdVar;
-        }
-    }
-
-    public final void m() {
-        cvd cvdVar;
-        while (true) {
-            Unsafe unsafe = cz.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 2) {
-                    if (intVolatile == 3) {
-                        Thread.interrupted();
-                        return;
-                    } else {
-                        n(intVolatile);
-                        throw null;
-                    }
-                }
-                cvdVar = this;
-            } else {
-                cvdVar = this;
-                if (unsafe.compareAndSwapInt(cvdVar, j, intVolatile, 1)) {
-                    uv3 uv3Var = cvdVar.f;
-                    if (uv3Var != null) {
-                        uv3Var.dispose();
-                        return;
-                    }
-                    return;
-                }
-            }
-            this = cvdVar;
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1036054804);
+        outputSerializedData.writeString(this.referer);
     }
 }

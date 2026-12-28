@@ -1,13 +1,40 @@
 package defpackage;
-public final class fl0 {
-    public static final fl0 d = new fl0(-9223372036854775807L, -3, -1);
-    public final int a;
-    public final long b;
-    public final long c;
 
-    public fl0(long j, int i, long j2) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
+import android.security.identity.IdentityCredential;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public final class fl0 {
+    public final Signature a;
+    public final Cipher b;
+    public final Mac c;
+    public final IdentityCredential d;
+
+    public fl0(Signature signature) {
+        this.a = signature;
+        this.b = null;
+        this.c = null;
+        this.d = null;
+    }
+
+    public fl0(Cipher cipher) {
+        this.a = null;
+        this.b = cipher;
+        this.c = null;
+        this.d = null;
+    }
+
+    public fl0(Mac mac) {
+        this.a = null;
+        this.b = null;
+        this.c = mac;
+        this.d = null;
+    }
+
+    public fl0(IdentityCredential identityCredential) {
+        this.a = null;
+        this.b = null;
+        this.c = null;
+        this.d = identityCredential;
     }
 }

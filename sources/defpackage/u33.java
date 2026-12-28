@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class u33 {
+
+import android.widget.LinearLayout;
+public final class u33 extends LinearLayout {
 }

@@ -1,113 +1,147 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-public final class yaa implements do9, fo9, tp3 {
-    public final SaveToGallerySettingsActivity a;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.TextUtils;
+public final class yaa extends gh0 {
+    public final ji2 s;
+    public t8d w;
+    public final TextPaint x;
+    public final i7a y;
 
-    public yaa(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
-        this.a = saveToGallerySettingsActivity;
-    }
-
-    @Override
-    public final boolean I() {
-        return false;
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, View view) {
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (i == saveToGallerySettingsActivity.e) {
-            dba k0 = saveToGallerySettingsActivity.k0();
-            k0.a = !k0.a;
-            saveToGallerySettingsActivity.l0();
-            saveToGallerySettingsActivity.m0();
-        } else if (i == saveToGallerySettingsActivity.f) {
-            dba k02 = saveToGallerySettingsActivity.k0();
-            k02.b = !k02.b;
-            saveToGallerySettingsActivity.l0();
-            saveToGallerySettingsActivity.m0();
-        } else if (((aba) arrayList.get(i)).a == 1) {
-            Bundle bundle = new Bundle();
-            bundle.putBoolean("onlySelect", true);
-            bundle.putBoolean("checkCanWrite", false);
-            int i2 = saveToGallerySettingsActivity.a;
-            if (i2 == 2) {
-                bundle.putInt("dialogsType", 6);
-            } else if (i2 == 4) {
-                bundle.putInt("dialogsType", 5);
-            } else {
-                bundle.putInt("dialogsType", 4);
-            }
-            bundle.putBoolean("allowGlobalSearch", false);
-            zp3 zp3Var = new zp3(bundle);
-            zp3Var.H2 = new yaa(saveToGallerySettingsActivity);
-            saveToGallerySettingsActivity.presentFragment(zp3Var);
-        } else if (((aba) arrayList.get(i)).a == 2) {
-            Bundle bundle2 = new Bundle();
-            bundle2.putLong("dialog_id", ((aba) arrayList.get(i)).c.d);
-            bundle2.putInt("type", saveToGallerySettingsActivity.a);
-            saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle2));
-        } else if (((aba) arrayList.get(i)).a == 4) {
-            df dfVar = dl.L(saveToGallerySettingsActivity.getParentActivity(), qo6.M0(2131747478, null), qo6.M0(2131747479, null), qo6.M0(2131751521, null), new ay9(saveToGallerySettingsActivity, (byte) 16), null).a;
-            dfVar.show();
-            dfVar.i();
+    public yaa(Context context, wie wieVar) {
+        super(context, wieVar);
+        int i;
+        TextPaint textPaint = new TextPaint();
+        this.x = textPaint;
+        this.y = new i7a(this, (byte) 4);
+        textPaint.setTextSize(nm.M(20.0f));
+        this.f.setVisibility(8);
+        this.c.setVisibility(8);
+        ji2 ji2Var = new ji2(21, wieVar, context);
+        this.s = ji2Var;
+        ji2Var.b(aje.v5, aje.d7, aje.w5);
+        ji2Var.setDrawUnchecked(true);
+        ji2Var.setDrawBackgroundAsArc(10);
+        addView(ji2Var);
+        ji2Var.a(false, false);
+        if (ki6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        ji2Var.setLayoutParams(nqh.d(24, 24.0f, i | 16, 13.0f, 0.0f, 14.0f, 0.0f));
     }
 
     @Override
-    public final boolean s(zp3 zp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u3e u3eVar) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("dialog_id", ((zs7) arrayList.get(0)).a);
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        bundle.putInt("type", saveToGallerySettingsActivity.a);
-        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
+    public final int a() {
+        return 22;
+    }
+
+    @Override
+    public final boolean b() {
         return true;
     }
 
     @Override
-    public final boolean u(View view) {
-        return false;
-    }
-
-    @Override
-    public final boolean w(zp3 zp3Var) {
-        return false;
-    }
-
-    @Override
-    public final void g() {
-    }
-
-    @Override
-    public final void j(float f) {
-    }
-
-    @Override
-    public final void q(View view, float f, float f2) {
-    }
-
-    @Override
-    public final boolean mo9d(float f, float f2, int i, View view) {
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (((aba) arrayList.get(i)).a == 2) {
-            cba cbaVar = ((aba) arrayList.get(i)).c;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
-            c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232121, qo6.M0(2131751203, null), false, null);
-            c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232123, qo6.M0(2131751465, null), false, null);
-            int i2 = ord.j7;
-            c2.d(ord.v0(null, i2, false), ord.v0(null, i2, false));
-            o8 N = dl.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
-            c.setOnClickListener(new vf(saveToGallerySettingsActivity, N, i, (byte) 14));
-            c2.setOnClickListener(new l75(saveToGallerySettingsActivity, N, cbaVar, (byte) 19));
-            return true;
+    public final void c(boolean z, boolean z2) {
+        ji2 ji2Var = this.s;
+        if (ji2Var.getVisibility() == 0) {
+            ji2Var.a(z, z2);
         }
-        return false;
+    }
+
+    @Override
+    public final void d() {
+        int i;
+        float f;
+        float f2;
+        int i2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        boolean z = ki6.a0;
+        int i3 = 3;
+        if (z) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int i4 = i | 16;
+        if (z) {
+            f = 20.0f;
+        } else {
+            f = 52.0f;
+        }
+        if (z) {
+            f2 = 52.0f;
+        } else {
+            f2 = 20.0f;
+        }
+        this.d.setLayoutParams(nqh.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        boolean z2 = ki6.a0;
+        if (z2) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i5 = i2 | 16;
+        if (z2) {
+            f3 = 20.0f;
+        } else {
+            f3 = 52.0f;
+        }
+        if (z2) {
+            f4 = 52.0f;
+        } else {
+            f4 = 20.0f;
+        }
+        this.e.setLayoutParams(nqh.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+        boolean z3 = ki6.a0;
+        if (z3) {
+            i3 = 5;
+        }
+        int i6 = i3 | 16;
+        if (z3) {
+            f5 = 15.0f;
+        } else {
+            f5 = 20.0f;
+        }
+        if (z3) {
+            f6 = 20.0f;
+        } else {
+            f6 = 15.0f;
+        }
+        this.f.setLayoutParams(nqh.d(22, 22.0f, i6, f5, 0.0f, f6, 0.0f));
+    }
+
+    public final void f() {
+        t8d t8dVar = this.w;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence p = nz3.p(ki6.E0(t8dVar.iso2), this.x.getFontMetricsInt(), 0, this.y);
+        if (p != null) {
+            spannableStringBuilder.append(p).append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new xaa(16), p.length(), p.length() + 1, 0);
+        } else {
+            spannableStringBuilder.append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new xaa(34), 0, 1, 0);
+        }
+        String i0 = ki6.i0(2131750439, t8dVar.iso2);
+        if (TextUtils.isEmpty(i0)) {
+            i0 = t8dVar.default_name;
+        }
+        spannableStringBuilder.append((CharSequence) i0);
+        this.d.k(spannableStringBuilder);
+    }
+
+    public t8d getCountry() {
+        return this.w;
+    }
+
+    @Override
+    public int getFullHeight() {
+        return 44;
     }
 }

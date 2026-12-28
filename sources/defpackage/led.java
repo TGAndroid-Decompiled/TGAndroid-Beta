@@ -1,43 +1,33 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class led extends TLMethod {
-    public long amount;
-    public int flags;
-    public b4c password;
-    public TLRPC.InputPeer peer;
-    public boolean ton;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (497778871 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (cpc) TLObject.TLdeserialize("payments.starsRevenueWithdrawalUrl", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class led extends TLObject {
+    public ArrayList<tub> chats;
+    public TLRPC.MessageMedia media;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "payments.getStarsRevenueWithdrawalUrl";
+        return "messages.webPagePreview";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(607378578);
-        int flag = TLObject.setFlag(this.flags, 1, this.ton);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt64(this.amount);
-        }
-        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1936029524);
+        this.media.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

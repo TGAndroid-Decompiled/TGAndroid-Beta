@@ -1,120 +1,93 @@
 package defpackage;
+public final class w57 extends cne {
+    public final cne e;
+    public final uu5 f;
+    public final uu5 g;
 
-import java.nio.ByteBuffer;
-import java.util.Date;
-public final class w57 extends g2 {
-    public static final zo4 H;
-    public static final zo4 I;
-    public static final zo4 J;
-    public static final zo4 K;
-    public static final zo4 L;
-    public static final zo4 M;
-    public static final zo4 s;
-    public static final zo4 w;
-    public static final zo4 x;
-    public static final zo4 y;
-    public Date e;
-    public Date f;
-    public long h;
-    public long n;
-    public String r;
-
-    static {
-        cg4 cg4Var = new cg4(w57.class, "MediaHeaderBox.java");
-        s = cg4Var.e(cg4Var.d("getCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
-        w = cg4Var.e(cg4Var.d("getModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
-        M = cg4Var.e(cg4Var.d("toString", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
-        x = cg4Var.e(cg4Var.d("getTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
-        y = cg4Var.e(cg4Var.d("getDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
-        H = cg4Var.e(cg4Var.d("getLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
-        I = cg4Var.e(cg4Var.d("setCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "creationTime", "void"));
-        cg4Var.e(cg4Var.d("setModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "modificationTime", "void"));
-        J = cg4Var.e(cg4Var.d("setTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "timescale", "void"));
-        K = cg4Var.e(cg4Var.d("setDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "duration", "void"));
-        L = cg4Var.e(cg4Var.d("setLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "java.lang.String", "language", "void"));
+    public w57(cne cneVar, uu5 uu5Var, uu5 uu5Var2) {
+        this.e = cneVar;
+        this.f = uu5Var;
+        this.g = uu5Var2;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        if (e() == 1) {
-            this.e = spg.b(ayg.h(byteBuffer));
-            this.f = spg.b(ayg.h(byteBuffer));
-            this.h = ayg.g(byteBuffer);
-            this.n = ayg.h(byteBuffer);
-        } else {
-            this.e = spg.b(ayg.g(byteBuffer));
-            this.f = spg.b(ayg.g(byteBuffer));
-            this.h = ayg.g(byteBuffer);
-            this.n = ayg.g(byteBuffer);
-        }
-        int f = ayg.f(byteBuffer);
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 3; i++) {
-            sb.append((char) (((f >> ((2 - i) * 5)) & 31) + 96));
-        }
-        this.r = sb.toString();
-        ayg.f(byteBuffer);
+    public final int a(boolean z) {
+        return this.e.a(z);
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        int e = e();
-        Date date = this.e;
-        if (e == 1) {
-            byteBuffer.putLong(spg.a(date));
-            byteBuffer.putLong(spg.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putLong(this.n);
-        } else {
-            byteBuffer.putInt((int) spg.a(date));
-            byteBuffer.putInt((int) spg.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt((int) this.n);
+    public final int b(Object obj) {
+        Object obj2;
+        boolean z = obj instanceof String;
+        cne cneVar = this.e;
+        if (z && (obj2 = ((nh9) this.g).n.get(obj)) != null) {
+            return cneVar.b(obj2);
         }
-        String str = this.r;
-        if (str.getBytes().length == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < 3; i2++) {
-                i += (str.getBytes()[i2] - 96) << ((2 - i2) * 5);
+        return cneVar.b(obj);
+    }
+
+    @Override
+    public final int c(boolean z) {
+        return this.e.c(z);
+    }
+
+    @Override
+    public final int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
+    }
+
+    @Override
+    public final zme f(int i, zme zmeVar, boolean z) {
+        String str;
+        String str2;
+        this.e.f(i, zmeVar, z);
+        if (z) {
+            Object obj = zmeVar.a;
+            uu5 uu5Var = this.g;
+            if (obj != null && (str2 = (String) uu5Var.get(obj)) != null) {
+                zmeVar.a = str2;
             }
-            dyg.d(i, byteBuffer);
-            dyg.d(0, byteBuffer);
-            return;
+            Object obj2 = zmeVar.b;
+            if (obj2 != null && (str = (String) uu5Var.get(obj2)) != null) {
+                zmeVar.b = str;
+            }
         }
-        po6.j(qz6.n("\"", str, "\" language string isn't exactly 3 characters long!"));
+        return zmeVar;
     }
 
     @Override
-    public final long getContentSize() {
-        long j;
-        if (e() == 1) {
-            j = 32;
-        } else {
-            j = 20;
-        }
-        return j + 4;
+    public final int h() {
+        return this.e.h();
     }
 
-    public final String toString() {
-        t5f b = cg4.b(M, this, this);
-        lt9.a().getClass();
-        lt9.b(b);
-        StringBuilder sb = new StringBuilder("MediaHeaderBox[creationTime=");
-        xr1.q(cg4.b(s, this, this));
-        sb.append(this.e);
-        sb.append(";modificationTime=");
-        xr1.q(cg4.b(w, this, this));
-        sb.append(this.f);
-        sb.append(";timescale=");
-        xr1.q(cg4.b(x, this, this));
-        sb.append(this.h);
-        sb.append(";duration=");
-        xr1.q(cg4.b(y, this, this));
-        sb.append(this.n);
-        sb.append(";language=");
-        xr1.q(cg4.b(H, this, this));
-        return w50.k(sb, this.r, "]");
+    @Override
+    public final int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override
+    public final Object l(int i) {
+        Object l = this.e.l(i);
+        String str = (String) this.g.get(l);
+        if (str == null) {
+            return l;
+        }
+        return str;
+    }
+
+    @Override
+    public final bne m(int i, bne bneVar, long j) {
+        String str;
+        this.e.m(i, bneVar, j);
+        Object obj = bneVar.a;
+        if (obj != null && (str = (String) this.f.get(obj)) != null) {
+            bneVar.a = str;
+        }
+        return bneVar;
+    }
+
+    @Override
+    public final int o() {
+        return this.e.o();
     }
 }

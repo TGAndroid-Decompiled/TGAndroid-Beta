@@ -1,70 +1,42 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class br1 implements View.OnClickListener {
-    public final byte a;
-    public final rx1 b;
-    public final int c;
-    public final ArrayList d;
-    public final String e;
-    public final String f;
-    public final Serializable h;
-    public final TLRPC.InputPeer n;
-    public final int[] r;
-    public final boolean s;
-    public final ar1 w;
-    public final Object x;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class br1 extends p97 {
+    public final yv1 f;
 
-    public br1(rx1 rx1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, TLRPC.InputPeer inputPeer, int[] iArr, CharSequence charSequence, boolean z, ar1 ar1Var) {
-        this.a = (byte) 2;
-        this.b = rx1Var;
-        this.c = i;
-        this.d = arrayList;
-        this.h = strArr;
-        this.e = str;
-        this.f = str2;
-        this.n = inputPeer;
-        this.r = iArr;
-        this.x = charSequence;
-        this.s = z;
-        this.w = ar1Var;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.x;
-        Serializable serializable = this.h;
-        switch (b) {
-            case 0:
-                this.b.F8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (r7c) obj, this.s, this.w);
-                return;
-            case 1:
-                this.b.G8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (CharSequence) obj, this.s, this.w);
-                return;
-            default:
-                boolean z = this.s;
-                ar1 ar1Var = this.w;
-                this.b.H8(this.c, this.d, (String[]) serializable, this.e, this.f, this.n, this.r, (CharSequence) obj, z, ar1Var);
-                return;
+    public br1(yv1 yv1Var, Context context, int i, xa7 xa7Var) {
+        super(context);
+        this.f = yv1Var;
+        this.a = null;
+        if (!xa7Var.t4()) {
+            xa7Var.c5();
         }
-    }
-
-    public br1(rx1 rx1Var, int i, ArrayList arrayList, String str, String str2, String str3, TLRPC.InputPeer inputPeer, int[] iArr, Object obj, boolean z, ar1 ar1Var, byte b) {
-        this.a = b;
-        this.b = rx1Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = str;
-        this.f = str2;
-        this.h = str3;
-        this.n = inputPeer;
-        this.r = iArr;
-        this.x = obj;
-        this.s = z;
-        this.w = ar1Var;
+        kp4 kp4Var = new kp4(context, null);
+        this.c = kp4Var;
+        kp4Var.e(aje.A8, aje.c6, -1);
+        kp4Var.setViewType(13);
+        kp4Var.setIsSingleCell(false);
+        addView(kp4Var, nqh.c(-1.0f, -2));
+        kd6 kd6Var = new kd6(context, null);
+        this.b = kd6Var;
+        kd6Var.setTextSize(1, 14.0f);
+        kd6Var.setGravity(19);
+        cke.X(kd6Var, aje.y8, null);
+        cke.G(kd6Var, aje.Rc, null);
+        kd6Var.setEllipsize(TextUtils.TruncateAt.END);
+        kd6Var.setSingleLine();
+        kd6Var.setLines(1);
+        kd6Var.setMaxLines(1);
+        addView(kd6Var, nqh.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
+        ?? tLMethod = new TLMethod();
+        tLMethod.channel = gj7.w1(i).j1(-xa7.E0(xa7Var.k));
+        tLMethod.id = xa7Var.j1();
+        kd6Var.setAlpha(0.0f);
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod, new i32(this, i, (byte) 3));
+        setBackground(aje.W(aje.v0(null, aje.C5, false), 6, 0));
+        setEnabled(false);
     }
 }

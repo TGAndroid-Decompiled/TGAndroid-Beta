@@ -1,39 +1,29 @@
 package defpackage;
-public enum czd extends u0e {
-    public czd() {
-        super("ScriptDataDoubleEscapedDashDash", 30);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class czd extends TLMethod {
+    public ArrayList<Integer> id;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char d = in1Var.d();
-        zyd zydVar = u0e.V;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != '>') {
-                        if (d != 65535) {
-                            eydVar.f(d);
-                            eydVar.c = zydVar;
-                            return;
-                        }
-                        eydVar.l(this);
-                        eydVar.c = u0e.a;
-                        return;
-                    }
-                    eydVar.f(d);
-                    eydVar.c = u0e.f;
-                    return;
-                }
-                eydVar.f(d);
-                eydVar.c = u0e.Y;
-                return;
-            }
-            eydVar.f(d);
-            return;
-        }
-        eydVar.m(this);
-        eydVar.f((char) 65533);
-        eydVar.c = zydVar;
+    public final String getName() {
+        return "messages.getMessagesReactions";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1950707482);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

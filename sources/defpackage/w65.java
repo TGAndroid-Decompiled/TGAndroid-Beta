@@ -1,198 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.HashMap;
-import java.util.WeakHashMap;
-public final class w65 extends ViewGroup {
-    public final byte a;
-    public boolean b;
-    public final Object c;
-    public Object d;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+public final class w65 {
+    public x65 b;
+    public long c;
+    public final Matrix a = new Matrix();
+    public int d = -1;
+    public int e = -1;
+    public float f = -1.0f;
+    public float g = -1.0f;
 
-    public w65(Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                super(context);
-                this.c = new Paint(1);
-                setClipToPadding(false);
-                return;
-            default:
-                this.c = new HashMap();
-                this.d = d93.h;
-                return;
+    public final Matrix a(x65 x65Var, Bitmap bitmap, float f, float f2) {
+        long B = x65Var.B();
+        x65 x65Var2 = this.b;
+        Matrix matrix = this.a;
+        if (x65Var2 == x65Var && this.c == B && this.d == bitmap.getWidth() && this.e == bitmap.getHeight() && this.f == f && this.g == f2) {
+            return matrix;
         }
-    }
-
-    public final boolean a() {
-        View view = (View) this.d;
-        if (view != null && view.getVisibility() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                int paddingBottom = getPaddingBottom();
-                float V1 = an.V1(0.1f, 0.75f, an.T0(paddingBottom));
-                int v0 = ord.v0(null, ord.xi, false);
-                int l = gr2.l(ord.q1(V1, ord.v0(null, ord.X5, false)), v0);
-                Paint paint = (Paint) this.c;
-                paint.setColor(v0);
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - paddingBottom, paint);
-                paint.setColor(l);
-                canvas.drawRect(0.0f, getMeasuredHeight() - paddingBottom, getMeasuredWidth(), getMeasuredHeight(), paint);
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        switch (this.a) {
-            case 0:
-                HashMap hashMap = (HashMap) this.c;
-                int i6 = i3 - i;
-                int M = an.M(6.0f);
-                int M2 = an.M(28.0f);
-                boolean z2 = this.b;
-                this.b = false;
-                int i7 = 0;
-                int i8 = 0;
-                for (int i9 = 0; i9 < getChildCount(); i9++) {
-                    View childAt = getChildAt(i9);
-                    int measuredWidth = childAt.getMeasuredWidth();
-                    if (i7 > 0 && i7 + measuredWidth > i6) {
-                        i8 += M2 + M;
-                        i7 = 0;
-                    }
-                    if (childAt.getVisibility() != 8) {
-                        int[] iArr = (int[]) hashMap.get(childAt);
-                        childAt.layout(i7, i8, i7 + measuredWidth, i8 + M2);
-                        if (z2 && iArr != null && ((i5 = iArr[0]) != i7 || iArr[1] != i8)) {
-                            childAt.setTranslationX(childAt.getTranslationX() + (i5 - i7));
-                            childAt.setTranslationY(childAt.getTranslationY() + (iArr[1] - i8));
-                            childAt.animate().translationX(0.0f).translationY(0.0f).setStartDelay(0L).setDuration(240L).setInterpolator((d93) this.d).start();
-                        }
-                        hashMap.put(childAt, new int[]{i7, i8});
-                    }
-                    i7 += measuredWidth + M;
-                }
-                return;
-            default:
-                int childCount = getChildCount();
-                for (int i10 = 0; i10 < childCount; i10++) {
-                    View childAt2 = getChildAt(i10);
-                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        int i6 = 0;
-        switch (this.a) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int M = an.M(6.0f);
-                int M2 = an.M(28.0f);
-                int i7 = 0;
-                int i8 = 0;
-                for (int i9 = 0; i9 < getChildCount(); i9++) {
-                    View childAt = getChildAt(i9);
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M2, 1073741824));
-                    int measuredWidth = childAt.getMeasuredWidth();
-                    if (i7 > 0 && i7 + measuredWidth > size) {
-                        i8++;
-                        i7 = 0;
-                    }
-                    if (i8 < 3) {
-                        i4 = 0;
-                    } else {
-                        i4 = 8;
-                    }
-                    childAt.setVisibility(i4);
-                    i7 += measuredWidth + M;
-                }
-                if (getChildCount() == 0) {
-                    i3 = 0;
-                } else {
-                    i3 = i8 + 1;
-                }
-                int min = Math.min(3, i3);
-                if (min != 0) {
-                    i6 = xr1.i(min, 1, M, M2 * min);
-                }
-                setMeasuredDimension(size, i6);
-                return;
-            default:
-                boolean a = a();
-                int size2 = View.MeasureSpec.getSize(i);
-                if (a) {
-                    i5 = getPaddingBottom() + an.M(44.0f);
-                } else {
-                    i5 = 0;
-                }
-                setMeasuredDimension(size2, i5);
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
-                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(i5, 1073741824);
-                int childCount = getChildCount();
-                while (i6 < childCount) {
-                    getChildAt(i6).measure(makeMeasureSpec, makeMeasureSpec2);
-                    i6++;
-                }
-                if (this.b != a) {
-                    this.b = a;
-                    WeakHashMap weakHashMap = sne.a;
-                    ine.c(this);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onViewAdded(View view) {
-        switch (this.a) {
-            case 1:
-                super.onViewAdded(view);
-                this.d = view;
-                return;
-            default:
-                super.onViewAdded(view);
-                return;
-        }
-    }
-
-    @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.setPadding(i, i2, i3, i4);
-                int childCount = getChildCount();
-                for (int i5 = 0; i5 < childCount; i5++) {
-                    getChildAt(i5).setPadding(i, i2, i3, i4);
-                }
-                return;
-            default:
-                super.setPadding(i, i2, i3, i4);
-                return;
-        }
+        this.b = x65Var;
+        this.c = B;
+        this.d = bitmap.getWidth();
+        int height = bitmap.getHeight();
+        this.e = height;
+        this.f = f;
+        this.g = f2;
+        x65Var.W(this.d, height, f, f2, matrix);
+        return matrix;
     }
 }

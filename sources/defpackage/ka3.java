@@ -1,128 +1,55 @@
 package defpackage;
-public final class ka3 extends ma3 {
-    public static final ka3 c = new ka3("", (byte) 0);
-    public static final ka3 d = new ka3("", (byte) 1);
-    public final byte b;
+public final class ka3 extends dob implements ww4 {
+    public final byte a = 1;
+    public byte b;
+    public final oa3 c;
+    public Object d;
+    public final Object e;
+    public final Object f;
 
-    public ka3(Comparable comparable, byte b) {
-        super(comparable);
-        this.b = b;
+    public ka3(ug9 ug9Var, oa3 oa3Var, sg9 sg9Var, uy2 uy2Var) {
+        super(1, uy2Var);
+        this.e = ug9Var;
+        this.c = oa3Var;
+        this.f = sg9Var;
     }
 
     @Override
-    public final int a(ma3 ma3Var) {
-        switch (this.b) {
+    public final uy2 create(uy2 uy2Var) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        oa3 oa3Var = this.c;
+        switch (b) {
             case 0:
-                if (ma3Var == this) {
-                    return 0;
-                }
-                return 1;
-            case 1:
-                if (ma3Var == this) {
-                    return 0;
-                }
-                return -1;
+                return new ka3((ug9) obj2, oa3Var, (sg9) obj, uy2Var);
             default:
-                return super.compareTo(ma3Var);
-        }
-    }
-
-    @Override
-    public final void b(StringBuilder sb) {
-        switch (this.b) {
-            case 0:
-                throw new AssertionError();
-            case 1:
-                sb.append("(-∞");
-                return;
-            default:
-                sb.append('[');
-                sb.append(this.a);
-                return;
+                return new ka3(oa3Var, (hz2) obj2, (kx4) obj, uy2Var);
         }
     }
 
     @Override
-    public final void c(StringBuilder sb) {
-        switch (this.b) {
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        j4f j4fVar = j4f.a;
+        uy2 uy2Var = (uy2) obj;
+        switch (b) {
             case 0:
-                sb.append("+∞)");
-                return;
-            case 1:
-                throw new AssertionError();
+                return ((ka3) create(uy2Var)).invokeSuspend(j4fVar);
             default:
-                sb.append(this.a);
-                sb.append(')');
-                return;
+                return ((ka3) create(uy2Var)).invokeSuspend(j4fVar);
         }
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        switch (this.b) {
-            case 0:
-                if (((ma3) obj) == this) {
-                    return 0;
-                }
-                return 1;
-            case 1:
-                if (((ma3) obj) == this) {
-                    return 0;
-                }
-                return -1;
-            default:
-                return super.compareTo(obj);
-        }
+    public final java.lang.Object invokeSuspend(java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    @Override
-    public final Comparable d() {
-        switch (this.b) {
-            case 0:
-                throw new IllegalStateException("range unbounded on this side");
-            case 1:
-                throw new IllegalStateException("range unbounded on this side");
-            default:
-                return super.d();
-        }
-    }
-
-    @Override
-    public final boolean e(Comparable comparable) {
-        switch (this.b) {
-            case 0:
-                return false;
-            case 1:
-                return true;
-            default:
-                int i = bk9.c;
-                if (this.a.compareTo(comparable) > 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final int hashCode() {
-        switch (this.b) {
-            case 0:
-                return System.identityHashCode(this);
-            case 1:
-                return System.identityHashCode(this);
-            default:
-                return this.a.hashCode();
-        }
-    }
-
-    public final String toString() {
-        switch (this.b) {
-            case 0:
-                return "+∞";
-            case 1:
-                return "-∞";
-            default:
-                return "\\" + this.a + "/";
-        }
+    public ka3(oa3 oa3Var, hz2 hz2Var, kx4 kx4Var, uy2 uy2Var) {
+        super(1, uy2Var);
+        this.c = oa3Var;
+        this.e = hz2Var;
+        this.f = kx4Var;
     }
 }

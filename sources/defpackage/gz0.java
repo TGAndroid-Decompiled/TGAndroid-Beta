@@ -1,46 +1,54 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class gz0 implements Runnable {
-    public final byte a;
-    public final iz0 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
+public final class gz0 extends View implements tie {
+    public final iz0 a;
 
-    public gz0(iz0 iz0Var, byte b) {
-        this.a = b;
-        this.b = iz0Var;
+    public gz0(iz0 iz0Var, Context context) {
+        super(context);
+        this.a = iz0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        iz0 iz0Var = this.b;
-        switch (b) {
-            case 0:
-                ?? tLMethod = new TLMethod();
-                nz0 nz0Var = iz0Var.d;
-                tLMethod.bot = kq7.w1(nz0Var.L).s1(nz0Var.M);
-                tLMethod.enabled = false;
-                ConnectionsManager.getInstance(nz0Var.L).sendRequest(tLMethod, new hz0(iz0Var, (byte) 1));
-                return;
-            case 1:
-                nz0 nz0Var2 = iz0Var.d;
-                nt0.d(nz0Var2.getContext(), nz0Var2.L, nz0Var2.M).k(false, null);
-                return;
-            default:
-                nz0 nz0Var3 = iz0Var.d;
-                e T = LaunchActivity.T();
-                if (T != null && T.getParentLayout() != null) {
-                    yw5 parentLayout = T.getParentLayout();
-                    T.presentFragment(ProfileActivity.m3(nz0Var3.M));
-                    an.k3(parentLayout, "botPermissionLocation");
-                    nz0Var3.m(true);
-                    return;
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.n);
+        setTranslationY(nm.n);
+    }
+
+    @Override
+    public final void updateColors() {
+        iz0 iz0Var = this.a;
+        Paint paint = iz0Var.d;
+        try {
+            uz0 uz0Var = iz0Var.a;
+            if (uz0Var != null) {
+                boolean z = false;
+                int e = uz0Var.e(aje.v0(null, aje.U6, false));
+                if (paint.getColor() != e) {
+                    paint.setColor(e);
+                    invalidate();
+                    nm.t3(iz0Var, e, true, null);
+                    if (nm.B(e) >= 0.721f) {
+                        z = true;
+                    }
+                    nm.n3(iz0Var, z);
                 }
-                return;
+            }
+        } catch (Exception e2) {
+            tg4.g(e2, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,24 +1,29 @@
 package defpackage;
-public enum myd extends u0e {
-    public myd() {
-        super("ScriptDataLessthanSign", 16);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class myd extends TLMethod {
+    public ArrayList<Integer> id = new ArrayList<>();
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char d = in1Var.d();
-        if (d != '!') {
-            if (d != '/') {
-                eydVar.h("<");
-                in1Var.q();
-                eydVar.c = u0e.f;
-                return;
-            }
-            eydVar.e();
-            eydVar.c = u0e.K;
-            return;
-        }
-        eydVar.h("<!");
-        eydVar.c = u0e.M;
+    public final String getName() {
+        return "messages.getExtendedMedia";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2064119788);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

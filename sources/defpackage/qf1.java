@@ -1,17 +1,26 @@
 package defpackage;
+public final class qf1 extends tmb implements Comparable {
+    public long s;
 
-import java.util.HashSet;
-public final class qf1 {
-    public static final qf1 b = new qf1(new int[]{0, 1, 2, 3, 4, 5, 6, 7});
-    public final HashSet a = new HashSet();
-
-    static {
-        new qf1(new int[]{1, 2, 3, 4, 5, 6, 7});
-    }
-
-    public qf1(int[] iArr) {
-        for (int i : iArr) {
-            this.a.add(Integer.valueOf(i));
+    @Override
+    public final int compareTo(Object obj) {
+        qf1 qf1Var = (qf1) obj;
+        if (isEndOfStream() != qf1Var.isEndOfStream()) {
+            if (isEndOfStream()) {
+                return 1;
+            }
+            return -1;
         }
+        long j = this.e - qf1Var.e;
+        if (j == 0) {
+            j = this.s - qf1Var.s;
+            if (j == 0) {
+                return 0;
+            }
+        }
+        if (j > 0) {
+            return 1;
+        }
+        return -1;
     }
 }

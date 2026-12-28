@@ -1,16 +1,26 @@
 package defpackage;
+public interface x50 {
+    void C0(long j, int i, long j2);
 
-import android.content.Context;
-public final class x50 implements jz3 {
-    public int a;
+    void M(g8h g8hVar);
 
-    @Override
-    public final int a(Context context, String str, boolean z) {
-        return 0;
-    }
+    void R();
 
-    @Override
-    public final int b(Context context, String str) {
-        return this.a;
-    }
+    void V(Exception exc);
+
+    void c(int i);
+
+    void c0();
+
+    void e0(g8h g8hVar);
+
+    void h(boolean z);
+
+    void n(long j);
+
+    void o0();
+
+    void t();
+
+    void w();
 }

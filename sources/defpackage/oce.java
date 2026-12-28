@@ -1,56 +1,45 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class oce extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final gqd e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class oce extends TLMethod {
+    public byte[] body;
+    public byte[] challenge_answer;
+    public boolean error;
+    private int flags;
+    public long session_id;
+    public String trace_id;
 
-    public oce(CharSequence charSequence, int i, int i2, byte b, gqd gqdVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = gqdVar;
-    }
-
-    public final void a() {
-        an.g(this.a.subSequence(this.b, this.c).toString());
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(an.M(pxa.S0 - 1));
-        byte b = this.d;
-        if (b == 2) {
-            textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(ord.v0(null, ord.Qc, false));
-        } else {
-            textPaint.setColor(ord.v0(null, ord.Pc, false));
-        }
-        gqd gqdVar = this.e;
-        if (gqdVar != null) {
-            gqdVar.a(textPaint);
-            return;
-        }
-        textPaint.setTypeface(Typeface.MONOSPACE);
-        textPaint.setUnderlineText(false);
+    public final String getName() {
+        return "wallet.tonConnectSubmitConnectResult";
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(an.M(pxa.S0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        gqd gqdVar = this.e;
-        if (gqdVar != null) {
-            gqdVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1027602567);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.error);
+        this.flags = flag;
+        if (this.trace_id == null) {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeByteArray(this.challenge_answer);
+        outputSerializedData.writeByteArray(this.body);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.trace_id);
         }
     }
 }

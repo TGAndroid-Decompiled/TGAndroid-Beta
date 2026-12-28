@@ -1,7 +1,6 @@
 package org.telegram.tgnet.tl;
 
 import android.graphics.Bitmap;
-import java.io.File;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
@@ -11,50 +10,11 @@ import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_keyboard;
 public class TL_iv {
 
-    public static abstract class Page extends TLObject {
-        public int flags;
-        public File local;
-        public boolean part;
-        public boolean rtl;
-        public String url;
-        public boolean v2;
-        public int views;
-        public boolean web;
-        public ArrayList<PageBlock> blocks = new ArrayList<>();
-        public ArrayList<TLRPC.Photo> photos = new ArrayList<>();
-        public ArrayList<TLRPC.Document> documents = new ArrayList<>();
-
-        public static Page TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return (Page) TLObject.TLdeserialize(Page.class, fromConstructor(i), inputSerializedData, i, z);
-        }
-
-        private static Page fromConstructor(int i) {
-            switch (i) {
-                case -1913754556:
-                    return new TL_pagePart_layer67();
-                case -1908433218:
-                    return new TL_pagePart_layer82();
-                case -1738178803:
-                    return new TL_page();
-                case -1366746132:
-                    return new TL_page_layer110();
-                case -677274263:
-                    return new TL_pageFull_layer67();
-                case -241590104:
-                    return new TL_page_layer88();
-                case 1433323434:
-                    return new TL_pageFull_layer82();
-                default:
-                    return null;
-            }
-        }
-    }
-
     public static abstract class PageBlock extends TLObject {
         public boolean bottom;
         public int cachedHeight;
         public int cachedWidth;
-        public k6c caption;
+        public ghc caption;
         public boolean first;
         public int groupId;
         public int level;
@@ -186,65 +146,6 @@ public class TL_iv {
         }
     }
 
-    public static abstract class PageListItem extends TLObject {
-        public boolean checkbox;
-        public boolean checked;
-        public int flags;
-
-        public static PageListItem TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TLObject tL_pageListItemText_layer226;
-            switch (i) {
-                case -1188055347:
-                    tL_pageListItemText_layer226 = new TL_pageListItemText_layer226();
-                    break;
-                case 635466748:
-                    tL_pageListItemText_layer226 = new TL_pageListItemBlocks_226();
-                    break;
-                case 794323004:
-                    tL_pageListItemText_layer226 = new TL_pageListItemText();
-                    break;
-                case 1674209194:
-                    tL_pageListItemText_layer226 = new TL_pageListItemBlocks();
-                    break;
-                default:
-                    tL_pageListItemText_layer226 = null;
-                    break;
-            }
-            return (PageListItem) TLObject.TLdeserialize(PageListItem.class, tL_pageListItemText_layer226, inputSerializedData, i, z);
-        }
-    }
-
-    public static abstract class PageListOrderedItem extends TLObject {
-        public boolean checkbox;
-        public boolean checked;
-        public int flags;
-        public String num;
-        public String type;
-        public int value;
-
-        public static PageListOrderedItem TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TLObject tL_pageListOrderedItemBlocks;
-            switch (i) {
-                case -1879910928:
-                    tL_pageListOrderedItemBlocks = new TL_pageListOrderedItemBlocks();
-                    break;
-                case -1730311882:
-                    tL_pageListOrderedItemBlocks = new TL_pageListOrderedItemBlocks_layer226();
-                    break;
-                case 352522633:
-                    tL_pageListOrderedItemBlocks = new TL_pageListOrderedItemText();
-                    break;
-                case 1577484359:
-                    tL_pageListOrderedItemBlocks = new TL_pageListOrderedItemText_layer226();
-                    break;
-                default:
-                    tL_pageListOrderedItemBlocks = null;
-                    break;
-            }
-            return (PageListOrderedItem) TLObject.TLdeserialize(PageListOrderedItem.class, tL_pageListOrderedItemBlocks, inputSerializedData, i, z);
-        }
-    }
-
     public static abstract class RichText extends TLObject {
         public String email;
         public RichText parentRichText;
@@ -329,112 +230,14 @@ public class TL_iv {
         }
     }
 
-    public static class TL_inputRichMessage extends TLObject {
-        public static final int constructor = -456898052;
-        public int flags;
-        public boolean noautolink;
-        public boolean rtl;
-        public ArrayList<PageBlock> blocks = new ArrayList<>();
-        public ArrayList<TLRPC.InputPhoto> photos = new ArrayList<>();
-        public ArrayList<TLRPC.InputDocument> documents = new ArrayList<>();
-        public ArrayList<TLRPC.InputUser> users = new ArrayList<>();
-
-        public static TL_inputRichMessage TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TL_inputRichMessage tL_inputRichMessage;
-            if (i != -456898052) {
-                tL_inputRichMessage = null;
-            } else {
-                tL_inputRichMessage = new TL_inputRichMessage();
-            }
-            return (TL_inputRichMessage) TLObject.TLdeserialize(TL_inputRichMessage.class, tL_inputRichMessage, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.rtl = TLObject.hasFlag(readInt32, 1);
-            this.noautolink = TLObject.hasFlag(this.flags, 2);
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.photos = Vector.deserialize(inputSerializedData, new cld((byte) 25), z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.documents = Vector.deserialize(inputSerializedData, new akd((byte) 28), z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.users = Vector.deserialize(inputSerializedData, new akd((byte) 29), z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-456898052);
-            int flag = TLObject.setFlag(this.flags, 1, this.rtl);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.noautolink);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            Vector.serialize(outputSerializedData, this.blocks);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.photos);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                Vector.serialize(outputSerializedData, this.documents);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                Vector.serialize(outputSerializedData, this.users);
-            }
-        }
-    }
-
-    public static class TL_page extends Page {
-        public static final int constructor = -1738178803;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.part = TLObject.hasFlag(readInt32, 1);
-            this.rtl = TLObject.hasFlag(this.flags, 2);
-            this.v2 = TLObject.hasFlag(this.flags, 4);
-            this.url = inputSerializedData.readString(z);
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            this.photos = Vector.deserialize(inputSerializedData, new ald((byte) 28), z);
-            this.documents = Vector.deserialize(inputSerializedData, new akd((byte) 24), z);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.views = inputSerializedData.readInt32(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1738178803);
-            int flag = TLObject.setFlag(this.flags, 1, this.part);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.rtl);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 4, this.v2);
-            this.flags = flag3;
-            outputSerializedData.writeInt32(flag3);
-            outputSerializedData.writeString(this.url);
-            Vector.serialize(outputSerializedData, this.blocks);
-            Vector.serialize(outputSerializedData, this.photos);
-            Vector.serialize(outputSerializedData, this.documents);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeInt32(this.views);
-            }
-        }
-    }
-
-    public static class TL_pageFull_layer67 extends TL_page {
+    public static class TL_pageFull_layer67 extends shc {
         public static final int constructor = -677274263;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            this.photos = Vector.deserialize(inputSerializedData, new ald((byte) 28), z);
-            this.documents = Vector.deserialize(inputSerializedData, new akd((byte) 24), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
+            this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
         }
 
         @Override
@@ -446,14 +249,14 @@ public class TL_iv {
         }
     }
 
-    public static class TL_pageFull_layer82 extends TL_page {
+    public static class TL_pageFull_layer82 extends shc {
         public static final int constructor = 1433323434;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            this.photos = Vector.deserialize(inputSerializedData, new ald((byte) 28), z);
-            this.documents = Vector.deserialize(inputSerializedData, new akd((byte) 24), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
+            this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
         }
 
         @Override
@@ -465,150 +268,13 @@ public class TL_iv {
         }
     }
 
-    public static class TL_pageListItemBlocks extends PageListItem {
-        public static final int constructor = 1674209194;
-        public ArrayList<PageBlock> blocks = new ArrayList<>();
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.checkbox = TLObject.hasFlag(readInt32, 1);
-            this.checked = TLObject.hasFlag(this.flags, 2);
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1674209194);
-            int flag = TLObject.setFlag(this.flags, 1, this.checkbox);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.checked);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            Vector.serialize(outputSerializedData, this.blocks);
-        }
-    }
-
-    public static class TL_pageListItemBlocks_226 extends TL_pageListItemBlocks {
-        public static final int constructor = 635466748;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(635466748);
-            Vector.serialize(outputSerializedData, this.blocks);
-        }
-    }
-
-    public static class TL_pageListItemText extends PageListItem {
-        public static final int constructor = 794323004;
-        public RichText text;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.checkbox = TLObject.hasFlag(readInt32, 1);
-            this.checked = TLObject.hasFlag(this.flags, 2);
-            this.text = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(794323004);
-            int flag = TLObject.setFlag(this.flags, 1, this.checkbox);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.checked);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.text.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_pageListItemText_layer226 extends TL_pageListItemText {
-        public static final int constructor = -1188055347;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.text = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1188055347);
-            this.text.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_pageListOrderedItemBlocks extends PageListOrderedItem {
-        public static final int constructor = -1879910928;
-        public ArrayList<PageBlock> blocks = new ArrayList<>();
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.checkbox = TLObject.hasFlag(readInt32, 1);
-            this.checked = TLObject.hasFlag(this.flags, 2);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.num = inputSerializedData.readString(z);
-            }
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.value = inputSerializedData.readInt32(z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.type = inputSerializedData.readString(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-1879910928);
-            boolean z2 = true;
-            int flag = TLObject.setFlag(this.flags, 1, this.checkbox);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.checked);
-            this.flags = flag2;
-            if (this.num != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag3 = TLObject.setFlag(flag2, 4, z);
-            this.flags = flag3;
-            if (this.type == null) {
-                z2 = false;
-            }
-            int flag4 = TLObject.setFlag(flag3, 16, z2);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.num);
-            }
-            Vector.serialize(outputSerializedData, this.blocks);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeInt32(this.value);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                outputSerializedData.writeString(this.type);
-            }
-        }
-    }
-
-    public static class TL_pageListOrderedItemBlocks_layer226 extends TL_pageListOrderedItemBlocks {
+    public static class TL_pageListOrderedItemBlocks_layer226 extends nhc {
         public static final int constructor = -1730311882;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.num = inputSerializedData.readString(z);
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
         }
 
         @Override
@@ -619,64 +285,7 @@ public class TL_iv {
         }
     }
 
-    public static class TL_pageListOrderedItemText extends PageListOrderedItem {
-        public static final int constructor = 352522633;
-        public RichText text;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.checkbox = TLObject.hasFlag(readInt32, 1);
-            this.checked = TLObject.hasFlag(this.flags, 2);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.num = inputSerializedData.readString(z);
-            }
-            this.text = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.value = inputSerializedData.readInt32(z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.type = inputSerializedData.readString(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(352522633);
-            boolean z2 = true;
-            int flag = TLObject.setFlag(this.flags, 1, this.checkbox);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.checked);
-            this.flags = flag2;
-            if (this.num != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag3 = TLObject.setFlag(flag2, 4, z);
-            this.flags = flag3;
-            if (this.type == null) {
-                z2 = false;
-            }
-            int flag4 = TLObject.setFlag(flag3, 16, z2);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.num);
-            }
-            this.text.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeInt32(this.value);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                outputSerializedData.writeString(this.type);
-            }
-        }
-    }
-
-    public static class TL_pageListOrderedItemText_layer226 extends TL_pageListOrderedItemText {
+    public static class TL_pageListOrderedItemText_layer226 extends ohc {
         public static final int constructor = 1577484359;
 
         @Override
@@ -699,9 +308,9 @@ public class TL_iv {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.part = true;
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            this.photos = Vector.deserialize(inputSerializedData, new ald((byte) 28), z);
-            this.documents = Vector.deserialize(inputSerializedData, new akd((byte) 24), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
+            this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
         }
 
         @Override
@@ -713,15 +322,15 @@ public class TL_iv {
         }
     }
 
-    public static class TL_pagePart_layer82 extends TL_page {
+    public static class TL_pagePart_layer82 extends shc {
         public static final int constructor = -1908433218;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.part = true;
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            this.photos = Vector.deserialize(inputSerializedData, new ald((byte) 28), z);
-            this.documents = Vector.deserialize(inputSerializedData, new akd((byte) 24), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
+            this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
         }
 
         @Override
@@ -733,37 +342,7 @@ public class TL_iv {
         }
     }
 
-    public static class TL_page_layer110 extends TL_page {
-        public static final int constructor = -1366746132;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.part = TLObject.hasFlag(readInt32, 1);
-            this.rtl = TLObject.hasFlag(this.flags, 2);
-            this.url = inputSerializedData.readString(z);
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            this.photos = Vector.deserialize(inputSerializedData, new ald((byte) 28), z);
-            this.documents = Vector.deserialize(inputSerializedData, new akd((byte) 24), z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1366746132);
-            int flag = TLObject.setFlag(this.flags, 1, this.part);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.rtl);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            outputSerializedData.writeString(this.url);
-            Vector.serialize(outputSerializedData, this.blocks);
-            Vector.serialize(outputSerializedData, this.photos);
-            Vector.serialize(outputSerializedData, this.documents);
-        }
-    }
-
-    public static class TL_page_layer88 extends TL_page {
+    public static class TL_page_layer88 extends shc {
         public static final int constructor = -241590104;
 
         @Override
@@ -773,9 +352,9 @@ public class TL_iv {
             this.part = TLObject.hasFlag(readInt32, 1);
             this.rtl = TLObject.hasFlag(this.flags, 2);
             this.v2 = TLObject.hasFlag(this.flags, 4);
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            this.photos = Vector.deserialize(inputSerializedData, new ald((byte) 28), z);
-            this.documents = Vector.deserialize(inputSerializedData, new akd((byte) 24), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.photos = Vector.deserialize(inputSerializedData, new vce((byte) 3), z);
+            this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
         }
 
         @Override
@@ -796,18 +375,18 @@ public class TL_iv {
 
     public static class inputPageBlockMap extends PageBlock {
         public static final int constructor = 1464557951;
-        public TLRPC.InputGeoPoint geo;
+        public f4c geo;
         public int h;
         public int w;
         public int zoom;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.geo = TLRPC.InputGeoPoint.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.geo = f4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.zoom = inputSerializedData.readInt32(z);
             this.w = inputSerializedData.readInt32(z);
             this.h = inputSerializedData.readInt32(z);
-            this.caption = k6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -844,7 +423,7 @@ public class TL_iv {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.audio_id = inputSerializedData.readInt64(z);
-            this.caption = k6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -952,7 +531,7 @@ public class TL_iv {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.collapsed = TLObject.hasFlag(readInt32, 1);
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
             this.caption = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
@@ -972,7 +551,7 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
             ((pageBlockBlockquoteBlocks) this).caption = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
@@ -1016,7 +595,7 @@ public class TL_iv {
             this.align_left = TLObject.hasFlag(readInt32, 1);
             this.align_center = TLObject.hasFlag(this.flags, 2);
             this.align_right = TLObject.hasFlag(this.flags, 4);
-            this.buttons = Vector.deserialize(inputSerializedData, new cld((byte) 26), z);
+            this.buttons = Vector.deserialize(inputSerializedData, new vce((byte) 4), z);
         }
 
         @Override
@@ -1035,11 +614,11 @@ public class TL_iv {
 
     public static class pageBlockChannel extends PageBlock {
         public static final int constructor = -283684427;
-        public TLRPC.Chat channel;
+        public tub channel;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.channel = TLRPC.Chat.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.channel = tub.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1055,8 +634,8 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            this.caption = k6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1072,7 +651,7 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
+            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
             ?? tLObject = new TLObject();
             this.caption = tLObject;
             tLObject.text = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -1115,7 +694,7 @@ public class TL_iv {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.open = TLObject.hasFlag(readInt32, 1);
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
             this.title = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
@@ -1146,7 +725,7 @@ public class TL_iv {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.document_id = inputSerializedData.readInt64(z);
-            this.caption = k6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1189,7 +768,7 @@ public class TL_iv {
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.h = inputSerializedData.readInt32(z);
             }
-            this.caption = k6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1235,8 +814,8 @@ public class TL_iv {
             this.author_photo_id = inputSerializedData.readInt64(z);
             this.author = inputSerializedData.readString(z);
             this.date = inputSerializedData.readInt32(z);
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            this.caption = k6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1262,7 +841,7 @@ public class TL_iv {
             this.author_photo_id = inputSerializedData.readInt64(z);
             this.author = inputSerializedData.readString(z);
             this.date = inputSerializedData.readInt32(z);
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
             ?? tLObject = new TLObject();
             this.caption = tLObject;
             tLObject.text = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -1511,12 +1090,12 @@ public class TL_iv {
 
     public static class pageBlockList extends PageBlock {
         public static final int constructor = -454524911;
-        public ArrayList<PageListItem> items = new ArrayList<>();
+        public ArrayList<hhc> items = new ArrayList<>();
         public boolean ordered;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new cld((byte) 27), z);
+            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 5), z);
         }
 
         @Override
@@ -1532,15 +1111,15 @@ public class TL_iv {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.ordered = inputSerializedData.readBool(z);
-            ArrayList deserialize = Vector.deserialize(inputSerializedData, new jv9((byte) 1), z);
+            ArrayList deserialize = Vector.deserialize(inputSerializedData, new dm9((byte) 1), z);
             int size = deserialize.size();
             int i = 0;
             while (i < size) {
                 Object obj = deserialize.get(i);
                 i++;
-                TL_pageListItemText tL_pageListItemText = new TL_pageListItemText();
-                tL_pageListItemText.text = (RichText) obj;
-                this.items.add(tL_pageListItemText);
+                ?? tLObject = new TLObject();
+                tLObject.text = (RichText) obj;
+                this.items.add(tLObject);
             }
         }
 
@@ -1549,15 +1128,15 @@ public class TL_iv {
             outputSerializedData.writeInt32(978896884);
             outputSerializedData.writeBool(this.ordered);
             ArrayList arrayList = new ArrayList(this.items.size());
-            ArrayList<PageListItem> arrayList2 = this.items;
+            ArrayList<hhc> arrayList2 = this.items;
             int size = arrayList2.size();
             int i = 0;
             while (i < size) {
-                PageListItem pageListItem = arrayList2.get(i);
+                hhc hhcVar = arrayList2.get(i);
                 i++;
-                PageListItem pageListItem2 = pageListItem;
-                if (pageListItem2 instanceof TL_pageListItemText) {
-                    arrayList.add(((TL_pageListItemText) pageListItem2).text);
+                hhc hhcVar2 = hhcVar;
+                if (hhcVar2 instanceof khc) {
+                    arrayList.add(((khc) hhcVar2).text);
                 }
             }
             Vector.serialize(outputSerializedData, arrayList);
@@ -1566,18 +1145,18 @@ public class TL_iv {
 
     public static class pageBlockMap extends PageBlock {
         public static final int constructor = -1538310410;
-        public TLRPC.GeoPoint geo;
+        public t0c geo;
         public int h;
         public int w;
         public int zoom;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.geo = TLRPC.GeoPoint.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.geo = t0c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.zoom = inputSerializedData.readInt32(z);
             this.w = inputSerializedData.readInt32(z);
             this.h = inputSerializedData.readInt32(z);
-            this.caption = k6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1610,7 +1189,7 @@ public class TL_iv {
     public static class pageBlockOrderedList extends PageBlock {
         public static final int constructor = 534181569;
         public int flags;
-        public ArrayList<PageListOrderedItem> items = new ArrayList<>();
+        public ArrayList<mhc> items = new ArrayList<>();
         public boolean reversed;
         public int start;
         public String type;
@@ -1620,7 +1199,7 @@ public class TL_iv {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.reversed = TLObject.hasFlag(readInt32, 4);
-            this.items = Vector.deserialize(inputSerializedData, new cld((byte) 28), z);
+            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 6), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.start = inputSerializedData.readInt32(z);
             }
@@ -1650,7 +1229,7 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new cld((byte) 28), z);
+            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 6), z);
         }
 
         @Override
@@ -1689,7 +1268,7 @@ public class TL_iv {
             this.flags = readInt32;
             this.spoiler = TLObject.hasFlag(readInt32, 2);
             this.photo_id = inputSerializedData.readInt64(z);
-            this.caption = k6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.url = inputSerializedData.readString(z);
             }
@@ -1778,13 +1357,13 @@ public class TL_iv {
 
     public static class pageBlockRelatedArticles extends PageBlock {
         public static final int constructor = 370236054;
-        public ArrayList<pageRelatedArticle> articles = new ArrayList<>();
+        public ArrayList<phc> articles = new ArrayList<>();
         public RichText title;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.title = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.articles = Vector.deserialize(inputSerializedData, new cld((byte) 29), z);
+            this.articles = Vector.deserialize(inputSerializedData, new vce((byte) 7), z);
         }
 
         @Override
@@ -1801,8 +1380,8 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
-            this.caption = k6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
+            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1818,7 +1397,7 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.items = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
+            this.items = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
             ?? tLObject = new TLObject();
             this.caption = tLObject;
             tLObject.text = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -1868,7 +1447,7 @@ public class TL_iv {
         public boolean bordered;
         public boolean compact;
         public int flags;
-        public ArrayList<l6c> rows = new ArrayList<>();
+        public ArrayList<rhc> rows = new ArrayList<>();
         public boolean striped;
         public RichText title;
 
@@ -1880,7 +1459,7 @@ public class TL_iv {
             this.striped = TLObject.hasFlag(this.flags, 2);
             this.compact = TLObject.hasFlag(this.flags, 4);
             this.title = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.rows = Vector.deserialize(inputSerializedData, new dld((byte) 0), z);
+            this.rows = Vector.deserialize(inputSerializedData, new vce((byte) 8), z);
         }
 
         @Override
@@ -1953,7 +1532,7 @@ public class TL_iv {
             this.loop = TLObject.hasFlag(this.flags, 2);
             this.spoiler = TLObject.hasFlag(this.flags, 4);
             this.video_id = inputSerializedData.readInt64(z);
-            this.caption = k6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.caption = ghc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1997,141 +1576,6 @@ public class TL_iv {
             outputSerializedData.writeInt32(flag2);
             outputSerializedData.writeInt64(this.video_id);
             this.caption.text.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class pageRelatedArticle extends TLObject {
-        public static final int constructor = -1282352120;
-        public String author;
-        public String description;
-        public int flags;
-        public long photo_id;
-        public int published_date;
-        public String title;
-        public String url;
-        public long webpage_id;
-
-        public static pageRelatedArticle TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            pageRelatedArticle pagerelatedarticle;
-            if (-1282352120 != i) {
-                pagerelatedarticle = null;
-            } else {
-                pagerelatedarticle = new pageRelatedArticle();
-            }
-            return (pageRelatedArticle) TLObject.TLdeserialize(pageRelatedArticle.class, pagerelatedarticle, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.flags = inputSerializedData.readInt32(z);
-            this.url = inputSerializedData.readString(z);
-            this.webpage_id = inputSerializedData.readInt64(z);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.title = inputSerializedData.readString(z);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.description = inputSerializedData.readString(z);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.photo_id = inputSerializedData.readInt64(z);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                this.author = inputSerializedData.readString(z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.published_date = inputSerializedData.readInt32(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1282352120);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeString(this.url);
-            outputSerializedData.writeInt64(this.webpage_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.title);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.description);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeInt64(this.photo_id);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeString(this.author);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                outputSerializedData.writeInt32(this.published_date);
-            }
-        }
-    }
-
-    public static class pageTableCell extends TLObject {
-        public static final int constructor = 878078826;
-        public boolean align_center;
-        public boolean align_right;
-        public int colspan;
-        public int flags;
-        public boolean header;
-        public int rowspan;
-        public RichText text;
-        public boolean valign_bottom;
-        public boolean valign_middle;
-
-        public static pageTableCell TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            pageTableCell pagetablecell;
-            if (878078826 != i) {
-                pagetablecell = null;
-            } else {
-                pagetablecell = new pageTableCell();
-            }
-            return (pageTableCell) TLObject.TLdeserialize(pageTableCell.class, pagetablecell, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.header = TLObject.hasFlag(readInt32, 1);
-            this.align_center = TLObject.hasFlag(this.flags, 8);
-            this.align_right = TLObject.hasFlag(this.flags, 16);
-            this.valign_middle = TLObject.hasFlag(this.flags, 32);
-            this.valign_bottom = TLObject.hasFlag(this.flags, 64);
-            if (TLObject.hasFlag(this.flags, 128)) {
-                this.text = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.colspan = inputSerializedData.readInt32(z);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.rowspan = inputSerializedData.readInt32(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(878078826);
-            int flag = TLObject.setFlag(this.flags, 1, this.header);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 8, this.align_center);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 16, this.align_right);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 32, this.valign_middle);
-            this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 64, this.valign_bottom);
-            this.flags = flag5;
-            outputSerializedData.writeInt32(flag5);
-            if (TLObject.hasFlag(this.flags, 128)) {
-                this.text.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.colspan);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeInt32(this.rowspan);
-            }
         }
     }
 
@@ -2246,12 +1690,12 @@ public class TL_iv {
     public static class textButton extends RichText implements TL_keyboard.KeyboardButtonProto {
         public static final int constructor = -1345872682;
         public int flags;
-        public TL_keyboard.RichButtonStyle style;
+        public xlc style;
         public TL_keyboard.InlineButtonType type;
 
         @Override
         public final byte[] getData() {
-            return ayb.b(this);
+            return emb.b(this);
         }
 
         @Override
@@ -2270,16 +1714,23 @@ public class TL_iv {
 
         @Override
         public final String getUrl() {
-            return ayb.c(this);
+            return emb.c(this);
         }
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            TLObject tLObject;
             this.flags = inputSerializedData.readInt32(z);
             this.text = RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.type = TL_keyboard.InlineButtonType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.style = TL_keyboard.RichButtonStyle.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                int readInt32 = inputSerializedData.readInt32(z);
+                if (63312061 != readInt32) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+                this.style = (xlc) TLObject.TLdeserialize("richButtonStyle", tLObject, inputSerializedData, readInt32, z);
             }
         }
 
@@ -2324,7 +1775,7 @@ public class TL_iv {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.texts = Vector.deserialize(inputSerializedData, new jv9((byte) 1), z);
+            this.texts = Vector.deserialize(inputSerializedData, new dm9((byte) 1), z);
         }
 
         @Override
@@ -2753,7 +2204,7 @@ public class TL_iv {
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.id = inputSerializedData.readString(z);
             }
-            this.blocks = Vector.deserialize(inputSerializedData, new cld((byte) 24), z);
+            this.blocks = Vector.deserialize(inputSerializedData, new vce((byte) 2), z);
         }
 
         @Override

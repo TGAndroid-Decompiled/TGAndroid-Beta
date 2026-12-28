@@ -1,223 +1,58 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
+import android.content.Context;
 import android.view.View;
-public final class fj1 extends ClickableSpan {
-    public final byte a = 1;
-    public final int b;
-    public final Object c;
-    public final Object d;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class fj1 extends jf9 {
+    public final int c;
+    public final wie d;
+    public final hj1 e;
 
-    public fj1(lj1 lj1Var, int i, zv0 zv0Var) {
-        this.d = lj1Var;
-        this.b = i;
-        this.c = zv0Var;
+    public fj1(hj1 hj1Var, int i, wie wieVar) {
+        this.e = hj1Var;
+        this.c = i;
+        this.d = wieVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean z;
-        boolean z2;
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                final zv0 zv0Var = (zv0) this.c;
-                y66 K = y66.K((lj1) obj, view);
-                boolean z3 = true;
-                int i = this.b;
-                if (i == 3) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                K.h(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r2;
-                        zv0 zv0Var2 = zv0Var;
-                        switch (b2) {
-                            case 0:
-                                if (zv0Var2.g != 3) {
-                                    zv0Var2.g = 3;
-                                    zv0Var2.c = 0;
-                                    zv0Var2.d = false;
-                                    zv0Var2.i = false;
-                                    zv0Var2.f = 0L;
-                                    zv0Var2.j = null;
-                                    zv0Var2.h = false;
-                                    zv0Var2.a();
-                                    return;
-                                }
-                                return;
-                            case 1:
-                                if (zv0Var2.g != 2) {
-                                    zv0Var2.g = 2;
-                                    zv0Var2.c = 0;
-                                    zv0Var2.d = false;
-                                    zv0Var2.i = false;
-                                    zv0Var2.f = 0L;
-                                    zv0Var2.j = null;
-                                    zv0Var2.h = false;
-                                    zv0Var2.a();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (zv0Var2.g != 1) {
-                                    zv0Var2.g = 1;
-                                    zv0Var2.c = 0;
-                                    zv0Var2.d = false;
-                                    zv0Var2.i = false;
-                                    zv0Var2.f = 0L;
-                                    zv0Var2.j = null;
-                                    zv0Var2.h = false;
-                                    zv0Var2.a();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                }, qo6.M0(2131752415, null), z);
-                if (i == 2) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                K.h(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r2;
-                        zv0 zv0Var2 = zv0Var;
-                        switch (b2) {
-                            case 0:
-                                if (zv0Var2.g != 3) {
-                                    zv0Var2.g = 3;
-                                    zv0Var2.c = 0;
-                                    zv0Var2.d = false;
-                                    zv0Var2.i = false;
-                                    zv0Var2.f = 0L;
-                                    zv0Var2.j = null;
-                                    zv0Var2.h = false;
-                                    zv0Var2.a();
-                                    return;
-                                }
-                                return;
-                            case 1:
-                                if (zv0Var2.g != 2) {
-                                    zv0Var2.g = 2;
-                                    zv0Var2.c = 0;
-                                    zv0Var2.d = false;
-                                    zv0Var2.i = false;
-                                    zv0Var2.f = 0L;
-                                    zv0Var2.j = null;
-                                    zv0Var2.h = false;
-                                    zv0Var2.a();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (zv0Var2.g != 1) {
-                                    zv0Var2.g = 1;
-                                    zv0Var2.c = 0;
-                                    zv0Var2.d = false;
-                                    zv0Var2.i = false;
-                                    zv0Var2.f = 0L;
-                                    zv0Var2.j = null;
-                                    zv0Var2.h = false;
-                                    zv0Var2.a();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                }, qo6.M0(2131752413, null), z2);
-                if (i != 1) {
-                    z3 = false;
-                }
-                K.h(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r2;
-                        zv0 zv0Var2 = zv0Var;
-                        switch (b2) {
-                            case 0:
-                                if (zv0Var2.g != 3) {
-                                    zv0Var2.g = 3;
-                                    zv0Var2.c = 0;
-                                    zv0Var2.d = false;
-                                    zv0Var2.i = false;
-                                    zv0Var2.f = 0L;
-                                    zv0Var2.j = null;
-                                    zv0Var2.h = false;
-                                    zv0Var2.a();
-                                    return;
-                                }
-                                return;
-                            case 1:
-                                if (zv0Var2.g != 2) {
-                                    zv0Var2.g = 2;
-                                    zv0Var2.c = 0;
-                                    zv0Var2.d = false;
-                                    zv0Var2.i = false;
-                                    zv0Var2.f = 0L;
-                                    zv0Var2.j = null;
-                                    zv0Var2.h = false;
-                                    zv0Var2.a();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (zv0Var2.g != 1) {
-                                    zv0Var2.g = 1;
-                                    zv0Var2.c = 0;
-                                    zv0Var2.d = false;
-                                    zv0Var2.i = false;
-                                    zv0Var2.f = 0L;
-                                    zv0Var2.j = null;
-                                    zv0Var2.h = false;
-                                    zv0Var2.a();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                }, qo6.M0(2131752414, null), z3);
-                K.Y(5);
-                K.t = false;
-                K.s = (short) 0;
-                K.d0(an.M(24.0f), -an.M(24.0f));
-                K.c0();
-                return;
-            default:
-                Runnable runnable = (Runnable) obj;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-        }
+    public final boolean D(kg9 kg9Var) {
+        return true;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(textPaint.linkColor);
-                return;
-            default:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(ord.u0(this.b, (krd) this.c));
-                return;
-        }
+    public final int b() {
+        return this.e.c.size();
     }
 
-    public fj1(int i, krd krdVar, Runnable runnable) {
-        this.b = i;
-        this.c = krdVar;
-        this.d = runnable;
+    @Override
+    public final void t(defpackage.kg9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fj1.t(kg9, int):void");
+    }
+
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        return new kg9(new bme(this.c, 3, this.d, context));
+    }
+
+    @Override
+    public final void y(kg9 kg9Var) {
+        s1d s1dVar;
+        hj1 hj1Var = this.e;
+        ArrayList arrayList = hj1Var.c;
+        int b = kg9Var.b();
+        View view = kg9Var.a;
+        if (b >= 0 && b < arrayList.size()) {
+            gg2 gg2Var = (gg2) arrayList.get(b);
+            bme bmeVar = (bme) view;
+            bmeVar.h(gg2Var.d, false);
+            if (gg2Var.a.b) {
+                s1dVar = null;
+            } else {
+                s1dVar = hj1Var.w;
+            }
+            bmeVar.setFallbackWallpaper(s1dVar);
+        }
     }
 }

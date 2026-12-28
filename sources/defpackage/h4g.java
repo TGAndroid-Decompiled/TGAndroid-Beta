@@ -1,17 +1,8 @@
 package defpackage;
-public final class h4g implements t68 {
-    public static final h4g a = new Object();
+public final class h4g extends y75 {
+    public final t75 b;
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public h4g(t75 t75Var) {
+        this.b = t75Var;
     }
 }

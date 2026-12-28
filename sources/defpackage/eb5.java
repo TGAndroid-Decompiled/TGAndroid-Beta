@@ -1,6 +1,13 @@
 package defpackage;
 
-import android.graphics.Paint;
-public interface eb5 extends wa5 {
-    void e(Paint paint, float f, float f2, float f3, float f4, float f5);
+import android.app.Person;
+import android.media.session.MediaSessionManager;
+public abstract class eb5 {
+    public static Person.Builder a() {
+        return new Person.Builder();
+    }
+
+    public static void b(int i, int i2, String str) {
+        new MediaSessionManager.RemoteUserInfo(str, i, i2);
+    }
 }

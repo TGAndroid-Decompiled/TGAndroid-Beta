@@ -1,30 +1,64 @@
 package defpackage;
+public final class yc1 extends bn0 {
+    public final byte s;
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSession;
-public final class yc1 implements Runnable {
-    public final byte a;
-    public final CameraController b;
-    public final CameraSession c;
-
-    public yc1(CameraController cameraController, CameraSession cameraSession, byte b) {
-        this.a = b;
-        this.b = cameraController;
-        this.c = cameraSession;
+    public yc1(int i, wie wieVar) {
+        super(i, wieVar);
+        this.s = (byte) 2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        CameraSession cameraSession = this.c;
-        CameraController cameraController = this.b;
-        switch (b) {
-            case 0:
-                CameraController.b(cameraController, cameraSession);
-                return;
+    public final int M1() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 83886079;
+                }
+                return 536870912;
             default:
-                CameraController.o(cameraController, cameraSession);
-                return;
+                return super.M1();
         }
+    }
+
+    @Override
+    public final int O0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 301989887;
+                }
+                return 536870912;
+            default:
+                return super.O0();
+        }
+    }
+
+    @Override
+    public final boolean c() {
+        switch (this.s) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return super.c();
+        }
+    }
+
+    @Override
+    public final int l0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 117440511;
+                }
+                return 285212672;
+            default:
+                return super.l0();
+        }
+    }
+
+    public yc1(wie wieVar, int i, float f, byte b) {
+        super(f, i, wieVar);
+        this.s = b;
     }
 }

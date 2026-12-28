@@ -1,156 +1,252 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public abstract class crh extends ykf implements List, RandomAccess {
-    public static final koh f = new koh(lth.r, 0);
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.os.SystemClock;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public abstract class crh {
+    public static int a = 198684;
+    public static int b = 204383;
+    public static int c = 262143;
+    public static int d = 10;
+    public static int e = 10;
+    public static int f = 10;
+    public static int g = 0;
+    public static boolean h = false;
+    public static int i = 0;
+    public static boolean j = false;
+    public static volatile int k = -1;
+    public static volatile long l;
+    public static volatile boolean m;
+    public static HashSet n;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public int c(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+    public static void a(d8f d8fVar) {
+        HashSet hashSet = n;
+        if (hashSet == null) {
+            hashSet = new HashSet();
+            n = hashSet;
         }
-        return size;
+        hashSet.add(d8fVar);
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
+    public static int b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!m && (l == 0 || elapsedRealtime - l > 60000)) {
+            m = true;
+            l = elapsedRealtime;
+            Utilities.e.b(new wq3((byte) 21));
         }
-        return false;
+        return k;
     }
 
-    @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
-                        }
-                        return true;
+    public static int c() {
+        if (!j) {
+            g();
+        }
+        return g;
+    }
+
+    public static int d(boolean z) {
+        if (!j) {
+            g();
+        }
+        if (!z) {
+            if (g > 0) {
+                int b2 = b();
+                int i2 = g;
+                if (i2 >= 100 || (b2 >= 0 && b2 <= i2)) {
+                    if (!h) {
+                        h = true;
+                        j(true);
                     }
-                    koh listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
+                    return 0;
                 }
             }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+            if (h) {
+                h = false;
+                j(false);
+            }
         }
         return i;
     }
 
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    public static boolean e(int i2) {
+        int i3;
+        int i4;
+        int i5;
+        if (i2 != 64 || !nm.S1()) {
+            if (Build.VERSION.SDK_INT < 31) {
+                i2 &= -257;
+            }
+            int d2 = d(false);
+            if ((i2 & 16388) > 0) {
+                int i6 = i2 & (-16389);
+                if (b6f.n()) {
+                    i5 = 4;
+                } else {
+                    i5 = 16384;
+                }
+                i2 = i6 | i5;
+            }
+            if ((i2 & 8200) > 0) {
+                int i7 = i2 & (-8201);
+                if (b6f.n()) {
+                    i4 = 8;
+                } else {
+                    i4 = 8192;
+                }
+                i2 = i7 | i4;
+            }
+            if ((i2 & 4112) > 0) {
+                int i8 = i2 & (-4113);
+                if (b6f.n()) {
+                    i3 = 16;
+                } else {
+                    i3 = 4096;
+                }
+                i2 = i8 | i3;
+            }
+            if ((d2 & i2) <= 0) {
+                return false;
+            }
+            return true;
         }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+        return true;
+    }
+
+    public static boolean f() {
+        d(false);
+        return h;
+    }
+
+    public static void g() {
+        int i2;
+        int i3 = c;
+        int i4 = f;
+        if (fna.o() == 0) {
+            i3 = a;
+            i4 = d;
+        } else if (fna.o() == 1) {
+            i3 = b;
+            i4 = e;
+        }
+        SharedPreferences g1 = gj7.g1();
+        if (!g1.contains("lite_mode6")) {
+            if (g1.contains("lite_mode5")) {
+                i3 = g1.getInt("lite_mode5", i3) & (-262145);
+                g1.edit().putInt("lite_mode6", i3).apply();
+            } else if (g1.contains("lite_mode4")) {
+                i3 = g1.getInt("lite_mode4", i3);
+                g1.edit().putInt("lite_mode5", i3).apply();
+            } else if (g1.contains("lite_mode3")) {
+                i3 = g1.getInt("lite_mode3", i3) | 131072;
+                g1.edit().putInt("lite_mode5", i3).apply();
+            } else if (g1.contains("lite_mode2")) {
+                i3 = g1.getInt("lite_mode2", i3) | 65536;
+                g1.edit().putInt("lite_mode3", i3).apply();
+            } else if (g1.contains("lite_mode")) {
+                i3 = g1.getInt("lite_mode", i3);
+                if (i3 == 4095) {
+                    i3 = c;
+                }
+            } else {
+                if (g1.contains("light_mode")) {
+                    if (fna.o() == 0) {
+                        i2 = 1;
+                    } else {
+                        i2 = 0;
+                    }
+                    if ((g1.getInt("light_mode", i2) & 1) > 0) {
+                        i3 = a;
+                    } else {
+                        i3 = c;
+                    }
+                }
+                if (g1.contains("loopStickers")) {
+                    if (g1.getBoolean("loopStickers", true)) {
+                        i3 |= 2;
+                    } else {
+                        i3 &= -3;
+                    }
+                }
+                if (g1.contains("autoplay_video")) {
+                    if (!g1.getBoolean("autoplay_video", true) && !g1.getBoolean("autoplay_video_liteforce", false)) {
+                        i3 &= -1025;
+                    } else {
+                        i3 |= 1024;
+                    }
+                }
+                if (g1.contains("autoplay_gif")) {
+                    if (g1.getBoolean("autoplay_gif", true)) {
+                        i3 |= 2048;
+                    } else {
+                        i3 &= -2049;
+                    }
+                }
+                if (g1.contains("chatBlur")) {
+                    if (g1.getBoolean("chatBlur", true)) {
+                        i3 |= 256;
+                    } else {
+                        i3 &= -257;
+                    }
+                }
             }
         }
-        return -1;
+        int i5 = i;
+        int i6 = g1.getInt("lite_mode6", i3);
+        i = i6;
+        if (j) {
+            i(i5, i6);
+        }
+        g = g1.getInt("lite_mode_battery_level", i4);
+        j = true;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public crh subList(int i, int i2) {
-        qhh.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return lth.r;
-        }
-        return new dqh(this, i, i3);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
+    public static void h(Intent intent) {
+        if (intent != null) {
+            int intExtra = intent.getIntExtra("level", -1);
+            int intExtra2 = intent.getIntExtra("scale", -1);
+            if (intExtra >= 0 && intExtra2 > 0) {
+                int b2 = trh.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
+                l = SystemClock.elapsedRealtime();
+                if (k != b2) {
+                    k = b2;
+                    nm.h3(new wq3((byte) 22));
+                }
             }
         }
-        return -1;
     }
 
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final koh listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return f;
-            }
-            return new koh(this, i);
+    public static void i(int i2, int i3) {
+        int i4 = (~i2) & i3;
+        if ((i4 & 28700) > 0) {
+            cn.s();
         }
-        bv3.d(qhh.c(i, size, "index"));
-        return null;
+        if ((i4 & 32) > 0) {
+            int[] iArr = lob.t;
+            lob.z = e(32);
+            aje.t1(true);
+        }
+        if (!esg.a(i4, 256) && !esg.a(i4, 262144)) {
+            return;
+        }
+        c65.f();
     }
 
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
+    public static void j(boolean z) {
+        if (z) {
+            i(d(true), 0);
+        } else {
+            i(0, d(true));
+        }
+        if (n != null) {
+            nm.h3(new ip3((byte) 3, z));
+        }
     }
 
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public static void k() {
+        gj7.g1().edit().putInt("lite_mode6", i).putInt("lite_mode_battery_level", g).apply();
     }
 }

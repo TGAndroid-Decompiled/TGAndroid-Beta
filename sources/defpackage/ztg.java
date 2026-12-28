@@ -1,67 +1,52 @@
 package defpackage;
-public final class ztg extends ydg {
-    private static final ztg zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private int zzg;
-    private int zzh;
 
-    static {
-        ztg ztgVar = new ztg();
-        zzb = ztgVar;
-        ydg.k(ztg.class, ztgVar);
-    }
-
-    public static void o(ztg ztgVar, xvg xvgVar) {
-        ztgVar.zzh = xvgVar.a;
-        ztgVar.zzd |= 2;
-    }
-
-    public static void p(ztg ztgVar, zzg zzgVar) {
-        ztgVar.zzf = zzgVar;
-        ztgVar.zze = 4;
-    }
-
-    public static void q(ztg ztgVar, x2h x2hVar) {
-        ztgVar.zzf = x2hVar;
-        ztgVar.zze = 3;
-    }
-
-    public static void r(ztg ztgVar, int i) {
-        ztgVar.zzg = i - 1;
-        ztgVar.zzd |= 1;
-    }
-
-    public static htg s() {
-        return (htg) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
+import sun.misc.Unsafe;
+public abstract class ztg {
+    public static final lc1 a(uy2 uy2Var) {
+        Unsafe unsafe;
+        lc1 lc1Var;
+        lc1 lc1Var2;
+        if (!(uy2Var instanceof ns3)) {
+            return new lc1(1, uy2Var);
+        }
+        ns3 ns3Var = (ns3) uy2Var;
+        long j = ns3.n;
+        loop0: while (true) {
+            unsafe = ny.a;
+            Object objectVolatile = unsafe.getObjectVolatile(ns3Var, j);
+            lc1Var = null;
+            lv2 lv2Var = l1g.b;
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(ns3Var, j, lv2Var);
+                lc1Var2 = null;
+                break;
+            } else if (objectVolatile instanceof lc1) {
+                do {
+                    unsafe = ny.a;
+                    if (unsafe.compareAndSwapObject(ns3Var, ns3.n, objectVolatile, lv2Var)) {
+                        lc1Var2 = (lc1) objectVolatile;
+                        break loop0;
                     }
-                    return new acg(zzb);
-                }
-                return new ztg();
+                } while (unsafe.getObjectVolatile(ns3Var, j) == objectVolatile);
+            } else if (objectVolatile != lv2Var && !(objectVolatile instanceof Throwable)) {
+                ua5.j(objectVolatile, "Inconsistent state ");
+                return null;
             }
-            return new pmg(zzb, "\u0004\u0005\u0001\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005᠌\u0001", new Object[]{"zzf", "zze", "zzd", "zzg", u2g.c, fyg.class, x2h.class, zzg.class, "zzh", u2g.e});
         }
-        return (byte) 1;
-    }
-
-    public final zzg n() {
-        if (this.zze == 4) {
-            return (zzg) this.zzf;
+        if (lc1Var2 != null) {
+            long j2 = lc1.n;
+            Object objectVolatile2 = unsafe.getObjectVolatile(lc1Var2, j2);
+            if ((objectVolatile2 instanceof sr2) && ((sr2) objectVolatile2).d != null) {
+                lc1Var2.n();
+            } else {
+                unsafe.putIntVolatile(lc1Var2, lc1.f, 536870911);
+                unsafe.putObjectVolatile(lc1Var2, j2, i9.a);
+                lc1Var = lc1Var2;
+            }
+            if (lc1Var != null) {
+                return lc1Var;
+            }
         }
-        return zzg.o();
+        return new lc1(2, uy2Var);
     }
 }

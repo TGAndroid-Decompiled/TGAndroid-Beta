@@ -1,35 +1,73 @@
 package defpackage;
-public final class kd3 extends b0c implements k15 {
-    public xp9 a;
-    public byte b;
-    public Object c;
-    public final xp9 d;
-    public final ld3 e;
-    public final Object f;
-    public final boolean h;
 
-    public kd3(xp9 xp9Var, ld3 ld3Var, Object obj, boolean z, p13 p13Var) {
-        super(2, p13Var);
-        this.d = xp9Var;
-        this.e = ld3Var;
-        this.f = obj;
-        this.h = z;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaCodecInfo;
+import android.text.TextUtils;
+import android.util.Pair;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.ExecutionException;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class kd3 implements md3, Continuation, NativeLifecycleLock.NativePointerCallable, igb {
+    public final byte a;
+    public final String b;
+
+    public kd3(un2 un2Var, String str) {
+        this.a = (byte) 3;
+        this.b = str;
     }
 
     @Override
-    public final p13 create(Object obj, p13 p13Var) {
-        kd3 kd3Var = new kd3(this.d, this.e, this.f, this.h, p13Var);
-        kd3Var.c = obj;
-        return kd3Var;
+    public final int a(MediaCodecInfo mediaCodecInfo) {
+        wt wtVar = u64.a;
+        MediaCodecInfo.EncoderCapabilities encoderCapabilities = mediaCodecInfo.getCapabilitiesForType(this.b).getEncoderCapabilities();
+        encoderCapabilities.getClass();
+        if (encoderCapabilities.isBitrateModeSupported(1)) {
+            return 0;
+        }
+        return Integer.MAX_VALUE;
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((kd3) create((cm4) obj, (p13) obj2)).invokeSuspend(rde.a);
+    public final Object call(long j) {
+        MediaStream lambda$createLocalMediaStream$1;
+        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
+        return lambda$createLocalMediaStream$1;
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kd3.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final Bitmap g(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b, options);
+    }
+
+    @Override
+    public final Object then(Task task) {
+        byte b = this.a;
+        String str = this.b;
+        switch (b) {
+            case 2:
+                if (task.isSuccessful()) {
+                    String str2 = (String) task.getResult();
+                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
+                        return str;
+                    }
+                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
+                }
+                throw new ExecutionException(task.getException());
+            default:
+                if (!task.isSuccessful()) {
+                    return Tasks.forException(un2.s(task));
+                }
+                return Tasks.forResult(new Pair((String) task.getResult(), str));
+        }
+    }
+
+    public kd3(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

@@ -1,118 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public interface yt8 {
-    void A(int i);
+import org.telegram.ui.PremiumPreviewFragment;
+public final class yt8 implements Runnable {
+    public final byte a;
+    public final PremiumPreviewFragment b;
 
-    CharSequence B(int i);
+    public yt8(PremiumPreviewFragment premiumPreviewFragment, byte b) {
+        this.a = b;
+        this.b = premiumPreviewFragment;
+    }
 
-    void C();
-
-    int D(int i, sje sjeVar);
-
-    void E(boolean z);
-
-    void F();
-
-    int G();
-
-    boolean H();
-
-    void I();
-
-    boolean J();
-
-    boolean K();
-
-    void L(int i, sje sjeVar, boolean z, int i2, int i3, boolean z2);
-
-    zt8 M(vh7 vh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
-
-    boolean N();
-
-    boolean O();
-
-    boolean P();
-
-    boolean Q();
-
-    int R(Object obj);
-
-    int S(int i);
-
-    boolean T();
-
-    boolean U();
-
-    vh7 V();
-
-    void W();
-
-    void X(int i);
-
-    void Y(rx1 rx1Var);
-
-    void Z(int i);
-
-    long a();
-
-    boolean a0();
-
-    boolean b();
-
-    void b0(int i);
-
-    void c(sje sjeVar);
-
-    String c0();
-
-    ArrayList d();
-
-    CharSequence d0(int i);
-
-    void e();
-
-    void f(CharSequence charSequence);
-
-    void g(String str, String str2, boolean z);
-
-    boolean h();
-
-    boolean i();
-
-    void j();
-
-    qz5 k(int i);
-
-    boolean l();
-
-    void m();
-
-    void n();
-
-    boolean o();
-
-    boolean p();
-
-    boolean q();
-
-    void r();
-
-    boolean s();
-
-    boolean t();
-
-    HashMap u();
-
-    boolean v();
-
-    boolean w(int i);
-
-    int x();
-
-    boolean y();
-
-    boolean z();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.b;
+        switch (b) {
+            case 0:
+                premiumPreviewFragment.a.postOnAnimation(new yt8(premiumPreviewFragment, (byte) 2));
+                return;
+            case 1:
+                premiumPreviewFragment.getMediaDataController().V0(false);
+                return;
+            default:
+                premiumPreviewFragment.v0();
+                return;
+        }
+    }
 }

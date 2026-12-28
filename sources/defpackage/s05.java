@@ -1,31 +1,36 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class s05 implements tx7 {
-    public static final String a;
+import java.util.Collection;
+import java.util.List;
+public final class s05 {
+    public final List a;
+    public final boolean b;
 
-    static {
-        StringBuilder sb = new StringBuilder("android.media:");
-        int i = Build.VERSION.SDK_INT;
-        sb.append(i);
-        a = sb.toString();
-        ?? m06Var = new m06(4);
-        m06Var.f("video/avc", "video/3gpp", "video/mp4v-es");
-        if (i >= 24) {
-            m06Var.c("video/hevc");
+    public s05(List list, boolean z) {
+        this.a = list;
+        this.b = z;
+        if (!list.isEmpty()) {
+            if (list.size() > 1) {
+                List<f43> list2 = list;
+                int i = 0;
+                if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                    for (f43 f43Var : list2) {
+                        if ((f43Var instanceof u05) && (i = i + 1) < 0) {
+                            throw new ArithmeticException("Count overflow has happened.");
+                        }
+                    }
+                }
+                if (i > 0 && i != this.a.size()) {
+                    ji6.l("Digital Credential Option cannot be used with other credential option.");
+                    throw null;
+                }
+                for (f43 f43Var2 : this.a) {
+                }
+                return;
+            }
+            return;
         }
-        if (i >= 33) {
-            m06Var.c("video/dolby-vision");
-        }
-        if (i >= 34) {
-            m06Var.c("video/av01");
-        }
-        if (i >= 36) {
-            m06Var.c("video/apv");
-        }
-        m06Var.g();
-        Object[] objArr = {"audio/mp4a-latm", "audio/3gpp", "audio/amr-wb"};
-        u2h.a(3, objArr);
-        t06.o(3, objArr);
+        ji6.l("credentialOptions should not be empty");
+        throw null;
     }
 }

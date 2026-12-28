@@ -1,36 +1,27 @@
 package defpackage;
-public enum k0e extends u0e {
-    public k0e() {
-        super("BeforeDoctypeSystemIdentifier", 61);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class k0e extends TLMethod {
+    public long hash;
+    public int limit;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return bdd.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char d = in1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    pyd pydVar = u0e.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            eydVar.m(this);
-                            eydVar.c = u0e.G0;
-                            return;
-                        }
-                        eydVar.l(this);
-                        eydVar.j();
-                        eydVar.c = pydVar;
-                        return;
-                    }
-                    eydVar.m(this);
-                    eydVar.j();
-                    eydVar.c = pydVar;
-                    return;
-                }
-                eydVar.c = u0e.E0;
-                return;
-            }
-            eydVar.c = u0e.D0;
-        }
+    public final String getName() {
+        return "messages.getTopReactions";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1149164102);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

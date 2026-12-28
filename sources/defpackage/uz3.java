@@ -1,8 +1,5 @@
 package defpackage;
 
-import android.widget.EdgeEffect;
-public abstract class uz3 {
-    public static void a(EdgeEffect edgeEffect, float f, float f2) {
-        edgeEffect.onPull(f, f2);
-    }
+import org.telegram.tgnet.TLRPC;
+public final class uz3 extends TLRPC.Document {
 }

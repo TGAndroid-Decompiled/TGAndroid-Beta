@@ -1,25 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-public final class pge extends jfe {
-    public final krd f0;
-    public kr2 g0;
-    public boolean h0;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class pge extends MetricAffectingSpan {
+    public TextPaint a;
 
-    public pge(Context context, krd krdVar) {
-        super(6, 0, krdVar, context, false, false);
-        this.f0 = krdVar;
-        this.c.setTextSize(14);
-        this.b.setTranslationY(-an.O(0.33f));
-        this.c.setTranslationY(-an.O(0.67f));
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        textPaint.setColor(textPaint2.getColor());
+        textPaint.setTypeface(textPaint2.getTypeface());
+        textPaint.setFlags(textPaint2.getFlags());
+        textPaint.setTextSize(textPaint2.getTextSize());
+        textPaint.baselineShift = textPaint2.baselineShift;
+        textPaint.bgColor = textPaint2.bgColor;
     }
 
     @Override
-    public final void i(int i) {
-        kr2 kr2Var;
-        super.i(i);
-        if (this.h0 && (kr2Var = this.g0) != null) {
-            this.a.setImageDrawable(kr2Var);
-        }
+    public final void updateMeasureState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        textPaint.setColor(textPaint2.getColor());
+        textPaint.setTypeface(textPaint2.getTypeface());
+        textPaint.setFlags(textPaint2.getFlags());
+        textPaint.setTextSize(textPaint2.getTextSize());
+        textPaint.baselineShift = textPaint2.baselineShift;
+        textPaint.bgColor = textPaint2.bgColor;
     }
 }

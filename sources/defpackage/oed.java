@@ -2,22 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class oed extends TLMethod {
+public final class oed extends med {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 27));
+    public final String getName() {
+        return "messages.widgetPublicDataNotModified";
     }
 
     @Override
-    public final String getName() {
-        return "payments.getStarsTopupOptions";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.period = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1072773165);
+        outputSerializedData.writeInt32(-1189515689);
+        outputSerializedData.writeInt32(this.period);
     }
 }

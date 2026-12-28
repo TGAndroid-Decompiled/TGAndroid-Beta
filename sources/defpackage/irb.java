@@ -1,71 +1,60 @@
 package defpackage;
 
-import android.media.MediaDataSource;
-import android.net.Uri;
-import java.io.IOException;
-public final class irb extends MediaDataSource {
-    public final Uri a;
-    public final long b;
-    public volatile ul4 c;
-    public long d = -1;
-    public volatile boolean e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class irb extends frb {
+    private int flags;
 
-    public irb(long j, Uri uri) {
-        this.a = uri;
-        this.b = j;
+    @Override
+    public final String getName() {
+        return "botInlineResult";
     }
 
     @Override
-    public final void close() {
-        this.e = true;
-        ul4 ul4Var = this.c;
-        if (ul4Var != null) {
-            try {
-                ul4Var.close();
-            } catch (Throwable unused) {
-            }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.id = inputSerializedData.readString(z);
+        this.type = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.title = inputSerializedData.readString(z);
         }
-    }
-
-    @Override
-    public final long getSize() {
-        return this.b;
-    }
-
-    @Override
-    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
-        if (!this.e) {
-            int i3 = -1;
-            if (j >= this.b) {
-                return -1;
-            }
-            if (i2 == 0) {
-                return 0;
-            }
-            if (this.c == null || j != this.d) {
-                ul4 ul4Var = this.c;
-                this.c = null;
-                if (ul4Var != null) {
-                    ul4Var.close();
-                }
-                ul4 ul4Var2 = new ul4();
-                ul4Var2.open(new kc3(j, this.a));
-                this.c = ul4Var2;
-                this.d = j;
-            }
-            int read = this.c.read(bArr, i, i2);
-            if (!this.e) {
-                if (read <= 0) {
-                    if (read == 0) {
-                        i3 = 0;
-                    }
-                    return i3;
-                }
-                this.d += read;
-                return read;
-            }
-            throw new IOException("closed");
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.description = inputSerializedData.readString(z);
         }
-        throw new IOException("closed");
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.url = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.thumb = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.content = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.send_message = tqb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(295067450);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeString(this.type);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.description);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.url);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.thumb.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.content.serializeToStream(outputSerializedData);
+        }
+        this.send_message.serializeToStream(outputSerializedData);
     }
 }

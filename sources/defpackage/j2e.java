@@ -1,46 +1,28 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class j2e implements Runnable {
-    public final byte a;
-    public final u2e b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class j2e extends TLMethod {
+    public p5c peer;
+    public p5c send_as;
 
-    public j2e(u2e u2eVar, byte b) {
-        this.a = b;
-        this.b = u2eVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        u2e u2eVar = this.b;
-        switch (b) {
-            case 0:
-                e38 f = e38.f(u2eVar.currentAccount);
-                int i = kq7.A5;
-                f.k(2, 512);
-                return;
-            default:
-                u2eVar.a.b();
-                u2eVar.b.b();
-                u2eVar.d.clear();
-                SharedPreferences.Editor edit = u2eVar.getUserConfig().j().edit();
-                for (String str : u2eVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
-                }
-                edit.apply();
-                return;
-        }
+    public final String getName() {
+        return "messages.saveDefaultSendAs";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-855777386);
+        this.peer.serializeToStream(outputSerializedData);
+        this.send_as.serializeToStream(outputSerializedData);
     }
 }

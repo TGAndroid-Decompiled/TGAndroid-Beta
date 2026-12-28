@@ -29,7 +29,7 @@ public class v2 implements Iterator {
                 }
                 return true;
             default:
-                if (this.b >= ((u00) obj).a) {
+                if (this.b >= ((f00) obj).a) {
                     return false;
                 }
                 return true;
@@ -47,7 +47,7 @@ public class v2 implements Iterator {
                     this.b = i + 1;
                     return ((y2) obj).get(i);
                 }
-                ye5.p();
+                ua5.n();
                 return null;
             case 1:
                 try {
@@ -59,11 +59,11 @@ public class v2 implements Iterator {
                     throw new NoSuchElementException(e.getMessage());
                 }
             default:
-                u00 u00Var = (u00) obj;
-                String[] strArr = u00Var.c;
+                f00 f00Var = (f00) obj;
+                String[] strArr = f00Var.c;
                 int i3 = this.b;
                 String str = strArr[i3];
-                String str2 = u00Var.b[i3];
+                String str2 = f00Var.b[i3];
                 if (str == null) {
                     str = "";
                 }
@@ -72,14 +72,14 @@ public class v2 implements Iterator {
                     obj2.a = str2.trim();
                     if (str2.length() != 0) {
                         obj2.b = str;
-                        obj2.c = u00Var;
+                        obj2.c = f00Var;
                         this.b++;
                         return obj2;
                     }
-                    po6.j("String must not be empty");
+                    ji6.l("String must not be empty");
                     return null;
                 }
-                po6.j("Object must not be null");
+                ji6.l("Object must not be null");
                 return null;
         }
     }
@@ -92,26 +92,26 @@ public class v2 implements Iterator {
             case 1:
                 throw new UnsupportedOperationException("Operation is not supported for read-only collection");
             default:
-                u00 u00Var = (u00) this.c;
+                f00 f00Var = (f00) this.c;
                 int i = this.b;
                 int i2 = i - 1;
                 this.b = i2;
-                int i3 = u00Var.a;
+                int i3 = f00Var.a;
                 if (i2 < i3) {
                     int i4 = (i3 - i2) - 1;
                     if (i4 > 0) {
-                        String[] strArr = u00Var.b;
+                        String[] strArr = f00Var.b;
                         System.arraycopy(strArr, i, strArr, i2, i4);
-                        String[] strArr2 = u00Var.c;
+                        String[] strArr2 = f00Var.c;
                         System.arraycopy(strArr2, i, strArr2, i2, i4);
                     }
-                    int i5 = u00Var.a - 1;
-                    u00Var.a = i5;
-                    u00Var.b[i5] = null;
-                    u00Var.c[i5] = null;
+                    int i5 = f00Var.a - 1;
+                    f00Var.a = i5;
+                    f00Var.b[i5] = null;
+                    f00Var.c[i5] = null;
                     return;
                 }
-                po6.j("Must be false");
+                ji6.l("Must be false");
                 return;
         }
     }
@@ -121,9 +121,9 @@ public class v2 implements Iterator {
         this.c = y2Var;
     }
 
-    public v2(u00 u00Var) {
+    public v2(f00 f00Var) {
         this.a = (byte) 2;
-        this.c = u00Var;
+        this.c = f00Var;
         this.b = 0;
     }
 }

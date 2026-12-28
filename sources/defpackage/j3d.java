@@ -1,30 +1,24 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class j3d extends TLMethod {
-    public byte[] g_b;
-    public long key_fingerprint;
-    public l4c peer;
+public abstract class j3d extends TLObject {
+    public long hash;
+    public ArrayList<TLRPC.EmojiStatus> statuses = new ArrayList<>();
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.EncryptedChat.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.acceptEncryption";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1035731989);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.g_b);
-        outputSerializedData.writeInt64(this.key_fingerprint);
+    public static j3d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        j3d j3dVar;
+        if (i != -1866176559) {
+            if (i != -796072379) {
+                j3dVar = null;
+            } else {
+                j3dVar = new j3d();
+            }
+        } else {
+            j3dVar = new j3d();
+        }
+        return (j3d) TLObject.TLdeserialize("account.EmojiStatuses", j3dVar, inputSerializedData, i, z);
     }
 }

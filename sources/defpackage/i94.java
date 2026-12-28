@@ -1,177 +1,220 @@
 package defpackage;
+public abstract class i94 extends ui0 {
+    public long N;
+    public x0a O;
+    public uc3 P;
+    public boolean Q;
+    public dt4 R;
+    public dt4 S;
+    public final ti2 T;
+    public final vy U;
+    public final wb3 V;
+    public boolean W;
+    public boolean X;
+    public boolean Y;
 
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import androidx.recyclerview.widget.RecyclerView;
-public class i94 extends fp9 {
-    public final byte a;
-    public boolean b;
-    public final j94 c;
-
-    public i94(j94 j94Var, int i) {
-        this.c = j94Var;
-        this.a = i;
+    public i94(int i, ti2 ti2Var, vy vyVar) {
+        super(i);
+        this.T = ti2Var;
+        this.U = vyVar;
+        this.V = new wb3(0, 0);
     }
 
     @Override
-    public void a(RecyclerView recyclerView, int i) {
-        ObjectAnimator objectAnimator;
-        x84 x84Var;
-        float f;
-        int i2;
-        final j94 j94Var = this.c;
-        ObjectAnimator[] objectAnimatorArr = j94Var.V0;
-        lp9 lp9Var = recyclerView.getLayoutManager().e;
-        boolean z = true;
-        if (lp9Var != null && lp9Var.e) {
-            this.b = true;
-            return;
-        }
-        final byte b = this.a;
-        if (i == 0) {
-            if (!this.b) {
-                int[] iArr = j94Var.U0;
-                k84 k84Var = j94Var.x1;
-                if ((k84Var == null || !k84Var.z()) && b != 0) {
-                    float f2 = 48.0f;
-                    if (b == 1) {
-                        f = 36.0f;
-                    } else {
-                        f = 48.0f;
-                    }
-                    float O = an.O(f);
-                    float f3 = iArr[b] / (-O);
-                    if (f3 > 0.0f && f3 < 1.0f) {
-                        HorizontalScrollView w = j94Var.w(b);
-                        if (f3 > 0.5f) {
-                            i2 = (int) (-Math.ceil(O));
-                            j94Var.e(b, i2, false);
+    public final void B(long j, long j2) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        try {
+            if (this.W && !this.Q && S()) {
+                if (this.P != null) {
+                    do {
+                        if (K()) {
+                            z2 = L();
                         } else {
-                            i2 = 0;
+                            z2 = false;
                         }
-                        if (b == 1) {
-                            j94Var.i(i2);
-                        }
-                        ObjectAnimator objectAnimator2 = objectAnimatorArr[b];
-                        if (objectAnimator2 == null) {
-                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(w, View.TRANSLATION_Y, w.getTranslationY(), i2);
-                            objectAnimatorArr[b] = ofFloat;
-                            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                                @Override
-                                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                                    j94.this.U0[b] = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                                }
-                            });
-                            objectAnimatorArr[b].setDuration(200L);
+                        uc3 uc3Var = this.P;
+                        wb3 wb3Var = this.V;
+                        if (!uc3Var.f(wb3Var) || !R(wb3Var)) {
+                            z3 = false;
                         } else {
-                            objectAnimator2.setFloatValues(w.getTranslationY(), i2);
+                            if (!T(wb3Var)) {
+                                N(wb3Var);
+                                this.P.h(wb3Var);
+                            }
+                            z3 = true;
                         }
-                        objectAnimatorArr[b].start();
-                    } else {
-                        oo9 v = j94Var.v(b);
-                        if (b == 1) {
-                            f2 = 38.0f;
-                        }
-                        int M = an.M(f2);
-                        pp9 N = v.N(0);
-                        if (N != null) {
-                            int bottom = N.a.getBottom();
-                            int i3 = iArr[b];
-                            float f4 = (bottom - (M + i3)) / j94Var.f1;
-                            if (f4 > 0.0f || f4 < 1.0f) {
-                                if (f4 <= 0.5f) {
-                                    z = false;
+                    } while (z2 | z3);
+                } else if (K()) {
+                    do {
+                        wb3 b = this.O.b();
+                        if (b != null) {
+                            if (!this.Y) {
+                                if (R(b)) {
+                                    if (T(b)) {
+                                        z = true;
+                                        continue;
+                                    } else {
+                                        this.Y = true;
+                                    }
                                 }
-                                j94Var.e(b, i3, z);
+                            }
+                            boolean isEndOfStream = b.isEndOfStream();
+                            if (this.O.g()) {
+                                this.Y = false;
+                                this.Q = isEndOfStream;
+                                z = !isEndOfStream;
+                                continue;
                             }
                         }
-                    }
+                        z = false;
+                        continue;
+                    } while (z);
                 }
             }
-            if (j94Var.N0) {
-                j94Var.N0 = false;
-            }
-            this.b = false;
-            return;
-        }
-        if (i == 1) {
-            if (j94Var.N0) {
-                j94Var.N0 = false;
-            }
-            if (b != 0) {
-                if (b != 1) {
-                    if (b == 2) {
-                        x84Var = j94Var.s0;
-                    } else {
-                        po6.j(ayb.i(b, "Unexpected argument: "));
-                        return;
-                    }
-                } else {
-                    x84Var = j94Var.c0;
-                }
-            } else {
-                x84Var = j94Var.K0;
-            }
-            if (x84Var != null) {
-                x84Var.a();
-            }
-            this.b = false;
-        }
-        if (!this.b && (objectAnimator = objectAnimatorArr[b]) != null && objectAnimator.isRunning()) {
-            objectAnimatorArr[b].cancel();
-        }
-        if (b == 0) {
-            if (j94Var.X0 == null) {
-                d74 d74Var = new d74(j94Var, j94Var.g1, j94Var.x1.a(), j94Var.x1.f(), (byte) 0);
-                j94Var.X0 = d74Var;
-                d74Var.a();
-            }
-            j94Var.X0.b();
+        } catch (bb4 e) {
+            this.W = false;
+            this.U.a(e);
         }
     }
 
     @Override
-    public void b(RecyclerView recyclerView, int i, int i2) {
-        int M;
-        j94 j94Var = this.c;
-        byte b = this.a;
-        j94Var.m(b);
-        j94Var.o(b, i2);
-        if (b != 0) {
-            if (b != 1) {
-                if (b == 2) {
-                    j94Var.k(false);
-                }
-            } else {
-                j94Var.h(false);
-            }
+    public final int G(dt4 dt4Var) {
+        int i;
+        if (sm7.h(dt4Var.t) == this.b) {
+            i = 4;
         } else {
-            j94Var.n(false);
+            i = 0;
         }
-        if (!this.b) {
-            float f = i2;
-            FrameLayout frameLayout = j94Var.n;
-            if (SystemClock.elapsedRealtime() - j94Var.F2 >= ViewConfiguration.getTapTimeout()) {
-                j94Var.L += f;
-                if (j94Var.h.getCurrentItem() == 0) {
-                    M = an.M(38.0f);
-                } else {
-                    M = an.M(48.0f);
+        return g59.b(i, 0, 0, 0);
+    }
+
+    public final boolean K() {
+        if (this.O != null) {
+            return true;
+        }
+        dt4 dt4Var = this.S;
+        if (dt4Var == null) {
+            if (this.P != null && t0i.b(this.R.t) == 1) {
+                uc3 uc3Var = this.P;
+                uc3Var.g(false);
+                dt4 dt4Var2 = uc3Var.j;
+                if (dt4Var2 != null) {
+                    dt4Var = Q(dt4Var2);
+                    this.S = dt4Var;
                 }
-                float f2 = j94Var.L;
-                if (f2 >= M) {
-                    j94Var.K(false);
-                } else if (f2 <= (-M)) {
-                    j94Var.K(true);
-                } else if ((frameLayout.getTag() == null && j94Var.L < 0.0f) || (frameLayout.getTag() != null && j94Var.L > 0.0f)) {
-                    j94Var.L = 0.0f;
-                }
+                return false;
             }
+            dt4Var = Q(this.R);
+            this.S = dt4Var;
         }
+        x0a d = this.U.d(dt4Var);
+        if (d != null) {
+            this.O = d;
+            return true;
+        }
+        return false;
+    }
+
+    public abstract boolean L();
+
+    public abstract void M(dt4 dt4Var);
+
+    public final boolean R(wb3 wb3Var) {
+        dy3 dy3Var = this.c;
+        dy3Var.b();
+        int A = A(dy3Var, wb3Var, 0);
+        if (A != -5) {
+            if (A != -4) {
+                return false;
+            }
+            wb3Var.c();
+            if (!wb3Var.isEndOfStream()) {
+                this.T.L(this.b, wb3Var.e);
+                return true;
+            }
+            return true;
+        }
+        vce.b("Format changes are not supported.");
+        return false;
+    }
+
+    public final boolean S() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i94.S():boolean");
+    }
+
+    public boolean T(wb3 wb3Var) {
+        if (!wb3Var.isEndOfStream()) {
+            long j = wb3Var.e - this.N;
+            wb3Var.e = j;
+            if (this.P != null && j < 0) {
+                wb3Var.clear();
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public boolean U(dt4 dt4Var) {
+        return false;
+    }
+
+    @Override
+    public final ct6 h() {
+        return this.T;
+    }
+
+    @Override
+    public final boolean l() {
+        return this.Q;
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final void q(boolean z, boolean z2) {
+        this.T.L(this.b, 0L);
+    }
+
+    @Override
+    public final void v() {
+        uc3 uc3Var = this.P;
+        if (uc3Var != null) {
+            uc3Var.i();
+        }
+    }
+
+    @Override
+    public final void w() {
+        this.W = true;
+    }
+
+    @Override
+    public final void x() {
+        this.W = false;
+    }
+
+    @Override
+    public final void y(dt4[] dt4VarArr, long j, long j2, a67 a67Var) {
+        this.N = j;
+    }
+
+    public void N(wb3 wb3Var) {
+    }
+
+    public void O(dt4 dt4Var) {
+    }
+
+    public dt4 P(dt4 dt4Var) {
+        return dt4Var;
+    }
+
+    public dt4 Q(dt4 dt4Var) {
+        return dt4Var;
     }
 }

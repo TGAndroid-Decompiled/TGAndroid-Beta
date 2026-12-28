@@ -1,43 +1,38 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pf9 implements Parcelable {
-    pf9 EF5;
-    public static final pf9[] a = {new Enum("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<pf9> CREATOR = new klf((byte) 1);
+import android.database.Observable;
+public final class pf9 extends Observable {
+    public final boolean a() {
+        return !((Observable) this).mObservers.isEmpty();
+    }
 
-    public static pf9 a(String str) {
-        pf9[] values;
-        for (pf9 pf9Var : values()) {
-            pf9Var.getClass();
-            if (str.equals("public-key")) {
-                return pf9Var;
-            }
+    public final void b() {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((qf9) ((Observable) this).mObservers.get(size)).a();
         }
-        throw new Exception(qz6.n("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    public static pf9 valueOf(String str) {
-        return (pf9) Enum.valueOf(pf9.class, str);
+    public final void c(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((qf9) ((Observable) this).mObservers.get(size)).e(i, i2);
+        }
     }
 
-    public static pf9[] values() {
-        return (pf9[]) a.clone();
+    public final void d(int i, int i2, Object obj) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((qf9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+        }
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public final void e(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((qf9) ((Observable) this).mObservers.get(size)).d(i, i2);
+        }
     }
 
-    @Override
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
+    public final void f(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((qf9) ((Observable) this).mObservers.get(size)).f(i, i2);
+        }
     }
 }

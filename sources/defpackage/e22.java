@@ -1,50 +1,81 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class e22 extends HashMap {
-    public final byte a;
-    public final Object b;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class e22 implements r42 {
+    public final v22 a;
 
-    public e22(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public e22(v22 v22Var) {
+        this.a = v22Var;
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.a) {
-            case 0:
-                byte b = ((h22) this.b).w;
-                qj9 qj9Var = (qj9) super.get(obj);
-                if (qj9Var == null) {
-                    g22 g22Var = (g22) obj;
-                    qj9 qj9Var2 = new qj9(g22Var.c, an.M(b), an.M(b));
-                    put(g22Var, qj9Var2);
-                    return qj9Var2;
-                }
-                return qj9Var;
-            default:
-                return super.get(obj);
+    public final void E() {
+        v22 v22Var = this.a;
+        r42 r42Var = v22Var.b1;
+        if (r42Var != null) {
+            r42Var.E();
+            return;
+        }
+        e eVar = v22Var.n1;
+        if (eVar instanceof r42) {
+            ((r42) eVar).E();
+        } else if (eVar instanceof u98) {
+            u98 u98Var = (u98) eVar;
+            try {
+                Intent intent = new Intent("android.intent.action.GET_CONTENT");
+                intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+                intent.setType("*/*");
+                u98Var.startActivityForResult(intent, 21);
+            } catch (Exception e) {
+                tg4.g(e, true);
+            }
         }
     }
 
     @Override
-    public final Object put(Object obj, Object obj2) {
-        String lowerCase;
-        switch (this.a) {
-            case 1:
-                String str = (String) obj;
-                String str2 = (String) obj2;
-                HashMap hashMap = ((ny7) this.b).f;
-                if (str == null) {
-                    lowerCase = str;
-                } else {
-                    lowerCase = str.toLowerCase();
-                }
-                hashMap.put(lowerCase, str2);
-                return (String) super.put(str, str2);
-            default:
-                return super.put(obj, obj2);
+    public final void Z() {
+        this.a.J0(true);
+    }
+
+    @Override
+    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        v22 v22Var = this.a;
+        r42 r42Var = v22Var.b1;
+        if (r42Var != null) {
+            r42Var.m(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+            return;
+        }
+        e eVar = v22Var.n1;
+        if (eVar instanceof r42) {
+            ((r42) eVar).m(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+        } else if (eVar instanceof u98) {
+            u98 u98Var = (u98) eVar;
+            ArrayList arrayList4 = new ArrayList();
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                ?? obj = new Object();
+                obj.c = (String) arrayList.get(i2);
+                arrayList4.add(obj);
+            }
+            u98Var.R1(arrayList4);
+        }
+    }
+
+    @Override
+    public final void o(ArrayList arrayList, boolean z, int i, long j) {
+        v22 v22Var = this.a;
+        r42 r42Var = v22Var.b1;
+        if (r42Var != null) {
+            r42Var.o(arrayList, z, i, j);
+            return;
+        }
+        e eVar = v22Var.n1;
+        if (eVar instanceof yv1) {
+            ((yv1) eVar).o(arrayList, z, i, j);
+        } else if (eVar instanceof u98) {
+            ((u98) eVar).R1(arrayList);
         }
     }
 }

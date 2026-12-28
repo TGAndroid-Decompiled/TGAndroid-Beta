@@ -1,51 +1,69 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class kwa implements View.OnTouchListener {
-    public final byte a;
-    public final Rect b;
-    public final bxa c;
+import android.os.Build;
+import android.text.Editable;
+import android.text.SpanWatcher;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class kwa implements TextWatcher, SpanWatcher {
+    public final Object a;
+    public final AtomicInteger b = new AtomicInteger(0);
 
-    public kwa(bxa bxaVar, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = bxaVar;
-                this.b = new Rect();
-                return;
-            default:
-                this.c = bxaVar;
-                this.b = new Rect();
-                return;
-        }
+    public kwa(Object obj) {
+        this.a = obj;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        o8 o8Var;
-        o8 o8Var2;
-        byte b = this.a;
-        bxa bxaVar = this.c;
-        Rect rect = this.b;
-        switch (b) {
-            case 0:
-                if (motionEvent.getActionMasked() == 0 && (o8Var = bxaVar.D2) != null && o8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        bxaVar.D2.d(true);
-                    }
-                }
-                return false;
-            default:
-                if (motionEvent.getActionMasked() == 0 && (o8Var2 = bxaVar.D2) != null && o8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        bxaVar.D2.d(true);
-                    }
-                }
-                return false;
+    public final void afterTextChanged(Editable editable) {
+        ((TextWatcher) this.a).afterTextChanged(editable);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
+    }
+
+    @Override
+    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() > 0 && (obj instanceof z2f)) {
+            return;
         }
+        ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
+    }
+
+    @Override
+    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        if (this.b.get() > 0 && (obj instanceof z2f)) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            if (i > i2) {
+                i = 0;
+            }
+            if (i3 > i4) {
+                i5 = i;
+                i6 = 0;
+                ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+            }
+        }
+        i5 = i;
+        i6 = i3;
+        ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+    }
+
+    @Override
+    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() > 0 && (obj instanceof z2f)) {
+            return;
+        }
+        ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
     }
 }

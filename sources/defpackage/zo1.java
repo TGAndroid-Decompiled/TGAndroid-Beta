@@ -1,42 +1,36 @@
 package defpackage;
-public final class zo1 implements Runnable {
-    public final byte a;
-    public final ica b;
 
-    public zo1(ica icaVar, byte b) {
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.function.ToIntFunction;
+import org.telegram.ui.ProfileActivity;
+public final class zo1 implements ToIntFunction {
+    public final byte a;
+    public final Object b;
+
+    public zo1(Object obj, byte b) {
         this.a = b;
-        this.b = icaVar;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
+    public final int applyAsInt(Object obj) {
         byte b = this.a;
-        ica icaVar = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                if (!icaVar.Q) {
-                    icaVar.Q = true;
-                    icaVar.a(new zo1(icaVar, (byte) 2), false);
-                    icaVar.s.invalidate();
-                    return;
-                }
-                return;
+                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
             case 1:
-                icaVar.dismiss();
-                return;
+                RectF rectF = ProfileActivity.o7;
+                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
             case 2:
-                icaVar.getClass();
-                an.h3(new zo1(icaVar, (byte) 4));
-                return;
-            case 3:
-                an.h3(new zo1(icaVar, (byte) 5));
-                return;
-            case 4:
-                icaVar.c();
-                return;
+                return ((SpannableStringBuilder) obj2).getSpanStart((ct9) obj);
             default:
-                icaVar.b();
-                return;
+                return ((int[]) ((IdentityHashMap) obj2).get((qhc) obj))[1];
         }
     }
 }

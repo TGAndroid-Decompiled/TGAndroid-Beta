@@ -1,33 +1,43 @@
 package defpackage;
-public final class u4e implements Runnable {
-    public final byte a;
-    public final m5e b;
 
-    public u4e(m5e m5eVar, byte b) {
-        this.a = b;
-        this.b = m5eVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class u4e extends TLMethod {
+    public Boolean canceled;
+    private int flags;
+    public p5c peer;
+    public String subscription_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        m5e m5eVar = this.b;
-        switch (b) {
-            case 0:
-                if (m5eVar.i()) {
-                    m5eVar.j();
-                    return;
-                }
-                return;
-            default:
-                c5e c5eVar = m5eVar.N;
-                c5eVar.I1(true);
-                a5e a5eVar = m5eVar.y;
-                a5eVar.I1(true);
-                m5eVar.Q.a(true, true);
-                an.a4(a5eVar);
-                an.a4(c5eVar);
-                return;
+    public final String getName() {
+        return "payments.changeStarsSubscription";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-948500360);
+        int i = this.flags;
+        if (this.canceled != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.subscription_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.canceled.booleanValue());
         }
     }
 }

@@ -1,14 +1,30 @@
 package defpackage;
+public final class nda implements Runnable {
+    public final byte a;
+    public final vfa b;
+    public final gwc c;
 
-import java.util.ArrayList;
-public interface nda {
-    fv6 F();
+    public nda(vfa vfaVar, gwc gwcVar, byte b) {
+        this.a = b;
+        this.b = vfaVar;
+        this.c = gwcVar;
+    }
 
-    fv6 H();
-
-    boolean J(int i);
-
-    void L(ArrayList arrayList);
-
-    void k(int i);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        gwc gwcVar = this.c;
+        vfa vfaVar = this.b;
+        switch (b) {
+            case 0:
+                vfaVar.getMessagesController().d4(gwcVar.pts, -1, gwcVar.pts_count);
+                return;
+            case 1:
+                vfaVar.getMessagesController().d4(gwcVar.pts, -1, gwcVar.pts_count);
+                return;
+            default:
+                vfaVar.getMessagesController().d4(gwcVar.pts, -1, gwcVar.pts_count);
+                return;
+        }
+    }
 }

@@ -1,45 +1,67 @@
 package defpackage;
-public final class oi4 {
-    public final Long a;
-    public final int b;
-    public final String c;
 
-    public oi4(Long l, int i, String str) {
-        this.a = l;
-        this.b = i;
-        this.c = str;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class oi4 implements RequestDelegate {
+    public final byte a;
+    public final ej4 b;
+
+    public oi4(ej4 ej4Var, byte b) {
+        this.a = b;
+        this.b = ej4Var;
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof oi4) && obj.toString().equals(toString())) {
-            return true;
+    @Override
+    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final ej4 ej4Var = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ej4 ej4Var2 = ej4Var;
+                        switch (b2) {
+                            case 0:
+                                ej4Var2.I = 0;
+                                if (tL_error2 == null) {
+                                    du2.v(null, 2131750665, u41.b0(ej4Var2), 2131623990, 36);
+                                    return;
+                                }
+                                return;
+                            default:
+                                ej4Var2.o0(tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                ej4Var.getClass();
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ej4 ej4Var2 = ej4Var;
+                        switch (b2) {
+                            case 0:
+                                ej4Var2.I = 0;
+                                if (tL_error2 == null) {
+                                    du2.v(null, 2131750665, u41.b0(ej4Var2), 2131623990, 36);
+                                    return;
+                                }
+                                return;
+                            default:
+                                ej4Var2.o0(tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return toString().hashCode();
-    }
-
-    public final String toString() {
-        String l;
-        StringBuilder sb = new StringBuilder();
-        String str = "-";
-        Long l2 = this.a;
-        if (l2 == null) {
-            l = "-";
-        } else {
-            l = l2.toString();
-        }
-        sb.append(l);
-        sb.append("#");
-        sb.append(this.b);
-        sb.append(" ");
-        String str2 = this.c;
-        if (str2 != null) {
-            str = str2;
-        }
-        sb.append(str);
-        return sb.toString();
     }
 }

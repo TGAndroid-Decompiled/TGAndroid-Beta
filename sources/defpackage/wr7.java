@@ -1,19 +1,14 @@
 package defpackage;
-public final class wr7 implements Runnable {
-    public final byte a;
-    public final at7 b;
-    public final long c;
-    public final boolean d;
 
-    public wr7(at7 at7Var, long j, boolean z, byte b) {
-        this.a = b;
-        this.b = at7Var;
-        this.c = j;
-        this.d = z;
-    }
+import android.view.View;
+public interface wr7 {
+    void k(int i, View view);
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wr7.run():void");
-    }
+    void m(View view, int i, int i2, int i3, int i4, int i5);
+
+    boolean n(View view, View view2, int i, int i2);
+
+    void q(View view, View view2, int i, int i2);
+
+    void r(View view, int i, int i2, int[] iArr, int i3);
 }

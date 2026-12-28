@@ -1,73 +1,227 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Typeface;
 import android.text.TextUtils;
-import android.util.LruCache;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-public final class yfe {
-    public final int a;
-    public final LruCache b = new LruCache(100);
-    public final HashMap c = new HashMap();
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class yfe extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ji2 c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public float h;
 
-    public yfe(int i) {
-        this.a = i;
+    static {
+        new bo("animationProgress", (byte) 18);
     }
 
-    public final uud a(String str, String str2, qhe qheVar) {
-        TLMethod<?> tLMethod;
-        if (TextUtils.isEmpty(str2)) {
-            LruCache lruCache = this.b;
-            xfe xfeVar = (xfe) lruCache.get(str);
-            if (xfeVar != null) {
-                long j = xfeVar.a;
-                if (System.currentTimeMillis() - xfeVar.b < 3600000) {
-                    qheVar.a(Long.valueOf(j));
-                    mk4.b("resolve username from cache " + str + " " + j);
-                    return null;
-                }
-                lruCache.remove(str);
-            }
+    public yfe(Context context) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        this.f = 50;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        cke.X(textView, aje.A6, null);
+        vs8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (ki6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
-        HashMap hashMap = this.c;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList != null) {
-            arrayList.add(qheVar);
-            return null;
+        textView.setGravity(i | 16);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        boolean z = ki6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
         }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(qheVar);
-        hashMap.put(str, arrayList2);
-        Typeface typeface = an.a;
-        try {
-            Double.parseDouble(str);
-            ?? tLMethod2 = new TLMethod();
-            tLMethod2.phone = str;
-            tLMethod = tLMethod2;
-        } catch (NumberFormatException unused) {
-            ?? tLMethod3 = new TLMethod();
-            tLMethod3.username = str;
-            if (!TextUtils.isEmpty(str2)) {
-                tLMethod3.referer = str2;
-            }
-            tLMethod = tLMethod3;
+        int i5 = i2 | 48;
+        if (z) {
+            f = 21.0f;
+        } else {
+            f = 64.0f;
         }
-        return new uud(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, new x3b(this, str, (byte) 26)), (byte) 4);
+        if (z) {
+            f2 = 64.0f;
+        } else {
+            f2 = 21.0f;
+        }
+        addView(textView, nqh.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        cke.X(textView2, aje.t6, null);
+        textView2.setTextSize(1, 13.0f);
+        if (ki6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView2.setGravity(i3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setEllipsize(truncateAt);
+        boolean z2 = ki6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i6 = i4 | 48;
+        if (z2) {
+            f3 = 21.0f;
+        } else {
+            f3 = 64.0f;
+        }
+        if (z2) {
+            f4 = 64.0f;
+        } else {
+            f4 = 21.0f;
+        }
+        addView(textView2, nqh.d(-2, -2.0f, i6, f3, 36.0f, f4, 0.0f));
+        ji2 ji2Var = new ji2(21, null, context);
+        this.c = ji2Var;
+        ji2Var.setDrawUnchecked(true);
+        ji2Var.setDrawBackgroundAsArc(10);
+        ji2Var.setDuration(100L);
+        ji2Var.b(aje.b7, aje.d7, aje.e7);
+        addView(ji2Var, nqh.d(20, 20.0f, (ki6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        setClipChildren(false);
     }
 
-    public final void b(TLRPC.User user, TLRPC.User user2) {
-        String str;
-        if (user != null && user2 != null && (str = user.username) != null && !TextUtils.equals(str, user2.username)) {
-            String str2 = user.username;
-            LruCache lruCache = this.b;
-            lruCache.remove(str2);
-            String str3 = user2.username;
-            if (str3 != null) {
-                lruCache.put(str3, new xfe(user2.id));
-            }
+    public void setAnimationProgress(float f) {
+        this.h = f;
+        getMeasuredWidth();
+        nm.M(40.0f);
+        getMeasuredHeight();
+    }
+
+    public final void b(String str, String str2, boolean z, boolean z2) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        this.d = z2;
+        textView2.setVisibility(0);
+        this.e = z;
+        if (z) {
+            textView2.setLines(0);
+            textView2.setMaxLines(0);
+            textView2.setSingleLine(false);
+            textView2.setEllipsize(null);
+            textView2.setPadding(0, 0, 0, nm.M(11.0f));
+        } else {
+            textView2.setLines(1);
+            textView2.setMaxLines(1);
+            textView2.setSingleLine(true);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            textView2.setPadding(0, 0, 0, 0);
         }
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -2;
+        layoutParams.topMargin = nm.M(10.0f);
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z2);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (ki6.a0) {
+                M = 0.0f;
+            } else {
+                M = nm.M(64.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ki6.a0) {
+                i = nm.M(64.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.checkbox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.a.q);
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        TextView textView = this.b;
+        if (textView != null) {
+            sb.append("\n");
+            sb.append(textView.getText());
+        }
+        accessibilityNodeInfo.setText(sb);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        if (this.e) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
+            return;
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.b.getVisibility() == 0) {
+            f = 64.0f;
+        } else {
+            f = this.f;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(nm.M(f) + (this.d ? 1 : 0), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        motionEvent.getX();
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public void setBackgroundColor(int i) {
+        clearAnimation();
+        super.setBackgroundColor(i);
+    }
+
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public void setHeight(int i) {
+        this.f = i;
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+    }
+
+    public void setTypeface(Typeface typeface) {
+        this.a.setTypeface(typeface);
     }
 }

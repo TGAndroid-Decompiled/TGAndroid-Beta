@@ -1,27 +1,41 @@
 package defpackage;
-public enum n0e extends u0e {
-    public n0e() {
-        super("AfterDoctypeSystemIdentifier", 64);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class n0e extends TLMethod {
+    public int add_offset;
+    private int flags;
+    public int limit;
+    public int max_id;
+    public int min_id;
+    public int offset_id;
+    public p5c peer;
+    public int top_msg_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return pcd.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char d = in1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            pyd pydVar = u0e.a;
-            if (d != '>') {
-                if (d != 65535) {
-                    eydVar.m(this);
-                    eydVar.c = u0e.G0;
-                    return;
-                }
-                eydVar.l(this);
-                eydVar.j();
-                eydVar.c = pydVar;
-                return;
-            }
-            eydVar.j();
-            eydVar.c = pydVar;
+    public final String getName() {
+        return "messages.getUnreadPollVotes";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1126722802);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.min_id);
     }
 }

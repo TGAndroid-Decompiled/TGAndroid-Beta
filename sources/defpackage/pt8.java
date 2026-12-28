@@ -1,157 +1,108 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import java.util.ArrayList;
-public final class pt8 extends x8b {
-    public final zpd b0;
-    public ArrayList c0;
-    public boolean d0;
-    public Layout e0;
-    public wn f0;
-    public boolean g0;
-    public wn6 h0;
-    public Layout i0;
-    private Path j0;
+import org.telegram.messenger.a;
+public final class pt8 {
+    public static pt8 j;
+    public final ot8 a;
+    public final Paint b;
+    public Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public nt8 f;
+    public nt8 g;
+    public final nt8 h;
+    public int i;
 
-    public pt8(Context context, nt8 nt8Var, zpd zpdVar, final jhe jheVar, final lhe lheVar) {
-        super(context);
-        setClearLinkOnLongPress(false);
-        setDisablePaddingsOffsetY(false);
-        this.J = new oj6(this) {
-            public final pt8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = jheVar;
-                pt8 pt8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((jhe) obj).a(clickableSpan, pt8Var);
-                        return;
-                    default:
-                        ((lhe) obj).a(clickableSpan, pt8Var, new vp8(pt8Var, (byte) 9));
-                        return;
-                }
-            }
-        };
-        this.K = new oj6(this) {
-            public final pt8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = lheVar;
-                pt8 pt8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((jhe) obj).a(clickableSpan, pt8Var);
-                        return;
-                    default:
-                        ((lhe) obj).a(clickableSpan, pt8Var, new vp8(pt8Var, (byte) 9));
-                        return;
-                }
-            }
-        };
-        this.b0 = zpdVar;
-        vah.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
-        setLinkTextColor(-8796932);
-        setTextColor(-1);
-        setHighlightColor(872415231);
-        setGravity(tzg.y() | 16);
-        setTextSize(1, 16.0f);
-        setOnClickListener(new pw6(nt8Var, (byte) 22));
+    public pt8() {
+        ot8 ot8Var = new ot8(aje.uk, aje.vk, aje.wk, aje.xk, null);
+        this.a = ot8Var;
+        ot8 ot8Var2 = new ot8(aje.Ok, aje.Pk, -1, -1, null);
+        this.b = ot8Var.f;
+        this.e = a.b.getDrawable(2131232322).mutate();
+        this.f = c(a.b.getDrawable(2131232377), ot8Var);
+        this.h = c(a.b.getDrawable(2131232377), ot8Var2);
+        this.g = c(a.b.getDrawable(2131232324), ot8Var);
+        this.d = a.b.getDrawable(2131232322).mutate();
+        ot8Var.a();
+        b();
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pt8.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ao.release(this, this.f0);
-        this.c0 = gj9.g(null, this.c0);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        zpd zpdVar = this.b0;
-        if (zpdVar != null && zpdVar.w()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            if (getStaticTextLayout() != null && zpdVar.p0 == this) {
-                zpdVar.V(canvas);
-            }
-            canvas.restore();
+    public static nt8 c(Drawable drawable, ot8 ot8Var) {
+        if (drawable == null) {
+            return null;
         }
-        super.onDraw(canvas);
-        if (this.e0 != getLayout()) {
-            boolean z = true;
-            int i = 0;
-            this.f0 = ao.update(0, this, this.f0, getLayout());
-            this.c0 = gj9.g(getLayout(), this.c0);
-            if (getLayout() == null || !(getLayout().getText() instanceof Spanned) || ((fj9[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), fj9.class)).length <= 0) {
-                z = false;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int minimumHeight = drawable.getMinimumHeight();
+        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
+        drawable.draw(canvas);
+        ot8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        ot8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
+        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, ot8Var.f);
+        ot8Var.f.setXfermode(null);
+        int[] iArr = ot8Var.l;
+        ?? bitmapDrawable = new BitmapDrawable(a.b.getResources(), createBitmap);
+        bitmapDrawable.b = drawable;
+        int[] iArr2 = new int[iArr.length];
+        bitmapDrawable.a = iArr2;
+        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
+        return bitmapDrawable;
+    }
+
+    public static pt8 d() {
+        pt8 pt8Var = j;
+        if (pt8Var == null) {
+            pt8 pt8Var2 = new pt8();
+            j = pt8Var2;
+            return pt8Var2;
+        }
+        return pt8Var;
+    }
+
+    public final nt8 a(nt8 nt8Var) {
+        ot8 ot8Var = this.a;
+        int[] iArr = ot8Var.l;
+        int i = iArr[0];
+        int[] iArr2 = nt8Var.a;
+        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
+            return nt8Var;
+        }
+        return c(nt8Var.b, ot8Var);
+    }
+
+    public final void b() {
+        int i = aje.t9;
+        if (aje.v0(null, i, false) != this.i) {
+            this.i = aje.v0(null, i, false);
+            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
+        }
+        this.f = a(this.f);
+        this.g = a(this.g);
+    }
+
+    public final Paint e() {
+        if (gj7.w1(b6f.w0).T3()) {
+            Paint paint = this.c;
+            if (paint == null) {
+                paint = new Paint(1);
+                this.c = paint;
             }
-            this.d0 = z;
-            if (z) {
-                i = 32;
-            }
-            vah.a(this, 16.0f, 8.0f, i + 16, 8.0f);
-            this.e0 = getLayout();
+            paint.setColor(aje.v0(null, aje.xi, false));
+            return this.c;
         }
+        return this.b;
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        this.f0 = ao.update(0, this, this.f0, getLayout());
-        this.c0 = gj9.g(getLayout(), this.c0);
-    }
-
-    public void setLoading(boolean z) {
-        if (this.g0 == z) {
-            return;
-        }
-        this.g0 = z;
-        invalidate();
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        boolean z2;
-        if (z != isPressed()) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        super.setPressed(z);
-        if (z2) {
-            invalidate();
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.h0 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void f(float f, float f2, int i, int i2) {
+        this.a.d(0, f, 0, i, f2, i2);
     }
 }

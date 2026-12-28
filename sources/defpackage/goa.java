@@ -1,43 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class goa implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-    public final a38 f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class goa implements re, vl7 {
+    public final uqa a;
+    public final TL_stories.StoryItem b;
 
-    public goa(wpa wpaVar, int i, TLRPC.Message message, int i2, int i3, TLRPC.Message message2, vh7 vh7Var, int i4) {
-        this.a = (byte) 0;
-        this.f = wpaVar;
-        this.b = i;
-        this.h = message;
-        this.d = i2;
-        this.e = i3;
-        this.n = message2;
-        this.r = vh7Var;
-        this.c = i4;
+    public goa(uqa uqaVar, TL_stories.StoryItem storyItem) {
+        this.a = uqaVar;
+        this.b = storyItem;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.goa.run():void");
+    public final void a(String str) {
+        this.a.F0(this.b, str);
     }
 
-    public goa(lvb lvbVar, qub qubVar, int i, int i2, urb urbVar, boolean z, boolean z2, Runnable runnable, byte b) {
-        this.a = b;
-        this.f = lvbVar;
-        this.h = qubVar;
-        this.b = i;
-        this.c = i2;
-        this.n = urbVar;
-        this.d = z;
-        this.e = z2;
-        this.r = runnable;
+    @Override
+    public final void u(ze zeVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        uqa uqaVar = this.a;
+        e eVar = uqaVar.k1;
+        eVar.getMessagesController().S1().r(arrayList, uqaVar.c1);
+        u41.b0(eVar).Q(2131624068, 36, ki6.G(1, "StoriesDeleted", new Object[0])).j();
+        uqaVar.E(false);
     }
 }

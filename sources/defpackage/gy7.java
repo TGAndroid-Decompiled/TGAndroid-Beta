@@ -1,44 +1,36 @@
 package defpackage;
-public final class gy7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final float g;
-    public final int h;
-    public final int i;
-    public final boolean j;
-    public final boolean k;
-    public final int l;
-    public final int m;
-    public final int n;
-    public final boolean o;
-    public final int p;
-    public final int q;
-    public final int r;
-    public final int s;
 
-    public gy7(int i, int i2, int i3, int i4, int i5, int i6, float f, int i7, int i8, boolean z, boolean z2, int i9, int i10, int i11, boolean z3, int i12, int i13, int i14, int i15) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = f;
-        this.h = i7;
-        this.i = i8;
-        this.j = z;
-        this.k = z2;
-        this.l = i9;
-        this.m = i10;
-        this.n = i11;
-        this.o = z3;
-        this.p = i12;
-        this.q = i13;
-        this.r = i14;
-        this.s = i15;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class gy7 implements Runnable {
+    public final byte a;
+    public final hy7 b;
+    public final String c;
+
+    public gy7(hy7 hy7Var, String str, byte b) {
+        this.a = b;
+        this.b = hy7Var;
+        this.c = str;
+    }
+
+    @Override
+    public final void run() {
+        boolean z = true;
+        switch (this.a) {
+            case 0:
+                hy7 hy7Var = this.b;
+                String str = this.c;
+                hy7Var.getClass();
+                nm.h3(new gy7(hy7Var, str, (byte) 1));
+                return;
+            default:
+                hy7 hy7Var2 = this.b;
+                String str2 = this.c;
+                v3a v3aVar = hy7Var2.h;
+                int i = hy7Var2.n.s;
+                v3aVar.g(str2, true, (i == 1 || i == 3) ? false : false, true, false, 0L, false, 0, 0);
+                Utilities.g.b(new jg7(hy7Var2, str2, new ArrayList(hy7Var2.n.x), (byte) 24));
+                return;
+        }
     }
 }

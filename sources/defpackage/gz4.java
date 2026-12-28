@@ -1,10 +1,10 @@
 package defpackage;
-public final class gz4 extends RuntimeException {
-    public final yx4 a;
+public final class gz4 {
+    public oy4 a;
+    public final uu6 b;
 
-    public gz4(yx4 yx4Var, String str) {
-        super(str);
-        yx4Var.getClass();
-        this.a = yx4Var;
+    public gz4(oy4 oy4Var, uu6 uu6Var) {
+        this.a = oy4Var;
+        this.b = uu6Var;
     }
 }

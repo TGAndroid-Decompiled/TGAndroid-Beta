@@ -1,207 +1,218 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.graphics.RectF;
-import android.view.GestureDetector;
+import android.text.Spannable;
+import android.text.TextPaint;
+import android.view.Menu;
 import android.view.MotionEvent;
-import android.view.View;
-public final class vd8 extends View {
-    public final go H;
-    public zr9 I;
-    public float J;
-    public float K;
-    public l0c L;
-    public Runnable M;
-    public boolean N;
-    public ud8 O;
-    public final Paint a;
-    public final Paint b;
-    private Path c;
-    public final hk3 d;
-    public final RectF e;
-    public boolean f;
-    public boolean h;
-    public float n;
-    public float r;
-    public long s;
-    public boolean w;
-    public final go x;
-    public final go y;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.NumberTextView;
+public final class vd8 extends ChatActivityEnterView {
+    public ValueAnimator A9;
+    public int B9;
+    public int C9;
+    public int D9;
+    public final bf8 E9;
 
-    public vd8(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new Path();
-        this.e = new RectF();
-        this.w = true;
-        this.x = new go(this);
-        this.y = new go(this);
-        this.H = new go(this);
-        this.L = new l0c(1.0f, 0.016773745f, -1);
-        this.N = true;
-        this.d = new hk3(context, new td8(this));
-        paint2.setColor(-1);
-        paint2.setShadowLayer(an.M(4.0f), 0.0f, an.M(2.0f), 1342177280);
-        paint.setColor(1090519039);
-        paint.setShadowLayer(an.M(3.0f), 0.0f, an.M(1.0f), 637534208);
+    public vd8(bf8 bf8Var, Activity activity, bf8 bf8Var2, gw0 gw0Var) {
+        super(activity, bf8Var2, null, true, gw0Var);
+        this.E9 = bf8Var;
     }
 
-    public final void a(float f, float f2, float f3, Canvas canvas, boolean z) {
-        if (z) {
-            RectF rectF = an.P;
-            rectF.set((f - f3) - an.M(6.0f), (f2 - f3) - an.M(6.0f), f + f3 + an.M(6.0f), f2 + f3 + an.M(6.0f));
-            canvas.saveLayerAlpha(rectF, (int) (this.r * 255.0f), 31);
-        }
-        canvas.drawCircle(f, f2, f3, this.b);
-        if (z) {
-            canvas.restore();
-        }
-    }
-
-    public final void b(float f, float f2) {
-        this.J = f;
-        this.K = f2;
-        invalidate();
+    public final void A3() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vd8.A3():void");
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.s);
-        this.s = System.currentTimeMillis();
-        ud8 ud8Var = this.O;
-        if (ud8Var != null) {
-            f = ud8Var.get();
+    public final void H0(Menu menu) {
+        yv1.M6(menu, null, false, !this.E9.s1.f, true, true);
+    }
+
+    @Override
+    public final boolean K1() {
+        long messageMinPrice;
+        int i;
+        int i2;
+        if (this.s2.getAlpha() < 0.5f) {
+            u1();
+            return false;
+        }
+        bf8 bf8Var = this.E9;
+        if (bf8Var.s1.f) {
+            long j = bf8Var.o3;
+            messageMinPrice = bf8Var.getMessageMinPrice();
+            long max = Math.max(j, messageMinPrice);
+            TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
+            CharSequence k0 = xa7.k0(textWithEntities, false, false, new TextPaint());
+            int length = k0.length();
+            int[] iArr = gj7.w1(bf8Var.g2).Z3;
+            if (iArr != null && iArr.length > 2) {
+                i = iArr[2];
+            } else {
+                i = 400;
+            }
+            if (length > i) {
+                NumberTextView numberTextView = this.f0;
+                if (numberTextView != null) {
+                    nm.F3(3.5f, numberTextView, null);
+                    try {
+                        this.f0.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                }
+                return false;
+            }
+            if (!bf8Var.p0(true)) {
+                if (k0 instanceof Spannable) {
+                    Spannable spannable = (Spannable) k0;
+                    i2 = ((nn[]) spannable.getSpans(0, k0.length(), nn.class)).length + ((kz3[]) spannable.getSpans(0, k0.length(), kz3.class)).length;
+                } else {
+                    i2 = 0;
+                }
+                int i3 = (int) max;
+                if (i2 > rm5.b(bf8Var.g2, i3, 2) || k0.length() > rm5.b(bf8Var.g2, i3, 1)) {
+                    bf8Var.B0();
+                    return false;
+                }
+            }
+            bf8Var.p0.n(textWithEntities, max);
+            this.I0.setText("");
+            nm.x1(this);
+            bf8Var.o3 = 0L;
+            bf8Var.b0(true);
+            Q(true);
+            return true;
+        }
+        return super.K1();
+    }
+
+    @Override
+    public final void K2(int i, boolean z) {
+        super.K2(i, z);
+        A3();
+    }
+
+    @Override
+    public final boolean L1(boolean z, int i, int i2, long j, boolean z2) {
+        bf8 bf8Var = this.E9;
+        if (gj7.w1(bf8Var.g2).B2()) {
+            jog.b(bf8Var.g2);
+            return false;
+        }
+        return super.L1(z, i, i2, j, z2);
+    }
+
+    @Override
+    public final void O2(boolean z) {
+        boolean z2;
+        bf8 bf8Var = this.E9;
+        if (!bf8Var.j1 && !bf8Var.k1) {
+            z2 = false;
         } else {
-            f = this.L.c;
+            z2 = true;
         }
-        float f2 = this.x.f(false, f);
-        float f3 = this.y.f(false, this.J);
-        float f4 = this.H.f(false, this.K);
-        boolean z = this.h;
-        float f5 = this.n;
-        if (z) {
-            if (f5 != 1.0f) {
-                this.n = qz6.A((float) min, 200.0f, f5, 1.0f);
-                invalidate();
+        P2(z2, z);
+    }
+
+    @Override
+    public final void Y1(float f, float f2, float f3, boolean z) {
+        LinearLayout linearLayout = this.E9.K1;
+        if (linearLayout != null) {
+            linearLayout.setTranslationX((1.0f - f3) * f);
+        }
+        super.Y1(f, f2, f3, z);
+    }
+
+    @Override
+    public final void d1() {
+        A3();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float f;
+        TextView textView;
+        TextView textView2;
+        if (!isEnabled()) {
+            RectF rectF = nm.P;
+            float width = getWidth();
+            bf8 bf8Var = this.E9;
+            if (bf8Var.M1 != null) {
+                f = this.H * 1.5f;
+            } else {
+                f = 0.0f;
             }
-        } else if (f5 != 0.0f) {
-            this.n = xr1.v((float) min, 200.0f, f5, 0.0f);
-            invalidate();
-        }
-        boolean z2 = this.f;
-        float f6 = this.r;
-        if (z2) {
-            if (f6 != 1.0f) {
-                this.r = qz6.A((float) min, 200.0f, f6, 1.0f);
-                invalidate();
+            rectF.set(0.0f, 0.0f, width + f, getHeight());
+            boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
+            if (motionEvent.getAction() == 0) {
+                if (contains && (textView2 = bf8Var.M1) != null) {
+                    textView2.setPressed(true);
+                }
+            } else if (motionEvent.getAction() == 1) {
+                TextView textView3 = bf8Var.M1;
+                if (textView3 != null) {
+                    if (contains && textView3.isPressed()) {
+                        bf8Var.S0();
+                    }
+                    bf8Var.M1.setPressed(false);
+                }
+            } else if (motionEvent.getAction() == 3 && (textView = bf8Var.M1) != null) {
+                textView.setPressed(false);
             }
-        } else if (f6 != 0.0f) {
-            this.r = xr1.v((float) min, 200.0f, f6, 0.0f);
+            TextView textView4 = bf8Var.M1;
+            if (textView4 == null || !textView4.isPressed()) {
+                return false;
+            }
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final int getMessagesCount() {
+        if (this.E9.s1.f) {
+            return 1;
+        }
+        return super.getMessagesCount();
+    }
+
+    @Override
+    public final long getStarsPrice() {
+        long messageMinPrice;
+        bf8 bf8Var = this.E9;
+        if (bf8Var.s1.f) {
+            messageMinPrice = bf8Var.getMessageMinPrice();
+            return Math.max(messageMinPrice, bf8Var.o3);
+        }
+        return super.getStarsPrice();
+    }
+
+    @Override
+    public final boolean m2(Runnable runnable) {
+        this.E9.X(runnable);
+        return true;
+    }
+
+    @Override
+    public final void n1(int i, int i2) {
+        bf8 bf8Var = this.E9;
+        if (bf8Var.F1 != null) {
+            this.f4 = true;
+            this.C9 = this.I0.getMeasuredHeight();
+            this.D9 = this.I0.getScrollY();
             invalidate();
-        }
-        RectF rectF = this.e;
-        float height = rectF.height();
-        int M = an.M(16.0f);
-        int M2 = an.M(3.0f);
-        int M3 = an.M(3.0f);
-        this.c.rewind();
-        this.c.moveTo(0.0f, 0.0f);
-        RectF rectF2 = an.P;
-        int i = -M3;
-        int i2 = -M;
-        rectF2.set(an.Y1(this.r, i, i2), 0.0f, an.Y1(this.r, M3, M), an.Y1(this.r, M3, M) << 1);
-        this.c.arcTo(rectF2, -90.0f, 90.0f);
-        this.c.lineTo(an.Y1(this.r, M3, M2), height);
-        rectF2.set(an.Y1(this.r, i, -M2), height - (M2 << 1), an.Y1(this.r, M3, M2), height);
-        this.c.arcTo(rectF2, 0.0f, 180.0f);
-        float f7 = M;
-        this.c.lineTo(an.Y1(this.r, i, i2), f7);
-        rectF2.set(an.Y1(this.r, i, i2), 0.0f, an.Y1(this.r, M3, M), M << 1);
-        this.c.arcTo(rectF2, -180.0f, 90.0f);
-        this.c.close();
-        if (this.n != 0.0f) {
-            rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.saveLayerAlpha(rectF2, (int) ((1.0f - this.n) * 255.0f), 31);
-        }
-        canvas.save();
-        d93 d93Var = d93.f;
-        canvas.translate(d93Var.getInterpolation(this.r) * an.M(32.0f), rectF.top);
-        canvas.drawPath(this.c, this.a);
-        canvas.restore();
-        float f8 = (f2 - f3) / (f4 - f3);
-        float f9 = M2 * 1.5f;
-        a(d93Var.getInterpolation(this.r) * an.M(32.0f), x0h.a(kl4.z(1.0f, f8, rectF.height(), rectF.top), rectF.top + f7, rectF.bottom - Math.min(f9, f7)), an.V1(an.M(12.0f), an.V1(Math.min(f9, f7), f7, f8), this.r), canvas, false);
-        if (this.N && this.r != 0.0f && this.w && this.I != null) {
-            zr9 zr9Var = this.I;
-            float f10 = zr9Var.c.g.a;
-            a(getWidth() / 2.0f, getHeight() / 2.0f, zr9Var.getCurrentBrush().g() * w50.y(f10, 0.043945312f, f2, 0.00390625f * f10) * this.I.getCurrentBrush().f(), canvas, true);
-        }
-        if (this.n != 0.0f) {
-            canvas.restore();
+            bf8Var.invalidate();
+            this.B9 = bf8Var.F1.getBackgroundTop();
         }
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int height = (int) (getHeight() * 0.3f);
-        this.e.set(0.0f, (getHeight() - height) / 2.0f, an.M(32.0f), (getHeight() + height) / 2.0f);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean onTouchEvent = ((GestureDetector) this.d.b).onTouchEvent(motionEvent);
-        if (motionEvent.getActionMasked() != 1 && motionEvent.getActionMasked() != 3) {
-            return onTouchEvent;
-        }
-        this.f = false;
-        invalidate();
-        return onTouchEvent;
-    }
-
-    public void setBrushWeight(float f) {
-        this.L.c = f;
-        invalidate();
-    }
-
-    public void setColorSwatch(l0c l0cVar) {
-        this.L = l0cVar;
-        invalidate();
-    }
-
-    public void setDrawCenter(boolean z) {
-        this.N = z;
-        invalidate();
-    }
-
-    public void setOnUpdate(Runnable runnable) {
-        this.M = runnable;
-    }
-
-    public void setRenderView(zr9 zr9Var) {
-        this.I = zr9Var;
-    }
-
-    public void setShowPreview(boolean z) {
-        this.w = z;
-        invalidate();
-    }
-
-    public void setValueOverride(ud8 ud8Var) {
-        this.O = ud8Var;
-        invalidate();
-    }
-
-    public void setViewHidden(boolean z) {
-        this.h = z;
-        invalidate();
+    public final boolean x() {
+        return this.E9.p0(true);
     }
 }

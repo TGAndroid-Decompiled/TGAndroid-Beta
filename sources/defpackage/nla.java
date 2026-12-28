@@ -1,26 +1,36 @@
 package defpackage;
+public final class nla implements Runnable {
+    public final byte a;
+    public final rma b;
 
-import android.content.Context;
-import android.view.View;
-public final class nla extends oo9 implements tpb {
-    public final ema i3;
-    public final ema j3;
-
-    public nla(ema emaVar, Context context, ua3 ua3Var) {
-        super(context, ua3Var);
-        this.j3 = emaVar;
-        this.i3 = emaVar;
+    public nla(rma rmaVar, byte b) {
+        this.a = b;
+        this.b = rmaVar;
     }
 
     @Override
-    public final void b(int[] iArr) {
-        iArr[0] = an.M(this.i3.e);
-        iArr[1] = getMeasuredHeight();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        this.j3.n = View.MeasureSpec.getSize(i2);
-        super.onMeasure(i, i2);
+    public final void run() {
+        byte b = this.a;
+        rma rmaVar = this.b;
+        switch (b) {
+            case 0:
+                rmaVar.u2 = true;
+                iv4 iv4Var = rmaVar.s2;
+                iv4Var.r.setText("");
+                nm.J3(iv4Var.r);
+                return;
+            default:
+                yt6 yt6Var = new yt6((byte) 22);
+                if (rmaVar.d) {
+                    iv4 iv4Var2 = rmaVar.s2;
+                    if (iv4Var2 != null) {
+                        nm.x1(iv4Var2.r);
+                    }
+                    nm.i3(yt6Var, 300L);
+                    return;
+                }
+                yt6Var.run();
+                return;
+        }
     }
 }

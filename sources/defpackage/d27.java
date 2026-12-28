@@ -1,22 +1,16 @@
 package defpackage;
+public final class d27 {
+    public final j17 a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-import android.content.Context;
-import android.media.session.MediaController;
-import java.util.ArrayList;
-import java.util.HashMap;
-public class d27 {
-    public final MediaController a;
-    public final Object b = new Object();
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final ra7 e;
-
-    public d27(Context context, ra7 ra7Var) {
-        this.e = ra7Var;
-        MediaController mediaController = new MediaController(context, ra7Var.b);
-        this.a = mediaController;
-        if (ra7Var.a() == null) {
-            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new i63(this));
-        }
+    public d27(j17 j17Var, int i, boolean z, boolean z2, boolean z3) {
+        this.a = j17Var;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

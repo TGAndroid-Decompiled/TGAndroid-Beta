@@ -1,32 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-public final class ltd extends FrameLayout {
-    public final int a;
-    public final Rect b;
-    public final jud c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class ltd extends TLMethod {
+    public ArrayList<c3c> contacts = new ArrayList<>();
 
-    public ltd(jud judVar, Context context, int i, Rect rect) {
-        super(context);
-        this.c = judVar;
-        this.a = i;
-        this.b = rect;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (2010127419 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.imported = new ArrayList<>();
+            tLObject2.popular_invites = new ArrayList<>();
+            tLObject2.retry_contacts = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (k7d) TLObject.TLdeserialize("contacts.importedContacts", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        jud judVar = this.c;
-        Drawable drawable = judVar.r;
-        Rect rect = this.b;
-        if (this.a == 0) {
-            drawable.setBounds(judVar.a0.getLeft() - rect.left, 0, judVar.a0.getRight() + rect.right, getMeasuredHeight());
-        } else {
-            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
-        }
-        judVar.r.draw(canvas);
+    public final String getName() {
+        return "contacts.importContacts";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(746589157);
+        Vector.serialize(outputSerializedData, this.contacts);
     }
 }

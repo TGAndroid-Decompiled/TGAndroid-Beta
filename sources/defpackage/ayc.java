@@ -2,51 +2,45 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ayc extends TLMethod {
-    public String about;
-    public String address;
-    public boolean broadcast;
-    public int flags;
-    public boolean for_import;
-    public boolean forum;
-    public TLRPC.InputGeoPoint geo_point;
-    public boolean megagroup;
-    public String title;
-    public int ttl_period;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.tl.TL_wallet;
+public final class ayc extends zsc {
+    private int flags;
+    public boolean gasless;
+    public String msg_hash;
+    public TL_wallet.walletTransaction transaction;
 
     @Override
     public final String getName() {
-        return "channels.createChannel";
+        return "updateSentWalletTransaction";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.gasless = TLObject.hasFlag(readInt32, 1);
+        this.msg_hash = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.transaction = TL_wallet.walletTransaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1862244601);
-        int flag = TLObject.setFlag(this.flags, 1, this.broadcast);
+        outputSerializedData.writeInt32(-1320989366);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.gasless);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.megagroup);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 8, this.for_import);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 32, this.forum);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.about);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.geo_point.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.address);
+        if (this.transaction == null) {
+            z = false;
         }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.ttl_period);
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.msg_hash);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.transaction.serializeToStream(outputSerializedData);
         }
     }
 }

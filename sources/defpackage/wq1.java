@@ -1,40 +1,43 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.LaunchActivity;
-public final class wq1 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final boolean[] b;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class wq1 extends e24 {
+    public final byte P1;
+    public final Object Q1;
 
-    public wq1(boolean[] zArr, byte b) {
-        this.a = b;
-        this.b = zArr;
+    public wq1(Object obj, e eVar, Context context, wie wieVar, ArrayList arrayList, byte b) {
+        super(eVar, context, wieVar, arrayList);
+        this.P1 = b;
+        this.Q1 = obj;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean[] zArr = this.b;
+    public final void C0() {
+        byte b = this.P1;
+        Object obj = this.Q1;
         switch (b) {
-            case 0:
-                zArr[0] = true;
-                return;
             case 1:
-                String str = LaunchActivity.I1;
-                zArr[0] = true;
+                ((e24) obj).dismiss();
                 return;
             case 2:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                zArr[0] = true;
-                return;
-            case 3:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
-                zArr[0] = true;
+                ((xt8) obj).dismiss();
                 return;
             default:
-                zArr[0] = true;
+                return;
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        switch (this.P1) {
+            case 0:
+                super.dismiss();
+                ((xq1) this.Q1).p.F6(false, true, 0.0f);
+                return;
+            default:
+                super.dismiss();
                 return;
         }
     }

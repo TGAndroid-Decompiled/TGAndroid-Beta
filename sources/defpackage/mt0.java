@@ -1,116 +1,131 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class mt0 extends Drawable implements o00 {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final ImageReceiver d;
-    public final ImageReceiver e;
-    public final Drawable f;
-    public int h;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import org.json.JSONObject;
+public final class mt0 implements SensorEventListener {
+    public final byte a;
+    public long b;
+    public float[] c;
+    public final qt0 d;
 
-    public mt0(Context context, TLRPC.User user, TLRPC.User user2) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.d = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(null);
-        this.e = imageReceiver2;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(an.M(2.0f));
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setColor(-1);
-        Drawable mutate = context.getResources().getDrawable(2131231135).mutate();
-        this.f = mutate;
-        int v0 = ord.v0(null, ord.F5, false);
-        this.h = v0;
-        mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        je0 je0Var = new je0((krd) null);
-        je0Var.q(user);
-        imageReceiver.T(user, je0Var, null);
-        imageReceiver.p0(an.M(25.0f));
-        je0 je0Var2 = new je0((krd) null);
-        je0Var2.q(user2);
-        imageReceiver2.T(user2, je0Var2, null);
-        imageReceiver2.p0(an.M(25.0f));
-    }
-
-    @Override
-    public final void a(tj9 tj9Var) {
-        this.e.o0(tj9Var);
-        this.d.o0(tj9Var);
-    }
-
-    @Override
-    public final void b(ImageReceiver imageReceiver) {
-        this.d.J();
-        this.e.J();
-    }
-
-    @Override
-    public final void c(ImageReceiver imageReceiver) {
-        this.d.H();
-        this.e.H();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int i = ord.F5;
-        int v0 = ord.v0(null, i, false);
-        Paint paint = this.b;
-        paint.setColor(v0);
-        float M = an.M(136.0f) / 2.0f;
-        ImageReceiver imageReceiver = this.d;
-        imageReceiver.h0(bounds.centerX() - M, bounds.centerY() - an.M(25.0f), an.M(50.0f), an.M(50.0f));
-        imageReceiver.g(canvas);
-        float centerX = (bounds.centerX() - M) + an.M(41.0f);
-        float M2 = an.M(16.0f) + bounds.centerY();
-        canvas.drawCircle(centerX, M2, an.M(14.0f), paint);
-        canvas.drawCircle(centerX, M2, an.M(12.0f), this.c);
-        int v02 = ord.v0(null, i, false);
-        int i2 = this.h;
-        Drawable drawable = this.f;
-        if (v02 != i2) {
-            this.h = v02;
-            drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
+    public mt0(qt0 qt0Var, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = qt0Var;
+                this.c = new float[3];
+                return;
+            default:
+                this.d = qt0Var;
+                return;
         }
-        drawable.setBounds((int) (centerX - an.M(9.0f)), (int) (M2 - an.M(9.0f)), (int) (centerX + an.M(9.0f)), (int) (M2 + an.M(9.0f)));
-        drawable.draw(canvas);
-        int centerX2 = bounds.centerX();
-        Paint paint2 = this.a;
-        canvas.drawLine(bounds.centerX() - an.M(3.33f), bounds.centerY() - an.M(7.0f), an.M(3.33f) + centerX2, bounds.centerY(), paint2);
-        canvas.drawLine(bounds.centerX() - an.M(3.33f), an.M(7.0f) + bounds.centerY(), an.M(3.33f) + bounds.centerX(), bounds.centerY(), paint2);
-        ImageReceiver imageReceiver2 = this.e;
-        imageReceiver2.h0((bounds.centerX() + M) - an.M(50.0f), bounds.centerY() - an.M(25.0f), an.M(50.0f), an.M(50.0f));
-        imageReceiver2.g(canvas);
+    }
+
+    public final void c() {
+        byte b = this.a;
+        qt0 qt0Var = this.d;
+        switch (b) {
+            case 0:
+                if (qt0Var.k != null && this.c != null) {
+                    this.b = System.currentTimeMillis();
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("x", -this.c[0]);
+                        jSONObject.put("y", -this.c[1]);
+                        jSONObject.put("z", -this.c[2]);
+                        cx0 cx0Var = qt0Var.k;
+                        cx0Var.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            default:
+                float[] fArr = this.c;
+                if (qt0Var.k != null) {
+                    this.b = System.currentTimeMillis();
+                    try {
+                        JSONObject jSONObject2 = new JSONObject();
+                        jSONObject2.put("x", fArr[0]);
+                        jSONObject2.put("y", fArr[1]);
+                        jSONObject2.put("z", fArr[2]);
+                        cx0 cx0Var2 = qt0Var.k;
+                        cx0Var2.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
+                    } catch (Exception unused2) {
+                    }
+                    fArr[0] = 0.0f;
+                    fArr[1] = 0.0f;
+                    fArr[2] = 0.0f;
+                    return;
+                }
+                return;
+        }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void onAccuracyChanged(Sensor sensor, int i) {
+        byte b = this.a;
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        byte b = this.a;
+        qt0 qt0Var = this.d;
+        switch (b) {
+            case 0:
+                qz qzVar = qt0Var.m;
+                if (qzVar != null) {
+                    nm.r(qzVar);
+                    qt0Var.m = null;
+                }
+                if (!qt0Var.l && qt0Var.k != null) {
+                    long currentTimeMillis = System.currentTimeMillis() - this.b;
+                    this.c = sensorEvent.values;
+                    long j = qt0Var.c;
+                    if (currentTimeMillis < j) {
+                        qz qzVar2 = new qz(this, (byte) 29);
+                        qt0Var.m = qzVar2;
+                        nm.i3(qzVar2, j - currentTimeMillis);
+                        return;
+                    }
+                    c();
+                    return;
+                }
+                return;
+            default:
+                nt0 nt0Var = qt0Var.o;
+                if (nt0Var != null) {
+                    nm.r(nt0Var);
+                    qt0Var.o = null;
+                }
+                if (!qt0Var.l && qt0Var.k != null) {
+                    float[] fArr = this.c;
+                    float f = fArr[0];
+                    float[] fArr2 = sensorEvent.values;
+                    fArr[0] = f + fArr2[0];
+                    fArr[1] = fArr[1] + fArr2[1];
+                    fArr[2] = fArr[2] + fArr2[2];
+                    long currentTimeMillis2 = System.currentTimeMillis() - this.b;
+                    long j2 = qt0Var.e;
+                    if (currentTimeMillis2 < j2) {
+                        nt0 nt0Var2 = new nt0(this, (byte) 0);
+                        qt0Var.o = nt0Var2;
+                        nm.i3(nt0Var2, j2 - currentTimeMillis2);
+                        return;
+                    }
+                    c();
+                    return;
+                }
+                return;
+        }
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    private final void a(Sensor sensor, int i) {
+    }
+
+    private final void b(Sensor sensor, int i) {
     }
 }

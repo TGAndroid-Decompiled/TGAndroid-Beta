@@ -1,35 +1,68 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-public final class nx7 implements ValueAnimator.AnimatorUpdateListener {
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.PopupNotificationActivity;
+public final class nx7 implements Runnable {
     public final byte a;
-    public final ox7 b;
+    public final xx7 b;
+    public final ArrayList c;
 
-    public nx7(ox7 ox7Var, byte b) {
+    public nx7(xx7 xx7Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = ox7Var;
+        this.b = xx7Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ox7 ox7Var = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                ox7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                xx7 xx7Var = this.b;
+                xx7Var.x = this.c;
+                Intent intent = new Intent(a.b, PopupNotificationActivity.class);
+                intent.putExtra("force", true);
+                intent.putExtra("currentAccount", xx7Var.currentAccount);
+                intent.setFlags(268763140);
+                a.b.startActivity(intent);
+                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
+                return;
+            case 1:
+                xx7 xx7Var2 = this.b;
+                ArrayList arrayList = this.c;
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    xx7Var2.w.remove(arrayList.get(i));
+                }
+                yv7.e().k(264, new Object[0]);
+                return;
+            case 2:
+                xx7 xx7Var3 = this.b;
+                ArrayList arrayList2 = this.c;
+                int size2 = arrayList2.size();
+                for (int i2 = 0; i2 < size2; i2++) {
+                    xx7Var3.w.remove(arrayList2.get(i2));
+                }
+                yv7.e().k(264, new Object[0]);
+                return;
+            case 3:
+                xx7 xx7Var4 = this.b;
+                ArrayList arrayList3 = this.c;
+                int size3 = arrayList3.size();
+                for (int i3 = 0; i3 < size3; i3++) {
+                    xx7Var4.w.remove(arrayList3.get(i3));
+                }
+                yv7.e().k(264, new Object[0]);
                 return;
             default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ox7Var.n = floatValue;
-                View view = ox7Var.b;
-                view.setAlpha(1.0f - floatValue);
-                view.setScaleX(1.0f - ox7Var.n);
-                view.setScaleY(1.0f - ox7Var.n);
-                ox7Var.c.setColorFilter(new PorterDuffColorFilter(gr2.f(ox7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-                ox7Var.a.invalidate();
+                xx7 xx7Var5 = this.b;
+                ArrayList arrayList4 = this.c;
+                int size4 = arrayList4.size();
+                for (int i4 = 0; i4 < size4; i4++) {
+                    xx7Var5.w.remove(arrayList4.get(i4));
+                }
+                yv7.e().k(264, new Object[0]);
                 return;
         }
     }

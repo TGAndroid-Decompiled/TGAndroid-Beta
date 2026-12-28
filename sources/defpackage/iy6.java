@@ -1,19 +1,36 @@
 package defpackage;
 
-import java.util.Map;
-public final class iy6 implements g15 {
-    public final ky6 a;
+import java.util.ArrayList;
+public final class iy6 implements Runnable {
+    public final byte a = 0;
+    public final Object b;
+    public final boolean c;
+    public final ArrayList d;
+    public final byte e;
 
-    public iy6(ky6 ky6Var) {
-        this.a = ky6Var;
+    public iy6(sy6 sy6Var, boolean z, int i, ArrayList arrayList) {
+        this.b = sy6Var;
+        this.c = z;
+        this.e = i;
+        this.d = arrayList;
     }
 
     @Override
-    public final Object apply(Object obj) {
-        Map.Entry entry = (Map.Entry) obj;
-        ky6 ky6Var = this.a;
-        ky6Var.getClass();
-        entry.getClass();
-        return new hy6(entry, ky6Var);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iy6.run():void");
+    }
+
+    public iy6(sy6 sy6Var, boolean z, ArrayList arrayList, int i) {
+        this.b = sy6Var;
+        this.c = z;
+        this.d = arrayList;
+        this.e = i;
+    }
+
+    public iy6(u98 u98Var, ArrayList arrayList, int i, boolean z) {
+        this.b = u98Var;
+        this.d = arrayList;
+        this.e = i;
+        this.c = z;
     }
 }

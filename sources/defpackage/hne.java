@@ -1,45 +1,46 @@
 package defpackage;
+public final class hne implements Runnable {
+    public final byte a;
+    public final qne b;
 
-import android.os.Build;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Map;
-import java.util.WeakHashMap;
-public final class hne implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
-    public final WeakHashMap a = new WeakHashMap();
+    public hne(qne qneVar, byte b) {
+        this.a = b;
+        this.b = qneVar;
+    }
 
     @Override
-    public final void onGlobalLayout() {
-        boolean z;
-        int i;
-        if (Build.VERSION.SDK_INT < 28) {
-            for (Map.Entry entry : this.a.entrySet()) {
-                View view = (View) entry.getKey();
-                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
-                if (view.isShown() && view.getWindowVisibility() == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (booleanValue != z) {
-                    if (z) {
-                        i = 16;
-                    } else {
-                        i = 32;
+    public final void run() {
+        byte b = this.a;
+        qne qneVar = this.b;
+        switch (b) {
+            case 0:
+                qneVar.x();
+                return;
+            case 1:
+                one oneVar = qneVar.Q;
+                if (oneVar != null) {
+                    long j = oneVar.a;
+                    if (j > 0) {
+                        qneVar.L = j;
+                        return;
                     }
-                    sne.h(i, view);
-                    entry.setValue(Boolean.valueOf(z));
+                    return;
                 }
-            }
+                return;
+            case 2:
+                jne jneVar = qneVar.a;
+                if (jneVar != null) {
+                    jneVar.h0();
+                    return;
+                }
+                return;
+            default:
+                jne jneVar2 = qneVar.a;
+                if (jneVar2 != null) {
+                    jneVar2.u();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
     }
 }

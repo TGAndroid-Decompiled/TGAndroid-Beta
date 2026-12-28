@@ -1,6 +1,6 @@
 package defpackage;
-public final class wx4 implements cg6 {
-    @Override
-    public final void b(fg6 fg6Var, vf6 vf6Var) {
+public abstract class wx4 extends vx4 {
+    public wx4(int i, Class cls, String str, String str2, int i2) {
+        super(i, ib1.NO_RECEIVER, cls, str, str2, i2);
     }
 }

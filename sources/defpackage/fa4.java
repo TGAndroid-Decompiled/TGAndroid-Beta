@@ -1,158 +1,134 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.concurrent.atomic.AtomicLong;
-public final class fa4 extends paa implements lh5 {
-    public static final ByteBuffer q = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
-    public final cx4 e;
-    public final long f;
-    public final AtomicLong g;
-    public final ConcurrentLinkedQueue h;
-    public final ConcurrentLinkedQueue i;
-    public volatile boolean j;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public long n;
-    public te3 o;
-    public boolean p;
+import java.util.HashMap;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.ui.ActionBar.e;
+public final class fa4 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
 
-    public fa4(cx4 cx4Var, y6e y6eVar, xx7 xx7Var, jq2 jq2Var, long j) {
-        super(cx4Var, xx7Var);
-        this.e = cx4Var;
-        this.f = j;
-        this.g = new AtomicLong();
-        this.h = new ConcurrentLinkedQueue();
-        this.i = new ConcurrentLinkedQueue();
-        jq2Var.A(y6eVar);
+    public fa4(Object obj, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.b = z;
     }
 
     @Override
-    public final Surface a() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final te3 b() {
-        if (this.o == null) {
-            te3 te3Var = (te3) this.h.poll();
-            this.o = te3Var;
-            if (!this.m) {
-                if (te3Var == null) {
-                    te3 te3Var2 = new te3(2, 0);
-                    this.o = te3Var2;
-                    te3Var2.c = q;
+    public final void run() {
+        String G;
+        int i;
+        TLMethod<?> tLMethod;
+        byte b = this.a;
+        int i2 = this.c;
+        boolean z = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                oa4 oa4Var = (oa4) obj;
+                ic3 ic3Var = oa4Var.Q;
+                byte b2 = oa4Var.a[i2].a.b;
+                al U = ic3Var.U();
+                ic3Var.V(U, 1033, new ec3(U, i2, b2, z));
+                return;
+            case 1:
+                u41 b0 = u41.b0((hk4) obj);
+                if (z) {
+                    G = ki6.G(i2, "FolderLinkAddedChats", new Object[0]);
+                    i = 2131624026;
                 } else {
-                    long j = this.n;
-                    ByteBuffer byteBuffer = te3Var.c;
-                    byteBuffer.getClass();
-                    this.n = j - byteBuffer.capacity();
+                    G = ki6.G(i2, "FolderLinkRemovedChats", new Object[0]);
+                    i = 2131624027;
                 }
-            }
+                n41 I = b0.I(i, G, ki6.M0(2131750586, null));
+                I.j = 5000;
+                I.j();
+                return;
+            case 2:
+                gj7 gj7Var = (gj7) obj;
+                int i3 = 0;
+                while (i3 < gj7Var.L0.size()) {
+                    if (((ni7) gj7Var.L0.get(i3)).a == i2) {
+                        gj7Var.L0.remove(i3);
+                        i3--;
+                    }
+                    i3++;
+                }
+                gj7Var.M0 = null;
+                gj7Var.N0.clear();
+                gj7Var.getNotificationCenter().k(186, new Object[0]);
+                if (z) {
+                    gj7Var.getNotificationCenter().k(3, new Object[0]);
+                    return;
+                }
+                return;
+            case 3:
+                dl9 dl9Var = (dl9) obj;
+                if (i2 == dl9Var.C) {
+                    dl9Var.z = false;
+                    dl9Var.q(z);
+                    return;
+                }
+                return;
+            case 4:
+                HashMap hashMap = ((vfa) obj).L;
+                Boolean bool = (Boolean) hashMap.get(Integer.valueOf(i2));
+                if (bool != null && bool.booleanValue() == z) {
+                    hashMap.remove(Integer.valueOf(i2));
+                    return;
+                }
+                return;
+            case 5:
+                uqa uqaVar = (uqa) ((p77) obj).b;
+                e eVar = uqaVar.k1;
+                if (eVar != null) {
+                    if (z) {
+                        ?? tLMethod2 = new TLMethod();
+                        tLMethod2.tab = uqa.a0(i2, true);
+                        tLMethod2.channel = eVar.getMessagesController().j1(uqaVar.W0.id);
+                        vub vubVar = uqaVar.W0;
+                        vubVar.flags2 |= 4194304;
+                        vubVar.main_tab = tLMethod2.tab;
+                        tLMethod = tLMethod2;
+                    } else {
+                        ?? tLMethod3 = new TLMethod();
+                        xkc a0 = uqa.a0(i2, true);
+                        tLMethod3.tab = a0;
+                        rzc rzcVar = uqaVar.X0;
+                        tLMethod = tLMethod3;
+                        if (rzcVar != null) {
+                            rzcVar.flags2 |= 1048576;
+                            rzcVar.main_tab = a0;
+                            eVar.getMessagesStorage().q2(uqaVar.X0, true);
+                            tLMethod = tLMethod3;
+                        }
+                    }
+                    eVar.getConnectionsManager().sendRequest(tLMethod, null);
+                    uqaVar.T1(true);
+                    return;
+                }
+                return;
+            default:
+                o5b o5bVar = (o5b) obj;
+                if (z) {
+                    o5bVar.Q.remove(Integer.valueOf(i2));
+                    Runnable runnable = (Runnable) o5bVar.R.remove(Integer.valueOf(i2));
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return this.o;
     }
 
-    @Override
-    public final void c(l14 l14Var, long j, cx4 cx4Var, boolean z) {
-        AtomicLong atomicLong = this.g;
-        this.k = atomicLong.get();
-        this.l = z;
-        atomicLong.addAndGet(j);
-        this.p = false;
-    }
-
-    @Override
-    public final int d() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int e(Bitmap bitmap, by2 by2Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void f() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean g() {
-        ByteBuffer byteBuffer;
-        boolean z;
-        te3 te3Var = this.o;
-        te3Var.getClass();
-        this.o = null;
-        if (te3Var.isEndOfStream()) {
-            this.j = true;
-        } else {
-            long j = this.k + this.f + te3Var.e;
-            te3Var.e = j;
-            if (!this.l && j >= this.g.get() + this.f) {
-                this.p = true;
-            }
-            if (this.p) {
-                te3Var.clear();
-                te3Var.e = 0L;
-                this.h.add(te3Var);
-            } else {
-                this.i.add(te3Var);
-            }
-        }
-        if (!this.m) {
-            int size = this.i.size() + this.h.size();
-            long j2 = this.n;
-            te3Var.c.getClass();
-            long capacity = j2 + byteBuffer.capacity();
-            this.n = capacity;
-            if (size >= 10 && (size >= 200 || capacity >= 2097152)) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.m = z;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean h(long j) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final te3 k() {
-        return (te3) this.i.peek();
-    }
-
-    @Override
-    public final cx4 l() {
-        return this.e;
-    }
-
-    @Override
-    public final boolean m() {
-        if (this.j && this.i.isEmpty()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void p() {
-        te3 te3Var = (te3) this.i.remove();
-        te3Var.clear();
-        te3Var.e = 0L;
-        this.h.add(te3Var);
-    }
-
-    @Override
-    public final lh5 j(l14 l14Var, cx4 cx4Var, int i) {
-        return this;
+    public fa4(Object obj, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = i;
     }
 }

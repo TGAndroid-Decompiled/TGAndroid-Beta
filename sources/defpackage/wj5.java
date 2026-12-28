@@ -1,60 +1,17 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.Build;
-import android.widget.FrameLayout;
-import org.telegram.ui.LaunchActivity;
-public final class wj5 extends FrameLayout {
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final pl5 e;
+import org.telegram.tgnet.RequestDelegate;
+public final class wj5 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
 
-    public wj5(pl5 pl5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.e = pl5Var;
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public wj5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        pl5 pl5Var = this.e;
-        xj5 xj5Var = pl5Var.x1;
-        float y = xj5Var.getY() + xj5Var.getMeasuredHeight();
-        bg4 bg4Var = pl5Var.p5;
-        RectF rectF = this.a;
-        rectF.set(0.0f, y - bg4Var.f, getMeasuredWidth(), getMeasuredHeight());
-        RectF rectF2 = this.b;
-        rectF2.set(0.0f, xj5Var.getY() + xj5Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-        float y2 = xj5Var.getY() + xj5Var.getMeasuredHeight();
-        RectF rectF3 = this.c;
-        rectF3.set(0.0f, (xj5Var.getY() + xj5Var.getMeasuredHeight()) - bg4Var.f, getMeasuredWidth(), y2);
-        int i = Build.VERSION.SDK_INT;
-        Paint paint = this.d;
-        if (i >= 29 && pl5Var.F4 != null && canvas.isHardwareAccelerated()) {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF, paint);
-            canvas.save();
-            canvas.clipRect(rectF);
-            canvas.translate(-getX(), -getY());
-            float f = pl5Var.G4;
-            canvas.scale(f, f);
-            canvas.drawRenderNode(pl5Var.F4);
-            canvas.restore();
-            paint.setColor(234881023);
-            canvas.drawRect(rectF2, paint);
-        } else {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF3, paint);
-            paint.setColor(gr2.l(234881023, -14933463));
-            canvas.drawRect(rectF2, paint);
-        }
-        super.dispatchDraw(canvas);
+    public final void run(org.telegram.tgnet.TLObject r21, org.telegram.tgnet.TLRPC.TL_error r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wj5.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

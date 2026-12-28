@@ -1,28 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class wrc extends TLMethod {
-    public ArrayList<TLRPC.SecureValueType> types = new ArrayList<>();
+public final class wrc extends TLObject {
+    public int active_until_date;
+    public int cooldown_until_date;
+    public int flags;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    public static wrc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1898850301 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (wrc) TLObject.TLdeserialize("storiesStealthMode", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.deleteSecureValue";
+        return "storiesStealthMode";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.active_until_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.cooldown_until_date = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1199522741);
-        Vector.serialize(outputSerializedData, this.types);
+        outputSerializedData.writeInt32(1898850301);
+        outputSerializedData.writeInt32(this.flags);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.active_until_date);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.cooldown_until_date);
+        }
     }
 }

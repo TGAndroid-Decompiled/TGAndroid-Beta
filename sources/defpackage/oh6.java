@@ -1,173 +1,44 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.ArrayList;
-public final class oh6 extends gi0 {
-    @Override
-    public final nh6 h(nn1 nn1Var) {
-        return new nh6(nn1Var, true, null);
-    }
+public class oh6 extends kef {
+    public static final g8h d = new Object();
+    public final mwa b = new mwa();
+    public boolean c = false;
 
     @Override
-    public final void k(android.graphics.Canvas r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oh6.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        float f;
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        int i2;
-        float f2;
-        ArrayList arrayList2;
-        int i3;
-        float f3;
-        float f4;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        on1 on1Var = this.l0;
-        if (on1Var != null) {
-            float[] fArr = on1Var.b;
-            if (fArr.length < 2) {
-                f = 1.0f;
-            } else {
-                f = fArr[1] * this.G0;
+    public final void b() {
+        mwa mwaVar = this.b;
+        int i = mwaVar.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            nh6 nh6Var = (nh6) mwaVar.b[i2];
+            h6g h6gVar = nh6Var.l;
+            h6gVar.b();
+            h6gVar.c = true;
+            e51 e51Var = nh6Var.n;
+            if (e51Var != null) {
+                nh6Var.h(e51Var);
             }
-            int i4 = 0;
-            while (i4 < size) {
-                nh6 nh6Var = (nh6) arrayList3.get(i4);
-                boolean z2 = nh6Var.n;
-                Paint paint = nh6Var.b;
-                float[] fArr2 = nh6Var.l;
-                float f5 = 0.0f;
-                if (!z2 && nh6Var.o == 0.0f) {
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
+            nh6 nh6Var2 = h6gVar.a;
+            if (nh6Var2 != null) {
+                if (nh6Var2 == nh6Var) {
+                    h6gVar.a = null;
+                    h6gVar.d = true;
+                    h6gVar.b = false;
+                    h6gVar.c = false;
+                    h6gVar.e = false;
                 } else {
-                    nh6Var.e.reset();
-                    int length = this.l0.b.length;
-                    long[] jArr = nh6Var.a.a;
-                    nh6Var.f.reset();
-                    int i5 = 0;
-                    int i6 = 0;
-                    while (true) {
-                        z = gi0.E1;
-                        if (i5 >= length) {
-                            break;
-                        }
-                        int i7 = i4;
-                        long j = jArr[i5];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i3 = size;
-                            f2 = f5;
-                        } else {
-                            f2 = f5;
-                            on1 on1Var2 = this.l0;
-                            arrayList2 = arrayList3;
-                            float f6 = on1Var2.b[i5] * this.G0;
-                            if (gi0.F1) {
-                                f4 = this.n0;
-                                f3 = this.o0;
-                                i3 = size;
-                            } else {
-                                i3 = size;
-                                float f7 = (float) on1Var2.e;
-                                f3 = (float) on1Var2.f;
-                                f4 = f7;
-                            }
-                            float f8 = (1.0f - ((((float) j) - f3) / (f4 - f3))) * this.F0;
-                            if (z) {
-                                if (i6 == 0) {
-                                    float f9 = f / 2.0f;
-                                    fArr2[i6] = f6 - f9;
-                                    fArr2[i6 + 1] = f8;
-                                    float f10 = f6 + f9;
-                                    fArr2[i6 + 2] = f10;
-                                    fArr2[i6 + 3] = f8;
-                                    int i8 = i6 + 5;
-                                    fArr2[i6 + 4] = f10;
-                                    i6 += 6;
-                                    fArr2[i8] = f8;
-                                } else if (i5 == length - 1) {
-                                    float f11 = f / 2.0f;
-                                    float f12 = f6 - f11;
-                                    fArr2[i6] = f12;
-                                    fArr2[i6 + 1] = f8;
-                                    fArr2[i6 + 2] = f12;
-                                    fArr2[i6 + 3] = f8;
-                                    float f13 = f6 + f11;
-                                    fArr2[i6 + 4] = f13;
-                                    fArr2[i6 + 5] = f8;
-                                    fArr2[i6 + 6] = f13;
-                                    fArr2[i6 + 7] = f8;
-                                    int i9 = i6 + 9;
-                                    fArr2[i6 + 8] = f13;
-                                    i6 += 10;
-                                    fArr2[i9] = f2;
-                                } else {
-                                    float f14 = f / 2.0f;
-                                    float f15 = f6 - f14;
-                                    fArr2[i6] = f15;
-                                    fArr2[i6 + 1] = f8;
-                                    fArr2[i6 + 2] = f15;
-                                    fArr2[i6 + 3] = f8;
-                                    float f16 = f6 + f14;
-                                    fArr2[i6 + 4] = f16;
-                                    fArr2[i6 + 5] = f8;
-                                    int i10 = i6 + 7;
-                                    fArr2[i6 + 6] = f16;
-                                    i6 += 8;
-                                    fArr2[i10] = f8;
-                                }
-                            } else {
-                                Path path = nh6Var.e;
-                                float f17 = f6 - (f / 2.0f);
-                                if (i5 == 0) {
-                                    path.moveTo(f17, f8);
-                                } else {
-                                    path.lineTo(f17, f8);
-                                }
-                                nh6Var.e.lineTo((f / 2.0f) + f6, f8);
-                            }
-                        }
-                        i5++;
-                        i4 = i7;
-                        f5 = f2;
-                        arrayList3 = arrayList2;
-                        size = i3;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
-                    float f18 = f5;
-                    nh6Var.j = i6;
-                    if (nh6Var.n || nh6Var.o != f18) {
-                        paint.setAlpha((int) (nh6Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr2, 0, nh6Var.j, paint);
-                        } else {
-                            canvas.drawPath(nh6Var.e, paint);
-                        }
-                    }
+                    ji6.l("Attempting to unregister the wrong listener");
+                    return;
                 }
-                i4 = i2 + 1;
-                arrayList3 = arrayList;
-                size = i;
+            } else {
+                vce.b("No listener register");
+                return;
             }
         }
-    }
-
-    @Override
-    public final void t() {
-        this.T0 = true;
-        super.t();
+        int i3 = mwaVar.c;
+        Object[] objArr = mwaVar.b;
+        for (int i4 = 0; i4 < i3; i4++) {
+            objArr[i4] = null;
+        }
+        mwaVar.c = 0;
     }
 }

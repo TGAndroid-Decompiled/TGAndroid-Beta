@@ -1,163 +1,130 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.MotionEvent;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.view.Surface;
+import android.view.TextureView;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
+import android.view.ViewGroup;
+import java.util.List;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
-public final class nx extends View implements ppd, ay {
-    public final zu5 a;
-    public final bz b;
-    public yx c;
-    public int d;
-    public int e;
-    public TL_iv.pageBlockSubheader f;
+import org.telegram.ui.l;
+public final class nx extends hl8 {
+    public final int[] a = new int[2];
+    public final List b;
+    public final l c;
 
-    public nx(Activity activity, zu5 zu5Var, bz bzVar) {
-        super(activity);
-        this.a = zu5Var;
-        this.b = bzVar;
+    public nx(l lVar, List list) {
+        this.c = lVar;
+        this.b = list;
     }
 
     @Override
-    public final void g(ArrayList arrayList) {
-        yx yxVar = this.c;
-        if (yxVar != null) {
-            arrayList.add(yxVar);
-        }
+    public final void C() {
+        this.c.k();
     }
 
     @Override
-    public int getBoundLeft() {
-        yx yxVar = this.c;
-        if (yxVar == null) {
-            return -1;
-        }
-        int i = yxVar.s;
-        return g19.i(this.a, 18.0f, yxVar.m() + i);
-    }
-
-    @Override
-    public int getBoundRight() {
-        yx yxVar = this.c;
-        if (yxVar == null) {
-            return -1;
-        }
-        int i = yxVar.s;
-        return g19.D(this.a, 18.0f, yxVar.n() + i);
-    }
-
-    @Override
-    public int getLastLineBoundRight() {
-        yx yxVar = this.c;
-        if (yxVar == null) {
-            return -1;
-        }
-        int i = yxVar.s;
-        return g19.D(this.a, 18.0f, yxVar.o() + i);
-    }
-
-    public int getMinWidth() {
-        return g19.a(this);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yx yxVar = this.c;
-        if (yxVar != null) {
-            yxVar.k(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yx yxVar = this.c;
-        if (yxVar != null) {
-            yxVar.h(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.f != null && this.c != null) {
-            canvas.save();
-            canvas.translate(this.d, this.e);
-            o.s(this.a, canvas, this, 0);
-            this.c.d(canvas, this);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        yx yxVar = this.c;
-        if (yxVar == null) {
-            return;
-        }
-        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, yxVar)));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        nx nxVar;
-        int i3;
-        Layout.Alignment alignment;
-        int size = View.MeasureSpec.getSize(i);
-        zu5 zu5Var = this.a;
-        zu5Var.getClass();
-        this.d = an.M(18.0f);
-        zu5Var.getClass();
-        this.e = an.M(8.0f);
-        TL_iv.pageBlockSubheader pageblocksubheader = this.f;
-        if (pageblocksubheader != null) {
-            TL_iv.RichText richText = pageblocksubheader.text;
-            zu5 zu5Var2 = this.a;
-            int i4 = g19.i(zu5Var2, 36.0f, size);
-            TL_iv.pageBlockSubheader pageblocksubheader2 = this.f;
-            bz bzVar = this.b;
-            if (bzVar != null && bzVar.K) {
-                alignment = xjb.a();
-            } else {
-                alignment = Layout.Alignment.ALIGN_NORMAL;
+    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        if (i >= 0) {
+            List list = this.b;
+            if (i < list.size()) {
+                l lVar = this.c;
+                int[] iArr = this.a;
+                ImageReceiver e0 = e0(lVar.y0[0].b, (TL_iv.PageBlock) list.get(i), iArr);
+                if (e0 != null) {
+                    ol8 ol8Var = new ol8();
+                    ol8Var.b = iArr[0];
+                    ol8Var.c = iArr[1];
+                    ol8Var.d = lVar.y0[0].b;
+                    ol8Var.a = e0;
+                    ol8Var.e = e0.o();
+                    ol8Var.h = e0.y();
+                    ol8Var.j = lVar.N0;
+                    return ol8Var;
+                }
+                return null;
             }
-            nxVar = this;
-            yx n = o.n(zu5Var2, nxVar, null, richText, i4, 0, pageblocksubheader2, alignment, 0, this.b);
-            nxVar.c = n;
-            if (n != null) {
-                int height = n.d.getHeight() + nxVar.e;
-                int i5 = nxVar.e;
-                i3 = height + i5;
-                yx yxVar = nxVar.c;
-                yxVar.s = nxVar.d;
-                yxVar.w = i5;
-            } else {
-                i3 = 0;
+            return null;
+        }
+        return null;
+    }
+
+    @Override
+    public final void Z(int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nx.Z(int):void");
+    }
+
+    public final ImageReceiver e0(ViewGroup viewGroup, TL_iv.PageBlock pageBlock, int[] iArr) {
+        int childCount = viewGroup.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            ImageReceiver f0 = f0(viewGroup.getChildAt(i), pageBlock, iArr);
+            if (f0 != null) {
+                return f0;
             }
+        }
+        return null;
+    }
+
+    public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
+        ue9 ue9Var;
+        ImageReceiver f0;
+        ImageReceiver f02;
+        VideoPlayerHolderBase videoPlayerHolderBase;
+        if (view instanceof lw) {
+            lw lwVar = (lw) view;
+            if (lwVar.R == pageBlock) {
+                view.getLocationInWindow(iArr);
+                return lwVar.e;
+            }
+            return null;
+        } else if (view instanceof gx) {
+            gx gxVar = (gx) view;
+            ImageReceiver imageReceiver = gxVar.e;
+            TextureView textureView = gxVar.n;
+            if (gxVar.P == pageBlock) {
+                view.getLocationInWindow(iArr);
+                l lVar = this.c;
+                if (gxVar == lVar.y && (videoPlayerHolderBase = lVar.x) != null && videoPlayerHolderBase.firstFrameRendered && textureView.getSurfaceTexture() != null) {
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        Surface surface = new Surface(textureView.getSurfaceTexture());
+                        Bitmap createBitmap = Bitmap.createBitmap(textureView.getMeasuredWidth(), textureView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                        nm.z0(surface, createBitmap);
+                        surface.release();
+                        imageReceiver.d0(createBitmap);
+                    } else {
+                        imageReceiver.d0(textureView.getBitmap());
+                    }
+                    textureView.setAlpha(0.0f);
+                }
+                return imageReceiver;
+            }
+            return null;
+        } else if (view instanceof vv) {
+            ImageReceiver e0 = e0(((vv) view).a, pageBlock, iArr);
+            if (e0 != null) {
+                return e0;
+            }
+            return null;
+        } else if (view instanceof yw) {
+            ImageReceiver e02 = e0(((yw) view).b, pageBlock, iArr);
+            if (e02 != null) {
+                return e02;
+            }
+            return null;
+        } else if (view instanceof gw) {
+            ue9 ue9Var2 = ((gw) view).d;
+            if (ue9Var2 != null && (f02 = f0(ue9Var2.a, pageBlock, iArr)) != null) {
+                return f02;
+            }
+            return null;
+        } else if ((view instanceof jw) && (ue9Var = ((jw) view).d) != null && (f0 = f0(ue9Var.a, pageBlock, iArr)) != null) {
+            return f0;
         } else {
-            nxVar = this;
-            i3 = 1;
+            return null;
         }
-        nxVar.setMeasuredDimension(size, i3);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    public void setBlock(TL_iv.pageBlockSubheader pageblocksubheader) {
-        this.f = pageblocksubheader;
-        requestLayout();
     }
 }

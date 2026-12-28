@@ -2,27 +2,26 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class lyc extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public TLRPC.InputChatPhoto photo;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.tl.TL_stories;
+public final class lyc extends zsc {
+    public cic peer;
+    public TL_stories.StoryItem story;
 
     @Override
     public final String getName() {
-        return "channels.editPhoto";
+        return "updateStory";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.story = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-248621111);
-        this.channel.serializeToStream(outputSerializedData);
-        this.photo.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1974712216);
+        this.peer.serializeToStream(outputSerializedData);
+        this.story.serializeToStream(outputSerializedData);
     }
 }

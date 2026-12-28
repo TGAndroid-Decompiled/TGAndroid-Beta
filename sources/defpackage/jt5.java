@@ -1,18 +1,24 @@
 package defpackage;
+public final class jt5 implements Runnable {
+    public final byte a;
+    public final kt5 b;
 
-import android.net.Uri;
-public final class jt5 {
-    public final Uri a;
-    public final cx4 b;
-    public final String c;
-    public final String d;
-    public final String e;
+    public jt5(kt5 kt5Var, byte b) {
+        this.a = b;
+        this.b = kt5Var;
+    }
 
-    public jt5(Uri uri, cx4 cx4Var, String str, String str2, String str3) {
-        this.a = uri;
-        this.b = cx4Var;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        kt5 kt5Var = this.b;
+        switch (b) {
+            case 0:
+                kt5Var.e.Q(true);
+                return;
+            default:
+                kt5Var.e.Q(true);
+                return;
+        }
     }
 }

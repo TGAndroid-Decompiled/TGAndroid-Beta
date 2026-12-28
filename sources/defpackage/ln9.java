@@ -1,108 +1,90 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.lang.reflect.Constructor;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-public final class ln9 implements cg6 {
-    public final byte a;
-    public final Object b;
+import java.util.Arrays;
+import java.util.List;
+public final class ln9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    public ln9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ln9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override
-    public final void b(fg6 fg6Var, vf6 vf6Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                qba qbaVar = (qba) obj;
-                if (vf6Var == vf6.ON_CREATE) {
-                    fg6Var.m().b(this);
-                    Bundle c = qbaVar.g().c("androidx.savedstate.Restarter");
-                    if (c != null) {
-                        ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
-                        if (stringArrayList != null) {
-                            int size = stringArrayList.size();
-                            int i = 0;
-                            while (i < size) {
-                                String str = stringArrayList.get(i);
-                                i++;
-                                String str2 = str;
-                                try {
-                                    Class<? extends U> asSubclass = Class.forName(str2, false, ln9.class.getClassLoader()).asSubclass(oba.class);
-                                    asSubclass.getClass();
-                                    try {
-                                        Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
-                                        declaredConstructor.setAccessible(true);
-                                        try {
-                                            Object newInstance = declaredConstructor.newInstance(null);
-                                            newInstance.getClass();
-                                            oba obaVar = (oba) newInstance;
-                                            if (qbaVar instanceof doe) {
-                                                coe f = ((doe) qbaVar).f();
-                                                nq g = qbaVar.g();
-                                                f.getClass();
-                                                LinkedHashMap linkedHashMap = f.a;
-                                                Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
-                                                while (it.hasNext()) {
-                                                    String str3 = (String) it.next();
-                                                    str3.getClass();
-                                                    xne xneVar = (xne) linkedHashMap.get(str3);
-                                                    xneVar.getClass();
-                                                    c0h.a(xneVar, g, qbaVar.m());
-                                                }
-                                                if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
-                                                    g.g();
-                                                }
-                                            } else {
-                                                dld.b("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
-                                                return;
-                                            }
-                                        } catch (Exception e) {
-                                            zwd.h(w50.i("Failed to instantiate ", str2), e);
-                                            return;
-                                        }
-                                    } catch (NoSuchMethodException e2) {
-                                        throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
-                                    }
-                                } catch (ClassNotFoundException e3) {
-                                    zwd.h(qz6.n("Class ", str2, " wasn't found"), e3);
-                                    return;
-                                }
-                            }
-                            return;
-                        }
-                        dld.b("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
-                        return;
-                    }
-                    return;
-                }
-                bt7.j("Next event must be ON_CREATE");
-                return;
-            case 1:
-                y35[] y35VarArr = (y35[]) obj;
-                if (y35VarArr.length <= 0) {
-                    if (y35VarArr.length <= 0) {
-                        return;
-                    }
-                    y35 y35Var = y35VarArr[0];
-                    throw null;
-                }
-                y35 y35Var2 = y35VarArr[0];
-                throw null;
-            default:
-                if (vf6Var == vf6.ON_CREATE) {
-                    fg6Var.m().b(this);
-                    ((lba) obj).a();
-                    return;
-                }
-                throw new IllegalStateException(("Next event must be ON_CREATE, it was " + vf6Var).toString());
+    public static ArrayList a(String str) {
+        String trim;
+        if (str == null) {
+            trim = "";
+        } else {
+            trim = str.trim();
         }
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
+        }
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new ln9(2131231568, ki6.M0(2131753983, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new ln9(2131231569, ki6.M0(2131753982, null), "##", "/h2"));
+            d.add(new ln9(2131231570, ki6.M0(2131753981, null), "###", "/h3"));
+            d.add(new ln9(2131231571, ki6.M0(2131753980, null), "####", "/h4"));
+            d.add(new ln9(2131231572, ki6.M0(2131753979, null), "#####", "/h5"));
+            d.add(new ln9(2131231573, ki6.M0(2131753978, null), "######", "/h6"));
+            d.add(new ln9(2131231590, ki6.M0(2131753949, null), "|", "/quote"));
+            d.add(new ln9(2131231589, ki6.M0(2131753950, null), "/pullquote"));
+            d.add(new ln9(2131231561, ki6.M0(2131754008, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new ln9(2131231564, ki6.M0(2131753985, null), "/footer"));
+            d.add(new ln9(2131231574, ki6.M0(2131754004, null), "-", "/list"));
+            d.add(new ln9(2131231586, ki6.M0(2131754001, null), "1."));
+            d.add(new ln9(2131231607, ki6.M0(2131753957, null), "[]", "/todo", "/checklist"));
+            d.add(new ln9(2131231562, ki6.M0(2131753999, null), ">", "/toggle", "/details"));
+            d.add(new ln9(2131231558, ki6.M0(2131745572, null), "/button"));
+            d.add(new ln9(2131231594, ki6.M0(2131754000, null), "/table"));
+            d.add(new ln9(2131231579, ki6.M0(2131754002, null), "/math", "/latex", "/expression"));
+            d.add(new ln9(2131231563, ki6.M0(2131754006, null), "---"));
+            d.add(new ln9(2131231580, ki6.M0(2131754005, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new ln9(2131231580, ki6.M0(2131753998, null), "/video", "/vid", "/media"));
+            d.add(new ln9(2131231556, ki6.M0(2131754007, null), "/audio", "/music", "/media"));
+            d.add(new ln9(2131231578, ki6.M0(2131754003, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
+        }
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            ln9 ln9Var = (ln9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = ln9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length) {
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
+                        }
+                        i2++;
+                    } else {
+                        for (String str2 : ln9Var.c) {
+                            String lowerCase2 = str2.toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
+                            }
+                            if (lowerCase2.startsWith(lowerCase)) {
+                            }
+                        }
+                    }
+                }
+            }
+            arrayList.add(ln9Var);
+        }
+        return arrayList;
     }
 }

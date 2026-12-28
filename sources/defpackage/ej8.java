@@ -1,11 +1,17 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.webkit.WebView;
-public final class ej8 extends WebView {
+import android.util.FloatProperty;
+public final class ej8 extends FloatProperty {
+    public ej8() {
+        super("progress");
+    }
+
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onTouchEvent(motionEvent);
+    public final Object get(Object obj) {
+        return Float.valueOf(((tl8) obj).a);
+    }
+
+    public final void setValue(Object obj, float f) {
+        ((tl8) obj).b(f);
     }
 }

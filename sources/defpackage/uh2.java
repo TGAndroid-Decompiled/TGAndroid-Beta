@@ -1,1168 +1,1078 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.DatePickerDialog;
-import android.app.TimePickerDialog;
 import android.content.Context;
-import android.content.DialogInterface;
-import android.graphics.PorterDuff;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
+import android.os.Bundle;
 import android.view.View;
-import android.widget.DatePicker;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.TimePicker;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Calendar;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public class uh2 extends e implements a38 {
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.Components.UndoView;
+public final class uh2 extends e implements uv7 {
     public int A0;
+    public boolean A1;
     public int B0;
+    public boolean B1;
     public int C0;
+    public long C1;
     public int D0;
-    public boolean E0;
+    public long D1;
+    public int E0;
+    public boolean E1;
     public int F0;
+    public kp4 F1;
     public int G0;
-    public final int H;
+    public RadialProgressView G1;
+    public TLRPC.TL_chatBannedRights H;
     public int H0;
-    public final boolean I;
+    public int H1;
+    public final ArrayList I;
     public int I0;
-    public final boolean J;
+    public int I1;
+    public final ArrayList J;
     public int J0;
-    public final boolean K;
+    public final ArrayList K;
     public int K0;
     public boolean L;
-    public int L0;
-    public final boolean M;
+    public boolean L0;
+    public boolean M;
     public int M0;
-    public float N;
+    public final xo6 N;
     public int N0;
-    public boolean O;
+    public final xo6 O;
     public int O0;
-    public final boolean P;
+    public final xo6 P;
     public int P0;
-    public final TLRPC.TL_chatAdminRights Q;
+    public long Q;
     public int Q0;
-    public final TLRPC.TL_chatAdminRights R;
+    public final int R;
     public int R0;
-    public TLRPC.TL_chatBannedRights S;
-    public boolean S0;
-    public final TLRPC.TL_chatBannedRights T;
+    public final boolean S;
+    public int S0;
+    public boolean T;
     public int T0;
     public boolean U;
     public int U0;
-    public final String V;
+    public int V;
     public int V0;
-    public String W;
+    public int W;
     public int W0;
-    public final String X;
-    public boolean X0;
-    public final boolean Y;
+    public int X;
+    public int X0;
+    public int Y;
     public int Y0;
     public int Z;
     public int Z0;
-    public th2 a;
+    public qh2 a;
     public int a0;
     public int a1;
-    public cw b;
+    public zab b;
     public int b0;
-    public rh2 b1;
-    public yt c;
+    public int b1;
+    public ov c;
     public int c0;
-    public final String c1;
-    public FrameLayout d;
+    public int c1;
+    public ih2 d;
     public int d0;
-    public final boolean d1;
-    public FrameLayout e;
+    public int d1;
+    public th2 e;
     public int e0;
-    public final boolean e1;
-    public ip f;
+    public int e1;
+    public tta f;
     public int f0;
-    public ValueAnimator f1;
+    public int f1;
     public int g0;
-    public q4b h;
+    public int g1;
+    public UndoView h;
     public int h0;
+    public final int h1;
     public int i0;
+    public int i1;
     public int j0;
+    public int j1;
     public int k0;
+    public int k1;
     public int l0;
+    public int l1;
     public int m0;
-    public long n;
+    public int m1;
+    public tub n;
     public int n0;
+    public int n1;
     public int o0;
+    public boolean o1;
     public int p0;
+    public nh2 p1;
     public int q0;
-    public boolean r;
+    public final boolean q1;
+    public vub r;
     public int r0;
-    public long s;
+    public boolean r1;
+    public final boolean s;
     public int s0;
+    public int s1;
     public int t0;
+    public int t1;
     public int u0;
+    public boolean u1;
     public int v0;
-    public final TLRPC.User w;
+    public int v1;
+    public final boolean w;
     public int w0;
-    public TLRPC.Chat x;
+    public final boolean w1;
+    public final boolean x;
     public int x0;
-    public TLRPC.ChatFull y;
+    public final boolean x1;
+    public final String y;
     public int y0;
-    public int z0;
+    public boolean y1;
+    public boolean z0;
+    public boolean z1;
 
-    public uh2(long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean z, boolean z2, String str2) {
-        super(null);
-        boolean z3;
-        boolean z4;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights2;
-        boolean z5;
-        float f;
-        boolean z6;
-        boolean z7;
-        TLRPC.UserFull c2;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights3;
-        boolean z8;
-        boolean z9;
-        boolean z10;
-        boolean z11;
-        boolean z12;
-        boolean z13;
-        boolean z14;
-        boolean z15;
-        boolean z16;
-        boolean z17;
-        boolean z18;
-        boolean z19;
-        boolean z20;
-        boolean z21;
-        boolean z22;
-        boolean z23;
-        boolean z24;
-        boolean z25;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights3;
-        boolean z26;
-        boolean z27;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights4 = tL_chatAdminRights;
-        this.L = false;
-        this.N = 0.0f;
-        this.O = false;
-        this.P = false;
-        this.V = "";
-        this.d1 = z2;
-        this.s = j2;
-        TLRPC.User b2 = kq7.w1(this.currentAccount).b2(Long.valueOf(j));
-        this.w = b2;
-        this.H = i;
-        this.M = z;
-        boolean z28 = true;
-        boolean z29 = !z;
-        this.X0 = z29;
-        this.S0 = z29;
-        this.c1 = str2;
-        this.x = getMessagesController().O0(Long.valueOf(this.s));
-        this.y = getMessagesController().P0(this.s);
-        if (b2 != null && b2.bot_guard) {
-            z3 = true;
-        } else {
-            z3 = false;
+    public uh2(Bundle bundle) {
+        super(bundle);
+        TLRPC.TL_chatBannedRights tL_chatBannedRights;
+        this.H = new TLRPC.TL_chatBannedRights();
+        this.I = new ArrayList();
+        this.J = new ArrayList();
+        this.K = new ArrayList();
+        this.N = new xo6();
+        this.O = new xo6();
+        this.P = new xo6();
+        this.C1 = 10L;
+        this.D1 = 10L;
+        this.Q = this.arguments.getLong("chat_id");
+        this.R = this.arguments.getInt("type");
+        this.S = this.arguments.getBoolean("transfer");
+        this.q1 = this.arguments.getBoolean("open_search");
+        this.h1 = this.arguments.getInt("selectType");
+        tub O0 = getMessagesController().O0(Long.valueOf(this.Q));
+        this.n = O0;
+        boolean z = false;
+        if (O0 != null && (tL_chatBannedRights = O0.default_banned_rights) != null) {
+            TLRPC.TL_chatBannedRights tL_chatBannedRights2 = this.H;
+            tL_chatBannedRights2.view_messages = tL_chatBannedRights.view_messages;
+            tL_chatBannedRights2.send_stickers = tL_chatBannedRights.send_stickers;
+            boolean z2 = tL_chatBannedRights.send_media;
+            tL_chatBannedRights2.send_media = z2;
+            tL_chatBannedRights2.embed_links = tL_chatBannedRights.embed_links;
+            tL_chatBannedRights2.send_messages = tL_chatBannedRights.send_messages;
+            tL_chatBannedRights2.send_games = tL_chatBannedRights.send_games;
+            tL_chatBannedRights2.send_inline = tL_chatBannedRights.send_inline;
+            tL_chatBannedRights2.send_gifs = tL_chatBannedRights.send_gifs;
+            tL_chatBannedRights2.pin_messages = tL_chatBannedRights.pin_messages;
+            tL_chatBannedRights2.edit_rank = tL_chatBannedRights.edit_rank;
+            tL_chatBannedRights2.send_reactions = tL_chatBannedRights.send_reactions;
+            tL_chatBannedRights2.send_polls = tL_chatBannedRights.send_polls;
+            tL_chatBannedRights2.invite_users = tL_chatBannedRights.invite_users;
+            tL_chatBannedRights2.manage_topics = tL_chatBannedRights.manage_topics;
+            tL_chatBannedRights2.change_info = tL_chatBannedRights.change_info;
+            tL_chatBannedRights2.manage_linked_peers = tL_chatBannedRights.manage_linked_peers;
+            boolean z3 = tL_chatBannedRights.send_photos;
+            tL_chatBannedRights2.send_photos = z3;
+            boolean z4 = tL_chatBannedRights.send_videos;
+            tL_chatBannedRights2.send_videos = z4;
+            boolean z5 = tL_chatBannedRights.send_roundvideos;
+            tL_chatBannedRights2.send_roundvideos = z5;
+            boolean z6 = tL_chatBannedRights.send_audios;
+            tL_chatBannedRights2.send_audios = z6;
+            boolean z7 = tL_chatBannedRights.send_voices;
+            tL_chatBannedRights2.send_voices = z7;
+            boolean z8 = tL_chatBannedRights.send_docs;
+            tL_chatBannedRights2.send_docs = z8;
+            tL_chatBannedRights2.send_plain = tL_chatBannedRights.send_plain;
+            if (!z2 && z8 && z7 && z6 && z5 && z4 && z3) {
+                tL_chatBannedRights2.send_photos = false;
+                tL_chatBannedRights2.send_videos = false;
+                tL_chatBannedRights2.send_roundvideos = false;
+                tL_chatBannedRights2.send_audios = false;
+                tL_chatBannedRights2.send_voices = false;
+                tL_chatBannedRights2.send_docs = false;
+            }
         }
-        this.Y = z3;
-        String str3 = str != null ? str : "";
-        this.W = str3;
-        this.X = str3;
-        this.J = yg2.Y(this.x);
-        TLRPC.Chat chat = this.x;
-        if (chat != null) {
-            if (yg2.T(chat) && !this.x.megagroup) {
-                z27 = true;
-            } else {
-                z27 = false;
-            }
-            this.I = z27;
-            this.K = yg2.c0(this.x);
-            chat = this.x;
-            this.R = chat.admin_rights;
-        }
-        if (this.R == null) {
-            if (i == 2 && (chat == null || !chat.creator)) {
-                z26 = false;
-            } else {
-                z26 = true;
-            }
-            this.R = m0(z26);
-        }
-        if (i != 0 && i != 2) {
-            if (i == 1) {
-                this.T = tL_chatBannedRights;
-                if (tL_chatBannedRights == null) {
-                    tL_chatBannedRights3 = new TLRPC.TL_chatBannedRights();
-                    this.T = tL_chatBannedRights3;
-                    tL_chatBannedRights3.view_messages = false;
-                    tL_chatBannedRights3.send_media = false;
-                    tL_chatBannedRights3.send_messages = false;
-                    tL_chatBannedRights3.embed_links = false;
-                    tL_chatBannedRights3.send_stickers = false;
-                    tL_chatBannedRights3.send_gifs = false;
-                    tL_chatBannedRights3.send_games = false;
-                    tL_chatBannedRights3.send_inline = false;
-                    tL_chatBannedRights3.send_polls = false;
-                    tL_chatBannedRights3.invite_users = false;
-                    tL_chatBannedRights3.change_info = false;
-                    tL_chatBannedRights3.pin_messages = false;
-                    tL_chatBannedRights3.manage_topics = false;
-                    tL_chatBannedRights3.send_plain = false;
-                    tL_chatBannedRights3.send_videos = false;
-                    tL_chatBannedRights3.send_photos = false;
-                    tL_chatBannedRights3.send_audios = false;
-                    tL_chatBannedRights3.send_docs = false;
-                    tL_chatBannedRights3.send_voices = false;
-                    tL_chatBannedRights3.send_roundvideos = false;
-                    tL_chatBannedRights3.edit_rank = false;
-                    tL_chatBannedRights3.send_reactions = false;
-                } else {
-                    tL_chatBannedRights3 = tL_chatBannedRights;
-                }
-                TLRPC.TL_chatBannedRights tL_chatBannedRights4 = new TLRPC.TL_chatBannedRights();
-                this.S = tL_chatBannedRights4;
-                if (tL_chatBannedRights2 == null) {
-                    tL_chatBannedRights4.view_messages = false;
-                    tL_chatBannedRights4.send_media = false;
-                    tL_chatBannedRights4.send_messages = false;
-                    tL_chatBannedRights4.embed_links = false;
-                    tL_chatBannedRights4.send_stickers = false;
-                    tL_chatBannedRights4.send_gifs = false;
-                    tL_chatBannedRights4.send_games = false;
-                    tL_chatBannedRights4.send_inline = false;
-                    tL_chatBannedRights4.send_polls = false;
-                    tL_chatBannedRights4.invite_users = false;
-                    tL_chatBannedRights4.change_info = false;
-                    tL_chatBannedRights4.pin_messages = false;
-                    tL_chatBannedRights4.manage_topics = false;
-                    tL_chatBannedRights4.edit_rank = false;
-                    tL_chatBannedRights4.send_reactions = false;
-                } else {
-                    tL_chatBannedRights4.view_messages = tL_chatBannedRights2.view_messages;
-                    tL_chatBannedRights4.send_messages = tL_chatBannedRights2.send_messages;
-                    tL_chatBannedRights4.send_media = tL_chatBannedRights2.send_media;
-                    tL_chatBannedRights4.send_stickers = tL_chatBannedRights2.send_stickers;
-                    tL_chatBannedRights4.send_gifs = tL_chatBannedRights2.send_gifs;
-                    tL_chatBannedRights4.send_games = tL_chatBannedRights2.send_games;
-                    tL_chatBannedRights4.send_inline = tL_chatBannedRights2.send_inline;
-                    tL_chatBannedRights4.embed_links = tL_chatBannedRights2.embed_links;
-                    tL_chatBannedRights4.send_polls = tL_chatBannedRights2.send_polls;
-                    tL_chatBannedRights4.invite_users = tL_chatBannedRights2.invite_users;
-                    tL_chatBannedRights4.change_info = tL_chatBannedRights2.change_info;
-                    tL_chatBannedRights4.pin_messages = tL_chatBannedRights2.pin_messages;
-                    tL_chatBannedRights4.until_date = tL_chatBannedRights2.until_date;
-                    tL_chatBannedRights4.manage_topics = tL_chatBannedRights2.manage_topics;
-                    tL_chatBannedRights4.send_photos = tL_chatBannedRights2.send_photos;
-                    tL_chatBannedRights4.send_videos = tL_chatBannedRights2.send_videos;
-                    tL_chatBannedRights4.send_roundvideos = tL_chatBannedRights2.send_roundvideos;
-                    tL_chatBannedRights4.send_audios = tL_chatBannedRights2.send_audios;
-                    tL_chatBannedRights4.send_voices = tL_chatBannedRights2.send_voices;
-                    tL_chatBannedRights4.send_docs = tL_chatBannedRights2.send_docs;
-                    tL_chatBannedRights4 = this.S;
-                    tL_chatBannedRights4.send_plain = tL_chatBannedRights2.send_plain;
-                    tL_chatBannedRights4.edit_rank = tL_chatBannedRights2.edit_rank;
-                    tL_chatBannedRights4.send_reactions = tL_chatBannedRights2.send_reactions;
-                }
-                if (tL_chatBannedRights3.view_messages) {
-                    tL_chatBannedRights4.view_messages = true;
-                }
-                if (tL_chatBannedRights3.send_messages) {
-                    tL_chatBannedRights4.send_messages = true;
-                }
-                if (tL_chatBannedRights3.send_media) {
-                    tL_chatBannedRights4.send_media = true;
-                }
-                if (tL_chatBannedRights3.send_stickers) {
-                    tL_chatBannedRights4.send_stickers = true;
-                }
-                if (tL_chatBannedRights3.send_gifs) {
-                    tL_chatBannedRights4.send_gifs = true;
-                }
-                if (tL_chatBannedRights3.send_games) {
-                    tL_chatBannedRights4.send_games = true;
-                }
-                if (tL_chatBannedRights3.send_inline) {
-                    tL_chatBannedRights4.send_inline = true;
-                }
-                if (tL_chatBannedRights3.embed_links) {
-                    tL_chatBannedRights4.embed_links = true;
-                }
-                if (tL_chatBannedRights3.send_polls) {
-                    tL_chatBannedRights4.send_polls = true;
-                }
-                if (tL_chatBannedRights3.invite_users) {
-                    tL_chatBannedRights4.invite_users = true;
-                }
-                if (tL_chatBannedRights3.change_info) {
-                    tL_chatBannedRights4.change_info = true;
-                }
-                if (tL_chatBannedRights3.pin_messages) {
-                    tL_chatBannedRights4.pin_messages = true;
-                }
-                if (tL_chatBannedRights3.edit_rank) {
-                    tL_chatBannedRights4.edit_rank = true;
-                }
-                if (tL_chatBannedRights3.send_reactions) {
-                    tL_chatBannedRights4.send_reactions = true;
-                }
-                if (tL_chatBannedRights3.manage_topics) {
-                    tL_chatBannedRights4.manage_topics = true;
-                }
-                if (tL_chatBannedRights3.send_photos) {
-                    tL_chatBannedRights4.send_photos = true;
-                }
-                if (tL_chatBannedRights3.send_videos) {
-                    tL_chatBannedRights4.send_videos = true;
-                }
-                if (tL_chatBannedRights3.send_audios) {
-                    tL_chatBannedRights4.send_audios = true;
-                }
-                if (tL_chatBannedRights3.send_docs) {
-                    tL_chatBannedRights4.send_docs = true;
-                }
-                if (tL_chatBannedRights3.send_voices) {
-                    tL_chatBannedRights4.send_voices = true;
-                }
-                if (tL_chatBannedRights3.send_roundvideos) {
-                    tL_chatBannedRights4.send_roundvideos = true;
-                }
-                if (tL_chatBannedRights3.send_plain) {
-                    tL_chatBannedRights4.send_plain = true;
-                }
-                this.V = yg2.D(tL_chatBannedRights4);
-                if (tL_chatBannedRights2 != null && tL_chatBannedRights2.view_messages) {
-                    z28 = false;
-                }
-                this.e1 = z28;
-            }
-            z7 = false;
-        } else {
-            if (i == 2 && (c2 = getMessagesController().c2(j)) != null) {
-                if (this.I) {
-                    tL_chatAdminRights3 = c2.bot_broadcast_admin_rights;
-                } else {
-                    tL_chatAdminRights3 = c2.bot_group_admin_rights;
-                }
-                if (tL_chatAdminRights3 != null) {
-                    if (tL_chatAdminRights4 == null) {
-                        tL_chatAdminRights4 = tL_chatAdminRights3;
-                    } else {
-                        if (!tL_chatAdminRights4.ban_users && !tL_chatAdminRights3.ban_users) {
-                            z8 = false;
-                        } else {
-                            z8 = true;
-                        }
-                        tL_chatAdminRights4.ban_users = z8;
-                        if (!tL_chatAdminRights4.add_admins && !tL_chatAdminRights3.add_admins) {
-                            z9 = false;
-                        } else {
-                            z9 = true;
-                        }
-                        tL_chatAdminRights4.add_admins = z9;
-                        if (!tL_chatAdminRights4.post_messages && !tL_chatAdminRights3.post_messages) {
-                            z10 = false;
-                        } else {
-                            z10 = true;
-                        }
-                        tL_chatAdminRights4.post_messages = z10;
-                        if (!tL_chatAdminRights4.pin_messages && !tL_chatAdminRights3.pin_messages) {
-                            z11 = false;
-                        } else {
-                            z11 = true;
-                        }
-                        tL_chatAdminRights4.pin_messages = z11;
-                        if (!tL_chatAdminRights4.manage_ranks && !tL_chatAdminRights3.manage_ranks) {
-                            z12 = false;
-                        } else {
-                            z12 = true;
-                        }
-                        tL_chatAdminRights4.manage_ranks = z12;
-                        if (!tL_chatAdminRights4.delete_messages && !tL_chatAdminRights3.delete_messages) {
-                            z13 = false;
-                        } else {
-                            z13 = true;
-                        }
-                        tL_chatAdminRights4.delete_messages = z13;
-                        if (!tL_chatAdminRights4.change_info && !tL_chatAdminRights3.change_info) {
-                            z14 = false;
-                        } else {
-                            z14 = true;
-                        }
-                        tL_chatAdminRights4.change_info = z14;
-                        if (!tL_chatAdminRights4.anonymous && !tL_chatAdminRights3.anonymous) {
-                            z15 = false;
-                        } else {
-                            z15 = true;
-                        }
-                        tL_chatAdminRights4.anonymous = z15;
-                        if (!tL_chatAdminRights4.edit_messages && !tL_chatAdminRights3.edit_messages) {
-                            z16 = false;
-                        } else {
-                            z16 = true;
-                        }
-                        tL_chatAdminRights4.edit_messages = z16;
-                        if (!tL_chatAdminRights4.manage_call && !tL_chatAdminRights3.manage_call) {
-                            z17 = false;
-                        } else {
-                            z17 = true;
-                        }
-                        tL_chatAdminRights4.manage_call = z17;
-                        if (!tL_chatAdminRights4.manage_topics && !tL_chatAdminRights3.manage_topics) {
-                            z18 = false;
-                        } else {
-                            z18 = true;
-                        }
-                        tL_chatAdminRights4.manage_topics = z18;
-                        if (!tL_chatAdminRights4.post_stories && !tL_chatAdminRights3.post_stories) {
-                            z19 = false;
-                        } else {
-                            z19 = true;
-                        }
-                        tL_chatAdminRights4.post_stories = z19;
-                        if (!tL_chatAdminRights4.edit_stories && !tL_chatAdminRights3.edit_stories) {
-                            z20 = false;
-                        } else {
-                            z20 = true;
-                        }
-                        tL_chatAdminRights4.edit_stories = z20;
-                        if (!tL_chatAdminRights4.delete_stories && !tL_chatAdminRights3.delete_stories) {
-                            z21 = false;
-                        } else {
-                            z21 = true;
-                        }
-                        tL_chatAdminRights4.delete_stories = z21;
-                        if (!tL_chatAdminRights4.manage_direct_messages && !tL_chatAdminRights3.manage_direct_messages) {
-                            z22 = false;
-                        } else {
-                            z22 = true;
-                        }
-                        tL_chatAdminRights4.manage_direct_messages = z22;
-                        if (!tL_chatAdminRights4.manage_welcome_messages && !tL_chatAdminRights3.manage_welcome_messages) {
-                            z23 = false;
-                        } else {
-                            z23 = true;
-                        }
-                        tL_chatAdminRights4.manage_welcome_messages = z23;
-                        if (!tL_chatAdminRights4.manage_linked_peers && !tL_chatAdminRights3.manage_linked_peers) {
-                            z24 = false;
-                        } else {
-                            z24 = true;
-                        }
-                        tL_chatAdminRights4.manage_linked_peers = z24;
-                        if (!tL_chatAdminRights4.other && !tL_chatAdminRights3.other) {
-                            z25 = false;
-                        } else {
-                            z25 = true;
-                        }
-                        tL_chatAdminRights4.other = z25;
-                    }
-                }
-            }
-            if (tL_chatAdminRights4 == null) {
-                this.P = false;
-                if (i == 2) {
-                    tL_chatAdminRights2 = m0(false);
-                    this.Q = tL_chatAdminRights2;
-                    boolean z30 = this.I;
-                    this.O = z30;
-                    this.N = z30 ? 1.0f : 0.0f;
-                    this.e1 = false;
-                } else {
-                    tL_chatAdminRights2 = new TLRPC.TL_chatAdminRights();
-                    this.Q = tL_chatAdminRights2;
-                    TLRPC.TL_chatAdminRights tL_chatAdminRights5 = this.R;
-                    tL_chatAdminRights2.change_info = tL_chatAdminRights5.change_info;
-                    tL_chatAdminRights2.post_messages = tL_chatAdminRights5.post_messages;
-                    tL_chatAdminRights2.edit_messages = tL_chatAdminRights5.edit_messages;
-                    tL_chatAdminRights2.delete_messages = tL_chatAdminRights5.delete_messages;
-                    tL_chatAdminRights2.manage_call = tL_chatAdminRights5.manage_call;
-                    tL_chatAdminRights2.ban_users = tL_chatAdminRights5.ban_users;
-                    tL_chatAdminRights2.invite_users = tL_chatAdminRights5.invite_users;
-                    tL_chatAdminRights2.pin_messages = tL_chatAdminRights5.pin_messages;
-                    tL_chatAdminRights2.manage_ranks = tL_chatAdminRights5.manage_ranks;
-                    tL_chatAdminRights2.manage_topics = tL_chatAdminRights5.manage_topics;
-                    tL_chatAdminRights2.post_stories = tL_chatAdminRights5.post_stories;
-                    tL_chatAdminRights2.edit_stories = tL_chatAdminRights5.edit_stories;
-                    tL_chatAdminRights2.delete_stories = tL_chatAdminRights5.delete_stories;
-                    tL_chatAdminRights2.manage_direct_messages = tL_chatAdminRights5.manage_direct_messages;
-                    tL_chatAdminRights2.manage_welcome_messages = tL_chatAdminRights5.manage_welcome_messages;
-                    tL_chatAdminRights2.manage_linked_peers = tL_chatAdminRights5.manage_linked_peers;
-                    tL_chatAdminRights2.other = tL_chatAdminRights5.other;
-                    this.e1 = false;
-                }
-            } else {
-                this.P = true;
-                TLRPC.TL_chatAdminRights tL_chatAdminRights6 = new TLRPC.TL_chatAdminRights();
-                this.Q = tL_chatAdminRights6;
-                boolean z31 = tL_chatAdminRights4.change_info;
-                tL_chatAdminRights6.change_info = z31;
-                boolean z32 = tL_chatAdminRights4.post_messages;
-                tL_chatAdminRights6.post_messages = z32;
-                boolean z33 = tL_chatAdminRights4.edit_messages;
-                tL_chatAdminRights6.edit_messages = z33;
-                boolean z34 = tL_chatAdminRights4.delete_messages;
-                tL_chatAdminRights6.delete_messages = z34;
-                boolean z35 = tL_chatAdminRights4.manage_call;
-                tL_chatAdminRights6.manage_call = z35;
-                boolean z36 = tL_chatAdminRights4.ban_users;
-                tL_chatAdminRights6.ban_users = z36;
-                boolean z37 = tL_chatAdminRights4.invite_users;
-                tL_chatAdminRights6.invite_users = z37;
-                boolean z38 = tL_chatAdminRights4.pin_messages;
-                tL_chatAdminRights6.pin_messages = z38;
-                boolean z39 = tL_chatAdminRights4.manage_ranks;
-                tL_chatAdminRights6.manage_ranks = z39;
-                boolean z40 = tL_chatAdminRights4.manage_topics;
-                tL_chatAdminRights6.manage_topics = z40;
-                tL_chatAdminRights6.post_stories = tL_chatAdminRights4.post_stories;
-                tL_chatAdminRights6.edit_stories = tL_chatAdminRights4.edit_stories;
-                tL_chatAdminRights6.delete_stories = tL_chatAdminRights4.delete_stories;
-                boolean z41 = tL_chatAdminRights4.manage_direct_messages;
-                tL_chatAdminRights6.manage_direct_messages = z41;
-                boolean z42 = tL_chatAdminRights4.manage_welcome_messages;
-                tL_chatAdminRights6.manage_welcome_messages = z42;
-                boolean z43 = tL_chatAdminRights4.manage_linked_peers;
-                tL_chatAdminRights6.manage_linked_peers = z43;
-                boolean z44 = tL_chatAdminRights4.add_admins;
-                tL_chatAdminRights6.add_admins = z44;
-                boolean z45 = tL_chatAdminRights4.anonymous;
-                tL_chatAdminRights6.anonymous = z45;
-                boolean z46 = tL_chatAdminRights4.other;
-                tL_chatAdminRights6.other = z46;
-                if (!z31 && !z32 && !z41 && !z42 && !z33 && !z34 && !z36 && !z37 && !z43 && !z38 && !z39 && !z44 && !z35 && !z45 && !z40 && !z46) {
-                    z4 = false;
-                } else {
-                    z4 = true;
-                }
-                this.e1 = z4;
-                if (i == 2) {
-                    if (!this.I && !z4) {
-                        z5 = false;
-                    } else {
-                        z5 = true;
-                    }
-                    this.O = z5;
-                    if (z5) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    this.N = f;
-                    this.e1 = false;
-                }
-                tL_chatAdminRights2 = tL_chatAdminRights6;
-            }
-            TLRPC.Chat chat2 = this.x;
-            if (chat2 != null) {
-                this.T = chat2.default_banned_rights;
-            }
-            if (this.T == null) {
-                TLRPC.TL_chatBannedRights tL_chatBannedRights5 = new TLRPC.TL_chatBannedRights();
-                this.T = tL_chatBannedRights5;
-                tL_chatBannedRights5.view_messages = false;
-                tL_chatBannedRights5.send_media = false;
-                tL_chatBannedRights5.send_messages = false;
-                tL_chatBannedRights5.embed_links = false;
-                tL_chatBannedRights5.send_stickers = false;
-                tL_chatBannedRights5.send_gifs = false;
-                tL_chatBannedRights5.send_games = false;
-                tL_chatBannedRights5.send_inline = false;
-                tL_chatBannedRights5.send_polls = false;
-                tL_chatBannedRights5.invite_users = false;
-                tL_chatBannedRights5.change_info = false;
-                tL_chatBannedRights5.pin_messages = false;
-                tL_chatBannedRights5.manage_topics = false;
-                tL_chatBannedRights5.send_plain = false;
-                tL_chatBannedRights5.send_videos = false;
-                tL_chatBannedRights5.send_photos = false;
-                tL_chatBannedRights5.send_audios = false;
-                tL_chatBannedRights5.send_docs = false;
-                tL_chatBannedRights5.send_voices = false;
-                tL_chatBannedRights5.send_roundvideos = false;
-                tL_chatBannedRights5.edit_rank = false;
-                tL_chatBannedRights5.send_reactions = false;
-            }
-            TLRPC.TL_chatBannedRights tL_chatBannedRights6 = this.T;
-            if (!tL_chatBannedRights6.change_info && !this.I) {
-                z6 = true;
-                tL_chatAdminRights2.change_info = true;
-            } else {
-                z6 = true;
-            }
-            if (!tL_chatBannedRights6.pin_messages) {
-                tL_chatAdminRights2.pin_messages = z6;
-            }
-            z7 = false;
-        }
-        A0(z7);
-    }
-
-    public static TLRPC.TL_chatAdminRights m0(boolean z) {
-        TLRPC.TL_chatAdminRights tL_chatAdminRights = new TLRPC.TL_chatAdminRights();
-        tL_chatAdminRights.manage_linked_peers = z;
-        tL_chatAdminRights.manage_ranks = z;
-        tL_chatAdminRights.manage_welcome_messages = z;
-        tL_chatAdminRights.manage_direct_messages = z;
-        tL_chatAdminRights.delete_stories = z;
-        tL_chatAdminRights.edit_stories = z;
-        tL_chatAdminRights.post_stories = z;
-        tL_chatAdminRights.manage_topics = z;
-        tL_chatAdminRights.manage_call = z;
-        tL_chatAdminRights.add_admins = z;
-        tL_chatAdminRights.pin_messages = z;
-        tL_chatAdminRights.invite_users = z;
-        tL_chatAdminRights.ban_users = z;
-        tL_chatAdminRights.delete_messages = z;
-        tL_chatAdminRights.edit_messages = z;
-        tL_chatAdminRights.post_messages = z;
-        tL_chatAdminRights.change_info = z;
-        return tL_chatAdminRights;
-    }
-
-    public static TLRPC.TL_chatAdminRights x0(TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatAdminRights tL_chatAdminRights2) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        boolean z9;
-        boolean z10;
-        boolean z11;
-        boolean z12;
-        boolean z13;
-        boolean z14;
-        boolean z15;
-        boolean z16;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights3 = new TLRPC.TL_chatAdminRights();
-        boolean z17 = true;
-        if (!tL_chatAdminRights.change_info && !tL_chatAdminRights2.change_info) {
-            z = false;
-        } else {
+        this.y = pe2.D(this.H);
+        boolean Y = pe2.Y(this.n);
+        this.w = Y;
+        if (pe2.T(this.n) && !this.n.megagroup && !Y) {
             z = true;
         }
-        tL_chatAdminRights3.change_info = z;
-        if (!tL_chatAdminRights.post_messages && !tL_chatAdminRights2.post_messages) {
-            z2 = false;
-        } else {
-            z2 = true;
+        this.s = z;
+        this.x = pe2.c0(this.n);
+        tub tubVar = this.n;
+        if (tubVar != null) {
+            boolean z9 = tubVar.signatures;
+            this.y1 = z9;
+            this.w1 = z9;
+            boolean z10 = tubVar.signature_profiles;
+            this.z1 = z10;
+            this.x1 = z10;
         }
-        tL_chatAdminRights3.post_messages = z2;
-        if (!tL_chatAdminRights.edit_messages && !tL_chatAdminRights2.edit_messages) {
-            z3 = false;
-        } else {
-            z3 = true;
-        }
-        tL_chatAdminRights3.edit_messages = z3;
-        if (!tL_chatAdminRights.delete_messages && !tL_chatAdminRights2.delete_messages) {
-            z4 = false;
-        } else {
-            z4 = true;
-        }
-        tL_chatAdminRights3.delete_messages = z4;
-        if (!tL_chatAdminRights.ban_users && !tL_chatAdminRights2.ban_users) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        tL_chatAdminRights3.ban_users = z5;
-        if (!tL_chatAdminRights.invite_users && !tL_chatAdminRights2.invite_users) {
-            z6 = false;
-        } else {
-            z6 = true;
-        }
-        tL_chatAdminRights3.invite_users = z6;
-        if (!tL_chatAdminRights.pin_messages && !tL_chatAdminRights2.pin_messages) {
-            z7 = false;
-        } else {
-            z7 = true;
-        }
-        tL_chatAdminRights3.pin_messages = z7;
-        if (!tL_chatAdminRights.manage_ranks && !tL_chatAdminRights2.manage_ranks) {
-            z8 = false;
-        } else {
-            z8 = true;
-        }
-        tL_chatAdminRights3.manage_ranks = z8;
-        if (!tL_chatAdminRights.add_admins && !tL_chatAdminRights2.add_admins) {
-            z9 = false;
-        } else {
-            z9 = true;
-        }
-        tL_chatAdminRights3.add_admins = z9;
-        if (!tL_chatAdminRights.manage_call && !tL_chatAdminRights2.manage_call) {
-            z10 = false;
-        } else {
-            z10 = true;
-        }
-        tL_chatAdminRights3.manage_call = z10;
-        if (!tL_chatAdminRights.manage_topics && !tL_chatAdminRights2.manage_topics) {
-            z11 = false;
-        } else {
-            z11 = true;
-        }
-        tL_chatAdminRights3.manage_topics = z11;
-        if (!tL_chatAdminRights.post_stories && !tL_chatAdminRights2.post_stories) {
-            z12 = false;
-        } else {
-            z12 = true;
-        }
-        tL_chatAdminRights3.post_stories = z12;
-        if (!tL_chatAdminRights.edit_stories && !tL_chatAdminRights2.edit_stories) {
-            z13 = false;
-        } else {
-            z13 = true;
-        }
-        tL_chatAdminRights3.edit_stories = z13;
-        if (!tL_chatAdminRights.delete_stories && !tL_chatAdminRights2.delete_stories) {
-            z14 = false;
-        } else {
-            z14 = true;
-        }
-        tL_chatAdminRights3.delete_stories = z14;
-        if (!tL_chatAdminRights.manage_direct_messages && !tL_chatAdminRights2.manage_direct_messages) {
-            z15 = false;
-        } else {
-            z15 = true;
-        }
-        tL_chatAdminRights3.manage_direct_messages = z15;
-        if (!tL_chatAdminRights.manage_welcome_messages && !tL_chatAdminRights2.manage_welcome_messages) {
-            z16 = false;
-        } else {
-            z16 = true;
-        }
-        tL_chatAdminRights3.manage_welcome_messages = z16;
-        if (!tL_chatAdminRights.manage_linked_peers && !tL_chatAdminRights2.manage_linked_peers) {
-            z17 = false;
-        }
-        tL_chatAdminRights3.manage_linked_peers = z17;
-        return tL_chatAdminRights3;
     }
 
-    public final void A0(boolean z) {
-        int i;
-        int i2;
-        int min = Math.min(this.w0, this.x0);
-        this.a0 = -1;
-        this.b0 = -1;
-        this.c0 = -1;
-        this.d0 = -1;
-        this.e0 = -1;
-        this.f0 = -1;
-        this.g0 = -1;
-        this.h0 = -1;
-        this.i0 = -1;
-        this.j0 = -1;
-        this.k0 = -1;
-        this.l0 = -1;
-        this.m0 = -1;
-        this.n0 = -1;
-        this.o0 = -1;
-        this.p0 = -1;
-        this.s0 = -1;
-        this.t0 = -1;
-        this.u0 = -1;
-        this.v0 = -1;
-        this.w0 = -1;
-        this.x0 = -1;
-        this.y0 = -1;
-        this.z0 = -1;
-        this.A0 = -1;
-        this.C0 = -1;
-        this.D0 = -1;
-        this.R0 = -1;
-        this.T0 = -1;
-        this.U0 = -1;
-        this.V0 = -1;
-        this.W0 = -1;
-        this.Y0 = -1;
-        this.Z0 = -1;
-        this.a1 = -1;
-        this.F0 = -1;
-        this.G0 = -1;
-        this.H0 = -1;
-        this.I0 = -1;
-        this.J0 = -1;
-        this.K0 = -1;
-        this.L0 = -1;
-        this.M0 = -1;
-        this.N0 = -1;
-        this.O0 = -1;
-        this.P0 = -1;
-        this.Q0 = -1;
-        this.B0 = -1;
-        this.q0 = -1;
-        this.r0 = -1;
-        int i3 = 3;
-        this.Z = 3;
-        int i4 = 8;
-        boolean z2 = this.J;
-        boolean z3 = this.I;
-        boolean z4 = this.K;
-        int i5 = this.H;
-        if (i5 != 0 && i5 != 2) {
-            if (i5 == 1) {
-                this.C0 = 3;
-                this.Z = 5;
-                this.D0 = 4;
-                if (this.E0) {
-                    this.F0 = 5;
-                    this.G0 = 6;
-                    this.I0 = 7;
-                    this.H0 = 8;
-                    this.J0 = 9;
-                    this.K0 = 10;
-                    this.L0 = 11;
-                    this.M0 = 12;
-                    this.N0 = 13;
-                    i2 = 15;
-                    this.Z = 15;
-                    this.n0 = 14;
-                } else {
-                    i2 = 5;
-                }
-                this.k0 = i2;
-                this.l0 = i2 + 1;
-                this.m0 = i2 + 2;
-                int i6 = i2 + 4;
-                this.Z = i6;
-                this.b0 = i2 + 3;
-                if (z4) {
-                    int i7 = i2 + 5;
-                    this.Z = i7;
-                    this.q0 = i6;
-                    i6 = i7;
-                }
-                this.P0 = i6;
-                int i8 = i6 + 2;
-                this.Z = i8;
-                this.Q0 = i6 + 1;
-                i3 = i8;
+    public static int s0(TLObject tLObject) {
+        if (!(tLObject instanceof TLRPC.TL_channelParticipantCreator) && !(tLObject instanceof TLRPC.TL_channelParticipantSelf)) {
+            if (!(tLObject instanceof TLRPC.TL_channelParticipantAdmin) && !(tLObject instanceof TLRPC.TL_channelParticipant)) {
+                return 2;
             }
-        } else if (z2) {
-            this.b0 = 3;
-            this.r0 = 4;
-            this.h0 = 5;
-            this.Z = 7;
-            this.j0 = 6;
-            i3 = 7;
-        } else if (z3) {
-            this.b0 = 3;
-            this.Z = 5;
-            this.R0 = 4;
-            if (this.S0) {
-                this.T0 = 5;
-                this.U0 = 6;
-                this.Z = 8;
-                this.V0 = 7;
-            } else {
-                i4 = 5;
-            }
-            int i9 = i4 + 1;
-            this.Z = i9;
-            this.W0 = i4;
-            if (this.X0) {
-                this.Y0 = i9;
-                int i10 = i4 + 3;
-                this.Z0 = i4 + 2;
-                int i11 = i4 + 4;
-                this.Z = i11;
-                this.a1 = i10;
-                i9 = i11;
-            }
-            this.d0 = i9;
-            this.e0 = i9 + 1;
-            this.k0 = i9 + 2;
-            this.O0 = i9 + 3;
-            int i12 = i9 + 5;
-            this.h0 = i9 + 4;
-            i3 = i9 + 6;
-            this.Z = i3;
-            this.j0 = i12;
-        } else {
-            if (i5 == 2) {
-                this.Z = 4;
-                this.a0 = 3;
-                i3 = 4;
-            }
-            this.b0 = i3;
-            this.g0 = i3 + 1;
-            this.j0 = i3 + 2;
-            this.k0 = i3 + 3;
-            int i13 = i3 + 5;
-            this.Z = i13;
-            this.l0 = i3 + 4;
-            if (i5 != 2) {
-                this.Z = i3 + 6;
-                this.m0 = i13;
-            }
-            if (yg2.T(this.x)) {
-                int i14 = this.Z;
-                int i15 = i14 + 1;
-                this.Z = i15;
-                this.W0 = i14;
-                if (this.X0) {
-                    this.Y0 = i15;
-                    this.Z0 = i14 + 2;
-                    this.Z = i14 + 4;
-                    this.a1 = i14 + 3;
-                }
-            }
-            int i16 = this.Z;
-            this.e0 = i16;
-            this.O0 = i16 + 1;
-            this.h0 = i16 + 2;
-            int i17 = i16 + 4;
-            this.Z = i17;
-            this.i0 = i16 + 3;
-            if (z4) {
-                i3 = i16 + 5;
-                this.Z = i3;
-                this.q0 = i17;
-            } else {
-                i3 = i17;
-            }
-            if (this.Y) {
-                int i18 = i3 + 1;
-                this.o0 = i3;
-                i3 += 2;
-                this.Z = i3;
-                this.p0 = i18;
-            }
+            return 1;
         }
-        boolean z5 = this.M;
-        TLRPC.User user = this.w;
-        if (z5) {
-            if (!z3 && (i5 == 0 || ((i5 == 2 && this.O) || i5 == 1))) {
-                this.s0 = i3;
-                int i19 = i3 + 2;
-                this.z0 = i3 + 1;
-                i3 += 3;
-                this.Z = i3;
-                this.A0 = i19;
-            }
-            TLRPC.Chat chat = this.x;
-            if (chat != null && chat.creator && i5 == 0) {
-                TLRPC.TL_chatAdminRights tL_chatAdminRights = this.Q;
-                if (!z3 ? !(!tL_chatAdminRights.change_info || !tL_chatAdminRights.delete_messages || !tL_chatAdminRights.ban_users || !tL_chatAdminRights.invite_users || !tL_chatAdminRights.pin_messages || !tL_chatAdminRights.manage_ranks || !tL_chatAdminRights.add_admins || !tL_chatAdminRights.manage_call || ((z4 && !tL_chatAdminRights.manage_topics) || !tL_chatAdminRights.manage_welcome_messages)) : !(!tL_chatAdminRights.change_info || !tL_chatAdminRights.post_messages || !tL_chatAdminRights.edit_messages || !tL_chatAdminRights.delete_messages || !tL_chatAdminRights.invite_users || !tL_chatAdminRights.add_admins || !tL_chatAdminRights.manage_call || !tL_chatAdminRights.post_stories || !tL_chatAdminRights.edit_stories || !tL_chatAdminRights.delete_stories || !tL_chatAdminRights.manage_direct_messages || !tL_chatAdminRights.manage_welcome_messages)) {
-                    if (!user.bot && !z2) {
-                        int i20 = this.s0;
-                        if (i20 == -1) {
-                            int i21 = i3 + 1;
-                            this.Z = i21;
-                            this.w0 = i3;
-                            i3 = i21;
-                        }
-                        int i22 = i3 + 1;
-                        this.Z = i22;
-                        this.x0 = i3;
-                        if (i20 != -1) {
-                            i3 += 2;
-                            this.Z = i3;
-                            this.w0 = i22;
-                        } else {
-                            i3 = i22;
-                        }
+        return 0;
+    }
+
+    public static int v0(int i) {
+        if (i == 1) {
+            return 5;
+        }
+        if (i == 2) {
+            return 10;
+        }
+        if (i == 3) {
+            return 30;
+        }
+        if (i == 4) {
+            return 60;
+        }
+        if (i == 5) {
+            return 300;
+        }
+        if (i == 6) {
+            return 900;
+        }
+        if (i == 7) {
+            return 3600;
+        }
+        return 0;
+    }
+
+    public static int w0(TLRPC.TL_chatBannedRights tL_chatBannedRights) {
+        int i = !tL_chatBannedRights.send_photos ? 1 : 0;
+        if (!tL_chatBannedRights.send_videos) {
+            i++;
+        }
+        if (!tL_chatBannedRights.send_stickers) {
+            i++;
+        }
+        if (!tL_chatBannedRights.send_audios) {
+            i++;
+        }
+        if (!tL_chatBannedRights.send_docs) {
+            i++;
+        }
+        if (!tL_chatBannedRights.send_voices) {
+            i++;
+        }
+        if (!tL_chatBannedRights.send_roundvideos) {
+            i++;
+        }
+        if (!tL_chatBannedRights.embed_links && !tL_chatBannedRights.send_plain) {
+            i++;
+        }
+        if (!tL_chatBannedRights.send_polls) {
+            i++;
+        }
+        if (!tL_chatBannedRights.send_reactions) {
+            return i + 1;
+        }
+        return i;
+    }
+
+    public final void A0(int r34, android.view.View r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh2.A0(int, android.view.View):void");
+    }
+
+    public final void B0(long j) {
+        if (j != 0) {
+            this.Q = j;
+            this.n = gj7.w1(this.currentAccount).O0(Long.valueOf(j));
+            G0();
+        }
+    }
+
+    public final void C0() {
+        vub vubVar;
+        lwb lwbVar;
+        if (!this.T) {
+            int i = 0;
+            this.M = false;
+            this.L = false;
+            boolean z = this.w;
+            int i2 = this.R;
+            xo6 xo6Var = this.O;
+            ArrayList arrayList = this.J;
+            xo6 xo6Var2 = this.P;
+            ArrayList arrayList2 = this.K;
+            xo6 xo6Var3 = this.N;
+            ArrayList arrayList3 = this.I;
+            if (z && i2 == 2) {
+                this.T = false;
+                arrayList3.clear();
+                arrayList.clear();
+                arrayList2.clear();
+                xo6Var3.b();
+                xo6Var2.b();
+                xo6Var.b();
+                HashMap hashMap = hx2.r(this.currentAccount).k0;
+                ArrayList arrayList4 = hx2.r(this.currentAccount).l0;
+                int size = arrayList4.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj = arrayList4.get(i3);
+                    i3++;
+                    ArrayList arrayList5 = (ArrayList) hashMap.get((String) obj);
+                    int size2 = arrayList5.size();
+                    int i4 = 0;
+                    while (i4 < size2) {
+                        Object obj2 = arrayList5.get(i4);
+                        i4++;
+                        arrayList3.add(getMessagesController().b2(Long.valueOf(((rxb) obj2).user_id)));
                     }
                 }
-            }
-            if (this.e1) {
-                if (this.s0 == -1) {
-                    int i23 = i3 + 1;
-                    this.Z = i23;
-                    this.s0 = i3;
-                    i3 = i23;
+                N0();
+                qh2 qh2Var = this.a;
+                if (qh2Var != null) {
+                    qh2Var.f();
                 }
-                int i24 = i3 + 1;
-                this.t0 = i3;
-                i3 += 2;
-                this.Z = i3;
-                this.u0 = i24;
+            } else if (!pe2.T(this.n)) {
+                this.T = false;
+                arrayList3.clear();
+                arrayList.clear();
+                arrayList2.clear();
+                xo6Var3.b();
+                xo6Var2.b();
+                xo6Var.b();
+                if (i2 == 1) {
+                    vub vubVar2 = this.r;
+                    if (vubVar2 != null && (lwbVar = vubVar2.participants) != null) {
+                        int size3 = lwbVar.participants.size();
+                        while (i < size3) {
+                            TLRPC.ChatParticipant chatParticipant = this.r.participants.participants.get(i);
+                            if ((chatParticipant instanceof TLRPC.TL_chatParticipantCreator) || (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin)) {
+                                arrayList3.add(chatParticipant);
+                            }
+                            xo6Var3.k(chatParticipant.user_id, chatParticipant);
+                            i++;
+                        }
+                    }
+                } else if (i2 == 2 && (vubVar = this.r) != null && vubVar.participants != null) {
+                    long j = getUserConfig().n;
+                    int size4 = this.r.participants.participants.size();
+                    while (i < size4) {
+                        TLRPC.ChatParticipant chatParticipant2 = this.r.participants.participants.get(i);
+                        int i5 = this.h1;
+                        if (i5 == 0 || chatParticipant2.user_id != j) {
+                            if (i5 == 1) {
+                                if (getContactsController().x(chatParticipant2.user_id)) {
+                                    arrayList2.add(chatParticipant2);
+                                    xo6Var2.k(chatParticipant2.user_id, chatParticipant2);
+                                } else if (!n6f.z(getMessagesController().b2(Long.valueOf(chatParticipant2.user_id)))) {
+                                    arrayList3.add(chatParticipant2);
+                                    xo6Var3.k(chatParticipant2.user_id, chatParticipant2);
+                                }
+                            } else if (getContactsController().x(chatParticipant2.user_id)) {
+                                arrayList2.add(chatParticipant2);
+                                xo6Var2.k(chatParticipant2.user_id, chatParticipant2);
+                            } else {
+                                qzc b2 = getMessagesController().b2(Long.valueOf(chatParticipant2.user_id));
+                                if (b2 != null && b2.bot) {
+                                    arrayList.add(chatParticipant2);
+                                    xo6Var.k(chatParticipant2.user_id, chatParticipant2);
+                                } else {
+                                    arrayList3.add(chatParticipant2);
+                                    xo6Var3.k(chatParticipant2.user_id, chatParticipant2);
+                                }
+                            }
+                        }
+                        i++;
+                    }
+                }
+                qh2 qh2Var2 = this.a;
+                if (qh2Var2 != null) {
+                    qh2Var2.f();
+                }
+                N0();
+                qh2 qh2Var3 = this.a;
+                if (qh2Var3 != null) {
+                    qh2Var3.f();
+                }
+            } else {
+                this.T = true;
+                zab zabVar = this.b;
+                if (zabVar != null) {
+                    zabVar.e(true, false);
+                }
+                qh2 qh2Var4 = this.a;
+                if (qh2Var4 != null) {
+                    qh2Var4.f();
+                }
+                ArrayList D0 = D0();
+                ArrayList arrayList6 = new ArrayList();
+                up1 up1Var = new up1(this, D0, arrayList6, (byte) 20);
+                AtomicInteger atomicInteger = new AtomicInteger(0);
+                for (int i6 = 0; i6 < D0.size(); i6++) {
+                    arrayList6.add(null);
+                    getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest((TLMethod) D0.get(i6), new vv0(arrayList6, i6, atomicInteger, D0, up1Var, (byte) 3)), this.classGuid);
+                }
             }
-        } else {
-            if (i5 == 0) {
-                if (!z3 && (!this.W.isEmpty() || (this.x.creator && zfe.D(user)))) {
-                    int i25 = this.Z;
-                    this.s0 = i25;
-                    this.Z = i25 + 2;
-                    this.z0 = i25 + 1;
-                    if (this.x.creator && zfe.D(user)) {
-                        int i26 = this.Z;
-                        i = i26 + 1;
-                        this.Z = i;
-                        this.A0 = i26;
+        }
+    }
+
+    public final ArrayList D0() {
+        tub tubVar;
+        ?? tLMethod = new TLMethod();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(tLMethod);
+        tLMethod.channel = getMessagesController().j1(this.Q);
+        int i = this.R;
+        if (i == 0) {
+            tLMethod.filter = new oub((byte) 2);
+        } else if (i == 1) {
+            tLMethod.filter = new oub((byte) 0);
+        } else if (i == 2) {
+            vub vubVar = this.r;
+            if (vubVar != null && vubVar.participants_count <= 200 && (tubVar = this.n) != null && tubVar.megagroup) {
+                tLMethod.filter = new oub((byte) 3);
+            } else {
+                boolean z = this.M;
+                if (this.h1 == 1) {
+                    if (!z) {
+                        this.n1 = 2;
+                        tLMethod.filter = new TLObject();
+                        this.M = true;
+                        arrayList.addAll(D0());
                     } else {
-                        int i27 = this.Z;
-                        i = i27 + 1;
-                        this.Z = i;
-                        this.v0 = i27;
+                        tLMethod.filter = new oub((byte) 3);
                     }
+                } else if (!z) {
+                    this.n1 = 3;
+                    tLMethod.filter = new TLObject();
+                    this.M = true;
+                    arrayList.addAll(D0());
+                } else if (!this.L) {
+                    tLMethod.filter = new TLObject();
+                    this.L = true;
+                    arrayList.addAll(D0());
                 } else {
-                    int i28 = this.Z;
-                    i = i28 + 1;
-                    this.Z = i;
-                    this.v0 = i28;
+                    tLMethod.filter = new oub((byte) 3);
+                }
+            }
+        } else if (i == 3) {
+            tLMethod.filter = new oub((byte) 1);
+        }
+        tLMethod.filter.q = "";
+        tLMethod.offset = 0;
+        tLMethod.limit = 200;
+        return arrayList;
+    }
+
+    public final void E0(qzc qzcVar) {
+        int i;
+        xo6 xo6Var;
+        ArrayList arrayList;
+        boolean z;
+        UndoView undoView = this.h;
+        long j = -this.Q;
+        boolean z2 = this.s;
+        if (z2) {
+            i = 9;
+        } else {
+            i = 10;
+        }
+        undoView.m(j, qzcVar, i);
+        this.n.creator = false;
+        int i2 = 0;
+        boolean z3 = false;
+        while (true) {
+            xo6Var = this.N;
+            arrayList = this.I;
+            if (i2 >= 3) {
+                break;
+            }
+            boolean z4 = true;
+            if (i2 == 0) {
+                xo6Var = this.P;
+                arrayList = this.K;
+            } else if (i2 == 1) {
+                xo6Var = this.O;
+                arrayList = this.J;
+            }
+            TLObject tLObject = (TLObject) xo6Var.f(qzcVar.id);
+            if (tLObject instanceof TLRPC.ChannelParticipant) {
+                TLRPC.TL_channelParticipantCreator tL_channelParticipantCreator = new TLRPC.TL_channelParticipantCreator();
+                ?? tLObject2 = new TLObject();
+                tL_channelParticipantCreator.peer = tLObject2;
+                long j2 = qzcVar.id;
+                tLObject2.user_id = j2;
+                xo6Var.k(j2, tL_channelParticipantCreator);
+                int indexOf = arrayList.indexOf(tLObject);
+                if (indexOf >= 0) {
+                    arrayList.set(indexOf, tL_channelParticipantCreator);
+                }
+                z3 = true;
+                z = true;
+            } else {
+                z = false;
+            }
+            long e = getUserConfig().e();
+            TLObject tLObject3 = (TLObject) xo6Var.f(e);
+            if (tLObject3 instanceof TLRPC.ChannelParticipant) {
+                TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
+                ?? tLObject4 = new TLObject();
+                tL_channelParticipantAdmin.peer = tLObject4;
+                tLObject4.user_id = e;
+                tL_channelParticipantAdmin.self = true;
+                tL_channelParticipantAdmin.inviter_id = e;
+                tL_channelParticipantAdmin.promoted_by = e;
+                tL_channelParticipantAdmin.date = (int) (System.currentTimeMillis() / 1000);
+                TLRPC.TL_chatAdminRights tL_chatAdminRights = new TLRPC.TL_chatAdminRights();
+                tL_channelParticipantAdmin.admin_rights = tL_chatAdminRights;
+                tL_chatAdminRights.add_admins = true;
+                tL_chatAdminRights.manage_ranks = true;
+                tL_chatAdminRights.pin_messages = true;
+                tL_chatAdminRights.manage_topics = true;
+                tL_chatAdminRights.invite_users = true;
+                tL_chatAdminRights.ban_users = true;
+                tL_chatAdminRights.delete_messages = true;
+                tL_chatAdminRights.edit_messages = true;
+                tL_chatAdminRights.post_messages = true;
+                tL_chatAdminRights.change_info = true;
+                if (!z2) {
+                    tL_chatAdminRights.manage_call = true;
+                }
+                xo6Var.k(e, tL_channelParticipantAdmin);
+                int indexOf2 = arrayList.indexOf(tLObject3);
+                if (indexOf2 >= 0) {
+                    arrayList.set(indexOf2, tL_channelParticipantAdmin);
                 }
             } else {
-                i = i3 + 1;
-                this.Z = i;
-                this.s0 = i3;
+                z4 = z;
             }
-            i3 = i;
+            if (z4) {
+                Collections.sort(arrayList, new ua((byte) 27));
+            }
+            i2++;
         }
-        if (i5 == 2) {
-            this.Z = i3 + 1;
-            this.B0 = i3;
+        if (!z3) {
+            TLRPC.TL_channelParticipantCreator tL_channelParticipantCreator2 = new TLRPC.TL_channelParticipantCreator();
+            ?? tLObject5 = new TLObject();
+            tL_channelParticipantCreator2.peer = tLObject5;
+            long j3 = qzcVar.id;
+            tLObject5.user_id = j3;
+            xo6Var.k(j3, tL_channelParticipantCreator2);
+            arrayList.add(tL_channelParticipantCreator2);
+            Collections.sort(arrayList, new ua((byte) 26));
+            N0();
+        }
+        this.a.f();
+        nh2 nh2Var = this.p1;
+        if (nh2Var != null) {
+            nh2Var.a(qzcVar);
+        }
+    }
+
+    public final void F0(long j, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, int i, boolean z2) {
+        boolean z3;
+        long j2 = this.Q;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights2 = this.H;
+        if (tLObject == null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        lf2 lf2Var = new lf2(j, j2, tL_chatAdminRights, tL_chatBannedRights2, tL_chatBannedRights, str, i, z, z3, null);
+        lf2Var.b1 = new fh2(this, tLObject, j, z2);
+        presentFragment(lf2Var, z2);
+    }
+
+    public final void G0() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh2.G0():void");
+    }
+
+    public final void H0(long j) {
+        xo6 xo6Var;
+        ArrayList arrayList;
+        vub vubVar;
+        oh2 I0 = I0();
+        boolean z = false;
+        for (int i = 0; i < 3; i++) {
+            if (i == 0) {
+                xo6Var = this.P;
+                arrayList = this.K;
+            } else if (i == 1) {
+                xo6Var = this.O;
+                arrayList = this.J;
+            } else {
+                xo6Var = this.N;
+                arrayList = this.I;
+            }
+            TLObject tLObject = (TLObject) xo6Var.f(j);
+            if (tLObject != null) {
+                xo6Var.l(j);
+                arrayList.remove(tLObject);
+                if (this.R == 0 && (vubVar = this.r) != null) {
+                    vubVar.kicked_count--;
+                }
+                z = true;
+            }
         }
         if (z) {
-            int i29 = this.w0;
-            if (min == -1) {
-                if (i29 != -1) {
-                    this.a.p(Math.min(i29, this.x0), 2);
-                }
-            } else if (i29 == -1) {
-                this.a.q(min, 2);
+            L0(I0);
+        }
+        of9 adapter = this.c.getAdapter();
+        th2 th2Var = this.e;
+        if (adapter == th2Var) {
+            v3a v3aVar = th2Var.h;
+            Object f = v3aVar.f.f(j);
+            if (f != null) {
+                v3aVar.e.remove(f);
             }
+            Object f2 = v3aVar.h.f(j);
+            if (f2 != null) {
+                v3aVar.g.remove(f2);
+            }
+            Object f3 = th2Var.e.f(j);
+            if (f3 != null) {
+                th2Var.d.remove(f3);
+            }
+            th2Var.f();
+        }
+    }
+
+    public final oh2 I0() {
+        oh2 oh2Var = new oh2(this);
+        oh2Var.a = this.g1;
+        oh2Var.h = this.a1;
+        oh2Var.i = this.b1;
+        oh2Var.k.clear();
+        oh2Var.k.addAll(this.J);
+        oh2Var.g = this.Y0;
+        oh2Var.f = this.X0;
+        oh2Var.l.clear();
+        oh2Var.l.addAll(this.K);
+        oh2Var.d = this.H0;
+        oh2Var.e = this.I0;
+        oh2Var.j.clear();
+        oh2Var.j.addAll(this.I);
+        oh2Var.e(oh2Var.b);
+        return oh2Var;
+    }
+
+    public final void J0(vub vubVar) {
+        boolean z;
+        long j;
+        this.r = vubVar;
+        if (vubVar != null) {
+            int t0 = t0();
+            this.t1 = t0;
+            this.s1 = t0;
+            int i = this.r.boosts_unrestrict;
+            boolean z2 = false;
+            if (i > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.u1 = z;
+            this.v1 = i;
+            tub O0 = getMessagesController().O0(Long.valueOf(this.Q));
+            if (O0 == null) {
+                j = 0;
+            } else {
+                j = O0.send_paid_messages_stars;
+            }
+            int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            if (i2 > 0) {
+                z2 = true;
+            }
+            this.B1 = z2;
+            this.A1 = z2;
+            if (i2 <= 0) {
+                j = 10;
+            }
+            long k = Utilities.k(j, getMessagesController().r4.X1.f(), 1L);
+            this.D1 = k;
+            this.C1 = k;
+        }
+    }
+
+    public final void K0(int i) {
+        if (!this.isPaused && this.E1) {
+            if (this.c.getAdapter() != this.a || !this.U) {
+                kp4 kp4Var = null;
+                for (int i2 = 0; i2 < this.c.getChildCount(); i2++) {
+                    View childAt = this.c.getChildAt(i2);
+                    if (childAt instanceof kp4) {
+                        kp4Var = childAt;
+                    }
+                }
+                if (kp4Var != null) {
+                    this.c.removeView(kp4Var);
+                    i--;
+                }
+                this.c.getViewTreeObserver().addOnPreDrawListener(new y42(this, kp4Var, i, (byte) 1));
+            }
+        }
+    }
+
+    public final void L0(oh2 oh2Var) {
+        View view;
+        if (this.a == null) {
+            N0();
+            return;
+        }
+        N0();
+        oh2Var.e(oh2Var.c);
+        s2f.b(oh2Var, true).c(this.a);
+        ov ovVar = this.c;
+        if (ovVar != null && this.d != null && ovVar.getChildCount() > 0) {
+            int i = 0;
+            int i2 = -1;
+            while (true) {
+                if (i < this.c.getChildCount()) {
+                    i2 = RecyclerView.U(this.c.getChildAt(i));
+                    if (i2 != -1) {
+                        view = this.c.getChildAt(i);
+                        break;
+                    }
+                    i++;
+                } else {
+                    view = null;
+                    break;
+                }
+            }
+            if (view != null) {
+                this.d.g1(i2, view.getTop() - this.c.getPaddingTop());
+            }
+        }
+    }
+
+    public final void M0(TLRPC.ChannelParticipant channelParticipant, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights) {
+        xo6 xo6Var;
+        for (int i = 0; i < 3; i++) {
+            if (i == 0) {
+                xo6Var = this.P;
+            } else if (i == 1) {
+                xo6Var = this.O;
+            } else {
+                xo6Var = this.N;
+            }
+            TLObject tLObject = (TLObject) xo6Var.f(xa7.G1(channelParticipant.peer));
+            if (tLObject instanceof TLRPC.ChannelParticipant) {
+                TLRPC.ChannelParticipant channelParticipant2 = (TLRPC.ChannelParticipant) tLObject;
+                channelParticipant2.admin_rights = tL_chatAdminRights;
+                channelParticipant2.banned_rights = tL_chatBannedRights;
+                channelParticipant = channelParticipant2;
+            }
+        }
+    }
+
+    public final void N0() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh2.N0():void");
+    }
+
+    public final void O0() {
+        int attachedScrapChildCount;
+        View R;
+        try {
+            if (this.c != null) {
+                int v0 = aje.v0(null, aje.s6, false);
+                int v02 = aje.v0(null, aje.h6, false);
+                if (v0 != this.H1 || v02 != this.I1) {
+                    this.H1 = v0;
+                    this.I1 = v02;
+                    for (int i = 1; i < 4; i++) {
+                        if (i == 0) {
+                            attachedScrapChildCount = this.c.getChildCount();
+                        } else {
+                            ov ovVar = this.c;
+                            if (i == 1) {
+                                attachedScrapChildCount = ovVar.getHiddenChildCount();
+                            } else if (i == 2) {
+                                attachedScrapChildCount = ovVar.getCachedChildCount();
+                            } else {
+                                attachedScrapChildCount = ovVar.getAttachedScrapChildCount();
+                            }
+                        }
+                        for (int i2 = 0; i2 < attachedScrapChildCount; i2++) {
+                            if (i == 0) {
+                                R = this.c.getChildAt(i2);
+                            } else {
+                                ov ovVar2 = this.c;
+                                if (i == 1) {
+                                    R = ovVar2.Z(i2);
+                                } else if (i == 2) {
+                                    R = ovVar2.S(i2);
+                                } else {
+                                    R = ovVar2.R(i2);
+                                }
+                            }
+                            if (R instanceof kq6) {
+                                ((kq6) R).updateColors();
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ord.y5));
-        hashSet.add(Integer.valueOf(ord.x5));
-        hashSet.add(Integer.valueOf(ord.O7));
-        hashSet.add(Integer.valueOf(ord.N7));
-        hashSet.add(Integer.valueOf(ord.M7));
-        hashSet.add(Integer.valueOf(ord.L7));
-        hashSet.add(Integer.valueOf(ord.K7));
-        hashSet.add(Integer.valueOf(ord.J7));
-        hashSet.add(Integer.valueOf(ord.I7));
-        hashSet.add(Integer.valueOf(ord.D7));
-        hashSet.add(Integer.valueOf(ord.A6));
-        hashSet.add(Integer.valueOf(ord.B6));
-        hashSet.add(Integer.valueOf(ord.u6));
-        hashSet.add(Integer.valueOf(ord.F6));
-        hashSet.add(Integer.valueOf(ord.t6));
-        hashSet.add(Integer.valueOf(ord.g6));
-        hashSet.add(Integer.valueOf(ord.C6));
-        hashSet.add(Integer.valueOf(ord.j7));
-        hashSet.add(Integer.valueOf(ord.v6));
-        hashSet.add(Integer.valueOf(ord.X6));
-        hashSet.add(Integer.valueOf(ord.c6));
-        hashSet.add(Integer.valueOf(ord.n8));
-        hashSet.add(Integer.valueOf(ord.u8));
-        hashSet.add(Integer.valueOf(ord.m8));
-        hashSet.add(Integer.valueOf(ord.X5));
+        hashSet.add(Integer.valueOf(aje.O7));
+        hashSet.add(Integer.valueOf(aje.N7));
+        hashSet.add(Integer.valueOf(aje.M7));
+        hashSet.add(Integer.valueOf(aje.L7));
+        hashSet.add(Integer.valueOf(aje.K7));
+        hashSet.add(Integer.valueOf(aje.J7));
+        hashSet.add(Integer.valueOf(aje.I7));
+        hashSet.add(Integer.valueOf(aje.D7));
+        hashSet.add(Integer.valueOf(aje.A6));
+        hashSet.add(Integer.valueOf(aje.p6));
+        hashSet.add(Integer.valueOf(aje.o6));
+        hashSet.add(Integer.valueOf(aje.g6));
+        hashSet.add(Integer.valueOf(aje.qj));
+        hashSet.add(Integer.valueOf(aje.pj));
+        hashSet.add(Integer.valueOf(aje.oj));
+        hashSet.add(Integer.valueOf(aje.t6));
+        hashSet.add(Integer.valueOf(aje.C6));
+        hashSet.add(Integer.valueOf(aje.Z6));
+        hashSet.add(Integer.valueOf(aje.F6));
+        hashSet.add(Integer.valueOf(aje.V6));
+        hashSet.add(Integer.valueOf(aje.v6));
+        hashSet.add(Integer.valueOf(aje.X6));
+        hashSet.add(Integer.valueOf(aje.c6));
+        hashSet.add(Integer.valueOf(aje.n8));
+        hashSet.add(Integer.valueOf(aje.u8));
+        hashSet.add(Integer.valueOf(aje.p8));
+        hashSet.add(Integer.valueOf(aje.m8));
+    }
+
+    @Override
+    public final boolean canBeginSlide() {
+        return p0(true);
     }
 
     @Override
     public final View createView(Context context) {
-        boolean z;
+        int i = 1;
         setHasOwnBackground(true);
+        this.r1 = false;
         this.simpleActionBar.setBackButtonImage(2131231249);
-        n4b n4bVar = this.simpleActionBar;
-        int i = 2;
-        int i2 = this.H;
-        if (i2 == 0) {
-            n4bVar.setTitle(qo6.M0(2131751255, null));
-        } else if (i2 == 2) {
-            n4bVar.setTitle(qo6.M0(2131754456, null));
+        int i2 = this.h1;
+        int i3 = this.R;
+        if (i3 == 3) {
+            this.simpleActionBar.setTitle(ki6.M0(2131752262, "ChannelPermissions"));
+        } else if (i3 == 0) {
+            this.simpleActionBar.setTitle(ki6.M0(2131752389, "ChannelBlacklist"));
+        } else if (i3 == 1) {
+            this.simpleActionBar.setTitle(ki6.M0(2131752454, null));
+        } else if (i3 == 2) {
+            if (i2 == 0) {
+                mta mtaVar = this.simpleActionBar;
+                if (this.s) {
+                    mtaVar.setTitle(ki6.M0(2131752214, null));
+                } else {
+                    mtaVar.setTitle(ki6.M0(2131752308, "ChannelMembers"));
+                }
+            } else if (i2 == 1) {
+                this.simpleActionBar.setTitle(ki6.M0(2131752471, "ChannelAddAdmin"));
+            } else if (i2 == 2) {
+                this.simpleActionBar.setTitle(ki6.M0(2131752388, "ChannelBlockUser"));
+            } else if (i2 == 3) {
+                this.simpleActionBar.setTitle(ki6.M0(2131752470, "ChannelAddException"));
+            }
+        }
+        this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 29));
+        if (i2 == 0 && i3 != 2 && i3 != 0 && i3 != 3) {
+            if (i3 == 1 && pe2.V(this.n) && pe2.N(this.n)) {
+                this.simpleActionBar.D(1, ki6.M0(2131745508, null), null, null);
+            }
         } else {
-            n4bVar.setTitle(qo6.M0(2131743176, null));
+            this.e = new th2(this, context);
+            tta a = this.simpleActionBar.E().a(0, 2131232517);
+            a.N();
+            a.H0 = new s30(this, (byte) 5);
+            this.f = a;
+            if (i3 == 0 && !this.U) {
+                a.setVisibility(8);
+            }
+            tta ttaVar = this.f;
+            if (i3 == 3) {
+                ttaVar.setSearchFieldHint(ki6.M0(2131752232, "ChannelSearchException"));
+            } else {
+                ttaVar.setSearchFieldHint(ki6.M0(2131745398, "Search"));
+            }
+            if (!pe2.T(this.n) && !this.n.creator) {
+                this.f.setVisibility(8);
+            }
+            if (i3 == 3) {
+                this.simpleActionBar.D(1, ki6.M0(2131745508, null), null, null);
+            }
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 28));
-        if (this.M || (!this.I && this.x.creator && zfe.D(this.w))) {
-            this.h = this.simpleActionBar.D(1, qo6.M0(2131745508, null), null, null);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        kp4 kp4Var = new kp4(context, null);
+        this.F1 = kp4Var;
+        kp4Var.setViewType(6);
+        kp4 kp4Var2 = this.F1;
+        kp4Var2.x = false;
+        kp4Var2.setUseHeaderOffset(false);
+        kp4 kp4Var3 = this.F1;
+        int i4 = aje.A8;
+        int i5 = aje.c6;
+        kp4Var3.e(i4, i5, i5);
+        frameLayout2.addView(this.F1, nqh.d(-1, -1.0f, 0, 12.0f, 30.0f, 12.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.G1 = radialProgressView;
+        frameLayout2.addView(radialProgressView, nqh.e(-2, -2, 17));
+        this.F1.setVisibility(8);
+        this.G1.setVisibility(8);
+        zab zabVar = new zab(context, frameLayout2, 1, null);
+        this.b = zabVar;
+        zabVar.d.setText(ki6.M0(2131747736, null));
+        this.b.e.setText(ki6.M0(2131745369, null));
+        this.b.setVisibility(8);
+        this.b.setAnimateLayoutChange(true);
+        this.b.e(true, false);
+        this.b.addView(frameLayout2, 0);
+        ov ovVar = new ov((byte) 13, context, this);
+        this.c = ovVar;
+        ovVar.z1();
+        this.c.setSectionsDrawBackground(true);
+        ov ovVar2 = this.c;
+        ih2 ih2Var = new ih2(this, (byte) 0);
+        this.d = ih2Var;
+        ovVar2.setLayoutManager(ih2Var);
+        jh2 jh2Var = new jh2(this);
+        jh2Var.n(420L);
+        jh2Var.o(h63.h);
+        jh2Var.C = false;
+        jh2Var.m = false;
+        this.c.setItemAnimator(jh2Var);
+        ov ovVar3 = this.c;
+        ovVar3.a2 = true;
+        ovVar3.b2 = false;
+        qh2 qh2Var = new qh2(this, context);
+        this.a = qh2Var;
+        ovVar3.setAdapter(qh2Var);
+        ov ovVar4 = this.c;
+        if (!ki6.a0) {
+            i = 2;
         }
-        xa1 xa1Var = new xa1(this, context, (byte) 1);
-        this.fragmentView = xa1Var;
-        xa1Var.setFocusableInTouchMode(true);
-        cw cwVar = new cw((byte) 12, context, this);
-        this.b = cwVar;
-        if (i2 != 2) {
-            z = true;
-        } else {
-            z = false;
+        ovVar4.setVerticalScrollbarPosition(i);
+        frameLayout.addView(this.c, nqh.c(-1.0f, -1));
+        frameLayout.addView(this.b, nqh.c(-1.0f, -1));
+        this.c.setOnItemClickListener(new xg2(this, (byte) 3));
+        this.c.setOnItemLongClickListener(new xg2(this, (byte) 4));
+        if (this.f != null) {
+            this.c.setOnScrollListener(new x(this, (byte) 29));
         }
-        cwVar.setClipChildren(z);
-        yt ytVar = new yt((byte) 4, 1, false);
-        this.c = ytVar;
-        ytVar.E = (byte) 100;
-        this.b.setLayoutManager(ytVar);
-        cw cwVar2 = this.b;
-        th2 th2Var = new th2(this, context);
-        this.a = th2Var;
-        cwVar2.setAdapter(th2Var);
-        lh3 lh3Var = new lh3();
-        if (i2 == 2) {
-            this.b.setResetSelectorOnChanged(false);
+        UndoView undoView = new UndoView(context);
+        this.h = undoView;
+        frameLayout.addView(undoView, nqh.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+        N0();
+        this.c.setEmptyView(this.b);
+        ov ovVar5 = this.c;
+        ovVar5.a2 = false;
+        ovVar5.b2 = false;
+        if (this.q1) {
+            this.f.G(false);
         }
-        lh3Var.m = false;
-        lh3Var.C = false;
-        lh3Var.o(d93.h);
-        lh3Var.n(350L);
-        this.b.setItemAnimator(lh3Var);
-        cw cwVar3 = this.b;
-        if (qo6.a0) {
-            i = 1;
-        }
-        cwVar3.setVerticalScrollbarPosition(i);
-        xa1Var.addView(this.b, tzg.c(-1.0f, -1));
-        this.b.z1();
-        this.b.setOnScrollListener(new x(this, (byte) 26));
-        this.b.setSectionsDrawBackground(true);
-        this.b.setOnItemClickListener(new k0(this, context, (byte) 10));
         return this.fragmentView;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.V) {
-            TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
-            TLRPC.Chat chat = this.x;
-            if (chat != null && chatFull.id == chat.id) {
-                this.y = chatFull;
-                l0();
-            }
-        } else if (i == e38.A1) {
-            if ((-this.s) == ((Long) objArr[0]).longValue()) {
-                yw5 yw5Var = this.parentLayout;
-                if (yw5Var != null && yw5Var.getLastFragment() == this) {
-                    finishFragment();
-                } else {
-                    removeSelfFromStack();
+        boolean z;
+        boolean z2;
+        long j;
+        if (i == yv7.V) {
+            vub vubVar = (vub) objArr[0];
+            boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
+            if (vubVar.id == this.Q) {
+                if (!booleanValue || !pe2.T(this.n)) {
+                    boolean z3 = true;
+                    if (this.r != null) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    this.r = vubVar;
+                    if (!z) {
+                        int t0 = t0();
+                        this.t1 = t0;
+                        this.s1 = t0;
+                        int i3 = this.r.boosts_unrestrict;
+                        if (i3 > 0) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        this.u1 = z2;
+                        this.v1 = i3;
+                        tub O0 = getMessagesController().O0(Long.valueOf(this.Q));
+                        if (O0 == null) {
+                            j = 0;
+                        } else {
+                            j = O0.send_paid_messages_stars;
+                        }
+                        int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                        if (i4 <= 0) {
+                            z3 = false;
+                        }
+                        this.B1 = z3;
+                        this.A1 = z3;
+                        if (i4 <= 0) {
+                            j = 10;
+                        }
+                        long k = Utilities.k(j, getMessagesController().r4.X1.f(), 1L);
+                        this.D1 = k;
+                        this.C1 = k;
+                    }
+                    nm.h3(new vg2(this, (byte) 0));
                 }
+            }
+        } else if (i == yv7.A1 && ((Long) objArr[0]).longValue() == (-this.Q)) {
+            jr5 jr5Var = this.parentLayout;
+            if (jr5Var != null && jr5Var.getLastFragment() == this) {
+                finishFragment();
+            } else {
+                removeSelfFromStack();
             }
         }
     }
 
     @Override
-    public final oo9 getListViewForSimpleGlass() {
-        return this.b;
+    public final kf9 getListViewForSimpleGlass() {
+        return this.c;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        be2 be2Var = new be2(this, (byte) 1);
-        arrayList.add(new ssd(this.b, 0, new Class[]{kod.class}, new String[]{"checkBox"}, (Drawable[]) null, (rsd) null, ord.O6));
-        arrayList.add(new ssd(this.b, 0, new Class[]{kod.class}, new String[]{"checkBox"}, (Drawable[]) null, (rsd) null, ord.P6));
-        arrayList.add(new ssd(this.b, 262144, new Class[]{or5.class}, new String[]{"textView2"}, (Drawable[]) null, (rsd) null, ord.j7));
-        arrayList.add(new ssd(this.b, 0, new Class[]{ife.class}, new String[]{"statusColor"}, (Drawable[]) null, be2Var, ord.s6));
-        arrayList.add(new ssd(this.b, 0, new Class[]{ife.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, be2Var, ord.h6));
-        arrayList.add(new ssd((View) null, 0, new Class[]{jm3.class}, new String[]{"textView"}, (Drawable[]) null, (rsd) null, ord.k5));
+        yb2 yb2Var = new yb2(this, (byte) 2);
+        arrayList.add(new eke(this.c, 16, new Class[]{zl5.class, kq6.class, gq6.class, wfe.class, rhe.class, cva.class}, (Paint) null, (Drawable[]) null, (dke) null, aje.X5));
+        arrayList.add(new eke(this.c, 0, new Class[]{wfe.class}, new String[]{"checkBox"}, (Drawable[]) null, (dke) null, aje.O6));
+        arrayList.add(new eke(this.c, 0, new Class[]{wfe.class}, new String[]{"checkBox"}, (Drawable[]) null, (dke) null, aje.P6));
+        int i = aje.s6;
+        arrayList.add(new eke(this.c, 0, new Class[]{kq6.class}, new String[]{"statusColor"}, (Drawable[]) null, yb2Var, i));
+        arrayList.add(new eke(this.c, 0, new Class[]{kq6.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, yb2Var, aje.h6));
+        arrayList.add(new eke(this.b.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dke) null, aje.A6));
+        arrayList.add(new eke(this.b.e, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dke) null, i));
         return arrayList;
     }
 
@@ -1171,443 +1081,456 @@ public class uh2 extends e implements a38 {
         return true;
     }
 
-    public final boolean j0() {
-        TLRPC.TL_chatBannedRights tL_chatBannedRights = this.T;
-        if (tL_chatBannedRights.send_photos && tL_chatBannedRights.send_videos && tL_chatBannedRights.send_stickers && tL_chatBannedRights.send_audios && tL_chatBannedRights.send_docs && tL_chatBannedRights.send_voices && tL_chatBannedRights.send_roundvideos && tL_chatBannedRights.embed_links && tL_chatBannedRights.send_polls && tL_chatBannedRights.send_reactions) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean k0(boolean z) {
-        boolean equals;
-        int i = this.H;
-        if (i != 2) {
-            if (i == 1) {
-                equals = this.V.equals(yg2.D(this.S));
-            } else {
-                equals = this.X.equals(this.W);
-            }
-            if (!equals) {
-                if (z) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = qo6.M0(2131743175, null);
-                    df dfVar = alertDialog$Builder.a;
-                    dfVar.V = M0;
-                    dfVar.X = an.X2(qo6.a0("UserRestrictionsApplyChangesText", null, 2131743174, kq7.w1(this.currentAccount).O0(Long.valueOf(this.s)).title));
-                    alertDialog$Builder.j(qo6.M0(2131754169, null), new lh2(this, (byte) 0));
-                    alertDialog$Builder.g(qo6.M0(2131747145, null), new lh2(this, (byte) 4));
-                    showDialog(dfVar);
-                }
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void l0() {
-        boolean z;
-        TLRPC.User user;
-        long j;
-        int i = this.o0;
-        if (i >= 0) {
-            kod kodVar = (kod) this.c.m(i);
-            if (kodVar != null) {
-                TLRPC.ChatFull chatFull = this.y;
-                if (chatFull != null && (user = this.w) != null) {
-                    if (this.r) {
-                        j = this.n;
-                    } else {
-                        j = chatFull.guard_bot_id;
-                    }
-                    if (j == user.id) {
-                        z = true;
-                        kodVar.setChecked(z);
-                        return;
-                    }
-                }
-                z = false;
-                kodVar.setChecked(z);
-                return;
-            }
-            this.a.g(this.o0);
-        }
-    }
-
-    public final void n0(d4c d4cVar, TwoStepVerificationActivity twoStepVerificationActivity) {
-        d4c d4cVar2;
-        if (getParentActivity() == null) {
-            return;
-        }
-        if (d4cVar != null && !yg2.T(this.x)) {
-            kq7.w1(this.currentAccount).R(getParentActivity(), this.s, this, new dg(this, d4cVar, twoStepVerificationActivity, (byte) 29), null);
-            return;
-        }
-        ?? tLMethod = new TLMethod();
-        if (yg2.T(this.x)) {
-            TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
-            tLMethod.channel = tL_inputChannel;
-            TLRPC.Chat chat = this.x;
-            tL_inputChannel.channel_id = chat.id;
-            tL_inputChannel.access_hash = chat.access_hash;
-        } else {
-            tLMethod.channel = new TLRPC.TL_inputChannelEmpty();
-        }
-        if (d4cVar != null) {
-            d4cVar2 = d4cVar;
-        } else {
-            d4cVar2 = new TLObject();
-        }
-        tLMethod.password = d4cVar2;
-        tLMethod.user_id = getMessagesController().u1(this.w);
-        getConnectionsManager().sendRequest(tLMethod, new rw0(this, d4cVar, twoStepVerificationActivity, (Object) tLMethod, (byte) 4));
-    }
-
-    public final boolean o0() {
-        TLRPC.TL_chatAdminRights tL_chatAdminRights = this.Q;
-        boolean z = tL_chatAdminRights.change_info;
-        boolean z2 = this.K;
-        if (!z || !tL_chatAdminRights.delete_messages || !tL_chatAdminRights.ban_users || !tL_chatAdminRights.invite_users || !tL_chatAdminRights.pin_messages || !tL_chatAdminRights.manage_ranks || ((z2 && !tL_chatAdminRights.manage_topics) || !tL_chatAdminRights.manage_call || tL_chatAdminRights.add_admins || tL_chatAdminRights.anonymous)) {
-            if (!z && !tL_chatAdminRights.delete_messages && !tL_chatAdminRights.ban_users && !tL_chatAdminRights.invite_users && !tL_chatAdminRights.pin_messages && !tL_chatAdminRights.manage_ranks) {
-                if ((!z2 || !tL_chatAdminRights.manage_topics) && !tL_chatAdminRights.manage_call && !tL_chatAdminRights.add_admins && !tL_chatAdminRights.anonymous) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
+    @Override
+    public final boolean needDelayOpenAnimation() {
         return true;
     }
 
     @Override
     public final boolean onBackPressed(boolean z) {
-        return k0(z);
+        return p0(z);
+    }
+
+    @Override
+    public final void onBecomeFullyHidden() {
+        UndoView undoView = this.h;
+        if (undoView != null) {
+            undoView.d(0, true);
+        }
     }
 
     @Override
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, e38.A1);
-        getNotificationCenter().b(this, e38.V);
-        return super.onFragmentCreate();
+        super.onFragmentCreate();
+        getNotificationCenter().b(this, yv7.V);
+        getNotificationCenter().b(this, yv7.A1);
+        C0();
+        return true;
     }
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, e38.A1);
-        getNotificationCenter().n(this, e38.V);
         super.onFragmentDestroy();
+        getNotificationCenter().n(this, yv7.V);
+        getNotificationCenter().n(this, yv7.A1);
+    }
+
+    @Override
+    public final void onPause() {
+        super.onPause();
+        UndoView undoView = this.h;
+        if (undoView != null) {
+            undoView.d(0, true);
+        }
     }
 
     @Override
     public final void onResume() {
         super.onResume();
-        th2 th2Var = this.a;
-        if (th2Var != null) {
-            th2Var.f();
+        nm.a3(getParentActivity(), this.classGuid);
+        qh2 qh2Var = this.a;
+        if (qh2Var != null) {
+            qh2Var.f();
         }
-        an.a3(getParentActivity(), this.classGuid);
+        zab zabVar = this.b;
+        if (zabVar != null) {
+            zabVar.requestLayout();
+        }
     }
 
     @Override
     public final void onThemeColorsChanged() {
         try {
             super.onThemeColorsChanged();
+            O0();
         } catch (Exception e) {
-            mk4.g(e, true);
+            tg4.g(e, true);
         }
     }
 
-    public final void p0(mgf mgfVar, View view) {
-        int intValue = ((Integer) view.getTag()).intValue();
-        if (intValue != 0) {
-            if (intValue != 1) {
-                if (intValue != 2) {
-                    if (intValue != 3) {
-                        if (intValue == 4) {
-                            Calendar calendar = Calendar.getInstance();
-                            try {
-                                DatePickerDialog datePickerDialog = new DatePickerDialog(getParentActivity(), new DatePickerDialog.OnDateSetListener() {
-                                    @Override
-                                    public final void onDateSet(DatePicker datePicker, int i, int i2, int i3) {
-                                        final uh2 uh2Var = uh2.this;
-                                        uh2Var.getClass();
-                                        Calendar calendar2 = Calendar.getInstance();
-                                        calendar2.clear();
-                                        calendar2.set(i, i2, i3);
-                                        final int time = (int) (calendar2.getTime().getTime() / 1000);
-                                        try {
-                                            TimePickerDialog timePickerDialog = new TimePickerDialog(uh2Var.getParentActivity(), new TimePickerDialog.OnTimeSetListener() {
-                                                @Override
-                                                public final void onTimeSet(TimePicker timePicker, int i4, int i5) {
-                                                    uh2 uh2Var2 = uh2.this;
-                                                    uh2Var2.S.until_date = (i5 * 60) + (i4 * 3600) + time;
-                                                    uh2Var2.a.g(uh2Var2.Q0);
-                                                }
-                                            }, 0, 0, true);
-                                            timePickerDialog.setButton(-1, qo6.M0(2131745106, null), timePickerDialog);
-                                            timePickerDialog.setButton(-2, qo6.M0(2131752532, null), (DialogInterface.OnClickListener) new Object());
-                                            uh2Var.showDialog(timePickerDialog);
-                                        } catch (Exception e) {
-                                            mk4.g(e, true);
-                                        }
-                                    }
-                                }, calendar.get(1), calendar.get(2), calendar.get(5));
-                                DatePicker datePicker = datePickerDialog.getDatePicker();
-                                Calendar calendar2 = Calendar.getInstance();
-                                calendar2.setTimeInMillis(System.currentTimeMillis());
-                                calendar2.set(11, calendar2.getMinimum(11));
-                                calendar2.set(12, calendar2.getMinimum(12));
-                                calendar2.set(13, calendar2.getMinimum(13));
-                                calendar2.set(14, calendar2.getMinimum(14));
-                                datePicker.setMinDate(calendar2.getTimeInMillis());
-                                calendar2.setTimeInMillis(System.currentTimeMillis() + 31536000000L);
-                                calendar2.set(11, calendar2.getMaximum(11));
-                                calendar2.set(12, calendar2.getMaximum(12));
-                                calendar2.set(13, calendar2.getMaximum(13));
-                                calendar2.set(14, calendar2.getMaximum(14));
-                                datePicker.setMaxDate(calendar2.getTimeInMillis());
-                                datePickerDialog.setButton(-1, qo6.M0(2131745106, null), datePickerDialog);
-                                datePickerDialog.setButton(-2, qo6.M0(2131752532, null), (DialogInterface.OnClickListener) new Object());
-                                datePickerDialog.setOnShowListener(new ci(datePicker, (byte) 4));
-                                showDialog(datePickerDialog);
-                            } catch (Exception e) {
-                                mk4.g(e, true);
-                            }
-                        }
-                    } else {
-                        this.S.until_date = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() + 2592000;
-                        this.a.g(this.Q0);
-                    }
-                } else {
-                    this.S.until_date = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() + 604800;
-                    this.a.g(this.Q0);
-                }
-            } else {
-                this.S.until_date = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() + 86400;
-                this.a.g(this.Q0);
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (z) {
+            this.E1 = true;
+            if (!z2 && this.q1) {
+                this.f.getSearchField().requestFocus();
+                nm.J3(this.f.getSearchField());
+                this.f.setVisibility(8);
             }
-        } else {
-            this.S.until_date = 0;
-            this.a.g(this.Q0);
         }
-        ((d01) mgfVar.b).z0.run();
     }
 
-    public final void q0(long j) {
-        long j2;
-        TLRPC.User user;
-        TLRPC.ChatFull chatFull = this.y;
-        if (chatFull != null) {
-            j2 = chatFull.guard_bot_id;
-        } else {
-            j2 = 0;
+    public final boolean p0(boolean r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh2.p0(boolean):boolean");
+    }
+
+    public final boolean q0(TLObject tLObject, boolean z, View view) {
+        int i;
+        long j;
+        String str;
+        boolean z2;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        int i2;
+        final long j2;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights;
+        long j3;
+        String str2;
+        int i3;
+        final byte b;
+        String str3;
+        int i4;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        boolean z8;
+        boolean z9;
+        String str4;
+        int i5;
+        boolean z10;
+        String str5;
+        int i6;
+        if (tLObject != null && (i = this.h1) == 0) {
+            if (tLObject instanceof TLRPC.ChannelParticipant) {
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+                j3 = xa7.G1(channelParticipant.peer);
+                z2 = channelParticipant.can_edit;
+                TLRPC.TL_chatBannedRights tL_chatBannedRights2 = channelParticipant.banned_rights;
+                tL_chatAdminRights = channelParticipant.admin_rights;
+                i2 = channelParticipant.date;
+                str2 = channelParticipant.rank;
+                j = 0;
+                tL_chatBannedRights = tL_chatBannedRights2;
+            } else if (tLObject instanceof TLRPC.ChatParticipant) {
+                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) tLObject;
+                j3 = chatParticipant.user_id;
+                i2 = chatParticipant.date;
+                z2 = pe2.w(4, this.n);
+                str2 = "";
+                j = 0;
+                tL_chatBannedRights = null;
+                tL_chatAdminRights = null;
+            } else {
+                j = 0;
+                str = null;
+                z2 = false;
+                tL_chatAdminRights = null;
+                i2 = 0;
+                j2 = 0;
+                tL_chatBannedRights = null;
+                i3 = (j2 > j ? 1 : (j2 == j ? 0 : -1));
+                if (i3 == 0 && j2 != getUserConfig().e()) {
+                    boolean z11 = this.s;
+                    int i7 = this.R;
+                    if (i7 == 2) {
+                        qzc b2 = getMessagesController().b2(Long.valueOf(j2));
+                        if (pe2.w(4, this.n) && ((tLObject instanceof TLRPC.TL_channelParticipant) || (tLObject instanceof TLRPC.TL_channelParticipantBanned) || (tLObject instanceof TLRPC.TL_chatParticipant) || z2)) {
+                            z4 = true;
+                        } else {
+                            z4 = false;
+                        }
+                        boolean z12 = tLObject instanceof TLRPC.TL_channelParticipantAdmin;
+                        if ((!z12 && !(tLObject instanceof TLRPC.TL_channelParticipantCreator) && !(tLObject instanceof TLRPC.TL_chatParticipantCreator) && !(tLObject instanceof TLRPC.TL_chatParticipantAdmin)) || z2) {
+                            z5 = true;
+                        } else {
+                            z5 = false;
+                        }
+                        if (!z12 && !(tLObject instanceof TLRPC.TL_chatParticipantAdmin)) {
+                            z6 = false;
+                        } else {
+                            z6 = true;
+                        }
+                        if (pe2.w(2, this.n) && z5 && !z11 && pe2.T(this.n) && !this.n.gigagroup) {
+                            z7 = true;
+                        } else {
+                            z7 = false;
+                        }
+                        if (i == 0) {
+                            z4 &= !n6f.z(b2);
+                        }
+                        if (!z4) {
+                            z8 = z7;
+                            if (!pe2.w(2, this.n) || !z5) {
+                                z9 = false;
+                                if (z && z9) {
+                                    TLRPC.TL_chatBannedRights tL_chatBannedRights3 = tL_chatBannedRights;
+                                    int i8 = i2;
+                                    boolean z13 = z4;
+                                    TLRPC.TL_chatAdminRights tL_chatAdminRights2 = tL_chatAdminRights;
+                                    boolean z14 = z8;
+                                    boolean z15 = z6;
+                                    uf ufVar = new uf(this, j2, i8, tLObject, tL_chatAdminRights2, tL_chatBannedRights3, str, z5);
+                                    long j4 = j2;
+                                    g16 K = g16.K(this, view);
+                                    K.Z(this.c.c1(view, false));
+                                    if (z15) {
+                                        i5 = 2131751227;
+                                        str4 = null;
+                                    } else {
+                                        str4 = null;
+                                        i5 = 2131745103;
+                                    }
+                                    K.l(2131232064, ki6.M0(i5, str4), new va2(ufVar, (byte) 5), z13);
+                                    K.l(2131232291, ki6.M0(2131752483, "ChangePermissions"), new mp1(this, tLObject, b2, ufVar, (byte) 10), z14);
+                                    if (pe2.w(2, this.n) && z5) {
+                                        z10 = true;
+                                    } else {
+                                        z10 = false;
+                                    }
+                                    if (z11) {
+                                        str5 = "ChannelRemoveUser";
+                                        i6 = 2131752241;
+                                    } else {
+                                        str5 = "KickFromGroup";
+                                        i6 = 2131748697;
+                                    }
+                                    K.m(2131232343, new ng2(this, b2, j4, (byte) 19), ki6.M0(i6, str5), z10, true);
+                                    K.j0 = 190;
+                                    K.c0();
+                                    return true;
+                                }
+                                return z9;
+                            }
+                        } else {
+                            z8 = z7;
+                        }
+                        z9 = true;
+                        if (z) {
+                        }
+                        return z9;
+                    }
+                    String str6 = str;
+                    TLRPC.TL_chatAdminRights tL_chatAdminRights3 = tL_chatAdminRights;
+                    g16 K2 = g16.K(this, view);
+                    if (i7 == 3 && pe2.w(2, this.n)) {
+                        K2.b(2131232291, ki6.M0(2131752345, null), new mg7(this, j2, tL_chatBannedRights, str6, tLObject, (byte) 2), false);
+                        K2.b(2131232123, ki6.M0(2131752353, "ChannelDeleteFromList"), new Runnable(this) {
+                            public final uh2 b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override
+                            public final void run() {
+                                byte b3 = r4;
+                                uh2 uh2Var = this.b;
+                                long j5 = j2;
+                                switch (b3) {
+                                    case 0:
+                                        uh2Var.r0(j5);
+                                        return;
+                                    case 1:
+                                        uh2 uh2Var2 = this.b;
+                                        uh2Var2.r0(j5);
+                                        uh2Var2.getMessagesController().k(uh2Var2.Q, uh2Var2.getMessagesController().b2(Long.valueOf(j5)), null, uh2Var2, false, null, null);
+                                        return;
+                                    case 2:
+                                        uh2Var.r0(j5);
+                                        return;
+                                    default:
+                                        uh2 uh2Var3 = this.b;
+                                        uh2Var3.getMessagesController().k5(uh2Var3.Q, uh2Var3.getMessagesController().b2(Long.valueOf(j5)), new TLRPC.TL_chatAdminRights(), "", !uh2Var3.s, uh2Var3, false, false, null, null, null);
+                                        uh2Var3.H0(j5);
+                                        return;
+                                }
+                            }
+                        }, true);
+                    } else if (i7 == 0 && pe2.w(2, this.n)) {
+                        if (pe2.w(3, this.n) && i3 > 0 && !pe2.Y(this.n)) {
+                            if (z11) {
+                                i4 = 2131752467;
+                                str3 = null;
+                            } else {
+                                str3 = null;
+                                i4 = 2131752465;
+                            }
+                            K2.b(2131232114, ki6.M0(i4, str3), new Runnable(this) {
+                                public final uh2 b;
+
+                                {
+                                    this.b = this;
+                                }
+
+                                @Override
+                                public final void run() {
+                                    byte b3 = r4;
+                                    uh2 uh2Var = this.b;
+                                    long j5 = j2;
+                                    switch (b3) {
+                                        case 0:
+                                            uh2Var.r0(j5);
+                                            return;
+                                        case 1:
+                                            uh2 uh2Var2 = this.b;
+                                            uh2Var2.r0(j5);
+                                            uh2Var2.getMessagesController().k(uh2Var2.Q, uh2Var2.getMessagesController().b2(Long.valueOf(j5)), null, uh2Var2, false, null, null);
+                                            return;
+                                        case 2:
+                                            uh2Var.r0(j5);
+                                            return;
+                                        default:
+                                            uh2 uh2Var3 = this.b;
+                                            uh2Var3.getMessagesController().k5(uh2Var3.Q, uh2Var3.getMessagesController().b2(Long.valueOf(j5)), new TLRPC.TL_chatAdminRights(), "", !uh2Var3.s, uh2Var3, false, false, null, null, null);
+                                            uh2Var3.H0(j5);
+                                            return;
+                                    }
+                                }
+                            }, false);
+                        }
+                        K2.b(2131232123, ki6.M0(2131752353, "ChannelDeleteFromList"), new Runnable(this) {
+                            public final uh2 b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override
+                            public final void run() {
+                                byte b3 = r4;
+                                uh2 uh2Var = this.b;
+                                long j5 = j2;
+                                switch (b3) {
+                                    case 0:
+                                        uh2Var.r0(j5);
+                                        return;
+                                    case 1:
+                                        uh2 uh2Var2 = this.b;
+                                        uh2Var2.r0(j5);
+                                        uh2Var2.getMessagesController().k(uh2Var2.Q, uh2Var2.getMessagesController().b2(Long.valueOf(j5)), null, uh2Var2, false, null, null);
+                                        return;
+                                    case 2:
+                                        uh2Var.r0(j5);
+                                        return;
+                                    default:
+                                        uh2 uh2Var3 = this.b;
+                                        uh2Var3.getMessagesController().k5(uh2Var3.Q, uh2Var3.getMessagesController().b2(Long.valueOf(j5)), new TLRPC.TL_chatAdminRights(), "", !uh2Var3.s, uh2Var3, false, false, null, null, null);
+                                        uh2Var3.H0(j5);
+                                        return;
+                                }
+                            }
+                        }, true);
+                    } else if (i7 == 1 && pe2.w(4, this.n) && z2) {
+                        if (!this.n.creator && (tLObject instanceof TLRPC.TL_channelParticipantCreator)) {
+                            b = 3;
+                        } else {
+                            b = 3;
+                            K2.b(2131232064, ki6.M0(2131751227, "EditAdminRights"), new mg7(this, j2, tL_chatAdminRights3, str6, tLObject, (byte) 3), false);
+                        }
+                        K2.b(2131232343, ki6.M0(2131752240, "ChannelRemoveUserAdmin"), new Runnable(this) {
+                            public final uh2 b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override
+                            public final void run() {
+                                byte b3 = b;
+                                uh2 uh2Var = this.b;
+                                long j5 = j2;
+                                switch (b3) {
+                                    case 0:
+                                        uh2Var.r0(j5);
+                                        return;
+                                    case 1:
+                                        uh2 uh2Var2 = this.b;
+                                        uh2Var2.r0(j5);
+                                        uh2Var2.getMessagesController().k(uh2Var2.Q, uh2Var2.getMessagesController().b2(Long.valueOf(j5)), null, uh2Var2, false, null, null);
+                                        return;
+                                    case 2:
+                                        uh2Var.r0(j5);
+                                        return;
+                                    default:
+                                        uh2 uh2Var3 = this.b;
+                                        uh2Var3.getMessagesController().k5(uh2Var3.Q, uh2Var3.getMessagesController().b2(Long.valueOf(j5)), new TLRPC.TL_chatAdminRights(), "", !uh2Var3.s, uh2Var3, false, false, null, null, null);
+                                        uh2Var3.H0(j5);
+                                        return;
+                                }
+                            }
+                        }, true);
+                    }
+                    K2.Z(this.c.c1(view, false));
+                    K2.j0 = 190;
+                    if (K2.A() > 0) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    if (!z && z3) {
+                        K2.c0();
+                        return true;
+                    }
+                    return z3;
+                }
+            }
+            str = str2;
+            j2 = j3;
+            i3 = (j2 > j ? 1 : (j2 == j ? 0 : -1));
+            return i3 == 0 ? false : false;
         }
-        if (j2 != 0) {
-            user = getMessagesController().b2(Long.valueOf(j2));
-        } else {
-            user = null;
-        }
-        TLRPC.User user2 = user;
-        if (user2 != null && j != 0 && user2.id != j) {
-            new zp5(getParentActivity(), this.resourceProvider, user2, this.w, new mh2(this, j, (byte) 0)).show();
+        return false;
+    }
+
+    public final void r0(long j) {
+        if (this.w) {
+            ?? tLMethod = new TLMethod();
+            tLMethod.participant = getMessagesController().n1(j);
+            tLMethod.community = getMessagesController().j1(this.Q);
+            tLMethod.unban = true;
+            getConnectionsManager().sendRequestTyped(tLMethod, new lc((byte) 0), new fa2(this, (byte) 3));
             return;
         }
-        this.n = j;
-        this.r = true;
-        l0();
+        ?? tLMethod2 = new TLMethod();
+        tLMethod2.participant = getMessagesController().n1(j);
+        tLMethod2.channel = getMessagesController().j1(this.Q);
+        tLMethod2.banned_rights = new TLRPC.TL_chatBannedRights();
+        getConnectionsManager().sendRequest(tLMethod2, new fg(this, (byte) 14));
     }
 
-    public final void r0(android.content.Context r29, android.view.View r30, int r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh2.r0(android.content.Context, android.view.View, int):void");
-    }
-
-    public final void s0(d4c d4cVar, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
-        if (j != 0) {
-            this.s = j;
-            this.x = kq7.w1(this.currentAccount).O0(Long.valueOf(j));
-            n0(d4cVar, twoStepVerificationActivity);
-        }
-    }
-
-    public final void t0(TLRPC.TL_error tL_error, d4c d4cVar, TwoStepVerificationActivity twoStepVerificationActivity, jyc jycVar) {
-        int i;
-        int i2;
-        int M;
-        int i3;
-        int i4;
-        int M2;
-        int i5;
-        int i6;
-        int i7;
-        TLRPC.User user = this.w;
-        if (tL_error != null) {
-            if (getParentActivity() != null) {
-                boolean equals = "PASSWORD_HASH_INVALID".equals(tL_error.text);
-                boolean z = this.I;
-                if (equals) {
-                    if (d4cVar == null) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                        df dfVar = alertDialog$Builder.a;
-                        if (z) {
-                            dfVar.V = qo6.M0(2131751245, null);
-                        } else {
-                            dfVar.V = qo6.M0(2131751238, null);
-                        }
-                        dfVar.X = an.X2(qo6.a0(null, null, 2131751216, this.x.title, zfe.k(user, true)));
-                        alertDialog$Builder.j(qo6.M0(2131751219, null), new lh2(this, (byte) 5));
-                        alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-                        showDialog(dfVar);
-                    }
-                } else if (!"PASSWORD_MISSING".equals(tL_error.text) && !tL_error.text.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
-                    if ("SRP_ID_INVALID".equals(tL_error.text)) {
-                        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod<>(), new jn(this, twoStepVerificationActivity, (byte) 22), 8);
-                    } else if (tL_error.text.equals("CHANNELS_TOO_MUCH")) {
-                        if (getParentActivity() != null && !mfe.h(k5.a(this.currentAccount).a).p()) {
-                            showDialog(new kh6(5, this.currentAccount, null, getParentActivity(), this));
-                        } else {
-                            presentFragment(new d1e(1));
-                        }
-                    } else {
-                        if (twoStepVerificationActivity != null) {
-                            twoStepVerificationActivity.B0();
-                            twoStepVerificationActivity.finishFragment();
-                        }
-                        dl.e0(tL_error, this, z, this.J, jycVar);
-                    }
-                } else {
-                    if (twoStepVerificationActivity != null) {
-                        twoStepVerificationActivity.B0();
-                    }
-                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                    String M0 = qo6.M0(2131751220, null);
-                    df dfVar2 = alertDialog$Builder2.a;
-                    dfVar2.V = M0;
-                    LinearLayout linearLayout = new LinearLayout(getParentActivity());
-                    linearLayout.setPadding(an.M(24.0f), an.M(2.0f), an.M(24.0f), 0);
-                    linearLayout.setOrientation(1);
-                    alertDialog$Builder2.n(linearLayout);
-                    TextView textView = new TextView(getParentActivity());
-                    int i8 = ord.d5;
-                    qsd.X(textView, i8, null);
-                    textView.setTextSize(1, 16.0f);
-                    if (qo6.a0) {
-                        i = 5;
-                    } else {
-                        i = 3;
-                    }
-                    textView.setGravity(i | 48);
-                    if (z) {
-                        de9.q("EditChannelAdminTransferAlertText", null, 2131751206, new Object[]{zfe.k(user, true)}, textView);
-                    } else {
-                        de9.q("EditAdminTransferAlertText", null, 2131751224, new Object[]{zfe.k(user, true)}, textView);
-                    }
-                    linearLayout.addView(textView, tzg.o(-1, -2));
-                    LinearLayout linearLayout2 = new LinearLayout(getParentActivity());
-                    linearLayout2.setOrientation(0);
-                    linearLayout.addView(linearLayout2, tzg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                    ImageView imageView = new ImageView(getParentActivity());
-                    imageView.setImageResource(2131231633);
-                    if (qo6.a0) {
-                        i2 = an.M(11.0f);
-                    } else {
-                        i2 = 0;
-                    }
-                    int M3 = an.M(9.0f);
-                    if (qo6.a0) {
-                        M = 0;
-                    } else {
-                        M = an.M(11.0f);
-                    }
-                    imageView.setPadding(i2, M3, M, 0);
-                    PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                    qsd.s(imageView, i8, null, mode);
-                    TextView textView2 = new TextView(getParentActivity());
-                    qsd.X(textView2, i8, null);
-                    textView2.setTextSize(1, 16.0f);
-                    if (qo6.a0) {
-                        i3 = 5;
-                    } else {
-                        i3 = 3;
-                    }
-                    textView2.setGravity(i3 | 48);
-                    textView2.setText(an.X2(qo6.M0(2131751223, null)));
-                    if (qo6.a0) {
-                        linearLayout2.addView(textView2, tzg.o(-1, -2));
-                        linearLayout2.addView(imageView, tzg.r(-2, -2, 5));
-                    } else {
-                        linearLayout2.addView(imageView, tzg.o(-2, -2));
-                        linearLayout2.addView(textView2, tzg.o(-1, -2));
-                    }
-                    LinearLayout linearLayout3 = new LinearLayout(getParentActivity());
-                    linearLayout3.setOrientation(0);
-                    linearLayout.addView(linearLayout3, tzg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                    ImageView imageView2 = new ImageView(getParentActivity());
-                    imageView2.setImageResource(2131231633);
-                    if (qo6.a0) {
-                        i4 = an.M(11.0f);
-                    } else {
-                        i4 = 0;
-                    }
-                    int M4 = an.M(9.0f);
-                    if (qo6.a0) {
-                        M2 = 0;
-                    } else {
-                        M2 = an.M(11.0f);
-                    }
-                    imageView2.setPadding(i4, M4, M2, 0);
-                    qsd.s(imageView2, i8, null, mode);
-                    TextView textView3 = new TextView(getParentActivity());
-                    qsd.X(textView3, i8, null);
-                    textView3.setTextSize(1, 16.0f);
-                    if (qo6.a0) {
-                        i5 = 5;
-                    } else {
-                        i5 = 3;
-                    }
-                    textView3.setGravity(i5 | 48);
-                    textView3.setText(an.X2(qo6.M0(2131751222, null)));
-                    if (qo6.a0) {
-                        linearLayout3.addView(textView3, tzg.o(-1, -2));
-                        i6 = 5;
-                        linearLayout3.addView(imageView2, tzg.r(-2, -2, 5));
-                    } else {
-                        i6 = 5;
-                        linearLayout3.addView(imageView2, tzg.o(-2, -2));
-                        linearLayout3.addView(textView3, tzg.o(-1, -2));
-                    }
-                    if ("PASSWORD_MISSING".equals(tL_error.text)) {
-                        alertDialog$Builder2.j(qo6.M0(2131751214, null), new lh2(this, (byte) 6));
-                        alertDialog$Builder2.g(qo6.M0(2131752532, null), null);
-                    } else {
-                        TextView textView4 = new TextView(getParentActivity());
-                        qsd.X(textView4, i8, null);
-                        textView4.setTextSize(1, 16.0f);
-                        if (qo6.a0) {
-                            i7 = i6;
-                        } else {
-                            i7 = 3;
-                        }
-                        de9.p(textView4, i7 | 48, null, 2131751221);
-                        linearLayout.addView(textView4, tzg.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                        alertDialog$Builder2.g(qo6.M0(2131747396, null), null);
-                    }
-                    showDialog(dfVar2);
-                }
+    public final int t0() {
+        vub vubVar = this.r;
+        if (vubVar != null) {
+            int i = vubVar.slowmode_seconds;
+            if (i == 5) {
+                return 1;
             }
-        } else if (d4cVar != null) {
-            this.b1.a(user);
-            removeSelfFromStack();
-            twoStepVerificationActivity.B0();
-            twoStepVerificationActivity.finishFragment();
+            if (i == 10) {
+                return 2;
+            }
+            if (i == 30) {
+                return 3;
+            }
+            if (i == 60) {
+                return 4;
+            }
+            if (i == 300) {
+                return 5;
+            }
+            if (i == 900) {
+                return 6;
+            }
+            if (i == 3600) {
+                return 7;
+            }
+            return 0;
         }
+        return 0;
     }
 
-    public final void u0(long j) {
-        if (j != 0) {
-            this.s = j;
-            this.x = kq7.w1(this.currentAccount).O0(Long.valueOf(j));
-            w0(true);
+    public final int u0() {
+        ArrayList<TLRPC.ChatParticipant> arrayList;
+        vub vubVar = this.r;
+        if (vubVar == null) {
+            return 0;
         }
+        int i = vubVar.participants_count;
+        lwb lwbVar = vubVar.participants;
+        if (lwbVar != null && (arrayList = lwbVar.participants) != null) {
+            return Math.max(i, arrayList.size());
+        }
+        return i;
     }
 
     @Override
@@ -1615,59 +1538,43 @@ public class uh2 extends e implements a38 {
         return true;
     }
 
-    public final boolean v0(TLRPC.TL_error tL_error) {
-        y0(false);
-        if (tL_error != null && "USER_PRIVACY_RESTRICTED".equals(tL_error.text)) {
-            if (!yg2.T(this.x)) {
-                kh6 kh6Var = new kh6(11, this.currentAccount, getResourceProvider(), getParentActivity(), this);
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(this.w);
-                kh6Var.p1(this.x, arrayList, null, null, null);
-                kh6Var.show();
+    public final boolean x0() {
+        boolean z;
+        if (this.u1 && z0()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        vub vubVar = this.r;
+        if (vubVar != null) {
+            int i = vubVar.boosts_unrestrict;
+            int i2 = this.v1;
+            if (i != i2 || (!z ? i2 != 0 : i2 == 0)) {
+                return true;
             }
+        }
+        return false;
+    }
+
+    public final boolean y0(int i) {
+        if (i != this.Y && i != this.Z && i != this.a0 && i != this.b0 && i != this.c0 && i != this.d0 && i != this.n0 && i != this.e0 && i != this.f0 && i != this.g0) {
             return false;
         }
         return true;
     }
 
-    public final void w0(boolean r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh2.w0(boolean):void");
-    }
-
-    public final void y0(boolean z) {
-        this.L = z;
-        this.simpleActionBar.getBackButton().setEnabled(!this.L);
-        q4b q4bVar = this.h;
-        if (q4bVar != null) {
-            q4bVar.b(this.L);
-        }
-    }
-
-    public final void z0(View view) {
-        int i;
-        int i2;
-        if (view instanceof or5) {
-            or5 or5Var = (or5) view;
-            String str = this.W;
-            if (str != null) {
-                i = str.codePointCount(0, str.length());
-            } else {
-                i = 0;
-            }
-            int i3 = 16 - i;
-            if (i3 <= 4.8f) {
-                or5Var.setText2(String.format("%d", Integer.valueOf(i3)));
-                i5b textView2 = or5Var.getTextView2();
-                if (i3 < 0) {
-                    i2 = ord.j7;
-                } else {
-                    i2 = ord.u6;
+    public final boolean z0() {
+        tub tubVar = this.n;
+        if (tubVar.megagroup && !tubVar.gigagroup && pe2.y(13, tubVar)) {
+            if (this.s1 <= 0) {
+                TLRPC.TL_chatBannedRights tL_chatBannedRights = this.H;
+                if (tL_chatBannedRights.send_plain || tL_chatBannedRights.send_media || tL_chatBannedRights.send_photos || tL_chatBannedRights.send_videos || tL_chatBannedRights.send_stickers || tL_chatBannedRights.send_audios || tL_chatBannedRights.send_docs || tL_chatBannedRights.send_voices || tL_chatBannedRights.send_roundvideos || tL_chatBannedRights.embed_links || tL_chatBannedRights.send_polls || tL_chatBannedRights.send_reactions) {
+                    return true;
                 }
-                qsd.W(textView2, i2, null);
-                textView2.setTag(Integer.valueOf(i2));
-                return;
+                return false;
             }
-            or5Var.setText2("");
+            return true;
         }
+        return false;
     }
 }

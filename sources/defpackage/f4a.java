@@ -1,27 +1,50 @@
 package defpackage;
 
-import org.json.JSONObject;
-public abstract class f4a {
-    public static final bl3 a;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class f4a {
+    public static ArrayList d;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    static {
-        o96 o96Var = new o96();
-        ga0 ga0Var = ga0.a;
-        o96Var.c(f4a.class, ga0Var);
-        o96Var.c(cd0.class, ga0Var);
-        a = new bl3(o96Var, (byte) 14);
+    public f4a(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
-    public static cd0 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String string = jSONObject.getString("rolloutId");
-        String string2 = jSONObject.getString("parameterKey");
-        String string3 = jSONObject.getString("parameterValue");
-        String string4 = jSONObject.getString("variantId");
-        long j = jSONObject.getLong("templateVersion");
-        if (string3.length() > 256) {
-            string3 = string3.substring(0, 256);
+    public static f4a a() {
+        ArrayList b = b();
+        if (b.isEmpty()) {
+            return new f4a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=");
         }
-        return new cd0(string, string2, string3, string4, j);
+        return (f4a) b.get(Utilities.j(fna.k0, b.size() - 1, 0));
+    }
+
+    public static ArrayList b() {
+        if (d == null) {
+            d = new ArrayList();
+            int i = 1;
+            while (true) {
+                String c = c(ki6.N0("SearchEngine" + i + "Name"));
+                if (c == null) {
+                    break;
+                }
+                String c2 = c(ki6.N0("SearchEngine" + i + "SearchURL"));
+                String c3 = c(ki6.N0("SearchEngine" + i + "AutocompleteURL"));
+                c(ki6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
+                d.add(new f4a(c, c2, c3));
+                i++;
+            }
+        }
+        return d;
+    }
+
+    public static String c(String str) {
+        if (!str.startsWith("LOC_ERR") && !"reserved".equals(str)) {
+            return str;
+        }
+        return null;
     }
 }

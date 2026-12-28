@@ -1,276 +1,177 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.BubbleActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-public abstract class ni4 {
-    public static final ir9 a = new ir9();
-    public static long b;
-    public static long c;
-    public static final HashMap d;
-    public static final kv3 e;
-    public static final HashMap f;
-    public static final HashMap g;
-    public static final ti4 h;
-    public static qi4 i;
-    public static String j;
-    public static final xl2 k;
+import org.telegram.messenger.Utilities;
+public final class ni4 extends View {
+    public final Paint a;
+    public final Paint b;
+    private final Path c;
+    public int d;
+    public int e;
+    public qfe[] f;
+    public RectF[] h;
+    public float n;
+    public qb8 r;
+    public int s;
 
-    static {
-        tt ttVar = tt.f;
-        if (ttVar != null) {
-            ttVar.d.add(new Object());
-        }
-        d = new HashMap();
-        e = new kv3("feedEvents", true);
-        f = new HashMap();
-        g = new HashMap();
-        h = new ti4((byte) 0, false);
-        k = new xl2();
+    public ni4(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        this.c = new Path();
+        this.d = -1;
+        this.e = -1;
+        this.s = -1;
     }
 
-    public static void a(ArrayList arrayList) {
-        int size = arrayList.size();
+    public final void a(float f, int i, int i2, Canvas canvas) {
+        qfe[] qfeVarArr = this.f;
+        int length = qfeVarArr.length;
+        int i3 = 0;
+        float f2 = f;
+        while (i3 < length) {
+            qfe qfeVar = qfeVarArr[i3];
+            int i4 = i2;
+            qfeVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
+            f2 += qfeVar.j() + nm.M(24.0f);
+            i3++;
+            i2 = i4;
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        if (this.f == null) {
+            return;
+        }
+        int width = getWidth();
+        int height = getHeight();
+        float f2 = 4.0f;
+        int M = nm.M(4.0f) + g59.x(24.0f, this.f.length, nm.M(4.0f));
+        int i = 0;
+        while (true) {
+            qfe[] qfeVarArr = this.f;
+            if (i >= qfeVarArr.length) {
+                break;
+            }
+            M = (int) (qfeVarArr[i].j() + M);
+            i++;
+        }
+        float M2 = (height - nm.M(36.0f)) / 2.0f;
+        float M3 = (nm.M(36.0f) + height) / 2.0f;
+        float f3 = (width - M) / 2.0f;
+        float M4 = nm.M(16.0f) + f3;
+        RectF rectF = nm.P;
+        rectF.set(f3, M2, M + f3, M3);
+        canvas.drawRoundRect(rectF, nm.M(18.0f), nm.M(18.0f), this.a);
+        float M5 = f3 + nm.M(16.0f);
         int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
+        while (i2 < this.f.length) {
+            this.h[i2].set(M5 - nm.M(16.0f), M2, this.f[i2].j() + M5 + nm.M(16.0f), M3);
+            M5 += this.f[i2].j() + nm.M(24.0f);
             i2++;
-            int[] iArr = (int[]) obj;
-            ConnectionsManager.getInstance(iArr[0]).cancelRequest(iArr[1], false);
+            f2 = f2;
         }
+        nm.M(f2);
+        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
+        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
+        float M6 = this.h[j].left + nm.M(f);
+        float M7 = this.h[j2].left + nm.M(f);
+        float f4 = this.n;
+        float V1 = nm.V1(M6, M7, (float) (f4 - Math.floor(f4)));
+        float M8 = this.h[j].right - nm.M(f);
+        float M9 = this.h[j2].right - nm.M(f);
+        float f5 = this.n;
+        float V12 = nm.V1(M8, M9, (float) (f5 - Math.floor(f5)));
+        RectF rectF2 = nm.P;
+        rectF2.set(V1, (height - nm.M(28.0f)) / 2.0f, V12, (nm.M(28.0f) + height) / 2.0f);
+        this.c.rewind();
+        this.c.addRoundRect(rectF2, nm.M(15.0f), nm.M(15.0f), Path.Direction.CW);
+        canvas.drawRoundRect(rectF2, nm.M(15.0f), nm.M(15.0f), this.b);
+        a(M4, height, this.d, canvas);
+        canvas.save();
+        canvas.clipPath(this.c);
+        a(M4, height, this.e, canvas);
+        canvas.restore();
     }
 
-    public static boolean b(e eVar) {
-        if (eVar.getVisibleDialog() != null && eVar.getVisibleDialog().isShowing()) {
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ms1 ms1Var;
+        int i = 0;
+        if (this.f == null || this.h == null) {
+            return false;
+        }
+        while (true) {
+            RectF[] rectFArr = this.h;
+            if (i < rectFArr.length) {
+                if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
+                    break;
+                }
+                i++;
+            } else {
+                i = -1;
+                break;
+            }
+        }
+        if (i >= 0 && i != this.s) {
+            this.s = i;
+            qb8 qb8Var = this.r;
+            if (qb8Var != null && (ms1Var = qb8Var.b.M) != null) {
+                ms1Var.E(i);
+            }
+        }
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            this.s = -1;
+        }
+        if (motionEvent.getAction() == 0 && i >= 0) {
             return true;
         }
-        return false;
+        return super.onTouchEvent(motionEvent);
     }
 
-    public static void c(int i2, qi4 qi4Var, String str) {
-        qi4 qi4Var2;
-        if (str != null) {
-            qi4Var2 = qi4Var;
-        } else {
-            qi4Var2 = null;
-        }
-        i = qi4Var2;
-        j = str;
-        String i3 = i(i2);
-        qi4 a2 = qi4.a(qi4Var.b());
-        if (i3 != null) {
-            e.postRunnable(new hi4(i3, a2, (byte) 1));
-        }
+    @Override
+    public void setBackgroundColor(int i) {
+        this.a.setColor(i);
+        invalidate();
     }
 
-    public static boolean d(oo9 oo9Var) {
-        if (oo9Var != null && oo9Var.isShown() && oo9Var.getWidth() > 0) {
-            float f2 = 1.0f;
-            oo9 oo9Var2 = oo9Var;
-            while (oo9Var2 != 0) {
-                f2 *= oo9Var2.getAlpha();
-                if (oo9Var2.getParent() instanceof View) {
-                    oo9Var2 = (View) oo9Var2.getParent();
-                } else {
-                    oo9Var2 = 0;
-                }
-            }
-            int[] iArr = new int[2];
-            oo9Var.getLocationInWindow(iArr);
-            if (f2 >= 0.5f) {
-                if (Math.min(oo9Var.getWidth() + iArr[0], oo9Var.getRootView().getWidth()) - Math.max(iArr[0], 0) >= oo9Var.getWidth() / 2.0f) {
-                    return true;
-                }
-            }
+    public void setSelected(float f) {
+        if (Math.abs(f - this.n) > 0.001f) {
+            invalidate();
         }
-        return false;
+        this.n = f;
     }
 
-    public static boolean e(e eVar) {
-        Activity parentActivity;
-        yw5 parentLayout;
-        LaunchActivity launchActivity;
-        ActionBarLayout actionBarLayout;
-        yw5 yw5Var = null;
-        if (eVar == null) {
-            parentActivity = null;
-        } else {
-            parentActivity = eVar.getParentActivity();
-        }
-        if (parentActivity instanceof BubbleActivity) {
-            if (a.H) {
-                return false;
-            }
-        } else if (a.x) {
-            return false;
-        }
-        if (eVar == null) {
-            parentLayout = null;
-        } else {
-            parentLayout = eVar.getParentLayout();
-        }
-        if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
-            launchActivity = (LaunchActivity) eVar.getParentActivity();
-        } else {
-            launchActivity = null;
-        }
-        if (launchActivity != null) {
-            actionBarLayout = launchActivity.t0;
-        } else {
-            actionBarLayout = null;
-        }
-        if (launchActivity != null) {
-            ArrayList arrayList = launchActivity.T;
-            if (!arrayList.isEmpty()) {
-                yw5Var = (yw5) w50.g(1, arrayList);
-            }
-        }
-        if (parentLayout != null && parentLayout.getSafeLastFragment() == eVar && !e.hasSheets(eVar) && !b(eVar) && !pxa.A) {
-            if (actionBarLayout == null || actionBarLayout == parentLayout || actionBarLayout.getLastFragment() == null) {
-                if (yw5Var == null || yw5Var == parentLayout) {
-                    if (!PhotoViewer.D0() || !PhotoViewer.s0().W0()) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
+    public void setSelectedColor(int i) {
+        this.b.setColor(i);
+        invalidate();
     }
 
-    public static String f(vh7 vh7Var) {
-        if (!vh7Var.E4() && !vh7Var.T2()) {
-            if (vh7Var.s4()) {
-                return "round";
-            }
-            if (vh7.F3(vh7Var.k)) {
-                return "gif";
-            }
-            if (vh7.X4(vh7Var.k)) {
-                return "video";
-            }
-            if (vh7.d5(vh7Var.k)) {
-                return "voice";
-            }
-            if (vh7Var.I0() != null) {
-                return "document";
-            }
-            return "photo";
-        }
-        return null;
+    public void setSelectedTextColor(int i) {
+        this.e = i;
+        invalidate();
     }
 
-    public static int g(int i2) {
-        return ConnectionsManager.getInstance(i2).getCurrentTime();
+    public void setTabs(CharSequence... charSequenceArr) {
+        this.f = new qfe[charSequenceArr.length];
+        this.h = new RectF[charSequenceArr.length];
+        for (int i = 0; i < charSequenceArr.length; i++) {
+            this.f[i] = new qfe(charSequenceArr[i], 14.0f, nm.o());
+            this.h[i] = new RectF();
+        }
+        invalidate();
     }
 
-    public static si4 h(String str) {
-        HashMap hashMap = f;
-        if (hashMap.get(str) == null) {
-            hashMap.put(str, new si4(new li4(str)));
-        }
-        return (si4) hashMap.get(str);
-    }
-
-    public static String i(int i2) {
-        String str;
-        mfe h2 = mfe.h(i2);
-        if (h2.o()) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(h2.e());
-            if (ConnectionsManager.getInstance(i2).isTestBackend()) {
-                str = "t";
-            } else {
-                str = "";
-            }
-            sb.append(str);
-            return sb.toString();
-        }
-        return null;
-    }
-
-    public static TLRPC.InputPeer j(int i2, long j2, long j3, long j4, int i3) {
-        TLRPC.Chat O0;
-        TLRPC.InputPeer inputPeer;
-        if (j3 != 0) {
-            O0 = null;
-        } else {
-            O0 = kq7.w1(i2).O0(Long.valueOf(-j2));
-        }
-        if (O0 != null && !O0.min) {
-            long j5 = O0.access_hash;
-            if (j5 != 0) {
-                j3 = j5;
-            }
-        }
-        if (j3 != 0) {
-            TLRPC.TL_inputPeerChannel tL_inputPeerChannel = new TLRPC.TL_inputPeerChannel();
-            tL_inputPeerChannel.channel_id = -j2;
-            tL_inputPeerChannel.access_hash = j3;
-            return tL_inputPeerChannel;
-        }
-        if (j4 != 0) {
-            inputPeer = kq7.w1(i2).n1(j4);
-        } else {
-            inputPeer = null;
-        }
-        if (inputPeer == null || (inputPeer instanceof TLRPC.TL_inputPeerEmpty)) {
-            return null;
-        }
-        TLRPC.TL_inputPeerChannelFromMessage tL_inputPeerChannelFromMessage = new TLRPC.TL_inputPeerChannelFromMessage();
-        tL_inputPeerChannelFromMessage.peer = inputPeer;
-        tL_inputPeerChannelFromMessage.msg_id = i3;
-        tL_inputPeerChannelFromMessage.channel_id = -j2;
-        return tL_inputPeerChannelFromMessage;
-    }
-
-    public static int k(String str, int i2, TLMethod tLMethod, RequestDelegate requestDelegate, int i3) {
-        if (str == null || !str.equals(i(i2))) {
-            return 0;
-        }
-        int[] iArr = {0};
-        int sendRequestSync = ConnectionsManager.getInstance(i2).sendRequestSync(tLMethod, new wo7(i2, iArr, requestDelegate, (byte) 5), null, null, 2, Integer.MAX_VALUE, 1, true);
-        iArr[0] = sendRequestSync;
-        k.a.add(new int[]{i2, sendRequestSync, i3});
-        return iArr[0];
-    }
-
-    public static e l(e eVar) {
-        LaunchActivity launchActivity;
-        ActionBarLayout actionBarLayout;
-        if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
-            launchActivity = (LaunchActivity) eVar.getParentActivity();
-        } else {
-            launchActivity = null;
-        }
-        if (launchActivity != null) {
-            ArrayList arrayList = launchActivity.T;
-            if (!arrayList.isEmpty()) {
-                return ((yw5) w50.g(1, arrayList)).getLastFragment();
-            }
-            actionBarLayout = launchActivity.t0;
-        } else {
-            actionBarLayout = null;
-        }
-        if (actionBarLayout != null && actionBarLayout.getLastFragment() != null) {
-            return actionBarLayout.getLastFragment();
-        }
-        if (eVar == null || eVar.getParentLayout() == null) {
-            return null;
-        }
-        return eVar.getParentLayout().getSafeLastFragment();
+    public void setTextColor(int i) {
+        this.d = i;
+        invalidate();
     }
 }

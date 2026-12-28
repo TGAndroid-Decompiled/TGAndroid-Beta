@@ -1,43 +1,71 @@
 package defpackage;
-public final class ta0 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public fb0 j;
-    public ab0 k;
-    public xa0 l;
-    public byte m;
+public final class ta0 extends f13 {
+    public final int a;
+    public final String b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final int g;
+    public final String h;
+    public final String i;
 
-    public final ua0 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new ua0(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
+    public ta0(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
+        this.f = z;
+        this.g = i3;
+        this.h = str2;
+        this.i = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" sdkVersion");
+        if (obj instanceof f13) {
+            ta0 ta0Var = (ta0) ((f13) obj);
+            if (this.a == ta0Var.a && this.b.equals(ta0Var.b) && this.c == ta0Var.c && this.d == ta0Var.d && this.e == ta0Var.e && this.f == ta0Var.f && this.g == ta0Var.g && this.h.equals(ta0Var.h) && this.i.equals(ta0Var.i)) {
+                return true;
+            }
         }
-        if (this.b == null) {
-            sb.append(" gmpAppId");
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        long j = this.d;
+        long j2 = this.e;
+        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
+        if (this.f) {
+            i = 1231;
+        } else {
+            i = 1237;
         }
-        if ((this.m & 1) == 0) {
-            sb.append(" platform");
-        }
-        if (this.d == null) {
-            sb.append(" installationUuid");
-        }
-        if (this.h == null) {
-            sb.append(" buildVersion");
-        }
-        if (this.i == null) {
-            sb.append(" displayVersion");
-        }
-        dld.b(sw2.o("Missing required properties:", sb));
-        return null;
+        return ((((((hashCode ^ i) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Device{arch=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(this.b);
+        sb.append(", cores=");
+        sb.append(this.c);
+        sb.append(", ram=");
+        sb.append(this.d);
+        sb.append(", diskSpace=");
+        sb.append(this.e);
+        sb.append(", simulator=");
+        sb.append(this.f);
+        sb.append(", state=");
+        sb.append(this.g);
+        sb.append(", manufacturer=");
+        sb.append(this.h);
+        sb.append(", modelClass=");
+        return h50.k(sb, this.i, "}");
     }
 }

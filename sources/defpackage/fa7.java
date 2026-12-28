@@ -1,390 +1,177 @@
 package defpackage;
 
-import android.content.Intent;
-import android.media.session.MediaSession;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.ResultReceiver;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.view.KeyEvent;
-import android.view.ViewConfiguration;
-import java.lang.ref.WeakReference;
-public abstract class fa7 {
-    public final byte a;
-    public final Object b;
-    public boolean c;
-    public WeakReference d;
-    public final MediaSession.Callback e;
-    public Handler f;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class fa7 implements wie {
+    public final TextPaint a = new TextPaint();
+    public final TextPaint b = new TextPaint();
+    public final TextPaint c = new TextPaint();
+    public final bha d = new bha();
+    public final q58 e;
 
-    public fa7(byte b) {
-        this.a = b;
-        switch (b) {
+    public fa7(q58 q58Var) {
+        this.e = q58Var;
+        for (int i : vs8.G(3)) {
+            this.d.i(i).c.a(-16777216);
+        }
+        this.a.setTextSize(nm.M(Math.max(16, fna.S0) - 2));
+        this.b.setTextSize(nm.M(Math.max(16, fna.S0) - 2));
+        this.c.setTextSize(nm.M(15.0f));
+        this.c.setTypeface(nm.o());
+    }
+
+    @Override
+    public final boolean a() {
+        return this.e.G0;
+    }
+
+    @Override
+    public final ColorFilter b() {
+        return aje.p3;
+    }
+
+    @Override
+    public final Paint c(String str) {
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1490966183:
+                if (str.equals("paintChatActionText2")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 1712385955:
+                if (str.equals("paintChatBotButton")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 2030114297:
+                if (str.equals("paintChatActionText")) {
+                    c = 2;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+                return this.b;
             case 1:
-                this.b = new Object();
-                this.e = new ea7(this, (byte) 1);
-                this.d = new WeakReference(null);
-                return;
+                return this.c;
+            case 2:
+                return this.a;
             default:
-                this.b = new Object();
-                this.e = new ea7(this, (byte) 0);
-                this.d = new WeakReference(null);
-                return;
+                return aje.W0(str);
         }
     }
 
-    private boolean j(Intent intent) {
-        ia7 ia7Var;
-        c1 c1Var;
-        KeyEvent keyEvent;
-        long j;
-        if (Build.VERSION.SDK_INT < 27) {
-            synchronized (this.b) {
-                ia7Var = (ia7) this.d.get();
-                c1Var = (c1) this.f;
-            }
-            if (ia7Var != null && c1Var != null && (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) != null && keyEvent.getAction() == 0) {
-                tb7 c = ia7Var.c();
-                int keyCode = keyEvent.getKeyCode();
-                if (keyCode != 79 && keyCode != 85) {
-                    b(ia7Var, c1Var);
-                    return false;
-                } else if (keyEvent.getRepeatCount() == 0) {
-                    if (this.c) {
-                        c1Var.removeMessages(1);
-                        this.c = false;
-                        nw8 nw8Var = ia7Var.g;
-                        if (nw8Var == null) {
-                            j = 0;
-                        } else {
-                            j = nw8Var.e;
-                        }
-                        if ((j & 32) != 0) {
-                            S();
-                        }
-                        return true;
-                    }
-                    this.c = true;
-                    c1Var.sendMessageDelayed(c1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
-                    return true;
-                } else {
-                    b(ia7Var, c1Var);
-                    return true;
-                }
-            }
-        }
+    @Override
+    public final bha d() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean e() {
+        return fna.B0;
+    }
+
+    @Override
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override
+    public final boolean g() {
         return false;
     }
 
-    public void A(String str, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    public void G(long j) {
-        byte b = this.a;
-    }
-
-    public void M(int i) {
-        byte b = this.a;
-    }
-
-    public void P(int i) {
-        byte b = this.a;
-    }
-
-    public void S() {
-        byte b = this.a;
-    }
-
-    public void V() {
-        byte b = this.a;
-    }
-
-    public void Y(long j) {
-        byte b = this.a;
-    }
-
-    public final void a(ga7 ga7Var, Handler handler) {
-        long j;
-        boolean z;
-        boolean z2;
-        if (this.c) {
-            boolean z3 = false;
-            this.c = false;
-            handler.removeMessages(1);
-            PlaybackStateCompat playbackStateCompat = ga7Var.f;
-            if (playbackStateCompat == null) {
-                j = 0;
-            } else {
-                j = playbackStateCompat.e;
+    @Override
+    public final Drawable getDrawable(String str) {
+        q58 q58Var = this.e;
+        fa7 fa7Var = q58Var.I0;
+        if (str.equals("drawableMsgIn")) {
+            x97 x97Var = q58Var.J0;
+            if (x97Var == null) {
+                x97 x97Var2 = new x97(0, false, false, fa7Var);
+                q58Var.J0 = x97Var2;
+                return x97Var2;
             }
-            if (playbackStateCompat != null && playbackStateCompat.a == 3) {
-                z = true;
-            } else {
-                z = false;
+            return x97Var;
+        } else if (str.equals("drawableMsgInSelected")) {
+            x97 x97Var3 = q58Var.K0;
+            if (x97Var3 == null) {
+                x97 x97Var4 = new x97(0, false, true, fa7Var);
+                q58Var.K0 = x97Var4;
+                return x97Var4;
             }
-            if ((516 & j) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
+            return x97Var3;
+        } else if (str.equals("drawableMsgOut")) {
+            x97 x97Var5 = q58Var.L0;
+            if (x97Var5 == null) {
+                x97 x97Var6 = new x97(0, true, false, fa7Var);
+                q58Var.L0 = x97Var6;
+                return x97Var6;
             }
-            if ((j & 514) != 0) {
-                z3 = true;
+            return x97Var5;
+        } else if (str.equals("drawableMsgOutSelected")) {
+            x97 x97Var7 = q58Var.M0;
+            if (x97Var7 == null) {
+                x97 x97Var8 = new x97(0, true, true, fa7Var);
+                q58Var.M0 = x97Var8;
+                return x97Var8;
             }
-            if (z) {
-                if (z3) {
-                    k();
-                }
-            } else if (z2) {
-                n();
+            return x97Var7;
+        } else if (str.equals("drawableMsgInMedia")) {
+            x97 x97Var9 = q58Var.N0;
+            if (x97Var9 == null) {
+                x97Var9 = new x97(1, false, false, fa7Var);
+                q58Var.N0 = x97Var9;
             }
+            x97Var9.invalidateSelf();
+            return q58Var.N0;
+        } else if (str.equals("drawableMsgInMediaSelected")) {
+            x97 x97Var10 = q58Var.O0;
+            if (x97Var10 == null) {
+                x97 x97Var11 = new x97(1, false, true, fa7Var);
+                q58Var.O0 = x97Var11;
+                return x97Var11;
+            }
+            return x97Var10;
+        } else if (str.equals("drawableMsgOutMedia")) {
+            x97 x97Var12 = q58Var.P0;
+            if (x97Var12 == null) {
+                x97 x97Var13 = new x97(1, true, false, fa7Var);
+                q58Var.P0 = x97Var13;
+                return x97Var13;
+            }
+            return x97Var12;
+        } else if (str.equals("drawableMsgOutMediaSelected")) {
+            x97 x97Var14 = q58Var.Q0;
+            if (x97Var14 == null) {
+                x97 x97Var15 = new x97(1, true, true, fa7Var);
+                q58Var.Q0 = x97Var15;
+                return x97Var15;
+            }
+            return x97Var14;
+        } else {
+            return aje.R0(str);
         }
     }
 
-    public final void b(ia7 ia7Var, Handler handler) {
-        long j;
-        boolean z;
-        boolean z2;
-        if (this.c) {
-            boolean z3 = false;
-            this.c = false;
-            handler.removeMessages(1);
-            nw8 nw8Var = ia7Var.g;
-            if (nw8Var == null) {
-                j = 0;
-            } else {
-                j = nw8Var.e;
-            }
-            if (nw8Var != null && nw8Var.a == 3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((516 & j) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if ((j & 514) != 0) {
-                z3 = true;
-            }
-            if (z) {
-                if (z3) {
-                    k();
-                }
-            } else if (z2) {
-                n();
-            }
-        }
+    @Override
+    public final int h(int i) {
+        return this.e.H0.get(i, aje.v0(null, i, false));
     }
 
-    public final void c0(ga7 ga7Var, Handler handler) {
-        synchronized (this.b) {
-            this.d = new WeakReference(ga7Var);
-            c1 c1Var = (c1) this.f;
-            c1 c1Var2 = null;
-            if (c1Var != null) {
-                c1Var.removeCallbacksAndMessages(null);
-            }
-            if (handler != null) {
-                c1Var2 = new c1(this, handler.getLooper(), (byte) 12);
-            }
-            this.f = c1Var2;
-        }
+    @Override
+    public final int j(int i) {
+        return h(i);
     }
 
-    public final void d0(ia7 ia7Var, Handler handler) {
-        synchronized (this.b) {
-            this.d = new WeakReference(ia7Var);
-            c1 c1Var = (c1) this.f;
-            if (c1Var != null) {
-                c1Var.removeCallbacksAndMessages(null);
-            }
-            this.f = new c1(this, handler.getLooper(), (byte) 11);
-        }
-    }
-
-    public boolean i(Intent intent) {
-        ga7 ga7Var;
-        c1 c1Var;
-        KeyEvent keyEvent;
-        long j;
-        switch (this.a) {
-            case 0:
-                return j(intent);
-            default:
-                if (Build.VERSION.SDK_INT >= 27) {
-                    return false;
-                }
-                synchronized (this.b) {
-                    ga7Var = (ga7) this.d.get();
-                    c1Var = (c1) this.f;
-                }
-                if (ga7Var == null || c1Var == null || (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) == null || keyEvent.getAction() != 0) {
-                    return false;
-                }
-                ub7 c = ga7Var.c();
-                int keyCode = keyEvent.getKeyCode();
-                if (keyCode != 79 && keyCode != 85) {
-                    a(ga7Var, c1Var);
-                    return false;
-                }
-                if (keyEvent.getRepeatCount() == 0) {
-                    if (this.c) {
-                        c1Var.removeMessages(1);
-                        this.c = false;
-                        PlaybackStateCompat playbackStateCompat = ga7Var.f;
-                        if (playbackStateCompat == null) {
-                            j = 0;
-                        } else {
-                            j = playbackStateCompat.e;
-                        }
-                        if ((j & 32) != 0) {
-                            S();
-                        }
-                    } else {
-                        this.c = true;
-                        c1Var.sendMessageDelayed(c1Var.obtainMessage(1, c), ViewConfiguration.getDoubleTapTimeout());
-                    }
-                } else {
-                    a(ga7Var, c1Var);
-                }
-                return true;
-        }
-    }
-
-    public void k() {
-        byte b = this.a;
-    }
-
-    public void n() {
-        byte b = this.a;
-    }
-
-    public void q(String str, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    public void x(String str, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    private void T() {
-    }
-
-    private void U() {
-    }
-
-    private void W() {
-    }
-
-    private void X() {
-    }
-
-    private void l() {
-    }
-
-    private void m() {
-    }
-
-    private void o() {
-    }
-
-    private void p() {
-    }
-
-    public void F() {
-    }
-
-    public void b0() {
-    }
-
-    public void h() {
-    }
-
-    public void w() {
-    }
-
-    private void H(long j) {
-    }
-
-    private void I(long j) {
-    }
-
-    private void N(int i) {
-    }
-
-    private void O(int i) {
-    }
-
-    private void Q(int i) {
-    }
-
-    private void R(int i) {
-    }
-
-    private void Z(long j) {
-    }
-
-    private void a0(long j) {
-    }
-
-    public void E(t57 t57Var) {
-    }
-
-    public void J(float f) {
-    }
-
-    public void K(kk9 kk9Var) {
-    }
-
-    public void L(kk9 kk9Var) {
-    }
-
-    public void c(t57 t57Var) {
-    }
-
-    public void f(String str) {
-    }
-
-    public void t(String str) {
-    }
-
-    private void B(String str, Bundle bundle) {
-    }
-
-    private void C(String str, Bundle bundle) {
-    }
-
-    private void r(String str, Bundle bundle) {
-    }
-
-    private void s(String str, Bundle bundle) {
-    }
-
-    private void y(String str, Bundle bundle) {
-    }
-
-    private void z(String str, Bundle bundle) {
-    }
-
-    public void D(Uri uri, Bundle bundle) {
-    }
-
-    public void d(t57 t57Var, int i) {
-    }
-
-    public void g(String str, Bundle bundle) {
-    }
-
-    public void u(String str, Bundle bundle) {
-    }
-
-    public void v(Uri uri, Bundle bundle) {
-    }
-
-    public void e(String str, Bundle bundle, ResultReceiver resultReceiver) {
+    @Override
+    public final void i(int i, int i2) {
     }
 }

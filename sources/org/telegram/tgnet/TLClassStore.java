@@ -28,7 +28,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -59,7 +59,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -90,7 +90,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -121,7 +121,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -152,7 +152,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -183,7 +183,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -214,7 +214,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -245,7 +245,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -276,7 +276,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -307,7 +307,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -338,7 +338,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -369,7 +369,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -400,7 +400,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new TLRPC.TL_null();
+                        return new TLObject();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:

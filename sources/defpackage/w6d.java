@@ -1,31 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class w6d extends TLMethod {
-    public int version;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (1567563288 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (w5c) TLObject.TLdeserialize("mapIndex", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class w6d extends TLObject {
+    public ArrayList<tub> chats;
+    public ArrayList<cic> missing_peers;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "messages.getMapIndex";
+        return "chatlists.chatlistUpdates";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.missing_peers = Vector.deserialize(inputSerializedData, new j57((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1230682608);
-        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(-1816295539);
+        Vector.serialize(outputSerializedData, this.missing_peers);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,157 +1,55 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.io.IOException;
-import java.util.concurrent.ScheduledExecutorService;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.webrtc.DtmfSender;
-import org.webrtc.EglThread;
-import org.webrtc.JniCommon;
-import org.webrtc.NativeLifecycleLock;
-public final class bv3 implements ey3, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeDisposer, EglThread.ReleaseMonitor, t15, g45, Vector.TLDeserializer, b7e, ev2, bl6, cl6, ve, Continuation {
-    public final byte a;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class bv3 {
+    public final int a;
+    public final a67 b;
+    public final CopyOnWriteArrayList c;
 
-    public bv3(byte b) {
-        this.a = b;
+    public bv3(CopyOnWriteArrayList copyOnWriteArrayList, int i, a67 a67Var) {
+        this.c = copyOnWriteArrayList;
+        this.a = i;
+        this.b = a67Var;
     }
 
-    public static void c(Object obj, String str) {
-        throw new IOException(str + obj);
-    }
-
-    public static void d(String str) {
-        throw new IndexOutOfBoundsException(str);
-    }
-
-    public static void e(String str, Throwable th) {
-        throw new IllegalStateException(str, th);
-    }
-
-    @Override
-    public final q51 a(x51 x51Var) {
-        return x51Var.k(false);
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        isa isaVar = (isa) obj;
-        String m = jsa.b.m(isaVar);
-        m.getClass();
-        isaVar.getClass();
-        Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
-        byte[] bytes = m.getBytes(kn1.a);
-        bytes.getClass();
-        return bytes;
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$canInsertDtmf$0;
-        String lambda$tones$2;
-        Integer lambda$duration$3;
-        Integer lambda$interToneGap$4;
-        switch (this.a) {
-            case 2:
-                lambda$canInsertDtmf$0 = DtmfSender.lambda$canInsertDtmf$0(j);
-                return lambda$canInsertDtmf$0;
-            case 3:
-                lambda$tones$2 = DtmfSender.lambda$tones$2(j);
-                return lambda$tones$2;
-            case 4:
-                lambda$duration$3 = DtmfSender.lambda$duration$3(j);
-                return lambda$duration$3;
-            default:
-                lambda$interToneGap$4 = DtmfSender.lambda$interToneGap$4(j);
-                return lambda$interToneGap$4;
+    public final void a(gn7 gn7Var) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            av3 av3Var = (av3) it.next();
+            t7f.c0(av3Var.a, new u03(this, av3Var.b, gn7Var, (byte) 14));
         }
     }
 
-    @Override
-    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final void dispose(long j) {
-        JniCommon.nativeReleaseRef(j);
-    }
-
-    @Override
-    public final void g(Object obj, at4 at4Var) {
-        ((xw8) obj).d(new ww8(at4Var));
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        xw8 xw8Var = (xw8) obj;
-        switch (this.a) {
-            case 21:
-                xw8Var.G(new cd4(2, new ee4(1), 1003));
-                return;
-            default:
-                xw8Var.onRenderedFirstFrame();
-                return;
+    public final void b() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            av3 av3Var = (av3) it.next();
+            t7f.c0(av3Var.a, new zu3(this, av3Var.b, (byte) 1));
         }
     }
 
-    @Override
-    public final Object k(Object obj) {
-        Integer num = (Integer) obj;
-        int i = j94.W2;
-        return 0;
-    }
-
-    @Override
-    public final void o(df dfVar, int i) {
-        dfVar.dismiss();
-    }
-
-    @Override
-    public final boolean onRelease(EglThread eglThread) {
-        boolean lambda$create$1;
-        lambda$create$1 = EglThread.lambda$create$1(eglThread);
-        return lambda$create$1;
-    }
-
-    @Override
-    public final Object then(Task task) {
-        int i;
-        switch (this.a) {
-            case 25:
-                i = 403;
-                break;
-            default:
-                i = -1;
-                break;
-        }
-        return Integer.valueOf(i);
-    }
-
-    @Override
-    public final Object x(jq2 jq2Var) {
-        switch (this.a) {
-            case 16:
-                return (ScheduledExecutorService) ExecutorsRegistrar.a.get();
-            case 17:
-                return (ScheduledExecutorService) ExecutorsRegistrar.c.get();
-            case 18:
-                return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
-            default:
-                ff6 ff6Var = ExecutorsRegistrar.a;
-                return vce.a;
+    public final void c(int i) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            av3 av3Var = (av3) it.next();
+            t7f.c0(av3Var.a, new kg4(this, av3Var.b, i, (byte) 2));
         }
     }
 
-    public bv3(Object obj, byte b) {
-        this.a = b;
+    public final void d(Exception exc) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            av3 av3Var = (av3) it.next();
+            t7f.c0(av3Var.a, new u03(this, av3Var.b, exc, (byte) 13));
+        }
     }
 
-    @Override
-    public final void release() {
+    public final void e() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            av3 av3Var = (av3) it.next();
+            t7f.c0(av3Var.a, new zu3(this, av3Var.b, (byte) 0));
+        }
     }
 }

@@ -1,26 +1,31 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class zpb extends ImageReceiver {
-    public final Runnable[] Q1;
-    public final ey0 R1;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class zpb extends TLObject {
+    public static final int a = 0;
+    public long amount;
+    public int date;
+    public int pos;
 
-    public zpb(Runnable[] runnableArr, ey0 ey0Var) {
-        super(null);
-        this.Q1 = runnableArr;
-        this.R1 = ey0Var;
+    @Override
+    public final String getName() {
+        return "auctionBidLevel";
     }
 
     @Override
-    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
-        boolean g0 = super.g0(drawable, str, i, z, i2);
-        Runnable runnable = this.Q1[0];
-        if (runnable != null) {
-            an.r(runnable);
-            ((lpb) this.R1.d).run();
-        }
-        an.h3(new tcb(this, (byte) 21));
-        return g0;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.pos = inputSerializedData.readInt32(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(822231244);
+        outputSerializedData.writeInt32(this.pos);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(this.date);
     }
 }

@@ -2,27 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class s6c extends TLObject {
-    public static final int a = 0;
-    public String id;
-    public String title;
+public final class s6c extends q6c {
+    public int shortcut_id;
 
     @Override
     public final String getName() {
-        return "paymentSavedCredentialsCard";
+        return "inputQuickReplyShortcutId";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
+        this.shortcut_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-842892769);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(18418929);
+        outputSerializedData.writeInt32(this.shortcut_id);
     }
 }

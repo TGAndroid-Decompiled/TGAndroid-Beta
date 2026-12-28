@@ -1,53 +1,104 @@
 package defpackage;
-public final class o88 implements Runnable {
-    public final byte a;
-    public final s88 b;
 
-    public o88(s88 s88Var, byte b) {
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class o88 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final u98 b;
+
+    public o88(u98 u98Var, byte b) {
         this.a = b;
-        this.b = s88Var;
+        this.b = u98Var;
     }
 
     @Override
-    public final void run() {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        s88 s88Var = this.b;
+        u98 u98Var = this.b;
         switch (b) {
             case 0:
-                if (s88Var.j2) {
-                    s88Var.j2 = false;
-                    s88Var.b2.setLoading(false);
-                    s88Var.W0();
-                    return;
+                if (i != 6 && i != 5) {
+                    return false;
                 }
-                return;
+                u98Var.P.callOnClick();
+                return true;
             case 1:
-                if (!s88Var.h2) {
-                    s88Var.h2 = true;
-                    s88Var.g2 = false;
-                    s88Var.f2 = false;
-                    s88Var.dismiss();
-                    Runnable runnable = s88Var.q2;
-                    if (runnable != null) {
-                        runnable.run();
+                if (i != 5) {
+                    return false;
+                }
+                int intValue = ((Integer) textView.getTag()).intValue() + 1;
+                EditTextBoldCursor[] editTextBoldCursorArr = u98Var.c0;
+                if (intValue < editTextBoldCursorArr.length) {
+                    boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
+                    EditTextBoldCursor[] editTextBoldCursorArr2 = u98Var.c0;
+                    if (isFocusable) {
+                        editTextBoldCursorArr2[intValue].requestFocus();
+                    } else {
+                        editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                        textView.clearFocus();
+                        nm.x1(textView);
                     }
                 }
-                if (!s88Var.i2) {
-                    s88Var.i2 = true;
-                    Runnable runnable2 = s88Var.s2;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
+                return true;
             case 2:
-                s88Var.V0();
-                return;
+                if (i != 5) {
+                    return false;
+                }
+                int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
+                EditTextBoldCursor[] editTextBoldCursorArr3 = u98Var.e0;
+                if (intValue2 < editTextBoldCursorArr3.length) {
+                    boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
+                    EditTextBoldCursor[] editTextBoldCursorArr4 = u98Var.e0;
+                    if (isFocusable2) {
+                        editTextBoldCursorArr4[intValue2].requestFocus();
+                    } else {
+                        editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                        textView.clearFocus();
+                        nm.x1(textView);
+                    }
+                }
+                return true;
+            case 3:
+                if (i != 5) {
+                    return false;
+                }
+                int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
+                EditTextBoldCursor[] editTextBoldCursorArr5 = u98Var.c0;
+                if (intValue3 < editTextBoldCursorArr5.length) {
+                    boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
+                    EditTextBoldCursor[] editTextBoldCursorArr6 = u98Var.c0;
+                    if (isFocusable3) {
+                        editTextBoldCursorArr6[intValue3].requestFocus();
+                    } else {
+                        editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                        textView.clearFocus();
+                        nm.x1(textView);
+                    }
+                }
+                return true;
+            case 4:
+                if (i != 5 && i != 6) {
+                    return false;
+                }
+                u98Var.P.callOnClick();
+                return true;
+            case 5:
+                if (i != 6 && i != 5) {
+                    return false;
+                }
+                u98Var.P.callOnClick();
+                return true;
             default:
-                s88Var.dismiss();
-                return;
+                if (i == 5) {
+                    u98Var.c0[2].requestFocus();
+                } else if (i != 6) {
+                    return false;
+                } else {
+                    u98Var.P.callOnClick();
+                }
+                return true;
         }
     }
 }

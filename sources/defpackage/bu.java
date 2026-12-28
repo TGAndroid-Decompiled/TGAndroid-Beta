@@ -1,159 +1,116 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class bu extends e implements a38 {
-    public oo9 a;
-    public au b;
-    public boolean c;
-    public TLRPC.GlobalPrivacySettings d;
-    public int e;
-    public final ArrayList f;
-    public final ArrayList h;
+import j$.util.Map;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class bu extends wta implements Map, j$.util.Map {
+    public xt d;
+    public zt e;
+    public ut f;
 
-    public bu() {
-        super(null);
-        this.c = false;
-        this.e = -3;
-        this.f = new ArrayList();
-        this.h = new ArrayList();
+    @Override
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231249);
-        this.simpleActionBar.setTitle(qo6.M0(2131754096, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 1));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        oo9 oo9Var = new oo9(context, null);
-        this.a = oo9Var;
-        oo9Var.z1();
-        this.a.setLayoutManager(new yt((byte) 0, 1, false));
-        this.a.setVerticalScrollBarEnabled(false);
-        this.a.setSectionsDrawBackground(true);
-        this.a.setLayoutAnimation(null);
-        oo9 oo9Var2 = this.a;
-        au auVar = new au(this);
-        this.b = auVar;
-        oo9Var2.setAdapter(auVar);
-        lh3 lh3Var = new lh3();
-        lh3Var.n(350L);
-        lh3Var.o(d93.h);
-        lh3Var.C = false;
-        lh3Var.m = false;
-        this.a.setItemAnimator(lh3Var);
-        frameLayout.addView(this.a, tzg.c(-1.0f, -1));
-        this.a.setOnItemClickListener(new t(this, (byte) 4));
-        getContactsController().B();
-        TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().b0;
-        this.d = globalPrivacySettings;
-        if (globalPrivacySettings == null) {
-            this.d = new TLRPC.TL_globalPrivacySettings();
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final Set entrySet() {
+        xt xtVar = this.d;
+        if (xtVar == null) {
+            xt xtVar2 = new xt(this, (byte) 0);
+            this.d = xtVar2;
+            return xtVar2;
         }
-        h0(false);
-        return this.fragmentView;
+        return xtVar;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.m0) {
-            TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().b0;
-            this.d = globalPrivacySettings;
-            if (globalPrivacySettings == null) {
-                this.d = new TLRPC.TL_globalPrivacySettings();
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    public final boolean j(Collection collection) {
+        for (Object obj : collection) {
+            if (!super.containsKey(obj)) {
+                return false;
             }
-            if (this.a != null) {
-                for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
-                    View childAt = this.a.getChildAt(i3);
-                    this.a.getClass();
-                    int U = RecyclerView.U(childAt);
-                    if (U >= 0) {
-                        ArrayList arrayList = this.h;
-                        if (U < arrayList.size()) {
-                            byte b = ((zt) arrayList.get(U)).d;
-                            if (b == 1) {
-                                ((lod) childAt).setChecked(this.d.keep_archived_unmuted);
-                            } else if (b == 4) {
-                                ((lod) childAt).setChecked(this.d.keep_archived_folders);
-                            } else if (b == 7) {
-                                ((lod) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
-                            }
-                        }
-                    }
-                }
-            }
-            this.c = false;
-        } else if (i == e38.P2) {
-            h0(true);
         }
+        return true;
+    }
+
+    public final boolean k(Collection collection) {
+        int i = this.c;
+        for (Object obj : collection) {
+            super.remove(obj);
+        }
+        if (i != this.c) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final oo9 getListViewForSimpleGlass() {
-        return this.a;
+    public final Set keySet() {
+        zt ztVar = this.e;
+        if (ztVar == null) {
+            zt ztVar2 = new zt(this);
+            this.e = ztVar2;
+            return ztVar2;
+        }
+        return ztVar;
     }
 
-    public final void h0(boolean z) {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.h;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.add(new zt(0, 0, qo6.N0("ArchiveSettingUnmutedFolders")));
-        arrayList2.add(new zt(1, 1, qo6.N0("ArchiveSettingUnmutedFoldersCheck")));
-        arrayList2.add(new zt(2, 2, qo6.N0("ArchiveSettingUnmutedFoldersInfo")));
-        if (getMessagesController().V0().size() > 1) {
-            arrayList2.add(new zt(0, 3, qo6.N0("ArchiveSettingUnmutedChats")));
-            arrayList2.add(new zt(1, 4, qo6.N0("ArchiveSettingUnmutedChatsCheck")));
-            arrayList2.add(new zt(2, 5, qo6.N0("ArchiveSettingUnmutedChatsInfo")));
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        int size = map.size() + this.c;
+        int i = this.c;
+        int[] iArr = this.a;
+        if (iArr.length < size) {
+            this.a = Arrays.copyOf(iArr, size);
+            this.b = Arrays.copyOf(this.b, size << 1);
         }
-        arrayList2.add(new zt(0, 6, qo6.N0("NewChatsFromNonContacts")));
-        arrayList2.add(new zt(1, 7, qo6.N0("NewChatsFromNonContactsCheck")));
-        arrayList2.add(new zt(2, 8, qo6.N0("ArchiveAndMuteInfo")));
-        au auVar = this.b;
-        if (auVar == null) {
+        if (this.c == i) {
+            for (Map.Entry entry : map.entrySet()) {
+                put(entry.getKey(), entry.getValue());
+            }
             return;
         }
-        if (z) {
-            auVar.E(arrayList, arrayList2);
-        } else {
-            auVar.f();
+        sh.c();
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override
+    public final Collection values() {
+        ut utVar = this.f;
+        if (utVar == null) {
+            ut utVar2 = new ut(this);
+            this.f = utVar2;
+            return utVar2;
         }
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, e38.m0);
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, e38.m0);
-        super.onFragmentDestroy();
-        if (this.c) {
-            ?? tLMethod = new TLMethod();
-            tLMethod.settings = this.d;
-            getConnectionsManager().sendRequest(tLMethod, new cj2((byte) 0));
-            this.c = false;
-        }
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+        return utVar;
     }
 }

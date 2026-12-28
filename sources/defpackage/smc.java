@@ -4,11 +4,11 @@ import org.telegram.tgnet.OutputSerializedData;
 public final class smc extends qmc {
     @Override
     public final String getName() {
-        return "messages.quickRepliesNotModified";
+        return "secureFileEmpty";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1603398491);
+        outputSerializedData.writeInt32(1679398724);
     }
 }

@@ -1,25 +1,20 @@
 package defpackage;
-public abstract class tqh {
-    public static rah a;
 
-    public static synchronized lqh a(yph yphVar) {
-        lqh lqhVar;
-        synchronized (tqh.class) {
-            rah rahVar = a;
-            if (rahVar == null) {
-                rahVar = new rah((byte) 4);
-                a = rahVar;
-            }
-            lqhVar = (lqh) rahVar.c(yphVar);
-        }
-        return lqhVar;
+import android.content.Context;
+public abstract class tqh {
+    public static bs2 a(String str, String str2) {
+        cc0 cc0Var = new cc0(str, str2);
+        as2 b = bs2.b(cc0.class);
+        b.e = true;
+        b.f = new zr2(cc0Var, (byte) 1);
+        return b.b();
     }
 
-    public static synchronized lqh b() {
-        lqh a2;
-        synchronized (tqh.class) {
-            a2 = a(new Object());
-        }
-        return a2;
+    public static bs2 b(String str, fn4 fn4Var) {
+        as2 b = bs2.b(cc0.class);
+        b.e = true;
+        b.a(bi3.b(Context.class));
+        b.f = new ix3(str, fn4Var, (byte) 20);
+        return b.b();
     }
 }

@@ -1,20 +1,46 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vj8 extends c4 {
-    public static final Parcelable.Creator<vj8> CREATOR = new zgf((byte) 15);
-    public int a;
-    public Bundle b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.ui.PhotoViewer;
+public final class vj8 extends kdf {
+    private final Path w0;
+    public final xn0 x0;
+    public final PhotoViewer y0;
+
+    public vj8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.y0 = photoViewer;
+        this.w0 = new Path();
+        this.x0 = new xn0(photoViewer.f0, this, 0, false);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        int i2 = this.a;
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        g6h.b(parcel, 3, this.b);
-        g6h.s(parcel, r);
+    public final void c(Canvas canvas, RectF rectF) {
+        canvas.save();
+        canvas.clipRect(rectF);
+        PhotoViewer photoViewer = this.y0;
+        canvas.translate((-getX()) - photoViewer.b8.getX(), (-getY()) - photoViewer.b8.getY());
+        photoViewer.P(canvas, this.x0, -14803426, 855638016, false, true, false);
+        canvas.restore();
+    }
+
+    @Override
+    public final void invalidate() {
+        byte b;
+        if (fna.X && ((b = this.y0.p4) == 1 || b == 2 || b == 3)) {
+            return;
+        }
+        super.invalidate();
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            this.y0.i0.invalidate();
+        }
     }
 }

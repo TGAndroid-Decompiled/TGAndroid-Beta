@@ -1,25 +1,23 @@
 package defpackage;
+public final class yg4 implements Runnable {
+    public final bh4 a;
+    public final long b;
+    public final int c;
+    public final byte d;
+    public final String e;
+    public final boolean f;
 
-import android.text.TextUtils;
-public final class yg4 {
-    public boolean a = true;
-    public byte b = 0;
-    public String c = "Ad";
-    public boolean d = true;
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof yg4) {
-            yg4 yg4Var = (yg4) obj;
-            if (this.a == yg4Var.a && this.b == yg4Var.b && this.d == yg4Var.d && TextUtils.equals(this.c, yg4Var.c)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    public yg4(bh4 bh4Var, long j, int i, int i2, String str, int i3) {
+        this.a = bh4Var;
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+        this.e = str;
+        this.f = i3;
     }
 
-    public final int hashCode() {
-        int i = this.b * 7;
-        return this.c.hashCode() + i + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yg4.run():void");
     }
 }

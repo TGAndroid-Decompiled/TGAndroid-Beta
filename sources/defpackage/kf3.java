@@ -1,106 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.os.Build;
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
 public final class kf3 {
-    public final Context a;
-    public Boolean b;
+    public static final Logger f = Logger.getLogger(p0f.class.getName());
+    public final bl2 a;
+    public final Executor b;
+    public final km7 c;
+    public final h0a d;
+    public final h0a e;
 
-    public kf3(Context context) {
-        Context applicationContext;
-        if (context == null) {
-            applicationContext = null;
-        } else {
-            applicationContext = context.getApplicationContext();
-        }
-        this.a = applicationContext;
-    }
-
-    public final b30 a(c20 c20Var, cx4 cx4Var) {
-        Boolean bool;
-        boolean booleanValue;
-        boolean z;
-        cx4Var.getClass();
-        int i = cx4Var.P;
-        c20Var.getClass();
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 29 && i != -1) {
-            Boolean bool2 = this.b;
-            boolean z2 = false;
-            if (bool2 != null) {
-                booleanValue = bool2.booleanValue();
-            } else {
-                Context context = this.a;
-                if (context != null) {
-                    String parameters = z20.e(context).getParameters("offloadVariableRateSupported");
-                    if (parameters != null && parameters.equals("offloadVariableRateSupported=1")) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    bool = Boolean.valueOf(z);
-                    this.b = bool;
-                } else {
-                    bool = Boolean.FALSE;
-                    this.b = bool;
-                }
-                booleanValue = bool.booleanValue();
-            }
-            String str = cx4Var.t;
-            str.getClass();
-            int c = vt7.c(str, cx4Var.l);
-            if (c != 0 && i2 >= ghe.u(c)) {
-                int i3 = cx4Var.O;
-                if (i3 == -1) {
-                    i3 = ghe.v(cx4Var.N);
-                }
-                if (i3 == 0) {
-                    return b30.d;
-                }
-                try {
-                    AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
-                    if (i2 >= 33) {
-                        int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, c20Var.b());
-                        if ((directPlaybackSupport & 1) == 0) {
-                            return b30.d;
-                        }
-                        if ((directPlaybackSupport & 3) == 3) {
-                            z2 = true;
-                        }
-                        ?? obj = new Object();
-                        obj.a = true;
-                        obj.b = z2;
-                        obj.c = booleanValue;
-                        return obj.a();
-                    } else if (i2 >= 31) {
-                        int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, c20Var.b());
-                        if (playbackOffloadSupport == 0) {
-                            return b30.d;
-                        }
-                        ?? obj2 = new Object();
-                        if (i2 > 32 && playbackOffloadSupport == 2) {
-                            z2 = true;
-                        }
-                        obj2.a = true;
-                        obj2.b = z2;
-                        obj2.c = booleanValue;
-                        return obj2.a();
-                    } else if (!AudioManager.isOffloadedPlaybackSupported(build, c20Var.b())) {
-                        return b30.d;
-                    } else {
-                        ?? obj3 = new Object();
-                        obj3.a = true;
-                        obj3.c = booleanValue;
-                        return obj3.a();
-                    }
-                } catch (IllegalArgumentException unused) {
-                    return b30.d;
-                }
-            }
-            return b30.d;
-        }
-        return b30.d;
+    public kf3(Executor executor, km7 km7Var, bl2 bl2Var, h0a h0aVar, h0a h0aVar2) {
+        this.b = executor;
+        this.c = km7Var;
+        this.a = bl2Var;
+        this.d = h0aVar;
+        this.e = h0aVar2;
     }
 }

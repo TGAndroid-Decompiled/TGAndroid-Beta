@@ -1,15 +1,10 @@
 package defpackage;
+public final class mca extends wx4 implements kx4 {
+    public static final mca a = new wx4(2, oca.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
-import android.os.Build;
-import androidx.core.widget.NestedScrollView;
-public final class mca {
-    public final lca a;
-
-    public mca(NestedScrollView nestedScrollView) {
-        if (Build.VERSION.SDK_INT >= 35) {
-            this.a = new kca(nestedScrollView);
-        } else {
-            this.a = new ceh((byte) 26);
-        }
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        int i = oca.a;
+        return new pca(((Number) obj).longValue(), (pca) obj2, 0);
     }
 }

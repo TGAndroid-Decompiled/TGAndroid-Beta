@@ -1,122 +1,100 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
-public final class ezf extends Fragment {
-    public static final int d = 0;
-    public int a;
-    public ctf b;
-    public boolean c;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.FrameLayout;
+import java.util.Iterator;
+import java.util.List;
+import java.util.WeakHashMap;
+public class ezf {
+    public static final RectF e = new RectF();
+    public static final Rect f = new Rect();
+    public g0g a;
+    public final FrameLayout b;
+    public int c;
+    public final wg9 d = new wg9(0, false);
 
-    public final void a(Task task) {
-        if (!this.c) {
-            int i = 1;
-            this.c = true;
-            Activity activity = getActivity();
-            activity.getFragmentManager().beginTransaction().remove(this).commit();
-            int i2 = this.a;
-            if (task != null) {
-                int i3 = fa0.b;
-                if (activity.isFinishing()) {
-                    if (Log.isLoggable("AutoResolveHelper", 3)) {
-                        Log.d("AutoResolveHelper", "Ignoring task result for, Activity is finishing.");
-                        return;
-                    }
-                    return;
-                }
-                Exception exception = task.getException();
-                if (exception instanceof yu9) {
-                    try {
-                        ((yu9) exception).getStatus().d(activity, i2);
-                        return;
-                    } catch (IntentSender.SendIntentException e) {
-                        if (Log.isLoggable("AutoResolveHelper", 6)) {
-                            Log.e("AutoResolveHelper", "Error starting pending intent!", e);
-                            return;
-                        }
-                        return;
-                    }
-                }
-                Intent intent = new Intent();
-                if (task.isSuccessful()) {
-                    li8 li8Var = (li8) task.getResult();
-                    li8Var.getClass();
-                    Parcel obtain = Parcel.obtain();
-                    li8Var.writeToParcel(obtain, 0);
-                    byte[] marshall = obtain.marshall();
-                    obtain.recycle();
-                    intent.putExtra("com.google.android.gms.wallet.PaymentData", marshall);
-                    i = -1;
-                } else if (exception instanceof aq) {
-                    aq aqVar = (aq) exception;
-                    intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(aqVar.getStatusCode(), aqVar.getMessage(), null, null));
-                } else {
-                    if (Log.isLoggable("AutoResolveHelper", 6)) {
-                        Log.e("AutoResolveHelper", "Unexpected non API exception!", exception);
-                    }
-                    intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!", null, null));
-                }
-                fa0.b(activity, i2, i, intent);
-                return;
-            }
-            fa0.b(activity, i2, 0, new Intent());
-        }
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a = getArguments().getInt("requestCode");
-        if (fa0.a != getArguments().getLong("initializationElapsedRealtime")) {
-            this.b = null;
-        } else {
-            this.b = (ctf) ctf.e.get(getArguments().getInt("resolveCallId"));
-        }
-        boolean z = false;
-        if (bundle != null && bundle.getBoolean("delivered")) {
-            z = true;
-        }
-        this.c = z;
-    }
-
-    @Override
-    public final void onPause() {
-        super.onPause();
-        ctf ctfVar = this.b;
-        if (ctfVar != null && ctfVar.b == this) {
-            ctfVar.b = null;
-        }
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        ctf ctfVar = this.b;
-        if (ctfVar != null) {
-            ctfVar.b = this;
-            ctfVar.a();
+    public ezf(FrameLayout frameLayout) {
+        this.b = frameLayout;
+        WeakHashMap weakHashMap = fef.a;
+        if (Build.VERSION.SDK_INT >= 30) {
+            pzf.g(frameLayout, this);
             return;
         }
-        if (Log.isLoggable("AutoResolveHelper", 5)) {
-            Log.w("AutoResolveHelper", "Sending canceled result for garbage collected task!");
+        PathInterpolator pathInterpolator = nzf.e;
+        View.OnApplyWindowInsetsListener mzfVar = new mzf(frameLayout, this);
+        frameLayout.setTag(2131296700, mzfVar);
+        if (frameLayout.getTag(2131296688) == null && frameLayout.getTag(2131296689) == null) {
+            frameLayout.setOnApplyWindowInsetsListener(mzfVar);
         }
-        a(null);
     }
 
-    @Override
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        bundle.putBoolean("delivered", this.c);
-        ctf ctfVar = this.b;
-        if (ctfVar != null && ctfVar.b == this) {
-            ctfVar.b = null;
+    public static g0g a(g0g g0gVar, View view, View view2) {
+        if (view != null && view2 != null && g0gVar != null) {
+            RectF rectF = e;
+            if (wff.c(view, view2, rectF)) {
+                Rect rect = f;
+                rectF.round(rect);
+                int i = rect.left;
+                int i2 = rect.top;
+                int width = view2.getWidth() - rect.right;
+                int height = view2.getHeight() - rect.bottom;
+                if (i == 0 && i2 == 0 && width == 0 && height == 0) {
+                    return g0gVar;
+                }
+                return g0gVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
+            }
+            return null;
         }
+        return null;
+    }
+
+    public void b(rzf rzfVar) {
+        int i = this.c;
+        if (i != 0) {
+            int i2 = i - 1;
+            this.c = i2;
+            if (i2 == 0) {
+                Iterator it = this.d.iterator();
+                while (it.hasNext()) {
+                    ((dzf) it.next()).W();
+                }
+            }
+        }
+    }
+
+    public final void d(g0g g0gVar, List list) {
+        Iterator it = list.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            i |= ((rzf) it.next()).a.c();
+        }
+        if (esg.a(i, 8)) {
+            Iterator it2 = this.d.iterator();
+            while (it2.hasNext()) {
+                dzf dzfVar = (dzf) it2.next();
+                g0g a = a(g0gVar, dzfVar.Y(), this.b);
+                if (a != null) {
+                    dzfVar.r(a);
+                }
+            }
+        }
+    }
+
+    public ck9 e(rzf rzfVar, ck9 ck9Var) {
+        if (this.c == 0) {
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                ((dzf) it.next()).z();
+            }
+        }
+        this.c++;
+        return ck9Var;
+    }
+
+    public void c(rzf rzfVar) {
     }
 }

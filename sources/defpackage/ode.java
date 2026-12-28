@@ -1,38 +1,25 @@
 package defpackage;
+public final class ode {
+    public static final ode a;
+    public static final ode b;
+    public static final ode c;
+    public static final ode[] d;
 
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.method.LinkMovementMethod;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.UndoView;
-public final class ode extends LinkMovementMethod {
-    public final UndoView a;
-
-    public ode(UndoView undoView) {
-        this.a = undoView;
+    static {
+        ?? r0 = new Enum("LEFT", 0);
+        a = r0;
+        ?? r1 = new Enum("CENTER", 1);
+        b = r1;
+        ?? r3 = new Enum("RIGHT", 2);
+        c = r3;
+        d = new ode[]{r0, r1, r3};
     }
 
-    @Override
-    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
-        CharacterStyle[] characterStyleArr;
-        try {
-            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
-                return false;
-            }
-            if (motionEvent.getAction() == 1) {
-                CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
-                if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
-                    this.a.b(characterStyleArr2[0]);
-                }
-                Selection.removeSelection(spannable);
-                return true;
-            }
-            return super.onTouchEvent(textView, spannable, motionEvent);
-        } catch (Exception e) {
-            mk4.g(e, true);
-            return false;
-        }
+    public static ode valueOf(String str) {
+        return (ode) Enum.valueOf(ode.class, str);
+    }
+
+    public static ode[] values() {
+        return (ode[]) d.clone();
     }
 }

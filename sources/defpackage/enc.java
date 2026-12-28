@@ -1,29 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class enc extends dnc {
-    public ArrayList<TLRPC.Document> gifs;
-    public long hash;
+import org.telegram.tgnet.TLObject;
+public final class enc extends TLObject {
+    public umc secure_algo;
+    public byte[] secure_secret;
+    public long secure_secret_id;
 
     @Override
     public final String getName() {
-        return "messages.savedGifs";
+        return "secureSecretSettings";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.gifs = Vector.deserialize(inputSerializedData, new akd((byte) 24), z);
+        this.secure_algo = umc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.secure_secret = inputSerializedData.readByteArray(z);
+        this.secure_secret_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2069878259);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.gifs);
+        outputSerializedData.writeInt32(354925740);
+        this.secure_algo.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.secure_secret);
+        outputSerializedData.writeInt64(this.secure_secret_id);
     }
 }

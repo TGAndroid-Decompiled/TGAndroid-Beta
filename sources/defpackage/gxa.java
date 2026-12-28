@@ -1,8 +1,3 @@
 package defpackage;
-public final class gxa {
-    public final String a;
-
-    public gxa(String str) {
-        this.a = str;
-    }
+public final class gxa extends dxa {
 }

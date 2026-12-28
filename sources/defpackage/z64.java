@@ -1,64 +1,52 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
+import android.animation.TimeInterpolator;
+import android.app.Activity;
+import android.transition.TransitionManager;
+import android.transition.TransitionSet;
+import android.view.View;
 import android.view.ViewGroup;
-public final class z64 extends poe {
-    public final j94 A0;
+import android.widget.FrameLayout;
+public final class z64 extends FrameLayout {
+    public final y64 a;
+    public final TransitionSet b;
+    public boolean c;
 
-    public z64(j94 j94Var, Context context) {
-        super(context);
-        this.A0 = j94Var;
+    public z64(Activity activity) {
+        super(activity);
+        this.c = false;
+        setWillNotDraw(false);
+        y64 y64Var = new y64(activity);
+        this.a = y64Var;
+        addView(y64Var, nqh.e(52, 52, 5));
+        TransitionSet transitionSet = new TransitionSet();
+        this.b = transitionSet;
+        transitionSet.setOrdering(0);
+        transitionSet.addTransition(new z5((byte) 1));
+        transitionSet.setDuration(500L);
+        transitionSet.setInterpolator((TimeInterpolator) h63.f);
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.A0.f) {
-            return false;
+    public final void a(View.OnClickListener onClickListener, boolean z) {
+        if (this.c) {
+            return;
         }
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+        this.c = true;
+        if (z) {
+            TransitionManager.beginDelayedTransition(this, this.b);
         }
-        try {
-            return super.onInterceptTouchEvent(motionEvent);
-        } catch (IllegalArgumentException unused) {
-            return false;
-        }
+        y64 y64Var = this.a;
+        y64Var.w = 255;
+        y64Var.n = -1;
+        y64Var.s = 0;
+        y64Var.r = nm.M(8.0f);
+        ViewGroup.LayoutParams layoutParams = y64Var.getLayoutParams();
+        layoutParams.width = -1;
+        y64Var.setLayoutParams(layoutParams);
+        nm.i3(new b04(this, onClickListener, (byte) 9), 500L);
     }
 
-    @Override
-    public final void x(int i, boolean z) {
-        boolean z2;
-        j94 j94Var = this.A0;
-        p74 p74Var = j94Var.M;
-        if (i == 1) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        j94Var.Q(z2);
-        if (i == getCurrentItem()) {
-            if (i == 0) {
-                j94Var.U0[1] = 0;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(p74Var, ViewGroup.TRANSLATION_Y, 0.0f);
-                ofFloat.setDuration(150L);
-                ofFloat.setInterpolator(d93.h);
-                ofFloat.start();
-                j94Var.D(1, 0);
-                if (p74Var != null) {
-                    p74Var.j(0, true);
-                    return;
-                }
-                return;
-            } else if (i == 1) {
-                j94Var.l0.E0(0);
-                return;
-            } else {
-                j94Var.H0.E0(1);
-                return;
-            }
-        }
-        super.x(i, z);
+    public y64 getEndCloseView() {
+        return this.a;
     }
 }

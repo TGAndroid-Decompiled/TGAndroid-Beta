@@ -1,11 +1,7 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class op {
-    public static final ThreadLocal f = new ThreadLocal();
-    public ta7 d;
-    public final x4b a = new x4b(0);
-    public final ArrayList b = new ArrayList();
-    public final kb5 c = new kb5(this);
-    public boolean e = false;
+import java.util.Arrays;
+import java.util.HashSet;
+public abstract class op {
+    public static final HashSet a = new HashSet(Arrays.asList(wwf.a.U()));
 }

@@ -1,61 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
-public final class isd extends AnimatorListenerAdapter {
-    public final byte a;
-    public final jsd b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class isd extends TLMethod {
+    public v2c chatlist;
+    public ArrayList<p5c> peers = new ArrayList<>();
+    public String title;
 
-    public isd(jsd jsdVar, byte b) {
-        this.a = b;
-        this.b = jsdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (283567014 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (x6d) TLObject.TLdeserialize("chatlists.exportedChatlistInvite", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        jsd jsdVar = this.b;
-        switch (b) {
-            case 0:
-                if (jsdVar.H == animator) {
-                    jsdVar.H = null;
-                    Bitmap bitmap = jsdVar.n;
-                    if (bitmap != null) {
-                        bitmap.recycle();
-                        jsdVar.n = null;
-                    }
-                    if (jsdVar.w >= 0) {
-                        jsdVar.w = -1;
-                        jsdVar.requestLayout();
-                    }
-                    jsdVar.invalidate();
-                    return;
-                }
-                return;
-            default:
-                if (jsdVar.h == animator) {
-                    jsdVar.h = null;
-                    oud oudVar = jsdVar.a;
-                    if (oudVar.J != null) {
-                        oudVar.J = null;
-                        og0 og0Var = oudVar.b;
-                        if (og0Var != null) {
-                            og0Var.dispose();
-                            oudVar.b = null;
-                        }
-                        oudVar.d = null;
-                        oudVar.h = false;
-                        oudVar.invalidate();
-                    }
-                    if (jsdVar.w >= 0) {
-                        jsdVar.w = -1;
-                        jsdVar.requestLayout();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final String getName() {
+        return "chatlists.exportChatlistInvite";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2072885362);
+        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

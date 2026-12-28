@@ -1,67 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import java.net.MalformedURLException;
-import java.net.URL;
-public final class rg1 implements o9e {
-    public final bl3 a;
-    public final ConnectivityManager b;
-    public final Context c;
-    public final URL d;
-    public final xn2 e;
-    public final xn2 f;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class rg1 implements RequestDelegate {
+    public final byte a;
+    public final jh1 b;
 
-    public rg1(Context context, xn2 xn2Var, xn2 xn2Var2) {
-        o96 o96Var = new o96();
-        z70 z70Var = z70.a;
-        o96Var.c(tj0.class, z70Var);
-        o96Var.c(qa0.class, z70Var);
-        g80 g80Var = g80.a;
-        o96Var.c(hr6.class, g80Var);
-        o96Var.c(vc0.class, g80Var);
-        a80 a80Var = a80.a;
-        o96Var.c(pn2.class, a80Var);
-        o96Var.c(ra0.class, a80Var);
-        y70 y70Var = y70.a;
-        o96Var.c(vl.class, y70Var);
-        o96Var.c(oa0.class, y70Var);
-        f80 f80Var = f80.a;
-        o96Var.c(er6.class, f80Var);
-        o96Var.c(uc0.class, f80Var);
-        b80 b80Var = b80.a;
-        o96Var.c(mu2.class, b80Var);
-        o96Var.c(sa0.class, b80Var);
-        e80 e80Var = e80.a;
-        o96Var.c(if4.class, e80Var);
-        o96Var.c(nc0.class, e80Var);
-        d80 d80Var = d80.a;
-        o96Var.c(hf4.class, d80Var);
-        o96Var.c(mc0.class, d80Var);
-        h80 h80Var = h80.a;
-        o96Var.c(iz7.class, h80Var);
-        o96Var.c(xc0.class, h80Var);
-        c80 c80Var = c80.a;
-        o96Var.c(he4.class, c80Var);
-        o96Var.c(lc0.class, c80Var);
-        o96Var.d = true;
-        this.a = new bl3(o96Var, (byte) 14);
-        this.c = context;
-        this.b = (ConnectivityManager) context.getSystemService("connectivity");
-        this.d = b(n81.c);
-        this.e = xn2Var2;
-        this.f = xn2Var;
+    public rg1(jh1 jh1Var, byte b) {
+        this.a = b;
+        this.b = jh1Var;
     }
 
-    public static URL b(String str) {
-        try {
-            return new URL(str);
-        } catch (MalformedURLException e) {
-            throw new IllegalArgumentException(w50.i("Invalid url: ", str), e);
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final jh1 jh1Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject != null) {
+                    final j6d j6dVar = (j6d) tLObject;
+                    nm.h3(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            j6d j6dVar2 = j6dVar;
+                            jh1 jh1Var2 = jh1Var;
+                            switch (b2) {
+                                case 0:
+                                    jh1Var2.d1(j6dVar2);
+                                    return;
+                                default:
+                                    jh1Var2.e1(j6dVar2);
+                                    return;
+                            }
+                        }
+                    });
+                    return;
+                }
+                return;
+            case 1:
+                jh1Var.getClass();
+                if (tLObject instanceof Vector) {
+                    ArrayList<T> arrayList = ((Vector) tLObject).objects;
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        if (arrayList.get(i) instanceof qzc) {
+                            arrayList2.add((qzc) arrayList.get(i));
+                        }
+                    }
+                    jh1Var.getMessagesController().q4(arrayList2, false);
+                    return;
+                }
+                return;
+            case 2:
+                jh1Var.getClass();
+                nm.h3(new z11(jh1Var, tLObject, (byte) 22));
+                return;
+            case 3:
+                if (tLObject != null) {
+                    final j6d j6dVar2 = (j6d) tLObject;
+                    nm.h3(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            j6d j6dVar22 = j6dVar2;
+                            jh1 jh1Var2 = jh1Var;
+                            switch (b2) {
+                                case 0:
+                                    jh1Var2.d1(j6dVar22);
+                                    return;
+                                default:
+                                    jh1Var2.e1(j6dVar22);
+                                    return;
+                            }
+                        }
+                    });
+                    return;
+                }
+                return;
+            default:
+                nm.h3(new fx0(jh1Var, tL_error, tLObject, (byte) 15));
+                return;
         }
-    }
-
-    public final defpackage.jc0 a(defpackage.jc0 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rg1.a(jc0):jc0");
     }
 }

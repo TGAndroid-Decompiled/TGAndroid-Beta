@@ -1,30 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class alc extends TLObject {
-    public ArrayList<TLRPC.TL_chatAdminWithInvites> admins;
-    public ArrayList<TLRPC.User> users;
+import org.telegram.tgnet.tl.TL_stories;
+public final class alc extends ykc {
+    public cic peer;
+    public TL_stories.StoryItem story;
 
     @Override
     public final String getName() {
-        return "messages.chatAdminsWithInvites";
+        return "publicForwardStory";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.admins = Vector.deserialize(inputSerializedData, new fjc((byte) 9), z);
-        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.story = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1231326505);
-        Vector.serialize(outputSerializedData, this.admins);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(-302797360);
+        this.peer.serializeToStream(outputSerializedData);
+        this.story.serializeToStream(outputSerializedData);
     }
 }

@@ -1,31 +1,31 @@
 package defpackage;
 public abstract class eqg {
-    public static final Object a(long j, p13 p13Var) {
-        if (j > 0) {
-            td1 td1Var = new td1(1, uxg.a(p13Var));
-            td1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(td1Var.e).b(j, td1Var);
+    public static final int a(du duVar, Object obj, int i) {
+        int i2 = duVar.c;
+        if (i2 == 0) {
+            return -1;
+        }
+        try {
+            int b = uy5.b(i2, i, duVar.a);
+            if (b < 0 || uy5.a(obj, duVar.b[b])) {
+                return b;
             }
-            Object q = td1Var.q();
-            if (q == l23.a) {
-                return q;
+            int i3 = b + 1;
+            while (i3 < i2 && duVar.a[i3] == i) {
+                if (uy5.a(obj, duVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
             }
+            for (int i4 = b - 1; i4 >= 0 && duVar.a[i4] == i; i4--) {
+                if (uy5.a(obj, duVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            sh.c();
+            return 0;
         }
-        return rde.a;
-    }
-
-    public static final bk3 b(c23 c23Var) {
-        bk3 bk3Var;
-        a23 a23Var = c23Var.get(sr5.a);
-        if (a23Var instanceof bk3) {
-            bk3Var = (bk3) a23Var;
-        } else {
-            bk3Var = null;
-        }
-        if (bk3Var == null) {
-            return ng3.a;
-        }
-        return bk3Var;
     }
 }

@@ -1,62 +1,43 @@
 package defpackage;
 
-import android.app.Dialog;
 import android.content.Context;
-import android.os.Build;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-public final class j41 extends Dialog {
-    public final i41 a;
-    public final WindowManager.LayoutParams b;
+import android.graphics.Typeface;
+import android.text.method.LinkMovementMethod;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public class j41 extends j31 {
+    public final cg0 a;
+    public final TextView b;
+    public final TextView c;
 
-    public j41(Context context, d10 d10Var) {
-        super(context);
-        an.T(getWindow());
-        i41 i41Var = new i41(this, context);
-        this.a = i41Var;
-        setContentView(i41Var, new ViewGroup.LayoutParams(-1, -1));
-        tg0 tg0Var = new tg0(this, (byte) 20);
-        WeakHashMap weakHashMap = sne.a;
-        kne.i(i41Var, tg0Var);
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            i41Var.setSystemUiVisibility(1792);
-        } else {
-            i41Var.setSystemUiVisibility(1280);
-        }
-        i41Var.setTag(2131296353, new i00(d10Var, (byte) 4));
-        try {
-            Window window = getWindow();
-            window.setWindowAnimations(2131755178);
-            window.setBackgroundDrawable(null);
-            WindowManager.LayoutParams attributes = window.getAttributes();
-            this.b = attributes;
-            attributes.width = -1;
-            attributes.height = -1;
-            attributes.gravity = 51;
-            attributes.dimAmount = 0.0f;
-            attributes.format = -3;
-            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
-            if (i >= 28) {
-                attributes.layoutInDisplayCutoutMode = 1;
-            }
-            window.setAttributes(attributes);
-            an.n3(this, an.B(ord.v0(null, ord.U6, false)) > 0.721f);
-        } catch (Exception unused) {
-        }
-    }
-
-    public static i41 a(Context context) {
-        return new j41(context, null).a;
+    public j41(Context context, wie wieVar) {
+        super(context, wieVar);
+        int i = aje.qj;
+        getThemedColor(i);
+        cg0 cg0Var = new cg0(context);
+        this.a = cg0Var;
+        addView(cg0Var, nqh.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, nqh.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setSingleLine();
+        rh4.w(textView, i, wieVar, 1, 14.0f);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setMaxLines(2);
+        cke.X(textView2, i, wieVar);
+        cke.G(textView2, aje.pj, wieVar);
+        textView2.setMovementMethod(new LinkMovementMethod());
+        textView2.setTypeface(Typeface.SANS_SERIF);
+        textView2.setTextSize(1, 13.0f);
+        linearLayout.addView(textView2);
     }
 
     @Override
-    public final void show() {
-        if (!an.O1(getContext())) {
-            return;
-        }
-        super.show();
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
     }
 }

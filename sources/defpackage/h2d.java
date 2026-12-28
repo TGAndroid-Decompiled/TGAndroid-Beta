@@ -2,27 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class h2d extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public boolean hidden;
-
+import org.telegram.tgnet.Vector;
+public final class h2d extends f2d {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    public final String getName() {
+        return "webDocumentNoProxy";
     }
 
     @Override
-    public final String getName() {
-        return "feed.setChannelHidden";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.size = inputSerializedData.readInt32(z);
+        this.mime_type = inputSerializedData.readString(z);
+        this.attributes = Vector.deserialize(inputSerializedData, new wbe((byte) 8), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(513165041);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.hidden);
+        outputSerializedData.writeInt32(-104284986);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.size);
+        outputSerializedData.writeString(this.mime_type);
+        Vector.serialize(outputSerializedData, this.attributes);
     }
 }

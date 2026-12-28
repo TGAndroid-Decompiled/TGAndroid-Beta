@@ -1,17 +1,19 @@
 package defpackage;
-public final class tah implements t68 {
-    public static final tah a = new Object();
+
+import j$.util.Objects;
+import java.util.Comparator;
+public abstract class tah {
+    public static final Comparator a;
 
     static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(tah.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = oah.a;
         }
-        throw new ClassCastException();
+        a = comparator;
     }
 }

@@ -1,29 +1,15 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public final class cxa extends je0 {
-    public final byte M;
-    public final FrameLayout N;
-
-    public cxa(FrameLayout frameLayout, krd krdVar, byte b) {
-        super(krdVar);
-        this.M = b;
-        this.N = frameLayout;
-    }
-
-    @Override
-    public final void invalidateSelf() {
-        byte b = this.M;
-        FrameLayout frameLayout = this.N;
-        switch (b) {
-            case 0:
-                super.invalidateSelf();
-                ((exa) frameLayout).a.invalidate();
-                return;
-            default:
-                super.invalidateSelf();
-                ((lxa) frameLayout).a.invalidate();
-                return;
-        }
-    }
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public final class cxa {
+    public int g;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final Paint c = new Paint();
+    public final ArrayList e = new ArrayList();
+    public float f = 1.0f;
+    public final float h = 1000.0f / nm.r;
+    public final float[] d = new float[800];
 }

@@ -1,36 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.HashSet;
-import org.telegram.ui.f0;
-public final class bsd extends v11 implements hrd {
-    public int e;
-    public final f0 f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class bsd extends TLMethod {
+    public long background_emoji_id;
+    public h2c channel;
+    public int color;
+    public int flags;
+    public boolean for_profile;
 
-    public bsd(f0 f0Var, Context context) {
-        super(context);
-        this.f = f0Var;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.Ej));
+    public final String getName() {
+        return "channels.updateColor";
     }
 
     @Override
-    public final void updateColors() {
-        u11 u11Var = this.d;
-        if (u11Var != null) {
-            try {
-                int v0 = ord.v0(null, ord.Ej, false);
-                if (v0 != this.e) {
-                    this.e = v0;
-                    u11Var.setOuterColor(v0);
-                    u11Var.invalidate();
-                }
-            } catch (Exception e) {
-                mk4.g(e, true);
-            }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-659933583);
+        int flag = TLObject.setFlag(this.flags, 2, this.for_profile);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.color);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.background_emoji_id);
         }
     }
 }

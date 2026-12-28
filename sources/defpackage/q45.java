@@ -1,25 +1,74 @@
 package defpackage;
-public final class q45 extends r45 {
-    public q45(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
-                return;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                return;
-            default:
-                return;
-        }
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class q45 extends View {
+    public final t45 a;
+    public String b;
+
+    public q45(Context context) {
+        super(context);
+        t45 t45Var = new t45(this, 1.0f);
+        this.a = t45Var;
+        t45Var.setCallback(this);
     }
 
-    public q45(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
+    public final void a(int i, int i2) {
+        ((Paint) this.a.b).setShader(new LinearGradient(0.0f, 0.0f, nm.M(48.0f), nm.M(48.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(String str, boolean z) {
+        int i;
+        this.b = str;
+        if (z) {
+            i = 10;
+        } else {
+            i = 11;
         }
-        po6.j("type must not be empty");
-        throw null;
+        this.a.h(i, str, z);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int width = getWidth();
+        int height = getHeight();
+        t45 t45Var = this.a;
+        t45Var.setBounds(0, 0, width, height);
+        t45Var.draw(canvas);
+    }
+
+    public CharSequence getText() {
+        return this.b;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(nm.M(50.0f), nm.M(50.0f));
+    }
+
+    public void setBackdrop(rpc rpcVar) {
+        this.a.e(rpcVar, false, false);
+        invalidate();
+    }
+
+    public void setColor(int i) {
+        this.a.f(i);
+    }
+
+    public void setStrokeColor(int i) {
+        this.a.r.setColor(i);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.a != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

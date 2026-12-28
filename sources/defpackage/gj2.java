@@ -1,56 +1,51 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class gj2 extends bc2 {
-    public ieb H0;
+import java.io.IOException;
+import java.io.InputStream;
+public final class gj2 extends InputStream {
+    public final h93 a;
+    public final byte[] b = new byte[1];
+    public long c;
 
-    @Override
-    public ImageReceiver getAvatarImage() {
-        return null;
-    }
-
-    @Override
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override
-    public nh7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override
-    public xd2 getItemType() {
-        return xd2.K;
-    }
-
-    @Override
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override
-    public final q8 j0(vh7 vh7Var, boolean z) {
-        ieb iebVar = this.H0;
-        if (iebVar == null) {
-            iebVar = new ieb(getCurrentAccount(), getResourcesProvider(), this);
-            this.H0 = iebVar;
+    public gj2(h93 h93Var, n93 n93Var) {
+        this.a = h93Var;
+        try {
+            this.c = h93Var.open(n93Var);
+        } catch (IOException e) {
+            wte.l(e);
+            throw null;
         }
-        iebVar.a(vh7Var, !z);
-        return this.H0;
     }
 
     @Override
-    public final void r(vh7 vh7Var, boolean z, boolean z2) {
-        ieb iebVar;
-        if (!z && (iebVar = this.H0) != null) {
-            iebVar.a(null, false);
+    public final int available() {
+        return (int) this.c;
+    }
+
+    @Override
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override
+    public final int read() {
+        h93 h93Var = this.a;
+        byte[] bArr = this.b;
+        int read = h93Var.read(bArr, 0, 1);
+        this.c--;
+        if (read == -1) {
+            return -1;
         }
-        super.r(vh7Var, z, z2);
+        return bArr[0] & 255;
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int read = this.a.read(bArr, i, i2);
+        this.c -= read;
+        return read;
     }
 }

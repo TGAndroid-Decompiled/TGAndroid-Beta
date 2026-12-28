@@ -1,18 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-public abstract class iw1 extends oo9 implements tpb {
-    public final rx1 i3;
+import android.widget.LinearLayout;
+public final class iw1 extends LinearLayout {
+    public final jw1[] a;
 
-    public iw1(rx1 rx1Var, Context context, px1 px1Var) {
-        super(context, px1Var);
-        this.i3 = rx1Var;
+    public iw1(Context context) {
+        super(context);
+        this.a = new jw1[2];
     }
 
-    @Override
-    public final void b(int[] iArr) {
-        rx1 rx1Var = this.i3;
-        iArr[0] = ((int) rx1Var.Y9) - an.M(4.0f);
-        iArr[1] = de9.f(3.0f, rx1Var.E0.getPaddingBottom(), rx1Var.E0.getMeasuredHeight());
+    public final void a(ts1 ts1Var, LinearLayout.LayoutParams layoutParams) {
+        int childCount = getChildCount();
+        if (childCount < 2) {
+            this.a[childCount] = ts1Var;
+            addView(ts1Var, layoutParams);
+        }
+    }
+
+    public jw1[] getButtons() {
+        return this.a;
     }
 }

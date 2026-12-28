@@ -1,34 +1,57 @@
 package defpackage;
-public final class qq9 {
-    public cr9 a;
-    public cr9 b;
-    public al6 c;
-    public ig4[] d;
-    public boolean e;
-    public short f;
 
-    public final us4 a() {
-        boolean z;
-        boolean z2;
-        boolean z3 = true;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+public final class qq9 extends HorizontalScrollView {
+    public final byte a;
+    public final FrameLayout b;
+
+    public qq9(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = frameLayout;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int mode = View.MeasureSpec.getMode(i);
+                if (mode == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+                int measuredWidth = getMeasuredWidth();
+                int i3 = ((rq9) this.b).O;
+                if (mode == Integer.MIN_VALUE) {
+                    i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+                }
+                setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        g4h.a("Must set register function", z);
-        if (this.b != null) {
-            z2 = true;
-        } else {
-            z2 = false;
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        che textSelectionHelper;
+        switch (this.a) {
+            case 1:
+                super.onScrollChanged(i, i2, i3, i4);
+                up9 up9Var = ((ut9) this.b).I;
+                if (up9Var != null && (textSelectionHelper = up9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
+                    textSelectionHelper.v();
+                }
+                invalidate();
+                return;
+            default:
+                super.onScrollChanged(i, i2, i3, i4);
+                return;
         }
-        g4h.a("Must set unregister function", z2);
-        if (this.c == null) {
-            z3 = false;
-        }
-        g4h.a("Must set holder", z3);
-        yk6 yk6Var = this.c.b;
-        g4h.i(yk6Var, "Key must not be null");
-        return new us4(new hef(this, this.c, this.d, this.e, this.f), new x5b(this, yk6Var, false, (byte) 11), (byte) 24);
     }
 }

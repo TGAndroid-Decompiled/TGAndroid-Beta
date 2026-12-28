@@ -1,30 +1,60 @@
 package defpackage;
 
-import android.view.PixelCopy;
-import java.util.concurrent.CountDownLatch;
-public final class jm implements PixelCopy.OnPixelCopyFinishedListener {
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.method.LinkMovementMethod;
+import android.view.MotionEvent;
+import android.widget.TextView;
+public final class jm extends LinkMovementMethod {
     public final byte a;
-    public final Object b;
 
-    public jm(Object obj, byte b) {
+    public jm(byte b) {
         this.a = b;
-        this.b = obj;
     }
 
     @Override
-    public final void onPixelCopyFinished(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                ((CountDownLatch) obj).countDown();
-                return;
+                try {
+                    boolean onTouchEvent = super.onTouchEvent(textView, spannable, motionEvent);
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        Selection.removeSelection(spannable);
+                    }
+                    return onTouchEvent;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return false;
+                }
             case 1:
-                ((CountDownLatch) obj).countDown();
-                return;
+                try {
+                    boolean onTouchEvent2 = super.onTouchEvent(textView, spannable, motionEvent);
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        Selection.removeSelection(spannable);
+                    }
+                    return onTouchEvent2;
+                } catch (Exception e2) {
+                    tg4.g(e2, true);
+                    return false;
+                }
+            case 2:
+                try {
+                    return super.onTouchEvent(textView, spannable, motionEvent);
+                } catch (Exception e3) {
+                    tg4.g(e3, true);
+                    return false;
+                }
             default:
-                ((Runnable) obj).run();
-                return;
+                try {
+                    boolean onTouchEvent3 = super.onTouchEvent(textView, spannable, motionEvent);
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        Selection.removeSelection(spannable);
+                    }
+                    return onTouchEvent3;
+                } catch (Exception e4) {
+                    tg4.g(e4, true);
+                    return false;
+                }
         }
     }
 }

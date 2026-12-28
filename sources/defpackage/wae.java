@@ -1,8 +1,35 @@
 package defpackage;
-public interface wae {
-    void a(int i, te8 te8Var);
 
-    void b(ywd ywdVar, of4 of4Var, vae vaeVar);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wae extends TLMethod {
+    public boolean add_to_recent;
+    private int flags;
+    public p5c peer;
+    public TLRPC.Reaction reaction;
+    public int story_id;
 
-    void c();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "stories.sendReaction";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2144810674);
+        int flag = TLObject.setFlag(this.flags, 1, this.add_to_recent);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.story_id);
+        this.reaction.serializeToStream(outputSerializedData);
+    }
 }

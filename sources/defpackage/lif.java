@@ -1,46 +1,29 @@
 package defpackage;
-public final class lif extends tif {
-    public final transient int r;
-    public final transient int s;
-    public final tif w;
 
-    public lif(tif tifVar, int i, int i2) {
-        super((byte) 2);
-        this.w = tifVar;
-        this.r = i;
-        this.s = i2;
+import org.telegram.messenger.voip.VoIPService;
+public final class lif implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final d1c c;
+
+    public lif(VoIPService voIPService, d1c d1cVar, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = d1cVar;
     }
 
     @Override
-    public final Object get(int i) {
-        pih.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final tif subList(int i, int i2) {
-        pih.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void run() {
+        byte b = this.a;
+        d1c d1cVar = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCall$29(d1cVar);
+                return;
+            default:
+                voIPService.lambda$startConferenceGroupCall$40(d1cVar);
+                return;
+        }
     }
 }

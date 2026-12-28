@@ -1,28 +1,32 @@
 package defpackage;
-public final class la6 {
-    public static final la6 a;
-    public static final la6 b;
-    public static final la6 c;
-    public static final la6 d;
-    public static final la6[] e;
 
-    static {
-        ?? r0 = new Enum("STATE_FULLY_HIDDEN", 0);
-        a = r0;
-        ?? r1 = new Enum("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
-        b = r1;
-        ?? r3 = new Enum("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
-        c = r3;
-        ?? r5 = new Enum("STATE_FULLY_VISIBLE", 3);
-        d = r5;
-        e = new la6[]{r0, r1, r3, r5};
+import android.animation.ValueAnimator;
+public final class la6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final oa6 b;
+    public final na6 c;
+
+    public la6(oa6 oa6Var, na6 na6Var, byte b) {
+        this.a = b;
+        this.b = oa6Var;
+        this.c = na6Var;
     }
 
-    public static la6 valueOf(String str) {
-        return (la6) Enum.valueOf(la6.class, str);
-    }
-
-    public static la6[] values() {
-        return (la6[]) e.clone();
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        na6 na6Var = this.c;
+        oa6 oa6Var = this.b;
+        switch (b) {
+            case 0:
+                na6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oa6Var.invalidate();
+                return;
+            default:
+                oa6Var.getClass();
+                na6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oa6Var.invalidate();
+                return;
+        }
     }
 }

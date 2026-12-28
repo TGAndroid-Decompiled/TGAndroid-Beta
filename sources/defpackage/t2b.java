@@ -1,136 +1,102 @@
 package defpackage;
 
-import android.app.Person;
-import android.content.ComponentName;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
-public final class t2b {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public sn8[] i;
-    public Set j;
-    public cr6 k;
-    public boolean l;
-    public int m;
-    public PersistableBundle n;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class t2b extends FrameLayout {
+    public final tza a;
+    public final s2b b;
+    public final s2b c;
+    public final s2b d;
+    public boolean e;
+    public final bl2 f;
+    public final RectF h;
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new s2b(context, (ShortcutInfo) it.next()).a());
-        }
-        return arrayList;
+    public t2b(Context context, wie wieVar, tza tzaVar) {
+        super(context);
+        this.f = new bl2((byte) 17);
+        this.h = new RectF();
+        this.a = tzaVar;
+        s2b s2bVar = new s2b(context, wieVar);
+        this.b = s2bVar;
+        s2b s2bVar2 = new s2b(context, wieVar);
+        this.c = s2bVar2;
+        s2b s2bVar3 = new s2b(context, wieVar);
+        this.d = s2bVar3;
+        addView(s2bVar, nqh.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(s2bVar2, nqh.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(s2bVar3, nqh.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
     }
 
-    public final Intent b() {
-        Intent[] intentArr = this.c;
-        return intentArr[intentArr.length - 1];
-    }
-
-    public final ShortcutInfo c() {
-        String str;
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(gxg.a(iconCompat, this.a));
-        }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            sn8[] sn8VarArr = this.i;
-            if (sn8VarArr != null && sn8VarArr.length > 0) {
-                int length = sn8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    sn8 sn8Var = this.i[i];
-                    sn8Var.getClass();
-                    personArr[i] = fq.G(sn8Var);
-                    i++;
-                }
-                intents.setPersons(personArr);
+    public final void a(j2b j2bVar, float f, boolean z, j2b j2bVar2, float f2, boolean z2, j2b j2bVar3, float f3, boolean z3) {
+        float f4;
+        tza tzaVar = this.a;
+        s2b s2bVar = this.b;
+        if (j2bVar != null) {
+            if (z) {
+                f = Math.max(0.5f, f);
             }
-            cr6 cr6Var = this.k;
-            if (cr6Var != null) {
-                intents.setLocusId(cr6Var.b);
-            }
-            intents.setLongLived(this.l);
+            s2bVar.setVisibility(0);
+            s2bVar.f(j2bVar.a, j2bVar.b, tzaVar);
+            s2bVar.setTranslationY(nm.M(36.0f) * ((f - 0.5f) / 1.5f));
         } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
-            }
-            sn8[] sn8VarArr2 = this.i;
-            if (sn8VarArr2 != null && sn8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", sn8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    sn8 sn8Var2 = this.i[i];
-                    sn8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = sn8Var2.a;
-                    if (charSequence != null) {
-                        str = charSequence.toString();
-                    } else {
-                        str = null;
-                    }
-                    persistableBundle4.putString("name", str);
-                    persistableBundle4.putString("uri", sn8Var2.c);
-                    persistableBundle4.putString("key", sn8Var2.d);
-                    persistableBundle4.putBoolean("isBot", sn8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", sn8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
-                }
-            }
-            cr6 cr6Var2 = this.k;
-            if (cr6Var2 != null) {
-                this.n.putString("extraLocusId", cr6Var2.a);
-            }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
+            s2bVar.setVisibility(4);
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            t4.k(intents);
+        s2b s2bVar2 = this.c;
+        if (j2bVar2 != null) {
+            if (z2) {
+                f4 = Math.max(0.5f, f2);
+            } else {
+                f4 = f2;
+            }
+            float f5 = (f4 - 0.5f) / 1.5f;
+            s2bVar2.setVisibility(0);
+            s2bVar2.f(j2bVar2.a, j2bVar2.b, tzaVar);
+            s2bVar2.setTranslationY(nm.M(36.0f) * f5);
+            if (z2 && f5 <= 0.0f && !this.e) {
+                this.e = true;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new ul(s2bVar2, (byte) 2));
+                ofFloat.setDuration(180L);
+                ofFloat.start();
+            }
+        } else {
+            s2bVar2.setVisibility(4);
         }
-        return intents.build();
+        s2b s2bVar3 = this.d;
+        if (j2bVar3 != null) {
+            float f6 = f3;
+            if (z3) {
+                f6 = Math.max(0.5f, f6);
+            }
+            s2bVar3.setVisibility(0);
+            s2bVar3.f(j2bVar3.a, j2bVar3.b, tzaVar);
+            s2bVar3.setTranslationY(nm.M(36.0f) * ((f6 - 0.5f) / 1.5f));
+            return;
+        }
+        s2bVar3.setVisibility(4);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        super.dispatchDraw(canvas);
+        canvas.save();
+        RectF rectF = this.h;
+        rectF.set(0.0f, 0.0f, getWidth(), nm.M(8.0f));
+        bl2 bl2Var = this.f;
+        bl2Var.l(canvas, rectF, 1, 1.0f);
+        rectF.set(0.0f, getHeight() - nm.M(8.0f), getWidth(), getHeight());
+        bl2Var.l(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(37.66f), 1073741824));
     }
 }

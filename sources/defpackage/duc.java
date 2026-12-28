@@ -1,33 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class duc extends TLMethod {
-    public String email;
-    public s2c purpose;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-2128640689 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (rhc) TLObject.TLdeserialize("account.sentEmailCode", tLObject, inputSerializedData, i, z);
-    }
-
+public final class duc extends zsc {
     @Override
     public final String getName() {
-        return "account.sendVerifyEmailCode";
+        return "updateConfig";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1730136133);
-        this.purpose.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.email);
+        outputSerializedData.writeInt32(-1574314746);
     }
 }

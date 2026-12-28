@@ -1,36 +1,20 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class kz8 implements Comparator {
-    public final sz8 a;
+import android.content.Context;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class kz8 extends mta {
+    public final ProfileActivity T0;
 
-    public kz8(sz8 sz8Var) {
-        this.a = sz8Var;
-    }
-
-    public final int a(rz8 rz8Var) {
-        TLRPC.Poll poll = this.a.r1;
-        int size = poll.answers.size();
-        for (int i = 0; i < size; i++) {
-            if (Arrays.equals(poll.answers.get(i).option, rz8Var.d)) {
-                return i;
-            }
-        }
-        return 0;
+    public kz8(ProfileActivity profileActivity, Context context, wie wieVar) {
+        super(context, wieVar);
+        this.T0 = profileActivity;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int a = a((rz8) obj);
-        int a2 = a((rz8) obj2);
-        if (a > a2) {
-            return 1;
-        }
-        if (a < a2) {
-            return -1;
-        }
-        return 0;
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        super.G(i, f, f2, lc4Var);
+        RectF rectF = ProfileActivity.o7;
+        this.T0.p4();
     }
 }

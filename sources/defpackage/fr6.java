@@ -1,21 +1,20 @@
 package defpackage;
-public enum fr6 implements zd9 {
-    REASON_UNKNOWN(0),
-    MESSAGE_TOO_OLD(1),
-    CACHE_FULL(2),
-    PAYLOAD_TOO_BIG(3),
-    MAX_RETRIES_REACHED(4),
-    INVALID_PAYLOD(5),
-    SERVER_ERROR(6);
-    
-    public final byte a;
 
-    fr6(int i) {
-        this.a = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class fr6 extends c4 {
+    public static final Parcelable.Creator<fr6> CREATOR = new u0h((byte) 22);
+    public final String a;
+
+    public fr6(String str) {
+        dvh.i(str, "json must not be null");
+        this.a = str;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.l(parcel, 2, this.a);
+        wwh.s(parcel, r);
     }
 }

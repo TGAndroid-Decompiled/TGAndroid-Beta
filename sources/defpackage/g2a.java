@@ -1,97 +1,23 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-public final class g2a extends i1a implements Drawable.Callback {
-    public final uee c0;
-    public final int d0;
-    public final int e0;
-    public final int f0;
-    public final int g0;
-    public wph h0;
-    public Bitmap i0;
+import org.telegram.tgnet.TLObject;
+public final class g2a {
+    public final String a;
+    public final byte b;
+    public final TLObject c;
 
-    public g2a(m2a m2aVar, Rect rect, int i, int i2, int i3) {
-        super(m2aVar, rect, i);
-        this.f0 = i2;
-        this.g0 = i3;
-        uee ueeVar = new uee();
-        this.c0 = ueeVar;
-        ueeVar.setCallback(this);
-        ueeVar.n = qo6.M0(2131743280, null);
-        ueeVar.o = qo6.M0(2131743281, null);
-        ueeVar.p = qo6.M0(2131743275, null);
-        ueeVar.j = new ay9(m2aVar, (byte) 5);
-        int i4 = this.c;
-        this.d0 = i4;
-        this.e0 = ueeVar.a(i4);
+    public g2a(String str, TLObject tLObject, byte b) {
+        this.b = b;
+        this.c = tLObject;
+        this.a = str;
     }
 
-    @Override
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.e0 + rect.bottom;
-    }
-
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        View view = this.b0;
-        if (view != null) {
-            return this.c0.i.a(view, motionEvent);
+    public final String a() {
+        switch (this.b) {
+            case 0:
+                return ki6.M0(2131742992, null);
+            default:
+                return ki6.M0(2131754814, null);
         }
-        return false;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        View view = this.b0;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    public final float j0(dg2 dg2Var) {
-        int i;
-        if (dg2Var != null) {
-            m2a m2aVar = this.a;
-            if (m2aVar.s || m2aVar.u) {
-                i = an.Y1(Math.max(0.0f, Math.min(1.0f, dg2Var.N1)), this.V, this.T);
-                return i;
-            }
-        }
-        i = this.T;
-        return i;
-    }
-
-    public final float k0(dg2 dg2Var) {
-        if (dg2Var != null) {
-            m2a m2aVar = this.a;
-            if (m2aVar.s || m2aVar.u) {
-                return an.V1(this.U, this.S, Math.max(0.0f, Math.min(1.0f, dg2Var.N1)));
-            }
-        }
-        return this.S;
-    }
-
-    @Override
-    public final void r(Canvas canvas) {
-        Rect rect = this.b;
-        int i = rect.left;
-        int i2 = rect.top;
-        uee ueeVar = this.c0;
-        ueeVar.setBounds(i, i2, this.d0 + i, this.e0 + i2);
-        ueeVar.draw(canvas);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

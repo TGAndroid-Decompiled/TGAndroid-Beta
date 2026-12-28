@@ -1,86 +1,25 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.ListIterator;
-public final class r9b implements wk3 {
-    public final char a;
-    public int b = 0;
-    public final LinkedList c = new LinkedList();
+import org.telegram.tgnet.TLRPC;
+public final class r9b extends lf2 {
+    public final boolean[] g1;
+    public final z9b h1;
+    public final t9b i1;
 
-    public r9b(char c) {
-        this.a = c;
+    public r9b(t9b t9bVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, z9b z9bVar) {
+        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
+        this.i1 = t9bVar;
+        this.g1 = zArr;
+        this.h1 = z9bVar;
     }
 
     @Override
-    public final void a(fod fodVar, fod fodVar2, int i) {
-        wk3 wk3Var;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (it.hasNext()) {
-                wk3Var = (wk3) it.next();
-                if (wk3Var.c() <= i) {
-                    break;
-                }
-            } else {
-                wk3Var = (wk3) linkedList.getFirst();
-                break;
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.g1[0]) {
+            z9b z9bVar = this.h1;
+            if (u41.a(z9bVar)) {
+                u41.C(this.i1.a.first_name, z9bVar).j();
             }
         }
-        wk3Var.a(fodVar, fodVar2, i);
-    }
-
-    @Override
-    public final char b() {
-        return this.a;
-    }
-
-    @Override
-    public final int c() {
-        return this.b;
-    }
-
-    @Override
-    public final int d(vk3 vk3Var, vk3 vk3Var2) {
-        wk3 wk3Var;
-        int i = vk3Var.g;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (it.hasNext()) {
-                wk3Var = (wk3) it.next();
-                if (wk3Var.c() <= i) {
-                    break;
-                }
-            } else {
-                wk3Var = (wk3) linkedList.getFirst();
-                break;
-            }
-        }
-        return wk3Var.d(vk3Var, vk3Var2);
-    }
-
-    @Override
-    public final char e() {
-        return this.a;
-    }
-
-    public final void f(wk3 wk3Var) {
-        int c = wk3Var.c();
-        LinkedList linkedList = this.c;
-        ListIterator listIterator = linkedList.listIterator();
-        while (listIterator.hasNext()) {
-            int c2 = ((wk3) listIterator.next()).c();
-            if (c > c2) {
-                listIterator.previous();
-                listIterator.add(wk3Var);
-                return;
-            } else if (c == c2) {
-                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
-            }
-        }
-        linkedList.add(wk3Var);
-        this.b = c;
     }
 }

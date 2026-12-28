@@ -1,58 +1,75 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
-public final class d04 implements View.OnFocusChangeListener {
-    public final byte a;
-    public final KeyEvent.Callback b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class d04 extends hb4 {
+    public final uua X;
+    public final e04 Y;
 
-    public d04(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public d04(e04 e04Var) {
+        super(100, true);
+        this.Y = e04Var;
+        this.X = new Object();
+        this.O = new ts0(this, (byte) 4);
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                e04 e04Var = (e04) callback;
-                e04Var.n = z;
-                if (e04Var.h) {
-                    e04Var.c();
-                    return;
+    public final uua B1(int i) {
+        TLRPC.Document document;
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.PhotoSize y;
+        int i2;
+        int i3;
+        uua uuaVar = this.X;
+        uuaVar.c = false;
+        Object E = this.Y.c.E(i);
+        if (E instanceof frb) {
+            frb frbVar = (frb) E;
+            document = frbVar.document;
+            if (document != null) {
+                arrayList = document.attributes;
+            } else {
+                f2d f2dVar = frbVar.content;
+                if (f2dVar != null) {
+                    arrayList = f2dVar.attributes;
+                } else {
+                    f2d f2dVar2 = frbVar.thumb;
+                    if (f2dVar2 != null) {
+                        arrayList = f2dVar2.attributes;
+                    } else {
+                        arrayList = null;
+                    }
                 }
-                return;
-            case 1:
-                q04 q04Var = (q04) callback;
-                q04Var.s = z;
-                if (q04Var.n) {
-                    q04Var.c();
-                }
-                q04Var.a(z);
-                return;
-            case 2:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.h0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
-                    return;
-                }
-                return;
-            default:
-                if (z) {
-                    vja vjaVar = (vja) callback;
-                    vjaVar.c2 = true;
-                    zh6 zh6Var = new zh6(vjaVar.getContext(), 2);
-                    zh6Var.a = 1;
-                    zh6Var.p = (a.getCurrentActionBarHeight() + an.m) - an.M(1.0f);
-                    ((xh6) vjaVar.m1.getLayoutManager()).v0(zh6Var);
-                    return;
-                }
-                return;
+            }
+        } else if (E instanceof TLRPC.Document) {
+            document = (TLRPC.Document) E;
+            arrayList = document.attributes;
+        } else {
+            uuaVar.c = true;
+            return uuaVar;
         }
+        uuaVar.b = 100.0f;
+        uuaVar.a = 100.0f;
+        uuaVar.c = false;
+        if (document != null && (y = og4.y(document.thumbs, 90, false, null, false)) != null && (i2 = y.w) != 0 && (i3 = y.h) != 0) {
+            uuaVar.a = i2;
+            uuaVar.b = i3;
+        }
+        if (arrayList != null) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    uuaVar.a = documentAttribute.w;
+                    uuaVar.b = documentAttribute.h;
+                    break;
+                }
+            }
+        }
+        return uuaVar;
+    }
+
+    @Override
+    public final int z() {
+        return A();
     }
 }

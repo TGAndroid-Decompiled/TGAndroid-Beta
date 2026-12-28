@@ -1,73 +1,57 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class hd9 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class hd9 extends gd9 {
+    public final jd9 g0;
 
-    public hd9(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
+    public hd9(jd9 jd9Var, gd9 gd9Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(gd9Var, jd9Var.l, jd9Var.w, reactionCount, z, jd9Var.y);
+        this.g0 = jd9Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hd9)) {
+    @Override
+    public final float j() {
+        return this.g0.a;
+    }
+
+    @Override
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
+    }
+
+    @Override
+    public final dha l() {
+        return this.g0.K;
+    }
+
+    @Override
+    public final boolean m() {
+        return this.g0.x.b4();
+    }
+
+    @Override
+    public final boolean n() {
+        jd9 jd9Var = this.g0;
+        int j1 = jd9Var.x.j1();
+        long h1 = jd9Var.x.h1();
+        ed9 ed9Var = ed9.B;
+        if (ed9Var != null) {
+            int i = ed9Var.a;
+            if (i == 2 || i == 0) {
+                long j = ed9Var.o;
+                if (((j != 0 && h1 == j) || j1 == ed9Var.n) && ed9Var.p.equals(this.r)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
-        }
-        hd9 hd9Var = (hd9) obj;
-        if (Objects.equals(this.a, hd9Var.a) && Objects.equals(this.b, hd9Var.b) && Objects.equals(this.c, hd9Var.c) && Objects.equals(this.d, hd9Var.d) && Objects.equals(this.e, hd9Var.e)) {
-            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i6 = (527 + i) * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i7 = (i6 + i2) * 31;
-        String str3 = this.c;
-        if (str3 != null) {
-            i3 = str3.hashCode();
-        } else {
-            i3 = 0;
-        }
-        int i8 = (i7 + i3) * 31;
-        String str4 = this.d;
-        if (str4 != null) {
-            i4 = str4.hashCode();
-        } else {
-            i4 = 0;
-        }
-        int i9 = (i8 + i4) * 31;
-        String str5 = this.e;
-        if (str5 != null) {
-            i5 = str5.hashCode();
-        }
-        return i9 + i5;
+    @Override
+    public final void o() {
+        this.g0.E.remove(this.r);
     }
 }

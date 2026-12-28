@@ -1,32 +1,32 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class uif extends c4 {
-    public static final Parcelable.Creator<uif> CREATOR = new zgf((byte) 18);
-    public final String a;
+import org.telegram.messenger.voip.VoIPService;
+public final class uif implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final ezc c;
+    public final long d;
 
-    public uif(String str) {
-        g4h.h(str);
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof uif)) {
-            return false;
-        }
-        return this.a.equals(((uif) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public uif(VoIPService voIPService, ezc ezcVar, long j, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = ezcVar;
+        this.d = j;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 1, this.a);
-        g6h.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        ezc ezcVar = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$49(ezcVar, j);
+                return;
+            default:
+                voIPService.lambda$startConferenceGroupCall$41(ezcVar, j);
+                return;
+        }
     }
 }

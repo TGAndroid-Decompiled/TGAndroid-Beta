@@ -1,24 +1,17 @@
 package defpackage;
-public final class j10 implements Runnable {
-    public final byte a;
-    public final t10 b;
 
-    public j10(t10 t10Var, byte b) {
-        this.a = b;
-        this.b = t10Var;
+import android.content.Context;
+import android.view.View;
+public final class j10 extends View {
+    public final float a;
+
+    public j10(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        t10 t10Var = this.b;
-        switch (b) {
-            case 0:
-                t10Var.onBackPressed();
-                return;
-            default:
-                t10Var.W0();
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), 1073741824), i2);
     }
 }

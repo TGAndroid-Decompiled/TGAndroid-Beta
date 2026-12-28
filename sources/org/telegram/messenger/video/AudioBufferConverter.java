@@ -6,15 +6,15 @@ import java.nio.ShortBuffer;
 public class AudioBufferConverter {
     private static final int BYTES_PER_SHORT = 2;
     private static final String TAG = "AudioBufferConverter";
-    private final z50 mRemixer = new wph((byte) 17);
-    private final g60 mResampler = new vqh((byte) 17);
+    private final k50 mRemixer = new kl2((byte) 18);
+    private final r50 mResampler = new dm5((byte) 18);
 
     private void checkChannels(int i, int i2) {
         if (i != 6 || (i2 != 1 && i2 != 2)) {
             if (i != 1 && i != 2) {
-                y5f.c(kl4.p(i, "Input channel count (", ") not supported."));
+                qwf.c(rh4.p(i, "Input channel count (", ") not supported."));
             } else if (i2 != 1 && i2 != 2) {
-                y5f.c(kl4.p(i2, "Output channel count (", ") not supported."));
+                qwf.c(rh4.p(i2, "Output channel count (", ") not supported."));
             }
         }
     }
@@ -28,17 +28,17 @@ public class AudioBufferConverter {
 
     public int calculateRequiredOutputSize(int i, int i2, int i3, int i4, int i5) {
         checkChannels(i3, i5);
-        return (int) Math.ceil((this.mRemixer.k(i, i3, i5) * i4) / i2);
+        return (int) Math.ceil((this.mRemixer.F1(i, i3, i5) * i4) / i2);
     }
 
     public ShortBuffer convert(ShortBuffer shortBuffer, int i, int i2, int i3, int i4) {
         checkChannels(i2, i4);
-        int k = this.mRemixer.k(shortBuffer.remaining(), i2, i4);
-        ShortBuffer createBuffer = createBuffer(k);
-        this.mRemixer.h(shortBuffer, i2, createBuffer, i4);
+        int F1 = this.mRemixer.F1(shortBuffer.remaining(), i2, i4);
+        ShortBuffer createBuffer = createBuffer(F1);
+        this.mRemixer.I0(shortBuffer, i2, createBuffer, i4);
         createBuffer.rewind();
-        ShortBuffer createBuffer2 = createBuffer(((int) Math.ceil((k * i3) / i)) + 10);
-        this.mResampler.G(createBuffer, i, createBuffer2, i3, i4);
+        ShortBuffer createBuffer2 = createBuffer(((int) Math.ceil((F1 * i3) / i)) + 10);
+        this.mResampler.e(createBuffer, i, createBuffer2, i3, i4);
         createBuffer2.limit(createBuffer2.position());
         createBuffer2.rewind();
         return createBuffer2;

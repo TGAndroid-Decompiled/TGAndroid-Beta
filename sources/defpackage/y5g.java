@@ -1,17 +1,21 @@
 package defpackage;
-public final class y5g implements t68 {
-    public static final y5g a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
+public final class y5g implements ef8 {
+    public final BasePendingResult a;
+    public final cj9 b;
+
+    public y5g(cj9 cj9Var, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(cj9Var);
+        this.b = cj9Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
     }
 }

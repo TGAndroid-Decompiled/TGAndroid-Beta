@@ -1,84 +1,55 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
-public final class h12 implements Runnable {
-    public final vh7 a;
-    public final long b;
-    public final TL_keyboard.KeyboardButtonProto c;
-    public final vh7 d;
-    public final TLRPC.User e;
-    public final ChatActivityEnterView f;
+import android.view.KeyEvent;
+public final class h12 implements a8f {
+    public final byte a;
+    public final KeyEvent.Callback b;
 
-    public h12(ChatActivityEnterView chatActivityEnterView, vh7 vh7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, vh7 vh7Var2, TLRPC.User user) {
-        this.f = chatActivityEnterView;
-        this.a = vh7Var;
-        this.b = j;
-        this.c = keyboardButtonProto;
-        this.d = vh7Var2;
-        this.e = user;
+    public h12(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
     @Override
-    public final void run() {
-        int i;
-        long t7;
-        String I1;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        rx1 rx1Var = chatActivityEnterView.H3;
-        if (chatActivityEnterView.e2.J() <= an.M(20.0f) && !chatActivityEnterView.Z0()) {
-            if (rx1Var != null) {
-                int i2 = chatActivityEnterView.U;
-                long j = this.a.k.dialog_id;
-                TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
-                String text = keyboardButtonProto.getText();
-                String url = keyboardButtonProto.getUrl();
-                boolean c = erc.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-                vh7 vh7Var = this.d;
-                if (vh7Var != null) {
-                    i = vh7Var.k.id;
-                } else {
-                    i = 0;
-                }
-                if (rx1Var == null) {
-                    t7 = 0;
-                } else {
-                    t7 = rx1Var.t7();
-                }
-                o6f b = o6f.b(i2, j, this.b, text, url, c ? 1 : 0, i, t7, null, false, null, null, 0, false, false);
-                LaunchActivity launchActivity = LaunchActivity.N1;
-                if (launchActivity != null && launchActivity.P() != null && LaunchActivity.N1.P().l(b) != null) {
-                    yr0 yr0Var = chatActivityEnterView.p0;
-                    if (yr0Var != null) {
-                        yr0Var.setOpened(false);
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.User user = this.e;
-                if (user == null) {
-                    I1 = null;
-                } else {
-                    I1 = kq7.w1(chatActivityEnterView.U).I1(user.restriction_reason);
-                }
-                if (!TextUtils.isEmpty(I1)) {
-                    kq7.w1(chatActivityEnterView.U);
-                    kq7.m5(I1, rx1Var);
-                    return;
-                }
-                nz0 nz0Var = new nz0(chatActivityEnterView.getContext(), chatActivityEnterView.N4);
-                nz0Var.p0 = chatActivityEnterView.G3;
-                nz0Var.x(rx1Var, b);
-                nz0Var.show();
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                v22 v22Var = (v22) callback;
+                CharSequence charSequence = (CharSequence) obj;
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                x12 x12Var = v22Var.b2;
+                x12Var.setText(charSequence);
+                x12Var.A(charSequence.length(), charSequence.length());
+                v22Var.H0();
                 return;
-            }
-            return;
+            case 1:
+                v22 v22Var2 = (v22) callback;
+                CharSequence charSequence2 = (CharSequence) obj;
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                v12 v12Var = v22Var2.Q1;
+                v12Var.setText(charSequence2);
+                v12Var.A(charSequence2.length(), charSequence2.length());
+                v22Var2.H0();
+                return;
+            default:
+                id1 id1Var = (id1) callback;
+                Integer num5 = (Integer) obj2;
+                Integer num6 = (Integer) obj3;
+                Boolean bool3 = (Boolean) obj4;
+                zc1 zc1Var = id1Var.f;
+                zc1Var.setText((CharSequence) obj);
+                zc1Var.l();
+                zc1Var.m(true);
+                xc1 xc1Var = id1Var.g0;
+                nm.r(xc1Var);
+                xc1Var.run();
+                return;
         }
-        chatActivityEnterView.Q0(false);
-        an.x1(chatActivityEnterView);
-        an.i3(this, 150L);
     }
 }

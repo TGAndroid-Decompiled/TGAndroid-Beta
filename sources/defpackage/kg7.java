@@ -1,204 +1,298 @@
 package defpackage;
 
-import java.io.IOException;
-import java.lang.reflect.Array;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.TextureView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class kg7 extends sv2 {
-    public static final l67 s;
-    public final kj0[] k;
-    public final ArrayList l;
-    public final awd[] m;
-    public final ArrayList n;
-    public final zn2 o;
-    public int p;
-    public long[][] q;
-    public fp2 r;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PhotoViewer;
+public final class kg7 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final long c;
+    public final Object d;
+    public final Object e;
 
-    static {
-        y57 y57Var = new y57();
-        y57Var.b = "MergingMediaSource";
-        s = y57Var.a();
+    public kg7(db5 db5Var, oa5 oa5Var, d8f d8fVar, long j) {
+        this.a = (byte) 10;
+        this.b = db5Var;
+        this.e = oa5Var;
+        this.d = d8fVar;
+        this.c = j;
     }
 
-    public kg7(kj0... kj0VarArr) {
-        zn2 zn2Var = new zn2((byte) 18);
-        this.k = kj0VarArr;
-        this.o = zn2Var;
-        this.n = new ArrayList(Arrays.asList(kj0VarArr));
-        this.p = -1;
-        this.l = new ArrayList(kj0VarArr.length);
-        for (int i = 0; i < kj0VarArr.length; i++) {
-            this.l.add(new ArrayList());
-        }
-        this.m = new awd[kj0VarArr.length];
-        this.q = new long[0];
-        u5g.b(8, "expectedKeys");
-        u5g.b(2, "expectedValuesPerKey");
-        wt2 c = wt2.c(8);
-        ?? obj = new Object();
-        u5g.b(2, "expectedValuesPerKey");
-        new z2(c).h = obj;
-    }
-
-    @Override
-    public final boolean a(l67 l67Var) {
-        kj0[] kj0VarArr = this.k;
-        if (kj0VarArr.length <= 0 || !kj0VarArr[0].a(l67Var)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final c77 c(xc7 xc7Var, t63 t63Var, long j) {
-        kj0[] kj0VarArr = this.k;
-        int length = kj0VarArr.length;
-        c77[] c77VarArr = new c77[length];
-        awd[] awdVarArr = this.m;
-        int b = awdVarArr[0].b(xc7Var.a);
-        for (int i = 0; i < length; i++) {
-            xc7 a = xc7Var.a(awdVarArr[i].l(b));
-            c77VarArr[i] = kj0VarArr[i].c(a, t63Var, j - this.q[b][i]);
-            ((List) this.l.get(i)).add(new jg7(a, c77VarArr[i]));
-        }
-        return new ig7(this.o, this.q[b], c77VarArr);
-    }
-
-    @Override
-    public final l67 i() {
-        kj0[] kj0VarArr = this.k;
-        if (kj0VarArr.length > 0) {
-            return kj0VarArr[0].i();
-        }
-        return s;
-    }
-
-    @Override
-    public final void k() {
-        fp2 fp2Var = this.r;
-        if (fp2Var == null) {
-            super.k();
-            return;
-        }
-        throw fp2Var;
-    }
-
-    @Override
-    public final void m(w6e w6eVar) {
-        this.j = ghe.r(null);
-        int i = 0;
-        while (true) {
-            kj0[] kj0VarArr = this.k;
-            if (i < kj0VarArr.length) {
-                y(Integer.valueOf(i), kj0VarArr[i]);
-                i++;
-            } else {
-                return;
+    private final void a() {
+        gj7 gj7Var = (gj7) this.b;
+        String str = (String) this.d;
+        Runnable runnable = (Runnable) this.e;
+        tub O0 = gj7Var.O0(Long.valueOf(this.c));
+        if (O0.usernames != null) {
+            for (int i = 0; i < O0.usernames.size(); i++) {
+                g1d g1dVar = O0.usernames.get(i);
+                if (g1dVar != null && g1dVar.editable) {
+                    g1dVar.username = str;
+                    break;
+                }
             }
         }
+        ArrayList<g1d> arrayList = O0.usernames;
+        if (arrayList != null && arrayList.size() < 1) {
+            O0.username = str;
+        } else {
+            if (O0.usernames == null) {
+                O0.usernames = new ArrayList<>();
+            }
+            ?? tLObject = new TLObject();
+            tLObject.username = str;
+            tLObject.active = true;
+            tLObject.editable = true;
+            O0.usernames.add(0, tLObject);
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(O0);
+        gj7Var.getMessagesStorage().r1(null, arrayList2, true, true);
+        gj7Var.getNotificationCenter().k(2, 8192);
+        runnable.run();
     }
 
-    @Override
-    public final void o(c77 c77Var) {
-        c77 c77Var2;
-        c77 c77Var3;
-        ig7 ig7Var = (ig7) c77Var;
-        int i = 0;
-        while (true) {
-            kj0[] kj0VarArr = this.k;
-            if (i < kj0VarArr.length) {
-                List list = (List) this.l.get(i);
-                boolean[] zArr = ig7Var.b;
-                c77[] c77VarArr = ig7Var.a;
-                if (zArr[i]) {
-                    c77Var2 = ((qvd) c77VarArr[i]).a;
-                } else {
-                    c77Var2 = c77VarArr[i];
-                }
+    private final void b() {
+        gj7 gj7Var = (gj7) this.b;
+        ArrayList arrayList = (ArrayList) this.d;
+        ArrayList arrayList2 = (ArrayList) this.e;
+        SparseArray sparseArray = gj7Var.a0;
+        xo6 xo6Var = gj7Var.M1;
+        long j = this.c;
+        ArrayList arrayList3 = (ArrayList) xo6Var.f(j);
+        if (arrayList3 != null) {
+            arrayList3.removeAll(arrayList);
+            if (arrayList3.isEmpty()) {
+                xo6Var.l(j);
+            }
+        }
+        ArrayList arrayList4 = (ArrayList) gj7Var.X.f(j);
+        if (arrayList4 != null) {
+            for (int i = 0; i < arrayList4.size(); i++) {
+                xa7 xa7Var = (xa7) arrayList4.get(i);
                 int i2 = 0;
                 while (true) {
-                    if (i2 >= list.size()) {
-                        break;
-                    } else if (((jg7) list.get(i2)).b.equals(c77Var2)) {
-                        list.remove(i2);
-                        break;
-                    } else {
-                        i2++;
+                    if (i2 < arrayList2.size()) {
+                        xa7 xa7Var2 = (xa7) arrayList2.get(i2);
+                        if (xa7Var.j1() == xa7Var2.j1()) {
+                            arrayList4.set(i, xa7Var2);
+                            if (xa7Var2.k.peer_id.channel_id == 0) {
+                                xa7 xa7Var3 = (xa7) sparseArray.get(xa7Var2.j1());
+                                sparseArray.remove(xa7Var2.j1());
+                                if (xa7Var3 != null) {
+                                    sparseArray.put(xa7Var3.j1(), xa7Var3);
+                                }
+                            }
+                            gj7Var.getNotificationCenter().k(yv7.r, new Object[0]);
+                        } else {
+                            i2++;
+                        }
                     }
                 }
-                kj0 kj0Var = kj0VarArr[i];
-                if (ig7Var.b[i]) {
-                    c77Var3 = ((qvd) c77VarArr[i]).a;
+            }
+        }
+        gj7Var.getNotificationCenter().k(yv7.o0, Long.valueOf(j), arrayList2);
+    }
+
+    private final void c() {
+        gj7 gj7Var = (gj7) this.b;
+        TLObject tLObject = (TLObject) this.d;
+        r86 r86Var = (r86) this.e;
+        long j = this.c;
+        if (tLObject != null) {
+            ogd ogdVar = (ogd) tLObject;
+            gj7Var.q4(ogdVar.users, false);
+            gj7Var.j4(ogdVar.chats, false);
+            ne2 ne2Var = new ne2();
+            ne2Var.v(gj7Var.getAccountInstance(), j, ogdVar);
+            gj7Var.i1.k(ogdVar.call.id, ne2Var);
+            gj7Var.j1.k(j, ne2Var);
+            gj7Var.getNotificationCenter().k(yv7.x2, Long.valueOf(j), Long.valueOf(ogdVar.call.id), Boolean.FALSE);
+            if (r86Var != null) {
+                r86Var.run();
+            }
+        }
+        gj7Var.r1.remove(Long.valueOf(j));
+    }
+
+    private final void d() {
+        long j;
+        boolean z;
+        xl7 xl7Var = (xl7) this.b;
+        qfc qfcVar = (qfc) this.d;
+        qfc qfcVar2 = (qfc) this.e;
+        xo6 xo6Var = new xo6();
+        xo6 xo6Var2 = new xo6();
+        if (qfcVar.results != null && qfcVar.reactions_as_tags) {
+            for (int i = 0; i < qfcVar.results.size(); i++) {
+                id9 e = id9.e(qfcVar.results.get(i).reaction);
+                xo6Var.k(e.h, e);
+            }
+        }
+        if (qfcVar2 != null && qfcVar2.results != null && qfcVar2.reactions_as_tags) {
+            for (int i2 = 0; i2 < qfcVar2.results.size(); i2++) {
+                id9 e2 = id9.e(qfcVar2.results.get(i2).reaction);
+                xo6Var2.k(e2.h, e2);
+            }
+        }
+        int i3 = 0;
+        boolean z2 = false;
+        while (true) {
+            int m = xo6Var.m();
+            j = this.c;
+            if (i3 >= m) {
+                break;
+            }
+            long j2 = xo6Var.j(i3);
+            id9 id9Var = (id9) xo6Var.n(i3);
+            if (!xo6Var2.d(j2)) {
+                if (!xl7Var.getMessagesController().N5(j, id9Var, false) && !z2) {
+                    z2 = false;
                 } else {
-                    c77Var3 = c77VarArr[i];
+                    z2 = true;
                 }
-                kj0Var.o(c77Var3);
-                i++;
-            } else {
-                return;
             }
+            i3++;
         }
-    }
-
-    @Override
-    public final void q() {
-        super.q();
-        Arrays.fill(this.m, (Object) null);
-        this.p = -1;
-        this.r = null;
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        Collections.addAll(arrayList, this.k);
-    }
-
-    @Override
-    public final void t(l67 l67Var) {
-        this.k[0].t(l67Var);
-    }
-
-    @Override
-    public final xc7 u(Integer num, xc7 xc7Var) {
-        int intValue = num.intValue();
-        ArrayList arrayList = this.l;
-        List list = (List) arrayList.get(intValue);
-        for (int i = 0; i < list.size(); i++) {
-            if (((jg7) list.get(i)).a.equals(xc7Var)) {
-                return ((jg7) ((List) arrayList.get(0)).get(i)).a;
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final void x(Integer num, kj0 kj0Var, awd awdVar) {
-        int i;
-        if (this.r == null) {
-            if (this.p == -1) {
-                i = awdVar.h();
-                this.p = i;
-            } else {
-                int h = awdVar.h();
-                int i2 = this.p;
-                if (h != i2) {
-                    this.r = new IOException();
-                    return;
+        for (int i4 = 0; i4 < xo6Var2.m(); i4++) {
+            long j3 = xo6Var2.j(i4);
+            id9 id9Var2 = (id9) xo6Var2.n(i4);
+            if (!xo6Var.d(j3)) {
+                if (!xl7Var.getMessagesController().N5(j, id9Var2, true) && !z2) {
+                    z = false;
+                } else {
+                    z = true;
                 }
-                i = i2;
-            }
-            int length = this.q.length;
-            awd[] awdVarArr = this.m;
-            if (length == 0) {
-                this.q = (long[][]) Array.newInstance(Long.TYPE, i, awdVarArr.length);
-            }
-            ArrayList arrayList = this.n;
-            arrayList.remove(kj0Var);
-            awdVarArr[num.intValue()] = awdVar;
-            if (arrayList.isEmpty()) {
-                n(awdVarArr[0]);
+                z2 = z;
             }
         }
+        if (z2) {
+            if (j != 0) {
+                xl7Var.getMessagesController().L5(0L);
+            }
+            xl7Var.getMessagesController().L5(j);
+        }
+    }
+
+    private final void e() {
+        long j = this.c;
+        ((xl7) this.b).getMessagesController().J((iyb) this.d, (p5c) this.e, j);
+    }
+
+    private final void f() {
+        xl7 xl7Var = (xl7) this.b;
+        xl7Var.getFileLoader().h((ArrayList) this.d);
+        xl7Var.getMessagesController().y3((ArrayList) this.e, this.c);
+    }
+
+    private final void g() {
+        ((tub[]) this.d)[0] = ((xl7) this.b).Q(this.c);
+        ((CountDownLatch) this.e).countDown();
+    }
+
+    private final void h() {
+        ((qzc[]) this.d)[0] = ((xl7) this.b).j0(this.c);
+        ((CountDownLatch) this.e).countDown();
+    }
+
+    private final void i() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg7.i():void");
+    }
+
+    private final void j() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg7.j():void");
+    }
+
+    private final void k() {
+        xl7 xl7Var = (xl7) this.b;
+        long j = this.c;
+        ArrayList arrayList = (ArrayList) this.d;
+        CountDownLatch countDownLatch = (CountDownLatch) this.e;
+        try {
+            try {
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                xl7Var.W(String.valueOf(j), arrayList3, arrayList2);
+                if (!arrayList3.isEmpty() && !arrayList2.isEmpty()) {
+                    ArrayList arrayList4 = new ArrayList();
+                    xl7Var.n0(arrayList2, arrayList4, false);
+                    if (!arrayList4.isEmpty()) {
+                        arrayList.add((TLObject) arrayList3.get(0));
+                        arrayList.add((TLObject) arrayList4.get(0));
+                    }
+                }
+            } catch (Exception e) {
+                xl7Var.p(e, true);
+            }
+        } finally {
+            countDownLatch.countDown();
+        }
+    }
+
+    private final void l() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg7.l():void");
+    }
+
+    private final void m() {
+        PhotoViewer photoViewer = (PhotoViewer) this.b;
+        String str = (String) this.d;
+        uu6 uu6Var = (uu6) this.e;
+        Drawable[] drawableArr = PhotoViewer.i9;
+        long j = this.c;
+        yze yzeVar = new yze(photoViewer, str, uu6Var, j);
+        if (photoViewer.H2) {
+            Bitmap createBitmap = Bitmap.createBitmap(photoViewer.G2.getWidth(), photoViewer.G2.getHeight(), Bitmap.Config.ARGB_8888);
+            nm.B0(photoViewer.G2, createBitmap, new nd8(yzeVar, createBitmap, (byte) 6));
+            return;
+        }
+        TextureView textureView = photoViewer.F2;
+        Bitmap bitmap = textureView.getBitmap(textureView.getWidth(), photoViewer.F2.getHeight());
+        if (bitmap == null) {
+            yzeVar.a(vfa.r(uu6Var.I, j, null, true));
+        } else {
+            yzeVar.a(bitmap);
+        }
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg7.run():void");
+    }
+
+    public kg7(Object obj, long j, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = j;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public kg7(Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = j;
+        this.e = obj3;
+    }
+
+    public kg7(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.c = j;
+    }
+
+    public kg7(TLObject tLObject, gj7 gj7Var, long j, oz5 oz5Var) {
+        this.a = (byte) 12;
+        this.d = tLObject;
+        this.b = gj7Var;
+        this.c = j;
+        this.e = oz5Var;
     }
 }

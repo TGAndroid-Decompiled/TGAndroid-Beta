@@ -1,70 +1,79 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class s91 extends na {
-    public final int c;
-    public String d;
-    public String e;
-    public int f;
-    public long g;
-    public int h;
-    public boolean i;
-    public boolean j;
+import android.content.Context;
+import android.graphics.Point;
+import android.widget.FrameLayout;
+public final class s91 extends FrameLayout {
+    public final byte a;
+    public int b;
+    public final uv7 c;
 
-    public s91(int i, String str) {
-        super(i, true);
-        this.c = -1;
-        this.d = str;
+    public s91(uv7 uv7Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.c = uv7Var;
+        this.b = -1;
     }
 
-    public static s91 b(int i, long j, String str, int i2) {
-        s91 s91Var = new s91(11);
-        s91Var.f = i;
-        s91Var.d = str;
-        s91Var.g = j;
-        s91Var.h = i2;
-        s91Var.j = false;
-        return s91Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && s91.class == obj.getClass()) {
-                s91 s91Var = (s91) obj;
-                int i = this.a;
-                if (i == s91Var.a) {
-                    if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
-                        if (i == 3) {
-                            return Objects.equals(this.d, s91Var.d);
-                        }
-                        if (i == 1) {
-                            return Objects.equals(this.e, s91Var.e);
-                        }
-                        if (i == 11) {
-                            if (this.f != s91Var.f || this.g != s91Var.g) {
-                                return false;
-                            }
-                        } else if (i != 7 || this.c != s91Var.c) {
-                            return false;
-                        }
-                    }
-                } else {
-                    return false;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.a;
+        uv7 uv7Var = this.c;
+        switch (b) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
+                if (this.b != measuredWidth) {
+                    this.b = measuredWidth;
+                    ((da1) uv7Var).P.f();
+                    return;
                 }
-            } else {
-                return false;
-            }
+                return;
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                int i5 = i4 - i2;
+                int i6 = this.b;
+                if (i6 != -1 && Math.abs(i6 - i5) > nm.M(20.0f)) {
+                    lf2 lf2Var = (lf2) uv7Var;
+                    lf2Var.b.E0(lf2Var.Z - 1);
+                }
+                this.b = i5;
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                Point point = nm.q;
+                int i7 = point.x + point.y;
+                int i8 = this.b;
+                if (i8 > 0 && i8 != i7) {
+                    setVisibility(8);
+                    rh5 rh5Var = (rh5) uv7Var;
+                    rh5Var.y = false;
+                    rh5Var.a();
+                }
+                this.b = i7;
+                return;
         }
-        return true;
     }
 
-    public s91(int i, int i2) {
-        super(7, true);
-        this.c = i;
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 2:
+                super.setVisibility(i);
+                if (i == 8) {
+                    this.b = -1;
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
+        }
     }
 
-    public s91(int i) {
-        super(i, true);
-        this.c = -1;
+    public s91(da1 da1Var, Context context) {
+        super(context);
+        this.a = (byte) 0;
+        this.c = da1Var;
     }
 }

@@ -1,27 +1,50 @@
 package defpackage;
+public final class sua extends pv5 {
+    public final transient Object d;
 
-import android.content.Context;
-import android.view.View;
-public final class sua extends kce {
-    public static final int b = 0;
-
-    static {
-        kce.h(new kce());
+    public sua(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
     @Override
-    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
-        Object obj = lceVar.H;
-        if (obj instanceof l99) {
-            l99 l99Var = (l99) obj;
-            ((uua) view).b(lceVar.m, l99Var.d, l99Var.e, z);
-        } else if (obj instanceof xp7) {
-            ((uua) view).a(lceVar.m, ((xp7) obj).b, true, z);
-        }
+    public final dv5 c() {
+        return dv5.u(this.d);
     }
 
     @Override
-    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
-        return new uua(context);
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
+    }
+
+    @Override
+    public final int g(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final b5f iterator() {
+        return new t16(this.d);
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
+    public final String toString() {
+        return "[" + this.d.toString() + ']';
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class c05 implements rq5, qba, doe {
-    public abstract void a();
+public interface c05 extends d46 {
+    d46[] a();
 }

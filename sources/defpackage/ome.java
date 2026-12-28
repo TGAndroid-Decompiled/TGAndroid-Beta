@@ -1,6 +1,6 @@
 package defpackage;
-public interface ome {
-    void a(long j);
-
-    void b();
+public final class ome {
+    public final d46 serializer() {
+        return nme.a;
+    }
 }

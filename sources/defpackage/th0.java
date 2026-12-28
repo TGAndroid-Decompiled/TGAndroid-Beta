@@ -1,36 +1,33 @@
 package defpackage;
-public final class th0 {
-    public static final th0 a;
-    public static final th0 b;
-    public static final th0 c;
-    public static final th0 d;
-    public static final th0[] e;
+public final class th0 extends vh0 {
+    public final char[] e;
 
-    static {
-        ?? r0 = new Enum("AZTEC", 0);
-        a = r0;
-        Enum r1 = new Enum("CODABAR", 1);
-        Enum r3 = new Enum("CODE_39", 2);
-        Enum r5 = new Enum("CODE_93", 3);
-        ?? r7 = new Enum("CODE_128", 4);
-        b = r7;
-        Enum r9 = new Enum("DATA_MATRIX", 5);
-        Enum r11 = new Enum("EAN_8", 6);
-        Enum r13 = new Enum("EAN_13", 7);
-        Enum r15 = new Enum("ITF", 8);
-        Enum r2 = new Enum("MAXICODE", 9);
-        ?? r4 = new Enum("PDF_417", 10);
-        c = r4;
-        ?? r6 = new Enum("QR_CODE", 11);
-        d = r6;
-        e = new th0[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, new Enum("RSS_14", 12), new Enum("RSS_EXPANDED", 13), new Enum("UPC_A", 14), new Enum("UPC_E", 15), new Enum("UPC_EAN_EXTENSION", 16)};
+    public th0(sh0 sh0Var) {
+        super(sh0Var, (Character) null);
+        boolean z;
+        this.e = new char[512];
+        char[] cArr = sh0Var.b;
+        if (cArr.length == 16) {
+            z = true;
+        } else {
+            z = false;
+        }
+        evh.f(z);
+        for (int i = 0; i < 256; i++) {
+            char[] cArr2 = this.e;
+            cArr2[i] = cArr[i >>> 4];
+            cArr2[i | 256] = cArr[i & 15];
+        }
     }
 
-    public static th0 valueOf(String str) {
-        return (th0) Enum.valueOf(th0.class, str);
-    }
-
-    public static th0[] values() {
-        return (th0[]) e.clone();
+    @Override
+    public final void b(StringBuilder sb, byte[] bArr, int i) {
+        evh.n(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
+        }
     }
 }

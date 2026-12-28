@@ -1,92 +1,81 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.view.Choreographer;
-import j$.util.Objects;
-import org.telegram.ui.Components.l;
-import org.telegram.utils.twidget.z;
-import org.webrtc.RenderSynchronizer;
-public final class x12 implements Choreographer.FrameCallback {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
+public final class x12 extends zx3 {
+    public final v22 g0;
 
-    public x12(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public x12(v22 v22Var, Context context, f22 f22Var, wie wieVar) {
+        super(context, f22Var, null, 1, true, wieVar);
+        this.g0 = v22Var;
     }
 
     @Override
-    public final void doFrame(long j) {
-        boolean z;
-        boolean z2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                t12 t12Var = ((l) obj).n1.R3;
-                Objects.requireNonNull(t12Var);
-                an.h3(new tq1(t12Var, (byte) 19));
-                return;
-            case 1:
-                n05 n05Var = (n05) obj;
-                if (n05Var.J.get()) {
-                    long j2 = n05Var.b;
-                    if (j2 == 0) {
-                        n05Var.b = j;
-                    } else {
-                        int i = ((j - j2) > 1000000000L ? 1 : ((j - j2) == 1000000000L ? 0 : -1));
-                        int i2 = n05Var.a;
-                        if (i >= 0) {
-                            n05Var.c = i2;
-                            n05Var.f = n05Var.e.getAndSet(0);
-                            n05Var.a = 0;
-                            n05Var.b = j;
-                        } else {
-                            n05Var.a = i2 + 1;
-                        }
-                    }
-                    Choreographer.getInstance().postFrameCallback(n05Var.d);
-                    return;
-                }
-                return;
-            case 2:
-                vx6 vx6Var = (vx6) obj;
-                vx6Var.j = false;
-                vx6Var.e();
-                return;
-            case 3:
-                ((Runnable) obj).run();
-                return;
-            case 4:
-                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
-                return;
-            default:
-                z zVar = (z) obj;
-                zVar.J = false;
-                long j3 = zVar.v;
-                if (!zVar.A && j3 != 0 && zVar.o.compareAndSet(false, true)) {
-                    if (zVar.L && (zVar.r.getAndSet(false) | zVar.q.get())) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (zVar.L && zVar.p.getAndSet(false)) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (z2) {
-                        zVar.c0 = j;
-                    }
-                    zVar.Z = SystemClock.uptimeMillis();
-                    if (!zVar.a0) {
-                        zVar.a0 = true;
-                        zVar.a.postDelayed(zVar.b0, 5000L);
-                    }
-                    zVar.c.j(j3, ((float) (j - zVar.m)) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
-                    return;
-                }
-                return;
+    public final void g() {
+        super.g();
+        t54 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.A0 = false;
+            emojiView.z2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.g0.W.e);
         }
+    }
+
+    @Override
+    public final void j(ActionMode actionMode, Menu menu) {
+        e eVar = this.g0.n1;
+        if (eVar instanceof yv1) {
+            yv1.M6(menu, ((yv1) eVar).h, true, true, true, true);
+        }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        v22 v22Var = this.g0;
+        x12 x12Var = v22Var.b2;
+        if (!v22Var.D2) {
+            if (motionEvent.getX() > x12Var.getEditText().getLeft() && motionEvent.getX() < x12Var.getEditText().getRight() && motionEvent.getY() > x12Var.getEditText().getTop() && motionEvent.getY() < x12Var.getEditText().getBottom()) {
+                v22Var.A0(x12Var.getEditText(), true);
+            } else {
+                v22Var.A0(x12Var.getEditText(), false);
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.g0.w1();
+    }
+
+    @Override
+    public final void r() {
+        this.g0.i1();
+    }
+
+    @Override
+    public final void t(int i, int i2) {
+        boolean z;
+        v22 v22Var = this.g0;
+        v22Var.w1();
+        if (v22Var.k1) {
+            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
+                z = true;
+            } else {
+                z = false;
+            }
+            v22Var.Z0(z);
+        }
+    }
+
+    @Override
+    public final void x() {
+        this.g0.t3 = true;
     }
 }

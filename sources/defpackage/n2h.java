@@ -1,30 +1,17 @@
 package defpackage;
+public final class n2h implements mz7 {
+    public static final n2h a = new Object();
 
-import java.util.Arrays;
-public final class n2h {
-    public final d2h a;
-    public final Integer b;
-
-    public n2h(x5b x5bVar) {
-        this.a = (d2h) x5bVar.b;
-        this.b = (Integer) x5bVar.c;
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        if (!(obj instanceof n2h)) {
-            return false;
-        }
-        n2h n2hVar = (n2h) obj;
-        if (a3h.a(this.a, n2hVar.a) && a3h.a(this.b, n2hVar.b) && a3h.a(null, null) && a3h.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        throw new ClassCastException();
     }
 }

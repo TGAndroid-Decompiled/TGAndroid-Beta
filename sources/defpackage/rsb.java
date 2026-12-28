@@ -1,63 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class rsb extends xoe {
-    public final byte a;
-    public final Context b;
-    public final ptb c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class rsb extends esb {
+    public x7c new_stickerset;
+    public x7c prev_stickerset;
 
-    public rsb(ptb ptbVar, Context context, byte b) {
-        this.a = b;
-        this.c = ptbVar;
-        this.b = context;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionChangeStickerSet";
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((ktb) view).b(i2);
-                return;
-            default:
-                ((ktb) view).b(i2);
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_stickerset = x7c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_stickerset = x7c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final View d(int i) {
-        byte b = this.a;
-        Context context = this.b;
-        ptb ptbVar = this.c;
-        switch (b) {
-            case 0:
-                return new ktb(ptbVar, context);
-            default:
-                return new ktb(ptbVar, context);
-        }
-    }
-
-    @Override
-    public final int e() {
-        switch (this.a) {
-            case 0:
-                return 2;
-            default:
-                return 1;
-        }
-    }
-
-    @Override
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    return 0;
-                }
-                return this.c.F1;
-            default:
-                return 5;
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1312568665);
+        this.prev_stickerset.serializeToStream(outputSerializedData);
+        this.new_stickerset.serializeToStream(outputSerializedData);
     }
 }

@@ -1,31 +1,25 @@
 package defpackage;
-public final class r23 {
-    public final q23 a;
-    public long b;
-    public boolean c;
-    public final xc2 d = new xc2(this, (byte) 21);
-
-    public r23(q23 q23Var) {
-        this.a = q23Var;
+public final class r23 extends s23 {
+    public r23(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
+            case 2:
+                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
+                return;
+            case 3:
+                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                return;
+            default:
+                return;
+        }
     }
 
-    public final void a(long j) {
-        if (this.c && this.b == j) {
+    public r23(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
             return;
         }
-        this.b = j;
-        if (j <= 0) {
-            b();
-            return;
-        }
-        this.c = true;
-        xc2 xc2Var = this.d;
-        an.r(xc2Var);
-        an.i3(xc2Var, 1000L);
-    }
-
-    public final void b() {
-        this.c = false;
-        an.r(this.d);
+        ji6.l("type must not be empty");
+        throw null;
     }
 }

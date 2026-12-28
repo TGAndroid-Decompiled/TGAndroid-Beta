@@ -1,17 +1,33 @@
 package defpackage;
-public final class nvf implements t68 {
-    public static final nvf a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)));
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class nvf extends TLObject {
+    public final ArrayList a = new ArrayList();
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt32; i++) {
+            ovf ovfVar = new ovf();
+            ovfVar.readParams(inputSerializedData, z);
+            if (!TextUtils.isEmpty(ovfVar.b)) {
+                this.a.add(ovfVar);
+            } else {
+                return;
+            }
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        ArrayList arrayList = this.a;
+        outputSerializedData.writeInt32(arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((ovf) arrayList.get(i)).serializeToStream(outputSerializedData);
         }
-        throw new ClassCastException();
     }
 }

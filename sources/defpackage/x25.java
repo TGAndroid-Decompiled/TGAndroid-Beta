@@ -1,48 +1,43 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.util.LruCache;
-public final class x25 extends LruCache {
+public final class x25 implements Runnable {
     public final byte a;
+    public final f35 b;
 
-    public x25(int i, byte b) {
-        super(i);
+    public x25(f35 f35Var, byte b) {
         this.a = b;
+        this.b = f35Var;
     }
 
     @Override
-    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        f35 f35Var = this.b;
+        switch (b) {
             case 0:
-                String str = (String) obj;
-                Bitmap bitmap = (Bitmap) obj2;
-                Bitmap bitmap2 = (Bitmap) obj3;
-                if (!bitmap.isRecycled() && !y25.i0.containsKey(str)) {
-                    bitmap.recycle();
-                    return;
+                o0g o0gVar = f35Var.q1;
+                tb2 tb2Var = f35Var.p1;
+                if (tb2Var != null) {
+                    tb2Var.d();
                 }
+                d35 d35Var = f35Var.B1;
+                if (d35Var != null) {
+                    d35Var.setTranslationY(-o0gVar.d());
+                }
+                vo voVar = f35Var.v1;
+                if (voVar != null) {
+                    voVar.setTranslationY(-o0gVar.d());
+                }
+                f35Var.z0();
                 return;
-            default:
-                super.entryRemoved(z, obj, obj2, obj3);
-                return;
-        }
-    }
-
-    @Override
-    public final int sizeOf(Object obj, Object obj2) {
-        switch (this.a) {
             case 1:
-                Long l = (Long) obj;
-                return ((sa5) obj2).d;
+                f35Var.B1.performClick();
+                return;
             case 2:
-                Long l2 = (Long) obj;
-                return ((Bitmap) obj2).getByteCount() / 1024;
-            case 3:
-                Long l3 = (Long) obj;
-                lv8 lv8Var = (lv8) obj2;
-                return Math.max(1, qv8.a(lv8Var.q) + qv8.a(lv8Var.o) + qv8.a(lv8Var.n) + qv8.a(lv8Var.m) + qv8.a(lv8Var.l) + qv8.a(lv8Var.k) + qv8.a(lv8Var.j));
+                f35Var.r1.v1();
+                return;
             default:
-                return super.sizeOf(obj, obj2);
+                f35Var.dismiss();
+                return;
         }
     }
 }

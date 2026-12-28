@@ -1,24 +1,20 @@
 package defpackage;
-public final class c0a implements ve {
-    public final byte a;
-    public final rz9 b;
+public final class c0a extends vy2 {
+    public ewf a;
+    public oq7 b;
+    public Object c;
+    public final ewf d;
+    public int e;
 
-    public c0a(rz9 rz9Var, byte b) {
-        this.a = b;
-        this.b = rz9Var;
+    public c0a(ewf ewfVar, vy2 vy2Var) {
+        super(vy2Var);
+        this.d = ewfVar;
     }
 
     @Override
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        rz9 rz9Var = this.b;
-        switch (b) {
-            case 1:
-                rz9Var.b();
-                return;
-            default:
-                rz9Var.b();
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.C(this);
     }
 }

@@ -1,159 +1,67 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.SparseBooleanArray;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-public final class uza implements ViewTreeObserver.OnPreDrawListener {
-    public final bza a;
-    public final SparseBooleanArray b;
-    public final it4 c;
-    public final int d;
-    public final s1b e;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class uza implements d8f {
+    public final c3b a;
+    public final f35 b;
+    public final vk c;
+    public final TL_stars.TL_starGiftUnique d;
+    public final long e;
+    public final TLRPC.TL_textWithEntities f;
+    public final boolean g;
 
-    public uza(s1b s1bVar, bza bzaVar, SparseBooleanArray sparseBooleanArray, it4 it4Var, int i) {
-        this.e = s1bVar;
-        this.a = bzaVar;
-        this.b = sparseBooleanArray;
-        this.c = it4Var;
-        this.d = i;
+    public uza(c3b c3bVar, f35 f35Var, vk vkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        this.a = c3bVar;
+        this.b = f35Var;
+        this.c = vkVar;
+        this.d = tL_starGiftUnique;
+        this.e = j;
+        this.f = tL_textWithEntities;
+        this.g = z;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        View childAt;
-        s1b s1bVar = this.e;
-        s1bVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        final bza bzaVar = this.a;
-        to9 adapter = bzaVar.getAdapter();
-        if (adapter != s1bVar.n && adapter != s1bVar.s && adapter != s1bVar.x && adapter != s1bVar.w) {
-            int childCount = bzaVar.getChildCount();
-            AnimatorSet animatorSet = new AnimatorSet();
-            for (int i = 0; i < childCount; i++) {
-                View childAt2 = bzaVar.getChildAt(i);
-                it4 it4Var = this.c;
-                if (childAt2 != it4Var && RecyclerView.U(childAt2) >= this.d - 1) {
-                    childAt2.setAlpha(0.0f);
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt2, View.ALPHA, 0.0f, 1.0f);
-                    ofFloat.setStartDelay((int) ((Math.min(bzaVar.getMeasuredHeight(), Math.max(0, childAt2.getTop())) / bzaVar.getMeasuredHeight()) * 100.0f));
-                    ofFloat.setDuration(200L);
-                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                        @Override
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b = r2;
-                            bza bzaVar2 = bzaVar;
-                            switch (b) {
-                                case 0:
-                                    if (bzaVar2.h1()) {
-                                        bzaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    if (bzaVar2.h1()) {
-                                        bzaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (bzaVar2.h1()) {
-                                        bzaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    animatorSet.playTogether(ofFloat);
-                }
-                if (it4Var != null && it4Var.getParent() == null) {
-                    bzaVar.addView(it4Var);
-                    ap9 layoutManager = bzaVar.getLayoutManager();
-                    if (layoutManager != null) {
-                        layoutManager.L(it4Var);
-                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(it4Var, View.ALPHA, it4Var.getAlpha(), 0.0f);
-                        ofFloat2.addListener(new e59(this, layoutManager));
-                        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                            @Override
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                                byte b = r2;
-                                bza bzaVar2 = bzaVar;
-                                switch (b) {
-                                    case 0:
-                                        if (bzaVar2.h1()) {
-                                            bzaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                    case 1:
-                                        if (bzaVar2.h1()) {
-                                            bzaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (bzaVar2.h1()) {
-                                            bzaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        ofFloat2.start();
-                    }
-                }
-            }
-            animatorSet.start();
-            return true;
+    public final void a(Object obj) {
+        afd afdVar = (afd) obj;
+        final c3b c3bVar = this.a;
+        c3bVar.e2.setLoading(false);
+        final f35 f35Var = this.b;
+        if (f35Var != null) {
+            f35Var.A0(false);
         }
-        SparseBooleanArray sparseBooleanArray = this.b;
-        if (sparseBooleanArray != null) {
-            int childCount2 = bzaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount2; i2++) {
-                int R = s1b.R(bzaVar.getChildAt(i2));
-                if (R != 0 && sparseBooleanArray.get(R, false)) {
-                    s1bVar.F1.put(R, Float.valueOf(0.0f));
-                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat3.addUpdateListener(new z94(this, R, bzaVar, (byte) 4));
-                    ofFloat3.addListener(new dp(this, R, (byte) 11));
-                    ofFloat3.setStartDelay((int) ((Math.min(bzaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / bzaVar.getMeasuredHeight()) * 100.0f));
-                    ofFloat3.setDuration(250L);
-                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                        @Override
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b = r2;
-                            bza bzaVar2 = bzaVar;
-                            switch (b) {
-                                case 0:
-                                    if (bzaVar2.h1()) {
-                                        bzaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    if (bzaVar2.h1()) {
-                                        bzaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (bzaVar2.h1()) {
-                                        bzaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    ofFloat3.start();
-                }
-                bzaVar.invalidate();
-            }
+        if (afdVar == null) {
+            return;
         }
-        return true;
+        f2b f2bVar = new f2b(this.c, afdVar);
+        Context context = c3bVar.getContext();
+        wie wieVar = c3bVar.K0;
+        int i = c3bVar.a;
+        String r1 = c3bVar.r1();
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+        final long j = this.e;
+        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
+        final boolean z = this.g;
+        h2b h2bVar = new h2b(context, wieVar, tL_starGiftUnique, f2bVar, i, j, r1, false, new w7f() {
+            @Override
+            public final void a(Object obj2, Object obj3) {
+                f2b f2bVar2 = (f2b) obj2;
+                d21 d21Var = (d21) obj3;
+                d21Var.d();
+                c3b c3bVar2 = c3b.this;
+                o5b u = o5b.u(c3bVar2.a, f2bVar2.a);
+                afd afdVar2 = f2bVar2.b;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                long j2 = j;
+                u.f(afdVar2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new tb8(c3bVar2, d21Var, tL_starGiftUnique2, j2, f35Var, (byte) 1));
+            }
+        });
+        h2bVar.p = tL_textWithEntities;
+        h2bVar.q = z;
+        if (d28.g(c3bVar.a, tL_starGiftUnique, j)) {
+            h2bVar.k = new mu0(c3bVar, tL_starGiftUnique, j, tL_textWithEntities, z, f35Var, (byte) 7);
+        }
+        h2bVar.b();
     }
 }

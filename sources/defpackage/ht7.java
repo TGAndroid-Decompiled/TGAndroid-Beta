@@ -1,30 +1,22 @@
 package defpackage;
 
-import org.json.JSONObject;
-import org.telegram.ui.p;
-public final class ht7 extends JSONObject {
-    public ht7(p pVar, byte b) {
-        switch (b) {
-            case 4:
-                put("type", "PAYMENT_GATEWAY");
-                Object obj = pVar.Q0;
-                if (obj != null) {
-                    put("parameters", obj);
-                    return;
-                }
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("gateway", "stripe");
-                jSONObject.put("stripe:publishableKey", pVar.n0);
-                jSONObject.put("stripe:version", "3.5.0");
-                put("parameters", jSONObject);
-                return;
-            default:
-                put("type", "DIRECT");
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("protocolVersion", "ECv2");
-                jSONObject2.put("publicKey", pVar.O0);
-                put("parameters", jSONObject2);
-                return;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class ht7 extends ne4 {
+    public final int I;
+    public final ap0 J;
+
+    public ht7(ap0 ap0Var, Context context, nt7 nt7Var, wie wieVar, sk7 sk7Var, int i) {
+        super(context, nt7Var, wieVar, sk7Var);
+        this.J = ap0Var;
+        this.I = i;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!((st7) this.J.c).b1(this.I) && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
         }
+        return false;
     }
 }

@@ -1,190 +1,94 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorSpace;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.LaunchActivity;
-public final class gt4 {
-    public final Activity a;
-    public final ct4 b;
-    public final ct4 c;
-    public final WindowManager e;
-    public final View f;
-    public final WindowManager.LayoutParams g;
-    public ValueAnimator i;
-    public int j;
-    public int k;
-    public int l;
-    public float m;
-    public int n;
-    public RadialGradient r;
-    public final Paint s;
-    public final ArrayList d = new ArrayList();
-    public float h = 0.0f;
-    public float o = 0.75f;
-    public float p = 1.0f;
-    public final Matrix q = new Matrix();
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public final class gt4 extends URLSpan {
+    public static final int e = 0;
+    public final String a;
+    public final TLRPC.TL_messageEntityFormattedDate b;
+    public final she c;
+    public final boolean d;
 
-    public gt4(Activity activity, WindowManager windowManager, View view, WindowManager.LayoutParams layoutParams) {
-        Paint paint = new Paint(1);
-        this.s = paint;
-        this.a = activity;
-        this.e = windowManager;
-        this.f = view;
-        this.g = layoutParams;
-        this.b = new ct4(this, activity, (byte) 0);
-        this.c = new ct4(this, activity, (byte) 1);
-        paint.setAlpha(0);
+    public gt4(gt4 gt4Var, boolean z) {
+        super(gt4Var.a);
+        this.a = gt4Var.a;
+        this.b = gt4Var.b;
+        this.c = gt4Var.c;
+        this.d = z;
     }
 
-    public static int f(float f) {
-        if (f < 0.5f) {
-            return gr2.f(Utilities.i(f / 0.5f, 1.0f, 0.0f), -7544833, -1);
-        }
-        return gr2.f(Utilities.i((f - 0.5f) / 0.5f, 1.0f, 0.0f), -1, -70004);
-    }
-
-    public final void a(ft4 ft4Var) {
-        ft4Var.setInvert(this.h);
-        this.d.add(ft4Var);
-    }
-
-    public final void b(Canvas canvas, boolean z) {
-        if (this.r != null) {
-            g();
-            this.r.setLocalMatrix(this.q);
-            Paint paint = this.s;
-            if (z) {
-                canvas.drawRect(0.0f, 0.0f, this.j, this.k, paint);
-                return;
-            }
-            RectF rectF = an.P;
-            ct4 ct4Var = this.c;
-            rectF.set(0.0f, 0.0f, ct4Var.getMeasuredWidth(), ct4Var.getMeasuredHeight());
-            canvas.drawRoundRect(rectF, an.M(12.0f) - 2, an.M(12.0f) - 2, paint);
-        }
-    }
-
-    public final void c(kub kubVar) {
-        h(this.p);
-        e(1.0f, 320L, kubVar);
-    }
-
-    public final void d() {
-        h(-1.0f);
-        e(0.0f, 240L, null);
-    }
-
-    public final void e(float f, long j, Runnable runnable) {
-        ValueAnimator valueAnimator = this.i;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.i = null;
-        }
-        if (j <= 0) {
-            this.h = f;
-            i();
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
-        this.i = ofFloat;
-        ofFloat.addUpdateListener(new gh4(this, (byte) 9));
-        this.i.addListener(new dt4(this, f, runnable, (byte) 0));
-        this.i.setDuration(j);
-        this.i.setInterpolator(d93.i);
-        this.i.start();
-    }
-
-    public final void g() {
-        RadialGradient radialGradient;
-        int i = this.l;
-        int i2 = this.n;
-        ct4 ct4Var = this.b;
-        if (i != i2 || this.j != ct4Var.getMeasuredWidth() || this.k != ct4Var.getMeasuredHeight() || Math.abs(this.m - this.h) > 0.005f) {
-            this.l = this.n;
-            this.j = ct4Var.getMeasuredWidth();
-            int measuredHeight = ct4Var.getMeasuredHeight();
-            this.k = measuredHeight;
-            this.m = this.h;
-            if (this.j > 0 && measuredHeight > 0) {
-                if (Build.VERSION.SDK_INT >= 29) {
-                    int i3 = this.j;
-                    int i4 = this.k;
-                    float min = (2.0f - this.h) * (Math.min(i3, i4) / 2.0f) * 1.35f;
-                    ColorSpace.Named named = ColorSpace.Named.EXTENDED_SRGB;
-                    float[] fArr = {an.V1(0.9f, 0.22f, this.h), 1.0f};
-                    Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                    radialGradient = tx1.b(i3 * 0.5f, i4 * 0.4f, min, new long[]{Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 0.0f, ColorSpace.get(named)).pack(), Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 1.0f, ColorSpace.get(named)).pack()}, fArr);
-                    this.r = radialGradient;
-                } else {
-                    int i5 = this.j;
-                    int i6 = this.k;
-                    RadialGradient radialGradient2 = new RadialGradient(i5 * 0.5f, i6 * 0.4f, (2.0f - this.h) * (Math.min(i5, i6) / 2.0f) * 1.35f, new int[]{gr2.p(this.n, 0), this.n}, new float[]{an.V1(0.9f, 0.22f, this.h), 1.0f}, Shader.TileMode.CLAMP);
-                    this.r = radialGradient2;
-                    radialGradient = radialGradient2;
+    public static CharSequence a(CharSequence charSequence, boolean z) {
+        String str;
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            gt4[] gt4VarArr = (gt4[]) spanned.getSpans(0, spanned.length(), gt4.class);
+            int length = gt4VarArr.length;
+            ?? r4 = 0;
+            int i = 0;
+            while (i < length) {
+                gt4 gt4Var = gt4VarArr[i];
+                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = gt4Var.b;
+                if (tL_messageEntityFormattedDate.flags != 0 && (gt4Var.d != z || (z && tL_messageEntityFormattedDate.relative))) {
+                    if (r4 == 0) {
+                        charSequence = new SpannableStringBuilder(spanned);
+                        r4 = charSequence;
+                    }
+                    int spanStart = r4.getSpanStart(gt4Var);
+                    int spanEnd = r4.getSpanEnd(gt4Var);
+                    if (spanStart >= 0 && spanEnd >= spanStart) {
+                        if (z) {
+                            str = ki6.A(gt4Var.b, System.currentTimeMillis(), Locale.getDefault(), false);
+                        } else {
+                            str = gt4Var.a;
+                        }
+                        r4.removeSpan(gt4Var);
+                        r4.replace(spanStart, spanEnd, str);
+                        r4.setSpan(new gt4(gt4Var, z), spanStart, str.length() + spanStart, 33);
+                    }
                 }
-                this.s.setShader(radialGradient);
-                ct4Var.invalidate();
-                this.c.invalidate();
-            }
-        }
-    }
-
-    public final void h(float f) {
-        Window window;
-        WindowManager.LayoutParams layoutParams;
-        View view = this.f;
-        if (view != null && (layoutParams = this.g) != null) {
-            layoutParams.screenBrightness = f;
-            WindowManager windowManager = this.e;
-            if (windowManager != null) {
-                windowManager.updateViewLayout(view, layoutParams);
-                return;
-            }
-            return;
-        }
-        Activity X = an.X(this.a);
-        if (X == null) {
-            X = LaunchActivity.N1;
-        }
-        if (X != null && !X.isFinishing() && (window = X.getWindow()) != null) {
-            WindowManager.LayoutParams attributes = window.getAttributes();
-            attributes.screenBrightness = f;
-            window.setAttributes(attributes);
-        }
-    }
-
-    public final void i() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i < arrayList.size()) {
-                ((ft4) arrayList.get(i)).setInvert(this.h);
-                ((ft4) arrayList.get(i)).invalidate();
                 i++;
-            } else {
-                this.s.setAlpha((int) (this.p * 255.0f * this.h));
-                this.b.invalidate();
-                this.c.invalidate();
-                return;
+                r4 = r4;
             }
         }
+        return charSequence;
+    }
+
+    public static CharSequence b(SpannableStringBuilder spannableStringBuilder) {
+        return a(spannableStringBuilder, false);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        she sheVar = this.c;
+        if (sheVar != null) {
+            sheVar.a(textPaint);
+        }
+        if (i == color) {
+            z = true;
+        } else {
+            z = false;
+        }
+        textPaint.setUnderlineText(z);
+    }
+
+    public gt4(String str, she sheVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
+        super(str);
+        this.a = str;
+        this.b = tL_messageEntityFormattedDate;
+        this.c = sheVar;
+        this.d = false;
+    }
+
+    @Override
+    public final void onClick(View view) {
     }
 }

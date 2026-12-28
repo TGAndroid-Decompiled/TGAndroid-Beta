@@ -1,50 +1,43 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class u78 extends vb6 implements u05 {
-    public final byte b;
-    public final a88 c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class u78 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final v78 b;
 
-    public u78(a88 a88Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = a88Var;
+    public u78(v78 v78Var, byte b) {
+        this.a = b;
+        this.b = v78Var;
     }
 
     @Override
-    public final Object invoke() {
-        ?? r3;
-        byte b = this.b;
-        rde rdeVar = rde.a;
-        a88 a88Var = this.c;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        v78 v78Var = this.b;
         switch (b) {
             case 0:
-                a88Var.a();
-                return rdeVar;
+                AnimatorSet animatorSet = (AnimatorSet) v78Var.e;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    v78Var.e = null;
+                    return;
+                }
+                return;
             case 1:
-                ty4 ty4Var = a88Var.c;
-                if (ty4Var == null) {
-                    ju juVar = a88Var.b;
-                    ListIterator listIterator = juVar.listIterator(juVar.c);
-                    while (true) {
-                        if (listIterator.hasPrevious()) {
-                            r3 = listIterator.previous();
-                            if (((ty4) r3).a) {
-                            }
-                        } else {
-                            r3 = 0;
-                        }
-                    }
-                    ty4Var = r3;
+                AnimatorSet animatorSet2 = (AnimatorSet) v78Var.e;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    v78Var.e = null;
+                    return;
                 }
-                a88Var.c = null;
-                if (ty4Var != null) {
-                    ty4Var.a();
-                }
-                return rdeVar;
+                return;
             default:
-                a88Var.a();
-                return rdeVar;
+                AnimatorSet animatorSet3 = (AnimatorSet) v78Var.e;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    v78Var.e = null;
+                    return;
+                }
+                return;
         }
     }
 }

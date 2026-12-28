@@ -1,34 +1,35 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class wf8 extends vf8 {
-    public final xf8 n0;
+import android.app.Activity;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
+public final class wf8 extends NestedScrollView {
+    public View c0;
+    public final zf8 d0;
 
-    public wf8(xf8 xf8Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n0 = xf8Var;
+    public wf8(zf8 zf8Var, Activity activity) {
+        super(activity);
+        this.d0 = zf8Var;
     }
 
     @Override
-    public final void h(float f) {
-        LaunchActivity launchActivity = LaunchActivity.N1;
-        if (launchActivity == null) {
-            return;
+    public final int c(Rect rect) {
+        if (this.c0 != null && this.d0.m1.getTop() == getPaddingTop()) {
+            int c = super.c(rect);
+            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.c0.getTop() - getScrollY()) + rect.top) + c);
+            if (currentActionBarHeight > 0) {
+                return vs8.C(10.0f, currentActionBarHeight, c);
+            }
+            return c;
         }
-        vx3 vx3Var = launchActivity.B0;
-        vx3Var.setScaleX(an.V1(1.0f, 1.25f, f));
-        vx3Var.setScaleY(an.V1(1.0f, 1.25f, f));
+        return 0;
     }
 
     @Override
-    public final void j() {
-        xf8.a(this.n0);
-        LaunchActivity launchActivity = LaunchActivity.N1;
-        if (launchActivity == null) {
-            return;
-        }
-        vx3 vx3Var = launchActivity.B0;
-        vx3Var.setScaleX(1.0f);
-        vx3Var.setScaleY(1.0f);
+    public final void requestChildFocus(View view, View view2) {
+        this.c0 = view2;
+        super.requestChildFocus(view, view2);
     }
 }

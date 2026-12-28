@@ -1,44 +1,24 @@
 package defpackage;
-public final class sze {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+public final class sze implements b66, a66 {
+    public final i0f a;
+    public final xa7 b;
+    public final long c;
+    public final int d;
 
-    public sze(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+    public sze(i0f i0fVar, xa7 xa7Var, long j, int i) {
+        this.a = i0fVar;
+        this.b = xa7Var;
+        this.c = j;
+        this.d = i;
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
+    @Override
+    public final void a(String str) {
+        nm.h3(new oze(this.a, str, this.b, this.c, this.d, (byte) 1));
     }
 
-    public final boolean b(float f) {
-        boolean z;
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = this.a;
-            float f4 = ((((f3 - this.b) * (-this.d)) - (sqrt * f2)) * min) + f2;
-            this.c = f4;
-            this.a = (f4 * min) + f3;
-            f -= min;
-        }
-        if (Math.abs(this.a - this.b) <= 0.002f && Math.abs(this.c) <= 0.02f) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            a(this.b);
-        }
-        return z;
+    @Override
+    public final void o(Exception exc) {
+        nm.h3(new xd7(this.a, this.b, this.c, this.d, (byte) 20));
     }
 }

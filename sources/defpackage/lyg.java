@@ -1,43 +1,24 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class lyg extends vdh {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+public final class lyg extends c4 {
+    public static final Parcelable.Creator<lyg> CREATOR = new urg((byte) 26);
+    public final int a;
+    public final ParcelFileDescriptor b;
 
-    public lyg(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+    public lyg(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
     }
 
     @Override
-    public final void a(rbh rbhVar, rbh rbhVar2) {
-        this.b.lazySet(rbhVar, rbhVar2);
-    }
-
-    @Override
-    public final void b(rbh rbhVar, Thread thread) {
-        this.a.lazySet(rbhVar, thread);
-    }
-
-    @Override
-    public final boolean c(sgh sghVar, aog aogVar, aog aogVar2) {
-        return ngh.a(this.d, sghVar, aogVar, aogVar2);
-    }
-
-    @Override
-    public final boolean d(sgh sghVar, Object obj, Object obj2) {
-        return ngh.a(this.e, sghVar, obj, obj2);
-    }
-
-    @Override
-    public final boolean e(sgh sghVar, rbh rbhVar, rbh rbhVar2) {
-        return ngh.a(this.c, sghVar, rbhVar, rbhVar2);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        wwh.k(parcel, 3, this.b, i | 1);
+        wwh.s(parcel, r);
     }
 }

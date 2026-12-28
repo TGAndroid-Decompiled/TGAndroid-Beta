@@ -1,49 +1,83 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class x7d extends TLMethod {
-    public boolean exclude_pinned;
+import org.telegram.tgnet.Vector;
+public final class x7d extends w7d {
+    public ArrayList<tub> chats;
     private int flags;
-    public long hash;
-    public int limit;
-    public int offset_date;
-    public int offset_id;
-    public TLRPC.InputPeer offset_peer;
-    public TLRPC.InputPeer parent_peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return zmc.a(inputSerializedData, i, z);
-    }
+    public l0c max_position;
+    public ArrayList<TLRPC.Message> messages;
+    public l0c min_position;
+    public l0c read_max_position;
+    public m0c settings;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "messages.getSavedDialogs";
+        return "feed.feedMessages";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.settings = m0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.max_position = l0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.min_position = l0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.read_max_position = l0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.messages = Vector.deserialize(inputSerializedData, new wbe((byte) 23), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(512883865);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.exclude_pinned);
-        this.flags = flag;
-        if (this.parent_peer == null) {
+        boolean z;
+        boolean z2;
+        outputSerializedData.writeInt32(-1250931436);
+        int i = this.flags;
+        boolean z3 = false;
+        if (this.max_position != null) {
+            z = true;
+        } else {
             z = false;
         }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.parent_peer.serializeToStream(outputSerializedData);
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        if (this.min_position != null) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        outputSerializedData.writeInt32(this.offset_date);
-        outputSerializedData.writeInt32(this.offset_id);
-        this.offset_peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt64(this.hash);
+        int flag2 = TLObject.setFlag(flag, 2, z2);
+        this.flags = flag2;
+        if (this.read_max_position != null) {
+            z3 = true;
+        }
+        int flag3 = TLObject.setFlag(flag2, 4, z3);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.settings.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.max_position.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.min_position.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.read_max_position.serializeToStream(outputSerializedData);
+        }
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

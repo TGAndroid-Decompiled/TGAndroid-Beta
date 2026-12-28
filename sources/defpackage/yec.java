@@ -3,44 +3,38 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class yec extends x9c {
-    private int flags;
-    public boolean gasless;
-    public String msg_hash;
-    public TL_wallet.walletTransaction transaction;
+public final class yec extends ibc {
+    public int icon_color;
+    public long icon_emoji_id;
+    public boolean title_missing;
 
     @Override
     public final String getName() {
-        return "updateSentWalletTransaction";
+        return "messageActionTopicCreate";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.gasless = TLObject.hasFlag(readInt32, 1);
-        this.msg_hash = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.transaction = TL_wallet.walletTransaction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.title_missing = TLObject.hasFlag(readInt32, 2);
+        this.title = inputSerializedData.readString(z);
+        this.icon_color = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.icon_emoji_id = inputSerializedData.readInt64(z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1320989366);
-        boolean z = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.gasless);
+        outputSerializedData.writeInt32(228168278);
+        int flag = TLObject.setFlag(this.flags, 2, this.title_missing);
         this.flags = flag;
-        if (this.transaction == null) {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.msg_hash);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.transaction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(this.icon_color);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.icon_emoji_id);
         }
     }
 }

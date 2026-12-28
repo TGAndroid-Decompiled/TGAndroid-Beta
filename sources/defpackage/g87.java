@@ -1,75 +1,114 @@
 package defpackage;
 
-import android.content.IntentFilter;
-import android.os.Bundle;
-import android.os.Parcelable;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import androidx.appcompat.view.menu.ListMenuItemView;
 import java.util.ArrayList;
-import java.util.HashSet;
-public final class g87 {
-    public final Bundle a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final HashSet d;
+public final class g87 extends BaseAdapter {
+    public final j87 a;
+    public int b = -1;
+    public boolean c;
+    public final boolean d;
+    public final LayoutInflater e;
+    public final int f;
 
-    public g87(String str, String str2) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        Bundle bundle = new Bundle();
-        this.a = bundle;
-        if (str != null) {
-            bundle.putString("id", str);
-            if (str2 != null) {
-                bundle.putString("name", str2);
-                return;
-            } else {
-                yaf.i("name must not be null");
-                throw null;
-            }
-        }
-        yaf.i("id must not be null");
-        throw null;
+    public g87(j87 j87Var, LayoutInflater layoutInflater, boolean z, int i) {
+        this.d = z;
+        this.e = layoutInflater;
+        this.a = j87Var;
+        this.f = i;
+        a();
     }
 
-    public final void a(ArrayList arrayList) {
-        if (arrayList != null) {
-            if (!arrayList.isEmpty()) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    IntentFilter intentFilter = (IntentFilter) obj;
-                    if (intentFilter != null) {
-                        ArrayList arrayList2 = this.c;
-                        if (!arrayList2.contains(intentFilter)) {
-                            arrayList2.add(intentFilter);
-                        }
-                    }
+    public final void a() {
+        j87 j87Var = this.a;
+        n87 n87Var = j87Var.v;
+        if (n87Var != null) {
+            j87Var.i();
+            ArrayList arrayList = j87Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((n87) arrayList.get(i)) == n87Var) {
+                    this.b = i;
+                    return;
                 }
-                return;
             }
-            return;
         }
-        po6.j("filters must not be null");
+        this.b = -1;
     }
 
-    public final h87 b() {
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
-        Bundle bundle = this.a;
-        bundle.putParcelableArrayList("controlFilters", arrayList);
-        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
-        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
-        return new h87(bundle);
+    @Override
+    public final n87 getItem(int i) {
+        ArrayList l;
+        boolean z = this.d;
+        j87 j87Var = this.a;
+        if (z) {
+            j87Var.i();
+            l = j87Var.j;
+        } else {
+            l = j87Var.l();
+        }
+        int i2 = this.b;
+        if (i2 >= 0 && i >= i2) {
+            i++;
+        }
+        return (n87) l.get(i);
     }
 
-    public g87(h87 h87Var) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new HashSet();
-        this.a = new Bundle(h87Var.a);
-        this.b = h87Var.c();
-        this.c = h87Var.b();
-        this.d = h87Var.a();
+    @Override
+    public final int getCount() {
+        ArrayList l;
+        boolean z = this.d;
+        j87 j87Var = this.a;
+        if (z) {
+            j87Var.i();
+            l = j87Var.j;
+        } else {
+            l = j87Var.l();
+        }
+        if (this.b < 0) {
+            return l.size();
+        }
+        return l.size() - 1;
+    }
+
+    @Override
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        int i2;
+        boolean z = false;
+        if (view == null) {
+            view = this.e.inflate(this.f, viewGroup, false);
+        }
+        int i3 = getItem(i).b;
+        int i4 = i - 1;
+        if (i4 >= 0) {
+            i2 = getItem(i4).b;
+        } else {
+            i2 = i3;
+        }
+        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
+        if (this.a.m() && i3 != i2) {
+            z = true;
+        }
+        listMenuItemView.setGroupDividerEnabled(z);
+        f97 f97Var = (f97) view;
+        if (this.c) {
+            listMenuItemView.setForceShowIcon(true);
+        }
+        f97Var.a(getItem(i));
+        return view;
+    }
+
+    @Override
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

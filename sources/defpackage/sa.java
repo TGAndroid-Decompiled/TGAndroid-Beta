@@ -1,31 +1,21 @@
 package defpackage;
+public final class sa {
+    public final String a;
+    public final int b;
+    public transient String c;
 
-import android.animation.ValueAnimator;
-public final class sa implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ta b;
-    public final fa3 c;
-
-    public sa(ta taVar, fa3 fa3Var, byte b) {
-        this.a = b;
-        this.b = taVar;
-        this.c = fa3Var;
+    public sa(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        fa3 fa3Var = this.c;
-        ta taVar = this.b;
-        switch (b) {
-            case 0:
-                taVar.f = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                fa3Var.invalidate();
-                return;
-            default:
-                taVar.f = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                fa3Var.invalidate();
-                return;
+    public final String toString() {
+        String str = this.c;
+        if (str == null) {
+            String format = String.format("%s:%d", this.a, Integer.valueOf(this.b));
+            this.c = format;
+            return format;
         }
+        return str;
     }
 }

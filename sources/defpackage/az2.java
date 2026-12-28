@@ -1,44 +1,99 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ContactsActivity;
-public final class az2 extends fp9 {
-    public boolean a;
-    public boolean b;
-    public final ContactsActivity c;
+import android.text.Editable;
+import android.text.Html;
+import java.util.ArrayDeque;
+import org.xml.sax.Attributes;
+import org.xml.sax.ContentHandler;
+import org.xml.sax.Locator;
+import org.xml.sax.XMLReader;
+public final class az2 implements Html.TagHandler, ContentHandler {
+    public ContentHandler a;
+    public Editable b;
+    public final ArrayDeque c = new ArrayDeque();
 
-    public az2(ContactsActivity contactsActivity) {
-        this.c = contactsActivity;
+    public az2(q7i q7iVar) {
+    }
+
+    public static String a(String str, Attributes attributes) {
+        int length = attributes.getLength();
+        for (int i = 0; i < length; i++) {
+            if (str.equals(attributes.getLocalName(i))) {
+                return attributes.getValue(i);
+            }
+        }
+        return null;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            ContactsActivity contactsActivity = this.c;
-            if (contactsActivity.H && contactsActivity.y) {
-                an.x1(contactsActivity.getParentActivity().getCurrentFocus());
-            }
-            this.b = true;
-            return;
-        }
-        this.b = false;
+    public final void characters(char[] cArr, int i, int i2) {
+        this.a.characters(cArr, i, i2);
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.s != null && !contactsActivity.H) {
-            if (i2 > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (i2 != 0 && this.a && (z || this.b)) {
-                contactsActivity.w = !z;
-                contactsActivity.m0();
-            }
-            this.a = true;
+    public final void endDocument() {
+        this.a.endDocument();
+    }
+
+    @Override
+    public final void endElement(String str, String str2, String str3) {
+        if (!((Boolean) this.c.removeLast()).booleanValue()) {
+            this.a.endElement(str, str2, str3);
         }
+        q7i.F1(false, str2, this.b, null);
+    }
+
+    @Override
+    public final void endPrefixMapping(String str) {
+        this.a.endPrefixMapping(str);
+    }
+
+    @Override
+    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
+        if (this.a == null) {
+            this.b = editable;
+            this.a = xMLReader.getContentHandler();
+            xMLReader.setContentHandler(this);
+            this.c.addLast(Boolean.FALSE);
+        }
+    }
+
+    @Override
+    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
+        this.a.ignorableWhitespace(cArr, i, i2);
+    }
+
+    @Override
+    public final void processingInstruction(String str, String str2) {
+        this.a.processingInstruction(str, str2);
+    }
+
+    @Override
+    public final void setDocumentLocator(Locator locator) {
+        this.a.setDocumentLocator(locator);
+    }
+
+    @Override
+    public final void skippedEntity(String str) {
+        this.a.skippedEntity(str);
+    }
+
+    @Override
+    public final void startDocument() {
+        this.a.startDocument();
+    }
+
+    @Override
+    public final void startElement(String str, String str2, String str3, Attributes attributes) {
+        boolean F1 = q7i.F1(true, str2, this.b, attributes);
+        this.c.addLast(Boolean.valueOf(F1));
+        if (!F1) {
+            this.a.startElement(str, str2, str3, attributes);
+        }
+    }
+
+    @Override
+    public final void startPrefixMapping(String str, String str2) {
+        this.a.startPrefixMapping(str, str2);
     }
 }

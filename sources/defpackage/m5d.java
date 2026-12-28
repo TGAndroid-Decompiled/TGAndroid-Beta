@@ -1,26 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class m5d extends TLMethod {
-    public int hash;
+public enum m5d implements TLEnum {
+    codeTypeCall(1948046307),
+    codeTypeFlashCall(577556219),
+    codeTypeFragmentSms(116234636),
+    codeTypeMissedCall(-702884114),
+    codeTypeSms(1923290508);
+    
+    private final int constructor;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_AvailableEffects.TLdeserialize(inputSerializedData, i, z);
+    m5d(int i) {
+        this.constructor = i;
     }
 
     @Override
-    public final String getName() {
-        return "messages.getAvailableEffects";
+    public final boolean is(TLObject tLObject) {
+        return emb.d(this, tLObject);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-559805895);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

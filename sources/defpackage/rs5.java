@@ -1,38 +1,37 @@
 package defpackage;
+public final class rs5 extends wp6 {
+    public final byte g;
+    public final String h;
+    public final String i;
 
-import java.util.Arrays;
-public final class rs5 extends yl2 {
-    public byte[] s;
-    public volatile boolean w;
-    public byte[] x;
+    public rs5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
+    }
 
     @Override
-    public final void a() {
-        try {
-            this.r.open(this.b);
-            int i = 0;
-            int i2 = 0;
-            while (i != -1 && !this.w) {
-                byte[] bArr = this.s;
-                if (bArr.length < i2 + 16384) {
-                    bArr = Arrays.copyOf(bArr, bArr.length + 16384);
-                    this.s = bArr;
-                }
-                i = this.r.read(bArr, i2, 16384);
-                if (i != -1) {
-                    i2 += i;
-                }
-            }
-            if (!this.w) {
-                this.x = Arrays.copyOf(this.s, i2);
-            }
-        } finally {
-            lpg.a(this.r);
+    public final void a(eog eogVar) {
+        switch (this.g) {
+            case 0:
+                eogVar.i(this);
+                return;
+            default:
+                eogVar.s(this);
+                return;
         }
     }
 
     @Override
-    public final void p() {
-        this.w = true;
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
+        }
     }
 }

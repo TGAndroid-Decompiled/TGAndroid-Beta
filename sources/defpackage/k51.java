@@ -1,55 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-public final class k51 extends l41 {
-    public final tj9 a;
-    public final ip b;
-    public final ip c;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class k51 implements AutoCloseable {
+    public final String[] a;
+    public final ArrayDeque b;
 
-    public k51(Context context, krd krdVar) {
-        super(context, krdVar);
-        int i = ord.qj;
-        getThemedColor(i);
-        setBackground(getThemedColor(ord.oj));
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, tzg.h(56.0f, 48.0f, 8388627));
-        getThemedColor(i);
-        getThemedColor(ord.pj);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, tzg.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        ip ipVar = new ip(context, true, true, true);
-        this.b = ipVar;
-        ipVar.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
-        qsd.U(ipVar, i, krdVar);
-        ipVar.setTextSize(an.M(14.0f));
-        ipVar.setTypeface(an.o());
-        ipVar.setEllipsizeByGradient(true);
-        linearLayout.addView(ipVar, tzg.o(-1, 20));
-        ip ipVar2 = new ip(context, true, true, true);
-        this.c = ipVar2;
-        ipVar2.setPadding(an.M(4.0f), 0, an.M(4.0f), 0);
-        qsd.U(ipVar2, i, krdVar);
-        ipVar2.setTypeface(Typeface.SANS_SERIF);
-        ipVar2.setTextSize(an.M(13.0f));
-        ipVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(ipVar2, tzg.o(-1, 18));
+    public k51(Object obj, String str, ArrayDeque arrayDeque) {
+        this.b = arrayDeque;
+        if (obj != null) {
+            arrayDeque.addFirst(new j51(obj, str));
+            if (Log.isLoggable("CarApp.Bun", 2)) {
+                int min = Math.min(arrayDeque.size(), 11);
+                String[] strArr = this.a;
+                if (strArr == null) {
+                    strArr = new String[12];
+                    this.a = strArr;
+                }
+                String str2 = strArr[min];
+                if (str2 == null) {
+                    char[] cArr = new char[min];
+                    Arrays.fill(cArr, ' ');
+                    String str3 = new String(cArr);
+                    if (min == 11) {
+                        str2 = str3.concat("...");
+                    } else {
+                        str2 = str3;
+                    }
+                    this.a[min] = str2;
+                }
+                Log.v("CarApp.Bun", str2.concat(m51.i(obj.getClass()) + " " + str));
+            }
+        }
+    }
+
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        ArrayDeque arrayDeque = this.b;
+        int min = Math.min(arrayDeque.size(), 8);
+        Iterator descendingIterator = arrayDeque.descendingIterator();
+        while (descendingIterator.hasNext()) {
+            int i = min - 1;
+            if (min <= 0) {
+                break;
+            }
+            sb.append(((j51) descendingIterator.next()).a());
+            min = i;
+        }
+        if (descendingIterator.hasNext()) {
+            sb.append("[...]");
+        }
+        return sb.toString();
     }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
-    }
-
-    @Override
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
+    public final void close() {
+        this.b.removeFirst();
     }
 }

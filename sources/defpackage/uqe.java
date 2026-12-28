@@ -1,38 +1,29 @@
 package defpackage;
-
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.LinearLayout;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
-public final class uqe extends LinearLayout {
-    public final yqe a;
-
-    public uqe(yqe yqeVar, Activity activity) {
-        super(activity);
-        this.a = yqeVar;
+public enum uqe extends vre {
+    public uqe() {
+        super("Comment", 46);
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        VoIPServiceState sharedState = VoIPService.getSharedState();
-        CharSequence text = this.a.I.getText();
-        if (sharedState != null && !TextUtils.isEmpty(text)) {
-            StringBuilder sb = new StringBuilder(text);
-            sb.append(", ");
-            if (sharedState.getPrivateCall() != null && sharedState.getPrivateCall().video) {
-                sb.append(qo6.M0(2131742742, null));
-            } else {
-                sb.append(qo6.M0(2131742745, null));
+    public final void c(fpe fpeVar, xl1 xl1Var) {
+        voe voeVar = fpeVar.n;
+        char i = xl1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != 65535) {
+                    voeVar.e.append(xl1Var.g('-', 0));
+                    return;
+                }
+                fpeVar.l(this);
+                fpeVar.i();
+                fpeVar.c = vre.a;
+                return;
             }
-            long callDuration = sharedState.getCallDuration();
-            if (callDuration > 0) {
-                sb.append(", ");
-                sb.append(qo6.z((int) (callDuration / 1000)));
-            }
-            accessibilityNodeInfo.setText(sb);
+            fpeVar.a(vre.o0);
+            return;
         }
+        fpeVar.m(this);
+        xl1Var.a();
+        voeVar.e.append((char) 65533);
     }
 }

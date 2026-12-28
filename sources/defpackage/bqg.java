@@ -1,17 +1,25 @@
 package defpackage;
-public final class bqg implements t68 {
-    public static final bqg a = new Object();
-
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)));
+public final class bqg extends yog {
+    @Override
+    public final void a(long j, Object obj) {
+        ((mcg) ((smg) y1h.l(j, obj))).a = false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void b(blg blgVar, blg blgVar2, long j) {
+        smg smgVar = (smg) y1h.l(j, blgVar);
+        smg smgVar2 = (smg) y1h.l(j, blgVar2);
+        int size = smgVar.size();
+        int size2 = smgVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((mcg) smgVar).a) {
+                smgVar = smgVar.i(size2 + size);
+            }
+            smgVar.addAll(smgVar2);
         }
-        throw new ClassCastException();
+        if (size > 0) {
+            smgVar2 = smgVar;
+        }
+        y1h.d(j, blgVar, smgVar2);
     }
 }

@@ -1,18 +1,22 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
+import android.os.Parcel;
 import android.os.Parcelable;
-public abstract class p2g {
-    public static Object a(Bundle bundle) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            return t4.g(bundle);
-        }
-        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
-        if (Intent.class.isInstance(parcelable)) {
-            return parcelable;
-        }
-        return null;
+import java.util.ArrayList;
+public final class p2g extends c4 {
+    public static final Parcelable.Creator<p2g> CREATOR = new r37((byte) 24);
+    public final ArrayList a;
+
+    public p2g(ArrayList arrayList) {
+        arrayList.getClass();
+        this.a = arrayList;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = wwh.r(parcel, 20293);
+        wwh.p(parcel, 1, this.a);
+        wwh.s(parcel, r);
     }
 }

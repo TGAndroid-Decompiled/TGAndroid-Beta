@@ -1,27 +1,50 @@
 package defpackage;
-public final class yk0 {
-    public int a;
-    public int b;
-    public String c;
 
-    public static g1 a() {
-        ?? obj = new Object();
-        obj.b = 0;
-        obj.c = "";
-        return obj;
+import java.lang.ref.WeakReference;
+public final class yk0 implements Runnable {
+    public final byte a;
+    public final WeakReference b;
+
+    public yk0(kl0 kl0Var, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new WeakReference(kl0Var);
+                return;
+            default:
+                this.b = new WeakReference(kl0Var);
+                return;
+        }
     }
 
-    public final String toString() {
-        gnf gnfVar;
-        int i = this.a;
-        int i2 = vsf.a;
-        puf pufVar = gnf.c;
-        Integer valueOf = Integer.valueOf(i);
-        if (!pufVar.containsKey(valueOf)) {
-            gnfVar = gnf.RESPONSE_CODE_UNSPECIFIED;
-        } else {
-            gnfVar = (gnf) pufVar.get(valueOf);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        WeakReference weakReference = this.b;
+        switch (b) {
+            case 0:
+                if (weakReference.get() != null) {
+                    ((zk0) weakReference.get()).Y();
+                    return;
+                }
+                return;
+            case 1:
+                if (weakReference.get() != null) {
+                    ((kl0) weakReference.get()).n = false;
+                    return;
+                }
+                return;
+            default:
+                if (weakReference.get() != null) {
+                    ((kl0) weakReference.get()).o = false;
+                    return;
+                }
+                return;
         }
-        return qz6.o("Response Code: ", gnfVar.toString(), ", Debug Message: ", this.c);
+    }
+
+    public yk0(zk0 zk0Var) {
+        this.a = (byte) 0;
+        this.b = new WeakReference(zk0Var);
     }
 }

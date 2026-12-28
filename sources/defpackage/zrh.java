@@ -1,12 +1,17 @@
 package defpackage;
+public final class zrh implements mz7 {
+    public static final zrh a = new Object();
 
-import java.util.concurrent.Executor;
-public final class zrh {
-    public final Executor a;
-    public final Runnable b;
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
+    }
 
-    public zrh(Runnable runnable, Executor executor) {
-        this.a = executor;
-        this.b = runnable;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

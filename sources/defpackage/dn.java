@@ -1,103 +1,106 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Picture;
-import android.text.TextUtils;
-public abstract class dn extends kj6 implements ag4 {
-    public final bg4 U0;
-    public Picture V0;
-    public float W0;
-    public int X0;
-    public Paint Y0;
+import android.graphics.Rect;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class dn {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public long i;
+    public boolean j;
+    public float k;
+    public final en l;
 
-    public dn(Context context) {
-        super(context);
-        this.U0 = new bg4(0, this, d93.h, 320L, 1.0f);
-        this.X0 = 0;
+    public dn(en enVar) {
+        this.l = enVar;
     }
 
-    @Override
-    public final void e0(float f, int i) {
-        if (f == 1.0f) {
-            if (this.V0 != null) {
-                this.V0 = null;
-                super.setLayerType(this.X0, this.Y0);
+    public final void a() {
+        float f;
+        long j;
+        en enVar = this.l;
+        boolean z = enVar.f;
+        ArrayList arrayList = enVar.c;
+        Rect rect = enVar.b;
+        float f2 = 0.0f;
+        this.h = 0.0f;
+        float b = b();
+        float c = c();
+        for (int i = 0; i < 20; i++) {
+            float b2 = b();
+            float c2 = c();
+            float f3 = 2.1474836E9f;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                float f4 = ((dn) arrayList.get(i2)).c - b2;
+                float f5 = ((dn) arrayList.get(i2)).d - c2;
+                float f6 = (f5 * f5) + (f4 * f4);
+                if (f6 < f3) {
+                    f3 = f6;
+                }
             }
-            invalidate();
+            if (f3 > f2) {
+                b = b2;
+                c = c2;
+                f2 = f3;
+            }
         }
-    }
-
-    @Override
-    public int getLayerType() {
-        return this.X0;
-    }
-
-    public final void n(Canvas canvas, float f, float f2) {
-        if (f >= 1.0f && f2 == 0.0f) {
-            super.onDraw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.translate(0.0f, f2);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f * 255.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public final boolean o(CharSequence charSequence, boolean z) {
-        CharSequence text = getText();
-        if (TextUtils.equals(text, charSequence)) {
-            return l(charSequence, false);
-        }
-        bg4 bg4Var = this.U0;
-        if (z && isAttachedToWindow() && isLaidOut() && getVisibility() == 0 && getAlpha() > 0.0f && getWidth() > 0 && getHeight() > 0 && !TextUtils.isEmpty(text)) {
-            Picture picture = new Picture();
-            n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
-            picture.endRecording();
-            bg4Var.c(0.0f);
-            this.V0 = picture;
-            this.W0 = getTranslationX();
-            super.setLayerType(0, null);
-            bg4Var.a(1.0f);
+        if (z) {
+            f = 0.8f;
         } else {
-            bg4Var.c(1.0f);
-            if (this.V0 != null) {
-                this.V0 = null;
-                super.setLayerType(this.X0, this.Y0);
+            f = 0.5f;
+        }
+        this.c = b;
+        if (b > rect.width() * f) {
+            this.a = rect.width() * f;
+        } else {
+            float width = rect.width() * f;
+            this.a = width;
+            if (this.c > width) {
+                this.c = width - 0.1f;
             }
-            invalidate();
         }
-        invalidate();
-        return l(charSequence, false);
+        h1g h1gVar = Utilities.c;
+        this.b = h50.B(Math.abs(((int) h1gVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, rect.height() * 0.45f);
+        if (z) {
+            float B = h50.B(Math.abs(((int) h1gVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            this.f = B;
+            this.g = (((Math.abs(((int) h1gVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
+            this.d = h50.B(Math.abs(((int) h1gVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
+            this.e = rect.height() + this.f;
+            j = Math.abs(((int) h1gVar.nextLong()) % 600) + 1000;
+            this.i = j;
+        } else {
+            float B2 = h50.B(Math.abs(((int) h1gVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            this.f = B2;
+            this.g = (((Math.abs(((int) h1gVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
+            this.d = c;
+            this.e = c + rect.height();
+            j = 1800;
+            this.i = 1800L;
+        }
+        this.i = ((float) j) / 1.75f;
+        this.j = h1gVar.nextBoolean();
+        this.k = ((((int) h1gVar.nextLong()) % 100) / 100.0f) * 20.0f;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.V0 == null) {
-            super.onDraw(canvas);
-            return;
+    public final float b() {
+        en enVar = this.l;
+        boolean z = enVar.f;
+        Rect rect = enVar.b;
+        if (z) {
+            float width = rect.width() * 1.5f;
+            return h50.B(Math.abs(((int) Utilities.c.nextLong()) % 100), 100.0f, width, rect.width() * (-0.25f));
         }
-        float f = this.U0.f;
-        int M = an.M(6.0f);
-        canvas.save();
-        canvas.translate(this.W0 - getTranslationX(), (-M) * f);
-        float f2 = 1.0f - f;
-        canvas.saveLayerAlpha(0.0f, 0.0f, this.V0.getWidth(), this.V0.getHeight(), (int) (255.0f * f2));
-        canvas.drawPicture(this.V0);
-        canvas.restore();
-        canvas.restore();
-        n(canvas, f, M * f2);
+        return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * rect.width();
     }
 
-    @Override
-    public final void setLayerType(int i, Paint paint) {
-        this.X0 = i;
-        this.Y0 = paint;
-        if (this.V0 == null) {
-            super.setLayerType(i, paint);
-        }
+    public final float c() {
+        return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * this.l.b.height() * 0.5f;
     }
 }

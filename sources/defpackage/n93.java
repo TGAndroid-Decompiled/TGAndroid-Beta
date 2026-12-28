@@ -1,78 +1,113 @@
 package defpackage;
 
-import android.database.DataSetObserver;
-import org.telegram.ui.ProfileActivity;
-public final class n93 extends DataSetObserver {
-    public final byte a;
-    public final Object b;
+import android.net.Uri;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+public final class n93 {
+    public static final int i = 0;
+    public final Uri a;
+    public final byte b;
+    public final byte[] c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final String g;
+    public final byte h;
 
-    public n93(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        oz6.a("media3.datasource");
     }
 
-    @Override
-    public final void onChanged() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                izb izbVar = (izb) obj;
-                izbVar.a = true;
-                izbVar.notifyDataSetChanged();
-                return;
-            case 1:
-                sk6 sk6Var = (sk6) obj;
-                if (sk6Var.S.isShowing()) {
-                    sk6Var.f();
-                    return;
-                }
-                return;
-            case 2:
-                e99 e99Var = (e99) obj;
-                ProfileActivity profileActivity = e99Var.n;
-                int realCount = profileActivity.r0.getRealCount();
-                if (profileActivity.E0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.Q.I) {
-                    profileActivity.E0 = (byte) 1;
-                }
-                e99Var.a(false);
-                e99Var.b(1.0f);
-                if (profileActivity.u0 != null) {
-                    if (profileActivity.W0.y()) {
-                        an.i3(new d99(e99Var, (byte) 0), 500L);
-                        return;
-                    } else {
-                        e99Var.c();
-                        return;
-                    }
-                }
-                return;
-            default:
-                ((poe) obj).f();
-                return;
+    public n93(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        if (j >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        evh.f(z);
+        if (j >= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        evh.f(z2);
+        evh.f((j2 > 0 || j2 == -1) ? true : z3);
+        uri.getClass();
+        this.a = uri;
+        this.b = i2;
+        this.c = (bArr == null || bArr.length == 0) ? null : null;
+        this.d = DesugarCollections.unmodifiableMap(new HashMap(map));
+        this.e = j;
+        this.f = j2;
+        this.g = str;
+        this.h = i3;
     }
 
-    @Override
-    public final void onInvalidated() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                izb izbVar = (izb) obj;
-                izbVar.a = false;
-                izbVar.notifyDataSetInvalidated();
-                return;
-            case 1:
-                ((sk6) obj).dismiss();
-                return;
-            case 2:
-            default:
-                super.onInvalidated();
-                return;
-            case 3:
-                ((poe) obj).f();
-                return;
+    public final m93 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        obj.h = this.h;
+        return obj;
+    }
+
+    public final n93 b(long j) {
+        long j2 = this.f;
+        long j3 = -1;
+        if (j2 != -1) {
+            j3 = j2 - j;
         }
+        long j4 = j3;
+        if (j == 0 && j2 == j4) {
+            return this;
+        }
+        String str = this.g;
+        byte b = this.h;
+        return new n93(this.a, this.b, this.c, this.d, this.e + j, j4, str, b);
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("DataSpec[");
+        byte b = this.b;
+        if (b != 1) {
+            if (b != 2) {
+                if (b == 3) {
+                    str = "HEAD";
+                } else {
+                    vce.a();
+                    return null;
+                }
+            } else {
+                str = "POST";
+            }
+        } else {
+            str = "GET";
+        }
+        sb.append(str);
+        sb.append(" ");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.e);
+        sb.append(", ");
+        sb.append(this.f);
+        sb.append(", ");
+        sb.append(this.g);
+        sb.append(", ");
+        return emb.k(sb, this.h, "]");
+    }
+
+    public n93(long j, Uri uri) {
+        this(uri, 1, null, Collections.EMPTY_MAP, j, -1L, null, 0);
     }
 }

@@ -1,63 +1,45 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-public final class vka implements qhe {
-    public final byte a;
-    public final yka b;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import java.util.HashMap;
+public final class vka {
+    public int a;
+    public HashMap b;
 
-    public vka(yka ykaVar, byte b) {
-        this.a = b;
-        this.b = ykaVar;
+    public static void a(int i, int i2) {
+        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        yka ykaVar = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                ArrayList arrayList = ykaVar.a2;
-                ak7 ak7Var = ykaVar.p2;
-                ykaVar.h2 = str;
-                byte b2 = ykaVar.l2;
-                if (b2 != 1) {
-                    if (b2 != 2) {
-                        if (b2 == 3) {
-                            ykaVar.d1(false, true);
-                            ykaVar.a1(true);
-                            return;
-                        }
-                        return;
-                    } else if (TextUtils.isEmpty(str)) {
-                        an.r(ak7Var);
-                        arrayList.clear();
-                        arrayList.addAll(jq0.f(ykaVar.k2.id));
-                        ykaVar.d1(false, true);
-                        ykaVar.a1(true);
-                        return;
-                    } else {
-                        an.r(ak7Var);
-                        an.i3(ak7Var, 350L);
-                        return;
-                    }
-                }
-                an.r(ak7Var);
-                an.i3(ak7Var, 350L);
-                return;
-            default:
-                List list = (List) obj;
-                ArrayList arrayList2 = ykaVar.a2;
-                if (!TextUtils.isEmpty(ykaVar.h2)) {
-                    arrayList2.clear();
-                    arrayList2.addAll(list);
-                    ykaVar.e1(true, true);
-                    ykaVar.a1(true);
-                    return;
-                }
-                return;
+    public static b99 b(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] == 0 && y21.a) {
+            tg4.d(GLES20.glGetShaderInfoLog(glCreateShader));
         }
+        int i2 = iArr[0];
+        b99 b99Var = new b99((byte) 5);
+        b99Var.b = glCreateShader;
+        b99Var.c = i2;
+        return b99Var;
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i != 0) {
+            GLES20.glDeleteShader(i);
+        }
+        if (i2 != 0) {
+            GLES20.glDeleteShader(i2);
+        }
+        if (i3 != 0) {
+            GLES20.glDeleteProgram(i);
+        }
+    }
+
+    public final int d(String str) {
+        return ((Integer) this.b.get(str)).intValue();
     }
 }

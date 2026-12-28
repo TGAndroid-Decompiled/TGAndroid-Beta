@@ -1,19 +1,17 @@
 package defpackage;
+public final class b7h implements mz7 {
+    public static final b7h a = new Object();
 
-import java.nio.ByteBuffer;
-public abstract class b7h {
-    public final mt7 a(ot7 ot7Var) {
-        boolean z;
-        ByteBuffer byteBuffer = ot7Var.c;
-        byteBuffer.getClass();
-        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.f(z);
-        return b(ot7Var, byteBuffer);
+    static {
+        fhg.l(emb.p(p9g.class, new o8g(1)));
     }
 
-    public abstract mt7 b(ot7 ot7Var, ByteBuffer byteBuffer);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

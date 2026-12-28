@@ -1,43 +1,55 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class o89 implements View.OnClickListener {
+import android.text.TextUtils;
+public final class o89 implements d8f {
     public final byte a;
-    public final b99 b;
+    public final w89 b;
+    public final String c;
 
-    public o89(b99 b99Var, byte b) {
+    public o89(w89 w89Var, String str, byte b) {
         this.a = b;
-        this.b = b99Var;
+        this.b = w89Var;
+        this.c = str;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void a(Object obj) {
         byte b = this.a;
-        b99 b99Var = this.b;
+        boolean z = false;
+        String str = this.c;
+        w89 w89Var = this.b;
+        f79 f79Var = (f79) obj;
         switch (b) {
             case 0:
-                ProfileActivity profileActivity = b99Var.e;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.w3();
-                return;
-            case 1:
-                ProfileActivity profileActivity2 = b99Var.e;
-                profileActivity2.getMessagesController().N3(profileActivity2, profileActivity2.getMessagesController().b2(Long.valueOf(profileActivity2.h1)), null, profileActivity2.getClassGuid(), null, false, false);
+                if (TextUtils.equals(w89Var.d, str)) {
+                    if (w89Var.x0 == null) {
+                        z = true;
+                    }
+                    w89Var.x0 = f79Var;
+                    if (!w89Var.z0) {
+                        if (z) {
+                            w89Var.w0.a(f79Var);
+                            w89Var.invalidate();
+                            return;
+                        }
+                        w89Var.i1(f79Var);
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                ProfileActivity profileActivity3 = b99Var.e;
-                profileActivity3.a5 = !profileActivity3.a5;
-                if (!profileActivity3.Z4) {
-                    profileActivity3.Z4 = true;
-                }
-                profileActivity3.G3();
-                view.requestLayout();
-                profileActivity3.d.g(profileActivity3.S3);
-                int i = profileActivity3.F6;
-                if (i >= 0) {
-                    profileActivity3.c.g1(i, profileActivity3.G6 - profileActivity3.a.getPaddingTop());
+                if (TextUtils.equals(w89Var.e, str)) {
+                    w89Var.y0 = f79Var;
+                    if (w89Var.z0 && w89Var.A0 && w89Var.E0) {
+                        w89Var.E0 = false;
+                        w89Var.D0 = System.currentTimeMillis() + 60000;
+                        w89Var.F2 = -1;
+                    }
+                    if (w89Var.z0) {
+                        w89Var.i1(f79Var);
+                        return;
+                    }
                     return;
                 }
                 return;

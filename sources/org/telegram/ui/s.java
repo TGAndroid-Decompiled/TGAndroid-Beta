@@ -1,204 +1,263 @@
 package org.telegram.ui;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.util.Property;
 import android.view.View;
-import android.view.WindowManager;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import java.util.ArrayList;
-import org.telegram.ui.Components.Crop.CropAreaView;
-public final class s extends AnimatorListenerAdapter {
-    public final byte a;
-    public final PhotoViewer b;
+import java.util.List;
+import org.telegram.ui.Components.ClippingImageView;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.PhotoViewer;
+public final class s implements ViewTreeObserver.OnPreDrawListener {
+    public final ClippingImageView[] a;
+    public final ViewGroup.LayoutParams b;
+    public final float c;
+    public final ol8 d;
+    public final float e;
+    public final nl8 f;
+    public final List h;
+    public final Integer n;
+    public final PhotoViewer r;
 
-    public s(PhotoViewer photoViewer, int i) {
-        this.b = photoViewer;
-        this.a = i;
+    public s(PhotoViewer photoViewer, ClippingImageView[] clippingImageViewArr, ViewGroup.LayoutParams layoutParams, float f, ol8 ol8Var, float f2, nl8 nl8Var, List list, Integer num) {
+        this.r = photoViewer;
+        this.a = clippingImageViewArr;
+        this.b = layoutParams;
+        this.c = f;
+        this.d = ol8Var;
+        this.e = f2;
+        this.f = nl8Var;
+        this.h = list;
+        this.n = num;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        boolean z;
+    public final boolean onPreDraw() {
         int i;
-        yt8 yt8Var;
         int i2;
-        boolean z2;
-        PhotoViewer photoViewer = this.b;
-        byte b = photoViewer.w4;
-        int i3 = 8;
-        if (b == 1) {
-            photoViewer.G1.a();
-            u83 u83Var = photoViewer.G1.b;
-            u83Var.d = null;
-            u83Var.N = false;
-            photoViewer.Y0.setVisibility(8);
-            photoViewer.G1.setVisibility(8);
-            CropAreaView cropAreaView = photoViewer.G1.b.a;
-            cropAreaView.r0 = 0.0f;
-            cropAreaView.s0 = 1.0f;
-            cropAreaView.t0 = 0.0f;
-            cropAreaView.u0 = 0.0f;
-            cropAreaView.invalidate();
-        } else if (b == 2) {
-            try {
-                photoViewer.i0.removeView(photoViewer.M1);
-            } catch (Exception e) {
-                mk4.g(e, true);
-            }
-            photoViewer.M1 = null;
-        } else if (b == 3) {
-            photoViewer.P1.j0(false);
-            try {
-                photoViewer.i0.removeView(photoViewer.P1.getView());
-            } catch (Exception e2) {
-                mk4.g(e2, true);
-            }
-            photoViewer.P1 = null;
-        } else if (b == 4) {
-            photoViewer.S1 = true;
-            photoViewer.i0.invalidate();
-            photoViewer.i0.post(new wi8(this, photoViewer.R1, (byte) 14));
-            photoViewer.R1 = null;
-            photoViewer.x5.m(false, true);
-            photoViewer.y5.m(false, true);
-        } else if (b == 5) {
-            photoViewer.s5.setVisibility(8);
-            fu8 fu8Var = photoViewer.s5;
-            fu8Var.d = null;
-            fu8Var.a.u(false, null, 0L, 0.0f);
+        float c;
+        float f;
+        float f2;
+        int i3;
+        boolean z;
+        int i4;
+        float f3;
+        int i5;
+        int i6;
+        PhotoViewer photoViewer = this.r;
+        Rect rect = photoViewer.w2;
+        PhotoViewer.BackgroundDrawable backgroundDrawable = photoViewer.P0;
+        float[][] fArr = photoViewer.m4;
+        ClippingImageView[] clippingImageViewArr = this.a;
+        if (clippingImageViewArr.length > 1) {
+            clippingImageViewArr[1].setAlpha(1.0f);
+            ClippingImageView clippingImageView = clippingImageViewArr[1];
+            Drawable[] drawableArr = PhotoViewer.i9;
+            clippingImageView.setAdditionalTranslationX(-rect.left);
         }
-        photoViewer.r6 = null;
-        byte b2 = photoViewer.w4;
-        photoViewer.w4 = this.a;
-        ka6 ka6Var = photoViewer.d0().P;
-        if (photoViewer.w4 != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ka6Var.b(z);
-        ka6 ka6Var2 = photoViewer.O1;
-        if (ka6Var2 != null) {
-            if (photoViewer.w4 != 3) {
-                z2 = true;
+        ClippingImageView clippingImageView2 = clippingImageViewArr[0];
+        float translationX = clippingImageView2.getTranslationX();
+        Drawable[] drawableArr2 = PhotoViewer.i9;
+        clippingImageView2.setTranslationX(translationX + rect.left);
+        photoViewer.k0.getViewTreeObserver().removeOnPreDrawListener(this);
+        int i7 = photoViewer.g2;
+        ViewGroup.LayoutParams layoutParams = this.b;
+        if (i7 == 1) {
+            if (!photoViewer.s) {
+                i5 = nm.m;
             } else {
-                z2 = false;
+                i5 = 0;
             }
-            ka6Var2.b(z2);
-        }
-        if (photoViewer.w4 != 3) {
-            photoViewer.b6 = 0.0f;
-        }
-        if (photoViewer.g2 == 1) {
-            photoViewer.G1.setVisibility(0);
-        }
-        if (photoViewer.g2 == 11 && (b2 == 3 || b2 == 2 || b2 == 1 || b2 == 4)) {
-            photoViewer.e6 = photoViewer.j6;
-            photoViewer.f6 = photoViewer.k6;
-            photoViewer.g6 = photoViewer.l6;
-            photoViewer.h6 = photoViewer.m6;
+            float f4 = i5;
+            float measuredHeight = (photoViewer.G1.getMeasuredHeight() - nm.M(64.0f)) - f4;
+            float min = Math.min(photoViewer.G1.getMeasuredWidth(), measuredHeight) - (nm.M(16.0f) << 1);
+            float measuredWidth = photoViewer.G1.getMeasuredWidth() / 2.0f;
+            float f5 = (measuredHeight / 2.0f) + f4;
+            float f6 = min / 2.0f;
+            float f7 = f5 - f6;
+            float f8 = (f5 + f6) - f7;
+            f = Math.max(((measuredWidth + f6) - (measuredWidth - f6)) / layoutParams.width, f8 / layoutParams.height);
+            c = ((f8 - (layoutParams.height * f)) / 2.0f) + f7;
+            int measuredWidth2 = photoViewer.k0.getMeasuredWidth();
+            f2 = h50.c(layoutParams.width, f, (measuredWidth2 - i6) - rect.right, 2.0f) + rect.left;
         } else {
-            float A1 = photoViewer.A1(false);
-            photoViewer.g6 = A1;
-            photoViewer.c6 = A1;
-            photoViewer.J2(A1);
-            photoViewer.e6 = 0.0f;
-            photoViewer.f6 = 0.0f;
-        }
-        photoViewer.q6 = -1;
-        photoViewer.i0.invalidate();
-        a0 a0Var = photoViewer.l7;
-        if (a0Var != null) {
-            PhotoViewer photoViewer2 = a0Var.d;
-            photoViewer2.d = a0Var.c;
-            WindowManager.LayoutParams layoutParams = photoViewer2.h0;
-            layoutParams.flags = -2147286784;
-            layoutParams.softInputMode = 272;
-            photoViewer2.k0.setFocusable(false);
-            photoViewer2.i0.setFocusable(false);
-            photoViewer2.P0.setAlpha(255);
-            photoViewer2.i0.setAlpha(1.0f);
-            PhotoViewer photoViewer3 = a0Var.d;
-            ArrayList arrayList = a0Var.b;
-            int i4 = a0Var.a;
-            photoViewer3.e1(null, null, null, null, arrayList, null, null, i4, a0Var.c.M((vh7) arrayList.get(i4), null, a0Var.a, true, false));
-            photoViewer.l7 = null;
-            lt8 lt8Var = new lt8();
-            lt8Var.c = false;
-            photoViewer.v2(false, false, lt8Var);
-            photoViewer.v2(true, true, lt8Var);
-            return;
-        }
-        AnimatorSet animatorSet = new AnimatorSet();
-        ArrayList arrayList2 = new ArrayList();
-        dr0 dr0Var = photoViewer.T0;
-        Property property = View.TRANSLATION_Y;
-        arrayList2.add(ObjectAnimator.ofFloat(dr0Var, property, 0.0f));
-        dr0 dr0Var2 = photoViewer.T0;
-        Property property2 = View.ALPHA;
-        arrayList2.add(ObjectAnimator.ofFloat(dr0Var2, property2, 1.0f));
-        umb umbVar = photoViewer.r5;
-        if (umbVar != null) {
-            arrayList2.add(ObjectAnimator.ofFloat(umbVar, property2, 1.0f));
-        }
-        js8 js8Var = photoViewer.u5;
-        if (js8Var != null) {
-            arrayList2.add(ObjectAnimator.ofFloat(js8Var, property2, 1.0f));
-        }
-        arrayList2.add(ObjectAnimator.ofFloat(photoViewer.W0, property, 0.0f));
-        if (photoViewer.g2 != 1) {
-            arrayList2.add(ObjectAnimator.ofFloat(photoViewer.J, property, 0.0f));
-        }
-        if (photoViewer.m2) {
-            arrayList2.add(ObjectAnimator.ofFloat(photoViewer.U1, property, 0.0f));
-        }
-        int i5 = photoViewer.g2;
-        if (i5 != 0 && i5 != 4) {
-            if (i5 == 1) {
-                arrayList2.add(ObjectAnimator.ofFloat(photoViewer.G1, property2, 1.0f));
+            float measuredWidth3 = photoViewer.k0.getMeasuredWidth() / layoutParams.width;
+            Point point = nm.q;
+            int i8 = point.y;
+            if (!photoViewer.s) {
+                i = nm.m;
+            } else {
+                i = 0;
             }
-        } else {
-            arrayList2.add(ObjectAnimator.ofFloat(photoViewer.R0, property2, 1.0f));
-            arrayList2.add(ObjectAnimator.ofFloat(photoViewer.S0, property2, 1.0f));
-        }
-        if (photoViewer.i1.getTag() != null) {
-            e7 e7Var = photoViewer.i1;
-            if (photoViewer.h2) {
-                i2 = 8;
+            float min2 = Math.min(measuredWidth3, (i8 + i) / layoutParams.height);
+            if (photoViewer.g2 == 11) {
+                min2 = photoViewer.A1(true) * min2;
+            }
+            int i9 = point.y;
+            if (!photoViewer.s) {
+                i2 = nm.m;
             } else {
                 i2 = 0;
             }
-            e7Var.setVisibility(i2);
-            arrayList2.add(ObjectAnimator.ofFloat(photoViewer.i1, property2, 1.0f));
+            c = h50.c(layoutParams.height, min2, i9 + i2, 2.0f);
+            float c2 = h50.c(layoutParams.width, min2, photoViewer.k0.getMeasuredWidth(), 2.0f);
+            photoViewer.d6 = 0.0f;
+            photoViewer.h6 = 0.0f;
+            f = min2;
+            f2 = c2;
         }
-        if (photoViewer.j1.getTag() != null) {
-            um6 um6Var = photoViewer.j1;
-            if (!photoViewer.h2 && photoViewer.L4 && ((yt8Var = photoViewer.d) == null || yt8Var.O())) {
-                i = 0;
+        ol8 ol8Var = this.d;
+        int abs = (int) Math.abs(this.c - ol8Var.a.O0);
+        float f9 = ol8Var.a.P0;
+        float f10 = this.e;
+        int abs2 = (int) Math.abs(f10 - f9);
+        if (ol8Var.a.V0) {
+            abs = 0;
+        }
+        int[] iArr = new int[2];
+        int i10 = 2;
+        ol8Var.d.getLocationInWindow(iArr);
+        float f11 = ol8Var.c + f10;
+        int i11 = (int) ((iArr[1] - f11) + ol8Var.j);
+        if (i11 < 0) {
+            i11 = 0;
+        }
+        int height = (int) (((f11 + layoutParams.height) - (ol8Var.d.getHeight() + i3)) + ol8Var.i);
+        if (height < 0) {
+            height = 0;
+        }
+        int max = Math.max(i11, abs2);
+        int max2 = Math.max(height, abs2);
+        fArr[0][0] = photoViewer.l0.getScaleX();
+        fArr[0][1] = photoViewer.l0.getScaleY();
+        fArr[0][2] = photoViewer.l0.getTranslationX();
+        fArr[0][3] = photoViewer.l0.getTranslationY();
+        float[] fArr2 = fArr[0];
+        float f12 = abs;
+        float f13 = ol8Var.k;
+        int i12 = 3;
+        fArr2[4] = f12 * f13;
+        fArr2[5] = max * f13;
+        char c3 = 6;
+        fArr2[6] = max2 * f13;
+        int[] radius = photoViewer.l0.getRadius();
+        int i13 = 0;
+        while (i13 < 4) {
+            float[] fArr3 = fArr[0];
+            int i14 = i13 + 7;
+            char c4 = c3;
+            if (radius != null) {
+                f3 = radius[i13];
             } else {
-                i = 8;
+                f3 = 0.0f;
             }
-            um6Var.setVisibility(i);
-            arrayList2.add(ObjectAnimator.ofFloat(photoViewer.j1, property2, 1.0f));
+            fArr3[i14] = f3;
+            i13++;
+            c3 = c4;
         }
-        if (photoViewer.k1.getTag() != null) {
-            fs8 fs8Var = photoViewer.k1;
-            if (!photoViewer.h2) {
-                i3 = 0;
+        float[] fArr4 = fArr[0];
+        float f14 = ol8Var.k;
+        fArr4[11] = abs2 * f14;
+        fArr4[12] = f12 * f14;
+        float[] fArr5 = fArr[1];
+        fArr5[0] = f;
+        fArr5[1] = f;
+        fArr5[2] = f2;
+        fArr5[3] = c;
+        fArr5[4] = 0.0f;
+        fArr5[5] = 0.0f;
+        fArr5[c3] = 0.0f;
+        fArr5[7] = 0.0f;
+        fArr5[8] = 0.0f;
+        fArr5[9] = 0.0f;
+        fArr5[10] = 0.0f;
+        fArr5[11] = 0.0f;
+        fArr5[12] = 0.0f;
+        for (ClippingImageView clippingImageView3 : clippingImageViewArr) {
+            clippingImageView3.setAnimationProgress(0.0f);
+        }
+        backgroundDrawable.setAlpha(0);
+        photoViewer.i0.setAlpha(0.0f);
+        photoViewer.n0.setAlpha(0.0f);
+        ml7 ml7Var = new ml7(this, clippingImageViewArr, this.h, this.n, this.f, (byte) 9);
+        photoViewer.r4 = ml7Var;
+        if (!photoViewer.p2) {
+            AnimatorSet animatorSet = new AnimatorSet();
+            if (photoViewer.g2 != 1) {
+                i12 = 2;
             }
-            fs8Var.setVisibility(i3);
-            arrayList2.add(ObjectAnimator.ofFloat(photoViewer.k1, property2, 1.0f));
+            int length = i12 + clippingImageViewArr.length;
+            if (clippingImageViewArr.length > 1) {
+                i4 = 1;
+            } else {
+                i4 = 0;
+            }
+            ArrayList arrayList = new ArrayList(length + i4);
+            int i15 = 0;
+            while (i15 < clippingImageViewArr.length) {
+                float[] fArr6 = new float[i10];
+                
+                fArr6[0] = 0.0f;
+                fArr6[1] = 1.0f;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(clippingImageViewArr[i15], fp.f, fArr6);
+                if (i15 == 0) {
+                    ofFloat.addUpdateListener(new ja6(this, (byte) 20));
+                }
+                arrayList.add(ofFloat);
+                i15++;
+                i10 = 2;
+            }
+            if (clippingImageViewArr.length > 1) {
+                arrayList.add(ObjectAnimator.ofFloat(photoViewer.l0, View.ALPHA, 0.0f, 1.0f));
+            }
+            arrayList.add(ObjectAnimator.ofInt(backgroundDrawable, fp.d, 0, 255));
+            jl8 jl8Var = photoViewer.i0;
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(jl8Var, property, 0.0f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(photoViewer.n0, property, 0.0f, 1.0f));
+            if (photoViewer.g2 == 1) {
+                arrayList.add(ObjectAnimator.ofFloat(photoViewer.G1, property, 0.0f, 1.0f));
+            }
+            animatorSet.playTogether(arrayList);
+            animatorSet.setDuration(200L);
+            animatorSet.addListener(new gx7(this, (byte) 21));
+            photoViewer.i0.setLayerType(2, null);
+            photoViewer.I1(false);
+            photoViewer.q4 = System.currentTimeMillis();
+            nm.h3(new nd8(this, animatorSet, (byte) 12));
+        } else {
+            ml7Var.run();
+            photoViewer.r4 = null;
+            photoViewer.i0.setAlpha(1.0f);
+            backgroundDrawable.setAlpha(255);
+            for (ClippingImageView clippingImageView4 : clippingImageViewArr) {
+                clippingImageView4.setAnimationProgress(1.0f);
+            }
+            if (photoViewer.g2 == 1) {
+                photoViewer.G1.setAlpha(1.0f);
+            }
         }
-        View view = photoViewer.n0;
-        if (view != null) {
-            view.setVisibility(0);
-            arrayList2.add(ObjectAnimator.ofFloat(photoViewer.n0, property2, 1.0f));
+        backgroundDrawable.d = new nd8(this, ol8Var, (byte) 13);
+        yv1 yv1Var = photoViewer.n4;
+        if (yv1Var != null && yv1Var.getFragmentView() != null) {
+            yv1 yv1Var2 = photoViewer.n4;
+            yv1Var2.o6();
+            UndoView undoView = yv1Var2.R3;
+            if (undoView != null) {
+                z = true;
+                undoView.d(1, false);
+            } else {
+                z = true;
+            }
+            photoViewer.n4.getFragmentView().invalidate();
+            return z;
         }
-        animatorSet.playTogether(arrayList2);
-        animatorSet.setDuration(200L);
-        animatorSet.addListener(new r(this, b2));
-        animatorSet.start();
+        return true;
     }
 }

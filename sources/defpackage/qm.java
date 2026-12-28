@@ -1,33 +1,103 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class qm implements Interpolator {
-    public final double a;
-    public final double b;
-    public final double c;
-    public final double d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Picture;
+import android.text.TextUtils;
+public abstract class qm extends fd6 implements kc4 {
+    public final lc4 U0;
+    public Picture V0;
+    public float W0;
+    public int X0;
+    public Paint Y0;
 
-    public qm(double d, double d2, double d3, double d4) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = d4;
+    public qm(Context context) {
+        super(context);
+        this.U0 = new lc4(0, this, h63.h, 320L, 1.0f);
+        this.X0 = 0;
     }
 
     @Override
-    public final float getInterpolation(float f) {
-        double exp;
-        double d = this.a;
-        int i = (d > 1.0d ? 1 : (d == 1.0d ? 0 : -1));
-        double d2 = this.d;
-        double d3 = this.b;
-        if (i < 0) {
-            double exp2 = Math.exp((-f) * d * d3);
-            double d4 = this.c * f;
-            exp = ((Math.sin(d4) * d2) + (Math.cos(d4) * 1.0d)) * exp2;
-        } else {
-            exp = Math.exp((-f) * d3) * ((d2 * f) + 1.0d);
+    public final void a0(float f, int i) {
+        if (f == 1.0f) {
+            if (this.V0 != null) {
+                this.V0 = null;
+                super.setLayerType(this.X0, this.Y0);
+            }
+            invalidate();
         }
-        return (float) (1.0d - exp);
+    }
+
+    @Override
+    public int getLayerType() {
+        return this.X0;
+    }
+
+    public final void n(Canvas canvas, float f, float f2) {
+        if (f >= 1.0f && f2 == 0.0f) {
+            super.onDraw(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.translate(0.0f, f2);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f * 255.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    public final boolean o(CharSequence charSequence, boolean z) {
+        CharSequence text = getText();
+        if (TextUtils.equals(text, charSequence)) {
+            return l(charSequence, false);
+        }
+        lc4 lc4Var = this.U0;
+        if (z && isAttachedToWindow() && isLaidOut() && getVisibility() == 0 && getAlpha() > 0.0f && getWidth() > 0 && getHeight() > 0 && !TextUtils.isEmpty(text)) {
+            Picture picture = new Picture();
+            n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
+            picture.endRecording();
+            lc4Var.c(0.0f);
+            this.V0 = picture;
+            this.W0 = getTranslationX();
+            super.setLayerType(0, null);
+            lc4Var.a(1.0f);
+        } else {
+            lc4Var.c(1.0f);
+            if (this.V0 != null) {
+                this.V0 = null;
+                super.setLayerType(this.X0, this.Y0);
+            }
+            invalidate();
+        }
+        invalidate();
+        return l(charSequence, false);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.V0 == null) {
+            super.onDraw(canvas);
+            return;
+        }
+        float f = this.U0.f;
+        int M = nm.M(6.0f);
+        canvas.save();
+        canvas.translate(this.W0 - getTranslationX(), (-M) * f);
+        float f2 = 1.0f - f;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.V0.getWidth(), this.V0.getHeight(), (int) (255.0f * f2));
+        canvas.drawPicture(this.V0);
+        canvas.restore();
+        canvas.restore();
+        n(canvas, f, M * f2);
+    }
+
+    @Override
+    public final void setLayerType(int i, Paint paint) {
+        this.X0 = i;
+        this.Y0 = paint;
+        if (this.V0 == null) {
+            super.setLayerType(i, paint);
+        }
     }
 }

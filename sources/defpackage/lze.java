@@ -1,26 +1,44 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
-public final class lze implements Runnable {
-    public final byte a;
-    public final ize b;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ScrollView;
+public final class lze extends ScrollView {
+    public Drawable a;
+    public sn b;
+    public boolean c;
 
-    public lze(ize izeVar, byte b) {
-        this.a = b;
-        this.b = izeVar;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        super.dispatchDraw(canvas);
+        sn snVar = this.b;
+        if (canScrollVertically(-1)) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f2 = snVar.f(false, f) * 0.5f;
+        if (f2 > 0.0f) {
+            Drawable drawable = this.a;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(2131231246);
+                this.a = drawable;
+            }
+            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
+            this.a.setAlpha((int) (f2 * 255.0f));
+            this.a.draw(canvas);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ize izeVar = this.b;
-        switch (b) {
-            case 0:
-                izeVar.animate().rotation(0.0f).setDuration(120L).start();
-                return;
-            default:
-                izeVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
-                return;
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        super.onNestedScroll(view, i, i2, i3, i4);
+        boolean canScrollVertically = canScrollVertically(-1);
+        if (this.c != canScrollVertically) {
+            invalidate();
+            this.c = canScrollVertically;
         }
     }
 }

@@ -1,33 +1,39 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.View;
 public final class rp4 implements Runnable {
     public final byte a;
-    public final FiltersSetupActivity b;
+    public final tp4 b;
 
-    public rp4(FiltersSetupActivity filtersSetupActivity, byte b) {
+    public rp4(tp4 tp4Var, byte b) {
         this.a = b;
-        this.b = filtersSetupActivity;
+        this.b = tp4Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        FiltersSetupActivity filtersSetupActivity = this.b;
+        tp4 tp4Var = this.b;
         switch (b) {
             case 0:
-                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                return;
-            case 1:
-                filtersSetupActivity.a.k1(new ux3(filtersSetupActivity, (byte) 23));
-                return;
-            case 2:
-                filtersSetupActivity.showDialog(new w19((e) filtersSetupActivity, 9, true));
+                View view = tp4Var.m;
+                if (view.getWindowVisibility() == 0 && view.isShown()) {
+                    sp4 sp4Var = tp4Var.s;
+                    sp4Var.getClass();
+                    System.currentTimeMillis();
+                    sp4Var.c = false;
+                    tp4Var.s.a();
+                    return;
+                }
                 return;
             default:
-                filtersSetupActivity.getMessagesController().p3(true, null);
+                View view2 = tp4Var.m;
+                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
+                    sp4 sp4Var2 = tp4Var.s;
+                    sp4Var2.b = false;
+                    sp4Var2.a();
+                    return;
+                }
                 return;
         }
     }

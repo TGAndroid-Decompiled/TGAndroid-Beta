@@ -1,27 +1,12 @@
 package defpackage;
 
-import android.content.Context;
-public final class cw7 extends bla {
-    public final byte n;
-
-    public cw7(Context context, krd krdVar, byte b) {
-        super(context, krdVar);
-        this.n = b;
-    }
-
-    @Override
-    public final int getHeaderHeight() {
-        switch (this.n) {
-            case 0:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return an.M(48.0f);
-                }
-                return an.M(54.0f);
-            default:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return an.M(48.0f);
-                }
-                return an.M(54.0f);
+import android.app.Notification;
+import android.app.PendingIntent;
+public abstract class cw7 {
+    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
+        if (bool.booleanValue()) {
+            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
         }
+        return mediaStyle;
     }
 }

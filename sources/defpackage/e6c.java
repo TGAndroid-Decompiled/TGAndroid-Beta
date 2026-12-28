@@ -1,26 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-public final class e6c extends c6c {
-    public String data;
-    public String title;
+import org.telegram.tgnet.TLObject;
+public abstract class e6c extends TLObject {
+    public long access_hash;
+    public byte[] file_reference;
+    public long id;
 
-    @Override
-    public final String getName() {
-        return "notificationSoundLocal";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.title = inputSerializedData.readString(z);
-        this.data = inputSerializedData.readString(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2096391452);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.data);
+    public static e6c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        f6c f6cVar;
+        if (i != 483901197) {
+            if (i != 1001634122) {
+                f6cVar = null;
+            } else {
+                f6cVar = new f6c((byte) 0);
+            }
+        } else {
+            f6cVar = new f6c((byte) 1);
+        }
+        return (e6c) TLObject.TLdeserialize("InputPhoto", f6cVar, inputSerializedData, i, z);
     }
 }

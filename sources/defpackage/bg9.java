@@ -1,22 +1,9 @@
 package defpackage;
 
-import android.graphics.PointF;
+import java.util.ArrayList;
 public final class bg9 {
-    public final String a;
-    public final PointF[] b;
-    public final float c;
-    public final float d;
-
-    public bg9(String str, PointF[] pointFArr) {
-        this.a = str;
-        this.b = pointFArr;
-        float f = 0.0f;
-        float f2 = 0.0f;
-        for (PointF pointF : pointFArr) {
-            f += pointF.x;
-            f2 += pointF.y;
-        }
-        this.c = f / pointFArr.length;
-        this.d = f2 / pointFArr.length;
-    }
+    public final ArrayList a = new ArrayList();
+    public byte b = 20;
+    public long c = 0;
+    public long d = 0;
 }

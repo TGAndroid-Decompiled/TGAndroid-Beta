@@ -1,88 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public final class z47 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final byte c;
-    public final Object d;
+import android.text.TextUtils;
+import j$.util.Objects;
+public class z47 {
+    public final String a;
+    public final int b;
+    public final int c;
 
-    public z47(bea beaVar, int i, boolean z) {
-        this.a = (byte) 2;
-        this.d = beaVar;
-        this.c = i;
-        this.b = z;
+    public z47(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void run() {
-        int i;
-        NativeByteBuffer byteBufferValue;
-        byte b = this.a;
-        boolean z = this.b;
-        byte b2 = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                q57 q57Var = (q57) obj;
-                if (z) {
-                    i = 2;
-                } else {
-                    i = 3;
-                    if (b2 != 0) {
-                        if (b2 == 1) {
-                            i = 4;
-                        } else if (b2 == 3) {
-                            i = 6;
-                        } else {
-                            i = 7;
-                            if (b2 != 5) {
-                                if (b2 == 7) {
-                                    i = 8;
-                                } else {
-                                    i = 5;
-                                }
-                            }
-                        }
-                    }
-                }
-                try {
-                    SQLiteCursor queryFinalized = q57Var.getMessagesStorage().b.queryFinalized("SELECT document FROM web_recent_v3 WHERE type = " + i + " ORDER BY date DESC", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    while (queryFinalized.next()) {
-                        if (!queryFinalized.isNull(0) && (byteBufferValue = queryFinalized.byteBufferValue(0)) != null) {
-                            TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                arrayList.add(TLdeserialize);
-                            }
-                            byteBufferValue.reuse();
-                        }
-                    }
-                    queryFinalized.dispose();
-                    an.h3(new g57(q57Var, z, arrayList, b2));
-                    return;
-                } catch (Throwable th) {
-                    q57Var.getMessagesStorage().p(th, true);
-                    return;
-                }
-            case 1:
-                ((ju8) obj).a.b.N2(b2, z);
-                return;
-            default:
-                bea beaVar = (bea) obj;
-                beaVar.o = null;
-                beaVar.c(b2, z, true);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof z47)) {
+            return false;
+        }
+        z47 z47Var = (z47) obj;
+        int i = z47Var.c;
+        String str = z47Var.a;
+        int i2 = z47Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        if (i4 >= 0 && i2 >= 0) {
+            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
+                return true;
+            }
+            return false;
+        } else if (TextUtils.equals(str2, str) && i3 == i) {
+            return true;
+        } else {
+            return false;
         }
     }
 
-    public z47(Object obj, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = i;
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

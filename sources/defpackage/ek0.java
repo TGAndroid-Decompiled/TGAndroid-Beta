@@ -1,54 +1,84 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Locale;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.text.TextUtils;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 public final class ek0 {
-    public int a;
-    public String b;
-    public String c;
+    public Object a;
+    public boolean b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
 
-    public ek0(String str, String... strArr) {
-        String sb;
-        if (strArr.length == 0) {
-            sb = "";
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append('[');
-            for (String str2 : strArr) {
-                if (sb2.length() > 1) {
-                    sb2.append(",");
+    public ek0(Context context, ck0 ck0Var, cj9 cj9Var) {
+        this.a = context;
+        this.c = ck0Var;
+        this.d = cj9Var;
+        this.e = new hdi(this, true);
+        this.f = new hdi(this, false);
+    }
+
+    public final void a() {
+        this.a = null;
+        if (((rda) this.f) != null) {
+            Utilities.e.a((rda) this.f);
+        }
+        Bitmap bitmap = (Bitmap) this.c;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            ((Bitmap) this.c).recycle();
+        }
+        this.c = null;
+    }
+
+    public final Bitmap b(au5 au5Var) {
+        if (au5Var == null) {
+            return null;
+        }
+        return c(au5Var.c, au5Var.a, au5Var.e, 0, false);
+    }
+
+    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
+        if (bitmap != null && !bitmap.isRecycled()) {
+            if (TextUtils.equals((String) this.a, str)) {
+                Bitmap bitmap2 = (Bitmap) this.c;
+                if (bitmap2 != null) {
+                    return bitmap2;
                 }
-                sb2.append(str2);
+                if (((rda) this.f) != null) {
+                    return null;
+                }
             }
-            sb2.append("] ");
-            sb = sb2.toString();
+            if (((rda) this.f) != null) {
+                Utilities.e.a((rda) this.f);
+            }
+            this.a = str;
+            is3 is3Var = Utilities.e;
+            rda rdaVar = new rda(this, bitmap, i, i2, str, z);
+            this.f = rdaVar;
+            is3Var.b(rdaVar);
+            return (Bitmap) this.c;
         }
-        this.c = sb;
-        this.b = str;
-        int i = 2;
-        g4h.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        while (i <= 7 && !Log.isLoggable(this.b, i)) {
-            i++;
-        }
-        this.a = i;
+        return null;
     }
 
-    public final void a(String str, Object... objArr) {
-        if (this.a <= 3) {
-            Log.d(this.b, b(str, objArr));
+    public final Bitmap d(ImageReceiver imageReceiver) {
+        if (imageReceiver == null) {
+            return null;
         }
+        return c(imageReceiver.m(), imageReceiver.U, imageReceiver.Y, imageReceiver.Z, false);
     }
 
-    public final String b(String str, Object... objArr) {
-        if (objArr.length > 0) {
-            str = String.format(Locale.US, str, objArr);
-        }
-        return this.c.concat(str);
-    }
-
-    public ek0(String str, int i, String str2) {
-        this.b = str;
-        this.a = i;
-        this.c = str2;
+    public ek0(int i, Runnable runnable) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.b = i;
+        this.e = runnable;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 }

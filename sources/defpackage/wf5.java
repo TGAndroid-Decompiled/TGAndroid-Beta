@@ -1,27 +1,47 @@
 package defpackage;
-public final class wf5 implements Runnable {
-    public final byte a;
-    public final ee5 b;
-    public final String c;
 
-    public wf5(ee5 ee5Var, String str, byte b) {
-        this.a = b;
-        this.b = ee5Var;
-        this.c = str;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import org.telegram.ui.LaunchActivity;
+public final class wf5 extends hua {
+    public LinearGradient R0;
+    public int S0;
+    public final Matrix T0;
+    public float U0;
+    public float V0;
+    public float W0;
+    public float X0;
+    public float Y0;
+    public long Z0;
+    public final mg5 a1;
+
+    public wf5(mg5 mg5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a1 = mg5Var;
+        this.T0 = new Matrix();
+        this.U0 = -1.0f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        ee5 ee5Var = this.b;
-        switch (b) {
-            case 0:
-                ee5Var.a(str);
-                return;
-            default:
-                ee5Var.a(str);
-                return;
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.S0) {
+            float f = textWidth;
+            this.Y0 = 1.3f * f;
+            float f2 = f * 2.0f;
+            int v0 = aje.v0(null, aje.Rh, false);
+            int v02 = aje.v0(null, aje.Th, false);
+            int i2 = aje.Sh;
+            this.R0 = new LinearGradient(0.0f, getTextHeight(), f2, 0.0f, new int[]{v0, v02, aje.v0(null, i2, false), aje.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.R0);
+            this.S0 = textWidth;
         }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wf5.onDraw(android.graphics.Canvas):void");
     }
 }

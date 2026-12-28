@@ -1,39 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class s92 implements y72, ve, ys7 {
-    public final byte a;
-    public final qhe b;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class s92 extends m8 {
+    public final u92 p;
 
-    public s92(qhe qheVar, byte b) {
-        this.a = b;
-        this.b = qheVar;
+    public s92(u92 u92Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = u92Var;
     }
 
     @Override
-    public final void a(String str) {
-        this.b.a(str);
-    }
-
-    @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        this.b.a(new cy8(messageMedia));
-    }
-
-    @Override
-    public final void o(df dfVar, int i) {
-        byte b = this.a;
-        qhe qheVar = this.b;
-        switch (b) {
-            case 1:
-                if (qheVar != null) {
-                    qheVar.a(Boolean.FALSE);
-                    return;
-                }
-                return;
-            default:
-                qheVar.a(dfVar.h(i, true, true));
-                return;
+    public final void dismiss() {
+        d(true);
+        yv1 yv1Var = this.p.K;
+        if (yv1Var != null) {
+            yv1Var.F6(false, true, 0.0f);
         }
     }
 }

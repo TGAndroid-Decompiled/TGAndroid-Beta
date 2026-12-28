@@ -1,157 +1,173 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.style.CharacterStyle;
 import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class vs9 extends FrameLayout {
-    public final go a;
-    public float b;
-    private final Path c;
-    public Boolean d;
-    public final zs9 e;
+public class vs9 extends bs9 {
+    public final et9 c0;
+    public final et9[] d0;
+    public final boolean e0;
+    public int f0;
+    public int g0;
+    public int h0;
 
-    public vs9(zs9 zs9Var, Context context) {
-        super(context);
-        this.e = zs9Var;
-        this.a = new go(250L, this, d93.h);
-        this.c = new Path();
+    public vs9(ft9 ft9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
+        super(ft9Var, rect, i);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+        this.h0 = -1;
+        Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
+        this.e0 = false;
+        et9 et9Var = new et9(ft9Var, spannableStringBuilder, this.c, alignment);
+        this.c0 = et9Var;
+        this.d0 = r3;
+        et9[] et9VarArr = {et9Var};
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        wde wdeVar;
-        View[] viewArr;
-        lce G;
-        zs9 zs9Var = this.e;
-        View[] viewPages = zs9Var.k1.getViewPages();
-        float f2 = 0.0f;
-        this.b = 0.0f;
-        int length = viewPages.length;
-        int i = 0;
-        while (i < length) {
-            View view = viewPages[i];
-            if (view == null) {
-                viewArr = viewPages;
-            } else {
-                ys9 ys9Var = (ys9) view;
-                FrameLayout frameLayout = ys9Var.e;
-                cee ceeVar = ys9Var.f;
-                float i2 = Utilities.i(1.0f - Math.abs(ys9Var.getTranslationX() / ys9Var.getMeasuredWidth()), 1.0f, f2);
-                float f3 = this.b;
-                float paddingTop = frameLayout.getPaddingTop();
-                int i3 = 0;
-                while (true) {
-                    int childCount = ceeVar.getChildCount();
-                    wdeVar = ceeVar.j3;
-                    if (i3 >= childCount) {
-                        break;
-                    }
-                    View childAt = ceeVar.getChildAt(i3);
-                    ceeVar.i3.getClass();
-                    int G2 = ap9.G(childAt);
-                    View[] viewArr2 = viewPages;
-                    if (G2 >= 0 && G2 < wdeVar.H.size() && (G = wdeVar.G(G2)) != null && G.a == 28) {
-                        paddingTop = childAt.getY() + frameLayout.getPaddingTop();
-                    }
-                    i3++;
-                    viewPages = viewArr2;
-                }
-                viewArr = viewPages;
-                this.b = (paddingTop * i2) + f3;
-                if (ys9Var.getVisibility() == 0) {
-                    dr0 dr0Var = ys9Var.h;
-                    float f4 = -dr0Var.getHeight();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= ceeVar.getChildCount()) {
-                            break;
-                        }
-                        View childAt2 = ceeVar.getChildAt(i4);
-                        ceeVar.i3.getClass();
-                        if (wdeVar.G(ap9.G(childAt2)).a == 28) {
-                            f4 = childAt2.getY() + frameLayout.getPaddingTop();
-                            break;
-                        }
-                        i4++;
-                    }
-                    dr0Var.setTranslationY(Math.max(an.m, f4));
-                }
-            }
-            i++;
-            viewPages = viewArr;
-            f2 = 0.0f;
-        }
-        if (this.b <= an.m) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f5 = this.a.f(false, f);
-        float f6 = an.m;
-        float f7 = f6 * f5;
-        float max = Math.max(f6, this.b) - (an.m * f5);
-        this.b = max;
-        RectF rectF = an.P;
-        rectF.set(zs9Var.v0, max, getWidth() - zs9Var.v0, an.M(8.0f) + getHeight());
-        float Y1 = an.Y1(f5, an.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, Y1, Y1, zs9Var.l1);
+    public final int I() {
+        return this.f0;
+    }
+
+    @Override
+    public int J() {
+        Rect rect = this.b;
+        return this.c0.b.getHeight() + rect.top + this.f0 + this.g0 + rect.bottom;
+    }
+
+    @Override
+    public final int K() {
+        Rect rect = this.b;
+        return this.c0.q() + rect.left + rect.right;
+    }
+
+    @Override
+    public final int L() {
+        Rect rect = this.b;
+        return this.c0.r() + rect.left + rect.right;
+    }
+
+    @Override
+    public final mhe[] M() {
+        return this.d0;
+    }
+
+    @Override
+    public final void U() {
+        this.c0.k(this.b0);
+    }
+
+    @Override
+    public final void W() {
+        this.c0.h(this.b0);
+    }
+
+    @Override
+    public void X(Canvas canvas) {
         canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
+        canvas.translate(0.0f, this.f0);
+        int j0 = j0();
+        et9 et9Var = this.c0;
+        if (j0 != 0) {
+            et9Var.c = (this.b.left + j0) - et9Var.f;
+            canvas.save();
+            canvas.translate(j0, 0.0f);
+            et9Var.d(canvas, et9Var.W);
+            canvas.restore();
+        } else {
+            et9Var.d(canvas, et9Var.W);
+        }
         canvas.restore();
-        if (f7 > an.m / 2.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Boolean bool = this.d;
-        if (bool != null && bool.booleanValue() == z) {
-            return;
-        }
-        if (an.B(ord.u0(ord.b5, zs9Var.K0)) > 0.721f) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (an.B(ord.s(ord.u0(ord.m8, zs9Var.K0), 855638016)) > 0.721f) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.d = Boolean.valueOf(z);
-        if (!z) {
-            z2 = z3;
-        }
-        an.s3(zs9Var.getWindow(), z2);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
-            this.e.dismiss();
+    public final void Y(Canvas canvas, int i, float f) {
+        canvas.save();
+        canvas.translate(0.0f, this.f0);
+        int j0 = j0();
+        et9 et9Var = this.c0;
+        if (j0 != 0) {
+            et9Var.c = (this.b.left + j0) - et9Var.f;
+            canvas.save();
+            canvas.translate(j0, 0.0f);
+            et9Var.m(canvas, i, f);
+            canvas.restore();
+        } else {
+            et9Var.m(canvas, i, f);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public boolean Z(MotionEvent motionEvent) {
+        int j0 = j0();
+        motionEvent.offsetLocation(-j0, -this.f0);
+        boolean t = this.c0.t(motionEvent);
+        motionEvent.offsetLocation(j0, this.f0);
+        return t;
+    }
+
+    @Override
+    public final Layout a() {
+        return this.c0.b;
+    }
+
+    @Override
+    public final void a0(int i, int i2, int i3) {
+        super.a0(i, i2 + this.f0, i3);
+        int j0 = j0();
+        if (j0 != 0) {
+            et9 et9Var = this.c0;
+            et9Var.c = (i + j0) - et9Var.f;
+        }
+    }
+
+    public final int j0() {
+        int M;
+        int r;
+        Rect rect = this.b;
+        et9 et9Var = this.c0;
+        boolean z = this.e0;
+        ft9 ft9Var = this.a;
+        if (z) {
+            M = (((ft9Var.C + ft9Var.T) - ft9Var.S) - et9Var.r()) / 2;
+            r = rect.left;
+        } else if (!ft9Var.H()) {
+            return 0;
+        } else {
+            M = (((ft9Var.C + ft9Var.T) - nm.M(14.0f)) - rect.right) - rect.left;
+            r = et9Var.r();
+        }
+        return M - r;
+    }
+
+    public final void k0(int i, int i2) {
+        this.f0 = i;
+        this.g0 = i2;
+        h0();
+    }
+
+    @Override
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        bs9.m(spannableStringBuilder, this.c0, this.d0);
+    }
+
+    @Override
+    public final boolean v(CharacterStyle characterStyle, int i, tr9 tr9Var) {
+        et9 et9Var = this.c0;
+        if (et9Var.o(characterStyle, tr9Var)) {
+            Rect rect = this.b;
+            tr9Var.e = (j0() + rect.left) - et9Var.f;
+            tr9Var.f = i + rect.top + this.f0;
             return true;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return false;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+    public final boolean w() {
+        return this.e0;
     }
 }

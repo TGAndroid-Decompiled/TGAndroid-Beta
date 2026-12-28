@@ -2,23 +2,20 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class jlc extends TLObject {
-    public String confirm_text;
-
+public final class jlc extends flc {
     @Override
     public final String getName() {
-        return "messages.checkedHistoryImportPeer";
+        return "recentMeUrlUnknown";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.confirm_text = inputSerializedData.readString(z);
+        this.url = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1571952873);
-        outputSerializedData.writeString(this.confirm_text);
+        outputSerializedData.writeInt32(1189204285);
+        outputSerializedData.writeString(this.url);
     }
 }

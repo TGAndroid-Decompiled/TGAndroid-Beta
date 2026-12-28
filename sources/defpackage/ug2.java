@@ -1,59 +1,109 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.util.Log;
-import org.telegram.tgnet.TLRPC;
-public final class ug2 implements Runnable {
-    public final wg2 a;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class ug2 extends FrameLayout implements tie {
+    public final TextView a;
+    public final ImageView b;
+    public final FrameLayout c;
+    public final wie d;
+    public int e;
 
-    public ug2(wg2 wg2Var) {
-        this.a = wg2Var;
+    public ug2(Context context, wie wieVar) {
+        super(context);
+        int i;
+        this.d = wieVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setBackgroundResource(2131232459);
+        Drawable background = frameLayout.getBackground();
+        int i2 = aje.rf;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        cke.x(frameLayout, background, i2, wieVar, mode);
+        addView(frameLayout, nqh.d(-1, 27.0f, 51, 0.0f, 7.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setImageResource(2131231252);
+        imageView.setColorFilter(new PorterDuffColorFilter(a(aje.pf), mode));
+        imageView.setPadding(0, nm.M(2.0f), 0, 0);
+        frameLayout.addView(imageView, nqh.d(-2, -2.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setPadding(0, 0, 0, nm.M(1.0f));
+        textView.setTextSize(1, 14.0f);
+        if (aje.h1(wieVar)) {
+            i = aje.Bi;
+        } else {
+            i = aje.qf;
+        }
+        cke.X(textView, i, wieVar);
+        textView.setTypeface(nm.o());
+        addView(textView, nqh.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
+        if (aje.h1(wieVar)) {
+            int i3 = aje.xi;
+            cke.B(frameLayout, aje.Z(0, a(i3)), cke.M(i3), wieVar);
+            imageView.setVisibility(8);
+        }
+    }
+
+    public final int a(int i) {
+        Integer num;
+        wie wieVar = this.d;
+        if (wieVar != null) {
+            num = Integer.valueOf(wieVar.h(i));
+        } else {
+            num = null;
+        }
+        if (num != null) {
+            return num.intValue();
+        }
+        return aje.v0(null, i, false);
+    }
+
+    public FrameLayout getBackgroundLayout() {
+        return this.c;
+    }
+
+    public ImageView getImageView() {
+        return this.b;
+    }
+
+    public TextView getTextView() {
+        return this.a;
     }
 
     @Override
-    public final void run() {
-        int i;
-        wg2 wg2Var = this.a;
-        fv6 fv6Var = wg2Var.P;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int i2 = 0;
-        boolean z = false;
-        while (i2 < fv6Var.m()) {
-            long j = fv6Var.j(i2);
-            if (uptimeMillis - ((TLRPC.GroupCallParticipant) fv6Var.f(j)).lastSpeakTime >= 500) {
-                fv6Var.l(j);
-                int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                k5 k5Var = wg2Var.C;
-                String str = null;
-                if (i3 > 0) {
-                    TLRPC.User b2 = kq7.w1(k5Var.a).b2(Long.valueOf(j));
-                    StringBuilder o = g19.o(j, "remove from speaking ", " ");
-                    if (b2 != null) {
-                        str = b2.first_name;
-                    }
-                    o.append(str);
-                    Log.d("GroupCall", o.toString());
-                    i = i2;
-                } else {
-                    i = i2;
-                    TLRPC.Chat O0 = kq7.w1(k5Var.a).O0(Long.valueOf(-j));
-                    StringBuilder o2 = g19.o(j, "remove from speaking ", " ");
-                    if (O0 != null) {
-                        str = O0.title;
-                    }
-                    o2.append(str);
-                    Log.d("GroupCall", o2.toString());
-                }
-                i2 = i - 1;
-                z = true;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(40.0f), 1073741824));
+    }
+
+    public void setText(String str) {
+        this.a.setText(str);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            int a = a(aje.pf);
+            ImageView imageView = this.b;
+            if (imageView != null && a != this.e) {
+                this.e = a;
+                imageView.setColorFilter(new PorterDuffColorFilter(a, PorterDuff.Mode.MULTIPLY));
             }
-            i2++;
+            invalidate();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
-        if (fv6Var.m() > 0) {
-            an.i3(wg2Var.Q, 550L);
-        }
-        if (z) {
-            e38.f(wg2Var.C.a).k(e38.z2, Long.valueOf(wg2Var.c), Long.valueOf(wg2Var.b.id), Boolean.FALSE);
-        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,28 +1,34 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
-public final class zrc extends TLMethod {
-    public TL_account.TL_inputBusinessChatLink link;
-    public String slug;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public abstract class zrc extends TLObject {
+    public boolean blocked;
+    public boolean blocked_my_stories_from;
+    public int date;
+    public TLRPC.Message message;
+    public cic peer_id;
+    public TLRPC.Reaction reaction;
+    public TL_stories.StoryItem story;
+    public long user_id;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "account.editBusinessChatLink";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1942744913);
-        outputSerializedData.writeString(this.slug);
-        this.link.serializeToStream(outputSerializedData);
+    public static zrc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1870436597) {
+            if (i != -1329730875) {
+                if (i != -1116418231) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (zrc) TLObject.TLdeserialize("StoryView", tLObject, inputSerializedData, i, z);
     }
 }

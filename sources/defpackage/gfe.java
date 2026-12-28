@@ -1,44 +1,78 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class gfe extends zx5 {
-    public final String b;
-    public final String c;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class gfe implements uv7 {
+    public final int a;
+    public final boolean b;
+    public final HashMap c = new HashMap();
+    public boolean d;
 
-    public gfe(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
+    public gfe(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        yv7.f(i).a(this, yv7.W1);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && gfe.class == obj.getClass()) {
-                gfe gfeVar = (gfe) obj;
-                if (this.a.equals(gfeVar.a) && Objects.equals(this.b, gfeVar.b) && this.c.equals(gfeVar.c)) {
-                    return true;
+    public final synchronized void a(long j, File file, long j2, long j3) {
+        ffe ffeVar = (ffe) this.c.get(Long.valueOf(j));
+        if (!this.d && ffeVar != null && !ffeVar.e) {
+            e(ffeVar);
+            ffeVar.b = Math.max(ffeVar.b, j2 + j3);
+            og4.I(this.a).p(file.getAbsolutePath(), this.b, ffeVar.b, 0L, null);
+        }
+    }
+
+    public final synchronized void b(long j, long j2, File file) {
+        ffe ffeVar = (ffe) this.c.get(Long.valueOf(j));
+        if (!this.d && ffeVar != null && !ffeVar.e) {
+            e(ffeVar);
+            ffeVar.b = Math.max(ffeVar.b, j2);
+            ffeVar.c = j2;
+            og4.I(this.a).p(file.getAbsolutePath(), this.b, ffeVar.b, j2, null);
+        }
+    }
+
+    public final synchronized void c(long j) {
+        ffe ffeVar = (ffe) this.c.remove(Long.valueOf(j));
+        if (ffeVar == null) {
+            return;
+        }
+        ffeVar.e = true;
+        if (ffeVar.d) {
+            og4.I(this.a).b(ffeVar.a.getAbsolutePath(), this.b);
+        }
+    }
+
+    public final synchronized void d(boolean z) {
+        if (this.d) {
+            return;
+        }
+        this.d = true;
+        yv7.f(this.a).n(this, yv7.W1);
+        if (z) {
+            Iterator it = this.c.values().iterator();
+            while (it.hasNext()) {
+                ffe ffeVar = (ffe) it.next();
+                if (ffeVar.d && !ffeVar.e) {
+                    og4.I(this.a).b(ffeVar.a.getAbsolutePath(), this.b);
                 }
-                return false;
+                it.remove();
             }
-            return false;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int k = sw2.k(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return this.c.hashCode() + ((k + i) * 31);
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+    public final synchronized void didReceivedNotification(int r4, int r5, java.lang.Object... r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gfe.didReceivedNotification(int, int, java.lang.Object[]):void");
+    }
+
+    public final void e(ffe ffeVar) {
+        if (ffeVar.d) {
+            return;
+        }
+        ffeVar.d = true;
+        og4.I(this.a).j0(ffeVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
     }
 }

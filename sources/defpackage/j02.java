@@ -1,62 +1,50 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class j02 implements View.OnTouchListener {
-    public final byte a = 2;
-    public final Rect b = new Rect();
-    public final a38 c;
+import java.util.HashMap;
+public final class j02 extends HashMap {
+    public final byte a;
+    public final Object b;
 
-    public j02(no8 no8Var) {
-        this.c = no8Var;
+    public j02(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        k02 k02Var;
-        o8 o8Var;
-        o8 o8Var2;
-        byte b = this.a;
-        a38 a38Var = this.c;
-        Rect rect = this.b;
-        switch (b) {
+    public final Object get(Object obj) {
+        switch (this.a) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) a38Var;
-                if (motionEvent.getActionMasked() == 0 && (k02Var = chatActivityEnterView.R0) != null && k02Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        chatActivityEnterView.R0.dismiss();
-                    }
+                byte b = ((m02) this.b).w;
+                pa9 pa9Var = (pa9) super.get(obj);
+                if (pa9Var == null) {
+                    l02 l02Var = (l02) obj;
+                    pa9 pa9Var2 = new pa9(l02Var.c, nm.M(b), nm.M(b));
+                    put(l02Var, pa9Var2);
+                    return pa9Var2;
                 }
-                return false;
-            case 1:
-                no8 no8Var = (no8) a38Var;
-                if (motionEvent.getActionMasked() == 0 && (o8Var = no8Var.O) != null && o8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        no8Var.O.d(true);
-                    }
-                }
-                return false;
+                return pa9Var;
             default:
-                bq8 bq8Var = (bq8) a38Var;
-                if (motionEvent.getActionMasked() == 0 && (o8Var2 = bq8Var.q0) != null && o8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        bq8Var.q0.d(true);
-                    }
-                }
-                return false;
+                return super.get(obj);
         }
     }
 
-    public j02(bq8 bq8Var) {
-        this.c = bq8Var;
-    }
-
-    public j02(ChatActivityEnterView chatActivityEnterView) {
-        this.c = chatActivityEnterView;
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        String lowerCase;
+        switch (this.a) {
+            case 1:
+                String str = (String) obj;
+                String str2 = (String) obj2;
+                HashMap hashMap = ((hr7) this.b).f;
+                if (str == null) {
+                    lowerCase = str;
+                } else {
+                    lowerCase = str.toLowerCase();
+                }
+                hashMap.put(lowerCase, str2);
+                return (String) super.put(str, str2);
+            default:
+                return super.put(obj, obj2);
+        }
     }
 }

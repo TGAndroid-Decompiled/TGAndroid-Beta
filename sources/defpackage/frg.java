@@ -1,17 +1,32 @@
 package defpackage;
-public final class frg implements t68 {
-    public static final frg a = new Object();
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)));
+import java.util.Arrays;
+public final class frg {
+    public final zuh a;
+    public final Boolean b;
+    public final mzh c;
+
+    public frg(y7g y7gVar) {
+        this.a = (zuh) y7gVar.b;
+        this.b = (Boolean) y7gVar.c;
+        this.c = (mzh) y7gVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof frg)) {
+            return false;
+        }
+        frg frgVar = (frg) obj;
+        if (tth.a(this.a, frgVar.a) && tth.a(this.b, frgVar.b) && tth.a(null, null) && tth.a(this.c, frgVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

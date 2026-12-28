@@ -1,18 +1,24 @@
 package defpackage;
-public final class y6f {
-    public CharSequence c;
-    public long a = 0;
-    public long b = 0;
-    public byte d = 2;
-    public float e = -3.4028235E38f;
-    public boolean f = true;
-    public int g = 0;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public float j = 1.0f;
-    public int k = Integer.MIN_VALUE;
+public final class y6f implements Runnable {
+    public final byte a;
+    public final e7f b;
 
-    public final defpackage.e93 a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y6f.a():e93");
+    public y6f(e7f e7fVar, byte b) {
+        this.a = b;
+        this.b = e7fVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        e7f e7fVar = this.b;
+        switch (b) {
+            case 0:
+                e7fVar.S1.O(true);
+                return;
+            default:
+                e7fVar.S1.O(false);
+                return;
+        }
     }
 }

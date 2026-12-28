@@ -2,27 +2,27 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cjd extends TLMethod {
-    public boolean hidden;
-    public TLRPC.InputPeer peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class cjd extends TLObject {
+    public static final int a = 0;
+    public int dc;
+    public byte[] public_key;
 
     @Override
     public final String getName() {
-        return "stories.togglePeerStoriesHidden";
+        return "wallet.holderDc";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.dc = inputSerializedData.readInt32(z);
+        this.public_key = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1123805756);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.hidden);
+        outputSerializedData.writeInt32(-103410961);
+        outputSerializedData.writeInt32(this.dc);
+        outputSerializedData.writeByteArray(this.public_key);
     }
 }

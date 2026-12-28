@@ -3,218 +3,144 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.ImageReceiver;
-public abstract class ys0 extends View {
-    public int H;
-    public final ImageReceiver I;
-    public boolean J;
-    public boolean K;
-    public final int L;
-    public boolean M;
-    public final e4a N;
-    public int O;
-    public Paint P;
-    public Paint Q;
-    public StaticLayout a;
-    public String b;
-    public String c;
-    public String d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public qj6 r;
-    public final mj6 s;
-    public ws0 w;
-    public final int x;
-    public final krd y;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class ys0 extends LinearLayout {
+    public final byte a = 3;
+    public final Object b;
+    public final View c;
+    public final Object d;
+    public final Object e;
 
-    public ys0(int i, krd krdVar, Context context) {
+    public ys0(int i, wie wieVar, Context context) {
         super(context);
-        this.s = new mj6(this);
-        this.L = an.M(4.0f);
-        this.x = i;
-        this.y = krdVar;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.I = imageReceiver;
-        imageReceiver.N0 = true;
-        imageReceiver.E0 = true;
-        imageReceiver.v1 = (short) 300;
-        int u0 = ord.u0(ord.c6, krdVar);
-        int i2 = pxa.U0;
-        this.O = i2;
-        e4a W = ord.W(u0, i2, i2);
-        this.N = W;
-        W.setCallback(this);
-    }
-
-    public final void a() {
-        if (this.r != null) {
-            this.r = null;
-        }
-        this.s.e(true);
-        invalidate();
-    }
-
-    public final void b(boolean r30, long r31, java.lang.String r33, org.telegram.tgnet.TLObject r34, org.telegram.tgnet.tl.TL_bots.BotInfo r35, java.lang.String r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ys0.b(boolean, long, java.lang.String, org.telegram.tgnet.TLObject, org.telegram.tgnet.tl.TL_bots$BotInfo, java.lang.String):void");
-    }
-
-    public int getSideMenuWidth() {
-        return 0;
-    }
-
-    public CharSequence getText() {
-        StaticLayout staticLayout = this.a;
-        if (staticLayout == null) {
-            return null;
-        }
-        return staticLayout.getText();
+        setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setClipChildren(false);
+        frameLayout.setClipToPadding(false);
+        y6b y6bVar = new y6b(context, 70, 0);
+        frameLayout.addView(y6bVar, nqh.c(-1.0f, -1));
+        ky4 ky4Var = new ky4(context, 1, 2);
+        this.c = ky4Var;
+        ay4 ay4Var = ky4Var.b;
+        ay4Var.z = aje.Ok;
+        ay4Var.A = aje.Pk;
+        ay4Var.b();
+        ky4Var.setStarParticlesView(y6bVar);
+        frameLayout.addView(ky4Var, nqh.d(170, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
+        ky4Var.setPaused(false);
+        g7b g7bVar = new g7b(i, wieVar, context);
+        this.d = g7bVar;
+        cxh.a(g7bVar);
+        g7bVar.setOnClickListener(new dja(this, (byte) 14));
+        frameLayout.addView(g7bVar, nqh.d(-2, -2.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, nqh.c(150.0f, -1));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        du2.t(textView, 1, 20.0f);
+        int i2 = aje.d5;
+        cke.X(textView, i2, wieVar);
+        textView.setGravity(17);
+        addView(textView, nqh.t(-2, -2, 1, 0, 2, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 14.0f);
+        cke.X(textView2, i2, wieVar);
+        textView2.setGravity(17);
+        addView(textView2, nqh.t(-2, -2, 1, 0, 9, 0, 18));
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.I.H();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.I.J();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable;
-        float f;
-        canvas.save();
-        canvas.translate(getSideMenuWidth() / 2.0f, 0.0f);
-        int width = (getWidth() - this.e) / 2;
-        int M = an.M(2.0f) + this.H;
-        Drawable k = ord.k3.k();
-        if (k != null) {
-            k.setBounds(width, M, this.e + width, this.f + M);
-            k.draw(canvas);
-        }
-        Point point = an.q;
-        int i = point.x;
-        int i2 = point.y;
-        if (getParent() instanceof View) {
-            View view = (View) getParent();
-            i = view.getMeasuredWidth();
-            i2 = view.getMeasuredHeight();
-        }
-        krd krdVar = this.y;
-        if (krdVar != null) {
-            drawable = krdVar.getDrawable("drawableMsgInMedia");
-        } else {
-            drawable = null;
-        }
-        if (drawable == null) {
-            drawable = ord.R0("drawableMsgInMedia");
-        }
-        vg7 vg7Var = (vg7) drawable;
-        vg7Var.o((int) getY(), i, i2);
-        vg7Var.setBounds(width, 0, this.e + width, this.f);
-        if (ord.h1(krdVar)) {
-            int i3 = this.f;
-            if (this.P == null) {
-                this.P = new Paint(1);
-                Paint paint = new Paint(1);
-                this.Q = paint;
-                paint.setStyle(Paint.Style.STROKE);
-            }
-            this.P.setColor(gr2.l(ord.u0(ord.ya, krdVar), ord.u0(ord.oa, krdVar)));
-            this.Q.setColor(ord.u0(ord.qa, krdVar));
-            this.Q.setStrokeWidth(an.O(0.6f));
-            float M2 = an.M(pxa.U0);
-            float strokeWidth = this.Q.getStrokeWidth() / 2.0f;
-            RectF rectF = an.P;
-            rectF.set(width + strokeWidth, strokeWidth, (this.e + width) - strokeWidth, i3 - strokeWidth);
-            canvas.drawRoundRect(rectF, M2, M2, this.P);
-        } else {
-            vg7Var.draw(canvas);
-        }
-        e4a e4aVar = this.N;
-        if (e4aVar != null) {
-            int i4 = this.O;
-            int i5 = pxa.U0;
-            if (i4 != i5) {
-                this.O = i5;
-                ord.F1(e4aVar, i5, i5);
-            }
-            e4aVar.setBounds(an.M(2.0f) + width, an.M(2.0f), (this.e + width) - an.M(2.0f), this.f - an.M(2.0f));
-            e4aVar.draw(canvas);
-        }
-        int i6 = this.L;
-        float f2 = this.H - i6;
-        ImageReceiver imageReceiver = this.I;
-        imageReceiver.h0(width + i6, i6, this.e - (i6 << 1), f2);
-        imageReceiver.g(canvas);
-        ord.i2.setColor(ord.u0(ord.Pc, krdVar));
-        ord.i2.linkColor = ord.u0(ord.Rc, krdVar);
-        canvas.save();
-        if (this.J) {
-            f = 14.0f;
-        } else {
-            f = 11.0f;
-        }
-        int M3 = an.M(f) + width;
-        this.h = M3;
-        float f3 = M3;
-        int M4 = an.M(11.0f) + M;
-        this.n = M4;
-        canvas.translate(f3, M4);
-        if (this.s.g(canvas)) {
-            invalidate();
-        }
-        StaticLayout staticLayout = this.a;
-        if (staticLayout != null) {
-            staticLayout.draw(canvas);
-        }
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        StaticLayout staticLayout = this.a;
-        if (staticLayout != null) {
-            accessibilityNodeInfo.setText(staticLayout.getText());
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 2:
+                sn snVar = (sn) this.e;
+                super.dispatchDraw(canvas);
+                Paint paint = (Paint) this.d;
+                paint.setColor(aje.u0(aje.U6, (wie) this.b));
+                kf9 kf9Var = (kf9) this.c;
+                float f = 1.0f;
+                if (kf9Var != null) {
+                    if (!kf9Var.canScrollVertically(1)) {
+                        f = 0.0f;
+                    }
+                    paint.setAlpha((int) (snVar.f(false, f) * 255.0f));
+                } else {
+                    paint.setAlpha((int) (snVar.f(false, 1.0f) * 255.0f));
+                }
+                canvas.drawRect(0.0f, 0.0f, getWidth(), nm.i1(), paint);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), an.M(8.0f) + this.f);
+    public ys0(Context context) {
+        super(context);
+        setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        addView(frameLayout, nqh.r(-1, -2, 1));
+        frameLayout.setClipChildren(false);
+        setClipChildren(false);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 22.0f);
+        textView.setTypeface(nm.o());
+        textView.setGravity(1);
+        addView(textView, nqh.q(-2, -2, 0.0f, 1, 16, 20, 16, 0));
+        kd6 kd6Var = new kd6(context, null);
+        this.c = kd6Var;
+        kd6Var.setTextSize(1, 14.0f);
+        kd6Var.setLineSpacing(nm.M(2.0f), 1.0f);
+        kd6Var.setGravity(1);
+        addView(kd6Var, nqh.q(-1, -2, 0.0f, 1, 24, 7, 24, 0));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.e = frameLayout2;
+        addView(frameLayout2, nqh.r(-1, -2, 1));
+        frameLayout2.setClipChildren(false);
     }
 
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ys0.onTouchEvent(android.view.MotionEvent):boolean");
+    public ys0(Context context, wie wieVar) {
+        super(context);
+        setPadding(nm.M(24.0f), nm.M(21.0f), nm.M(24.0f), nm.M(21.0f));
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i = aje.s6;
+        cke.X(textView, i, wieVar);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        textView.setTextAlignment(4);
+        addView(textView, nqh.k(0.0f, 0.0f, 0.0f, 19.0f, -1, -2));
+        vb vbVar = new vb(context, true, wieVar, (byte) 2);
+        this.c = vbVar;
+        vbVar.setMinWidth(nm.M(200.0f));
+        vbVar.i(ki6.M0(2131746281, null), false, true);
+        addView(vbVar, nqh.r(-2, 44, 17));
+        xs0 xs0Var = new xs0(context, wieVar, (byte) 0);
+        this.d = xs0Var;
+        cke.X(xs0Var, i, wieVar);
+        xs0Var.setText(ki6.M0(2131746267, null));
+        xs0Var.setTextSize(1, 14.0f);
+        xs0Var.setTextAlignment(4);
+        xs0Var.setGravity(17);
+        xs0Var.setTypeface(nm.o());
+        addView(xs0Var, nqh.t(165, -2, 17, 0, 17, 0, 12));
+        v61 v61Var = new v61(wieVar, context, false);
+        this.e = v61Var;
+        v61Var.setMinWidth(nm.M(200.0f));
+        addView(v61Var, nqh.r(-2, 44, 17));
     }
 
-    public void setAnimating(boolean z) {
-        this.M = z;
-    }
-
-    public void setDelegate(ws0 ws0Var) {
-        this.w = ws0Var;
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.N && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public ys0(Context context, wie wieVar, kf9 kf9Var) {
+        super(context);
+        this.d = new Paint(1);
+        this.e = new sn(this);
+        this.b = wieVar;
+        this.c = kf9Var;
     }
 }

@@ -1,39 +1,43 @@
 package defpackage;
 
-import android.graphics.drawable.GradientDrawable;
-public abstract class ng0 {
-    public static final int[] a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ng0 extends c4 {
+    public static final Parcelable.Creator<ng0> CREATOR = new oig((byte) 20);
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean h;
+    public String n;
 
-    static {
-        int[] iArr = new int[GradientDrawable.Orientation.values().length];
-        a = iArr;
-        try {
-            iArr[GradientDrawable.Orientation.TOP_BOTTOM.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[GradientDrawable.Orientation.TR_BL.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[GradientDrawable.Orientation.RIGHT_LEFT.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BR_TL.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BOTTOM_TOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BL_TR.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[GradientDrawable.Orientation.LEFT_RIGHT.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        int i2 = this.a;
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        wwh.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        int i5 = this.d;
+        wwh.q(parcel, 5, 4);
+        parcel.writeInt(i5);
+        int i6 = this.e;
+        wwh.q(parcel, 6, 4);
+        parcel.writeInt(i6);
+        int i7 = this.f;
+        wwh.q(parcel, 7, 4);
+        parcel.writeInt(i7);
+        boolean z = this.h;
+        wwh.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        wwh.l(parcel, 9, this.n);
+        wwh.s(parcel, r);
     }
 }

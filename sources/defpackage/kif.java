@@ -1,37 +1,41 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class kif extends sb5 {
+import org.telegram.messenger.voip.VoIPService;
+public final class kif implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final int c;
+
+    public kif(VoIPService voIPService, int i, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = i;
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCall$28(i);
+                return;
+            case 1:
+                voIPService.lambda$onSignalBarCountChanged$119(i);
+                return;
+            case 2:
+                voIPService.lambda$onConnectionStateChanged$116(i);
+                return;
+            case 3:
+                voIPService.lambda$startConferenceGroupCall$39(i);
+                return;
+            case 4:
+                voIPService.lambda$startScreenCapture$60(i);
+                return;
+            default:
+                voIPService.lambda$updateConnectionState$78(i);
+                return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof mhf) {
-            return (mhf) queryLocalInterface;
-        }
-        return new mhf(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

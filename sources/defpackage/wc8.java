@@ -1,31 +1,45 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
-public final class wc8 implements m8, mhe {
-    public final sd8 a;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class wc8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+    public final byte a;
+    public final PeerConnection b;
+    public final MediaStream c;
 
-    public wc8(sd8 sd8Var) {
-        this.a = sd8Var;
+    public wc8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = mediaStream;
     }
 
     @Override
-    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
-        sd8 sd8Var = this.a;
-        sd8Var.V1 = true;
-        ld8 e0 = sd8Var.e0(obj, document);
-        if (bool.booleanValue()) {
-            e0.setScale(1.5f);
-        }
-        sd8Var.U(e0);
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
     }
 
     @Override
-    public final void n(KeyEvent keyEvent) {
-        sd8 sd8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (sd8Var = this.a).n1) != null && o8Var.isShowing()) {
-            sd8Var.n1.d(true);
+    public final void run() {
+        byte b = this.a;
+        MediaStream mediaStream = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$removeStream$19(mediaStream);
+                return;
+            default:
+                peerConnection.lambda$dispose$47(mediaStream);
+                return;
         }
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

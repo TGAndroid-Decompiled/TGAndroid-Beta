@@ -1,26 +1,46 @@
 package defpackage;
-public final class al {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
 
-    public al(defpackage.krd r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.al.<init>(krd):void");
+import j$.util.Objects;
+public final class al {
+    public final long a;
+    public final cne b;
+    public final int c;
+    public final a67 d;
+    public final long e;
+    public final cne f;
+    public final int g;
+    public final a67 h;
+    public final long i;
+    public final long j;
+
+    public al(long j, cne cneVar, int i, a67 a67Var, long j2, cne cneVar2, int i2, a67 a67Var2, long j3, long j4) {
+        this.a = j;
+        this.b = cneVar;
+        this.c = i;
+        this.d = a67Var;
+        this.e = j2;
+        this.f = cneVar2;
+        this.g = i2;
+        this.h = a67Var2;
+        this.i = j3;
+        this.j = j4;
     }
 
-    public al(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = i7;
-        this.h = i8;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && al.class == obj.getClass()) {
+                al alVar = (al) obj;
+                if (this.a == alVar.a && this.c == alVar.c && this.e == alVar.e && this.g == alVar.g && this.i == alVar.i && this.j == alVar.j && this.b.equals(alVar.b) && Objects.equals(this.d, alVar.d) && Objects.equals(this.f, alVar.f) && Objects.equals(this.h, alVar.h)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
     }
 }

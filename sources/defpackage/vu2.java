@@ -1,133 +1,153 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-import android.view.inputmethod.InputMethodManager;
-import android.window.OnBackInvokedDispatcher;
-import java.lang.reflect.Field;
-public final class vu2 implements cg6 {
-    public static byte c = 0;
-    public static Field d;
-    public static Field e;
-    public static Field f;
-    public final byte a;
-    public av2 b;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class vu2 extends c4 {
+    public final int a;
+    public final int b;
+    public final PendingIntent c;
+    public final String d;
+    public final Integer e;
+    public static final vu2 f = new vu2(0, null, null);
+    public static final Parcelable.Creator<vu2> CREATOR = new f7g((byte) 2);
 
-    public vu2(av2 av2Var, byte b) {
-        this.a = b;
-        this.b = av2Var;
+    public vu2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
+        this.a = i;
+        this.b = i2;
+        this.c = pendingIntent;
+        this.d = str;
+        this.e = num;
+    }
+
+    public static String e(int i) {
+        if (i != 99) {
+            if (i != 1500) {
+                switch (i) {
+                    case -1:
+                        return "UNKNOWN";
+                    case 0:
+                        return "SUCCESS";
+                    case 1:
+                        return "SERVICE_MISSING";
+                    case 2:
+                        return "SERVICE_VERSION_UPDATE_REQUIRED";
+                    case 3:
+                        return "SERVICE_DISABLED";
+                    case 4:
+                        return "SIGN_IN_REQUIRED";
+                    case 5:
+                        return "INVALID_ACCOUNT";
+                    case 6:
+                        return "RESOLUTION_REQUIRED";
+                    case 7:
+                        return "NETWORK_ERROR";
+                    case 8:
+                        return "INTERNAL_ERROR";
+                    case 9:
+                        return "SERVICE_INVALID";
+                    case 10:
+                        return "DEVELOPER_ERROR";
+                    case 11:
+                        return "LICENSE_CHECK_FAILED";
+                    default:
+                        switch (i) {
+                            case 13:
+                                return "CANCELED";
+                            case 14:
+                                return "TIMEOUT";
+                            case 15:
+                                return "INTERRUPTED";
+                            case 16:
+                                return "API_UNAVAILABLE";
+                            case 17:
+                                return "SIGN_IN_FAILED";
+                            case 18:
+                                return "SERVICE_UPDATING";
+                            case 19:
+                                return "SERVICE_MISSING_PERMISSION";
+                            case 20:
+                                return "RESTRICTED_PROFILE";
+                            case 21:
+                                return "API_VERSION_UPDATE_REQUIRED";
+                            case 22:
+                                return "RESOLUTION_ACTIVITY_NOT_FOUND";
+                            case 23:
+                                return "API_DISABLED";
+                            case 24:
+                                return "API_DISABLED_FOR_CONNECTION";
+                            case 25:
+                                return "API_INSTALL_REQUIRED";
+                            default:
+                                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                                sb.append("UNKNOWN_ERROR_CODE(");
+                                sb.append(i);
+                                sb.append(")");
+                                return sb.toString();
+                        }
+                }
+            }
+            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
+        }
+        return "UNFINISHED";
+    }
+
+    public final boolean b() {
+        if (this.b != 0 && this.c != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        if (this.b == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof vu2)) {
+            return false;
+        }
+        vu2 vu2Var = (vu2) obj;
+        if (this.b == vu2Var.b && tth.a(this.c, vu2Var.c) && tth.a(this.d, vu2Var.d) && tth.a(this.e, vu2Var.e)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
+    }
+
+    public final String toString() {
+        jf4 jf4Var = new jf4(this);
+        jf4Var.r(e(this.b), "statusCode");
+        jf4Var.r(this.c, "resolution");
+        jf4Var.r(this.d, "message");
+        jf4Var.r(this.e, "clientMethodKey");
+        return jf4Var.toString();
     }
 
     @Override
-    public final void b(fg6 fg6Var, vf6 vf6Var) {
-        View view = null;
-        switch (this.a) {
-            case 0:
-                if (vf6Var == vf6.ON_STOP) {
-                    Window window = this.b.getWindow();
-                    if (window != null) {
-                        view = window.peekDecorView();
-                    }
-                    if (view != null) {
-                        view.cancelPendingInputEvents();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                if (vf6Var == vf6.ON_DESTROY) {
-                    this.b.b.c = null;
-                    if (!this.b.isChangingConfigurations()) {
-                        this.b.f().a();
-                    }
-                    yu2 yu2Var = this.b.r;
-                    av2 av2Var = yu2Var.d;
-                    av2Var.getWindow().getDecorView().removeCallbacks(yu2Var);
-                    av2Var.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(yu2Var);
-                    return;
-                }
-                return;
-            case 2:
-                av2 av2Var2 = this.b;
-                if (av2Var2.f == null) {
-                    xu2 xu2Var = (xu2) av2Var2.getLastNonConfigurationInstance();
-                    if (xu2Var != null) {
-                        av2Var2.f = xu2Var.a;
-                    }
-                    if (av2Var2.f == null) {
-                        av2Var2.f = new coe();
-                    }
-                }
-                av2Var2.d.b(this);
-                return;
-            case 3:
-                if (vf6Var == vf6.ON_CREATE && Build.VERSION.SDK_INT >= 33) {
-                    a88 a88Var = this.b.n;
-                    OnBackInvokedDispatcher a = wu2.a((av2) fg6Var);
-                    a88Var.getClass();
-                    a.getClass();
-                    a88Var.e = a;
-                    a88Var.b(a88Var.g);
-                    return;
-                }
-                return;
-            default:
-                if (vf6Var == vf6.ON_DESTROY) {
-                    if (c == 0) {
-                        try {
-                            c = (byte) 2;
-                            Field declaredField = InputMethodManager.class.getDeclaredField("mServedView");
-                            e = declaredField;
-                            declaredField.setAccessible(true);
-                            Field declaredField2 = InputMethodManager.class.getDeclaredField("mNextServedView");
-                            f = declaredField2;
-                            declaredField2.setAccessible(true);
-                            Field declaredField3 = InputMethodManager.class.getDeclaredField("mH");
-                            d = declaredField3;
-                            declaredField3.setAccessible(true);
-                            c = (byte) 1;
-                        } catch (NoSuchFieldException unused) {
-                        }
-                    }
-                    if (c == 1) {
-                        InputMethodManager inputMethodManager = (InputMethodManager) this.b.getSystemService("input_method");
-                        try {
-                            Object obj = d.get(inputMethodManager);
-                            if (obj != null) {
-                                synchronized (obj) {
-                                    try {
-                                        try {
-                                            View view2 = (View) e.get(inputMethodManager);
-                                            if (view2 != null) {
-                                                if (!view2.isAttachedToWindow()) {
-                                                    try {
-                                                        f.set(inputMethodManager, null);
-                                                        inputMethodManager.isActive();
-                                                    } catch (IllegalAccessException unused2) {
-                                                    }
-                                                }
-                                            }
-                                        } catch (IllegalAccessException unused3) {
-                                        }
-                                    } catch (ClassCastException unused4) {
-                                    }
-                                }
-                                return;
-                            }
-                            return;
-                        } catch (IllegalAccessException unused5) {
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        wwh.k(parcel, 3, this.c, i);
+        wwh.l(parcel, 4, this.d);
+        wwh.i(parcel, 5, this.e);
+        wwh.s(parcel, r);
     }
 
-    public vu2() {
-        this.a = (byte) 4;
+    public vu2(int i, PendingIntent pendingIntent, String str) {
+        this(1, i, pendingIntent, str, null);
     }
 }

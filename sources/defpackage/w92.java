@@ -1,32 +1,44 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class w92 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final oa2 b;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class w92 extends LinearLayout {
+    public final wie a;
+    public final TextView b;
+    public final ArrayList c;
+    public final ArrayList d;
 
-    public w92(oa2 oa2Var, byte b) {
-        this.a = b;
-        this.b = oa2Var;
+    public w92(android.app.Activity r24, android.view.View r25, int r26, defpackage.wie r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w92.<init>(android.app.Activity, android.view.View, int, wie):void");
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        oa2 oa2Var = this.b;
-        switch (b) {
-            case 0:
-                oa2Var.T.setTranslationY(0.0f);
+    public void setStatusText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            ((TextView) arrayList.get(i3)).setTextColor(i);
+            i3++;
+        }
+        while (true) {
+            ArrayList arrayList2 = this.d;
+            if (i2 < arrayList2.size()) {
+                ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(aje.u0(aje.Tc, this.a), PorterDuff.Mode.MULTIPLY));
+                i2++;
+            } else {
                 return;
-            case 1:
-                oa2Var.T.setTranslationY(0.0f);
-                return;
-            default:
-                oa2Var.u1 = false;
-                oa2Var.T.setTranslationY(0.0f);
-                oa2Var.p0();
-                return;
+            }
         }
     }
 }

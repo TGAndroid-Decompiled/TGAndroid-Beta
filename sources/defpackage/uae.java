@@ -1,10 +1,33 @@
 package defpackage;
-public final class uae {
-    public final String a;
-    public final byte[] b;
 
-    public uae(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class uae extends TLMethod {
+    public ArrayList<Integer> id = new ArrayList<>();
+    public String message;
+    public byte[] option;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return olc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "stories.report";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(433646405);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeString(this.message);
     }
 }

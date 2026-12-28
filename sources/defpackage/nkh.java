@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class nkh {
+public final class nkh extends i2h {
 }

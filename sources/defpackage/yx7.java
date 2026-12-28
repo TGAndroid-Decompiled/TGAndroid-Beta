@@ -1,61 +1,52 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class yx7 {
-    public final short a;
-    public boolean b;
-    public boolean c;
-    public byte[] d;
-    public int e;
+import android.view.View;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+public final class yx7 implements Runnable {
+    public final byte a;
+    public final NotificationsCustomSettingsActivity b;
+    public final ky7 c;
+    public final View d;
 
-    public yx7(int i) {
-        this.a = i;
-        byte[] bArr = new byte[131];
-        this.d = bArr;
-        bArr[2] = 1;
+    public yx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, ky7 ky7Var, View view, int i, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = ky7Var;
+        this.d = view;
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (!this.b) {
-            return;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        ky7 ky7Var = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                notificationsCustomSettingsActivity.x0(ky7Var, view, false);
+                return;
+            case 1:
+                notificationsCustomSettingsActivity.n0(ky7Var, view);
+                return;
+            case 2:
+                notificationsCustomSettingsActivity.t0(ky7Var, view);
+                return;
+            case 3:
+                notificationsCustomSettingsActivity.u0(ky7Var, view);
+                return;
+            case 4:
+                notificationsCustomSettingsActivity.n0(ky7Var, view);
+                return;
+            default:
+                notificationsCustomSettingsActivity.x0(ky7Var, view, true);
+                return;
         }
-        int i3 = i2 - i;
-        byte[] bArr2 = this.d;
-        int length = bArr2.length;
-        int i4 = this.e + i3;
-        if (length < i4) {
-            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-            this.d = bArr2;
-        }
-        System.arraycopy(bArr, i, bArr2, this.e, i3);
-        this.e += i3;
     }
 
-    public final boolean b(int i) {
-        if (!this.b) {
-            return false;
-        }
-        this.e -= i;
-        this.b = false;
-        this.c = true;
-        return true;
-    }
-
-    public final void c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    public final void d(int i) {
-        boolean z = true;
-        i4h.q(!this.b);
-        if (i != this.a) {
-            z = false;
-        }
-        this.b = z;
-        if (z) {
-            this.e = 3;
-            this.c = false;
-        }
+    public yx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, ky7 ky7Var, View view, boolean z, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = ky7Var;
+        this.d = view;
     }
 }

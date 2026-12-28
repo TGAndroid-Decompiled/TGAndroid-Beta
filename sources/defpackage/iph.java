@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class iph {
+public final class iph {
+    public final foh a;
 }

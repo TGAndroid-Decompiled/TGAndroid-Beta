@@ -1,19 +1,23 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-public abstract class goc extends TLObject {
-    public static goc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -666824391) {
-            if (i != 1314881805) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (goc) TLObject.TLdeserialize("payments.PaymentResult", tLObject, inputSerializedData, i, z);
+import org.telegram.tgnet.OutputSerializedData;
+public final class goc extends tnc {
+    public long random_id;
+
+    @Override
+    public final String getName() {
+        return "sendMessageStopDraftAction";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.random_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-67566928);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

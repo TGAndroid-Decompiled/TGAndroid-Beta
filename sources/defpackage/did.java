@@ -1,33 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stories;
-public final class did extends TLMethod {
-    public TLRPC.InputPeer peer;
-    public ArrayList<Integer> stories;
-    public String title;
-
+public final class did extends bid {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_stories.TL_storyAlbum.TLdeserialize(inputSerializedData, i, z);
+    public final String getName() {
+        return "updates.channelDifferenceEmpty";
     }
 
     @Override
-    public final String getName() {
-        return "stories.createAlbum";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.isFinal = TLObject.hasFlag(readInt32, 1);
+        this.pts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.timeout = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1553754395);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
-        Vector.serializeInt(outputSerializedData, this.stories);
+        outputSerializedData.writeInt32(1041346555);
+        int flag = TLObject.setFlag(this.flags, 1, this.isFinal);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.pts);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.timeout);
+        }
     }
 }

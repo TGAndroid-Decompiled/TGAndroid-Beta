@@ -1,10 +1,19 @@
 package defpackage;
+public final class ki3 extends RuntimeException {
+    public final transient hz2 a;
 
-import android.media.RouteDiscoveryPreference;
-public final class ki3 {
-    static {
-        ji3.c();
-        vv4 vv4Var = t06.b;
-        new RouteDiscoveryPreference.Builder(tq9.e, false).build();
+    public ki3(hz2 hz2Var) {
+        this.a = hz2Var;
+    }
+
+    @Override
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    @Override
+    public final String getLocalizedMessage() {
+        return this.a.toString();
     }
 }

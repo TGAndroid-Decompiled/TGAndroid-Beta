@@ -1,67 +1,145 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-public final class d64 implements Runnable {
-    public final byte a;
-    public final j94 b;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class d64 implements Map, Serializable, j$.util.Map {
+    public static final d64 a = new Object();
 
-    public d64(j94 j94Var, byte b) {
-        this.a = b;
-        this.b = j94Var;
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        j94 j94Var = this.b;
-        switch (b) {
-            case 0:
-                j94Var.X(false);
-                j94Var.B();
-                return;
-            case 1:
-                u74 u74Var = j94Var.V;
-                if (u74Var != null) {
-                    u74Var.F(true);
-                    return;
-                }
-                return;
-            case 2:
-                k84 k84Var = j94Var.x1;
-                if (k84Var != null) {
-                    k84Var.s(j94Var.V.h);
-                    return;
-                }
-                return;
-            case 3:
-                ArrayList<x74> emojipacks = j94Var.getEmojipacks();
-                for (int i = 0; i < emojipacks.size(); i++) {
-                    if (emojipacks.get(i).i) {
-                        SparseIntArray sparseIntArray = j94Var.V.s;
-                        char[] cArr = i44.a;
-                        int i2 = sparseIntArray.get(i + 8);
-                        j94Var.T.I0();
-                        j94Var.U(i2);
-                        j94Var.D(i2, an.M(-9.0f));
-                        j94Var.j(0, null);
-                    }
-                }
-                return;
-            case 4:
-                k84 k84Var2 = j94Var.x1;
-                if (k84Var2 != null) {
-                    k84Var2.p();
-                    return;
-                }
-                return;
-            default:
-                j94Var.getClass();
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", mfe.h(j94Var.g1).e());
-                j94Var.c2.presentFragment(new rx1(bundle));
-                return;
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        return false;
+    }
+
+    @Override
+    public final Set entrySet() {
+        return f64.a;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if ((obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty()) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        return null;
+    }
+
+    @Override
+    public final Object getOrDefault(Object obj, Object obj2) {
+        return Map.CC.$default$getOrDefault(this, obj, obj2);
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return true;
+    }
+
+    @Override
+    public final Set keySet() {
+        return f64.a;
+    }
+
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        return Map.CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object replace(Object obj, Object obj2) {
+        return Map.CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override
+    public final int size() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "{}";
+    }
+
+    @Override
+    public final Collection values() {
+        return c64.a;
+    }
+
+    @Override
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override
+    public final boolean remove(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

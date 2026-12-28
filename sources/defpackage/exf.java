@@ -1,4 +1,32 @@
 package defpackage;
-public abstract class exf {
-    public static final ig4[] a = {new ig4("name_ulr_private", 1), new ig4("name_sleep_segment_request", 1), new ig4("get_last_activity_feature_id", 1), new ig4("support_context_feature_id", 1), new ig4("get_current_location", 2), new ig4("get_last_location_with_request", 1), new ig4("set_mock_mode_with_callback", 1), new ig4("set_mock_location_with_callback", 1), new ig4("inject_location_with_callback", 1), new ig4("location_updates_with_callback", 1), new ig4("use_safe_parcelable_in_intents", 1)};
+
+import java.util.Set;
+public final class exf {
+    public String a;
+    public String b;
+    public Set c;
+    public String d;
+    public String e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public float o;
+    public int p;
+    public boolean q;
+
+    public static int a(int i, int i2, String str, String str2) {
+        if (!str.isEmpty() && i != -1) {
+            if (!str.equals(str2)) {
+                return -1;
+            }
+            return i + i2;
+        }
+        return i;
+    }
 }

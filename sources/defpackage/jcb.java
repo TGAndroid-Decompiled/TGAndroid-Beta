@@ -1,24 +1,7 @@
 package defpackage;
-
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class jcb extends ClickableSpan {
-    public final long a;
-    public final geb b;
-
-    public jcb(geb gebVar, long j) {
-        this.b = gebVar;
-        this.a = j;
-    }
-
+public final class jcb extends hl8 {
     @Override
-    public final void onClick(View view) {
-        this.b.Y1(this.a);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    public final boolean y() {
+        return false;
     }
 }

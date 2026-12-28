@@ -1,26 +1,39 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
-public final class qrc extends TLMethod {
-    public TL_account.TL_inputBusinessChatLink link;
+import org.telegram.tgnet.Vector;
+public final class qrc extends TLObject {
+    public ArrayList<Long> documents = new ArrayList<>();
+    public String emoticon;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
+    public static qrc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        qrc qrcVar;
+        if (313694676 != i) {
+            qrcVar = null;
+        } else {
+            qrcVar = new qrc();
+        }
+        return (qrc) TLObject.TLdeserialize("stickerPack", qrcVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "account.createBusinessChatLink";
+        return "stickerPack";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.emoticon = inputSerializedData.readString(z);
+        this.documents = Vector.deserializeLong(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2007898482);
-        this.link.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(313694676);
+        outputSerializedData.writeString(this.emoticon);
+        Vector.serializeLong(outputSerializedData, this.documents);
     }
 }

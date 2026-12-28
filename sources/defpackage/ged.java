@@ -3,38 +3,58 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class ged extends TLMethod {
-    public int hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1551326360) {
-            if (i != 785918357) {
-                tLObject = null;
-            } else {
-                ?? tLObject2 = new TLObject();
-                tLObject2.gifts = new ArrayList<>();
-                tLObject2.chats = new ArrayList<>();
-                tLObject2.users = new ArrayList<>();
-                tLObject = tLObject2;
-            }
-        } else {
-            tLObject = new TLObject();
-        }
-        return (yoc) TLObject.TLdeserialize("payments.StarGifts", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class ged extends TLObject {
+    public int flags;
+    public boolean pending;
+    public String text;
+    public ArrayList<ysc> timestamps;
+    public long transcription_id;
+    public int trial_remains_num;
+    public int trial_remains_until_date;
 
     @Override
     public final String getName() {
-        return "payments.getStarGifts";
+        return "messages.transcribedAudio";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pending = TLObject.hasFlag(readInt32, 1);
+        this.transcription_id = inputSerializedData.readInt64(z);
+        this.text = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.trial_remains_num = inputSerializedData.readInt32(z);
+            this.trial_remains_until_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.timestamps = Vector.deserialize(inputSerializedData, new wbe((byte) 17), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1000983152);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(523819625);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.pending);
+        this.flags = flag;
+        if (this.timestamps == null) {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 4, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.transcription_id);
+        outputSerializedData.writeString(this.text);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.trial_remains_num);
+            outputSerializedData.writeInt32(this.trial_remains_until_date);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            Vector.serialize(outputSerializedData, this.timestamps);
+        }
     }
 }

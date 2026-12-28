@@ -1,21 +1,7 @@
 package defpackage;
-
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class oj extends FrameLayout {
-    public final al2[] a;
-
-    public oj(Activity activity, al2[] al2VarArr) {
-        super(activity);
-        this.a = al2VarArr;
-    }
-
+public final class oj extends wy7 {
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        al2[] al2VarArr = this.a;
-        if (al2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), al2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-        }
+    public final CharSequence d(int i) {
+        return ki6.G(i, "Hours", new Object[0]);
     }
 }

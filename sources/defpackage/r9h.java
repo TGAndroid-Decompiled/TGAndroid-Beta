@@ -1,28 +1,17 @@
 package defpackage;
+public final class r9h implements mz7 {
+    public static final r9h a = new Object();
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
-public abstract class r9h {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            o1e.a(view, charSequence);
-            return;
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        q1e q1eVar = q1e.w;
-        if (q1eVar != null && q1eVar.a == view) {
-            q1e.b(null);
-        }
-        if (TextUtils.isEmpty(charSequence)) {
-            q1e q1eVar2 = q1e.x;
-            if (q1eVar2 != null && q1eVar2.a == view) {
-                q1eVar2.a();
-            }
-            view.setOnLongClickListener(null);
-            view.setLongClickable(false);
-            view.setOnHoverListener(null);
-            return;
-        }
-        new q1e(view, charSequence);
+        throw new ClassCastException();
     }
 }

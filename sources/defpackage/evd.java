@@ -1,13 +1,26 @@
 package defpackage;
-public final class evd implements dv4 {
-    public final Throwable a;
 
-    public evd(Throwable th) {
-        this.a = th;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class evd extends TLMethod {
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final Object c(Object obj, p13 p13Var) {
-        throw this.a;
+    public final String getName() {
+        return "help.hidePromoData";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(505748629);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

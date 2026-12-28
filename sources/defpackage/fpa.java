@@ -1,37 +1,18 @@
 package defpackage;
 
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-public final class fpa implements Runnable {
-    public final byte a;
-    public final wpa b;
-    public final TLRPC.Updates c;
-    public final TLRPC.Message d;
-    public final boolean e;
+import org.telegram.ui.ActionBar.e;
+public final class fpa extends rma {
+    public final e T2;
 
-    public fpa(wpa wpaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = wpaVar;
-        this.c = updates;
-        this.d = message;
-        this.e = z;
+    public fpa(Context context, String str, String str2, wie wieVar, e eVar) {
+        super(context, null, str, false, str2, false, wieVar);
+        this.T2 = eVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        TLRPC.Updates updates = this.c;
-        wpa wpaVar = this.b;
-        switch (b) {
-            case 0:
-                wpaVar.getMessagesController().f4(updates, false);
-                an.h3(new aoa(wpaVar, message, z, (byte) 1));
-                return;
-            default:
-                wpaVar.getMessagesController().f4(updates, false);
-                an.h3(new aoa(wpaVar, message, z, (byte) 0));
-                return;
-        }
+    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        nm.i3(new wz8(this.T2, xo6Var, i, (byte) 13), 100L);
     }
 }

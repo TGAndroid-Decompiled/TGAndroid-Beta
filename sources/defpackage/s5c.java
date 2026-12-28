@@ -1,28 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class s5c extends TLObject {
-    public static final int a = 0;
-    public ArrayList<TL_keyboard.KeyboardButton> buttons;
-
+public class s5c extends p5c {
     @Override
     public final String getName() {
-        return "keyboardButtonRow";
+        return "inputPeerChannelFromMessage";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.buttons = Vector.deserialize(inputSerializedData, new b1c((byte) 3), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
+        this.channel_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2002815875);
-        Vector.serialize(outputSerializedData, this.buttons);
+        outputSerializedData.writeInt32(-1121318848);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt64(this.channel_id);
     }
 }

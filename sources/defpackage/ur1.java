@@ -1,39 +1,46 @@
 package defpackage;
-public final class ur1 implements Runnable {
-    public final byte a = 1;
-    public final byte b;
-    public final rx1 c;
-    public final boolean d;
+public final class ur1 implements ql7 {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
 
-    public ur1(int i, rx1 rx1Var, boolean z) {
-        this.b = i;
-        this.c = rx1Var;
-        this.d = z;
+    public ur1(Object obj, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
     @Override
-    public final void run() {
+    public final void a(int i) {
+        t41 t41Var;
         byte b = this.a;
-        boolean z = this.d;
-        rx1 rx1Var = this.c;
-        byte b2 = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                rx1Var.zd(b2, z);
+                yv1 yv1Var = ((vr1) obj).b;
+                if (i > 0 && yv1Var.getParentActivity() != null) {
+                    u41 b0 = u41.b0(yv1Var);
+                    if (this.b) {
+                        t41Var = t41.K;
+                    } else {
+                        t41Var = t41.M;
+                    }
+                    b0.m(t41Var, i, 0, 0, yv1Var.Na).j();
+                    return;
+                }
                 return;
             default:
-                if (b2 != 2) {
-                    rx1Var.ua();
-                    rx1Var.Tc();
+                e51 e51Var = (e51) obj;
+                yv1 yv1Var2 = ((vr1) e51Var.c).b;
+                if (i >= 50) {
+                    tub tubVar = yv1Var2.e;
+                    qzc qzcVar = yv1Var2.f;
+                    boolean z = this.b;
+                    qk.r(yv1Var2, true, tubVar, qzcVar, false, false, false, z, new ld1(e51Var, z));
+                    return;
                 }
-                rt2.f(x51.b0(rx1Var), b2, z);
+                yv1Var2.Sa(yv1Var2.w4, true);
                 return;
         }
-    }
-
-    public ur1(rx1 rx1Var, boolean z, int i) {
-        this.c = rx1Var;
-        this.d = z;
-        this.b = i;
     }
 }

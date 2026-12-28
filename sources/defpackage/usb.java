@@ -1,15 +1,28 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class usb extends fp9 {
-    public final wsb a;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class usb extends esb {
+    public ArrayList<String> new_value;
+    public ArrayList<String> prev_value;
 
-    public usb(wsb wsbVar) {
-        this.a = wsbVar;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionChangeUsernames";
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_value = Vector.deserializeString(inputSerializedData, z);
+        this.new_value = Vector.deserializeString(inputSerializedData, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-263212119);
+        Vector.serializeString(outputSerializedData, this.prev_value);
+        Vector.serializeString(outputSerializedData, this.new_value);
     }
 }

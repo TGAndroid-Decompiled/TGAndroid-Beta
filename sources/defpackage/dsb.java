@@ -1,44 +1,34 @@
 package defpackage;
 
-import android.graphics.Insets;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-public final class dsb implements View.OnApplyWindowInsetsListener {
-    public final esb a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class dsb extends TLObject {
+    public static final int a = 0;
+    public esb action;
+    public int date;
+    public long id;
+    public long user_id;
 
-    public dsb(esb esbVar) {
-        this.a = esbVar;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEvent";
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        esb esbVar = this.a;
-        asb asbVar = esbVar.b;
-        Rect rect = esbVar.h;
-        int i5 = Build.VERSION.SDK_INT;
-        if (i5 >= 30) {
-            Insets insets = windowInsets.getInsets(647);
-            i = insets.left;
-            i2 = insets.top;
-            i3 = insets.right;
-            i4 = insets.bottom;
-            rect.set(i, i2, i3, i4);
-        } else {
-            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        }
-        asbVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        asbVar.requestLayout();
-        if (i5 >= 30) {
-            windowInsets2 = WindowInsets.CONSUMED;
-            return windowInsets2;
-        }
-        return windowInsets.consumeSystemWindowInsets();
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.action = esb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(531458253);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.user_id);
+        this.action.serializeToStream(outputSerializedData);
     }
 }

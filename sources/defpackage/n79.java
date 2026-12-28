@@ -1,27 +1,30 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class n79 extends m89 {
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        gn gnVar;
-        super.dispatchDraw(canvas);
-        pn pnVar = this.e;
-        if (pnVar != null && (gnVar = pnVar.k) != null) {
-            gnVar.v0(false);
-        }
-    }
+public final class n79 extends kf9 {
+    public p03 i3;
+    public a89 j3;
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (getImageReceiver().D()) {
-            accessibilityNodeInfo.setText(qo6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qo6.M0(2131747382, null)));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, qo6.M0(2131754813, null)));
-            return;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        if (this.j3 != null) {
+            canvas2 = canvas;
+            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+        } else {
+            canvas2 = canvas;
+            i = -1;
         }
-        accessibilityNodeInfo.setVisibleToUser(false);
+        p03 p03Var = this.i3;
+        if (p03Var != null) {
+            p03Var.accept(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        a89 a89Var = this.j3;
+        if (a89Var != null) {
+            a89Var.accept(canvas2);
+            canvas2.restoreToCount(i);
+        }
     }
 }

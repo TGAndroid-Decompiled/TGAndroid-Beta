@@ -1,32 +1,72 @@
 package defpackage;
+public abstract class ng6 {
+    public final pz7 a;
+    public boolean b;
+    public int c = -1;
+    public final hq7 d;
 
-import android.animation.ValueAnimator;
-public final class ng6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final qg6 b;
-    public final pg6 c;
-
-    public ng6(qg6 qg6Var, pg6 pg6Var, byte b) {
-        this.a = b;
-        this.b = qg6Var;
-        this.c = pg6Var;
+    public ng6(hq7 hq7Var, pz7 pz7Var) {
+        this.d = hq7Var;
+        this.a = pz7Var;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        pg6 pg6Var = this.c;
-        qg6 qg6Var = this.b;
-        switch (b) {
-            case 0:
-                pg6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qg6Var.invalidate();
-                return;
-            default:
-                qg6Var.getClass();
-                pg6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qg6Var.invalidate();
-                return;
+    public final void a(boolean z) {
+        int i;
+        boolean z2;
+        boolean z3;
+        if (z != this.b) {
+            this.b = z;
+            if (z) {
+                i = 1;
+            } else {
+                i = -1;
+            }
+            hq7 hq7Var = this.d;
+            int i2 = hq7Var.c;
+            hq7Var.c = i + i2;
+            if (!hq7Var.d) {
+                hq7Var.d = true;
+                while (true) {
+                    try {
+                        int i3 = hq7Var.c;
+                        if (i2 == i3) {
+                            break;
+                        }
+                        if (i2 == 0 && i3 > 0) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        if (i2 > 0 && i3 == 0) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (z2) {
+                            hq7Var.e();
+                        } else if (z3) {
+                            hq7Var.f();
+                        }
+                        i2 = i3;
+                    } finally {
+                        hq7Var.d = false;
+                    }
+                }
+            }
+            if (this.b) {
+                hq7Var.c(this);
+            }
         }
+    }
+
+    public boolean d(da6 da6Var) {
+        return false;
+    }
+
+    public boolean e() {
+        return true;
+    }
+
+    public void c() {
     }
 }

@@ -1,21 +1,30 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ovd extends c4 {
-    public static final Parcelable.Creator<ovd> CREATOR = new ltg((byte) 23);
-    public long a;
-    public long b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ovd extends TLMethod {
+    public TLRPC.PollAnswer answer;
+    public int msg_id;
+    public p5c peer;
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        long j = this.a;
-        g6h.q(parcel, 2, 8);
-        parcel.writeLong(j);
-        long j2 = this.b;
-        g6h.q(parcel, 3, 8);
-        parcel.writeLong(j2);
-        g6h.s(parcel, r);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.addPollAnswer";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(431770477);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        this.answer.serializeToStream(outputSerializedData);
     }
 }

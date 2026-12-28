@@ -1,161 +1,105 @@
 package defpackage;
 
+import android.graphics.Color;
 import java.util.Arrays;
 public final class q68 {
-    public transient Object[] a;
-    public transient int[] b;
-    public transient int c;
-    public transient int[] d;
-    public transient long[] e;
-    public transient float f;
-    public transient int g;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public boolean f;
+    public int g;
+    public int h;
+    public float[] i;
 
-    public final void a(int i) {
-        if (i > this.e.length) {
-            f(i);
-        }
-        if (i >= this.g) {
-            g(Math.max(2, Integer.highestOneBit(i - 1) << 1));
-        }
+    public q68(int i, int i2) {
+        this.a = Color.red(i);
+        this.b = Color.green(i);
+        this.c = Color.blue(i);
+        this.d = i;
+        this.e = i2;
     }
 
-    public final int b(Object obj) {
-        int c = c(obj);
-        if (c == -1) {
-            return 0;
-        }
-        return this.b[c];
-    }
-
-    public final int c(Object obj) {
-        int b = awg.b(obj);
-        int[] iArr = this.d;
-        int i = iArr[(iArr.length - 1) & b];
-        while (i != -1) {
-            long j = this.e[i];
-            if (((int) (j >>> 32)) == b && z2h.a(obj, this.a[i])) {
-                return i;
-            }
-            i = (int) j;
-        }
-        return -1;
-    }
-
-    public final void d(int i) {
-        boolean z;
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        i4h.e("Initial capacity must be non-negative", z);
-        int max = Math.max(i, 2);
-        int highestOneBit = Integer.highestOneBit(max);
-        if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
-            highestOneBit = 1073741824;
-        }
-        int[] iArr = new int[highestOneBit];
-        Arrays.fill(iArr, -1);
-        this.d = iArr;
-        this.f = 1.0f;
-        this.a = new Object[i];
-        this.b = new int[i];
-        long[] jArr = new long[i];
-        Arrays.fill(jArr, -1L);
-        this.e = jArr;
-        this.g = Math.max(1, (int) (highestOneBit * 1.0f));
-    }
-
-    public final void e(int i, Object obj) {
-        long j;
-        if (i > 0) {
-            long[] jArr = this.e;
-            Object[] objArr = this.a;
-            int[] iArr = this.b;
-            int b = awg.b(obj);
-            int[] iArr2 = this.d;
-            int length = (iArr2.length - 1) & b;
-            int i2 = this.c;
-            int i3 = iArr2[length];
-            if (i3 == -1) {
-                iArr2[length] = i2;
-                j = 4294967295L;
-            } else {
-                while (true) {
-                    long j2 = jArr[i3];
-                    j = 4294967295L;
-                    if (((int) (j2 >>> 32)) == b && z2h.a(obj, objArr[i3])) {
-                        int i4 = iArr[i3];
-                        iArr[i3] = i;
-                        return;
-                    }
-                    int i5 = (int) j2;
-                    if (i5 == -1) {
-                        jArr[i3] = (j2 & (-4294967296L)) | (i2 & 4294967295L);
-                        break;
-                    }
-                    i3 = i5;
-                }
-            }
-            int i6 = Integer.MAX_VALUE;
-            if (i2 != Integer.MAX_VALUE) {
-                int i7 = i2 + 1;
-                int length2 = this.e.length;
-                if (i7 > length2) {
-                    int max = Math.max(1, length2 >>> 1) + length2;
-                    if (max >= 0) {
-                        i6 = max;
-                    }
-                    if (i6 != length2) {
-                        f(i6);
-                    }
-                }
-                this.e[i2] = (b << 32) | j;
-                this.a[i2] = obj;
-                this.b[i2] = i;
-                this.c = i7;
-                if (i2 >= this.g) {
-                    g(this.d.length << 1);
-                    return;
-                }
+    public final void a() {
+        int p;
+        int p2;
+        if (!this.f) {
+            int i = this.d;
+            int i2 = ro2.i(4.5f, -1, i);
+            int i3 = ro2.i(3.0f, -1, i);
+            if (i2 != -1 && i3 != -1) {
+                this.h = ro2.p(-1, i2);
+                this.g = ro2.p(-1, i3);
+                this.f = true;
                 return;
             }
-            dld.b("Cannot contain more than Integer.MAX_VALUE elements!");
-            return;
+            int i4 = ro2.i(4.5f, -16777216, i);
+            int i5 = ro2.i(3.0f, -16777216, i);
+            if (i4 != -1 && i5 != -1) {
+                this.h = ro2.p(-16777216, i4);
+                this.g = ro2.p(-16777216, i5);
+                this.f = true;
+                return;
+            }
+            if (i2 != -1) {
+                p = ro2.p(-1, i2);
+            } else {
+                p = ro2.p(-16777216, i4);
+            }
+            this.h = p;
+            if (i3 != -1) {
+                p2 = ro2.p(-1, i3);
+            } else {
+                p2 = ro2.p(-16777216, i5);
+            }
+            this.g = p2;
+            this.f = true;
         }
-        po6.j(ayb.i(i, "count must be positive but was: "));
     }
 
-    public final void f(int i) {
-        this.a = Arrays.copyOf(this.a, i);
-        this.b = Arrays.copyOf(this.b, i);
-        long[] jArr = this.e;
-        int length = jArr.length;
-        long[] copyOf = Arrays.copyOf(jArr, i);
-        if (i > length) {
-            Arrays.fill(copyOf, length, i, -1L);
+    public final float[] b() {
+        float[] fArr = this.i;
+        if (fArr == null) {
+            fArr = new float[3];
+            this.i = fArr;
         }
-        this.e = copyOf;
+        ro2.c(this.a, this.b, this.c, fArr);
+        return this.i;
     }
 
-    public final void g(int i) {
-        if (this.d.length >= 1073741824) {
-            this.g = Integer.MAX_VALUE;
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int i2 = ((int) (i * this.f)) + 1;
-        int[] iArr = new int[i];
-        Arrays.fill(iArr, -1);
-        long[] jArr = this.e;
-        int i3 = i - 1;
-        for (int i4 = 0; i4 < this.c; i4++) {
-            int i5 = (int) (jArr[i4] >>> 32);
-            int i6 = i5 & i3;
-            int i7 = iArr[i6];
-            iArr[i6] = i4;
-            jArr[i4] = (i5 << 32) | (i7 & 4294967295L);
+        if (obj != null && q68.class == obj.getClass()) {
+            q68 q68Var = (q68) obj;
+            if (this.e == q68Var.e && this.d == q68Var.d) {
+                return true;
+            }
         }
-        this.g = i2;
-        this.d = iArr;
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.d * 31) + this.e;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(q68.class.getSimpleName());
+        sb.append(" [RGB: #");
+        sb.append(Integer.toHexString(this.d));
+        sb.append("] [HSL: ");
+        sb.append(Arrays.toString(b()));
+        sb.append("] [Population: ");
+        sb.append(this.e);
+        sb.append("] [Title Text: #");
+        a();
+        sb.append(Integer.toHexString(this.g));
+        sb.append("] [Body Text: #");
+        a();
+        sb.append(Integer.toHexString(this.h));
+        sb.append(']');
+        return sb.toString();
     }
 }

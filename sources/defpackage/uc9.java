@@ -1,31 +1,18 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class uc9 implements Runnable {
-    public final byte a;
-    public final q79 b;
+import android.view.View;
+public interface uc9 {
+    void B(View view, id9 id9Var, boolean z, boolean z2);
 
-    public uc9(q79 q79Var, byte b) {
-        this.a = b;
-        this.b = q79Var;
-    }
+    boolean J();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        q79 q79Var = this.b;
-        switch (b) {
-            case 0:
-                int i = ProfileStoriesView.w0;
-                ProfileActivity profileActivity = q79Var.y0;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.x3(false);
-                return;
-            default:
-                q79Var.invalidate();
-                return;
-        }
-    }
+    boolean L();
+
+    void Z(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+
+    void b0();
+
+    boolean n0();
 }

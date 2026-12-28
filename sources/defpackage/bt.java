@@ -1,37 +1,31 @@
 package defpackage;
+public final class bt implements hm7 {
+    public final int a;
+    public final String b;
 
-import android.content.Context;
-import android.util.AttributeSet;
-import android.view.View;
-import java.lang.reflect.Constructor;
-public final class bt {
-    public static final Class[] b = {Context.class, AttributeSet.class};
-    public static final int[] c = {16843375};
-    public static final int[] d = {16844160};
-    public static final int[] e = {16844156};
-    public static final int[] f = {16844148};
-    public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
-    public static final x4b h = new x4b(0);
-    public final Object[] a = new Object[2];
+    public bt(int i, String str) {
+        this.a = i;
+        this.b = str;
+    }
 
-    public final View a(Context context, String str, String str2) {
-        String concat;
-        x4b x4bVar = h;
-        Constructor constructor = (Constructor) x4bVar.get(str);
-        if (constructor == null) {
-            if (str2 != null) {
-                try {
-                    concat = str2.concat(str);
-                } catch (Exception unused) {
-                    return null;
-                }
-            } else {
-                concat = str;
-            }
-            constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
-            x4bVar.put(str, constructor);
-        }
-        constructor.setAccessible(true);
-        return (View) constructor.newInstance(this.a);
+    @Override
+    public final dt4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Ait(controlCode=");
+        sb.append(this.a);
+        sb.append(",url=");
+        return h50.k(sb, this.b, ")");
+    }
+
+    @Override
+    public final void b(tz6 tz6Var) {
     }
 }

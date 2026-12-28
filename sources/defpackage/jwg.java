@@ -1,17 +1,10 @@
 package defpackage;
-public final class jwg implements t68 {
-    public static final jwg a = new Object();
+public final class jwg {
+    public final blg a;
+    public final kwg b;
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public jwg(blg blgVar, String str, Object[] objArr) {
+        this.a = blgVar;
+        this.b = new kwg(blgVar.getClass(), str, objArr);
     }
 }

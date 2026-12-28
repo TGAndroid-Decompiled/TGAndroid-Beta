@@ -1,34 +1,11 @@
 package defpackage;
-
-import android.view.View;
-public interface sz9 {
-    void A0();
-
-    void E0(rz9 rz9Var, View view);
-
-    void L(int i);
-
-    void O();
-
-    void V();
-
-    void X(ix9 ix9Var, boolean z);
-
-    void d0();
-
-    void f0(jn0 jn0Var);
-
-    void g0(int i);
-
-    void m0(tz9 tz9Var, View view);
-
-    boolean o(float f);
-
-    void onContentChanged();
-
-    void p0();
-
-    void q(p3a p3aVar, String str);
-
-    y66 z0(View view);
+public final class sz9 extends ft6 {
+    @Override
+    public final ac3 M(it6 it6Var, dt4 dt4Var, dt4 dt4Var2, boolean z) {
+        ac3 M = super.M(it6Var, dt4Var, dt4Var2, z);
+        if (M.d == 1) {
+            return new ac3(it6Var.a, dt4Var, dt4Var2, 3, 0);
+        }
+        return M;
+    }
 }

@@ -1,76 +1,291 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class lwa extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final bxa c;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+public final class lwa extends SpannableStringBuilder {
+    public final Class a;
+    public final ArrayList b;
 
-    public lwa(bxa bxaVar, boolean z, byte b) {
-        this.a = b;
-        this.c = bxaVar;
-        this.b = z;
+    public lwa(Class cls, CharSequence charSequence) {
+        super(charSequence);
+        this.b = new ArrayList();
+        kvh.a(cls, "watcherClass cannot be null");
+        this.a = cls;
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        bxa bxaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = bxaVar.N1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    animatorSetArr[0] = null;
-                    return;
-                }
+    public final void a() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((kwa) arrayList.get(i)).b.incrementAndGet();
+                i++;
+            } else {
                 return;
-            default:
-                if (animator.equals(bxaVar.x1)) {
-                    bxaVar.x1 = null;
-                    return;
-                }
-                return;
+            }
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        bxa bxaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = bxaVar.N1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        bxaVar.M1[0].setVisibility(4);
-                    }
-                    animatorSetArr[0] = null;
-                    return;
-                }
+    public final Editable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    public final void b() {
+        e();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((kwa) arrayList.get(i)).onTextChanged(this, 0, length(), length());
+                i++;
+            } else {
                 return;
-            default:
-                FrameLayout frameLayout = bxaVar.p1;
-                if (animator.equals(bxaVar.x1)) {
-                    if (!z) {
-                        bxaVar.l1.setVisibility(4);
-                        FrameLayout frameLayout2 = bxaVar.W1;
-                        if (frameLayout2 != null && frameLayout == null) {
-                            frameLayout2.setVisibility(4);
-                        }
-                        bxaVar.o1.setVisibility(4);
-                    } else if (frameLayout != null) {
-                        frameLayout.setVisibility(4);
-                    }
-                    bxaVar.x1 = null;
-                    return;
-                }
-                return;
+            }
         }
+    }
+
+    public final kwa c(Object obj) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                kwa kwaVar = (kwa) arrayList.get(i);
+                if (kwaVar.a == obj) {
+                    return kwaVar;
+                }
+                i++;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public final boolean d(Object obj) {
+        if (obj != null) {
+            if (this.a == obj.getClass()) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final Editable delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
+    }
+
+    public final void e() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((kwa) arrayList.get(i)).b.decrementAndGet();
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final int getSpanEnd(Object obj) {
+        kwa c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanEnd(obj);
+    }
+
+    @Override
+    public final int getSpanFlags(Object obj) {
+        kwa c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanFlags(obj);
+    }
+
+    @Override
+    public final int getSpanStart(Object obj) {
+        kwa c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        if (this.a == cls) {
+            kwa[] kwaVarArr = (kwa[]) super.getSpans(i, i2, kwa.class);
+            Object[] objArr = (Object[]) Array.newInstance(cls, kwaVarArr.length);
+            for (int i3 = 0; i3 < kwaVarArr.length; i3++) {
+                objArr[i3] = kwaVarArr[i3].a;
+            }
+            return objArr;
+        }
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final Editable insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return super.nextSpanTransition(i, i2, (cls == null || this.a == cls) ? kwa.class : kwa.class);
+    }
+
+    @Override
+    public final void removeSpan(Object obj) {
+        kwa kwaVar;
+        if (d(obj)) {
+            kwaVar = c(obj);
+            if (kwaVar != null) {
+                obj = kwaVar;
+            }
+        } else {
+            kwaVar = null;
+        }
+        super.removeSpan(obj);
+        if (kwaVar != null) {
+            this.b.remove(kwaVar);
+        }
+    }
+
+    @Override
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
+        a();
+        super.replace(i, i2, charSequence);
+        e();
+        return this;
+    }
+
+    @Override
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        if (d(obj)) {
+            kwa kwaVar = new kwa(obj);
+            this.b.add(kwaVar);
+            obj = kwaVar;
+        }
+        super.setSpan(obj, i, i2, i3);
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return new lwa(this.a, this, i, i2);
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override
+    public final Editable insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override
+    public final Editable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final Editable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final Editable replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        replace(i, i2, charSequence, i3, i4);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final Editable replace(int i, int i2, CharSequence charSequence) {
+        replace(i, i2, charSequence);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
+        super.append(charSequence, obj, i);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        a();
+        super.replace(i, i2, charSequence, i3, i4);
+        e();
+        return this;
+    }
+
+    public lwa(Class cls, lwa lwaVar, int i, int i2) {
+        super(lwaVar, i, i2);
+        this.b = new ArrayList();
+        kvh.a(cls, "watcherClass cannot be null");
+        this.a = cls;
     }
 }

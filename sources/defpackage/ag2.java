@@ -1,262 +1,155 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class ag2 {
-    public final wf2 a;
-    public int b;
-    public rn2 c;
-    public String d;
-    public r4f e;
-    public Drawable f;
-    public int g = -1;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.os.Bundle;
+import android.text.Editable;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class ag2 implements p22, wi7 {
+    public long a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
-    public ag2(wf2 wf2Var) {
-        this.a = wf2Var;
+    @Override
+    public final void K0(Object obj) {
+        zf2 zf2Var = new zf2(obj, null, true, (byte) 1);
+        zf2Var.a2 = (ahd) this.c;
+        zf2Var.a.a = (wie) this.d;
+        zf2Var.u1 = (i75) this.e;
+        zf2Var.p1(this.a);
+        zf2Var.N1 = new yf2((v22) this.b, (mi1) this.f, (byte) 1);
+        ?? obj2 = new Object();
+        obj2.a = true;
+        obj2.e = true;
+        ((jj1) this.h).showAsSheet(zf2Var, obj2);
     }
 
-    public final void a(Canvas canvas) {
-        wf2 wf2Var = this.a;
-        kf2 kf2Var = wf2Var.X0;
-        ta7 ta7Var = wf2Var.rc;
-        Drawable drawable = (Drawable) ta7Var.d;
-        if (drawable == null) {
-            drawable = w50.e((Context) ta7Var.b, 2131231656);
-            ta7Var.d = drawable;
+    @Override
+    public final boolean K1() {
+        System.currentTimeMillis();
+        return true;
+    }
+
+    @Override
+    public final void a() {
+        LaunchActivity launchActivity = (LaunchActivity) this.h;
+        if (!launchActivity.isFinishing()) {
+            qk.r0((e) h50.g(1, launchActivity.h0), null, ki6.M0(2131748717, null), null);
         }
-        int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
-        int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
-        int x = (int) xr1.x(kf2Var.Q0, intrinsicWidth, 2.0f, kf2Var.O0);
-        int interpolation = (int) ((((kf2Var.R0 / 2.0f) - intrinsicHeight) + kf2Var.P0) - ((1.0f - d93.k.getInterpolation(kf2Var.l1)) * an.M(16.0f)));
-        drawable.setAlpha((int) (Math.min(1.0f, kf2Var.l1 * 5.0f) * 255.0f));
-        drawable.setBounds(x, interpolation, intrinsicWidth + x, intrinsicHeight + interpolation);
-        drawable.draw(canvas);
-        if (kf2Var.l1 < 1.0f) {
-            wf2Var.invalidate();
+        try {
+            ((j66) this.b).run();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
     }
 
-    public final void b(Canvas canvas) {
-        int i;
-        float f;
-        float f2;
-        String C;
-        float abs;
-        float f3;
-        float f4;
-        RectF rectF;
-        float f5;
-        wf2 wf2Var;
-        ImageReceiver imageReceiver;
-        dg2 dg2Var;
-        float f6;
-        float f7;
-        float f8;
-        int i2;
-        wf2 wf2Var2 = this.a;
-        int i3 = wf2Var2.g6;
-        ImageReceiver imageReceiver2 = wf2Var2.N7;
-        dg2 dg2Var2 = wf2Var2.Hb;
-        RectF rectF2 = wf2Var2.i4;
-        kf2 kf2Var = wf2Var2.X0;
-        if (wf2Var2.k3 != null) {
-            if (wf2Var2.W5.a4()) {
-                ord.B2.setColor(ord.u0(ord.Qc, wf2Var2.pc));
-                TextPaint textPaint = ord.C2;
-                if (wf2Var2.K2()) {
-                    i2 = ord.wc;
-                } else {
-                    i2 = ord.vc;
-                }
-                textPaint.setColor(ord.u0(i2, wf2Var2.pc));
-            } else {
-                ord.B2.setColor(ord.u0(ord.Pc, wf2Var2.pc));
-                TextPaint textPaint2 = ord.C2;
-                if (wf2Var2.K2()) {
-                    i = ord.ue;
-                } else {
-                    i = ord.te;
-                }
-                textPaint2.setColor(ord.u0(i, wf2Var2.pc));
-            }
-            if (vh7.r1(wf2Var2.W5.k) instanceof TLRPC.TL_messageMediaGeoLive) {
-                int w = (int) (kf2Var.w() + an.M(30.0f));
-                if (wf2Var2.n3 && !dg2Var2.j) {
-                    dg2Var2.l = null;
-                    dg2Var2.n = null;
-                    dg2Var2.o = null;
-                    wf2Var = wf2Var2;
-                    imageReceiver = imageReceiver2;
-                    f4 = 1.0f;
-                    f2 = 2.0f;
-                    f = 255.0f;
-                } else {
-                    wf2Var2.ba = true;
-                    StaticLayout staticLayout = wf2Var2.k3;
-                    StaticLayout staticLayout2 = wf2Var2.D3;
-                    boolean z = false;
-                    if (dg2Var2.j) {
-                        float f9 = dg2Var2.m;
-                        String str = dg2Var2.l;
-                        staticLayout = dg2Var2.n;
-                        staticLayout2 = dg2Var2.o;
-                        f = 255.0f;
-                        abs = f9;
-                        f3 = 1.0f - dg2Var2.N1;
-                        C = str;
-                        f2 = 2.0f;
-                    } else {
-                        f = 255.0f;
-                        if (vh7.r1(wf2Var2.W5.k).period == Integer.MAX_VALUE) {
-                            C = "";
-                            f3 = 1.0f;
-                            abs = 1.0f;
-                            f2 = 2.0f;
-                            z = true;
-                        } else {
-                            f2 = 2.0f;
-                            C = qo6.C(Math.abs(vh7.r1(wf2Var2.W5.k).period - (ConnectionsManager.getInstance(i3).getCurrentTime() - wf2Var2.W5.k.date)));
-                            abs = 1.0f - (Math.abs(ConnectionsManager.getInstance(i3).getCurrentTime() - wf2Var2.W5.k.date) / vh7.r1(wf2Var2.W5.k).period);
-                            f3 = 1.0f;
-                        }
-                    }
-                    f4 = 1.0f;
-                    float f10 = f3;
-                    rectF2.set(kf2Var.v() - an.M(43.0f), w - an.M(15.0f), kf2Var.v() - an.M(13.0f), an.M(15.0f) + w);
-                    if (wf2Var2.W5.a4()) {
-                        Paint paint = ord.f2;
-                        int i4 = ord.Gb;
-                        paint.setColor(ord.u0(i4, wf2Var2.pc));
-                        ord.z2.setColor(ord.u0(i4, wf2Var2.pc));
-                    } else {
-                        Paint paint2 = ord.f2;
-                        int i5 = ord.od;
-                        paint2.setColor(ord.u0(i5, wf2Var2.pc));
-                        ord.z2.setColor(ord.u0(i5, wf2Var2.pc));
-                    }
-                    int alpha = ord.B2.getAlpha();
-                    int alpha2 = ord.C2.getAlpha();
-                    int alpha3 = ord.z2.getAlpha();
-                    int i6 = (f10 > 1.0f ? 1 : (f10 == 1.0f ? 0 : -1));
-                    if (i6 != 0) {
-                        f5 = 50.0f;
-                        rectF = rectF2;
-                        ord.B2.setAlpha((int) (alpha * f10));
-                        ord.C2.setAlpha((int) (alpha2 * f10));
-                        ord.z2.setAlpha((int) (alpha3 * f10));
-                        canvas.save();
-                        canvas.translate(0.0f, (-an.M(50.0f)) * dg2Var2.N1);
-                    } else {
-                        rectF = rectF2;
-                        f5 = 50.0f;
-                    }
-                    ord.f2.setAlpha((int) (f10 * f5));
-                    StaticLayout staticLayout3 = staticLayout;
-                    canvas.drawCircle(rectF.centerX(), rectF.centerY(), an.M(15.0f), ord.f2);
-                    ord.f2.setAlpha((int) (f10 * f));
-                    StaticLayout staticLayout4 = staticLayout2;
-                    wf2Var = wf2Var2;
-                    imageReceiver = imageReceiver2;
-                    RectF rectF3 = rectF;
-                    canvas.drawArc(rectF3, -90.0f, abs * (-360.0f), false, ord.f2);
-                    if (z) {
-                        if (this.f == null) {
-                            this.f = wf2Var.getContext().getResources().getDrawable(2131231136).mutate();
-                        }
-                        if (ord.z2.getColor() != this.g) {
-                            Drawable drawable = this.f;
-                            int color = ord.z2.getColor();
-                            this.g = color;
-                            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
-                        }
-                        dg2Var = dg2Var2;
-                        f6 = abs;
-                        this.f.setBounds(xr1.z(2, (int) rectF3.centerX(), this.f), xr1.y(2, (int) rectF3.centerY(), this.f), xr1.w(2, (int) rectF3.centerX(), this.f), xr1.j(2, (int) rectF3.centerY(), this.f));
-                        this.f.draw(canvas);
-                    } else {
-                        dg2Var = dg2Var2;
-                        f6 = abs;
-                        float measureText = ord.z2.measureText(C);
-                        int length = C.length();
-                        if (length > 4) {
-                            f7 = 0.75f;
-                        } else if (length > 3) {
-                            f7 = 0.85f;
-                        } else {
-                            f7 = 1.0f;
-                        }
-                        canvas.save();
-                        canvas.scale(f7, f7, rectF3.centerX(), rectF3.centerY());
-                        canvas.drawText(C, rectF3.centerX() - (measureText / f2), an.M(4.0f) + w, ord.z2);
-                        canvas.restore();
-                    }
-                    if (staticLayout3 != null && staticLayout4 != null) {
-                        canvas.save();
-                        canvas.translate(kf2Var.O0 + an.M(10.0f), kf2Var.w() + an.M(10.0f));
-                        staticLayout3.draw(canvas);
-                        canvas.translate(0.0f, an.M(23.0f));
-                        staticLayout4.draw(canvas);
-                        canvas.restore();
-                    }
-                    if (i6 != 0) {
-                        ord.B2.setAlpha(alpha);
-                        ord.C2.setAlpha(alpha2);
-                        ord.z2.setAlpha(alpha3);
-                        canvas.restore();
-                    }
-                    dg2 dg2Var3 = dg2Var;
-                    dg2Var3.m = f6;
-                    dg2Var3.l = C;
-                    dg2Var3.n = staticLayout3;
-                    dg2Var3.o = staticLayout4;
-                }
-                if (kf2Var.F()) {
-                    f8 = f4;
-                } else {
-                    f8 = kf2Var.l1;
-                }
-                if (f8 > 0.0f) {
-                    if (kf2Var.D() || kf2Var.F()) {
-                        int M = (int) (((kf2Var.Q0 / f2) + kf2Var.O0) - an.M(31.0f));
-                        int M2 = (int) ((((kf2Var.R0 / f2) + kf2Var.P0) - an.M(38.0f)) - ((f4 - d93.k.getInterpolation(f8)) * an.M(16.0f)));
-                        ta7 ta7Var = wf2Var.rc;
-                        Drawable drawable2 = (Drawable) ta7Var.c;
-                        if (drawable2 == null) {
-                            drawable2 = w50.e((Context) ta7Var.b, 2131231644);
-                            ta7Var.c = drawable2;
-                        }
-                        ai0.o(M, M2, drawable2);
-                        float f11 = f8 * 5.0f;
-                        drawable2.setAlpha((int) (Math.min(f4, f11) * f));
-                        drawable2.draw(canvas);
-                        ImageReceiver imageReceiver3 = imageReceiver;
-                        imageReceiver3.h0(an.M(5.0f) + M, an.M(5.0f) + M2, an.M(52.0f), an.M(52.0f));
-                        imageReceiver3.setAlpha(Math.min(1.0f, f11));
-                        imageReceiver3.g(canvas);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-            canvas.save();
-            canvas.translate(kf2Var.O0 + an.M(6.0f), kf2Var.w() + an.M(8.0f));
-            wf2Var2.k3.draw(canvas);
-            if (wf2Var2.D3 != null) {
-                canvas.translate(0.0f, an.M(21.0f));
-                wf2Var2.D3.draw(canvas);
-            }
-            canvas.restore();
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override
+    public final void k(o1 o1Var) {
+        o1Var.run();
+    }
+
+    @Override
+    public final void p(boolean z) {
+        long j = this.a;
+        LaunchActivity launchActivity = (LaunchActivity) this.h;
+        e eVar = (e) this.d;
+        try {
+            ((j66) this.b).run();
+        } catch (Exception e) {
+            tg4.g(e, true);
         }
+        if (!launchActivity.isFinishing()) {
+            if (((String) this.c) == null || !(eVar instanceof yv1) || ((yv1) eVar).a() != j) {
+                if (eVar instanceof yv1) {
+                    yv1 yv1Var = (yv1) eVar;
+                    if (yv1Var.a() == j && ((Integer) this.e) == null) {
+                        nm.F3(5.0f, yv1Var.E0, null);
+                        oy0.APP_ERROR.a();
+                        rs1 rs1Var = yv1Var.e0;
+                        for (int i = 0; i < rs1Var.getChildCount(); i++) {
+                            nm.F3(5.0f, rs1Var.getChildAt(i), null);
+                        }
+                        a actionBar = yv1Var.getActionBar();
+                        for (int i2 = 0; i2 < actionBar.getChildCount(); i2++) {
+                            nm.F3(5.0f, actionBar.getChildAt(i2), null);
+                        }
+                    }
+                }
+                eVar = new yv1((Bundle) this.f);
+                ((ActionBarLayout) launchActivity.O()).S(eVar);
+            }
+            nm.i3(new kg7(this, (String) this.c, this.a, eVar, (byte) 13), 150L);
+        }
+    }
+
+    @Override
+    public final void r1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        v22 v22Var = (v22) this.b;
+        try {
+            HashMap<Object, Object> selectedPhotos = v22Var.s1.getSelectedPhotos();
+            if (!selectedPhotos.isEmpty()) {
+                uu6 uu6Var = (uu6) selectedPhotos.values().iterator().next();
+                String str = uu6Var.h;
+                if (str == null) {
+                    str = uu6Var.I;
+                }
+                if (str != null) {
+                    File B = og4.B(4);
+                    File file = new File(B, Utilities.b.nextInt() + ".jpg");
+                    Point f1 = nm.f1();
+                    Bitmap H = xt5.H(str, null, (float) f1.x, (float) f1.y, true);
+                    H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+                    zf2 zf2Var = new zf2(new rtf(file, file, ""), H, false, (byte) 0);
+                    zf2Var.a2 = (ahd) this.c;
+                    zf2Var.a.a = (wie) this.d;
+                    zf2Var.u1 = (i75) this.e;
+                    zf2Var.K1 = false;
+                    zf2Var.J1 = false;
+                    zf2Var.s1 = 0.2f;
+                    zf2Var.p1(this.a);
+                    zf2Var.N1 = new yf2(v22Var, (mi1) this.f, (byte) 0);
+                    ?? obj = new Object();
+                    obj.a = true;
+                    obj.e = true;
+                    ((jj1) this.h).showAsSheet(zf2Var, obj);
+                    v22Var.dismiss();
+                }
+            }
+        } catch (Throwable th) {
+            tg4.g(th, true);
+        }
+    }
+
+    @Override
+    public final void B0() {
+    }
+
+    @Override
+    public final void p0() {
+    }
+
+    @Override
+    public final void W(qzc qzcVar) {
+    }
+
+    @Override
+    public final void N0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

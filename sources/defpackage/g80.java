@@ -1,25 +1,23 @@
 package defpackage;
-public final class g80 implements t68 {
+public final class g80 implements mz7 {
     public static final g80 a = new Object();
-    public static final cj4 b = cj4.c("requestTimeMs");
-    public static final cj4 c = cj4.c("requestUptimeMs");
-    public static final cj4 d = cj4.c("clientInfo");
-    public static final cj4 e = cj4.c("logSource");
-    public static final cj4 f = cj4.c("logSourceName");
-    public static final cj4 g = cj4.c("logEvent");
-    public static final cj4 h = cj4.c("qosTier");
+    public static final kf4 b = kf4.c("threads");
+    public static final kf4 c = kf4.c("exception");
+    public static final kf4 d = kf4.c("appExitInfo");
+    public static final kf4 e = kf4.c("profilingManagerInfo");
+    public static final kf4 f = kf4.c("signal");
+    public static final kf4 g = kf4.c("binaries");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        hr6 hr6Var = (hr6) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.g(b, ((vc0) hr6Var).a);
-        vc0 vc0Var = (vc0) hr6Var;
-        u68Var.g(c, vc0Var.b);
-        u68Var.a(d, vc0Var.c);
-        u68Var.a(e, vc0Var.d);
-        u68Var.a(f, vc0Var.e);
-        u68Var.a(g, vc0Var.f);
-        u68Var.a(h, dg9.a);
+        l13 l13Var = (l13) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, ((ya0) l13Var).a);
+        ya0 ya0Var = (ya0) l13Var;
+        nz7Var.a(c, ya0Var.b);
+        nz7Var.a(d, ya0Var.c);
+        nz7Var.a(e, ya0Var.d);
+        nz7Var.a(f, ya0Var.e);
+        nz7Var.a(g, ya0Var.f);
     }
 }

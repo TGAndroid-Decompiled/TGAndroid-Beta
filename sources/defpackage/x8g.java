@@ -1,17 +1,9 @@
 package defpackage;
-public final class x8g implements t68 {
-    public static final x8g a = new Object();
+public final class x8g extends Exception {
+    public final vu2 a;
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public x8g(vu2 vu2Var) {
+        dvh.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", vu2Var.b());
+        this.a = vu2Var;
     }
 }

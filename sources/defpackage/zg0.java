@@ -1,54 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class zg0 implements Runnable {
-    public final byte a;
-    public final krd b;
-    public final Context c;
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+public final class zg0 extends z33 {
+    public final sdg b;
 
-    public zg0(rq3 rq3Var, krd krdVar, Context context) {
-        this.a = (byte) 1;
-        this.b = krdVar;
-        this.c = context;
+    public zg0(sdg sdgVar) {
+        super((byte) 2);
+        this.b = sdgVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        krd krdVar = this.b;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                new mib(context, krdVar).show();
-                return;
-            case 1:
-                df[] dfVarArr = new df[1];
-                SpannableStringBuilder V2 = an.V2(an.M2(qo6.M0(2131754128, null), krdVar, new pk0(dfVarArr, (byte) 8)));
-                Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(V2);
-                while (matcher.find()) {
-                    V2.setSpan(new nm(dfVarArr, context, matcher.group(1)), matcher.start(), matcher.end(), 33);
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, krdVar, context);
-                String M0 = qo6.M0(2131754127, null);
-                df dfVar = alertDialog$Builder.a;
-                dfVar.V = M0;
-                dfVar.X = V2;
-                alertDialog$Builder.j(qo6.M0(2131754129, null), null);
-                dfVarArr[0] = alertDialog$Builder.o();
-                return;
-            default:
-                pxe.X0(context, krdVar);
-                return;
-        }
+    public final void d() {
+        super.d();
+        this.b.l();
     }
 
-    public zg0(Context context, krd krdVar, byte b) {
-        this.a = b;
-        this.c = context;
-        this.b = krdVar;
+    public final SparseArray h(bl2 bl2Var) {
+        yg0[] yg0VarArr;
+        if (bl2Var != null) {
+            vei b = vei.b(bl2Var);
+            Bitmap bitmap = (Bitmap) bl2Var.d;
+            sdg sdgVar = this.b;
+            if (bitmap != null) {
+                if (!sdgVar.k()) {
+                    yg0VarArr = new yg0[0];
+                } else {
+                    try {
+                        oz7 oz7Var = new oz7(bitmap);
+                        b7i b7iVar = (b7i) sdgVar.m();
+                        dvh.h(b7iVar);
+                        Parcel a = b7iVar.a();
+                        int i = ipg.a;
+                        a.writeStrongBinder(oz7Var);
+                        ipg.a(a, b);
+                        Parcel S = b7iVar.S(a, 2);
+                        yg0[] yg0VarArr2 = (yg0[]) S.createTypedArray(yg0.CREATOR);
+                        S.recycle();
+                        yg0VarArr = yg0VarArr2;
+                    } catch (RemoteException e) {
+                        Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e);
+                        yg0VarArr = new yg0[0];
+                    }
+                }
+                if (yg0VarArr == null) {
+                    ji6.l("Internal barcode detector error; check logcat output.");
+                    return null;
+                }
+            } else {
+                ByteBuffer v = bl2Var.v();
+                dvh.h(v);
+                if (!sdgVar.k()) {
+                    yg0VarArr = new yg0[0];
+                } else {
+                    try {
+                        oz7 oz7Var2 = new oz7(v);
+                        b7i b7iVar2 = (b7i) sdgVar.m();
+                        dvh.h(b7iVar2);
+                        Parcel a2 = b7iVar2.a();
+                        int i2 = ipg.a;
+                        a2.writeStrongBinder(oz7Var2);
+                        ipg.a(a2, b);
+                        Parcel S2 = b7iVar2.S(a2, 1);
+                        yg0[] yg0VarArr3 = (yg0[]) S2.createTypedArray(yg0.CREATOR);
+                        S2.recycle();
+                        yg0VarArr = yg0VarArr3;
+                    } catch (RemoteException e2) {
+                        Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e2);
+                        yg0VarArr = new yg0[0];
+                    }
+                }
+            }
+            SparseArray sparseArray = new SparseArray(yg0VarArr.length);
+            for (yg0 yg0Var : yg0VarArr) {
+                sparseArray.append(yg0Var.b.hashCode(), yg0Var);
+            }
+            return sparseArray;
+        }
+        ji6.l("No frame supplied.");
+        return null;
     }
 }

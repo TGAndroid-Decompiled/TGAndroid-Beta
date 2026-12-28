@@ -1,31 +1,24 @@
 package defpackage;
 public final class la4 {
-    public final String a;
+    public boolean a;
+    public yn8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public la4(String str) {
-        if (str != null) {
-            this.a = str;
+    public la4(yn8 yn8Var) {
+        this.b = yn8Var;
+    }
+
+    public final void a(int i) {
+        boolean z;
+        boolean z2 = this.a;
+        if (i > 0) {
+            z = true;
         } else {
-            yaf.i("name is null");
-            throw null;
+            z = false;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof la4)) {
-            return false;
-        }
-        return this.a.equals(((la4) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() ^ 1000003;
-    }
-
-    public final String toString() {
-        return w50.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
+        this.a = z2 | z;
+        this.c += i;
     }
 }

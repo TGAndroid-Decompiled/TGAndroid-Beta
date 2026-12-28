@@ -1,35 +1,57 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class egd extends TLMethod {
-    public TLRPC.InputGroupCall call;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-790330702 != i) {
-            tLObject = null;
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.channels = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (hpc) TLObject.TLdeserialize("phone.groupCallStreamChannels", tLObject, inputSerializedData, i, z);
-    }
+public final class egd extends TLObject {
+    private int flags;
+    public grc revenue_graph;
+    public pqc status;
+    public grc top_hours_graph;
+    public double usd_rate;
 
     @Override
     public final String getName() {
-        return "phone.getGroupCallStreamChannels";
+        return "payments.starsRevenueStats";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        pqc pqcVar;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.top_hours_graph = grc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.revenue_graph = grc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt322 = inputSerializedData.readInt32(z);
+        if (-21080943 != readInt322) {
+            pqcVar = null;
+        } else {
+            pqcVar = new pqc();
+        }
+        this.status = (pqc) TLObject.TLdeserialize("starsRevenueStatus", pqcVar, inputSerializedData, readInt322, z);
+        this.usd_rate = inputSerializedData.readDouble(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(447879488);
-        this.call.serializeToStream(outputSerializedData);
+        boolean z;
+        outputSerializedData.writeInt32(1814066038);
+        int i = this.flags;
+        if (this.top_hours_graph != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_hours_graph.serializeToStream(outputSerializedData);
+        }
+        this.revenue_graph.serializeToStream(outputSerializedData);
+        this.status.serializeToStream(outputSerializedData);
+        outputSerializedData.writeDouble(this.usd_rate);
     }
 }

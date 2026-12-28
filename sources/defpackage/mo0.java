@@ -1,79 +1,100 @@
 package defpackage;
 
-import android.graphics.Color;
-public final class mo0 extends jo0 {
-    public final krd s;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+public final class mo0 extends View {
+    public final uo a;
+    public float b;
+    public ValueAnimator c;
+    public int d;
+    public final Paint e;
 
-    public mo0(krd krdVar, krd krdVar2) {
-        super(krdVar);
-        this.s = krdVar2;
+    public mo0(Context context) {
+        super(context);
+        this.b = 1.0f;
+        uo uoVar = new uo(false, false, true);
+        this.a = uoVar;
+        uoVar.n(0.3f, 250L, h63.h);
+        uoVar.setCallback(this);
+        uoVar.w(nm.M(11.5f));
+        uoVar.x(nm.o());
+        uoVar.u(-1);
+        uoVar.t("", true, true);
+        uoVar.b = 17;
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setColor(-6915073);
+        setVisibility(8);
     }
 
-    @Override
-    public final int E1() {
-        krd krdVar = this.s;
-        if (ord.h1(krdVar)) {
-            return ord.u0(ord.ra, krdVar);
+    public final void a(int i, boolean z) {
+        if (!mp0.k()) {
+            i = 0;
         }
-        return a(this.b);
-    }
-
-    @Override
-    public final int G0() {
-        int a = a(this.d);
-        krd krdVar = this.s;
-        if (ord.h1(krdVar) && Color.alpha(ord.u0(ord.qa, krdVar)) != 0) {
-            return 0;
+        if (i > 0) {
+            setVisibility(0);
         }
-        return a;
-    }
-
-    @Override
-    public final float b() {
-        if (ord.h1(this.s)) {
-            return an.O(1.0f);
+        uo uoVar = this.a;
+        if (z) {
+            uoVar.a();
+            if (i != this.d && i > 0) {
+                ValueAnimator valueAnimator = this.c;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.c = null;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.c = ofFloat;
+                ofFloat.addUpdateListener(new f0(this, (byte) 17));
+                this.c.addListener(new g0(this, (byte) 23));
+                h50.p(2.0f, this.c);
+                this.c.setDuration(200L);
+                this.c.start();
+            }
         }
-        return this.r;
-    }
-
-    @Override
-    public final float c() {
-        if (ord.h1(this.s)) {
-            return an.O(2.25f);
+        this.d = i;
+        int length = uoVar.i.length();
+        uoVar.t("x" + i, z, true);
+        int length2 = uoVar.i.length();
+        invalidate();
+        if (length != length2) {
+            requestLayout();
         }
-        return this.n;
     }
 
     @Override
-    public final int m0() {
-        int a = a(this.c);
-        krd krdVar = this.s;
-        if (ord.h1(krdVar) && Color.alpha(ord.u0(ord.qa, krdVar)) != 0) {
-            return 0;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(nm.M(3.0f), nm.M(3.0f));
+        Rect rect = nm.Q;
+        int M = nm.M(8.0f);
+        uo uoVar = this.a;
+        rect.set(0, 0, M + ((int) uoVar.c()), nm.M(20.0f));
+        RectF rectF = nm.P;
+        rectF.set(rect);
+        if (this.b != 1.0f) {
+            canvas.save();
+            float f = this.b;
+            canvas.scale(f, f, rect.centerX(), rect.centerY());
         }
-        return a;
-    }
-
-    @Override
-    public final float o1() {
-        return an.O(0.6f);
-    }
-
-    @Override
-    public final int p1() {
-        krd krdVar = this.s;
-        if (ord.h1(krdVar)) {
-            return ord.u0(ord.sa, krdVar);
+        canvas.drawRoundRect(rectF, nm.M(10.0f), nm.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), nm.M(19.0f));
+        uoVar.setBounds(rect);
+        uoVar.draw(canvas);
+        if (this.b != 1.0f) {
+            canvas.restore();
         }
-        return 0;
+        canvas.restore();
     }
 
     @Override
-    public final int z0() {
-        krd krdVar = this.s;
-        if (ord.h1(krdVar)) {
-            return ord.u0(ord.qa, krdVar);
-        }
-        return 0;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + nm.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(26.0f), 1073741824));
     }
 }

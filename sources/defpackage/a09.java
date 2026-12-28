@@ -1,29 +1,52 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class a09 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final d09 b;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ProfileActivity;
+public final class a09 extends ClickableSpan {
+    public final g1d a;
+    public final String b;
+    public final i09 c;
 
-    public a09(d09 d09Var, byte b) {
-        this.a = b;
-        this.b = d09Var;
+    public a09(i09 i09Var, g1d g1dVar, String str) {
+        this.c = i09Var;
+        this.a = g1dVar;
+        this.b = str;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        d09 d09Var = this.b;
-        switch (b) {
-            case 0:
-                d09Var.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d09Var.c(true);
+    public final void onClick(View view) {
+        g1d g1dVar = this.a;
+        boolean z = g1dVar.editable;
+        ProfileActivity profileActivity = this.c.e;
+        if (!z) {
+            if (profileActivity.x5 != this) {
+                profileActivity.T3(this);
+                ?? tLMethod = new TLMethod();
+                ?? tLObject = new TLObject();
+                tLObject.username = g1dVar.username;
+                tLMethod.collectible = tLObject;
+                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tLMethod, new eh7(this, g1dVar, (byte) 17)), profileActivity.getClassGuid());
                 return;
-            default:
-                d09Var.getClass();
-                d09Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d09Var.c(true);
-                return;
+            }
+            return;
         }
+        profileActivity.T3(null);
+        String str = profileActivity.getMessagesController().S2 + "/" + this.b;
+        tub tubVar = profileActivity.I2;
+        if (tubVar != null && tubVar.noforwards) {
+            return;
+        }
+        nm.g(str);
+        profileActivity.P.j(56, 0L, null);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(textPaint.linkColor);
     }
 }

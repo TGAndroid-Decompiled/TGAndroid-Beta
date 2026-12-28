@@ -1,188 +1,140 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class jp4 extends jo9 {
-    public final Context r;
-    public final byte s;
-    public final op4 w;
+public final class jp4 extends View {
+    public int H;
+    public int I;
+    public RectF J;
+    public float K;
+    public ValueAnimator L;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public TextPaint e;
+    public Paint f;
+    public Paint h;
+    public Paint n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public jp4(op4 op4Var, Context context, int i) {
-        this.w = op4Var;
-        this.r = context;
-        this.s = i;
-    }
-
-    @Override
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override
-    public final void G(oo9 oo9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override
-    public final int M(int i) {
-        op4 op4Var = this.w;
-        ArrayList arrayList = op4Var.n;
-        int i2 = 1;
-        if (i >= arrayList.size()) {
-            return 1;
-        }
-        int size = ((ArrayList) op4Var.r.get(arrayList.get(i))).size();
-        if (i == 0) {
-            i2 = 0;
-        }
-        return size + i2;
-    }
-
-    @Override
-    public final int P(int i, int i2) {
-        if (i >= this.w.n.size()) {
-            return 2;
-        }
-        if (i != 0 && i2 == 0) {
-            return 0;
-        }
-        byte b = this.s;
-        if (b != 2 && b != 4) {
-            return 1;
-        }
-        return 3;
-    }
-
-    @Override
-    public final int R() {
-        op4 op4Var = this.w;
-        ArrayList arrayList = op4Var.n;
-        int i = 0;
-        if (arrayList.isEmpty()) {
-            return 0;
-        }
-        int size = arrayList.size();
-        if (!arrayList.isEmpty() && !op4Var.R) {
-            i = 1;
-        }
-        return size + i;
-    }
-
-    @Override
-    public final View T(int i, View view) {
-        op4 op4Var = this.w;
-        ArrayList arrayList = op4Var.n;
-        if (view == null) {
-            view = new mh5(this.r, null);
-            view.setBackgroundColor(ord.v0(null, ord.Y6, false) & (-218103809));
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < arrayList.size()) {
-            view.setAlpha(1.0f);
-            mh5 mh5Var = (mh5) view;
-            mh5Var.setText(qo6.e0(((vh7) ((ArrayList) op4Var.r.get((String) arrayList.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override
-    public final boolean V(int i, int i2, pp9 pp9Var) {
-        if (i != 0 && i2 == 0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void W(int i, int i2, pp9 pp9Var) {
-        boolean z;
-        boolean z2;
-        op4 op4Var = this.w;
-        ArrayList arrayList = op4Var.n;
-        int i3 = pp9Var.f;
-        View view = pp9Var.a;
-        if (i3 != 2) {
-            ArrayList arrayList2 = (ArrayList) op4Var.r.get((String) arrayList.get(i));
-            int i4 = pp9Var.f;
-            boolean z3 = false;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 == 3) {
-                        if (i != 0) {
-                            i2--;
-                        }
-                        nxa nxaVar = (nxa) view;
-                        vh7 vh7Var = (vh7) arrayList2.get(i2);
-                        if (nxaVar.getMessage() != null && nxaVar.getMessage().i1() == vh7Var.i1()) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && op4Var.Q)) {
-                            z3 = true;
-                        }
-                        nxaVar.f(vh7Var, z3);
-                        nxaVar.getViewTreeObserver().addOnPreDrawListener(new x62(this, nxaVar, vh7Var, z2, (byte) 3));
-                        return;
-                    }
-                    return;
-                }
-                if (i != 0) {
-                    i2--;
-                }
-                rxa rxaVar = (rxa) view;
-                vh7 vh7Var2 = (vh7) arrayList2.get(i2);
-                if (rxaVar.getMessage() != null && rxaVar.getMessage().i1() == vh7Var2.i1()) {
-                    z = false;
-                    z3 = true;
-                } else {
-                    z = false;
-                }
-                if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && op4Var.Q)) {
-                    z = true;
-                }
-                rxaVar.c(vh7Var2, z);
-                rxaVar.getViewTreeObserver().addOnPreDrawListener(new x62(this, rxaVar, vh7Var2, z3, (byte) 2));
-                return;
+    public final void a(boolean z, boolean z2) {
+        this.b = z;
+        float f = 0.0f;
+        if (this.a && z2) {
+            ValueAnimator valueAnimator = this.L;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                this.L.cancel();
             }
-            ((mh5) view).setText(qo6.e0(((vh7) arrayList2.get(0)).k.date, false));
+            float f2 = this.K;
+            if (z) {
+                f = 1.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.L = ofFloat;
+            ofFloat.addUpdateListener(new nd4(this, (byte) 10));
+            this.L.setDuration(300L);
+            this.L.start();
+            return;
         }
+        if (z) {
+            f = 1.0f;
+        }
+        this.K = f;
     }
 
     @Override
-    public final pp9 x(ViewGroup viewGroup, int i) {
-        FrameLayout mh5Var;
-        FrameLayout frameLayout;
-        Context context = this.r;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    frameLayout = new ip4(this, context);
-                } else {
-                    it4 it4Var = new it4(context, null);
-                    byte b = this.s;
-                    if (b != 2 && b != 4) {
-                        it4Var.setViewType(3);
-                    } else {
-                        it4Var.setViewType(4);
-                    }
-                    it4Var.setIsSingleCell(true);
-                    frameLayout = it4Var;
-                }
-                return qz6.h(frameLayout, frameLayout, -1, -2);
-            }
-            mh5Var = new rxa(2, null, context);
+    public final void draw(Canvas canvas) {
+        float f;
+        Canvas canvas2;
+        int i = this.x;
+        RectF rectF = this.J;
+        Paint paint = this.h;
+        Paint paint2 = this.n;
+        Paint paint3 = this.f;
+        TextPaint textPaint = this.e;
+        super.draw(canvas);
+        float f2 = this.K;
+        if (f2 <= 0.5f) {
+            f = f2 / 0.5f;
+            paint3.setColor(Color.rgb(Color.red(this.r) + ((int) ((Color.red(this.s) - Color.red(this.r)) * f)), Color.green(this.r) + ((int) ((Color.green(this.s) - Color.green(this.r)) * f)), Color.blue(this.r) + ((int) ((Color.blue(this.s) - Color.blue(this.r)) * f))));
+            textPaint.setColor(Color.rgb(Color.red(this.s) + ((int) ((Color.red(this.w) - Color.red(this.s)) * f)), Color.green(this.s) + ((int) ((Color.green(this.w) - Color.green(this.s)) * f)), Color.blue(this.s) + ((int) ((Color.blue(this.w) - Color.blue(this.s)) * f))));
         } else {
-            mh5Var = new mh5(context, null);
+            textPaint.setColor(this.w);
+            paint3.setColor(this.s);
+            f = 1.0f;
         }
-        frameLayout = mh5Var;
-        return qz6.h(frameLayout, frameLayout, -1, -2);
+        int measuredHeight = getMeasuredHeight() >> 1;
+        paint.setColor(this.s);
+        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint3);
+        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint);
+        String str = this.d;
+        if (str != null) {
+            canvas.drawText(str, (f * this.H) + (getMeasuredWidth() >> 1), (textPaint.getTextSize() * 0.35f) + measuredHeight, textPaint);
+        }
+        float f3 = 2.0f - (this.K / 0.5f);
+        canvas.save();
+        canvas.scale(0.9f, 0.9f, nm.O(7.0f), measuredHeight);
+        canvas.translate(nm.M(12.0f), measuredHeight - nm.M(9.0f));
+        if (this.K > 0.5f) {
+            paint2.setColor(this.w);
+            float f4 = 1.0f - f3;
+            canvas2 = canvas;
+            canvas2.drawLine(nm.O(7.0f), (int) nm.O(13.0f), (int) (nm.O(7.0f) - (nm.M(4.0f) * f4)), (int) (nm.O(13.0f) - (nm.M(4.0f) * f4)), paint2);
+            canvas2.drawLine((int) nm.O(7.0f), (int) nm.O(13.0f), (int) ((nm.M(8.0f) * f4) + nm.O(7.0f)), (int) (nm.O(13.0f) - (nm.M(8.0f) * f4)), paint2);
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.restore();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a = true;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a = false;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int measureText;
+        Paint paint = this.h;
+        RectF rectF = this.J;
+        int i3 = this.I;
+        String str = this.d;
+        if (str == null) {
+            measureText = 0;
+        } else {
+            measureText = (int) this.e.measureText(str);
+        }
+        setMeasuredDimension(measureText + (this.y << 1) + (i3 << 1), nm.M(4.0f) + this.x);
+        if (getMeasuredWidth() != 0) {
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            rectF.inset((paint.getStrokeWidth() / 2.0f) + i3, (paint.getStrokeWidth() / 2.0f) + i3);
+        }
+    }
+
+    public void setChecked(boolean z) {
+        a(z, true);
+    }
+
+    public void setText(String str) {
+        this.d = str;
+        requestLayout();
     }
 }

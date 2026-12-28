@@ -1,49 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class l0b implements Runnable {
+import android.view.View;
+import android.widget.TextView;
+public final class l0b implements View.OnLayoutChangeListener {
     public final byte a;
-    public final m0b b;
-    public final String c;
+    public final TextView b;
+    public final Object c;
 
-    public l0b(m0b m0bVar, String str, byte b) {
+    public l0b(TextView textView, Object obj, byte b) {
         this.a = b;
-        this.b = m0bVar;
-        this.c = str;
+        this.b = textView;
+        this.c = obj;
     }
 
     @Override
-    public final void run() {
-        long j;
-        switch (this.a) {
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        byte b = this.a;
+        Object obj = this.c;
+        TextView textView = this.b;
+        switch (b) {
             case 0:
-                m0b m0bVar = this.b;
-                String str = this.c;
-                m0bVar.getClass();
-                an.h3(new l0b(m0bVar, str, (byte) 1));
+                CharSequence charSequence = (CharSequence) obj;
+                if (i3 - i != i7 - i5) {
+                    nm.h3(new mda(textView, charSequence, (byte) 29));
+                    return;
+                }
                 return;
             default:
-                m0b m0bVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                m0bVar2.f = null;
-                if (!yg2.T(m0bVar2.n) && m0bVar2.s.W0 != null) {
-                    arrayList = new ArrayList(m0bVar2.s.W0.participants.participants);
+                kd6 kd6Var = (kd6) textView;
+                r61 r61Var = (r61) obj;
+                if (kd6Var.getLayout() != null && kd6Var.getLayout().getLineCount() > 0) {
+                    int left = kd6Var.getLeft();
+                    r61Var.setTranslationX(Math.min(0.0f, ((kd6Var.getLayout().getLineRight(0) + (kd6Var.getPaddingLeft() + left)) + nm.M(6.0f)) - r61Var.getLeft()));
+                    return;
                 }
-                m0bVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.b(new kta(m0bVar2, str2, arrayList, (byte) 4));
-                } else {
-                    m0bVar2.r = 1;
-                }
-                oda odaVar = m0bVar2.e;
-                if (yg2.T(m0bVar2.n)) {
-                    j = m0bVar2.n.id;
-                } else {
-                    j = 0;
-                }
-                odaVar.g(str2, false, false, true, false, j, false, 2, 1);
                 return;
         }
     }

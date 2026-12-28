@@ -1,34 +1,72 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-public final class ko5 implements Runnable {
-    public final byte a;
-    public final vo5 b;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class ko5 implements hm7 {
+    public final String a;
+    public final String b;
+    public final List c;
 
-    public ko5(vo5 vo5Var, byte b) {
-        this.a = b;
-        this.b = vo5Var;
+    public ko5(String str, String str2, List list) {
+        this.a = str;
+        this.b = str2;
+        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vo5 vo5Var = this.b;
-        switch (b) {
-            case 0:
-                vo5Var.finishFragment();
-                return;
-            case 1:
-                vo5Var.s0();
-                vo5Var.o0();
-                return;
-            case 2:
-                vo5Var.getClass();
-                vo5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                return;
-            default:
-                vo5Var.n.postOnAnimation(new ko5(vo5Var, (byte) 1));
-                return;
+    public final dt4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && ko5.class == obj.getClass()) {
+            ko5 ko5Var = (ko5) obj;
+            if (TextUtils.equals(this.a, ko5Var.a) && TextUtils.equals(this.b, ko5Var.b) && this.c.equals(ko5Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = i * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return this.c.hashCode() + ((i3 + i2) * 31);
+    }
+
+    public final String toString() {
+        String str;
+        String str2 = this.a;
+        if (str2 != null) {
+            str = h50.k(vs8.p(" [", str2, ", "), this.b, "]");
+        } else {
+            str = "";
+        }
+        return "HlsTrackMetadataEntry".concat(str);
+    }
+
+    @Override
+    public final void b(tz6 tz6Var) {
     }
 }

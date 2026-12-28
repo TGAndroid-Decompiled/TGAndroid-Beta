@@ -1,20 +1,28 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class auf extends c4 {
-    public static final Parcelable.Creator<auf> CREATOR = new gsf((byte) 10);
-    public final int a;
+import com.google.android.gms.tasks.OnFailureListener;
+public final class auf implements OnFailureListener {
+    public final byte a;
+    public final v61 b;
 
-    public auf(int i) {
-        this.a = i;
+    public auf(v61 v61Var, byte b) {
+        this.a = b;
+        this.b = v61Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        g6h.s(parcel, r);
+    public final void onFailure(Exception exc) {
+        byte b = this.a;
+        v61 v61Var = this.b;
+        switch (b) {
+            case 0:
+                tg4.d("wear-auth: /answer send failed: " + exc.getMessage());
+                v61Var.setLoading(false);
+                return;
+            default:
+                tg4.d("wear-auth: /token send failed: " + exc.getMessage());
+                v61Var.setLoading(false);
+                return;
+        }
     }
 }

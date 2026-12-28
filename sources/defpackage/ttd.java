@@ -1,18 +1,26 @@
 package defpackage;
-public final class ttd extends jud {
-    public final rx1 p2;
-    public final boolean q2;
 
-    public ttd(Object obj, rx1 rx1Var, boolean z) {
-        super(obj, null, true);
-        this.p2 = rx1Var;
-        this.q2 = z;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ttd extends TLMethod {
+    public boolean enabled;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        px1 px1Var = this.p2.Na;
-        px1Var.s(px1Var.f, px1Var.g, false, Boolean.valueOf(this.q2), false);
+    public final String getName() {
+        return "contacts.toggleTopPeers";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2062238246);
+        outputSerializedData.writeBool(this.enabled);
     }
 }

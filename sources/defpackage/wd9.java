@@ -1,59 +1,42 @@
 package defpackage;
-public abstract class wd9 extends qc1 implements z96 {
-    public final boolean a;
 
-    public wd9(java.lang.Object r9, java.lang.Class r10, java.lang.String r11, java.lang.String r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wd9.<init>(java.lang.Object, java.lang.Class, java.lang.String, java.lang.String, int):void");
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+public final class wd9 extends c3f {
+    public static final int b = 0;
+
+    static {
+        c3f.h(new c3f());
     }
 
     @Override
-    public final z96 getReflected() {
-        if (!this.a) {
-            w96 compute = compute();
-            if (compute != this) {
-                return (z96) compute;
-            }
-            throw new Error("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
-        }
-        y5f.c("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
-        return null;
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        dc7 dc7Var = (dc7) view;
+        dc7Var.a((TLObject) d3fVar.H, d3fVar.A, true);
+        dc7Var.setOnClickListener(d3fVar.E);
     }
 
     @Override
-    public final w96 compute() {
-        if (this.a) {
-            return this;
-        }
-        return super.compute();
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+    public final boolean c(d3f d3fVar, d3f d3fVar2) {
+        if (d3fVar.C == d3fVar2.C) {
             return true;
         }
-        if (obj instanceof wd9) {
-            wd9 wd9Var = (wd9) obj;
-            if (getOwner().equals(wd9Var.getOwner()) && getName().equals(wd9Var.getName()) && getSignature().equals(wd9Var.getSignature()) && i46.a(getBoundReceiver(), wd9Var.getBoundReceiver())) {
-                return true;
-            }
-            return false;
-        } else if (!(obj instanceof z96)) {
-            return false;
-        } else {
-            return obj.equals(compute());
-        }
+        return false;
     }
 
-    public final int hashCode() {
-        int hashCode = getName().hashCode();
-        return getSignature().hashCode() + ((hashCode + (getOwner().hashCode() * 31)) * 31);
+    @Override
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        dc7 dc7Var = new dc7(context);
+        dc7Var.setBackground(aje.L0(false));
+        return dc7Var;
     }
 
-    public final String toString() {
-        w96 compute = compute();
-        if (compute != this) {
-            return compute.toString();
+    @Override
+    public final boolean e(d3f d3fVar, d3f d3fVar2) {
+        if (d3fVar.C == d3fVar2.C) {
+            return true;
         }
-        return "property " + getName() + " (Kotlin reflection is not available)";
+        return false;
     }
 }

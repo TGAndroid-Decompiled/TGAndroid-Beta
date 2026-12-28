@@ -1,50 +1,33 @@
 package defpackage;
 
-import android.app.Activity;
-public final class g40 extends oo9 {
-    public boolean i3;
-    public final y40 j3;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class g40 implements Runnable {
+    public final byte a;
+    public final i40 b;
+    public final String c;
 
-    public g40(y40 y40Var, Activity activity) {
-        super(activity, null);
-        this.j3 = y40Var;
+    public g40(i40 i40Var, String str, byte b) {
+        this.a = b;
+        this.b = i40Var;
+        this.c = str;
     }
 
     @Override
-    public final boolean L0(float f) {
-        y40 y40Var = this.j3;
-        if (f < y40Var.w1.getY() - y40Var.q1.getTop()) {
-            return true;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                i40 i40Var = this.b;
+                String str = this.c;
+                i40Var.f = null;
+                nm.h3(new g40(i40Var, str, (byte) 1));
+                return;
+            default:
+                i40 i40Var2 = this.b;
+                String str2 = this.c;
+                i40Var2.getClass();
+                Utilities.g.b(new h40(i40Var2, str2, new ArrayList(i40Var2.n.p2)));
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        y40 y40Var = this.j3;
-        int i5 = y40Var.k2;
-        if (i5 != -1 && !y40Var.l1.r0) {
-            this.i3 = true;
-            y40Var.r1.g1(i5, y40Var.l2 - y40Var.q1.getPaddingTop());
-            super.onLayout(false, i, i2, i3, i4);
-            this.i3 = false;
-            y40Var.k2 = -1;
-        } else if (y40Var.j2) {
-            y40Var.j2 = false;
-            this.i3 = true;
-            if (y40Var.I0(true)) {
-                super.onLayout(false, i, i2, i3, i4);
-            }
-            this.i3 = false;
-        }
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.i3) {
-            return;
-        }
-        super.requestLayout();
     }
 }

@@ -1,40 +1,20 @@
 package defpackage;
 
-import android.os.SharedMemory;
-import android.system.OsConstants;
-import java.nio.ByteBuffer;
+import android.text.TextUtils;
 public final class d61 {
-    public final SharedMemory a;
+    public wrb a;
 
-    public d61(SharedMemory sharedMemory) {
-        this.a = sharedMemory;
-    }
-
-    public static d61 a(byte[] bArr) {
-        SharedMemory sharedMemory;
-        try {
-            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
-        } catch (Exception e) {
-            e = e;
-            sharedMemory = null;
+    public final boolean equals(Object obj) {
+        wrb wrbVar = this.a;
+        if (this == obj) {
+            return true;
         }
-        try {
-            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
-            mapReadWrite.put(bArr);
-            SharedMemory.unmap(mapReadWrite);
-            sharedMemory.setProtect(OsConstants.PROT_READ);
-            return new d61(sharedMemory);
-        } catch (Exception e2) {
-            e = e2;
-            rmf.h("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
-            if (sharedMemory != null) {
-                sharedMemory.close();
+        if (obj != null && d61.class == obj.getClass()) {
+            wrb wrbVar2 = ((d61) obj).a;
+            if (wrbVar.views == wrbVar2.views && TextUtils.equals(wrbVar.link, wrbVar2.link) && TextUtils.equals(wrbVar.title, wrbVar2.title) && TextUtils.equals(wrbVar.message, wrbVar2.message) && sy6.N(wrbVar.entities, wrbVar2.entities)) {
+                return true;
             }
-            return null;
         }
-    }
-
-    public static byte[] b(android.os.Bundle r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d61.b(android.os.Bundle):byte[]");
+        return false;
     }
 }

@@ -1,3 +1,7 @@
 package defpackage;
-public final class yef extends ebf {
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface yef {
 }

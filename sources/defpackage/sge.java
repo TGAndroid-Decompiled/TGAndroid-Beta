@@ -1,101 +1,105 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.Configuration;
 import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.Utilities;
-public final class sge extends e11 {
-    public final rge R1;
-    public wde S1;
-    public final n4b T1;
-    public final ka5 U1;
-    public boolean V1;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class sge extends m74 {
+    public final Paint n;
+    private Path r;
 
-    public sge(rge rgeVar) {
-        super(1, 0, rgeVar.f, (Context) rgeVar.a, false);
-        this.R1 = rgeVar;
-        this.t1 = 0.3f;
-        q0(ord.U6);
-        an.F2(this.n1);
-        this.u1 = false;
-        wi0 wi0Var = new wi0(this.Y0, new ryb(this, (byte) 20));
-        oo9 oo9Var = this.m1;
-        int i = this.v0;
-        oo9Var.setPadding(i, 0, i, an.n);
-        this.m1.setClipToPadding(false);
-        this.m1.z1();
-        this.m1.setOnScrollListener(new ncb(this, (byte) 12));
-        this.m1.addOnLayoutChangeListener(new pn1(this, (byte) 13));
-        this.m1.setOnItemClickListener(new k0(this, rgeVar, (byte) 24));
-        n4b n4bVar = new n4b(rgeVar.a, this.K0);
-        this.T1 = n4bVar;
-        n4bVar.setBackButtonImage(2131231249);
-        n4bVar.setTitle(qo6.M0(2131750429, null));
-        n4bVar.setActionBarMenuOnItemClick(new q49(this, (byte) 28));
-        wi0Var.j((FrameLayout) this.b, this.m1, n4bVar, this.K0);
-        int i2 = this.v0;
-        an.A3(n4bVar, i2, 0, i2, 0);
-        ka5 b = wi0Var.b(n4bVar);
-        this.U1 = b;
-        n4bVar.setBackground(b);
-        this.Y0.i(this.b);
-        this.S1.O(false);
+    public sge(tge tgeVar, Context context) {
+        super(tgeVar, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final no9 C0(oo9 oo9Var) {
-        wde wdeVar = new wde(oo9Var, getContext(), this.a, 0, false, new sib(this, (byte) 13), this.K0);
-        this.S1 = wdeVar;
-        wdeVar.r = false;
-        return wdeVar;
+    public final int a(float f, float f2) {
+        float M = nm.M(19.5f);
+        float M2 = nm.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float x = mq1.x(getMeasuredHeight(), f3, 2.0f, M2);
+        if (f > M2 - M && f2 > x - M && f < M2 + M && f2 < x + M) {
+            return 1;
+        }
+        float f4 = M2 + measuredWidth;
+        if (f > f4 - M && f2 > x - M && f < f4 + M && f2 < x + M) {
+            return 2;
+        }
+        return 0;
     }
 
     @Override
-    public final CharSequence F0() {
-        return qo6.M0(2131750429, null);
-    }
-
-    @Override
-    public final int J() {
-        return an.n;
-    }
-
-    @Override
-    public final void N0(Canvas canvas, View view) {
-        U0();
-        super.N0(canvas, view);
-    }
-
-    public final void U0() {
-        float f;
-        oo9 oo9Var = this.m1;
-        if (oo9Var.getChildCount() == 0) {
-            f = oo9Var.getHeight();
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
         } else {
-            f = 0.0f;
+            canvas2 = canvas;
         }
-        int i = 0;
-        while (true) {
-            if (i >= oo9Var.getChildCount()) {
-                break;
-            }
-            View childAt = oo9Var.getChildAt(i);
-            if (RecyclerView.U(childAt) == 1) {
-                f = childAt.getY() + oo9Var.getY();
-                break;
-            }
-            i++;
-        }
-        float max = Math.max(0.0f, f - an.m);
-        this.T1.setTranslationY(max);
-        this.U1.setAlpha((int) (Utilities.l(1.0f - (max / an.M(24.0f))) * 255.0f));
-    }
-
-    @Override
-    public final void W(Configuration configuration) {
-        this.S1.O(false);
+        float O = nm.O(5.66f);
+        float M = nm.M(2.0f) + O + nm.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = nm.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = nm.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - nm.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - nm.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (nm.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + nm.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

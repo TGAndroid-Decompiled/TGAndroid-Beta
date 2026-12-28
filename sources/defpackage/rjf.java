@@ -1,34 +1,26 @@
 package defpackage;
 
-import android.util.Log;
-public final class rjf extends iif {
-    public final byte i;
+import org.webrtc.RendererCommon;
+public final class rjf {
+    public float a;
+    public float b;
 
-    public rjf(sh8 sh8Var, String str, Object obj, byte b) {
-        super(sh8Var, str, obj);
-        this.i = b;
+    public static float a(RendererCommon.ScalingType scalingType) {
+        int i = qjf.a[scalingType.ordinal()];
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3) {
+                    return 0.5625f;
+                }
+                q78.d();
+                return 0.0f;
+            }
+            return 0.0f;
+        }
+        return 1.0f;
     }
 
-    @Override
-    public final Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (jth.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (jth.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
-        }
+    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rjf.b(boolean, int, int, int, int):android.graphics.Point");
     }
 }

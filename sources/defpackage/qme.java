@@ -1,53 +1,21 @@
 package defpackage;
 
-import android.view.Surface;
-import java.util.List;
-public interface qme {
-    Surface a();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qme extends c4 {
+    public static final Parcelable.Creator<qme> CREATOR = new sjh((byte) 23);
+    public long a;
+    public long b;
 
-    void b();
-
-    boolean c();
-
-    void d();
-
-    void e(float f);
-
-    void f(Surface surface, w5b w5bVar);
-
-    boolean g(long j, ome omeVar);
-
-    void h();
-
-    void i();
-
-    void j(bl3 bl3Var);
-
-    void k(long j);
-
-    void l(int i);
-
-    void m();
-
-    boolean n(cx4 cx4Var);
-
-    void o(boolean z);
-
-    void p(List list);
-
-    void q(long j, long j2);
-
-    void r(boolean z);
-
-    void release();
-
-    boolean s(boolean z);
-
-    void t(zje zjeVar);
-
-    boolean u();
-
-    void v(int i, long j, cx4 cx4Var, List list);
-
-    void w();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        long j = this.a;
+        wwh.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        wwh.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        wwh.s(parcel, r);
+    }
 }

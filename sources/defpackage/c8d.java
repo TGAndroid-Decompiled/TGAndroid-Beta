@@ -1,28 +1,23 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class c8d extends TLMethod {
-    public long hash;
-    public TLRPC.InputPeer peer;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_Messages.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.getScheduledHistory";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-183077365);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.hash);
+public abstract class c8d extends TLObject {
+    public static c8d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -323604576) {
+            if (i != 2043617685) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.categories = new ArrayList<>();
+            tLObject2.selected = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (c8d) TLObject.TLdeserialize("feed.InterestCategories", tLObject, inputSerializedData, i, z);
     }
 }

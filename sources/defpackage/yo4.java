@@ -1,133 +1,133 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class yo4 extends st8 {
-    public final op4 a;
+import java.nio.ByteOrder;
+import java.util.Collections;
+public final class yo4 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final long j;
+    public final jf4 k;
+    public final jm7 l;
 
-    public yo4(op4 op4Var) {
-        this.a = op4Var;
+    public yo4(int i, byte[] bArr) {
+        of1 of1Var = new of1(bArr.length, bArr);
+        of1Var.l(i << 3);
+        this.a = of1Var.f(16);
+        this.b = of1Var.f(16);
+        this.c = of1Var.f(24);
+        this.d = of1Var.f(24);
+        int f = of1Var.f(20);
+        this.e = f;
+        this.f = d(f);
+        this.g = of1Var.f(3) + 1;
+        int f2 = of1Var.f(5) + 1;
+        this.h = f2;
+        this.i = a(f2);
+        this.j = of1Var.h(36);
+        this.k = null;
+        this.l = null;
     }
 
-    @Override
-    public final CharSequence B(int i) {
-        return qo6.s(((vh7) this.a.f.get(i)).k.date, false);
-    }
-
-    @Override
-    public final zt8 M(vh7 vh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver photoImage;
-        View pinnedHeader;
-        int i2;
-        vh7 vh7Var2;
-        vg0 vg0Var;
-        if (vh7Var != null) {
-            cw cwVar = this.a.b;
-            int childCount = cwVar.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = cwVar.getChildAt(i3);
-                int[] iArr = new int[2];
-                if (childAt instanceof w1b) {
-                    w1b w1bVar = (w1b) childAt;
-                    photoImage = null;
-                    for (int i4 = 0; i4 < 6; i4++) {
-                        if (i4 >= w1bVar.e) {
-                            vh7Var2 = null;
-                        } else {
-                            vh7Var2 = w1bVar.b[i4];
-                        }
-                        if (vh7Var2 == null) {
-                            break;
-                        }
-                        if (vh7Var2.i1() == vh7Var.i1()) {
-                            if (i4 >= w1bVar.e) {
-                                vg0Var = null;
-                            } else {
-                                vg0Var = w1bVar.a[i4].a;
+    public static int a(int i) {
+        if (i != 8) {
+            if (i != 12) {
+                if (i != 16) {
+                    if (i != 20) {
+                        if (i != 24) {
+                            if (i != 32) {
+                                return -1;
                             }
-                            ImageReceiver imageReceiver = vg0Var.getImageReceiver();
-                            vg0Var.getLocationInWindow(iArr);
-                            photoImage = imageReceiver;
+                            return 7;
                         }
+                        return 6;
                     }
-                } else if (childAt instanceof rxa) {
-                    rxa rxaVar = (rxa) childAt;
-                    if (rxaVar.getMessage().i1() == vh7Var.i1()) {
-                        vg0 imageView = rxaVar.getImageView();
-                        ImageReceiver imageReceiver2 = imageView.getImageReceiver();
-                        imageView.getLocationInWindow(iArr);
-                        photoImage = imageReceiver2;
-                    }
-                    photoImage = null;
-                } else {
-                    if (childAt instanceof l13) {
-                        l13 l13Var = (l13) childAt;
-                        vh7 vh7Var3 = (vh7) l13Var.getParentObject();
-                        if (vh7Var3 != null && vh7Var3.i1() == vh7Var.i1()) {
-                            photoImage = l13Var.getPhotoImage();
-                            l13Var.getLocationInWindow(iArr);
-                        }
-                    }
-                    photoImage = null;
+                    return 5;
                 }
-                if (photoImage != null) {
-                    zt8 zt8Var = new zt8();
-                    zt8Var.b = iArr[0];
-                    zt8Var.c = iArr[1];
-                    zt8Var.d = cwVar;
-                    cwVar.getLocationInWindow(iArr);
-                    zt8Var.n = -iArr[1];
-                    zt8Var.a = photoImage;
-                    zt8Var.o = false;
-                    zt8Var.h = photoImage.y();
-                    zt8Var.e = zt8Var.a.o();
-                    zt8Var.d.getLocationInWindow(iArr);
-                    zt8Var.j = 0;
-                    if (PhotoViewer.Q0(vh7Var) && (pinnedHeader = cwVar.getPinnedHeader()) != null) {
-                        if (childAt instanceof rxa) {
-                            i2 = an.M(8.0f);
-                        } else {
-                            i2 = 0;
-                        }
-                        int i5 = i2 - zt8Var.c;
-                        if (i5 > childAt.getHeight()) {
-                            cwVar.scrollBy(0, -(pinnedHeader.getHeight() + i5));
-                            return zt8Var;
-                        }
-                        int height = zt8Var.c - cwVar.getHeight();
-                        if (childAt instanceof rxa) {
-                            height -= an.M(8.0f);
-                        }
-                        if (height >= 0) {
-                            cwVar.scrollBy(0, childAt.getHeight() + height);
-                        }
-                    }
-                    return zt8Var;
-                }
+                return 4;
             }
+            return 2;
         }
-        return null;
+        return 1;
     }
 
-    @Override
-    public final boolean a0() {
-        op4 op4Var = this.a;
-        if (!op4Var.R) {
-            op4Var.h(op4Var.I, op4Var.J, op4Var.L, op4Var.K, op4Var.H, op4Var.N, op4Var.x, false);
-            return true;
+    public static int d(int i) {
+        switch (i) {
+            case 8000:
+                return 4;
+            case 16000:
+                return 5;
+            case 22050:
+                return 6;
+            case 24000:
+                return 7;
+            case 32000:
+                return 8;
+            case 44100:
+                return 9;
+            case 48000:
+                return 10;
+            case 88200:
+                return 1;
+            case 96000:
+                return 11;
+            case 176400:
+                return 2;
+            case 192000:
+                return 3;
+            default:
+                return -1;
         }
-        return true;
     }
 
-    @Override
-    public final CharSequence d0(int i) {
-        return op4.c((vh7) this.a.f.get(i), true, 0, null);
+    public final long b() {
+        long j = this.j;
+        if (j == 0) {
+            return -9223372036854775807L;
+        }
+        return (j * 1000000) / this.e;
     }
 
-    @Override
-    public final int x() {
-        return this.a.S;
+    public final dt4 c(byte[] bArr, jm7 jm7Var) {
+        bArr[4] = Byte.MIN_VALUE;
+        int i = this.d;
+        if (i <= 0) {
+            i = -1;
+        }
+        jm7 jm7Var2 = this.l;
+        if (jm7Var2 != null) {
+            jm7Var = jm7Var2.b(jm7Var);
+        }
+        ct4 ct4Var = new ct4();
+        ct4Var.s = sm7.n("audio/flac");
+        ct4Var.t = i;
+        ct4Var.M = this.g;
+        ct4Var.O = this.e;
+        String str = t7f.a;
+        ct4Var.P = t7f.H(this.h, ByteOrder.LITTLE_ENDIAN);
+        ct4Var.v = Collections.singletonList(bArr);
+        ct4Var.l = jm7Var;
+        return new dt4(ct4Var);
+    }
+
+    public yo4(int i, int i2, int i3, int i4, int i5, int i6, int i7, long j, jf4 jf4Var, jm7 jm7Var) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = d(i5);
+        this.g = i6;
+        this.h = i7;
+        this.i = a(i7);
+        this.j = j;
+        this.k = jf4Var;
+        this.l = jm7Var;
     }
 }

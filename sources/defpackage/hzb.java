@@ -1,20 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class hzb {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class hzb extends TLObject {
+    public int from_version;
+    public ArrayList<ezb> keywords = new ArrayList<>();
+    public String lang_code;
+    public int version;
 
-    public hzb(View view) {
-        this.a = (TextView) view.findViewById(16908308);
-        this.b = (TextView) view.findViewById(16908309);
-        this.c = (ImageView) view.findViewById(16908295);
-        this.d = (ImageView) view.findViewById(16908296);
-        this.e = (ImageView) view.findViewById(2131296422);
+    @Override
+    public final String getName() {
+        return "emojiKeywordsDifference";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.lang_code = inputSerializedData.readString(z);
+        this.from_version = inputSerializedData.readInt32(z);
+        this.version = inputSerializedData.readInt32(z);
+        this.keywords = Vector.deserialize(inputSerializedData, new dpb((byte) 7), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1556570557);
+        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(this.from_version);
+        outputSerializedData.writeInt32(this.version);
+        Vector.serialize(outputSerializedData, this.keywords);
     }
 }

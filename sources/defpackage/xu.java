@@ -1,98 +1,52 @@
 package defpackage;
 
-import android.view.WindowManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.a;
-import org.telegram.ui.o;
-public final class xu implements Runnable {
-    public final byte a;
-    public final o b;
+import android.content.Context;
+import android.net.Uri;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.l;
+public final class xu implements RequestDelegate {
+    public final byte a = 1;
+    public final int b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public xu(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public xu(d21 d21Var, ze[] zeVarArr, int i, Uri uri, Context context, boolean z) {
+        this.d = d21Var;
+        this.e = zeVarArr;
+        this.b = i;
+        this.f = uri;
+        this.g = context;
+        this.c = z;
     }
 
     @Override
-    public final void run() {
-        float f;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        o oVar = this.b;
+        Object obj = this.g;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
         switch (b) {
             case 0:
-                float currentProgress = 0.7f - oVar.l0.h0.getCurrentProgress();
-                if (currentProgress > 0.0f) {
-                    if (currentProgress < 0.25f) {
-                        f = 0.01f;
-                    } else {
-                        f = 0.02f;
-                    }
-                    mh6 mh6Var = oVar.l0.h0;
-                    mh6Var.a(true, mh6Var.getCurrentProgress() + f);
-                    an.i3(oVar.n0, 100L);
-                    return;
-                }
-                return;
-            case 1:
-                an.h3(new xu(oVar, (byte) 10));
-                return;
-            case 2:
-                oVar.O.a(true);
-                return;
-            case 3:
-                oVar.O.a(true);
-                return;
-            case 4:
-                an.h3(new xu(oVar, (byte) 10));
-                return;
-            case 5:
-                oVar.a0();
-                return;
-            case 6:
-                a aVar = oVar.k0;
-                if (aVar != null) {
-                    aVar.setLayerType(0, null);
-                    oVar.d0 = (byte) 0;
-                    oVar.K();
-                    return;
-                }
-                return;
-            case 7:
-                oVar.f0();
-                return;
-            case 8:
-                e T = LaunchActivity.T();
-                if (T != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    T.showAsSheet(new q4f(new uu(oVar, (byte) 3)), obj);
-                    return;
-                }
-                return;
-            case 9:
-                a aVar2 = oVar.k0;
-                if (aVar2 != null && oVar.j0 != null) {
-                    aVar2.setLayerType(0, null);
-                    oVar.d0 = (byte) 0;
-                    an.x1(oVar.P.getCurrentFocus());
-                    return;
-                }
-                return;
-            case 10:
-                oVar.d0();
+                nm.h3(new ru((l) obj4, tLObject, this.b, (j2d) obj3, (xa7) obj2, this.c, (String) obj));
                 return;
             default:
-                try {
-                    if (oVar.j0.getParent() != null) {
-                        ((WindowManager) oVar.P.getSystemService("window")).removeView(oVar.j0);
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                    return;
-                }
+                nm.h3(new ru((d21) obj4, (ze[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                return;
         }
+    }
+
+    public xu(l lVar, int i, j2d j2dVar, xa7 xa7Var, boolean z, String str) {
+        this.d = lVar;
+        this.b = i;
+        this.e = j2dVar;
+        this.f = xa7Var;
+        this.c = z;
+        this.g = str;
     }
 }

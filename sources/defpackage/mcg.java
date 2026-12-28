@@ -1,118 +1,92 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.text.TextUtils;
-import com.google.android.gms.common.api.Status;
-public final class mcg extends cj0 {
-    public final byte q = 0;
-    public final byte[] r;
-    public final String s;
-    public final Object t;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class mcg extends AbstractList implements smg {
+    public boolean a = true;
 
-    public mcg(xdf xdfVar, byte[] bArr, String str) {
-        super(kaa.a, xdfVar);
-        this.r = bArr;
-        this.s = str;
-        this.t = new xkh(this);
+    @Override
+    public final boolean add(Object obj) {
+        c();
+        return super.add(obj);
     }
 
     @Override
-    public final void a(qv9 qv9Var) {
-        switch (this.q) {
-            case 0:
-                a(qv9Var);
-                return;
-            default:
-                a(qv9Var);
-                return;
+    public boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
         }
+        i1g.a();
     }
 
     @Override
-    public final qv9 d(Status status) {
-        switch (this.q) {
-            case 0:
-                return new ieg(status, -1);
-            default:
-                return new bjh(status, null);
-        }
+    public void clear() {
+        c();
+        super.clear();
     }
 
     @Override
-    public final void n(sb5 sb5Var) {
-        Parcel obtain;
-        Parcel obtain2;
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.q;
-        String str = this.s;
-        byte[] bArr = this.r;
-        Object obj = this.t;
-        switch (b) {
-            case 0:
-                hbg hbgVar = (hbg) ((dwg) sb5Var).k();
-                ?? chfVar = new chf();
-                chfVar.b = this;
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(hbgVar.c);
-                int i = zsf.a;
-                obtain.writeStrongBinder(chfVar);
-                obtain.writeString(str);
-                obtain.writeString((String) obj);
-                obtain.writeByteArray(bArr);
-                obtain2 = Parcel.obtain();
-                try {
-                    hbgVar.b.transact(12, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
-                }
-            default:
-                pif pifVar = (pif) sb5Var;
-                xkh xkhVar = (xkh) obj;
-                if (TextUtils.isEmpty(str)) {
-                    Context context = pifVar.F;
-                    str = "";
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null) {
-                            String str2 = (String) bundle.get("com.google.android.safetynet.ATTEST_API_KEY");
-                            if (str2 != null) {
-                                str = str2;
-                            }
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
-                    }
-                }
-                bog bogVar = (bog) pifVar.k();
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("com.google.android.gms.safetynet.internal.ISafetyNetService");
-                int i2 = xsf.a;
-                if (xkhVar == null) {
-                    obtain.writeStrongBinder(null);
-                } else {
-                    obtain.writeStrongBinder(xkhVar);
-                }
-                obtain.writeByteArray(bArr);
-                obtain.writeString(str);
-                obtain2 = Parcel.obtain();
-                try {
-                    bogVar.a.transact(7, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
-                }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    public mcg(xdf xdfVar, String str, String str2, byte[] bArr) {
-        super(v3f.a, xdfVar);
-        this.s = str;
-        this.t = str2;
-        this.r = bArr;
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        c();
+        return super.remove(obj);
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 }

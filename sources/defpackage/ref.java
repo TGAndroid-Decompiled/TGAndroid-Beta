@@ -1,3 +1,4 @@
 package defpackage;
-public final class ref extends ebf {
+public interface ref {
+    qef f();
 }

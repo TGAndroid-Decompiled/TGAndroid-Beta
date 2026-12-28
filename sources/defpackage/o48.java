@@ -1,17 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.Switch;
-public final class o48 extends Switch {
-    public final p48 e0;
+import java.io.RandomAccessFile;
+public final class o48 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public o48(p48 p48Var, Context context, krd krdVar) {
-        super(context, krdVar);
-        this.e0 = p48Var;
-    }
-
-    @Override
-    public final int a(int i) {
-        return this.e0.a(i);
+    public o48(RandomAccessFile randomAccessFile) {
+        randomAccessFile.readUnsignedShort();
+        this.a = randomAccessFile.readUnsignedShort();
+        randomAccessFile.readUnsignedShort();
+        this.b = randomAccessFile.readUnsignedShort();
+        this.c = randomAccessFile.readUnsignedShort();
+        this.d = randomAccessFile.readUnsignedShort();
     }
 }

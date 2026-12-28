@@ -1,41 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ContactsActivity;
-public final class zy2 extends ez2 {
-    public final ContactsActivity S;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+public final class zy2 implements Iterable {
+    public final Object a = new Object();
+    public final HashMap b = new HashMap();
+    public Set c = Collections.EMPTY_SET;
+    public List d = Collections.EMPTY_LIST;
 
-    public zy2(ContactsActivity contactsActivity, Context context, int i, boolean z, fv6 fv6Var, int i2) {
-        super(context, i, z, fv6Var, i2);
-        this.S = contactsActivity;
+    public final int c(bv3 bv3Var) {
+        int i;
+        synchronized (this.a) {
+            if (this.b.containsKey(bv3Var)) {
+                i = ((Integer) this.b.get(bv3Var)).intValue();
+            } else {
+                i = 0;
+            }
+        }
+        return i;
     }
 
-    @Override
-    public final int R() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zy2.R():int");
-    }
-
-    @Override
-    public final void f() {
-        boolean z = false;
-        X(false);
-        ContactsActivity contactsActivity = this.S;
-        oo9 oo9Var = contactsActivity.d;
-        if (oo9Var != null && oo9Var.getAdapter() == this) {
-            int b = b();
-            boolean z2 = contactsActivity.J;
-            oo9 oo9Var2 = contactsActivity.d;
-            if (z2) {
-                if (b != 2) {
-                    z = true;
-                }
-                oo9Var2.setFastScrollVisible(z);
+    public final void g(bv3 bv3Var) {
+        synchronized (this.a) {
+            Integer num = (Integer) this.b.get(bv3Var);
+            if (num == null) {
                 return;
             }
-            if (b != 0) {
-                z = true;
+            ArrayList arrayList = new ArrayList(this.d);
+            arrayList.remove(bv3Var);
+            this.d = DesugarCollections.unmodifiableList(arrayList);
+            int intValue = num.intValue();
+            HashMap hashMap = this.b;
+            if (intValue == 1) {
+                hashMap.remove(bv3Var);
+                HashSet hashSet = new HashSet(this.c);
+                hashSet.remove(bv3Var);
+                this.c = DesugarCollections.unmodifiableSet(hashSet);
+            } else {
+                hashMap.put(bv3Var, Integer.valueOf(num.intValue() - 1));
             }
-            oo9Var2.setFastScrollVisible(z);
         }
+    }
+
+    @Override
+    public final Iterator iterator() {
+        Iterator it;
+        synchronized (this.a) {
+            it = this.d.iterator();
+        }
+        return it;
     }
 }

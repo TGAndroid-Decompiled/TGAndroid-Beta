@@ -1,93 +1,42 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.Parcel;
-import java.lang.ref.WeakReference;
-public final class a27 extends Binder implements lw5 {
-    public final WeakReference a;
+import android.widget.SeekBar;
+public final class a27 implements SeekBar.OnSeekBarChangeListener {
+    public final b27 a;
 
-    public a27() {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(null);
+    public a27(b27 b27Var) {
+        this.a = b27Var;
     }
 
     @Override
-    public final void g(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        zwd.f();
-    }
-
-    @Override
-    public final void i(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        zwd.f();
-    }
-
-    @Override
-    public final void j(nw8 nw8Var) {
-        if (this.a.get() == null) {
-            return;
-        }
-        zwd.f();
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        nw8 nw8Var;
-        if (i != 3) {
-            if (i != 9) {
-                if (i != 1598968902) {
-                    WeakReference weakReference = this.a;
-                    switch (i) {
-                        case 11:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            parcel.readInt();
-                            if (weakReference.get() != null) {
-                                zwd.f();
-                                return false;
-                            }
-                            break;
-                        case 12:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            i(parcel.readInt());
-                            return true;
-                        case 13:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            if (weakReference.get() != null) {
-                                zwd.f();
-                                return false;
-                            }
-                            break;
-                        default:
-                            return super.onTransact(i, parcel, parcel2, i2);
-                    }
-                    return true;
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        boolean z2;
+        if (z) {
+            o27 o27Var = (o27) seekBar.getTag();
+            t17 t17Var = (t17) this.a.P.get(o27Var.c);
+            if (t17Var != null) {
+                if (i == 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
                 }
-                parcel2.getClass();
-                parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-                return true;
+                t17Var.u(z2);
             }
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            g(parcel.readInt());
-            return true;
+            o27Var.j(i);
         }
-        parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        if (parcel.readInt() != 0) {
-            nw8Var = nw8.CREATOR.createFromParcel(parcel);
-        } else {
-            nw8Var = null;
-        }
-        j(nw8Var);
-        return true;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this;
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        b27 b27Var = this.a;
+        if (b27Var.Q != null) {
+            b27Var.L.removeMessages(2);
+        }
+        b27Var.Q = (o27) seekBar.getTag();
+    }
+
+    @Override
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.a.L.sendEmptyMessageDelayed(2, 500L);
     }
 }

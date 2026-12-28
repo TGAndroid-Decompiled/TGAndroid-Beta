@@ -1,24 +1,41 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class vm extends CharacterStyle {
-    public final boolean a;
-    public final int b;
-    public final krd c;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+public final class vm implements Runnable {
+    public final byte a;
+    public final ym b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public vm(boolean z, int i, krd krdVar) {
-        this.a = z;
-        this.b = i;
-        this.c = krdVar;
+    public vm(ym ymVar, ArrayList arrayList, HashSet hashSet, byte b) {
+        this.a = b;
+        this.b = ymVar;
+        this.c = arrayList;
+        this.d = hashSet;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(an.o());
+    public final void run() {
+        byte b = this.a;
+        HashSet hashSet = this.d;
+        ArrayList arrayList = this.c;
+        ym ymVar = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new vm(ymVar, arrayList, hashSet, (byte) 1));
+                return;
+            default:
+                ymVar.d(arrayList);
+                if (!hashSet.isEmpty()) {
+                    ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
+                    vxd vxdVar = new vxd();
+                    vxdVar.document_id = arrayList2;
+                    ConnectionsManager.getInstance(ymVar.e).sendRequest(vxdVar, new wm(ymVar, arrayList2, (byte) 0));
+                    return;
+                }
+                return;
         }
-        textPaint.setColor(ord.u0(this.b, this.c));
     }
 }

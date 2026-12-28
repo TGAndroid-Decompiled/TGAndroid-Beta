@@ -1,53 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ProfileActivity;
-public final class jl3 extends lob {
-    public final sa7 M;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class jl3 extends ChatActivityEnterView {
+    public final zm3 A9;
 
-    public jl3(Context context, long j, sa7 sa7Var) {
-        super(context);
-        this.M = sa7Var;
-        this.a = new RectF();
-        this.f = 0.0f;
-        hp hpVar = new hp(false, true, true);
-        this.r = hpVar;
-        hp hpVar2 = new hp(false, true, false);
-        this.s = hpVar2;
-        hpVar.setCallback(this);
-        hpVar2.setCallback(this);
-        this.n = Long.valueOf(j);
-        je0 je0Var = new je0((krd) null);
-        je0Var.p = 1.5f;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.h = imageReceiver;
-        imageReceiver.o0(this);
-        if (j == Long.MAX_VALUE) {
-            this.w = qo6.M0(2131752590, null);
-            je0Var.f(14);
-            imageReceiver.T(null, je0Var, null);
-            return;
-        }
-        String G = dm3.G(imageReceiver, je0Var, kq7.w1(mfe.w0).f2(j));
-        this.w = G;
-        this.w = p24.m(G, null, false, null, 0);
+    public jl3(zm3 zm3Var, Activity activity, sm3 sm3Var) {
+        super(activity, sm3Var, null, false, null);
+        this.A9 = zm3Var;
     }
 
     @Override
-    public final void b() {
-        sa7 sa7Var = this.M;
-        x91 x91Var = (x91) sa7Var.c;
-        x91Var.d0.dismiss();
-        Bundle bundle = new Bundle();
-        long j = ((q91) sa7Var.b).a;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            zm3 zm3Var = this.A9;
+            nm.a3(zm3Var.getParentActivity(), zm3.o2(zm3Var));
         }
-        x91Var.presentFragment(new ProfileActivity(bundle, null));
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final int getMessagesCount() {
+        CharSequence fieldText;
+        zm3 zm3Var = this.A9;
+        int i = zm3Var.X0;
+        jl3 jl3Var = zm3Var.G1;
+        if (jl3Var == null) {
+            fieldText = "";
+        } else {
+            fieldText = jl3Var.getFieldText();
+        }
+        return Math.max(1, i + (!TextUtils.isEmpty(fieldText) ? 1 : 0));
+    }
+
+    @Override
+    public final long getStarsPrice() {
+        zm3 zm3Var = this.A9;
+        ArrayList arrayList = zm3Var.N2;
+        if (arrayList == null) {
+            return 0L;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        long j = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            long longValue = ((Long) obj).longValue();
+            long Q1 = zm3Var.getMessagesController().Q1(longValue);
+            if (Q1 <= 0 && longValue > 0) {
+                Q1 = fj3.j(zm3Var.getMessagesController().T2(longValue));
+            }
+            j += Q1;
+        }
+        return j;
+    }
+
+    @Override
+    public final void l1(float f) {
+        zm3 zm3Var = this.A9;
+        zm3Var.D1.setInputBubbleHeight(f);
+        zm3Var.V2();
+        zm3Var.W2();
     }
 }

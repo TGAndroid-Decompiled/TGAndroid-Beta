@@ -1,24 +1,22 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class hp5 {
-    public ArrayList a;
-    public ArrayList b;
-    public HashMap c;
-    public int d;
-    public int e;
-    public int f;
-    public float g;
-    public short h;
-    public float i;
-
-    public final float a(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
+import android.view.TextureView;
+public abstract class hp5 extends TextureView {
+    @Override
+    public void invalidate() {
+        if (fp5.c) {
+            fp5.b.add(this);
+        } else {
+            super.invalidate();
         }
-        return this.h / f;
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (fp5.c) {
+            fp5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
     }
 }

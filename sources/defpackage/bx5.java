@@ -1,6 +1,11 @@
 package defpackage;
+public final class bx5 {
+    public final vs2 a;
+    public mf3 b;
+    public e51 c;
+    public boolean d;
 
-import android.os.IInterface;
-public interface bx5 extends IInterface {
-    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
+    public bx5(vs2 vs2Var) {
+        this.a = vs2Var;
+    }
 }

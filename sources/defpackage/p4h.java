@@ -1,32 +1,37 @@
 package defpackage;
-public final class p4h implements y5h {
-    public y5h[] a;
+public abstract class p4h {
+    public static final int[] a;
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (y5h y5hVar : this.a) {
-            if (y5hVar.zza(cls)) {
-                return true;
-            }
+    static {
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return false;
-    }
-
-    @Override
-    public final m8h zzb(Class cls) {
-        y5h[] y5hVarArr;
-        String str;
-        for (y5h y5hVar : this.a) {
-            if (y5hVar.zza(cls)) {
-                return y5hVar.zzb(cls);
-            }
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-        throw new UnsupportedOperationException(str);
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

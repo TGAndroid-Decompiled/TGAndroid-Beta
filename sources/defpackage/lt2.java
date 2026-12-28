@@ -1,44 +1,67 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class lt2 implements us7, rs7 {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public final a38 d;
-    public final Object e;
+import android.graphics.Paint;
+import android.util.Pair;
+import java.util.Arrays;
+import java.util.List;
+public abstract class lt2 {
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
 
-    public lt2(df dfVar, e eVar, int i, long j, boolean z) {
-        this.d = dfVar;
-        this.e = eVar;
-        this.a = i;
-        this.b = j;
-        this.c = z;
-    }
-
-    @Override
-    public final void p(boolean z) {
-        long j = this.b;
-        boolean z2 = this.c;
-        ((zp3) this.d).h4(this.a, j, (TLRPC.Chat) this.e, z2, z);
-    }
-
-    @Override
-    public final void run(long j) {
-        e eVar = (e) this.e;
-        ((df) this.d).dismiss();
-        if (j == 0) {
-            return;
+    public static jt2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str != null && (c = c(str)) != null) {
+            if (num == null) {
+                num = (Integer) c.first;
+            }
+            kt2 kt2Var = new kt2(num.intValue(), 0);
+            if (num2 == null) {
+                num2 = (Integer) c.second;
+            }
+            kt2 kt2Var2 = new kt2(num2.intValue(), 1);
+            ?? jz3Var = new jz3();
+            jz3Var.c = kt2Var;
+            jz3Var.d = kt2Var2;
+            return jz3Var;
         }
-        kq7.w1(this.a).d3(-j, this.b, false, this.c, new y00(eVar, j, (byte) 1));
+        return null;
     }
 
-    public lt2(zp3 zp3Var, int i, TLRPC.Chat chat, long j, boolean z) {
-        this.d = zp3Var;
-        this.a = i;
-        this.e = chat;
-        this.b = j;
-        this.c = z;
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
+        }
+        return a.indexOf(str.substring(str.length() - 2));
+    }
+
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        int i2 = -1;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    if (i >= 0) {
+                        i2 = i;
+                    }
+                    split = str.split("\u200d");
+                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
+                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
+                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
+                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
+                            }
+                            return null;
+                        }
+                        return null;
+                    }
+                    return null;
+                }
+            }
+            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
+        }
+        i = -1;
+        split = str.split("\u200d");
+        return split.length != 2 ? null : null;
     }
 }

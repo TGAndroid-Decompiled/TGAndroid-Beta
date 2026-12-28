@@ -1,38 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.content.SharedPreferences;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
 public abstract class qqg {
-    public static boolean a(Context context) {
-        if (context != null && DictationAsr.Z()) {
-            ArrayList arrayList = new ArrayList();
-            ArrayList h = tt3.h(context);
-            int size = h.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = h.get(i);
-                i++;
-                String language = Locale.forLanguageTag((String) obj).getLanguage();
-                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
-                    arrayList.add(language);
+    public static void a() {
+        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
+        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
+    }
+
+    public static ArrayList b() {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
+        int i = sharedPreferences.getInt("count", 0);
+        if (i == 0) {
+            return null;
+        }
+        ArrayList arrayList = new ArrayList();
+        for (int i2 = 0; i2 < i; i2++) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.w(sharedPreferences.getString("log_in_token_" + i2, "")));
+                i5d a = i5d.a(serializedData, serializedData.readInt32(true), true);
+                if (a instanceof j5d) {
+                    arrayList.add((j5d) a);
                 }
-            }
-            if (arrayList.size() > 1) {
-                arrayList.remove("en");
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                if (DictationAsr.j0((String) obj2) != null) {
-                    return true;
-                }
+            } catch (Exception e) {
+                tg4.g(e, true);
             }
         }
-        return false;
+        return arrayList;
     }
 }

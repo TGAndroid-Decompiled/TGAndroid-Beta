@@ -1,32 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class koc extends joc {
-    public ArrayList<y8c> auctions;
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<TLRPC.User> users;
+public class koc extends tnc {
+    public static final int constructor = -1441998364;
+    public int progress;
 
     @Override
-    public final String getName() {
-        return "payments.starGiftActiveAuctions";
+    public String getName() {
+        return "sendMessageUploadDocumentAction";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.auctions = Vector.deserialize(inputSerializedData, new fjc((byte) 22), z);
-        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
-        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.progress = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1359565892);
-        Vector.serialize(outputSerializedData, this.auctions);
-        Vector.serialize(outputSerializedData, this.users);
-        Vector.serialize(outputSerializedData, this.chats);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1441998364);
+        outputSerializedData.writeInt32(this.progress);
     }
 }

@@ -1,67 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ig4 extends c4 {
-    public static final Parcelable.Creator<ig4> CREATOR = new klf((byte) 18);
-    public final String a;
-    public final int b;
-    public final long c;
-    public final boolean d;
+import java.util.ArrayList;
+public final class ig4 implements Runnable {
+    public final byte a;
+    public final og4 b;
 
-    public ig4(String str, int i, long j, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = z;
-    }
-
-    public final long b() {
-        long j = this.c;
-        if (j == -1) {
-            return this.b;
-        }
-        return j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ig4) {
-            ig4 ig4Var = (ig4) obj;
-            if (a3h.a(this.a, ig4Var.a) && b() == ig4Var.b() && this.d == ig4Var.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        us4 us4Var = new us4(this);
-        us4Var.d(this.a, "name");
-        us4Var.d(Long.valueOf(b()), "version");
-        us4Var.d(Boolean.valueOf(this.d), "is_fully_rolled_out");
-        return us4Var.toString();
+    public ig4(og4 og4Var, byte b) {
+        this.a = b;
+        this.b = og4Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 1, this.a);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        long b = b();
-        g6h.q(parcel, 3, 8);
-        parcel.writeLong(b);
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        g6h.s(parcel, r);
-    }
-
-    public ig4(String str, long j) {
-        this(str, -1, j, false);
+    public final void run() {
+        byte b = this.a;
+        og4 og4Var = this.b;
+        switch (b) {
+            case 0:
+                qg4[] qg4VarArr = og4Var.c;
+                qg4[] qg4VarArr2 = og4Var.b;
+                for (int i = 0; i < qg4VarArr2.length; i++) {
+                    if (((ArrayList) qg4VarArr2[i].d).size() > 0 || ((ArrayList) qg4VarArr[i].d).size() > 0) {
+                        tg4.b("download queue: dc" + (i + 1) + " account=" + og4Var.currentAccount + " small_operations=" + ((ArrayList) qg4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) qg4VarArr[i].d).size());
+                    }
+                }
+                if (y21.a) {
+                    og4.N.a(og4Var.L);
+                    og4.N.c(og4Var.L, 10000L);
+                    return;
+                }
+                return;
+            default:
+                og4Var.getNotificationCenter().k(314, new Object[0]);
+                return;
+        }
     }
 }

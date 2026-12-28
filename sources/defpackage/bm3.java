@@ -1,90 +1,77 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.StaticLayout;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class bm3 extends ai0 {
-    public boolean H;
-    public int I;
-    public boolean J;
-    public int K;
-    public TLRPC.RecentMeUrl e;
-    public ImageReceiver f;
-    public je0 h;
-    public int n;
-    public StaticLayout r;
-    public int s;
-    public int w;
-    public int x;
-    public StaticLayout y;
+import android.widget.ScrollView;
+public final class bm3 extends ScrollView {
+    public final byte a;
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f.H();
+    public bm3(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.J();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.J) {
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), ord.r0);
-        } else {
-            canvas2 = canvas;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 4:
+                if (motionEvent.getActionMasked() == 0 && getParent() != null && (canScrollVertically(1) || canScrollVertically(-1))) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
-        if (this.r != null) {
-            canvas2.save();
-            canvas2.translate(this.n, an.M(13.0f));
-            this.r.draw(canvas2);
-            canvas2.restore();
-        }
-        if (this.y != null) {
-            canvas2.save();
-            canvas2.translate(this.x, this.w);
-            try {
-                this.y.draw(canvas2);
-            } catch (Exception e) {
-                mk4.g(e, true);
-            }
-            canvas2.restore();
-        }
-        if (this.H) {
-            ai0.o(this.s, an.M(16.5f), ord.c1);
-            ai0.o(this.s, an.M(16.5f), ord.g1);
-            ord.c1.draw(canvas2);
-            ord.g1.draw(canvas2);
-        }
-        this.f.g(canvas2);
-    }
-
-    @Override
-    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bm3.onLayout(boolean, int, int, int, int):void");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(72.0f));
-    }
-
-    public void setDialogSelected(boolean z) {
-        if (this.J != z) {
-            invalidate();
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) Math.min(View.MeasureSpec.getSize(i2), Math.min(nm.q.y * 0.35f, nm.M(400.0f))), View.MeasureSpec.getMode(i2)));
+                return;
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), nm.M(320.0f)), Integer.MIN_VALUE));
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), nm.M(360.0f)), Integer.MIN_VALUE));
+                return;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(nm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                return;
+            case 4:
+            case 5:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(nm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                return;
         }
-        this.J = z;
     }
 
-    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
-        this.e = recentMeUrl;
-        requestLayout();
+    @Override
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        switch (this.a) {
+            case 5:
+                return false;
+            default:
+                return super.onRequestFocusInDescendants(i, rect);
+        }
+    }
+
+    @Override
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.a) {
+            case 5:
+                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+                rect.top = nm.M(20.0f) + rect.top;
+                rect.bottom = nm.M(50.0f) + rect.bottom;
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            default:
+                return super.requestChildRectangleOnScreen(view, rect, z);
+        }
     }
 }

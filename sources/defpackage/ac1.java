@@ -1,41 +1,12 @@
 package defpackage;
+public interface ac1 {
+    String B0();
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ac1 extends vo5 {
-    public final e A0;
-    public final int z0;
+    void D(String str);
 
-    public ac1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.z0 = i;
-        this.A0 = eVar;
-    }
+    void N0(to7 to7Var);
 
-    @Override
-    public final void z0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.z0;
-        if (size == 1) {
-            TLRPC.User b2 = kq7.w1(i).b2((Long) hashSet.iterator().next());
-            TLRPC.UserFull c2 = kq7.w1(i).c2(b2.id);
-            if (c2 == null) {
-                ?? tLMethod = new TLMethod();
-                tLMethod.id = kq7.w1(i).s1(b2.id);
-                ConnectionsManager.getInstance(i).sendRequest(tLMethod, new wo7(this, i, b2, (byte) 2));
-                return;
-            }
-            lre.m(b2, false, c2.video_calls_available, getParentActivity(), c2, k5.a(i));
-        } else {
-            ?? tLMethod2 = new TLMethod();
-            tLMethod2.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod2, new wo7(i, hashSet, this.A0, (byte) 3));
-        }
-        finishFragment();
-    }
+    boolean U(String str, tb1 tb1Var);
+
+    void onDismiss();
 }

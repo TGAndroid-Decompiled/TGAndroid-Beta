@@ -1,30 +1,38 @@
 package defpackage;
-public final class s72 implements Runnable {
-    public final byte a;
-    public final a82 b;
-    public final zv5 c;
 
-    public s72(a82 a82Var, zv5 zv5Var, byte b) {
+import org.telegram.tgnet.TLRPC;
+public final class s72 implements y52, re, vl7 {
+    public final byte a;
+    public final d8f b;
+
+    public s72(d8f d8fVar, byte b) {
         this.a = b;
-        this.b = a82Var;
-        this.c = zv5Var;
+        this.b = d8fVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(String str) {
+        this.b.a(str);
+    }
+
+    @Override
+    public final void c(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        this.b.a(new sp8(messageMedia));
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
         byte b = this.a;
-        zv5 zv5Var = this.c;
-        a82 a82Var = this.b;
+        d8f d8fVar = this.b;
         switch (b) {
-            case 0:
-                try {
-                    ((jq2) zv5Var).t();
-                } catch (Exception unused) {
+            case 1:
+                if (d8fVar != null) {
+                    d8fVar.a(Boolean.FALSE);
+                    return;
                 }
-                an.h3(new s72(a82Var, zv5Var, (byte) 1));
                 return;
             default:
-                a82Var.j0(zv5Var);
+                d8fVar.a(zeVar.h(i, true, true));
                 return;
         }
     }

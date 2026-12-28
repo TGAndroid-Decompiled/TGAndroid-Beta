@@ -1,29 +1,52 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ok5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final pl5 b;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class ok5 {
+    public static final byte[] f = {0, 0, 1};
+    public int a;
+    public int b;
+    public boolean c;
+    public byte d;
+    public Serializable e;
 
-    public ok5(pl5 pl5Var, byte b) {
-        this.a = b;
-        this.b = pl5Var;
+    public final fb0 a() {
+        String str;
+        if (this.d == 7 && (str = (String) this.e) != null) {
+            return new fb0(this.a, this.b, str, this.c);
+        }
+        StringBuilder sb = new StringBuilder();
+        if (((String) this.e) == null) {
+            sb.append(" processName");
+        }
+        if ((this.d & 1) == 0) {
+            sb.append(" pid");
+        }
+        if ((this.d & 2) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.d & 4) == 0) {
+            sb.append(" defaultProcess");
+        }
+        vce.b(du2.o("Missing required properties:", sb));
+        return null;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        pl5 pl5Var = this.b;
-        switch (b) {
-            case 0:
-                pl5Var.N1.setVisibility(4);
-                pl5Var.O1.setVisibility(4);
-                pl5Var.M1.setVisibility(4);
-                return;
-            default:
-                pl5Var.Z1 = null;
-                return;
+    public final void b(int i, int i2, byte[] bArr) {
+        if (!this.c) {
+            return;
         }
+        int i3 = i2 - i;
+        byte[] bArr2 = (byte[]) this.e;
+        int length = bArr2.length;
+        int i4 = this.a + i3;
+        byte[] bArr3 = bArr2;
+        if (length < i4) {
+            ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
+            this.e = copyOf;
+            bArr3 = copyOf;
+        }
+        System.arraycopy(bArr, i, bArr3, this.a, i3);
+        this.a += i3;
     }
 }

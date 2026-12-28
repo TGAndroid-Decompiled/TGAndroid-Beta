@@ -1,10 +1,24 @@
 package defpackage;
+
+import java.util.List;
 public interface uga {
-    CharSequence getContentDescription();
+    String a();
 
-    int h0();
+    boolean c();
 
-    void o(boolean z, float f);
+    int d(String str);
 
-    void x();
+    gxh e();
+
+    int f();
+
+    String g(int i);
+
+    List getAnnotations();
+
+    List h(int i);
+
+    uga i(int i);
+
+    boolean isInline();
 }

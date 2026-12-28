@@ -1,250 +1,93 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-import java.util.Set;
-public final class yxf extends uvf {
-    public static final yxf y;
-    public final transient vtf x;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class yxf implements pyf {
+    public final qy2 a;
+    public final String b;
+    public final lyf c;
+    public final wie d;
+    public final Paint e = new Paint(1);
+    private final Path f = new Path();
+    public qyf h;
+    public int n;
+    public boolean r;
 
-    static {
-        bsf bsfVar = vtf.n;
-        y = new yxf(nxf.w, bxf.b);
+    public yxf(qy2 qy2Var, int i, frb frbVar, wie wieVar) {
+        this.a = qy2Var;
+        this.d = wieVar;
+        String w = fyf.w(i, frbVar);
+        this.b = w;
+        this.c = fyf.h(w);
     }
 
-    public yxf(vtf vtfVar, Comparator comparator) {
-        super(comparator);
-        this.x = vtfVar;
+    public final void a(Canvas canvas, float f, float f2) {
+        int i;
+        lyf lyfVar = this.c;
+        if (lyfVar != null && (i = this.n) > 0) {
+            int min = Math.min(fyf.c(this.b, lyfVar, i), nm.M(320.0f));
+            float M = nm.M(fna.U0);
+            canvas.save();
+            canvas.translate(f, f2);
+            this.f.rewind();
+            RectF rectF = nm.P;
+            rectF.set(0.0f, 0.0f, this.n, min);
+            this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
+            canvas.clipPath(this.f);
+            Paint paint = this.e;
+            paint.setColor(aje.u0(aje.lb, this.d) | (-16777216));
+            canvas.drawRect(rectF, paint);
+            qyf qyfVar = this.h;
+            if (qyfVar != null && qyfVar.c(canvas, this.n)) {
+                this.a.postInvalidateOnAnimation();
+            }
+            canvas.restore();
+        }
     }
 
     @Override
-    public final vtf A() {
-        return this.x;
+    public final void d() {
+        this.a.invalidate();
     }
 
-    public final int F(Object obj, boolean z) {
-        obj.getClass();
-        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
-        if (binarySearch >= 0) {
-            if (z) {
-                return binarySearch + 1;
-            }
-            return binarySearch;
-        }
-        return ~binarySearch;
-    }
-
-    public final int G(Object obj, boolean z) {
-        obj.getClass();
-        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
-        if (binarySearch >= 0) {
-            if (z) {
-                return binarySearch;
-            }
-            return binarySearch + 1;
-        }
-        return ~binarySearch;
-    }
-
-    public final yxf H(int i, int i2) {
-        vtf vtfVar = this.x;
-        if (i == 0) {
-            if (i2 != vtfVar.size()) {
-                i = 0;
-            } else {
-                return this;
-            }
-        }
-        Comparator comparator = this.s;
-        if (i < i2) {
-            return new yxf(vtfVar.subList(i, i2), comparator);
-        }
-        return uvf.E(comparator);
-    }
-
-    @Override
-    public final Object ceiling(Object obj) {
-        int G = G(obj, true);
-        vtf vtfVar = this.x;
-        if (G == vtfVar.size()) {
-            return null;
-        }
-        return vtfVar.get(G);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            try {
-                if (Collections.binarySearch(this.x, obj, this.s) >= 0) {
-                    return true;
+    public final void e(int i) {
+        lyf lyfVar = this.c;
+        if (lyfVar != null && i > 0) {
+            this.n = i;
+            lyfVar.m(i);
+            if (!this.r) {
+                this.r = true;
+                lyfVar.k(wyf.a(this.d, true));
+                qyf qyfVar = this.h;
+                if (qyfVar == null) {
+                    qyfVar = new qyf(this, nm.p);
+                    this.h = qyfVar;
                 }
-            } catch (ClassCastException unused) {
+                qyfVar.b(lyfVar);
+                this.h.q(true);
+                fyf.u(lyfVar);
             }
         }
-        return false;
     }
 
     @Override
-    public final boolean containsAll(Collection collection) {
-        if (collection instanceof axf) {
-            collection = ((axf) collection).zza();
-        }
-        Comparator comparator = this.s;
-        if (wdh.a(comparator, collection) && collection.size() > 1) {
-            bsf listIterator = this.x.listIterator(0);
-            Iterator it = collection.iterator();
-            if (listIterator.hasNext()) {
-                Object next = it.next();
-                Object next2 = listIterator.next();
-                while (true) {
-                    try {
-                        int compare = comparator.compare(next2, next);
-                        if (compare < 0) {
-                            if (!listIterator.hasNext()) {
-                                break;
-                            }
-                            next2 = listIterator.next();
-                        } else if (compare != 0) {
-                            break;
-                        } else if (!it.hasNext()) {
-                            return true;
-                        } else {
-                            next = it.next();
-                        }
-                    } catch (ClassCastException | NullPointerException unused) {
-                    }
-                }
-            }
-            return false;
-        }
-        return super.containsAll(collection);
+    public final void h() {
+        qy2 qy2Var = this.a;
+        qy2Var.requestLayout();
+        qy2Var.invalidate();
     }
 
     @Override
-    public final Iterator descendingIterator() {
-        return this.x.y().listIterator(0);
+    public final void c() {
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof Set) {
-                Set set = (Set) obj;
-                vtf vtfVar = this.x;
-                if (vtfVar.size() == set.size()) {
-                    if (!isEmpty()) {
-                        Comparator comparator = this.s;
-                        if (wdh.a(comparator, set)) {
-                            Iterator it = set.iterator();
-                            try {
-                                bsf listIterator = vtfVar.listIterator(0);
-                                while (listIterator.hasNext()) {
-                                    Object next = listIterator.next();
-                                    Object next2 = it.next();
-                                    if (next2 != null) {
-                                        if (comparator.compare(next, next2) != 0) {
-                                        }
-                                    }
-                                }
-                                return true;
-                            } catch (ClassCastException | NoSuchElementException unused) {
-                            }
-                        } else {
-                            return containsAll(set);
-                        }
-                    } else {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
+    public final void b(boolean z) {
     }
 
     @Override
-    public final Object first() {
-        if (!isEmpty()) {
-            return this.x.get(0);
-        }
-        ye5.p();
-        return null;
-    }
-
-    @Override
-    public final Object floor(Object obj) {
-        int F = F(obj, true) - 1;
-        if (F == -1) {
-            return null;
-        }
-        return this.x.get(F);
-    }
-
-    @Override
-    public final Object higher(Object obj) {
-        int G = G(obj, false);
-        vtf vtfVar = this.x;
-        if (G == vtfVar.size()) {
-            return null;
-        }
-        return vtfVar.get(G);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.x.listIterator(0);
-    }
-
-    @Override
-    public final Object last() {
-        if (!isEmpty()) {
-            vtf vtfVar = this.x;
-            return vtfVar.get(vtfVar.size() - 1);
-        }
-        ye5.p();
-        return null;
-    }
-
-    @Override
-    public final Object lower(Object obj) {
-        int F = F(obj, false) - 1;
-        if (F == -1) {
-            return null;
-        }
-        return this.x.get(F);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.x.p(objArr);
-    }
-
-    @Override
-    public final int q() {
-        return this.x.q();
-    }
-
-    @Override
-    public final int s() {
-        return this.x.s();
-    }
-
-    @Override
-    public final int size() {
-        return this.x.size();
-    }
-
-    @Override
-    public final jee u() {
-        return this.x.listIterator(0);
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.x.v();
+    public final void setCursor(String str) {
     }
 }

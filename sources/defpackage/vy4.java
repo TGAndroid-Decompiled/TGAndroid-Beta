@@ -1,51 +1,59 @@
 package defpackage;
 
-import java.lang.reflect.InvocationTargetException;
-public final class vy4 {
-    public static final x4b b = new x4b(0);
-    public final bz4 a;
+import androidx.recyclerview.widget.RecyclerView;
+public final class vy4 implements Runnable {
+    public final byte a;
+    public final wy4 b;
+    public final yy4 c;
 
-    public vy4(bz4 bz4Var) {
-        this.a = bz4Var;
+    public vy4(wy4 wy4Var, yy4 yy4Var, byte b) {
+        this.a = b;
+        this.b = wy4Var;
+        this.c = yy4Var;
     }
 
-    public static Class b(ClassLoader classLoader, String str) {
-        x4b x4bVar = b;
-        x4b x4bVar2 = (x4b) x4bVar.get(classLoader);
-        if (x4bVar2 == null) {
-            x4bVar2 = new x4b(0);
-            x4bVar.put(classLoader, x4bVar2);
-        }
-        Class cls = (Class) x4bVar2.get(str);
-        if (cls == null) {
-            Class<?> cls2 = Class.forName(str, false, classLoader);
-            x4bVar2.put(str, cls2);
-            return cls2;
-        }
-        return cls;
-    }
-
-    public static Class c(ClassLoader classLoader, String str) {
-        try {
-            return b(classLoader, str);
-        } catch (ClassCastException e) {
-            throw new RuntimeException(qz6.n("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
-        } catch (ClassNotFoundException e2) {
-            throw new RuntimeException(qz6.n("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
-        }
-    }
-
-    public final yx4 a(String str) {
-        try {
-            return (yx4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException(qz6.n("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
-        } catch (InstantiationException e2) {
-            throw new RuntimeException(qz6.n("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
-        } catch (NoSuchMethodException e3) {
-            throw new RuntimeException(qz6.n("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
-        } catch (InvocationTargetException e4) {
-            throw new RuntimeException(qz6.n("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        yy4 yy4Var = this.c;
+        wy4 wy4Var = this.b;
+        switch (b) {
+            case 0:
+                ov ovVar = wy4Var.c.d;
+                ovVar.getClass();
+                int U = RecyclerView.U(yy4Var);
+                if (U != -1) {
+                    ye9 ye9Var = ovVar.X0;
+                    if (ye9Var != null) {
+                        ye9Var.f(U, yy4Var);
+                        return;
+                    }
+                    ze9 ze9Var = ovVar.Y0;
+                    if (ze9Var != null) {
+                        ze9Var.e(0.0f, 0.0f, U, yy4Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ov ovVar2 = wy4Var.c.d;
+                ovVar2.getClass();
+                int U2 = RecyclerView.U(yy4Var);
+                if (U2 != -1) {
+                    af9 af9Var = ovVar2.Z0;
+                    if (af9Var != null) {
+                        af9Var.f(U2, yy4Var);
+                        return;
+                    }
+                    bf9 bf9Var = ovVar2.a1;
+                    if (bf9Var != null) {
+                        bf9Var.mo11e(0.0f, 0.0f, U2, yy4Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

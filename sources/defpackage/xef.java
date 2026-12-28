@@ -1,23 +1,63 @@
 package defpackage;
 
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
+import android.graphics.Canvas;
+import android.graphics.Outline;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Looper;
+import android.view.ViewOutlineProvider;
 public abstract class xef {
-    public final byte a;
+    public static final hk a = new hk((byte) 23);
+    public static final hk b = new hk((byte) 24);
+    private static Path c;
+    public static Outline d;
+    public static Rect e;
 
-    public xef(int i) {
-        this.a = i;
+    public static void a(Canvas canvas, hc8 hc8Var, gb7 gb7Var) {
+        Path path;
+        Outline outline;
+        Rect rect;
+        ViewOutlineProvider outlineProvider = hc8Var.getOutlineProvider();
+        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && hc8Var.getClipToOutline() && outlineProvider != null) {
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                if (c == null) {
+                    c = new Path();
+                    d = new Outline();
+                    e = new Rect();
+                }
+                path = c;
+                outline = d;
+                rect = e;
+                outline.setEmpty();
+                rect.setEmpty();
+            } else {
+                path = new Path();
+                outline = new Outline();
+                rect = new Rect();
+            }
+            Path path2 = path;
+            outlineProvider.getOutline(hc8Var, outline);
+            path2.rewind();
+            if (!outline.isEmpty() && outline.getRect(rect)) {
+                float radius = outline.getRadius();
+                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
+                float f = rect.left;
+                float f2 = rect.top;
+                if (i > 0) {
+                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
+                } else {
+                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
+                }
+                int save = canvas.save();
+                canvas.clipPath(path2);
+                gb7Var.a(canvas);
+                canvas.restoreToCount(save);
+                return;
+            }
+            gb7Var.a(canvas);
+            return;
+        }
+        gb7Var.a(canvas);
     }
-
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
-    }
-
-    public abstract void a(Status status);
-
-    public abstract void b(RuntimeException runtimeException);
-
-    public abstract void c(l8b l8bVar, boolean z);
-
-    public abstract void d(udf udfVar);
 }

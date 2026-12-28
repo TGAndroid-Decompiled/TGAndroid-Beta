@@ -1,12 +1,12 @@
 package defpackage;
+
+import android.content.res.Configuration;
+import android.os.Build;
 public abstract class ddh {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
+    public static mi6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new mi6(new pi6(kj0.j(configuration)));
         }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+        return mi6.a(configuration.locale);
     }
 }

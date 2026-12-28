@@ -1,30 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class z3e extends na {
-    public final TLRPC.TL_forumTopic c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class z3e extends TLMethod {
+    public ArrayList<Integer> completed;
+    public ArrayList<Integer> incompleted;
+    public int msg_id;
+    public p5c peer;
 
-    public z3e(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, false);
-        this.c = tL_forumTopic;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        TLRPC.TL_forumTopic tL_forumTopic;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || z3e.class != obj.getClass()) {
-            return false;
-        }
-        z3e z3eVar = (z3e) obj;
-        if (this.a != z3eVar.a) {
-            return false;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
-        if (tL_forumTopic2 == null || (tL_forumTopic = z3eVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
-            return true;
-        }
-        return false;
+    @Override
+    public final String getName() {
+        return "messages.toggleTodoCompleted";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-740282076);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        Vector.serializeInt(outputSerializedData, this.completed);
+        Vector.serializeInt(outputSerializedData, this.incompleted);
     }
 }

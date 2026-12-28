@@ -1,23 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class skc extends qkc {
-    public int expires;
-
+public final class skc extends kkc {
     @Override
     public final String getName() {
-        return "help.termsOfServiceUpdateEmpty";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.expires = inputSerializedData.readInt32(z);
+        return "privacyValueDisallowAll";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-483352705);
-        outputSerializedData.writeInt32(this.expires);
+        outputSerializedData.writeInt32(-1955338397);
     }
 }

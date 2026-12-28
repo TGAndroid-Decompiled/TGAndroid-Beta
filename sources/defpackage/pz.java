@@ -1,41 +1,44 @@
 package defpackage;
 
-import android.media.MediaCodec;
 import android.os.Build;
-import android.os.Handler;
-import android.os.Message;
-public final class pz implements MediaCodec.OnFrameRenderedListener {
-    public final byte a;
-    public final t07 b;
+public final class pz extends ezf {
+    public final xz g;
 
-    public pz(c07 c07Var, t07 t07Var, byte b) {
-        this.a = b;
-        this.b = t07Var;
+    public pz(xz xzVar, uz uzVar) {
+        super(uzVar);
+        this.g = xzVar;
     }
 
     @Override
-    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
-        byte b = this.a;
-        t07 t07Var = this.b;
-        switch (b) {
-            case 0:
-                Handler handler = t07Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    t07Var.a(j);
-                    return;
-                }
-            default:
-                Handler handler2 = t07Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    t07Var.a(j);
-                    return;
-                }
+    public final void b(rzf rzfVar) {
+        if ((rzfVar.a.c() & 8) != 0) {
+            xz xzVar = this.g;
+            xzVar.X = false;
+            xzVar.b.removeCallbacks(xzVar.Y);
         }
+        super.b(rzfVar);
+    }
+
+    @Override
+    public final void c(rzf rzfVar) {
+        xz xzVar = this.g;
+        nz nzVar = xzVar.Y;
+        uz uzVar = xzVar.b;
+        if (Build.VERSION.SDK_INT >= 30 && (rzfVar.a.c() & 8) != 0) {
+            xzVar.X = true;
+            uzVar.removeCallbacks(nzVar);
+            uzVar.postDelayed(nzVar, 150L);
+        }
+    }
+
+    @Override
+    public final ck9 e(rzf rzfVar, ck9 ck9Var) {
+        if ((rzfVar.a.c() & 8) != 0) {
+            xz xzVar = this.g;
+            xzVar.X = false;
+            xzVar.b.removeCallbacks(xzVar.Y);
+        }
+        super.e(rzfVar, ck9Var);
+        return ck9Var;
     }
 }

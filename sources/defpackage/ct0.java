@@ -1,22 +1,29 @@
 package defpackage;
-public final class ct0 extends at0 {
-    public final byte a;
-    public final int b;
-    public final int c;
 
-    public ct0(int i, int i2, int i3) {
-        this.a = i;
-        this.c = i2;
-        this.b = i3;
+import android.content.Context;
+import android.view.View;
+public final class ct0 extends c3f {
+    public static final int b = 0;
+
+    static {
+        c3f.h(new c3f());
     }
 
     @Override
-    public final int c() {
-        return this.b;
+    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+        dt0 dt0Var = (dt0) view;
+        a0f a0fVar = (a0f) d3fVar.H;
+        dt0Var.a.setText(a0fVar.b);
+        dt0Var.b.setText(a0fVar.c);
+        if (dt0Var.c != z) {
+            dt0Var.invalidate();
+        }
+        dt0Var.c = z;
+        dt0Var.setWillNotDraw(!z);
     }
 
     @Override
-    public final String d() {
-        return qo6.M0(this.c, null);
+    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
+        return new dt0(context);
     }
 }

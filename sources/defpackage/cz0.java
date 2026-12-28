@@ -1,60 +1,77 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class cz0 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final Object d;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.DrawableWrapper;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class cz0 extends DrawableWrapper {
+    public final byte a = 0;
+    public Object b;
 
-    public cz0(Object obj, int i, int i2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
+    public cz0(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, wu9 wu9Var) {
+        super(wu9Var);
+        this.b = scrollSlidingTextTabStrip;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
+    public final ColorFilter getColorFilter() {
+        switch (this.a) {
             case 0:
-                nz0 nz0Var = (nz0) obj;
-                nz0Var.W = gr2.f(1.0f, i2, i);
-                nz0Var.h();
-                return;
+                return (ColorFilter) this.b;
+            default:
+                return super.getColorFilter();
+        }
+    }
+
+    @Override
+    public final boolean getPadding(Rect rect) {
+        switch (this.a) {
             case 1:
-                ul5 ul5Var = (ul5) obj;
-                ul5Var.P = i2;
-                ul5Var.Q = i;
-                ul5Var.J.setColorFilter(new PorterDuffColorFilter(ul5Var.P, PorterDuff.Mode.MULTIPLY));
-                ul5Var.I.setColor(ul5Var.P);
-                ul5Var.r.setColor(ul5Var.Q);
-                ul5Var.N.d(gr2.p(ul5Var.Q, 38));
-                return;
-            case 2:
-                pm5 pm5Var = (pm5) obj;
-                pm5Var.E0 = i2;
-                pm5Var.F0 = i2;
-                pm5Var.G0 = i;
-                pm5Var.W.setColor(i);
-                if (pm5Var.V > 0.0f) {
-                    pm5Var.invalidate();
+                if (((ScrollSlidingTextTabStrip) this.b).p0) {
+                    rect.set(0, 0, 0, 0);
+                    return false;
+                }
+                rect.set(nm.M(4.0f), nm.M(4.0f), nm.M(4.0f), nm.M(4.0f));
+                return true;
+            default:
+                return super.getPadding(rect);
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = getDrawable();
+                if (drawable != null) {
+                    int height = rect.height();
+                    int i = ScrollSlidingTextTabStrip.t0;
+                    int d = ((ScrollSlidingTextTabStrip) this.b).d(height);
+                    drawable.setBounds(nm.M(4.0f) + rect.left, rect.top + d, rect.right - nm.M(4.0f), rect.bottom - d);
                     return;
                 }
                 return;
             default:
-                if (i2 != i) {
-                    ((lvb) obj).Q(i2, i);
-                    return;
-                }
+                super.onBoundsChange(rect);
                 return;
         }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                this.b = colorFilter;
+                super.setColorFilter(colorFilter);
+                return;
+            default:
+                super.setColorFilter(colorFilter);
+                return;
+        }
+    }
+
+    public cz0(Drawable drawable) {
+        super(drawable);
     }
 }

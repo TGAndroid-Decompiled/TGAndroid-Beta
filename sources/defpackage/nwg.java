@@ -1,12 +1,17 @@
 package defpackage;
+public final class nwg implements mz7 {
+    public static final nwg a = new Object();
 
-import android.content.SharedPreferences;
-public abstract class nwg {
-    public static void a() {
-        SharedPreferences.Editor edit = kq7.g1().edit();
-        for (ps5 ps5Var : ps5.values()) {
-            edit.remove(ps5Var.a);
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        edit.apply();
+        throw new ClassCastException();
     }
 }

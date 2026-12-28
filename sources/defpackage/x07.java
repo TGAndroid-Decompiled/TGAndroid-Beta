@@ -1,90 +1,67 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class x07 implements Runnable {
+import android.view.animation.Animation;
+import androidx.mediarouter.app.OverlayListView;
+import java.util.ArrayList;
+public final class x07 implements Animation.AnimationListener {
     public final byte a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final Object e;
+    public final g17 b;
 
-    public x07(Object obj, int i, long j, int i2, byte b) {
+    public x07(g17 g17Var, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+        this.b = g17Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animation animation) {
         switch (this.a) {
             case 0:
-                MediaController mediaController = (MediaController) this.e;
-                int i = this.b;
-                long j = this.c;
-                int i2 = this.d;
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                mediaController.A1 = null;
-                if (mediaController.B1) {
-                    MediaController.h0(true);
-                    TLRPC.TL_document tL_document = new TLRPC.TL_document();
-                    mediaController.h1 = tL_document;
-                    tL_document.file_reference = new byte[0];
-                    tL_document.dc_id = Integer.MIN_VALUE;
-                    tL_document.id = pxa.p();
-                    mediaController.h1.user_id = mfe.h(i).e();
-                    mediaController.h1.mime_type = "audio/ogg";
-                    pxa.z();
-                    try {
-                        mediaController.z1 = new k50(a.b, hk4.B(1), new e17(mediaController));
-                        y50 y50Var = mediaController.z1.b;
-                        y50Var.getClass();
-                        y50.s();
-                        if (y50Var.G == 1 && y50Var.g()) {
-                            y50Var.h.b("start requested");
-                            y50Var.d();
-                            y50Var.u(2);
-                            y50Var.w(0L, -1L, null);
-                            if (a41.a) {
-                                mk4.b("AudioRecorderV2 selected: account=" + i + ", dialog=" + j + ", guid=" + i2);
-                                return;
-                            }
-                            return;
-                        }
-                        throw new IllegalStateException("Unable to start AudioRecorderV2");
-                    } catch (Exception e) {
-                        mk4.e("AudioRecorderV2 failed", e);
-                        e38.f(mediaController.j1).k(159, Integer.valueOf(mediaController.i1));
-                        mediaController.s(false);
-                        return;
-                    }
-                }
+                this.b.j(true);
                 return;
-            case 1:
-                at7 at7Var = (at7) this.e;
-                int i3 = this.b;
-                long j2 = this.c;
-                int i4 = this.d;
-                try {
-                    SQLiteDatabase sQLiteDatabase = at7Var.b;
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("UPDATE OR REPLACE widget_state SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
-                    SQLiteDatabase sQLiteDatabase2 = at7Var.b;
-                    sQLiteDatabase2.executeFast("UPDATE OR REPLACE widget_heights SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    at7Var.p(e2, true);
-                    return;
-                }
             default:
-                ((cwd) this.e).e(this.b, this.d, this.c);
                 return;
         }
+    }
+
+    @Override
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onAnimationStart(Animation animation) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                g17 g17Var = this.b;
+                OverlayListView overlayListView = g17Var.Y;
+                ArrayList arrayList = overlayListView.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    h38 h38Var = (h38) obj;
+                    if (!h38Var.j) {
+                        h38Var.i = overlayListView.getDrawingTime();
+                        h38Var.j = true;
+                    }
+                }
+                g17Var.Y.postDelayed(g17Var.I0, g17Var.B0);
+                return;
+        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

@@ -1,215 +1,144 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public abstract class bbf {
-    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
-    public static final int[] b = {-1, 8000, 16000, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
-    public static final int[] c = {64, 112, 128, 192, 224, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
-    public static final int[] d = {8000, 16000, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
-    public static final int[] e = {5, 8, 10, 12};
-    public static final int[] f = {6, 9, 12, 15};
-    public static final int[] g = {2, 4, 6, 8};
-    public static final int[] h = {9, 11, 13, 16};
-    public static final int[] i = {5, 8, 10, 12};
+import android.os.SystemClock;
+public final class bbf {
+    public final fj2 a;
+    public final vaf b;
+    public final waf g;
+    public final ro4 h;
+    public long m;
+    public final h01 c = new h01();
+    public final ur d = new ur();
+    public final ur e = new ur();
+    public final my4 f = new my4(16);
+    public long i = -9223372036854775807L;
+    public edf l = edf.d;
+    public long j = -9223372036854775807L;
+    public long k = -9223372036854775807L;
 
-    public static int a(byte[] r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bbf.a(byte[]):int");
+    public bbf(fj2 fj2Var, vaf vafVar, waf wafVar, ro4 ro4Var) {
+        this.a = fj2Var;
+        this.b = vafVar;
+        this.g = wafVar;
+        this.h = ro4Var;
     }
 
-    public static int b(int i2) {
-        if (i2 != 2147385345 && i2 != -25230976 && i2 != 536864768 && i2 != -14745368) {
-            if (i2 != 1683496997 && i2 != 622876772) {
-                if (i2 != 1078008818 && i2 != -233094848) {
-                    if (i2 != 1908687592 && i2 != -398277519) {
-                        return 0;
-                    }
-                    return 4;
-                }
-                return 3;
+    public final void a(long j, long j2) {
+        boolean z;
+        long j3;
+        dt4 dt4Var;
+        final fj2 fj2Var = this.a;
+        ah3 ah3Var = (ah3) fj2Var.c;
+        while (true) {
+            my4 my4Var = this.f;
+            if (my4Var.c == 0) {
+                return;
             }
-            return 2;
-        }
-        return 1;
-    }
-
-    public static xg1 c(byte[] bArr) {
-        byte[] bArr2;
-        byte b2 = bArr[0];
-        if (b2 != Byte.MAX_VALUE && b2 != 100 && b2 != 64 && b2 != 113) {
-            byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
-            byte b3 = copyOf[0];
-            if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
-                for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
-                    byte b4 = copyOf[i2];
-                    int i3 = i2 + 1;
-                    copyOf[i2] = copyOf[i3];
-                    copyOf[i3] = b4;
-                }
+            long f = my4Var.f();
+            Long l = (Long) this.e.n(f);
+            vaf vafVar = this.b;
+            if (l != null && l.longValue() != this.m) {
+                this.m = l.longValue();
+                vafVar.e(2);
             }
-            xg1 xg1Var = new xg1(copyOf.length, copyOf);
-            if (copyOf[0] == 31) {
-                xg1 xg1Var2 = new xg1(copyOf.length, copyOf);
-                while (xg1Var2.b() >= 16) {
-                    xg1Var2.n(2);
-                    int f2 = xg1Var2.f(14) & 16383;
-                    int min = Math.min(8 - xg1Var.d, 14);
-                    int i4 = xg1Var.d;
-                    int i5 = (8 - i4) - min;
-                    int i6 = (65280 >> i4) | ((1 << i5) - 1);
-                    byte[] bArr3 = xg1Var.b;
-                    int i7 = xg1Var.c;
-                    byte b5 = (byte) (bArr3[i7] & i6);
-                    bArr3[i7] = b5;
-                    int i8 = 14 - min;
-                    bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
-                    int i9 = i7 + 1;
-                    while (true) {
-                        bArr2 = xg1Var.b;
-                        if (i8 > 8) {
-                            bArr2[i9] = (byte) (f2 >>> (i8 - 8));
-                            i8 -= 8;
-                            i9++;
+            ro4 ro4Var = this.h;
+            ro4Var.b(1000 * f);
+            long j4 = this.m;
+            long a = ro4Var.a();
+            long j5 = ro4Var.h;
+            vaf vafVar2 = this.b;
+            h01 h01Var = this.c;
+            int a2 = vafVar2.a(f, j, j2, j4, false, false, a, j5, h01Var);
+            if (a2 != 5 && a2 != 4) {
+                this.g.a(f, h01Var.a);
+            }
+            boolean z2 = true;
+            if (a2 != 0 && a2 != 1) {
+                if (a2 != 2 && a2 != 3) {
+                    if (a2 != 4) {
+                        if (a2 == 5) {
+                            return;
                         }
+                        vce.b(String.valueOf(a2));
+                        return;
                     }
-                    int i10 = 8 - i8;
-                    byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
-                    bArr2[i9] = b6;
-                    bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
-                    xg1Var.n(14);
-                    xg1Var.a();
-                }
-            }
-            xg1Var.j(copyOf.length, copyOf);
-            return xg1Var;
-        }
-        return new xg1(bArr.length, bArr);
-    }
-
-    public static int d(int i2) {
-        int i3;
-        if ((i2 & 1) != 0) {
-            i3 = 1;
-        } else {
-            i3 = 0;
-        }
-        if ((i2 & 2) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 4) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 8) != 0) {
-            i3++;
-        }
-        if ((i2 & 16) != 0) {
-            i3++;
-        }
-        if ((i2 & 32) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 64) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 128) != 0) {
-            i3++;
-        }
-        if ((i2 & 256) != 0) {
-            i3++;
-        }
-        if ((i2 & 512) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 1024) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 2048) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 4096) != 0) {
-            i3++;
-        }
-        if ((i2 & 8192) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 16384) != 0) {
-            i3++;
-        }
-        if ((i2 & 32768) != 0) {
-            return i3 + 2;
-        }
-        return i3;
-    }
-
-    public static boolean e(String str) {
-        if (!Objects.equals(str, "audio/vnd.dts") && !Objects.equals(str, "audio/vnd.dts.hd")) {
-            return false;
-        }
-        return true;
-    }
-
-    public static defpackage.oy3 f(byte[] r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bbf.f(byte[]):oy3");
-    }
-
-    public static int g(xg1 xg1Var, int[] iArr) {
-        int i2 = 0;
-        for (int i3 = 0; i3 < 3 && xg1Var.e(); i3++) {
-            i2++;
-        }
-        int i4 = 0;
-        for (int i5 = 0; i5 < i2; i5++) {
-            i4 += 1 << iArr[i5];
-        }
-        return xg1Var.f(iArr[i2]) + i4;
-    }
-
-    public static cx4 h(nf4 nf4Var, int i2, cx4 cx4Var) {
-        int i3;
-        te8 te8Var = new te8(i2);
-        if (nf4Var.e(te8Var.a, 0, i2, true)) {
-            nf4Var.s();
-            int i4 = te8Var.i();
-            if (b(i4) == 1) {
-                if (te8Var.a() >= 10) {
-                    byte[] bArr = new byte[10];
-                    te8Var.k(0, 10, bArr);
-                    int a2 = a(bArr);
-                    if (a2 > 0 && te8Var.c >= a2 + 4) {
-                        te8Var.N(a2);
-                        i4 = te8Var.i();
-                    }
-                }
-            }
-            if (b(i4) == 2 && te8Var.a() >= 7) {
-                int i5 = te8Var.b;
-                byte[] bArr2 = new byte[7];
-                te8Var.k(0, 7, bArr2);
-                te8Var.N(i5);
-                xg1 c2 = c(bArr2);
-                c2.n(42);
-                if (c2.e()) {
-                    i3 = 12;
+                    this.j = f;
                 } else {
-                    i3 = 8;
+                    this.j = f;
+                    my4Var.k();
+                    ah3Var.j.execute(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b = r2;
+                            fj2 fj2Var2 = fj2Var;
+                            switch (b) {
+                                case 0:
+                                    ((ah3) fj2Var2.c).i.onFirstFrameRendered();
+                                    return;
+                                default:
+                                    ((ah3) fj2Var2.c).i.p0();
+                                    return;
+                            }
+                        }
+                    });
+                    ((bdf) ah3Var.d.remove()).b();
                 }
-                int f2 = c2.f(i3) + 1;
-                if (f2 > 0 && te8Var.a() >= f2) {
-                    byte[] bArr3 = new byte[f2];
-                    te8Var.k(0, f2, bArr3);
-                    String str = f(bArr3).a;
-                    if (str == null) {
-                        str = "audio/vnd.dts.hd";
-                    }
-                    if (Objects.equals(cx4Var.t, str)) {
-                        return cx4Var;
-                    }
-                    bx4 a3 = cx4Var.a();
-                    a3.s = vt7.n(str);
-                    return new cx4(a3);
+            } else {
+                this.j = f;
+                if (a2 == 0) {
+                    z = true;
+                } else {
+                    z = false;
                 }
+                long k = my4Var.k();
+                edf edfVar = (edf) this.d.n(k);
+                if (edfVar != null && !edfVar.equals(edf.d) && !edfVar.equals(this.l)) {
+                    this.l = edfVar;
+                    ct4 ct4Var = new ct4();
+                    ct4Var.z = edfVar.a;
+                    ct4Var.A = edfVar.b;
+                    ct4Var.s = sm7.n("video/raw");
+                    fj2Var.b = new dt4(ct4Var);
+                    ah3Var.j.execute(new zg3(fj2Var, edfVar, (byte) 0));
+                }
+                if (z) {
+                    j3 = System.nanoTime();
+                } else {
+                    j3 = h01Var.b;
+                }
+                long j6 = j3;
+                if (vafVar.e == 3) {
+                    z2 = false;
+                }
+                vafVar.e = 3;
+                vafVar.k.getClass();
+                vafVar.g = t7f.X(SystemClock.elapsedRealtime());
+                if (z2 && ah3Var.f != null) {
+                    ah3Var.j.execute(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b = r2;
+                            fj2 fj2Var2 = fj2Var;
+                            switch (b) {
+                                case 0:
+                                    ((ah3) fj2Var2.c).i.onFirstFrameRendered();
+                                    return;
+                                default:
+                                    ((ah3) fj2Var2.c).i.p0();
+                                    return;
+                            }
+                        }
+                    });
+                }
+                dt4 dt4Var2 = (dt4) fj2Var.b;
+                if (dt4Var2 == null) {
+                    dt4Var = new dt4(new ct4());
+                } else {
+                    dt4Var = dt4Var2;
+                }
+                ah3Var.k.a(k, j6, dt4Var, null);
+                ((bdf) ah3Var.d.remove()).a(j6);
             }
         }
-        return cx4Var;
     }
 }

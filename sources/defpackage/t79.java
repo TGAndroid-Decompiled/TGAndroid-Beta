@@ -1,71 +1,46 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class t79 extends yu8 {
-    public final ProfileActivity T;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class t79 implements uv7 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final aa5 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
 
-    public t79(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = profileActivity;
+    public t79(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, aa5 aa5Var) {
+        this.a = i;
+        this.b = document;
+        this.c = i2;
+        this.d = aa5Var;
+        yv7.f(i).a(this, yv7.a2);
+        og4.I(i);
+        if (!og4.M(document, null, true, true).exists()) {
+            og4.I(i).a0(document, tL_starGiftUnique, 3, 1);
+        }
+        a();
     }
 
-    @Override
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        if (f > 0.0f) {
-            RectF rectF = an.P;
-            ProfileActivity profileActivity = this.T;
-            rectF.set(0.0f, 0.0f, profileActivity.r0.getMeasuredWidth(), an.M(30.0f) + profileActivity.r0.getMeasuredHeight());
-            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
-            profileActivity.c0.draw(canvas);
-            canvas.save();
-            aVar = ((e) profileActivity).actionBar;
-            float x = aVar.getX();
-            aVar2 = ((e) profileActivity).actionBar;
-            canvas.translate(x, aVar2.getY());
-            aVar3 = ((e) profileActivity).actionBar;
-            aVar3.draw(canvas);
-            canvas.restore();
-            tj9 tj9Var = profileActivity.s;
-            if (tj9Var != null && tj9Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
-                canvas.save();
-                float f6 = (f * 0.5f) + 0.5f;
-                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
-                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
-                profileActivity.s.draw(canvas);
-                canvas.restore();
+    public final void a() {
+        if (!this.e && !this.f) {
+            og4.I(this.a);
+            if (og4.M(this.b, null, true, true).exists()) {
+                this.f = true;
+                yv7.f(this.a).n(this, yv7.a2);
+                og4.I(this.a);
+                Utilities.e.b(new fw8(this, og4.M(this.b, null, true, true), (byte) 25));
             }
-            canvas.restore();
         }
     }
 
     @Override
-    public final void f() {
-        super.f();
-        ProfileActivity profileActivity = this.T;
-        profileActivity.fragmentView.invalidate();
-        for (int i = 0; i < profileActivity.r0.getChildCount(); i++) {
-            profileActivity.r0.getChildAt(i).invalidate();
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.a2) {
+            a();
         }
-        tj9 tj9Var = profileActivity.s;
-        if (tj9Var != null) {
-            tj9Var.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
-        if (super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1) {
-            return true;
-        }
-        return false;
     }
 }

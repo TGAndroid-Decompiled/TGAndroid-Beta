@@ -1,55 +1,17 @@
 package defpackage;
+public final class oqg implements mz7 {
+    public static final oqg a = new Object();
 
-import java.util.Arrays;
-public final class oqg extends mrg {
-    public final long a;
-
-    public oqg(long j) {
-        this.a = j;
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        mrg mrgVar = (mrg) obj;
-        if (zza() != mrgVar.zza()) {
-            return zza() - mrgVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        int i = (Math.abs(this.a) > Math.abs(((oqg) mrgVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((oqg) mrgVar).a) ? 0 : -1));
-        if (i < 0) {
-            return -1;
-        }
-        if (i > 0) {
-            return 1;
-        }
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && oqg.class == obj.getClass() && this.a == ((oqg) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        byte b;
-        if (this.a >= 0) {
-            b = 0;
-        } else {
-            b = 32;
-        }
-        return mrg.c(b);
+        throw new ClassCastException();
     }
 }

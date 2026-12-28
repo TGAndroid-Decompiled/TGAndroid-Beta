@@ -1,39 +1,33 @@
 package defpackage;
+public final class aia {
+    public final gia a;
+    public final dt b;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLRPC;
-public final class aia implements qhe {
-    public final byte a;
-    public final LinkedHashSet b;
-    public final Runnable c;
-
-    public aia(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = linkedHashSet;
-        this.c = runnable;
+    public aia(gia giaVar, dt dtVar) {
+        this.a = giaVar;
+        this.b = dtVar;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        LinkedHashSet linkedHashSet = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                if (arrayList != null) {
-                    linkedHashSet.addAll(arrayList);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof aia) {
+                aia aiaVar = (aia) obj;
+                if (!this.a.equals(aiaVar.a) || !this.b.equals(aiaVar.b)) {
+                    return false;
                 }
-                runnable.run();
-                return;
-            default:
-                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
-                if (tL_emojiList != null) {
-                    linkedHashSet.addAll(tL_emojiList.document_id);
-                }
-                runnable.run();
-                return;
+                return true;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode();
+        return this.b.hashCode() + ((hashCode + (p84.SESSION_START.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + p84.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

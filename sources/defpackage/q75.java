@@ -1,49 +1,35 @@
 package defpackage;
+public final class q75 {
+    public String a;
+    public String b;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class q75 implements Runnable {
-    public final byte a;
-    public final b85 b;
-
-    public q75(b85 b85Var, byte b) {
-        this.a = b;
-        this.b = b85Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        b85 b85Var = this.b;
+    public q75(String str, String str2, byte b) {
         switch (b) {
-            case 0:
-                String str = b85Var.j2;
-                if (!TextUtils.isEmpty(str)) {
-                    ?? tLMethod = new TLMethod();
-                    tLMethod.q = str;
-                    tLMethod.limit = 50;
-                    b85Var.k2 = ConnectionsManager.getInstance(b85Var.a).sendRequest(tLMethod, new l34(b85Var, str, (byte) 9));
-                    return;
-                }
-                return;
             case 1:
-                b85Var.dismiss();
-                return;
-            case 2:
-                b85Var.h2.O(false);
+                this.a = str;
+                this.b = str2;
                 return;
             default:
-                e eVar = b85Var.q1;
-                if (eVar != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    eVar.showAsSheet(new PrivacyControlActivity(11, false), obj);
-                    return;
-                }
+                dvh.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+                this.a = str;
+                this.b = (str2 == null || str2.length() <= 0) ? null : str2;
                 return;
         }
+    }
+
+    public final a99 a() {
+        if (!"first_party".equals(this.b)) {
+            if (this.a != null) {
+                if (this.b != null) {
+                    return new a99(this);
+                }
+                ji6.l("Product type must be provided.");
+                return null;
+            }
+            ji6.l("Product id must be provided.");
+            return null;
+        }
+        ji6.l("Serialized doc id must be provided for first party products.");
+        return null;
     }
 }

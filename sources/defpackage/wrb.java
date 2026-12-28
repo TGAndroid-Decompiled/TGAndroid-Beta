@@ -1,36 +1,62 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-public final class wrb {
-    public final dn8 a;
-    public final go b;
-    public final TextPaint c;
-    public final StaticLayout d;
-    public final float e;
-    public final float f;
-    public float g;
-    public boolean h;
-    public int i;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class wrb extends TLObject {
+    public ArrayList<TLRPC.MessageEntity> entities;
+    private int flags;
+    public String link;
+    public String message;
+    public String title;
+    public int views;
 
-    public wrb(fn8 fn8Var, dn8 dn8Var) {
-        float f;
-        this.a = dn8Var;
-        this.b = new go(fn8Var, 0L, 360L, d93.h);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        textPaint.setTextSize(an.M(14.0f));
-        textPaint.setColor(-1);
-        textPaint.setShadowLayer(an.M(3.0f), 0.0f, an.M(1.0f), 805306368);
-        StaticLayout staticLayout = new StaticLayout(qo6.M0(2131743930, null), textPaint, an.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        if (staticLayout.getLineCount() > 0) {
-            f = staticLayout.getLineLeft(0);
+    public static wrb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1263638929 != i) {
+            tLObject = null;
         } else {
-            f = 0.0f;
+            ?? tLObject2 = new TLObject();
+            tLObject2.entities = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        this.e = f;
-        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        return (wrb) TLObject.TLdeserialize("businessChatLink", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "businessChatLink";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.link = inputSerializedData.readString(z);
+        this.message = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        this.views = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1263638929);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.link);
+        outputSerializedData.writeString(this.message);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.entities);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.title);
+        }
+        outputSerializedData.writeInt32(this.views);
     }
 }

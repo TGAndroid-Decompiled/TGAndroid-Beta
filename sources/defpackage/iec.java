@@ -1,40 +1,30 @@
 package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class iec extends x9c {
-    public int filter_id;
-    private int flags;
-    public h3c max_position;
-    public int unread_count;
-    public int unread_muted_count;
-
-    @Override
-    public final String getName() {
-        return "updateReadFeed";
-    }
-
+import org.telegram.tgnet.tl.TL_stars;
+public final class iec extends gec {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.filter_id = inputSerializedData.readInt32(z);
-        this.max_position = h3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.unread_count = inputSerializedData.readInt32(z);
-            this.unread_muted_count = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-524033);
+        this.flags = readInt32;
+        this.upgrade = TLObject.hasFlag(readInt32, 1);
+        this.transferred = TLObject.hasFlag(this.flags, 2);
+        this.saved = TLObject.hasFlag(this.flags, 4);
+        this.refunded = TLObject.hasFlag(this.flags, 32);
+        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.can_export_at = inputSerializedData.readInt32(z);
         }
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1951948721);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.filter_id);
-        this.max_position.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.unread_count);
-            outputSerializedData.writeInt32(this.unread_muted_count);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.transfer_stars = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.saved_id = inputSerializedData.readInt64(z);
         }
     }
 }

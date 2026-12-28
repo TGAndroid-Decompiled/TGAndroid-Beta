@@ -1,34 +1,48 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class mc2 extends ao {
-    public final Bitmap a;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class mc2 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final float b;
+    public final qc2 c;
+    public final View d;
 
-    public mc2(nc2 nc2Var) {
-        super(-1L, (Paint.FontMetricsInt) null);
-        Bitmap createBitmap = Bitmap.createBitmap(an.M(24.0f), an.M(24.0f), Bitmap.Config.ARGB_8888);
-        this.a = createBitmap;
-        Drawable mutate = nc2Var.getParentActivity().getResources().getDrawable(2131232791).mutate();
-        mutate.setBounds(0, 0, an.M(24.0f), an.M(24.0f));
-        mutate.draw(new Canvas(createBitmap));
+    public mc2(qc2 qc2Var, View view, float f, byte b) {
+        this.a = b;
+        this.c = qc2Var;
+        this.d = view;
+        this.b = f;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.save();
-        canvas.translate(f, ((i3 + i5) / 2.0f) - an.M(12.0f));
-        float f2 = this.extraScale;
-        canvas.scale(f2, f2, f + an.M(12.0f), an.M(12.0f));
-        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return an.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.b;
+        float f2 = 0.0f;
+        View view = this.d;
+        qc2 qc2Var = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv1 yv1Var = qc2Var.F;
+                as0 as0Var = (as0) view;
+                float measuredHeight = ((((qc2Var.G.getMeasuredHeight() - yv1Var.Y9) - yv1Var.kb) / 2.0f) - (as0Var.getMeasuredHeight() / 2.0f)) + yv1Var.Y9;
+                if (as0Var.getTop() > measuredHeight) {
+                    f2 = measuredHeight - as0Var.getTop();
+                }
+                as0Var.setTranslationY((f2 * floatValue) + ((1.0f - floatValue) * f));
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv1 yv1Var2 = qc2Var.F;
+                j6f j6fVar = (j6f) view;
+                float measuredHeight2 = ((((qc2Var.G.getMeasuredHeight() - yv1Var2.Y9) - yv1Var2.kb) / 2.0f) - (j6fVar.getMeasuredHeight() / 2.0f)) + yv1Var2.Y9;
+                if (j6fVar.getTop() > measuredHeight2) {
+                    f2 = measuredHeight2 - j6fVar.getTop();
+                }
+                j6fVar.setTranslationY((f2 * floatValue2) + ((1.0f - floatValue2) * f));
+                return;
+        }
     }
 }

@@ -1,16 +1,11 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class gtf implements y4g, IInterface {
-    public final IBinder a;
-
-    public gtf(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+import android.graphics.Bitmap;
+public final class gtf {
+    public Bitmap a;
+    public Bitmap b;
+    public int c;
+    public int d;
+    public int e;
+    public boolean f;
 }

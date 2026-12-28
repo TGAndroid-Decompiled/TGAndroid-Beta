@@ -1,182 +1,296 @@
 package defpackage;
 
-import android.app.Dialog;
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.Wallet.c;
-public final class av6 extends e {
-    public ma2 a;
-    public oo9 b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
+import android.os.SystemClock;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import java.util.Locale;
+import org.telegram.messenger.MusicPlayerService;
+import org.telegram.tgnet.TLRPC;
+public final class av6 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ord.g6));
-        hashSet.add(Integer.valueOf(ord.t6));
-        hashSet.add(Integer.valueOf(ord.A6));
-        hashSet.add(Integer.valueOf(ord.v6));
-        hashSet.add(Integer.valueOf(ord.V6));
-        hashSet.add(Integer.valueOf(ord.F6));
-        hashSet.add(Integer.valueOf(ord.j7));
-        hashSet.add(Integer.valueOf(ord.X6));
-        hashSet.add(Integer.valueOf(ord.c6));
-        hashSet.add(Integer.valueOf(ord.n8));
-        hashSet.add(Integer.valueOf(ord.u8));
-        hashSet.add(Integer.valueOf(ord.p8));
-        hashSet.add(Integer.valueOf(ord.m8));
-        hashSet.add(Integer.valueOf(ord.X5));
+    public av6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231249);
-        this.simpleActionBar.setTitle(qo6.M0(2131748380, null));
-        yw5 yw5Var = this.parentLayout;
-        if (yw5Var != null && ((ActionBarLayout) yw5Var).W0) {
-            this.simpleActionBar.setOccupyStatusBar(false);
-        }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new t46(this, (byte) 6));
-        this.a = new ma2(this, context, (byte) 6);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        oo9 oo9Var = new oo9(context, null);
-        this.b = oo9Var;
-        oo9Var.setVerticalScrollBarEnabled(false);
-        this.b.setLayoutManager(new xh6(1, false));
-        frameLayout.addView(this.b, tzg.e(-1, -1, 51));
-        this.b.setAdapter(this.a);
-        this.b.setOnItemClickListener(new zu6(this));
-        this.b.z1();
-        this.b.setSectionsDrawBackground(true);
-        return this.fragmentView;
-    }
-
-    @Override
-    public final oo9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        return new ArrayList();
-    }
-
-    public final void h0(int i) {
+    public final void run() {
+        float f;
+        int i;
+        float max;
+        xxa xxaVar;
+        int i2;
+        String d;
+        TelephonyManager telephonyManager;
+        byte b = this.a;
+        int i3 = 8;
         Integer num = null;
-        if (i == this.c) {
-            int i2 = 0;
-            for (int i3 = 3; i3 >= 0; i3--) {
-                if (!mfe.h(i3).o()) {
-                    i2++;
-                    if (num == null) {
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                zu6 zu6Var = (zu6) obj;
+                try {
+                    bv6 bv6Var = new bv6();
+                    bv6Var.b = zu6Var;
+                    Thread thread = new Thread(bv6Var, "VideoConvertRunnable");
+                    thread.start();
+                    thread.join();
+                    return;
+                } catch (Exception e) {
+                    tg4.g(e, true);
+                    return;
+                }
+            case 1:
+                ((l41) obj).f();
+                return;
+            case 2:
+                we7 we7Var = (we7) obj;
+                if (we7Var != null) {
+                    we7Var.a(null);
+                    return;
+                }
+                return;
+            case 3:
+                yv7.e().k(302, 0, (TLRPC.Document) obj, 7);
+                return;
+            case 4:
+                ((n07) obj).n = -1;
+                return;
+            case 5:
+                j77 j77Var = (j77) obj;
+                j77Var.f();
+                j77Var.e(true);
+                return;
+            case 6:
+                final f87 f87Var = (f87) obj;
+                boolean z = f87Var.N;
+                boolean z2 = !z;
+                o38 o38Var = f87Var.e;
+                e87 e87Var = f87Var.b;
+                if (e87Var != null && o38Var != null) {
+                    if (f87Var.Q && (xxaVar = f87Var.P) != null && xxaVar.f && !z) {
+                        f87Var.T = 0;
+                        return;
+                    }
+                    boolean g = f87Var.g();
+                    if (!z) {
+                        f = (-f87Var.s) - nm.M(6.0f);
+                    } else {
+                        int computeVerticalScrollRange = e87Var.computeVerticalScrollRange();
+                        f = (computeVerticalScrollRange - o38Var.h) + f87Var.s;
+                        if (computeVerticalScrollRange <= 0 && f87Var.f.K() > 0 && (i = f87Var.T) < 3) {
+                            f87Var.T = i + 1;
+                            f87Var.o(true);
+                            return;
+                        }
+                    }
+                    f87Var.T = 0;
+                    float f2 = f87Var.w;
+                    final float f3 = 0.0f;
+                    if (g) {
+                        max = -Math.max(0.0f, f2 - f);
+                    } else {
+                        max = Math.max(0.0f, f2 - f) + (-f2);
+                    }
+                    if (!z && !g) {
+                        max += e87Var.computeVerticalScrollOffset();
+                    }
+                    final float f4 = max;
+                    xxa xxaVar2 = f87Var.P;
+                    if (xxaVar2 != null) {
+                        xxaVar2.d();
+                    }
+                    f87Var.Q = z2;
+                    final float translationY = e87Var.getTranslationY();
+                    final float f5 = f87Var.R;
+                    if (!z) {
+                        f3 = 1.0f;
+                    }
+                    if (translationY == f4) {
+                        f87Var.P = null;
+                        if (z) {
+                            i3 = 0;
+                        }
                         num = Integer.valueOf(i3);
+                        if (f87Var.S && !z) {
+                            f87Var.S = false;
+                            e87Var.setLayoutManager(f87Var.getNeededLayoutManager());
+                            f87Var.N = true;
+                            f87Var.o(true);
+                        }
+                    } else {
+                        xxa xxaVar3 = new xxa(new op4(translationY));
+                        yxa yxaVar = new yxa(f4);
+                        yxaVar.a(1.0f);
+                        yxaVar.b(550.0f);
+                        xxaVar3.m = yxaVar;
+                        f87Var.P = xxaVar3;
+                        xxaVar3.b(new fw3() {
+                            @Override
+                            public final void a(xxa xxaVar4, float f6, float f7) {
+                                f87 f87Var2 = f87.this;
+                                f87Var2.b.setTranslationY(f6);
+                                f87Var2.i();
+                                float f8 = translationY;
+                                f87Var2.R = nm.V1(f5, f3, (f6 - f8) / (f4 - f8));
+                            }
+                        });
+                        if (!z) {
+                            f87Var.P.a(new b56(f87Var, z2, (byte) 2));
+                        }
+                        f87Var.P.a(new Object());
+                        f87Var.P.h();
+                    }
+                    if (num != null && f87Var.getVisibility() != num.intValue()) {
+                        f87Var.setVisibility(num.intValue());
+                        return;
+                    }
+                    return;
+                }
+                f87Var.T = 0;
+                return;
+            case 7:
+                ((z97) obj).setVisibility(8);
+                return;
+            case 8:
+                q58 q58Var = (q58) obj;
+                q58Var.C0 = true;
+                q58Var.s();
+                return;
+            case 9:
+                ((qb7) ((ea7) obj).T).n.f();
+                return;
+            case 10:
+                ((yb7) obj).a();
+                return;
+            case 11:
+                nm.J3(((gd7) obj).o1);
+                return;
+            case 12:
+                ((qo1) obj).run();
+                return;
+            case 13:
+                rdb rdbVar = ((kj7) obj).H;
+                if (rdbVar != null) {
+                    rdbVar.p(3, true);
+                    return;
+                }
+                return;
+            case 14:
+                ((mg2) obj).a(null);
+                return;
+            case 15:
+                ((yn7) obj).invalidateSelf();
+                return;
+            case 16:
+                try {
+                    ((xp7) obj).c.s(ncg.p());
+                    return;
+                } catch (Exception e2) {
+                    cdg.e("MultiInputVG", "Error releasing GlObjectsProvider", e2);
+                    return;
+                }
+            case 17:
+                xp7 xp7Var = (xp7) ((mk4) obj).a;
+                xp7Var.d.a(xp7Var.s);
+                return;
+            case 18:
+                tib tibVar = (tib) obj;
+                if (tibVar.M) {
+                    tibVar.M = false;
+                    tibVar.invalidate();
+                    return;
+                }
+                return;
+            case 19:
+                ((MusicPlayerService) obj).stopSelf();
+                return;
+            case 20:
+                ((lq7) obj).invalidateSelf();
+                return;
+            case 21:
+                es7 es7Var = (es7) obj;
+                sc3 sc3Var = (sc3) es7Var.a.get();
+                if (sc3Var != null) {
+                    int h = es7Var.c.h();
+                    tc3 tc3Var = sc3Var.a;
+                    synchronized (tc3Var) {
+                        int i4 = tc3Var.n;
+                        if (i4 == 0 || tc3Var.e) {
+                            if (i4 != h || tc3Var.o == null) {
+                                tc3Var.n = h;
+                                if (h != 1 && h != 0 && h != 8) {
+                                    if (tc3Var.o == null) {
+                                        Context context = tc3Var.a;
+                                        String str = t7f.a;
+                                        if (context != null && (telephonyManager = (TelephonyManager) context.getSystemService("phone")) != null) {
+                                            String networkCountryIso = telephonyManager.getNetworkCountryIso();
+                                            if (!TextUtils.isEmpty(networkCountryIso)) {
+                                                d = iqg.d(networkCountryIso);
+                                                tc3Var.o = d;
+                                            }
+                                        }
+                                        d = iqg.d(Locale.getDefault().getCountry());
+                                        tc3Var.o = d;
+                                    }
+                                    tc3Var.l = tc3Var.c(h);
+                                    tc3Var.d.getClass();
+                                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                                    if (tc3Var.g > 0) {
+                                        i2 = (int) (elapsedRealtime - tc3Var.h);
+                                    } else {
+                                        i2 = 0;
+                                    }
+                                    tc3Var.e(tc3Var.i, i2, tc3Var.l);
+                                    tc3Var.h = elapsedRealtime;
+                                    tc3Var.i = 0L;
+                                    tc3Var.k = 0L;
+                                    tc3Var.j = 0L;
+                                    jva jvaVar = tc3Var.f;
+                                    jvaVar.a.clear();
+                                    jvaVar.c = -1;
+                                    jvaVar.d = 0;
+                                    jvaVar.e = 0;
+                                    return;
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        return;
                     }
                 }
-            }
-            if (!mfe.n()) {
-                i2--;
-            }
-            if (i2 > 0 && num != null) {
-                presentFragment(new xu6(num.intValue()));
-            } else if (!mfe.n()) {
-                showDialog(new kh6(7, this.currentAccount, null, getParentActivity(), this));
-            }
-        } else if (i == this.d) {
-            presentFragment(PasscodeActivity.v0());
-        } else if (i == this.e) {
-            presentFragment(new x91());
-        } else if (i == this.f) {
-            presentFragment(new x8(3));
-        } else if (i == this.h) {
-            showDialog(dl.R(this, null));
-        } else if (i == this.r && getParentActivity() != null) {
-            df dfVar = new df(3, null, getParentActivity());
-            dfVar.r(500L);
-            int i4 = this.currentAccount;
-            dt6 dt6Var = new dt6(this, dfVar, (byte) 9);
-            c[] cVarArr = c.U;
-            if (!kq7.w1(i4).r4.D0.f) {
-                dt6Var.run();
-            } else {
-                an.h3(new f53(i4, dt6Var, (byte) 12));
-            }
+                return;
+            case 22:
+                nm.J3(((ls7) ((mk4) obj).a).I1);
+                return;
+            case 23:
+                ((qt7) obj).requestLayout();
+                return;
+            case 24:
+                ((ViewGroup) obj).setVisibility(8);
+                return;
+            case 25:
+                ((ot7) obj).l.setVisibility(4);
+                return;
+            case 26:
+                ((mm3) obj).jumpDrawablesToCurrentState();
+                return;
+            case 27:
+                yt7 yt7Var = (yt7) obj;
+                yt7Var.y = null;
+                yt7Var.n0(true);
+                return;
+            case 28:
+                ((bg7) obj).a(Boolean.FALSE);
+                return;
+            default:
+                ((kd6) obj).setLoading(null);
+                return;
         }
-    }
-
-    public final void i0(defpackage.df r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.av6.i0(df):void");
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void j0() {
-        kq7.w1(this.currentAccount).Q3(1);
-    }
-
-    @Override
-    public final void onDialogDismiss(Dialog dialog) {
-        cx3.q(this.currentAccount).g();
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        super.onFragmentCreate();
-        this.w = 1;
-        if (mfe.c() < 4) {
-            int i = this.w;
-            this.w = i + 1;
-            this.c = i;
-        } else {
-            this.c = -1;
-        }
-        if (pxa.q.length() <= 0) {
-            int i2 = this.w;
-            this.w = i2 + 1;
-            this.d = i2;
-        } else {
-            this.d = -1;
-        }
-        int i3 = this.w;
-        this.e = i3;
-        this.f = i3 + 1;
-        this.h = i3 + 2;
-        this.n = i3 + 3;
-        this.r = i3 + 4;
-        this.w = i3 + 6;
-        this.s = i3 + 5;
-        return true;
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        ma2 ma2Var = this.a;
-        if (ma2Var != null) {
-            ma2Var.f();
-        }
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

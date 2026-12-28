@@ -1,43 +1,44 @@
 package defpackage;
-public final class wq9 extends f16 {
-    public final transient x06 d;
-    public final transient xq9 e;
 
-    public wq9(x06 x06Var, xq9 xq9Var) {
-        this.d = x06Var;
-        this.e = xq9Var;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class wq9 implements mx3, yq9 {
+    public final byte a;
+    public final lq9 b;
+
+    public wq9(lq9 lq9Var, byte b) {
+        this.a = b;
+        this.b = lq9Var;
     }
 
     @Override
-    public final t06 c() {
-        return this.e;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.d.get(obj) != null) {
-            return true;
+    public final void a(String str) {
+        byte b = this.a;
+        lq9 lq9Var = this.b;
+        switch (b) {
+            case 0:
+                if (!TextUtils.isEmpty(str)) {
+                    TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = new TL_keyboard.TL_inlineButtonTypeUrl();
+                    tL_inlineButtonTypeUrl.url = str;
+                    lq9Var.a(tL_inlineButtonTypeUrl);
+                    return;
+                }
+                return;
+            default:
+                if (!TextUtils.isEmpty(str)) {
+                    TL_keyboard.TL_inlineButtonTypeCopy tL_inlineButtonTypeCopy = new TL_keyboard.TL_inlineButtonTypeCopy();
+                    tL_inlineButtonTypeCopy.copy_text = str;
+                    lq9Var.a(tL_inlineButtonTypeCopy);
+                    return;
+                }
+                return;
         }
-        return false;
     }
 
     @Override
-    public final int g(int i, Object[] objArr) {
-        return this.e.g(i, objArr);
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final jee iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.d.size();
+    public final void run(long j) {
+        TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
+        tL_inlineButtonTypeUserProfile.user_id = j;
+        this.b.a(tL_inlineButtonTypeUserProfile);
     }
 }

@@ -1,48 +1,84 @@
 package defpackage;
-public final class w5b {
-    public static final w5b c = new w5b(-1, -1);
-    public final int a;
-    public final int b;
 
-    static {
-        new w5b(0, 0);
-        String str = ghe.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class w5b implements Runnable {
+    public final byte a;
+    public final dz0[] b;
+    public final long c;
+
+    public w5b(dz0[] dz0VarArr, long j, byte b) {
+        this.a = b;
+        this.b = dz0VarArr;
+        this.c = j;
     }
 
-    public w5b(int i, int i2) {
-        boolean z;
-        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
-            z = false;
-        } else {
-            z = true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        dz0[] dz0VarArr = this.b;
+        switch (b) {
+            case 0:
+                dz0VarArr[0].dismiss();
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(yv1.ra(j));
+                    return;
+                }
+                return;
+            case 1:
+                dz0VarArr[0].dismiss();
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    T2.presentFragment(new dc(j));
+                    return;
+                }
+                return;
+            case 2:
+                dz0VarArr[0].dismiss();
+                e T3 = LaunchActivity.T();
+                if (T3 != null) {
+                    T3.presentFragment(ProfileActivity.m3(j));
+                    return;
+                }
+                return;
+            case 3:
+                dz0VarArr[0].dismiss();
+                e T4 = LaunchActivity.T();
+                if (T4 != null) {
+                    T4.presentFragment(ProfileActivity.m3(j));
+                    return;
+                }
+                return;
+            case 4:
+                dz0VarArr[0].dismiss();
+                e T5 = LaunchActivity.T();
+                if (T5 != null) {
+                    T5.presentFragment(ProfileActivity.m3(j));
+                    return;
+                }
+                return;
+            case 5:
+                dz0VarArr[0].dismiss();
+                e T6 = LaunchActivity.T();
+                if (T6 != null) {
+                    T6.presentFragment(yv1.ra(j));
+                    return;
+                }
+                return;
+            default:
+                dz0 dz0Var = dz0VarArr[0];
+                if (dz0Var != null) {
+                    dz0Var.dismiss();
+                }
+                e T7 = LaunchActivity.T();
+                if (T7 != null) {
+                    T7.presentFragment(yv1.ra(j));
+                    return;
+                }
+                return;
         }
-        i4h.f(z);
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof w5b) {
-            w5b w5bVar = (w5b) obj;
-            if (this.a == w5bVar.a && this.b == w5bVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        return this.b ^ ((i << 16) | (i >>> 16));
-    }
-
-    public final String toString() {
-        return this.a + "x" + this.b;
     }
 }

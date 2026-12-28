@@ -1,19 +1,17 @@
 package defpackage;
+public final class wyg implements mz7 {
+    public static final wyg a = new Object();
 
-import java.io.Serializable;
-import java.util.Arrays;
-public abstract class wyg {
-    public static final Object a(mx7 mx7Var, x09 x09Var, Serializable serializable) {
-        mx7Var.getClass();
-        x09Var.getClass();
-        Object obj = mx7Var.a.get(x09Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
+    static {
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return serializable;
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

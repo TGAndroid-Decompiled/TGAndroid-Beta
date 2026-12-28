@@ -1,58 +1,76 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-public final class fza extends rx1 {
-    public boolean je;
-    public final int ke;
-    public final s1b le;
+import android.content.Context;
+import android.graphics.Rect;
+public final class fza extends h75 implements kc4 {
+    public static final int w = 0;
+    public final lc4 f;
+    public final mo9 h;
+    public final g75[] n;
+    public final wie r;
+    public int s;
 
-    public fza(s1b s1bVar, Bundle bundle, int i) {
-        super(bundle);
-        this.le = s1bVar;
-        this.ke = i;
-        this.je = true;
+    public fza(Context context, wie wieVar, mo9 mo9Var) {
+        super(context);
+        this.f = new lc4(0, this, h63.h, 1600L);
+        this.h = mo9Var;
+        this.r = wieVar;
+        int i = aje.Fl;
+        int q1 = aje.q1(0.09411765f, aje.u0(i, wieVar));
+        aje.q1(0.1254902f, aje.u0(i, wieVar));
+        this.e.setColor(q1);
+        this.n = new g75[]{g75.c(context, wieVar, f75.L, 2131749314), g75.c(context, wieVar, f75.x, 2131749331), g75.c(context, wieVar, f75.O, 2131749312)};
+        int i2 = 0;
+        while (true) {
+            g75[] g75VarArr = this.n;
+            if (i2 < g75VarArr.length) {
+                this.a.addView(g75VarArr[i2], nqh.l(1.0f, 0, -1));
+                this.n[i2].setOnClickListener(new v0(this, i2, (byte) 27));
+                i2++;
+            } else {
+                g75VarArr[0].f(true, false);
+                return;
+            }
+        }
     }
 
     @Override
-    public final void onTransitionAnimationStart(boolean z, boolean z2) {
-        s1b s1bVar = this.le;
-        e1b e1bVar = s1bVar.L;
-        if (this.je) {
-            if (this.o0 != null) {
-                Ma("");
-                this.o0.P(e1bVar.x, false);
-            }
-            pu1 pu1Var = this.H1;
-            if (pu1Var != null) {
-                pu1Var.e(e1bVar.y, false);
-            }
-            q57 mediaDataController = s1bVar.k1.getMediaDataController();
-            int classGuid = getClassGuid();
-            jm9 jm9Var = e1bVar.y;
-            String str = e1bVar.x;
-            ArrayList arrayList = e1bVar.n;
-            ArrayList arrayList2 = e1bVar.h;
-            int i = e1bVar.w;
-            boolean z3 = e1bVar.s;
-            mediaDataController.U0 = jm9Var;
-            mediaDataController.h1 = str;
-            boolean[] zArr = mediaDataController.b1;
-            zArr[0] = z3;
-            zArr[1] = true;
-            ArrayList arrayList3 = mediaDataController.d1;
-            arrayList3.clear();
-            arrayList3.addAll(arrayList2);
-            mediaDataController.e1.clear();
-            mediaDataController.e1.addAll(arrayList);
-            mediaDataController.o2();
-            int[] iArr = mediaDataController.a1;
-            iArr[0] = i;
-            iArr[1] = 0;
-            mediaDataController.i1 = this.ke;
-            mediaDataController.getNotificationCenter().k(e38.J0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.f0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.i1), Integer.valueOf(mediaDataController.l0()), Boolean.TRUE);
-            this.je = false;
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        b();
+        invalidate();
+    }
+
+    public final void a(int i) {
+        int i2 = this.s;
+        if (i2 != i) {
+            g75[] g75VarArr = this.n;
+            g75VarArr[i2].f(false, true);
+            g75VarArr[i].f(true, true);
+            this.s = i;
+            this.f.a(i);
+            this.h.a(Integer.valueOf(i));
         }
-        super.onTransitionAnimationStart(z, z2);
+    }
+
+    public final void b() {
+        float f = this.f.f;
+        int measuredHeight = getMeasuredHeight() - nm.M(8.0f);
+        Rect rect = this.c;
+        rect.set(nm.Y1(f / 3.0f, nm.M(8.0f), getMeasuredWidth() - nm.M(8.0f)), nm.M(8.0f), nm.Y1((f + 1.0f) / 3.0f, nm.M(8.0f), getMeasuredWidth() - nm.M(8.0f)), measuredHeight);
+        int M = nm.M(this.b * 7.0f);
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        b();
+    }
+
+    @Override
+    public final void a0(float f, int i) {
     }
 }

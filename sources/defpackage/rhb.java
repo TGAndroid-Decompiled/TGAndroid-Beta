@@ -1,40 +1,50 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class rhb implements View.OnClickListener {
-    public final byte a;
-    public final kib b;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class rhb extends zhb {
+    public final xhb Q;
 
-    public rhb(kib kibVar, byte b) {
-        this.a = b;
-        this.b = kibVar;
+    public rhb(xhb xhbVar, Context context, wie wieVar, ohb ohbVar) {
+        super(context, wieVar, ohbVar);
+        this.Q = xhbVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        e R;
-        e R2;
-        byte b = this.a;
-        kib kibVar = this.b;
-        switch (b) {
-            case 0:
-                if (kibVar.e > 0 && (R = LaunchActivity.R()) != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    R.showAsSheet(new wib(), obj);
-                    return;
-                }
-                return;
-            default:
-                if (kibVar.e > 0 && (R2 = LaunchActivity.R()) != 0) {
-                    ?? obj2 = new Object();
-                    obj2.a = true;
-                    R2.showAsSheet(new wib(), obj2);
-                    return;
-                }
-                return;
+    public final void setContainerHeight(float f) {
+        int paddingTop;
+        super.setContainerHeight(f);
+        xhb xhbVar = this.Q;
+        id5 id5Var = xhbVar.H;
+        float y = getY();
+        FrameLayout frameLayout = xhbVar.e;
+        if (frameLayout == null) {
+            paddingTop = 0;
+        } else {
+            paddingTop = frameLayout.getPaddingTop();
+        }
+        id5Var.setTranslationY((Math.min(nm.M(150.0f), this.N) + (y - paddingTop)) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        int paddingTop;
+        super.setTranslationY(f);
+        xhb xhbVar = this.Q;
+        id5 id5Var = xhbVar.H;
+        float y = getY();
+        FrameLayout frameLayout = xhbVar.e;
+        if (frameLayout == null) {
+            paddingTop = 0;
+        } else {
+            paddingTop = frameLayout.getPaddingTop();
+        }
+        id5Var.setTranslationY((Math.min(nm.M(150.0f), this.N) + (y - paddingTop)) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
         }
     }
 }

@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.media.MediaFormat;
+import android.view.View;
 public interface zje {
-    void a(long j, long j2, cx4 cx4Var, MediaFormat mediaFormat);
+    int f(View view);
 }

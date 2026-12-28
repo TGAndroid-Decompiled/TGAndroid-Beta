@@ -2,27 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cuc extends TLMethod {
-    public String hash;
-    public TLRPC.TL_codeSettings settings;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class cuc extends zsc {
+    public tnc action;
+    public long chat_id;
+    public cic from_id;
 
     @Override
     public final String getName() {
-        return "account.sendConfirmPhoneCode";
+        return "updateChatUserTyping";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt64(z);
+        this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.action = tnc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(457157256);
-        outputSerializedData.writeString(this.hash);
-        this.settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-2092401936);
+        outputSerializedData.writeInt64(this.chat_id);
+        this.from_id.serializeToStream(outputSerializedData);
+        this.action.serializeToStream(outputSerializedData);
     }
 }

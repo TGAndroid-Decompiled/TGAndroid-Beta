@@ -1,9 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class rw1 extends vh7 {
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class rw1 implements View.OnLongClickListener {
+    public final byte a;
+    public final ChatActivityEnterView b;
+
+    public rw1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+    }
+
     @Override
-    public final boolean s(TLRPC.Chat chat, boolean z) {
-        return false;
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                uy1 uy1Var = chatActivityEnterView.I0;
+                if (uy1Var != null && uy1Var.length() > 0) {
+                    return chatActivityEnterView.q1(view);
+                }
+                return false;
+            default:
+                float f2 = ChatActivityEnterView.s9;
+                return chatActivityEnterView.q1(view);
+        }
     }
 }

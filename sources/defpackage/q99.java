@@ -1,95 +1,703 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import java.math.BigDecimal;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-import org.telegram.ui.Wallet.c;
-public final class q99 extends hc9 {
-    public final Drawable U;
-    public final Drawable V;
-    public final eod W;
-    public eod a0;
-    public final Paint b0;
-    private final Path c0;
-    public float d0;
-    public final DecimalFormat e0;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class q99 {
+    public static volatile q99[] g = new q99[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
 
-    public q99(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b0 = paint;
-        Path path = new Path();
-        this.c0 = path;
-        this.e0 = new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US));
-        this.U = w50.e(context, 2131232611);
-        this.V = w50.e(context, 2131232612);
-        this.W = new eod(qo6.M0(2131744608, null).concat(":"), 11.0f, null);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(an.O(1.16f));
-        path.moveTo(0.0f, -an.O(3.33f));
-        path.lineTo(an.O(3.16f), 0.0f);
-        path.lineTo(0.0f, an.O(3.33f));
-        setBalance(0L);
-    }
-
-    @Override
-    public final void b(Canvas canvas, float f) {
-        Drawable drawable;
-        float height = getHeight() / 2.0f;
-        canvas.translate(0.0f, (-an.M(20.0f)) * this.d0);
-        float f2 = f * 0.85f;
-        this.W.c(0.0f, height, f2, this.I, canvas);
-        canvas.translate(this.W.j() + an.M(4.0f), 0.0f);
-        if (!this.J && this.K < 0.8f) {
-            drawable = this.U;
-        } else {
-            drawable = this.V;
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
         }
-        int M = an.M(13.0f);
-        int i = ((int) height) - (M / 2);
-        drawable.setBounds(0, i, M, i + M);
-        drawable.setAlpha((int) (255.0f * f));
-        drawable.draw(canvas);
-        canvas.translate(an.M(2.0f) + M, 0.0f);
-        this.a0.c(0.0f, height, f, this.I, canvas);
-        canvas.translate(an.O(4.8f) + this.a0.j(), height);
-        int q1 = ord.q1(f2, this.I);
-        Paint paint = this.b0;
-        paint.setColor(q1);
-        canvas.drawPath(this.c0, paint);
     }
 
-    @Override
-    public final float c(float f) {
-        eod eodVar = this.W;
-        eodVar.p = -1.0f;
-        this.a0.p = -1.0f;
-        float max = Math.max(0.0f, f - an.M(43.0f));
-        eodVar.p = Math.max(0.0f, max - this.a0.j());
-        this.a0.p = Math.max(0.0f, max - eodVar.j());
-        return this.a0.j() + eodVar.j() + an.M(27.0f);
+    public q99(int i) {
+        this.a = i;
     }
 
-    public void setBalance(long j) {
-        String format = this.e0.format(new BigDecimal(c.v(j, false)));
-        this.a0 = new eod(format, 11.0f, an.o());
-        setContentDescription(qo6.M0(2131744608, null) + ": " + format);
-        invalidate();
+    public static q99 f(int i) {
+        q99 q99Var;
+        q99 q99Var2 = g[i];
+        if (q99Var2 == null) {
+            synchronized (h[i]) {
+                q99Var = g[i];
+                if (q99Var == null) {
+                    q99[] q99VarArr = g;
+                    q99 q99Var3 = new q99(i);
+                    q99VarArr[i] = q99Var3;
+                    q99Var = q99Var3;
+                }
+            }
+            return q99Var;
+        }
+        return q99Var2;
     }
 
-    public void setEjectProgress(float f) {
-        if (this.d0 == f) {
+    public static boolean g(String str) {
+        if (!"hello".equalsIgnoreCase(str) && !"away".equalsIgnoreCase(str)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void a(String str) {
+        p99 p99Var;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (true) {
+            if (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                p99Var = (p99) obj;
+                if (TextUtils.equals(str, p99Var.b)) {
+                    break;
+                }
+            } else {
+                p99Var = null;
+                break;
+            }
+        }
+        if (p99Var != null) {
+            arrayList.remove(p99Var);
+            yv7.f(this.a).k(yv7.H1, new Object[0]);
+        }
+    }
+
+    public final void b(Runnable runnable) {
+        if (this.f) {
+            runnable.run();
+        } else {
+            i(runnable, true);
+        }
+    }
+
+    public final p99 c(long j) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            p99 p99Var = (p99) obj;
+            if (p99Var.a == j) {
+                return p99Var;
+            }
+        }
+        return null;
+    }
+
+    public final p99 d(String str) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            p99 p99Var = (p99) obj;
+            if (TextUtils.equals(str, p99Var.b)) {
+                return p99Var;
+            }
+        }
+        return null;
+    }
+
+    public final ArrayList e() {
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.b;
+            if (i < arrayList2.size()) {
+                if (!g(((p99) arrayList2.get(i)).b)) {
+                    arrayList.add((p99) arrayList2.get(i));
+                }
+                i++;
+            } else {
+                return arrayList;
+            }
+        }
+    }
+
+    public final void h() {
+        i(null, true);
+    }
+
+    public final void i(java.lang.Runnable r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q99.i(java.lang.Runnable, boolean):void");
+    }
+
+    public final boolean j(final zsc zscVar, String str, int i) {
+        if (zscVar instanceof dxc) {
+            b(new ua6(this, ((dxc) zscVar).message, str, i, (byte) 24));
+            return true;
+        } else if (zscVar instanceof cxc) {
+            b(new Runnable(this) {
+                public final q99 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    int i2;
+                    p99 p99Var;
+                    byte b = r3;
+                    q99 q99Var = this.b;
+                    zsc zscVar2 = zscVar;
+                    switch (b) {
+                        case 0:
+                            int i3 = q99Var.a;
+                            p99 c = q99Var.c(((luc) zscVar2).shortcut_id);
+                            if (c != null) {
+                                q99Var.b.remove(c);
+                                q99Var.a(c.b);
+                                int i4 = c.a;
+                                xl7 b0 = xl7.b0(i3);
+                                b0.a.b(new nj7(b0, i4, (byte) 5));
+                                q99Var.l();
+                                yv7.f(i3).k(124, new Object[0]);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            q99 q99Var2 = this.b;
+                            int i5 = q99Var2.a;
+                            muc mucVar = (muc) zscVar2;
+                            p99 c2 = q99Var2.c(mucVar.shortcut_id);
+                            if (c2 != null) {
+                                int size = c2.f - mucVar.messages.size();
+                                c2.f = size;
+                                if (size <= 0) {
+                                    q99Var2.b.remove(c2);
+                                }
+                                ArrayList<Integer> arrayList = mucVar.messages;
+                                xa7 xa7Var = c2.e;
+                                if (xa7Var != null) {
+                                    i2 = xa7Var.j1();
+                                } else {
+                                    i2 = c2.d;
+                                }
+                                if (!arrayList.contains(Integer.valueOf(i2)) && c2.e != null) {
+                                    q99Var2.l();
+                                    yv7.f(i5).k(124, new Object[0]);
+                                    return;
+                                }
+                                c2.e = null;
+                                long e = b6f.h(i5).e();
+                                xl7 b02 = xl7.b0(i5);
+                                b02.a.b(new o99(q99Var2, b02, c2, e, (byte) 0));
+                                return;
+                            }
+                            return;
+                        case 2:
+                            ArrayList<blc> arrayList2 = ((cxc) zscVar2).quick_replies;
+                            ArrayList arrayList3 = q99Var.b;
+                            ArrayList arrayList4 = new ArrayList(arrayList3);
+                            arrayList3.clear();
+                            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                                blc blcVar = arrayList2.get(i6);
+                                int i7 = 0;
+                                while (true) {
+                                    if (i7 < arrayList4.size()) {
+                                        if (((p99) arrayList4.get(i7)).a == blcVar.shortcut_id) {
+                                            p99Var = (p99) arrayList4.get(i7);
+                                        } else {
+                                            i7++;
+                                        }
+                                    } else {
+                                        p99Var = null;
+                                    }
+                                }
+                                if (p99Var == null) {
+                                    p99Var = new p99();
+                                }
+                                p99Var.a = blcVar.shortcut_id;
+                                p99Var.b = blcVar.shortcut;
+                                p99Var.f = blcVar.count;
+                                p99Var.c = i6;
+                                p99Var.d = blcVar.top_message;
+                                xa7 xa7Var2 = p99Var.e;
+                                if (xa7Var2 != null && xa7Var2.j1() != blcVar.top_message) {
+                                    p99Var.e = null;
+                                }
+                                arrayList3.add(p99Var);
+                                q99Var.a(p99Var.b);
+                            }
+                            q99Var.l();
+                            yv7.f(q99Var.a).k(124, new Object[0]);
+                            return;
+                        default:
+                            q99 q99Var3 = this.b;
+                            ArrayList arrayList5 = q99Var3.b;
+                            int i8 = q99Var3.a;
+                            blc blcVar2 = ((hwc) zscVar2).quick_reply;
+                            p99 c3 = q99Var3.c(blcVar2.shortcut_id);
+                            if (c3 != null) {
+                                c3.b = blcVar2.shortcut;
+                                c3.f = blcVar2.count;
+                                c3.d = blcVar2.top_message;
+                                xa7 xa7Var3 = c3.e;
+                                if (xa7Var3 != null && xa7Var3.j1() != blcVar2.top_message) {
+                                    c3.e = null;
+                                    long e2 = b6f.h(i8).e();
+                                    xl7 b03 = xl7.b0(i8);
+                                    b03.a.b(new o99(q99Var3, b03, c3, e2, (byte) 0));
+                                    return;
+                                }
+                            } else {
+                                p99 p99Var2 = new p99();
+                                p99Var2.a = blcVar2.shortcut_id;
+                                p99Var2.b = blcVar2.shortcut;
+                                p99Var2.f = blcVar2.count;
+                                p99Var2.d = blcVar2.top_message;
+                                for (int i9 = 0; i9 < arrayList5.size(); i9++) {
+                                    ((p99) arrayList5.get(i9)).c = i9;
+                                }
+                                arrayList5.add(p99Var2);
+                                q99Var3.a(p99Var2.b);
+                            }
+                            q99Var3.l();
+                            yv7.f(i8).k(124, new Object[0]);
+                            return;
+                    }
+                }
+            });
+            return true;
+        } else if (zscVar instanceof hwc) {
+            b(new Runnable(this) {
+                public final q99 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    int i2;
+                    p99 p99Var;
+                    byte b = r3;
+                    q99 q99Var = this.b;
+                    zsc zscVar2 = zscVar;
+                    switch (b) {
+                        case 0:
+                            int i3 = q99Var.a;
+                            p99 c = q99Var.c(((luc) zscVar2).shortcut_id);
+                            if (c != null) {
+                                q99Var.b.remove(c);
+                                q99Var.a(c.b);
+                                int i4 = c.a;
+                                xl7 b0 = xl7.b0(i3);
+                                b0.a.b(new nj7(b0, i4, (byte) 5));
+                                q99Var.l();
+                                yv7.f(i3).k(124, new Object[0]);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            q99 q99Var2 = this.b;
+                            int i5 = q99Var2.a;
+                            muc mucVar = (muc) zscVar2;
+                            p99 c2 = q99Var2.c(mucVar.shortcut_id);
+                            if (c2 != null) {
+                                int size = c2.f - mucVar.messages.size();
+                                c2.f = size;
+                                if (size <= 0) {
+                                    q99Var2.b.remove(c2);
+                                }
+                                ArrayList<Integer> arrayList = mucVar.messages;
+                                xa7 xa7Var = c2.e;
+                                if (xa7Var != null) {
+                                    i2 = xa7Var.j1();
+                                } else {
+                                    i2 = c2.d;
+                                }
+                                if (!arrayList.contains(Integer.valueOf(i2)) && c2.e != null) {
+                                    q99Var2.l();
+                                    yv7.f(i5).k(124, new Object[0]);
+                                    return;
+                                }
+                                c2.e = null;
+                                long e = b6f.h(i5).e();
+                                xl7 b02 = xl7.b0(i5);
+                                b02.a.b(new o99(q99Var2, b02, c2, e, (byte) 0));
+                                return;
+                            }
+                            return;
+                        case 2:
+                            ArrayList<blc> arrayList2 = ((cxc) zscVar2).quick_replies;
+                            ArrayList arrayList3 = q99Var.b;
+                            ArrayList arrayList4 = new ArrayList(arrayList3);
+                            arrayList3.clear();
+                            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                                blc blcVar = arrayList2.get(i6);
+                                int i7 = 0;
+                                while (true) {
+                                    if (i7 < arrayList4.size()) {
+                                        if (((p99) arrayList4.get(i7)).a == blcVar.shortcut_id) {
+                                            p99Var = (p99) arrayList4.get(i7);
+                                        } else {
+                                            i7++;
+                                        }
+                                    } else {
+                                        p99Var = null;
+                                    }
+                                }
+                                if (p99Var == null) {
+                                    p99Var = new p99();
+                                }
+                                p99Var.a = blcVar.shortcut_id;
+                                p99Var.b = blcVar.shortcut;
+                                p99Var.f = blcVar.count;
+                                p99Var.c = i6;
+                                p99Var.d = blcVar.top_message;
+                                xa7 xa7Var2 = p99Var.e;
+                                if (xa7Var2 != null && xa7Var2.j1() != blcVar.top_message) {
+                                    p99Var.e = null;
+                                }
+                                arrayList3.add(p99Var);
+                                q99Var.a(p99Var.b);
+                            }
+                            q99Var.l();
+                            yv7.f(q99Var.a).k(124, new Object[0]);
+                            return;
+                        default:
+                            q99 q99Var3 = this.b;
+                            ArrayList arrayList5 = q99Var3.b;
+                            int i8 = q99Var3.a;
+                            blc blcVar2 = ((hwc) zscVar2).quick_reply;
+                            p99 c3 = q99Var3.c(blcVar2.shortcut_id);
+                            if (c3 != null) {
+                                c3.b = blcVar2.shortcut;
+                                c3.f = blcVar2.count;
+                                c3.d = blcVar2.top_message;
+                                xa7 xa7Var3 = c3.e;
+                                if (xa7Var3 != null && xa7Var3.j1() != blcVar2.top_message) {
+                                    c3.e = null;
+                                    long e2 = b6f.h(i8).e();
+                                    xl7 b03 = xl7.b0(i8);
+                                    b03.a.b(new o99(q99Var3, b03, c3, e2, (byte) 0));
+                                    return;
+                                }
+                            } else {
+                                p99 p99Var2 = new p99();
+                                p99Var2.a = blcVar2.shortcut_id;
+                                p99Var2.b = blcVar2.shortcut;
+                                p99Var2.f = blcVar2.count;
+                                p99Var2.d = blcVar2.top_message;
+                                for (int i9 = 0; i9 < arrayList5.size(); i9++) {
+                                    ((p99) arrayList5.get(i9)).c = i9;
+                                }
+                                arrayList5.add(p99Var2);
+                                q99Var3.a(p99Var2.b);
+                            }
+                            q99Var3.l();
+                            yv7.f(i8).k(124, new Object[0]);
+                            return;
+                    }
+                }
+            });
+            return true;
+        } else if (zscVar instanceof luc) {
+            b(new Runnable(this) {
+                public final q99 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    int i2;
+                    p99 p99Var;
+                    byte b = r3;
+                    q99 q99Var = this.b;
+                    zsc zscVar2 = zscVar;
+                    switch (b) {
+                        case 0:
+                            int i3 = q99Var.a;
+                            p99 c = q99Var.c(((luc) zscVar2).shortcut_id);
+                            if (c != null) {
+                                q99Var.b.remove(c);
+                                q99Var.a(c.b);
+                                int i4 = c.a;
+                                xl7 b0 = xl7.b0(i3);
+                                b0.a.b(new nj7(b0, i4, (byte) 5));
+                                q99Var.l();
+                                yv7.f(i3).k(124, new Object[0]);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            q99 q99Var2 = this.b;
+                            int i5 = q99Var2.a;
+                            muc mucVar = (muc) zscVar2;
+                            p99 c2 = q99Var2.c(mucVar.shortcut_id);
+                            if (c2 != null) {
+                                int size = c2.f - mucVar.messages.size();
+                                c2.f = size;
+                                if (size <= 0) {
+                                    q99Var2.b.remove(c2);
+                                }
+                                ArrayList<Integer> arrayList = mucVar.messages;
+                                xa7 xa7Var = c2.e;
+                                if (xa7Var != null) {
+                                    i2 = xa7Var.j1();
+                                } else {
+                                    i2 = c2.d;
+                                }
+                                if (!arrayList.contains(Integer.valueOf(i2)) && c2.e != null) {
+                                    q99Var2.l();
+                                    yv7.f(i5).k(124, new Object[0]);
+                                    return;
+                                }
+                                c2.e = null;
+                                long e = b6f.h(i5).e();
+                                xl7 b02 = xl7.b0(i5);
+                                b02.a.b(new o99(q99Var2, b02, c2, e, (byte) 0));
+                                return;
+                            }
+                            return;
+                        case 2:
+                            ArrayList<blc> arrayList2 = ((cxc) zscVar2).quick_replies;
+                            ArrayList arrayList3 = q99Var.b;
+                            ArrayList arrayList4 = new ArrayList(arrayList3);
+                            arrayList3.clear();
+                            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                                blc blcVar = arrayList2.get(i6);
+                                int i7 = 0;
+                                while (true) {
+                                    if (i7 < arrayList4.size()) {
+                                        if (((p99) arrayList4.get(i7)).a == blcVar.shortcut_id) {
+                                            p99Var = (p99) arrayList4.get(i7);
+                                        } else {
+                                            i7++;
+                                        }
+                                    } else {
+                                        p99Var = null;
+                                    }
+                                }
+                                if (p99Var == null) {
+                                    p99Var = new p99();
+                                }
+                                p99Var.a = blcVar.shortcut_id;
+                                p99Var.b = blcVar.shortcut;
+                                p99Var.f = blcVar.count;
+                                p99Var.c = i6;
+                                p99Var.d = blcVar.top_message;
+                                xa7 xa7Var2 = p99Var.e;
+                                if (xa7Var2 != null && xa7Var2.j1() != blcVar.top_message) {
+                                    p99Var.e = null;
+                                }
+                                arrayList3.add(p99Var);
+                                q99Var.a(p99Var.b);
+                            }
+                            q99Var.l();
+                            yv7.f(q99Var.a).k(124, new Object[0]);
+                            return;
+                        default:
+                            q99 q99Var3 = this.b;
+                            ArrayList arrayList5 = q99Var3.b;
+                            int i8 = q99Var3.a;
+                            blc blcVar2 = ((hwc) zscVar2).quick_reply;
+                            p99 c3 = q99Var3.c(blcVar2.shortcut_id);
+                            if (c3 != null) {
+                                c3.b = blcVar2.shortcut;
+                                c3.f = blcVar2.count;
+                                c3.d = blcVar2.top_message;
+                                xa7 xa7Var3 = c3.e;
+                                if (xa7Var3 != null && xa7Var3.j1() != blcVar2.top_message) {
+                                    c3.e = null;
+                                    long e2 = b6f.h(i8).e();
+                                    xl7 b03 = xl7.b0(i8);
+                                    b03.a.b(new o99(q99Var3, b03, c3, e2, (byte) 0));
+                                    return;
+                                }
+                            } else {
+                                p99 p99Var2 = new p99();
+                                p99Var2.a = blcVar2.shortcut_id;
+                                p99Var2.b = blcVar2.shortcut;
+                                p99Var2.f = blcVar2.count;
+                                p99Var2.d = blcVar2.top_message;
+                                for (int i9 = 0; i9 < arrayList5.size(); i9++) {
+                                    ((p99) arrayList5.get(i9)).c = i9;
+                                }
+                                arrayList5.add(p99Var2);
+                                q99Var3.a(p99Var2.b);
+                            }
+                            q99Var3.l();
+                            yv7.f(i8).k(124, new Object[0]);
+                            return;
+                    }
+                }
+            });
+            return true;
+        } else if (!(zscVar instanceof muc)) {
+            return false;
+        } else {
+            b(new Runnable(this) {
+                public final q99 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    int i2;
+                    p99 p99Var;
+                    byte b = r3;
+                    q99 q99Var = this.b;
+                    zsc zscVar2 = zscVar;
+                    switch (b) {
+                        case 0:
+                            int i3 = q99Var.a;
+                            p99 c = q99Var.c(((luc) zscVar2).shortcut_id);
+                            if (c != null) {
+                                q99Var.b.remove(c);
+                                q99Var.a(c.b);
+                                int i4 = c.a;
+                                xl7 b0 = xl7.b0(i3);
+                                b0.a.b(new nj7(b0, i4, (byte) 5));
+                                q99Var.l();
+                                yv7.f(i3).k(124, new Object[0]);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            q99 q99Var2 = this.b;
+                            int i5 = q99Var2.a;
+                            muc mucVar = (muc) zscVar2;
+                            p99 c2 = q99Var2.c(mucVar.shortcut_id);
+                            if (c2 != null) {
+                                int size = c2.f - mucVar.messages.size();
+                                c2.f = size;
+                                if (size <= 0) {
+                                    q99Var2.b.remove(c2);
+                                }
+                                ArrayList<Integer> arrayList = mucVar.messages;
+                                xa7 xa7Var = c2.e;
+                                if (xa7Var != null) {
+                                    i2 = xa7Var.j1();
+                                } else {
+                                    i2 = c2.d;
+                                }
+                                if (!arrayList.contains(Integer.valueOf(i2)) && c2.e != null) {
+                                    q99Var2.l();
+                                    yv7.f(i5).k(124, new Object[0]);
+                                    return;
+                                }
+                                c2.e = null;
+                                long e = b6f.h(i5).e();
+                                xl7 b02 = xl7.b0(i5);
+                                b02.a.b(new o99(q99Var2, b02, c2, e, (byte) 0));
+                                return;
+                            }
+                            return;
+                        case 2:
+                            ArrayList<blc> arrayList2 = ((cxc) zscVar2).quick_replies;
+                            ArrayList arrayList3 = q99Var.b;
+                            ArrayList arrayList4 = new ArrayList(arrayList3);
+                            arrayList3.clear();
+                            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                                blc blcVar = arrayList2.get(i6);
+                                int i7 = 0;
+                                while (true) {
+                                    if (i7 < arrayList4.size()) {
+                                        if (((p99) arrayList4.get(i7)).a == blcVar.shortcut_id) {
+                                            p99Var = (p99) arrayList4.get(i7);
+                                        } else {
+                                            i7++;
+                                        }
+                                    } else {
+                                        p99Var = null;
+                                    }
+                                }
+                                if (p99Var == null) {
+                                    p99Var = new p99();
+                                }
+                                p99Var.a = blcVar.shortcut_id;
+                                p99Var.b = blcVar.shortcut;
+                                p99Var.f = blcVar.count;
+                                p99Var.c = i6;
+                                p99Var.d = blcVar.top_message;
+                                xa7 xa7Var2 = p99Var.e;
+                                if (xa7Var2 != null && xa7Var2.j1() != blcVar.top_message) {
+                                    p99Var.e = null;
+                                }
+                                arrayList3.add(p99Var);
+                                q99Var.a(p99Var.b);
+                            }
+                            q99Var.l();
+                            yv7.f(q99Var.a).k(124, new Object[0]);
+                            return;
+                        default:
+                            q99 q99Var3 = this.b;
+                            ArrayList arrayList5 = q99Var3.b;
+                            int i8 = q99Var3.a;
+                            blc blcVar2 = ((hwc) zscVar2).quick_reply;
+                            p99 c3 = q99Var3.c(blcVar2.shortcut_id);
+                            if (c3 != null) {
+                                c3.b = blcVar2.shortcut;
+                                c3.f = blcVar2.count;
+                                c3.d = blcVar2.top_message;
+                                xa7 xa7Var3 = c3.e;
+                                if (xa7Var3 != null && xa7Var3.j1() != blcVar2.top_message) {
+                                    c3.e = null;
+                                    long e2 = b6f.h(i8).e();
+                                    xl7 b03 = xl7.b0(i8);
+                                    b03.a.b(new o99(q99Var3, b03, c3, e2, (byte) 0));
+                                    return;
+                                }
+                            } else {
+                                p99 p99Var2 = new p99();
+                                p99Var2.a = blcVar2.shortcut_id;
+                                p99Var2.b = blcVar2.shortcut;
+                                p99Var2.f = blcVar2.count;
+                                p99Var2.d = blcVar2.top_message;
+                                for (int i9 = 0; i9 < arrayList5.size(); i9++) {
+                                    ((p99) arrayList5.get(i9)).c = i9;
+                                }
+                                arrayList5.add(p99Var2);
+                                q99Var3.a(p99Var2.b);
+                            }
+                            q99Var3.l();
+                            yv7.f(i8).k(124, new Object[0]);
+                            return;
+                    }
+                }
+            });
+            return true;
+        }
+    }
+
+    public final void k(int i, String str) {
+        p99 c = c(i);
+        if (c == null) {
             return;
         }
-        this.d0 = f;
-        invalidate();
+        c.b = str;
+        ?? tLMethod = new TLMethod();
+        tLMethod.shortcut_id = i;
+        tLMethod.shortcut = str;
+        int i2 = this.a;
+        ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new ag1((byte) 9));
+        l();
+        yv7.f(i2).k(yv7.H1, new Object[0]);
+    }
+
+    public final void l() {
+        xl7 b0 = xl7.b0(this.a);
+        b0.a.b(new e89(this, b0, (byte) 7));
     }
 }

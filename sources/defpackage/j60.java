@@ -1,48 +1,50 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class j60 {
-    public final cx4 a;
-    public final q06 b;
-    public final awd c;
-    public final xc7 d;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.TimestampAligner;
+public final class j60 implements we6, nv2, NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final long b;
 
-    public j60(ira iraVar) {
-        this.a = (cx4) iraVar.b;
-        this.b = (q06) iraVar.c;
-        this.c = (awd) iraVar.d;
-        this.d = (xc7) iraVar.e;
+    public j60(byte b, long j) {
+        this.a = b;
+        this.b = j;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof j60) {
-                j60 j60Var = (j60) obj;
-                if (this.a.equals(j60Var.a) && Objects.equals(this.b, j60Var.b) && this.c.equals(j60Var.c) && Objects.equals(this.d, j60Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void accept(Object obj) {
+        ((ap8) obj).d(this.b);
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = this.a.hashCode() * 961;
-        int i = 0;
-        q06 q06Var = this.b;
-        if (q06Var == null) {
-            hashCode = 0;
-        } else {
-            hashCode = q06Var.hashCode();
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$setTrack$0;
+        Long lambda$translateTimestamp$0;
+        switch (this.a) {
+            case 2:
+                return MediaStream.m(this.b, j);
+            case 3:
+                return MediaStream.f(this.b, j);
+            case 4:
+                return MediaStream.k(this.b, j);
+            case 5:
+                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
+                return lambda$setTrack$0;
+            default:
+                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
+                return lambda$translateTimestamp$0;
         }
-        int hashCode3 = (this.c.hashCode() + ((hashCode2 + hashCode) * 31)) * 31;
-        xc7 xc7Var = this.d;
-        if (xc7Var != null) {
-            i = xc7Var.hashCode();
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        x50 x50Var;
+        pc3 pc3Var = (pc3) obj;
+        rc3 rc3Var = pc3Var.a;
+        if (pc3Var == rc3Var.j && (x50Var = rc3Var.n) != null) {
+            x50Var.n(this.b);
         }
-        return hashCode3 + i;
     }
 }

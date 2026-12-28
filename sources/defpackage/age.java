@@ -1,67 +1,78 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class age implements Runnable {
-    public final byte a;
-    public final gge b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class age extends FrameLayout {
+    public static Paint d;
+    public final TextView a;
+    public int b;
+    public float c;
 
-    public age(gge ggeVar, byte b) {
-        this.a = b;
-        this.b = ggeVar;
+    public age(Context context) {
+        super(context);
+        int i;
+        int i2;
+        this.c = 1.0f;
+        if (d == null) {
+            d = new Paint(1);
+        }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-14606047);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        if (ki6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        textView.setPadding(0, 0, 0, nm.M(3.0f));
+        boolean z = ki6.a0;
+        int i3 = (z ? 5 : 3) | 48;
+        if (z) {
+            i2 = 21;
+        } else {
+            i2 = 57;
+        }
+        addView(textView, nqh.d(-1, -1.0f, i3, i2, 0.0f, z ? 57 : 21, 0.0f));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        gge ggeVar = this.b;
-        switch (b) {
-            case 0:
-                ggeVar.Y0(true);
-                return;
-            case 1:
-                ggeVar.X1.setVisibility(8);
-                return;
-            case 2:
-                ggeVar.U0();
-                ggeVar.c1(true, false);
-                return;
-            case 3:
-                dw7 dw7Var = ggeVar.T1;
-                dw7Var.b.s(qo6.M0(2131745398, null), true);
-                return;
-            case 4:
-                dw7 dw7Var2 = ggeVar.T1;
-                dw7Var2.b.s(qo6.M0(2131749339, null), true);
-                return;
-            case 5:
-                ggeVar.U0();
-                ggeVar.c1(true, false);
-                return;
-            case 6:
-                ggeVar.X1.setVisibility(8);
-                return;
-            case 7:
-                ArrayList arrayList = ggeVar.c2;
-                if (arrayList.isEmpty()) {
-                    arrayList.addAll(q57.e0(ggeVar.a).m1);
-                    ggeVar.b1(true, true);
-                    return;
-                }
-                return;
-            case 8:
-                ggeVar.U0();
-                ggeVar.c1(true, false);
-                return;
-            case 9:
-                ggeVar.b1(true, true);
-                return;
-            case 10:
-                ggeVar.dismiss();
-                return;
-            default:
-                ggeVar.U0();
-                ggeVar.c1(true, false);
-                return;
+    public float getAlpha() {
+        return this.c;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int measuredWidth;
+        int i = this.b;
+        if (i != 0) {
+            d.setColor(i);
+            d.setAlpha((int) (this.c * 255.0f));
+            if (!ki6.a0) {
+                measuredWidth = nm.M(28.0f);
+            } else {
+                measuredWidth = getMeasuredWidth() - nm.M(28.0f);
+            }
+            canvas.drawCircle(measuredWidth, getMeasuredHeight() / 2, nm.M(10.0f), d);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), 1073741824));
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        this.c = f;
+        invalidate();
     }
 }

@@ -1,13 +1,13 @@
 package defpackage;
 
 import java.util.ListIterator;
-public abstract class u2 extends jee implements ListIterator {
+public abstract class u2 extends b5f implements ListIterator {
     public final int b;
     public int c;
 
     public u2(int i, int i2) {
         super((byte) 0);
-        i4h.m(i2, i);
+        evh.m(i2, i);
         this.b = i;
         this.c = i2;
     }
@@ -42,7 +42,7 @@ public abstract class u2 extends jee implements ListIterator {
             this.c = i + 1;
             return a(i);
         }
-        ye5.p();
+        ua5.n();
         return null;
     }
 
@@ -58,7 +58,7 @@ public abstract class u2 extends jee implements ListIterator {
             this.c = i;
             return a(i);
         }
-        ye5.p();
+        ua5.n();
         return null;
     }
 

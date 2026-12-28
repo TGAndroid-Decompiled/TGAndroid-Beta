@@ -1,50 +1,23 @@
 package defpackage;
-public final class ycg extends hzg {
-    private static final ycg zzd;
-    private static volatile x7h zze;
-    private e1h zzc = o8h.d;
+public abstract class ycg {
+    public static final lv2 a = new lv2("COMPLETING_ALREADY", (byte) 3);
+    public static final lv2 b = new lv2("COMPLETING_WAITING_CHILDREN", (byte) 3);
+    public static final lv2 c = new lv2("COMPLETING_RETRY", (byte) 3);
+    public static final lv2 d = new lv2("TOO_LATE_TO_CANCEL", (byte) 3);
+    public static final lv2 e = new lv2("SEALED", (byte) 3);
+    public static final v54 f = new v54(false);
+    public static final v54 g = new v54(true);
 
-    static {
-        ycg ycgVar = new ycg();
-        zzd = ycgVar;
-        hzg.g(ycg.class, ycgVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        x7h x7hVar;
-        switch (heg.a[i - 1]) {
-            case 1:
-                return new ycg();
-            case 2:
-                return new dzg(zzd);
-            case 3:
-                return new m8h(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", qdg.class});
-            case 4:
-                return zzd;
-            case 5:
-                x7h x7hVar2 = zze;
-                if (x7hVar2 == null) {
-                    synchronized (ycg.class) {
-                        x7h x7hVar3 = zze;
-                        x7hVar = x7hVar3;
-                        if (x7hVar3 == null) {
-                            ?? obj = new Object();
-                            zze = obj;
-                            x7hVar = obj;
-                        }
-                    }
-                    return x7hVar;
-                }
-                return x7hVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                yaf.a();
-                break;
+    public static final Object a(Object obj) {
+        yv5 yv5Var;
+        if (obj instanceof yv5) {
+            yv5Var = (yv5) obj;
+        } else {
+            yv5Var = null;
         }
-        return null;
+        if (yv5Var != null) {
+            return yv5Var.a;
+        }
+        return obj;
     }
 }

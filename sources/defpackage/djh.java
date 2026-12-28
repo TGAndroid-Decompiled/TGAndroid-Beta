@@ -1,3 +1,10 @@
 package defpackage;
-public final class djh extends ebf implements tmh {
+
+import android.text.InputFilter;
+public abstract class djh {
+    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
+
+    public abstract void b(boolean z);
+
+    public abstract void c(boolean z);
 }

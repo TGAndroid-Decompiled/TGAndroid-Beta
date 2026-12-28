@@ -1,91 +1,93 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class yt extends xh6 {
-    public final byte I;
+import java.util.Iterator;
+public final class yt implements Iterator {
+    public int a;
+    public int b;
+    public boolean c;
+    public final byte d;
+    public final Object e;
 
-    public yt(ui1 ui1Var) {
-        this.I = (byte) 2;
-    }
-
-    @Override
-    public final int V0(mp9 mp9Var) {
-        switch (this.I) {
-            case 4:
-                return 5000;
-            case 12:
-                return an.M(4000.0f);
-            default:
-                return super.V0(mp9Var);
-        }
-    }
-
-    @Override
-    public final boolean e() {
-        switch (this.I) {
-            case 7:
-                return false;
-            default:
-                return super.e();
-        }
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
-        switch (this.I) {
-            case 2:
-                zh6 zh6Var = new zh6(recyclerView.getContext(), 0);
-                zh6Var.a = i;
-                v0(zh6Var);
-                return;
-            case 11:
-                ks8 ks8Var = new ks8(recyclerView.getContext());
-                ks8Var.a = i;
-                v0(ks8Var);
-                return;
-            default:
-                super.u0(recyclerView, mp9Var, i);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x0() {
-        switch (this.I) {
-            case 0:
-            case 3:
-            case 5:
-            case 6:
-            case 8:
-            case 9:
-            case 10:
-            case 13:
-            case 14:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-                return false;
+    public yt(bu buVar, byte b) {
+        this(buVar.c);
+        this.d = b;
+        switch (b) {
             case 1:
-            case 4:
-            case 7:
-            case 11:
-            case 12:
+                this.e = buVar;
+                this(buVar.c);
+                return;
             default:
-                return super.x0();
-            case 2:
-            case 15:
-            case 16:
-                return true;
+                this.e = buVar;
+                return;
         }
     }
 
-    public yt(byte b, int i, boolean z) {
-        super(i, z);
-        this.I = b;
+    @Override
+    public final boolean hasNext() {
+        if (this.b < this.a) {
+            return true;
+        }
+        return false;
     }
 
-    public yt(byte b) {
-        this.I = b;
+    @Override
+    public final Object next() {
+        Object f;
+        if (hasNext()) {
+            int i = this.b;
+            byte b = this.d;
+            Object obj = this.e;
+            switch (b) {
+                case 0:
+                    f = ((bu) obj).f(i);
+                    break;
+                case 1:
+                    f = ((bu) obj).i(i);
+                    break;
+                default:
+                    f = ((du) obj).b[i];
+                    break;
+            }
+            this.b++;
+            this.c = true;
+            return f;
+        }
+        ua5.n();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        if (this.c) {
+            int i = this.b - 1;
+            this.b = i;
+            byte b = this.d;
+            Object obj = this.e;
+            switch (b) {
+                case 0:
+                    ((bu) obj).g(i);
+                    break;
+                case 1:
+                    ((bu) obj).g(i);
+                    break;
+                default:
+                    ((du) obj).c(i);
+                    break;
+            }
+            this.a--;
+            this.c = false;
+            return;
+        }
+        vce.b("Call next() before removing an element.");
+    }
+
+    public yt(du duVar) {
+        this(duVar.c);
+        this.d = (byte) 2;
+        this.e = duVar;
+    }
+
+    public yt(int i) {
+        this.a = i;
     }
 }

@@ -1,19 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-public interface hmd extends aqd {
-    int b();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class hmd extends TLMethod {
+    public String hash;
+    public lxb settings;
 
-    void d(Canvas canvas, View view);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return r5d.a(inputSerializedData, i, z);
+    }
 
-    void h(View view);
+    @Override
+    public final String getName() {
+        return "account.sendConfirmPhoneCode";
+    }
 
-    void i(int i);
-
-    void j(int i);
-
-    void k(View view);
-
-    void l(int i);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(457157256);
+        outputSerializedData.writeString(this.hash);
+        this.settings.serializeToStream(outputSerializedData);
+    }
 }

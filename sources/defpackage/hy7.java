@@ -1,66 +1,137 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.Socket;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.util.List;
-import java.util.logging.Level;
-public final class hy7 implements Runnable {
-    public final InputStream a;
-    public final Socket b;
-    public final py7 c;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+public final class hy7 extends jf9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public gy7 f;
+    public final v3a h;
+    public final NotificationsCustomSettingsActivity n;
 
-    public hy7(py7 py7Var, InputStream inputStream, Socket socket) {
-        this.c = py7Var;
-        this.a = inputStream;
-        this.b = socket;
+    public hy7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
+        this.n = notificationsCustomSettingsActivity;
+        this.c = context;
+        v3a v3aVar = new v3a(true);
+        this.h = v3aVar;
+        v3aVar.a = new vl6(this, (byte) 23);
     }
 
     @Override
-    public final void run() {
-        OutputStream outputStream;
-        InputStream inputStream = this.a;
-        py7 py7Var = this.c;
-        Socket socket = this.b;
-        OutputStream outputStream2 = null;
-        try {
-            try {
-                outputStream = socket.getOutputStream();
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
+    public final boolean D(kg9 kg9Var) {
+        return true;
+    }
+
+    public final Object E(int i) {
+        ArrayList arrayList = this.h.e;
+        if (i >= 0 && i < this.d.size()) {
+            return this.d.get(i);
         }
-        try {
-            ly7 ly7Var = new ly7(py7Var, new ky7((byte) 0), this.a, outputStream, socket.getInetAddress());
-            while (!socket.isClosed()) {
-                ly7Var.c();
-            }
-            py7.c(outputStream);
-        } catch (Exception e2) {
-            e = e2;
-            outputStream2 = outputStream;
-            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
-                py7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
-            }
-            py7.c(outputStream2);
-            py7.c(inputStream);
-            py7.c(socket);
-            ((List) py7Var.c.c).remove(this);
-        } catch (Throwable th2) {
-            th = th2;
-            outputStream2 = outputStream;
-            py7.c(outputStream2);
-            py7.c(inputStream);
-            py7.c(socket);
-            ((List) py7Var.c.c).remove(this);
-            throw th;
+        int l = du2.l(1, i, this.d);
+        if (l >= 0 && l < arrayList.size()) {
+            return arrayList.get(l);
         }
-        py7.c(inputStream);
-        py7.c(socket);
-        ((List) py7Var.c.c).remove(this);
+        return null;
+    }
+
+    public final void F(String str) {
+        boolean z;
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        if (str == null) {
+            this.d.clear();
+            this.e.clear();
+            this.h.f(null, null);
+            v3a v3aVar = this.h;
+            int i = this.n.s;
+            if (i != 1 && i != 3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            v3aVar.g(null, true, z, true, false, 0L, false, 0, 0);
+            f();
+            return;
+        }
+        is3 is3Var = Utilities.g;
+        gy7 gy7Var = new gy7(this, str, (byte) 0);
+        this.f = gy7Var;
+        is3Var.c(gy7Var, 300L);
+    }
+
+    @Override
+    public final int b() {
+        int size = this.d.size();
+        ArrayList arrayList = this.h.e;
+        if (!arrayList.isEmpty()) {
+            return arrayList.size() + 1 + size;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == this.d.size()) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(kg9 kg9Var, int i) {
+        int i2 = kg9Var.f;
+        View view = kg9Var.a;
+        boolean z = true;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                return;
+            }
+            ((id5) view).setText(ki6.M0(2131754369, "AddToExceptions"));
+            return;
+        }
+        y5f y5fVar = (y5f) view;
+        int size = this.d.size();
+        ArrayList arrayList = this.d;
+        boolean z2 = false;
+        if (i < size) {
+            ky7 ky7Var = (ky7) arrayList.get(i);
+            CharSequence charSequence = (CharSequence) this.e.get(i);
+            if (i == this.d.size() - 1) {
+                z = false;
+            }
+            y5fVar.f(ky7Var, charSequence, z);
+            y5fVar.setAddButtonVisible(false);
+            return;
+        }
+        int l = du2.l(1, i, arrayList);
+        ArrayList arrayList2 = this.h.e;
+        TLObject tLObject = (TLObject) arrayList2.get(l);
+        String M0 = ki6.M0(2131747457, "NotificationsOn");
+        if (l != arrayList2.size() - 1) {
+            z2 = true;
+        }
+        y5fVar.e(tLObject, null, M0, z2);
+        y5fVar.setAddButtonVisible(true);
+    }
+
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View y5fVar;
+        if (i != 0) {
+            y5fVar = new id5(this.c, null);
+            y5fVar.setBackgroundColor(0);
+            y5fVar.setTag(-33024);
+        } else {
+            y5fVar = new y5f(4, 0, null, this.c, false, true);
+        }
+        return new kg9(y5fVar);
     }
 }

@@ -1,27 +1,56 @@
 package defpackage;
+public final class a4f extends n2a {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class a4f extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+    public a4f(defpackage.uy2 r3, defpackage.hz2 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a4f.<init>(uy2, hz2):void");
+    }
 
-    public final String a() {
-        boolean a = b4f.a();
-        float f = this.d;
-        if (a) {
-            return Math.round(f) + "°C";
+    public final boolean S() {
+        boolean z;
+        if (this.threadLocalIsSet && this.f.get() == null) {
+            z = true;
+        } else {
+            z = false;
         }
-        return ayb.j(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
+        this.f.remove();
+        return !z;
+    }
+
+    public final void T(hz2 hz2Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new m68(hz2Var, obj));
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            m68 m68Var = (m68) this.f.get();
+            if (m68Var != null) {
+                wfg.a((hz2) m68Var.a, m68Var.b);
+            }
+            this.f.remove();
+        }
+        Object a = sch.a(obj);
+        uy2 uy2Var = this.e;
+        hz2 context = uy2Var.getContext();
+        a4f a4fVar = null;
+        Object c = wfg.c(context, null);
+        if (c != wfg.a) {
+            a4fVar = xdh.c(uy2Var, context, c);
+        }
+        try {
+            this.e.resumeWith(a);
+            if (a4fVar != null && !a4fVar.S()) {
+                return;
+            }
+            wfg.a(context, c);
+        } catch (Throwable th) {
+            if (a4fVar == null || a4fVar.S()) {
+                wfg.a(context, c);
+            }
+            throw th;
+        }
     }
 }

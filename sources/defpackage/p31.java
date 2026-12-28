@@ -1,60 +1,27 @@
 package defpackage;
+public final class p31 implements fw3 {
+    public final byte a;
+    public final s31 b;
+    public final ov2 c;
 
-import java.util.Arrays;
-import java.util.List;
-public abstract class p31 {
-    public static final List a = Arrays.asList(new Object(), new Object(), new Object(), new Object(), new Object(), new Object());
-
-    public float a() {
-        return 0.85f;
+    public p31(ov2 ov2Var, s31 s31Var, byte b) {
+        this.a = b;
+        this.c = ov2Var;
+        this.b = s31Var;
     }
 
-    public int b() {
-        return -16777216;
-    }
-
-    public float c() {
-        return 0.25f;
-    }
-
-    public int d() {
-        return 2131624146;
-    }
-
-    public float e() {
-        return 1.0f;
-    }
-
-    public float f() {
-        return 0.4f;
-    }
-
-    public float g() {
-        return 1.0f;
-    }
-
-    public String h(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return "brush";
-            }
-            return "compositeWithMask";
+    @Override
+    public final void a(xxa xxaVar, float f, float f2) {
+        byte b = this.a;
+        s31 s31Var = this.b;
+        ov2 ov2Var = this.c;
+        switch (b) {
+            case 0:
+                ((px) ov2Var).accept(Float.valueOf(s31Var.getTranslationY()));
+                return;
+            default:
+                ((h62) ov2Var).accept(Float.valueOf(s31Var.getTranslationY()));
+                return;
         }
-        return "blitWithMask";
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.15f;
-    }
-
-    public int k() {
-        return 2131232542;
     }
 }

@@ -1,61 +1,61 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class zy8 implements Runnable {
-    public final byte a = 1;
-    public final fz8 b;
-    public final boolean c;
-    public final TLRPC.PollAnswer d;
-    public final e e;
-    public final ArrayList f;
+import android.content.Context;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class zy8 extends qm {
+    public final ProfileActivity Z0;
 
-    public zy8(fz8 fz8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
-        this.b = fz8Var;
-        this.c = z;
-        this.d = pollAnswer;
-        this.e = eVar;
-        this.f = arrayList;
+    public zy8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.Z0 = profileActivity;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        TLRPC.PollAnswer pollAnswer = this.d;
-        boolean z = this.c;
-        fz8 fz8Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    eVar.getSendMessagesHelper().v0(fz8Var.L, null, null);
-                } else {
-                    arrayList.remove(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(fz8Var.L, arrayList, null);
-                }
-                fz8Var.b(true);
-                return;
-            default:
-                if (!z) {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(fz8Var.L, arrayList2, null);
-                } else {
-                    arrayList.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(fz8Var.L, arrayList, null);
-                }
-                fz8Var.b(true);
-                return;
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        RectF rectF = ProfileActivity.o7;
+        this.Z0.V1();
+    }
+
+    @Override
+    public final void setTextColor(int i) {
+        int q1;
+        ProfileActivity profileActivity = this.Z0;
+        profileActivity.V5 = i;
+        int f = ro2.f(profileActivity.R5, i, aje.u0(aje.s6, profileActivity.D0));
+        super.setTextColor(f);
+        t09 t09Var = profileActivity.U6;
+        if (t09Var != null && t09Var.c != (q1 = aje.q1(1.4f, aje.a(-0.02f, 0.15f, f)))) {
+            t09Var.c = q1;
+            t09Var.invalidateSelf();
         }
     }
 
-    public zy8(fz8 fz8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
-        this.b = fz8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = pollAnswer;
+    @Override
+    public final void setTranslationX(float f) {
+        super.setTranslationX(f);
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.Z0;
+        profileActivity.B2();
+        o3b o3bVar = profileActivity.W;
+        if (o3bVar != null) {
+            o3bVar.setTranslationX(f - profileActivity.B2());
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.Z0;
+        if (profileActivity.W != null) {
+            nm.M(3.0f);
+            profileActivity.W.getVisibilityFactor();
+        }
+        o3b o3bVar = profileActivity.W;
+        if (o3bVar != null) {
+            o3bVar.setTranslationY(f - nm.M(7.0f));
+        }
     }
 }

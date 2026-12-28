@@ -1,16 +1,41 @@
 package defpackage;
 
-import java.io.IOException;
-public class z0h extends IOException {
-    public static z0h a() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class z0h extends Binder implements IInterface {
+    public final byte a;
+    public final TaskCompletionSource b;
+
+    public z0h(TaskCompletionSource taskCompletionSource, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
+                return;
+            default:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
+                return;
+        }
     }
 
-    public static z0h b() {
-        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    @Override
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
     }
 
-    public static z0h c() {
-        return new IOException("Protocol message had invalid UTF-8.");
+    @Override
+    public final boolean onTransact(int r7, android.os.Parcel r8, android.os.Parcel r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z0h.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
+    }
+
+    public z0h(hf4 hf4Var, TaskCompletionSource taskCompletionSource) {
+        this.a = (byte) 1;
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
     }
 }

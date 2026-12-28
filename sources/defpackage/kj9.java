@@ -1,4 +1,7 @@
 package defpackage;
-public abstract class kj9 {
-    public static final int[] a = {16843071, 16843072, 2130968781, 2130968782, 2130968865};
+
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class kj9 extends dz0 {
+    public jj9 k1;
+    public EditTextBoldCursor l1;
 }

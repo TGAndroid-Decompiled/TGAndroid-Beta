@@ -1,70 +1,28 @@
 package defpackage;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-public final class u8b extends GestureDetector.SimpleOnGestureListener {
-    public final View a;
-    public final ArrayList b;
-    public final v8b c;
-    public final kn0 d;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class u8b implements RequestDelegate {
+    public final byte a;
+    public final z9b b;
 
-    public u8b(kn0 kn0Var, View view, ArrayList arrayList, v8b v8bVar) {
-        this.d = kn0Var;
-        this.a = view;
-        this.b = arrayList;
-        this.c = v8bVar;
+    public u8b(z9b z9bVar, byte b) {
+        this.a = b;
+        this.b = z9bVar;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        View view = this.a;
-        int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-        int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
-        int paddingTop = scrollY - view.getPaddingTop();
-        kn0 kn0Var = this.d;
-        int i = x - kn0Var.b;
-        int i2 = paddingTop - kn0Var.c;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            if (((r8b) obj).getBounds().contains(i, i2)) {
-                kn0Var.a = true;
-                return true;
-            }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        z9b z9bVar = this.b;
+        switch (b) {
+            case 0:
+                z9bVar.q0(tLObject);
+                return;
+            default:
+                z9bVar.r0(tLObject);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        kn0 kn0Var = this.d;
-        if (kn0Var.a) {
-            View view = this.a;
-            view.playSoundEffect(0);
-            kn0Var.a = false;
-            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-            int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
-            int paddingTop = scrollY - view.getPaddingTop();
-            int i = x - kn0Var.b;
-            int i2 = paddingTop - kn0Var.c;
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                r8b r8bVar = (r8b) obj;
-                if (r8bVar.getBounds().contains(i, i2)) {
-                    this.c.i(r8bVar, i, i2);
-                    return true;
-                }
-            }
-        }
-        return false;
     }
 }

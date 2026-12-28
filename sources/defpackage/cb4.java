@@ -1,78 +1,24 @@
 package defpackage;
+public final class cb4 {
+    public String h;
+    public String o;
+    public bv5 a = new wu5(4);
+    public long b = -9223372036854775807L;
+    public long c = -1;
+    public int d = -2147483647;
+    public int e = -1;
+    public int f = -2147483647;
+    public String g = null;
+    public int i = -2147483647;
+    public wn2 j = null;
+    public int k = -1;
+    public int l = -1;
+    public int m = 0;
+    public String n = null;
+    public byte p = 0;
+    public bb4 q = null;
 
-import android.content.Context;
-import android.graphics.DashPathEffect;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-public abstract class cb4 extends FrameLayout {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public int d;
-    public final go e;
-    public boolean f;
-    public final db4 h;
-
-    public cb4(db4 db4Var, Context context) {
-        super(context);
-        this.h = db4Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.e = new go(this, 0L, 250L, d93.h);
-        this.f = true;
-        setWillNotDraw(false);
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(an.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setPathEffect(new DashPathEffect(new float[]{an.M(10.0f), an.M(10.0f)}, 0.5f));
-        paint.setShadowLayer(an.O(0.75f), 0.0f, 0.0f, 1342177280);
-        paint2.setColor(-15033089);
-        paint3.setColor(-1);
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(an.O(2.66f));
-        paint3.setShadowLayer(an.O(0.75f), 0.0f, 0.0f, 1342177280);
-    }
-
-    public int a(float f, float f2) {
-        float M = an.M(19.5f);
-        float M2 = an.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float x = xr1.x(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > x - M && f < M2 + M && f2 < x + M) {
-            return 1;
-        }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > x - M && f < f4 + M && f2 < x + M) {
-            return 2;
-        }
-        return 0;
-    }
-
-    public final void b() {
-        db4 db4Var = this.h;
-        mn9 selectionBounds = db4Var.getSelectionBounds();
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
-        layoutParams.leftMargin = (int) selectionBounds.a;
-        layoutParams.topMargin = (int) selectionBounds.b;
-        layoutParams.width = (int) selectionBounds.c;
-        layoutParams.height = (int) selectionBounds.d;
-        setLayoutParams(layoutParams);
-        setRotation(db4Var.getRotation());
-    }
-
-    public float getShowAlpha() {
-        return this.e.e(this.f);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cb4.onTouchEvent(android.view.MotionEvent):boolean");
+    public final eb4 a() {
+        return new eb4(this.a.g(), this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
     }
 }

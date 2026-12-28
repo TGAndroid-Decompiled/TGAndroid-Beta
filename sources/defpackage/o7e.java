@@ -1,33 +1,48 @@
 package defpackage;
-public final class o7e implements Runnable {
-    public final byte a;
-    public final jhe b;
-    public final String c;
 
-    public o7e(jhe jheVar, String str, byte b) {
-        this.a = b;
-        this.b = jheVar;
-        this.c = str;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class o7e extends TLMethod {
+    public int flags;
+    public p5c peer;
+    public int random_id;
+    public boolean rtmp_stream;
+    public int schedule_date;
+    public String title;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        jhe jheVar = this.b;
-        switch (b) {
-            case 0:
-                jheVar.a(str, Boolean.FALSE);
-                return;
-            case 1:
-                jheVar.a(null, str);
-                return;
-            case 2:
-                jheVar.a(null, str);
-                return;
-            default:
-                jheVar.a(null, str);
-                return;
+    public final String getName() {
+        return "phone.createGroupCall";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1221445336);
+        int flag = TLObject.setFlag(this.flags, 4, this.rtmp_stream);
+        this.flags = flag;
+        if (this.title != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.random_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.schedule_date);
         }
     }
 }

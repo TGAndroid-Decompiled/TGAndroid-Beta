@@ -1,32 +1,50 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class ibe implements Runnable {
-    public final byte a;
-    public final TwoStepVerificationActivity b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ibe extends TLMethod {
+    public boolean cdn_supported;
+    private int flags;
+    public int limit;
+    public q3c location;
+    public long offset;
+    public boolean precise;
 
-    public ibe(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -242427324) {
+            if (i != 157948117) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.file_hashes = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (oid) TLObject.TLdeserialize("upload.File", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                twoStepVerificationActivity.L0();
-                return;
-            default:
-                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.y && (editTextBoldCursor = twoStepVerificationActivity.r) != null && twoStepVerificationActivity.U >= 0) {
-                    editTextBoldCursor.requestFocus();
-                    an.J3(twoStepVerificationActivity.r);
-                    return;
-                }
-                return;
-        }
+    public final String getName() {
+        return "upload.getFile";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1101843010);
+        int flag = TLObject.setFlag(this.flags, 1, this.precise);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.cdn_supported);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.location.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

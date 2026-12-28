@@ -1,4 +1,4 @@
 package defpackage;
 public interface x7f {
-    Object run();
+    Object h(Integer num, Object obj);
 }

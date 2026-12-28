@@ -1,151 +1,136 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ipa {
-    public ArrayList A;
-    public ArrayList B;
-    public ArrayList C;
-    public ArrayList D;
-    public HashMap E;
-    public long F;
-    public int G;
-    public boolean H;
-    public boolean I;
-    public boolean J;
-    public Object K;
-    public final wpa L;
-    public final long a;
-    public ArrayList b;
-    public TLMethod c;
-    public TLObject d;
-    public byte e;
-    public String f;
-    public TLRPC.PhotoSize g;
-    public TLObject h;
-    public TLRPC.PhotoSize i;
-    public TLRPC.InputFile j;
-    public boolean k;
-    public String l;
-    public vh7 m;
-    public TLRPC.EncryptedChat n;
-    public sje o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean[] s;
-    public TLRPC.InputMedia t;
-    public ArrayList u;
-    public ArrayList v;
-    public ArrayList w;
-    public ArrayList x;
-    public ArrayList y;
-    public ArrayList z;
+import org.telegram.ui.ActionBar.e;
+public final class ipa extends jf9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public int e;
+    public final uqa f;
 
-    public ipa(wpa wpaVar, long j) {
-        this.L = wpaVar;
-        this.a = j;
+    public ipa(uqa uqaVar, Context context) {
+        this.f = uqaVar;
+        this.c = context;
+        E(false);
     }
 
-    public final void a(TLMethod tLMethod, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ipa ipaVar, boolean z) {
-        ?? obj = new Object();
-        obj.a = tLMethod;
-        obj.c = arrayList;
-        obj.e = arrayList2;
-        obj.g = ipaVar;
-        obj.f = arrayList3;
-        obj.i = z;
-        ArrayList arrayList4 = this.b;
-        if (arrayList4 == null) {
-            arrayList4 = new ArrayList();
-            this.b = arrayList4;
-        }
-        arrayList4.add(obj);
+    @Override
+    public final boolean D(kg9 kg9Var) {
+        return true;
     }
 
-    public final void b(long j) {
-        this.e = (byte) 4;
-        this.F = j;
-        this.x = new ArrayList();
-        this.z = new ArrayList();
-        this.A = new ArrayList();
-        this.B = new ArrayList();
-        this.y = new ArrayList();
-        this.E = new HashMap();
-        this.u = new ArrayList();
-        this.v = new ArrayList();
-        this.w = new ArrayList();
-        this.C = new ArrayList();
-        this.D = new ArrayList();
-    }
-
-    public final void c() {
-        byte b = this.e;
-        int i = e38.L;
-        wpa wpaVar = this.L;
-        if (b == 4) {
-            for (int i2 = 0; i2 < this.x.size(); i2++) {
-                vh7 vh7Var = (vh7) this.x.get(i2);
-                wpaVar.getMessagesStorage().R0(vh7Var.r1 ? 1 : 0, vh7Var.k);
-                TLRPC.Message message = vh7Var.k;
-                message.send_state = 2;
-                message.errorAllowedPriceStars = 0L;
-                message.errorNewPriceStars = 0L;
-                wpaVar.getNotificationCenter().k(i, Integer.valueOf(vh7Var.i1()));
-                wpaVar.c0(vh7Var.i1());
-                wpaVar.i0(vh7Var.i1(), this.H);
+    public final void E(boolean z) {
+        uqa uqaVar = this.f;
+        long j = uqaVar.c1;
+        e eVar = uqaVar.k1;
+        if (eVar != null) {
+            if (fj3.y(j)) {
+                tub O0 = gj7.w1(eVar.getCurrentAccount()).O0(Long.valueOf(-j));
+                if (O0 == null || !pe2.V(O0)) {
+                    return;
+                }
+            } else if (gj7.w1(eVar.getCurrentAccount()).b2(Long.valueOf(j)) == null) {
+                return;
             }
-            wpaVar.a.remove("group_" + this.F);
-        } else {
-            at7 messagesStorage = wpaVar.getMessagesStorage();
-            vh7 vh7Var2 = this.m;
-            messagesStorage.R0(vh7Var2.r1 ? 1 : 0, vh7Var2.k);
-            TLRPC.Message message2 = this.m.k;
-            message2.send_state = 2;
-            message2.errorAllowedPriceStars = 0L;
-            message2.errorNewPriceStars = 0L;
-            wpaVar.getNotificationCenter().k(i, Integer.valueOf(this.m.i1()));
-            wpaVar.c0(this.m.i1());
-            wpaVar.i0(this.m.i1(), this.H);
-        }
-        d();
-    }
-
-    public final void d() {
-        ArrayList arrayList = this.b;
-        if (arrayList != null) {
-            byte b = this.e;
-            if (b == 4 || b == 0) {
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    jpa jpaVar = (jpa) this.b.get(i);
-                    TLMethod tLMethod = jpaVar.a;
-                    boolean z = tLMethod instanceof TLRPC.TL_messages_sendEncryptedMultiMedia;
-                    wpa wpaVar = this.L;
-                    if (z) {
-                        wpaVar.getSecretChatHelper().k((TLRPC.TL_messages_sendEncryptedMultiMedia) jpaVar.a, this);
-                    } else if (tLMethod instanceof abd) {
-                        wpaVar.O((abd) tLMethod, jpaVar.c, jpaVar.e, jpaVar.f, jpaVar.g, jpaVar.i);
+            ii7 N0 = gj7.w1(eVar.getCurrentAccount()).N0(j);
+            ArrayList arrayList = this.d;
+            arrayList.clear();
+            int i = 0;
+            if (N0 != null) {
+                ArrayList arrayList2 = N0.b;
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    TLObject tLObject = (TLObject) arrayList2.get(i2);
+                    if ((tLObject instanceof tub) && pe2.r0((tub) tLObject)) {
+                        arrayList.add(tLObject);
                     } else {
-                        if (tLMethod instanceof TLRPC.TL_messages_sendMedia) {
-                            TLRPC.TL_messages_sendMedia tL_messages_sendMedia = (TLRPC.TL_messages_sendMedia) tLMethod;
-                            if (tL_messages_sendMedia.media instanceof TLRPC.TL_inputMediaPaidMedia) {
-                                wpaVar.O(tL_messages_sendMedia, jpaVar.c, jpaVar.e, jpaVar.f, jpaVar.g, jpaVar.i);
-                            } else {
-                                TLRPC.TL_messages_sendMedia tL_messages_sendMedia2 = (TLRPC.TL_messages_sendMedia) tLMethod;
-                                if (tL_messages_sendMedia2.media instanceof TLRPC.TL_inputMediaPoll) {
-                                    wpaVar.O(tL_messages_sendMedia2, jpaVar.c, jpaVar.e, jpaVar.f, jpaVar.g, jpaVar.i);
-                                }
-                            }
-                        }
-                        wpaVar.M(tLMethod, jpaVar.b, jpaVar.d, jpaVar.g, jpaVar.h, null, jpaVar.i);
+                        arrayList.add(tLObject);
                     }
                 }
-                this.b = null;
+            }
+            if (!arrayList.isEmpty() && !b6f.h(eVar.getCurrentAccount()).p()) {
+                i = N0.c;
+            }
+            this.e = i;
+            if (z) {
+                f();
             }
         }
+    }
+
+    @Override
+    public final int b() {
+        return this.d.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        if (this.e > 0 && i == this.d.size() - 1) {
+            return 18;
+        }
+        return 17;
+    }
+
+    @Override
+    public final void t(kg9 kg9Var, int i) {
+        t39 t39Var;
+        int i2 = kg9Var.f;
+        View view = kg9Var.a;
+        if (i2 == 17) {
+            if (view instanceof t39) {
+                t39Var = (t39) view;
+            } else {
+                return;
+            }
+        } else if (i2 == 18) {
+            if (view instanceof upa) {
+                t39Var = ((upa) view).b;
+            } else {
+                return;
+            }
+        } else {
+            t39Var = null;
+        }
+        t39 t39Var2 = t39Var;
+        if (t39Var2 != null) {
+            ArrayList arrayList = this.d;
+            t39Var2.w(arrayList.get(i), null, null, null, false, false);
+            boolean z = true;
+            if (i == arrayList.size() - 1) {
+                z = false;
+            }
+            t39Var2.P = z;
+        }
+    }
+
+    @Override
+    public final kg9 x(ViewGroup viewGroup, int i) {
+        View view;
+        int currentAccount;
+        boolean z = true;
+        uqa uqaVar = this.f;
+        if (i == 18) {
+            e eVar = uqaVar.k1;
+            if (eVar == null) {
+                currentAccount = b6f.w0;
+            } else {
+                currentAccount = eVar.getCurrentAccount();
+            }
+            int i2 = currentAccount;
+            if (uqaVar.c1 <= 0) {
+                z = false;
+            }
+            boolean z2 = z;
+            view = new upa(i2, this.c, z2, uqaVar.u1, new i7a(this, (byte) 21));
+        } else {
+            t39 t39Var = new t39(this.c, uqaVar.u1);
+            t39Var.I0 = true;
+            view = t39Var;
+        }
+        view.setLayoutParams(new wf9(-1, -2));
+        return new kg9(view);
     }
 }

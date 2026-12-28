@@ -1,23 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class d5c extends b5c {
-    public String slug;
+public final class d5c extends c5c {
+    public final byte a;
 
     @Override
     public final String getName() {
-        return "inputStarGiftAuctionSlug";
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.slug = inputSerializedData.readString(z);
+        switch (this.a) {
+            case 0:
+                return "inputNotifyBroadcasts";
+            case 1:
+                return "inputNotifyChats";
+            default:
+                return "inputNotifyUsers";
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2058715912);
-        outputSerializedData.writeString(this.slug);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(-1311015810);
+                return;
+            case 1:
+                outputSerializedData.writeInt32(1251338318);
+                return;
+            default:
+                outputSerializedData.writeInt32(423314455);
+                return;
+        }
     }
 }

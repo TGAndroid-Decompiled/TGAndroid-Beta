@@ -1,17 +1,10 @@
 package defpackage;
-public final class xlg implements t68 {
-    public static final xlg a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, new zrf(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class xlg extends i4i {
+    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(amg.class, Thread.class, "a");
+    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(amg.class, amg.class, "b");
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(gmg.class, amg.class, "c");
+    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(gmg.class, slg.class, "b");
+    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(gmg.class, Object.class, "a");
 }

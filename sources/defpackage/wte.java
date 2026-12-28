@@ -1,74 +1,142 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.zip.Inflater;
-public final class wte implements uyb {
-    public static final i93 e;
-    public final te8 a = new te8();
-    public final te8 b = new te8();
-    public final vte c;
-    public Inflater d;
+import android.graphics.drawable.ShapeDrawable;
+import android.media.AudioRecordingConfiguration;
+import android.view.View;
+import com.google.firebase.datatransport.TransportRegistrar;
+import java.io.InputStream;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TurnCustomizer;
+public final class wte implements re, zje, ake, a66, Vector.TLDeserializer, q0f, ps2, NativeLifecycleLock.NativeDisposer, f05, dtf {
+    public final byte a;
 
-    static {
-        vv4 vv4Var = t06.b;
-        e = new i93(-9223372036854775807L, -9223372036854775807L, tq9.e);
+    public wte(byte b) {
+        this.a = b;
     }
 
-    public wte(List list) {
-        String[] split;
-        int i;
-        vte vteVar = new vte();
-        this.c = vteVar;
-        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
-        String str = ghe.a;
-        for (String str2 : trim.split("\\r?\\n", -1)) {
-            if (str2.startsWith("palette: ")) {
-                String[] split2 = str2.substring(9).split(",", -1);
-                vteVar.f = new int[split2.length];
-                for (int i2 = 0; i2 < split2.length; i2++) {
-                    int[] iArr = vteVar.f;
-                    try {
-                        i = Integer.parseInt(split2[i2].trim(), 16);
-                    } catch (RuntimeException e2) {
-                        rmf.h("VobsubParser", "Parsing color failed", e2);
-                        i = 0;
-                    }
-                    iArr[i2] = i;
-                }
-            } else if (str2.startsWith("size: ")) {
-                String[] split3 = str2.substring(6).trim().split("x", -1);
-                if (split3.length != 2) {
-                    rmf.g("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
-                } else {
-                    try {
-                        vteVar.g = Integer.parseInt(split3[0]);
-                        vteVar.h = Integer.parseInt(split3[1]);
-                        vteVar.d = true;
-                    } catch (RuntimeException e3) {
-                        rmf.h("VobsubParser", "Parsing IDX failed", e3);
-                    }
-                }
-            }
+    public static AudioRecordingConfiguration d(Object obj) {
+        return (AudioRecordingConfiguration) obj;
+    }
+
+    public static void g() {
+        throw new ClassCastException();
+    }
+
+    public static void h(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static void i(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static void j(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    public static void l(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static void n(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    @Override
+    public final InputStream a() {
+        return a.b.getResources().openRawResource(2131623998);
+    }
+
+    @Override
+    public final void b(int i, View view) {
+        oxe oxeVar = (oxe) view;
+        ShapeDrawable shapeDrawable = oxeVar.m0;
+        if (shapeDrawable != null) {
+            shapeDrawable.getPaint().setColor(i);
+            oxeVar.m0.invalidateSelf();
         }
     }
 
     @Override
-    public final jyb p(int i, int i2, byte[] bArr) {
-        return ayb.d(this, bArr, i2);
+    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 6:
+                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+            default:
+                return Vector.Long.TLDeserialize(inputSerializedData, i, z);
+        }
     }
 
     @Override
-    public final void u(byte[] r26, int r27, int r28, defpackage.tyb r29, defpackage.fy2 r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wte.u(byte[], int, int, tyb, fy2):void");
+    public final void dispose(long j) {
+        TurnCustomizer.lambda$dispose$0(j);
     }
 
     @Override
-    public final int w() {
-        return 2;
+    public final int f(View view) {
+        ShapeDrawable shapeDrawable = ((oxe) view).m0;
+        if (shapeDrawable != null) {
+            return shapeDrawable.getPaint().getColor();
+        }
+        return 0;
     }
 
     @Override
-    public final void reset() {
+    public final Object k(Object obj) {
+        Integer num = (Integer) obj;
+        int i = a5f.W1;
+        return 0;
+    }
+
+    @Override
+    public final void o(Exception exc) {
+        tg4.g(exc, true);
+    }
+
+    @Override
+    public final Object r0(un2 un2Var) {
+        m0f lambda$getComponents$0;
+        m0f lambda$getComponents$1;
+        m0f lambda$getComponents$2;
+        switch (this.a) {
+            case 8:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(un2Var);
+                return lambda$getComponents$0;
+            case 9:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(un2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(un2Var);
+                return lambda$getComponents$2;
+        }
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        switch (this.a) {
+            case 0:
+                zeVar.dismiss();
+                return;
+            case 1:
+                zeVar.dismiss();
+                return;
+            case 23:
+                zeVar.dismiss();
+                return;
+            default:
+                zeVar.dismiss();
+                return;
+        }
+    }
+
+    @Override
+    public final void c(Exception exc) {
     }
 }

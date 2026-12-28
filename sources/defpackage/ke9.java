@@ -1,4 +1,5 @@
 package defpackage;
-public interface ke9 {
-    Object get();
+
+import android.graphics.drawable.Drawable;
+public abstract class ke9 extends Drawable {
 }

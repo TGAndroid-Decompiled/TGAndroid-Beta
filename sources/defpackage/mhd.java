@@ -1,38 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mhd extends TLMethod {
-    public TLRPC.InputChannel channel;
-    public int limit;
-    public int msg_id;
-    public String offset;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        spc spcVar;
-        if (-1828487648 != i) {
-            spcVar = null;
-        } else {
-            spcVar = new spc();
-        }
-        return (spc) TLObject.TLdeserialize("stats.publicForwards", spcVar, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class mhd extends lhd {
+    public ArrayList<xrc> albums;
+    public long hash;
 
     @Override
     public final String getName() {
-        return "stats.getMessagePublicForwards";
+        return "stories.albums";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.albums = Vector.deserialize(inputSerializedData, new dhd((byte) 2), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1595212100);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-1013417414);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.albums);
     }
 }

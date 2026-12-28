@@ -1,30 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class f9d extends TLMethod {
-    public int msg_id;
-    public TLRPC.InputPeer peer;
-    public int read_max_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class f9d extends d9d {
+    public ArrayList<Integer> colors;
 
     @Override
     public final String getName() {
-        return "messages.readDiscussion";
+        return "help.peerColorSet";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.colors = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-147740172);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        outputSerializedData.writeInt32(this.read_max_id);
+        outputSerializedData.writeInt32(639736408);
+        Vector.serializeInt(outputSerializedData, this.colors);
     }
 }

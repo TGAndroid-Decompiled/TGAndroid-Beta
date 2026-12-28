@@ -1,23 +1,51 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
+import android.util.Log;
+import android.view.animation.Interpolator;
+import androidx.recyclerview.widget.RecyclerView;
 public final class fg9 {
-    public Bitmap a;
+    public int a;
     public int b;
-    public final Rect c = new Rect();
+    public int c;
     public int d;
-    public int e;
-    public float f;
-    public boolean[] g;
-    public float[] h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public float[] m;
-    public float[] n;
-    public float[] o;
-    public boolean[] p;
-    public int[] q;
+    public Interpolator e;
+    public boolean f;
+    public int g;
+
+    public final void a(RecyclerView recyclerView) {
+        int i = this.d;
+        if (i >= 0) {
+            this.d = -1;
+            recyclerView.h0(i);
+            this.f = false;
+        } else if (this.f) {
+            Interpolator interpolator = this.e;
+            if (interpolator != null && this.c < 1) {
+                vce.b("If you provide an interpolator, you must set a positive duration");
+                return;
+            }
+            int i2 = this.c;
+            if (i2 >= 1) {
+                recyclerView.v0.b(this.a, this.b, i2, interpolator);
+                int i3 = this.g + 1;
+                this.g = i3;
+                if (i3 > 10) {
+                    Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
+                }
+                this.f = false;
+                return;
+            }
+            vce.b("Scroll duration must be a positive number");
+        } else {
+            this.g = 0;
+        }
+    }
+
+    public final void b(int i, int i2, int i3, Interpolator interpolator) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.e = interpolator;
+        this.f = true;
+    }
 }

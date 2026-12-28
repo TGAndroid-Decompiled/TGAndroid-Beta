@@ -1,39 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class jj6 {
-    public StringBuilder d;
-    public String e;
-    public String f;
-    public char g;
-    public StringBuilder h;
-    public int a = 1;
-    public final StringBuilder b = new StringBuilder();
-    public final ArrayList c = new ArrayList();
-    public boolean i = false;
+import android.content.Context;
+public final class jj6 extends uqa {
+    public final qj6 n2;
 
-    public final void a() {
-        String str;
-        if (!this.i) {
-            return;
-        }
-        String a = qb4.a(this.f);
-        StringBuilder sb = this.h;
-        if (sb != null) {
-            str = qb4.a(sb.toString());
-        } else {
-            str = null;
-        }
-        String str2 = this.e;
-        ?? ew6Var = new ew6();
-        ew6Var.g = str2;
-        ew6Var.h = a;
-        ew6Var.i = str;
-        this.c.add(ew6Var);
-        this.d = null;
-        this.i = false;
-        this.e = null;
-        this.f = null;
-        this.h = null;
+    public jj6(qj6 qj6Var, Context context, nqa nqaVar, qj6 qj6Var2, ij6 ij6Var, wie wieVar) {
+        super(context, 0L, nqaVar, 0, null, null, null, 8, 0, qj6Var2, ij6Var, 0, wieVar, null);
+        this.n2 = qj6Var;
+    }
+
+    @Override
+    public final boolean I() {
+        return true;
+    }
+
+    @Override
+    public final int P0() {
+        return 32;
+    }
+
+    @Override
+    public final int g1() {
+        return 3;
+    }
+
+    @Override
+    public final uac getStoriesArea() {
+        return this.n2.W0;
     }
 }

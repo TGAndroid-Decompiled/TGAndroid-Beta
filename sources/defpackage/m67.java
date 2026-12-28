@@ -1,23 +1,24 @@
 package defpackage;
 
-import java.util.HashSet;
-public abstract class m67 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
+import java.util.ArrayList;
+public final class m67 implements f67 {
+    public final gs6 a;
+    public int d;
+    public boolean e;
+    public final ArrayList c = new ArrayList();
+    public final Object b = new Object();
 
-    public static synchronized void a(String str) {
-        synchronized (m67.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
+    public m67(ri0 ri0Var, boolean z) {
+        this.a = new gs6(ri0Var, z);
     }
 
-    public static synchronized String b() {
-        String str;
-        synchronized (m67.class) {
-            str = b;
-        }
-        return str;
+    @Override
+    public final Object a() {
+        return this.b;
+    }
+
+    @Override
+    public final cne b() {
+        return this.a.o;
     }
 }

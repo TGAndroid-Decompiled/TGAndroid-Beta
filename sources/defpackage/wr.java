@@ -1,12 +1,18 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.widget.ThemedSpinnerAdapter;
-import j$.util.Objects;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+import java.util.Locale;
 public abstract class wr {
-    public static void a(ThemedSpinnerAdapter themedSpinnerAdapter, Resources.Theme theme) {
-        if (!Objects.equals(themedSpinnerAdapter.getDropDownViewTheme(), theme)) {
-            themedSpinnerAdapter.setDropDownViewTheme(theme);
-        }
+    public static Drawable[] a(TextView textView) {
+        return textView.getCompoundDrawablesRelative();
+    }
+
+    public static void b(TextView textView, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        textView.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
+    }
+
+    public static void c(TextView textView, Locale locale) {
+        textView.setTextLocale(locale);
     }
 }

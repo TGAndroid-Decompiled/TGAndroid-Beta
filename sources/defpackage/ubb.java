@@ -1,27 +1,20 @@
 package defpackage;
-public final class ubb implements Runnable {
-    public final byte a;
-    public final geb b;
-    public final hoc c;
 
-    public ubb(geb gebVar, hoc hocVar, byte b) {
-        this.a = b;
-        this.b = gebVar;
-        this.c = hocVar;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class ubb extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final wie b;
+
+    public ubb(int i, wie wieVar) {
+        this.a = i;
+        this.b = wieVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hoc hocVar = this.c;
-        geb gebVar = this.b;
-        switch (b) {
-            case 0:
-                kq7.w1(gebVar.a).f4(hocVar.updates, false);
-                return;
-            default:
-                kq7.w1(gebVar.a).f4(hocVar.updates, false);
-                return;
-        }
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(aje.u0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

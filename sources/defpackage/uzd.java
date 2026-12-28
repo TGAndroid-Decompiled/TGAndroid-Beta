@@ -1,35 +1,27 @@
 package defpackage;
-public enum uzd extends u0e {
-    public uzd() {
-        super("CommentEndDash", 47);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class uzd extends TLMethod {
+    public int id;
+    public p5c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return pcd.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        uxd uxdVar = eydVar.n;
-        char d = in1Var.d();
-        tzd tzdVar = u0e.n0;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != 65535) {
-                    StringBuilder sb = uxdVar.e;
-                    sb.append('-');
-                    sb.append(d);
-                    eydVar.c = tzdVar;
-                    return;
-                }
-                eydVar.l(this);
-                eydVar.i();
-                eydVar.c = u0e.a;
-                return;
-            }
-            eydVar.c = u0e.p0;
-            return;
-        }
-        eydVar.m(this);
-        StringBuilder sb2 = uxdVar.e;
-        sb2.append('-');
-        sb2.append((char) 65533);
-        eydVar.c = tzdVar;
+    public final String getName() {
+        return "messages.getRichMessage";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1343580623);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

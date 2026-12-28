@@ -2,53 +2,22 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class uad extends TLMethod {
-    public boolean emojis;
-    public String emoticon;
-    private int flags;
-    public long hash;
-    public ArrayList<String> lang_code;
-    public int limit;
-    public int offset;
-    public String q;
+public abstract class uad extends TLObject {
+    public ArrayList<tub> chats = new ArrayList<>();
+    public int count;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2100698480) {
-            if (i != 1611711796) {
-                tLObject = null;
+    public static uad a(InputSerializedData inputSerializedData, int i, boolean z) {
+        uad uadVar;
+        if (i != -1663561404) {
+            if (i != 1694474197) {
+                uadVar = null;
             } else {
-                tLObject = new TLObject();
+                uadVar = new uad();
             }
         } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.stickers = new ArrayList<>();
-            tLObject = tLObject2;
+            uadVar = new uad();
         }
-        return (emc) TLObject.TLdeserialize("messages.FoundStickers", tLObject, inputSerializedData, i, z);
-    }
-
-    @Override
-    public final String getName() {
-        return "messages.searchStickers";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(699516522);
-        int flag = TLObject.setFlag(this.flags, 1, this.emojis);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.q);
-        outputSerializedData.writeString(this.emoticon);
-        Vector.serializeString(outputSerializedData, this.lang_code);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
-        outputSerializedData.writeInt64(this.hash);
+        return (uad) TLObject.TLdeserialize("messages.Chats", uadVar, inputSerializedData, i, z);
     }
 }

@@ -1,52 +1,134 @@
 package defpackage;
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class wbe extends d6 {
-    public final ybe a;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class wbe implements Vector.TLDeserializer {
+    public final byte a;
 
-    public wbe(ybe ybeVar) {
-        this.a = ybeVar;
+    public wbe(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void b(int i) {
-        String M0;
-        yw5 yw5Var;
-        ybe ybeVar = this.a;
-        if (i == -1) {
-            if (ybeVar.M >= 0) {
-                yw5Var = ((e) ybeVar).parentLayout;
-                if (yw5Var.getFragmentStack().size() == 1) {
-                    ybeVar.P0();
-                    return;
+    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject = null;
+        TLObject tLObject2 = null;
+        TLObject tLObject3 = null;
+        TLObject tLObject4 = null;
+        ypb ypbVar = null;
+        switch (this.a) {
+            case 0:
+                if (-103410961 != i) {
+                    int i2 = cjd.a;
+                } else {
+                    tLObject = new TLObject();
                 }
-            }
-            ybeVar.finishFragment();
-        } else if (i == 2) {
-            ybeVar.K0();
-        } else if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ybeVar.getParentActivity());
-            TL_account.Password password = ybeVar.X;
-            if (password != null && password.has_password) {
-                M0 = qo6.M0(2131752529, null);
-            } else {
-                M0 = qo6.M0(2131752521, null);
-            }
-            String M02 = qo6.M0(2131752528, null);
-            String M03 = qo6.M0(2131754946, null);
-            df dfVar = alertDialog$Builder.a;
-            dfVar.X = M0;
-            dfVar.V = M02;
-            alertDialog$Builder.j(M03, new ryb(this, (byte) 15));
-            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
-            ybeVar.showDialog(dfVar);
-            TextView textView = (TextView) dfVar.d(-1);
-            if (textView != null) {
-                qsd.X(textView, ord.k7, null);
-            }
+                return (cjd) TLObject.TLdeserialize("wallet.holderDc", tLObject, inputSerializedData, i, z);
+            case 1:
+                switch (i) {
+                    case -1020528102:
+                        ypbVar = ypb.attachMenuPeerTypeBotPM;
+                        break;
+                    case -247016673:
+                        ypbVar = ypb.attachMenuPeerTypePM;
+                        break;
+                    case 84480319:
+                        ypbVar = ypb.attachMenuPeerTypeChat;
+                        break;
+                    case 2080104188:
+                        ypbVar = ypb.attachMenuPeerTypeBroadcast;
+                        break;
+                    case 2104224014:
+                        ypbVar = ypb.attachMenuPeerTypeSameBotPM;
+                        break;
+                }
+                if (ypbVar == null) {
+                    TLParseException.doThrowOrLog(inputSerializedData, "AttachMenuPeerType", i, z);
+                }
+                return ypbVar;
+            case 2:
+                return qpb.a(inputSerializedData, i, z);
+            case 3:
+                return oqb.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return wlc.a(inputSerializedData, i, z);
+            case 5:
+                return g1d.a(inputSerializedData, i, z);
+            case 6:
+                return qzc.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.ChatParticipant.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.DocumentAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return p5c.a(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.PhotoSize.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                int i3 = dkc.a;
+                if (i != -1225711938) {
+                    if (i == 1596792306) {
+                        tLObject4 = new TLObject();
+                    }
+                } else {
+                    tLObject4 = new TLObject();
+                }
+                return (dkc) TLObject.TLdeserialize("PremiumSubscriptionOption", tLObject4, inputSerializedData, i, z);
+            case 13:
+                return tub.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.InputMedia.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return h3c.a(inputSerializedData, i, z);
+            case 16:
+                return mac.a(inputSerializedData, i, z);
+            case 17:
+                return ysc.a(inputSerializedData, i, z);
+            case 18:
+                return efc.a(inputSerializedData, i, z);
+            case 19:
+                return lsc.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.ReactionCount.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return kfc.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return frb.a(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.Message.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return qrc.a(inputSerializedData, i, z);
+            case 25:
+                if (-50416996 != i) {
+                    int i4 = prc.a;
+                } else {
+                    ?? tLObject5 = new TLObject();
+                    tLObject5.keyword = new ArrayList<>();
+                    tLObject3 = tLObject5;
+                }
+                return (prc) TLObject.TLdeserialize("stickerKeyword", tLObject3, inputSerializedData, i, z);
+            case 26:
+                return pjc.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                if (2002815875 != i) {
+                    int i5 = kac.a;
+                } else {
+                    ?? tLObject6 = new TLObject();
+                    tLObject6.buttons = new ArrayList<>();
+                    tLObject2 = tLObject6;
+                }
+                return (kac) TLObject.TLdeserialize("keyboardButtonRow", tLObject2, inputSerializedData, i, z);
+            default:
+                return hsc.TLdeserialize(inputSerializedData, i, z);
         }
     }
 }

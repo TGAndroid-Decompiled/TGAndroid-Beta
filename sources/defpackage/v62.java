@@ -1,33 +1,42 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class v62 extends AnimatorListenerAdapter {
-    public final byte a = 0;
-    public final w62 b;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class v62 extends r7 {
+    public final byte F0;
+    public final uv7 G0;
 
-    public v62(w62 w62Var) {
-        this.b = w62Var;
+    public v62(FrameLayout frameLayout, Context context, r6 r6Var, wie wieVar, byte b) {
+        super(context, r6Var, 0, 0, false, wieVar);
+        this.F0 = b;
+        this.G0 = (uv7) frameLayout;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        w62 w62Var = this.b;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        byte b = this.F0;
+        uv7 uv7Var = this.G0;
         switch (b) {
             case 0:
-                ((y62) w62Var.d).Y.e();
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) uv7Var).R.getText());
+                return;
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((cz4) uv7Var).H.getText());
                 return;
             default:
-                it4 it4Var = w62Var.b;
-                it4Var.setAlpha(1.0f);
-                ap9.w0(it4Var);
-                ((y62) w62Var.d).b0.N.removeView(it4Var);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((ple) uv7Var).h.getText());
                 return;
         }
     }
 
-    public v62(w62 w62Var, ap9 ap9Var) {
-        this.b = w62Var;
+    public v62(ple pleVar, Context context, r6 r6Var) {
+        super(context, r6Var, 0);
+        this.F0 = (byte) 2;
+        this.G0 = pleVar;
     }
 }

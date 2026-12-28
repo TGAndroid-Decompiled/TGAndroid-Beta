@@ -1,20 +1,44 @@
 package defpackage;
-public final class l8f {
-    public final l7f a;
-    public final float[] b;
-    public final float[] c;
-    public final double d;
-    public final double e;
-    public final boolean f;
-    public final float[] g;
 
-    public l8f(l7f l7fVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
-        this.a = l7fVar;
-        this.b = fArr;
-        this.c = fArr2;
-        this.d = d;
-        this.e = d2;
-        this.f = z;
-        this.g = fArr3;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class l8f extends c4 {
+    public static final Parcelable.Creator<l8f> CREATOR = new sbg((byte) 23);
+    public final int a;
+    public final short b;
+    public final short c;
+
+    public l8f(int i, short s, short s2) {
+        this.a = i;
+        this.b = s;
+        this.c = s2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof l8f)) {
+            return false;
+        }
+        l8f l8fVar = (l8f) obj;
+        if (this.a != l8fVar.a || this.b != l8fVar.b || this.c != l8fVar.c) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Short.valueOf(this.b), Short.valueOf(this.c)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        wwh.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        wwh.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        wwh.s(parcel, r);
     }
 }

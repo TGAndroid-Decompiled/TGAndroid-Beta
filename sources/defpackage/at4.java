@@ -1,54 +1,31 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.SparseBooleanArray;
-public final class at4 {
-    public final SparseBooleanArray a;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public class at4 extends CharacterStyle implements UpdateAppearance {
+    public int a;
+    public int b;
+    public float c;
+    public final wie d;
 
-    public at4(SparseBooleanArray sparseBooleanArray) {
-        this.a = sparseBooleanArray;
+    public at4(int i, wie wieVar) {
+        this.c = 1.0f;
+        this.b = i;
+        this.d = wieVar;
     }
 
-    public final int a(int i) {
-        SparseBooleanArray sparseBooleanArray = this.a;
-        i4h.j(i, sparseBooleanArray.size());
-        return sparseBooleanArray.keyAt(i);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof at4) {
-                at4 at4Var = (at4) obj;
-                SparseBooleanArray sparseBooleanArray = at4Var.a;
-                int i = Build.VERSION.SDK_INT;
-                SparseBooleanArray sparseBooleanArray2 = this.a;
-                if (i < 24) {
-                    if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
-                        for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
-                            if (a(i2) == at4Var.a(i2)) {
-                            }
-                        }
-                        return true;
-                    }
-                } else {
-                    return sparseBooleanArray2.equals(sparseBooleanArray);
-                }
-            }
-            return false;
+    @Override
+    public void updateDrawState(TextPaint textPaint) {
+        this.a = aje.q1(this.c, aje.u0(this.b, this.d));
+        int color = textPaint.getColor();
+        int i = this.a;
+        if (color != i) {
+            textPaint.setColor(i);
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        SparseBooleanArray sparseBooleanArray = this.a;
-        if (i < 24) {
-            int size = sparseBooleanArray.size();
-            for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-                size = (size * 31) + a(i2);
-            }
-            return size;
-        }
-        return sparseBooleanArray.hashCode();
+    public at4(int i) {
+        this(i, null);
     }
 }

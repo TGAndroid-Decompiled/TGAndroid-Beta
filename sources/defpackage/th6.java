@@ -1,87 +1,108 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-public final class th6 {
-    public mw2 a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
+public final class th6 extends ReplacementSpan {
+    public final int a;
+    public View b;
+    public final qh6 c;
+    public final int d;
+    public float e;
+    public float f;
+    public float h;
+    public boolean n;
+    public boolean r;
 
-    public final void a() {
-        int j;
-        boolean z = this.d;
-        mw2 mw2Var = this.a;
-        if (z) {
-            j = mw2Var.f();
+    public th6(View view, int i, int i2, wie wieVar) {
+        this.e = 1.0f;
+        this.f = -1.0f;
+        this.h = 1.0f;
+        this.n = false;
+        this.b = view;
+        this.a = i;
+        this.d = i2;
+        qh6 qh6Var = new qh6(wieVar);
+        this.c = qh6Var;
+        qh6Var.k(4.0f);
+    }
+
+    public final void a(int i, int i2) {
+        this.r = false;
+        Integer valueOf = Integer.valueOf(i);
+        qh6 qh6Var = this.c;
+        qh6Var.o = valueOf;
+        qh6Var.p = Integer.valueOf(i2);
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int alpha;
+        View view;
+        boolean z = this.n;
+        int i6 = this.a;
+        if (z && (view = this.b) != null && view.getMeasuredWidth() > 0) {
+            i6 = ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i6;
+        }
+        float f2 = this.f;
+        int i7 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
+        qh6 qh6Var = this.c;
+        if (i7 > 0) {
+            float f3 = (i3 + i5) / 2.0f;
+            int i8 = (int) f;
+            float f4 = f2 / 2.0f;
+            qh6Var.setBounds(i8, (int) (f3 - f4), i6 + i8, (int) (f4 + f3));
         } else {
-            j = mw2Var.j();
+            int i9 = (int) f;
+            float z2 = rh4.z(1.0f, this.e, ss6.A(2.0f, i5, i3) / 2.0f, i3);
+            float f5 = this.d;
+            qh6Var.setBounds(i9, (int) (z2 + f5), i6 + i9, (int) (((i5 - nm.M(2.0f)) - ((1.0f - this.e) * (ss6.A(2.0f, i5, i3) / 2.0f))) + f5));
         }
-        this.c = j;
-    }
-
-    public final void b(int i, View view) {
-        int k;
-        mw2 mw2Var = this.a;
-        int i2 = 0;
-        if (Integer.MIN_VALUE == mw2Var.a) {
-            k = 0;
+        if (this.r && paint != null) {
+            int color = paint.getColor();
+            qh6Var.g(aje.q1(0.1f, color), aje.q1(0.25f, color));
+        }
+        if (paint == null) {
+            alpha = 255;
         } else {
-            k = mw2Var.k() - mw2Var.a;
+            alpha = paint.getAlpha();
         }
-        if (k >= 0) {
-            boolean z = this.d;
-            mw2 mw2Var2 = this.a;
-            if (z) {
-                int a = mw2Var2.a(view);
-                mw2 mw2Var3 = this.a;
-                if (Integer.MIN_VALUE != mw2Var3.a) {
-                    i2 = mw2Var3.k() - mw2Var3.a;
-                }
-                this.c = i2 + a;
-            } else {
-                this.c = mw2Var2.d(view);
-            }
-            this.b = i;
-            return;
-        }
-        this.b = i;
-        boolean z2 = this.d;
-        mw2 mw2Var4 = this.a;
-        if (z2) {
-            int f = (mw2Var4.f() - k) - this.a.a(view);
-            this.c = this.a.f() - f;
-            if (f > 0) {
-                int b = this.c - this.a.b(view);
-                int j = this.a.j();
-                int min = b - (Math.min(this.a.d(view) - j, 0) + j);
-                if (min < 0) {
-                    this.c = Math.min(f, -min) + this.c;
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        int d = mw2Var4.d(view);
-        int j2 = d - this.a.j();
-        this.c = d;
-        if (j2 > 0) {
-            int f2 = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
-            if (f2 < 0) {
-                this.c -= Math.min(j2, -f2);
-            }
+        qh6Var.setAlpha((int) (alpha * this.h));
+        qh6Var.draw(canvas);
+        View view2 = this.b;
+        if (view2 != null) {
+            view2.invalidate();
         }
     }
 
-    public final void c() {
-        this.b = -1;
-        this.c = Integer.MIN_VALUE;
-        this.d = false;
-        this.e = false;
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        View view;
+        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = (int) fontMetrics.ascent;
+            fontMetricsInt.bottom = (int) fontMetrics.bottom;
+            fontMetricsInt.descent = (int) fontMetrics.descent;
+            fontMetricsInt.leading = (int) fontMetrics.leading;
+            fontMetricsInt.top = (int) fontMetrics.top;
+        }
+        boolean z = this.r;
+        qh6 qh6Var = this.c;
+        if (z || (qh6Var.o == null && qh6Var.p == null)) {
+            this.r = true;
+            int color = paint.getColor();
+            qh6Var.g(aje.q1(0.1f, color), aje.q1(0.25f, color));
+        }
+        boolean z2 = this.n;
+        int i3 = this.a;
+        if (z2 && (view = this.b) != null && view.getMeasuredWidth() > 0) {
+            return ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i3;
+        }
+        return i3;
     }
 
-    public final String toString() {
-        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
+    public th6(int i, View view) {
+        this(view, i, nm.M(2.0f), null);
     }
 }

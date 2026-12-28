@@ -1,46 +1,31 @@
 package defpackage;
-public enum kzd extends u0e {
-    public kzd() {
-        super("AttributeValue_singleQuoted", 38);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class kzd extends TLMethod {
+    public int folder_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        vcd vcdVar;
+        if (-1488325659 != i) {
+            vcdVar = null;
+        } else {
+            vcdVar = new vcd();
+        }
+        return (vcd) TLObject.TLdeserialize("messages.peerDialogs", vcdVar, inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        String g = in1Var.g(u0e.I0);
-        int length = g.length();
-        zxd zxdVar = eydVar.i;
-        if (length > 0) {
-            zxdVar.w(g);
-        } else {
-            zxdVar.j = true;
-        }
-        char d = in1Var.d();
-        if (d != 0) {
-            if (d != 65535) {
-                if (d != '&') {
-                    if (d != '\'') {
-                        eydVar.i.v(d);
-                        return;
-                    } else {
-                        eydVar.c = u0e.h0;
-                        return;
-                    }
-                }
-                int[] c = eydVar.c('\'', true);
-                zxd zxdVar2 = eydVar.i;
-                if (c != null) {
-                    zxdVar2.x(c);
-                    return;
-                } else {
-                    zxdVar2.v('&');
-                    return;
-                }
-            }
-            eydVar.l(this);
-            eydVar.c = u0e.a;
-            return;
-        }
-        eydVar.m(this);
-        eydVar.i.v((char) 65533);
+    public final String getName() {
+        return "messages.getPinnedDialogs";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-692498958);
+        outputSerializedData.writeInt32(this.folder_id);
     }
 }

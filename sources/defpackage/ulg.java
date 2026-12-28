@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class ulg {
-    public static final sm2 a(xqa xqaVar) {
-        xqaVar.getClass();
-        if (xqaVar instanceof yqa) {
-            return a(((yqa) xqaVar).a);
+public final class ulg implements mz7 {
+    public static final ulg a = new Object();
+
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

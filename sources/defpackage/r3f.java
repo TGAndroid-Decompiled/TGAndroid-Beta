@@ -1,14 +1,4 @@
 package defpackage;
-
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class r3f extends FrameLayout implements hrd {
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ord.U6));
-    }
-
-    @Override
-    public final void updateColors() {
-    }
+public abstract class r3f extends kz2 {
+    public static final int c = 0;
 }

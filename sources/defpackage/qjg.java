@@ -1,17 +1,58 @@
 package defpackage;
-public final class qjg implements t68 {
-    public static final qjg a = new Object();
+public final class qjg extends dkg {
+    public final transient dkg r;
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)));
+    public qjg(dkg dkgVar) {
+        super((byte) 4);
+        this.r = dkgVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override
+    public final Object get(int i) {
+        dkg dkgVar = this.r;
+        y3i.a(i, dkgVar.size());
+        return dkgVar.get((dkgVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        dkg dkgVar = this.r;
+        int lastIndexOf = dkgVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
-        throw new ClassCastException();
+        return (dkgVar.size() - 1) - lastIndexOf;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        dkg dkgVar = this.r;
+        int indexOf = dkgVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
+        }
+        return (dkgVar.size() - 1) - indexOf;
+    }
+
+    @Override
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override
+    public final dkg y() {
+        return this.r;
+    }
+
+    @Override
+    public final dkg subList(int i, int i2) {
+        dkg dkgVar = this.r;
+        y3i.b(i, i2, dkgVar.size());
+        return dkgVar.subList(dkgVar.size() - i2, dkgVar.size() - i).y();
     }
 }

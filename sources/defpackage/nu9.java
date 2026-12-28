@@ -1,59 +1,43 @@
 package defpackage;
-public final class nu9 implements Runnable {
-    public final byte a;
-    public final su9 b;
 
-    public nu9(su9 su9Var, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class nu9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ou9 b;
+
+    public nu9(ou9 ou9Var, byte b) {
         this.a = b;
-        this.b = su9Var;
+        this.b = ou9Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        su9 su9Var = this.b;
+        ou9 ou9Var = this.b;
         switch (b) {
             case 0:
-                ju9 ju9Var = su9Var.d;
-                if (!ju9Var.l.isEmpty()) {
-                    ju9Var.l.clear();
-                    ju9Var.r();
+                if (ou9Var.h != null) {
+                    ou9Var.h = null;
+                    ou9Var.e = 0.0f;
+                    ou9Var.g();
+                    ou9Var.n.e();
+                    am3 am3Var = ou9Var.a;
+                    if (am3Var != null) {
+                        am3Var.onPause();
+                        ou9Var.a.onFragmentDestroy();
+                        ou9Var.removeAllViews();
+                        ou9Var.a = null;
+                        yv7.e().k(278, new Object[0]);
+                    }
+                    ou9Var.d(false);
                     return;
                 }
-                return;
-            case 1:
-                ju9 ju9Var2 = su9Var.d;
-                if (!ju9Var2.m.isEmpty()) {
-                    ju9Var2.m.clear();
-                    ju9Var2.r();
-                    return;
-                }
-                return;
-            case 2:
-                ju9 ju9Var3 = su9Var.d;
-                if (!ju9Var3.n.isEmpty()) {
-                    ju9Var3.n.clear();
-                    ju9Var3.r();
-                    return;
-                }
-                return;
-            case 3:
-                su9Var.d.w(iu9.b);
-                return;
-            case 4:
-                su9Var.d.w(iu9.d);
-                return;
-            case 5:
-                su9Var.d.w(iu9.e);
                 return;
             default:
-                me5 me5Var = su9Var.e;
-                if (me5Var != null && !me5Var.g && !me5Var.i) {
-                    me5Var.f();
-                }
-                ou9 ou9Var = su9Var.h;
-                if (ou9Var != null) {
-                    ou9Var.run();
+                if (ou9Var.h != null) {
+                    ou9Var.h = null;
+                    ou9Var.d(true);
                     return;
                 }
                 return;

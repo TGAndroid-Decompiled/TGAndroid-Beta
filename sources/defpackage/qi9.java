@@ -1,62 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-public final class qi9 extends TextView {
-    public final byte a;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class qi9 implements TextureView.SurfaceTextureListener {
+    public final tn0 a;
+    public final ui9 b;
 
-    public qi9(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public qi9(ui9 ui9Var, tn0 tn0Var) {
+        this.b = ui9Var;
+        this.a = tn0Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                if (getPaddingLeft() > 0) {
-                    canvas.drawCircle((getPaddingLeft() - an.M(2.5f)) / 2.0f, an.M(10.0f), an.M(2.5f), getPaint());
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (surfaceTexture != null) {
+            ui9 ui9Var = this.b;
+            if (ui9Var.d == null) {
+                si9 si9Var = new si9(ui9Var, surfaceTexture, this.a);
+                ui9Var.d = si9Var;
+                si9Var.n = i;
+                si9Var.r = i2;
+                ui9Var.i();
+                ui9Var.post(new pi9(this, (byte) 1));
+                i68 i68Var = ui9Var.c;
+                if (i68Var.v) {
+                    i68Var.f.f(new g68(i68Var, i68Var.w, (byte) 0));
+                    i68Var.w = null;
+                    i68Var.v = false;
                 }
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+            }
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(an.M(26.0f)), 1073741824));
-                return;
-            case 2:
-            default:
-                super.onMeasure(i, i2);
-                return;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
-                return;
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ui9 ui9Var = this.b;
+        if (ui9Var.d != null && !ui9Var.H) {
+            i68 i68Var = ui9Var.c;
+            i68Var.f.f(new wu7(i68Var, new pi9(this, (byte) 2), (byte) 15));
         }
+        return true;
     }
 
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.a) {
-            case 2:
-                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 3:
-            default:
-                super.setText(charSequence, bufferType);
-                return;
-            case 4:
-                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ui9 ui9Var = this.b;
+        si9 si9Var = ui9Var.d;
+        if (si9Var == null) {
+            return;
         }
+        si9Var.n = i;
+        si9Var.r = i2;
+        ui9Var.i();
+        si9 si9Var2 = ui9Var.d;
+        si9Var2.postRunnable(si9Var2.x);
+        ui9Var.d.postRunnable(new pi9(this, (byte) 0));
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

@@ -1,66 +1,68 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ThemeActivity;
-public final class jw1 implements Runnable {
-    public final byte a;
-    public final bx1 b;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+public abstract class jw1 extends LinearLayout {
+    public ImageView a;
+    public TextView b;
+    public Space c;
+    public boolean d;
 
-    public jw1(bx1 bx1Var, byte b) {
-        this.a = b;
-        this.b = bx1Var;
+    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = imageView;
+            addView(imageView, layoutParams);
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        bx1 bx1Var = this.b;
-        switch (b) {
-            case 0:
-                rx1 rx1Var = bx1Var.a;
-                rx1Var.A5 = null;
-                rx1Var.B5 = null;
-                return;
-            case 1:
-                rx1 rx1Var2 = bx1Var.a;
-                new w19((e) rx1Var2, 8, true).show();
-                rx1Var2.getMessagesController().V3();
-                return;
-            case 2:
-                rx1 rx1Var3 = bx1Var.a;
-                new w19((e) rx1Var3, 8, true).show();
-                rx1Var3.getMessagesController().V3();
-                return;
-            case 3:
-                rx1 rx1Var4 = bx1Var.a;
-                new w19((e) rx1Var4, 8, true).show();
-                rx1Var4.getMessagesController().V3();
-                return;
-            case 4:
-                bx1Var.a.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
-                return;
-            case 5:
-                rx1 rx1Var5 = bx1Var.a;
-                rx1Var5.showDialog(new w19((e) rx1Var5, 39, false));
-                return;
-            case 6:
-                rx1 rx1Var6 = bx1Var.a;
-                rx1Var6.A5 = null;
-                rx1Var6.B5 = null;
-                return;
-            case 7:
-                bx1Var.a.e0.u1();
-                return;
-            case 8:
-                bx1Var.a.e0.u1();
-                return;
-            default:
-                rx1 rx1Var7 = bx1Var.a;
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.b1 = true;
-                rx1Var7.presentFragment(themeActivity);
-                return;
+    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
+        if (this.c == null) {
+            this.c = space;
+            addView(space, layoutParams);
+        }
+    }
+
+    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = textView;
+            addView(textView, layoutParams);
+        }
+    }
+
+    public abstract void d();
+
+    public ImageView getImageView() {
+        return this.a;
+    }
+
+    public TextView getTextView() {
+        return this.b;
+    }
+
+    public void setEditButton(boolean z) {
+        this.d = z;
+    }
+
+    public void setOnlyIconMode(boolean z) {
+        int i;
+        TextView textView = this.b;
+        int i2 = 0;
+        if (textView != null) {
+            if (z) {
+                i = 8;
+            } else {
+                i = 0;
+            }
+            textView.setVisibility(i);
+        }
+        Space space = this.c;
+        if (space != null) {
+            if (z) {
+                i2 = 8;
+            }
+            space.setVisibility(i2);
         }
     }
 }

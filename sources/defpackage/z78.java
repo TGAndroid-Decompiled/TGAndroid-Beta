@@ -1,28 +1,66 @@
 package defpackage;
-public final class z78 implements qd1 {
-    public final ty4 a;
-    public final a88 b;
 
-    public z78(a88 a88Var, ty4 ty4Var) {
-        this.b = a88Var;
-        this.a = ty4Var;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class z78 extends Drawable implements Drawable.Callback {
+    public final in0 a;
+    public final RectF b = new RectF();
+    public int c = 255;
+
+    public z78(in0 in0Var) {
+        this.a = in0Var;
+        in0Var.setCallback(this);
     }
 
     @Override
-    public final void cancel() {
-        a88 a88Var = this.b;
-        ju juVar = a88Var.b;
-        ty4 ty4Var = this.a;
-        juVar.remove(ty4Var);
-        if (i46.a(a88Var.c, ty4Var)) {
-            ty4Var.a();
-            a88Var.c = null;
-        }
-        ty4Var.b.remove(this);
-        u05 u05Var = ty4Var.c;
-        if (u05Var != null) {
-            u05Var.invoke();
-        }
-        ty4Var.c = null;
+    public final void draw(Canvas canvas) {
+        this.a.draw(canvas);
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
+        float f = this.c / 255.0f;
+        u79.c(canvas, rectF, min, f);
+        u79.a(min, f, 0, canvas, rectF);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.c = i;
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.getClass();
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

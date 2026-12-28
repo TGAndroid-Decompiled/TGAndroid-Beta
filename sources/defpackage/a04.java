@@ -1,120 +1,257 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.util.SparseArray;
 import android.view.View;
+import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public class a04 extends View {
-    public final eod a;
-    public final Drawable b;
-    public final ImageReceiver c;
-    public final Rect d;
-    public final RectF e;
-    public eo0 f;
+public final class a04 extends kf9 {
+    public static final int r3 = 0;
+    public m27 i3;
+    public boolean j3;
+    public float k3;
+    public float l3;
+    public boolean m3;
+    public final SparseArray n3;
+    public final ArrayList o3;
+    public final wq p3;
+    public final PorterDuffColorFilter q3;
 
-    public a04(Context context, String str) {
-        super(context);
-        this.d = new Rect();
-        this.e = new RectF();
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        imageReceiver.p0(an.M(22.66f));
-        this.a = new eod(str, 14.0f, an.o());
-        Drawable e = w50.e(context, 2131230876);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    public a04(Context context) {
+        super(context, null);
+        this.m3 = false;
+        this.n3 = new SparseArray();
+        this.o3 = new ArrayList();
+        this.p3 = new wq(this, (byte) 4);
+        this.q3 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
     }
 
-    public final void a(TLRPC.Photo photo, Object obj) {
-        TLRPC.PhotoSize y = hk4.y(photo.sizes, an.M(48.0f), false, null, true);
-        TLRPC.PhotoSize y2 = hk4.y(photo.sizes, an.M(24.0f), false, y, false);
-        this.c.Y(oz5.i(y, photo), "24_24", oz5.i(y2, photo), "24_24", null, 0L, null, obj, 0);
+    public final void I1(int i, int i2) {
+        int i3;
+        if (this.i3 != null && (getLayoutManager() instanceof nd5)) {
+            nd5 nd5Var = (nd5) getLayoutManager();
+            View m = nd5Var.m(i);
+            int K0 = nd5Var.K0();
+            if ((m == null && Math.abs(i - K0) > nd5Var.J * 9.0f) || !fna.c()) {
+                m27 m27Var = this.i3;
+                if (nd5Var.K0() < i) {
+                    i3 = 0;
+                } else {
+                    i3 = 1;
+                }
+                m27Var.b = i3;
+                this.i3.d(i, i2, false, false);
+                return;
+            }
+            yz3 yz3Var = new yz3((byte) 0, getContext(), this);
+            yz3Var.a = i;
+            yz3Var.p = i2;
+            nd5Var.v0(yz3Var);
+        }
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) && motionEvent.getAction() == 0) {
-            return false;
+    public final void dispatchDraw(Canvas canvas) {
+        SparseArray sparseArray;
+        ArrayList arrayList;
+        int i;
+        wq wqVar;
+        ArrayList arrayList2;
+        cn cnVar;
+        ImageReceiver imageReceiver;
+        int top;
+        ArrayList arrayList3;
+        if (getVisibility() != 0) {
+            return;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        int saveCount = canvas.getSaveCount();
+        canvas.save();
+        float f = 0.0f;
+        canvas.clipRect(0.0f, this.k3, getWidth(), this.l3);
+        if (!this.j3) {
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            return;
+        }
+        Rect rect = this.I1;
+        if (!rect.isEmpty()) {
+            this.F1.setBounds(rect);
+            canvas.save();
+            ov2 ov2Var = this.q2;
+            if (ov2Var != null) {
+                ov2Var.accept(canvas);
+            }
+            this.F1.draw(canvas);
+            canvas.restore();
+        }
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            sparseArray = this.n3;
+            int size = sparseArray.size();
+            arrayList = this.o3;
+            if (i3 >= size) {
+                break;
+            }
+            ArrayList arrayList4 = (ArrayList) sparseArray.valueAt(i3);
+            arrayList4.clear();
+            arrayList.add(arrayList4);
+            i3++;
+        }
+        sparseArray.clear();
+        int i4 = 0;
+        while (true) {
+            i = 1;
+            if (i4 >= getChildCount()) {
+                break;
+            }
+            View childAt = getChildAt(i4);
+            if (childAt instanceof zz3) {
+                zz3 zz3Var = (zz3) childAt;
+                if (zz3Var.getY() < this.l3 && zz3Var.getY() + zz3Var.getHeight() > this.k3) {
+                    if (this.m3) {
+                        top = (int) zz3Var.getY();
+                    } else {
+                        top = zz3Var.getTop();
+                    }
+                    ArrayList arrayList5 = (ArrayList) sparseArray.get(top);
+                    if (arrayList5 == null) {
+                        if (!arrayList.isEmpty()) {
+                            arrayList3 = (ArrayList) rh4.n(1, arrayList);
+                        } else {
+                            arrayList3 = new ArrayList();
+                        }
+                        arrayList5 = arrayList3;
+                        sparseArray.put(top, arrayList5);
+                    }
+                    arrayList5.add(zz3Var);
+                }
+            }
+            i4++;
+        }
+        canvas.save();
+        canvas.clipRect(0, getPaddingTop(), getWidth(), getHeight() - getPaddingBottom());
+        int i5 = 0;
+        while (true) {
+            int size2 = sparseArray.size();
+            wqVar = this.p3;
+            if (i5 >= size2) {
+                break;
+            }
+            ArrayList arrayList6 = (ArrayList) sparseArray.valueAt(i5);
+            zz3 zz3Var2 = (zz3) arrayList6.get(i2);
+            wqVar.c = arrayList6;
+            canvas.save();
+            canvas.translate(zz3Var2.getLeft(), zz3Var2.getY());
+            wqVar.b = zz3Var2.getLeft();
+            int measuredWidth = getMeasuredWidth() - (zz3Var2.getLeft() << i);
+            int measuredHeight = zz3Var2.getMeasuredHeight();
+            if (measuredWidth > 0 && measuredHeight > 0) {
+                float alpha = getAlpha();
+                PorterDuffColorFilter porterDuffColorFilter = ((a04) wqVar.d).q3;
+                if (((ArrayList) wqVar.c) != null) {
+                    long currentTimeMillis = System.currentTimeMillis();
+                    int i6 = i2;
+                    while (true) {
+                        int size3 = ((ArrayList) wqVar.c).size();
+                        arrayList2 = (ArrayList) wqVar.c;
+                        if (i6 >= size3) {
+                            break;
+                        }
+                        zz3 zz3Var3 = (zz3) arrayList2.get(i6);
+                        zz3Var3.getClass();
+                        cn cnVar2 = zz3Var3.d;
+                        if (cnVar2 != null) {
+                            imageReceiver = cnVar2.k;
+                        } else {
+                            imageReceiver = zz3Var3.f;
+                        }
+                        if (imageReceiver != null) {
+                            imageReceiver.setAlpha(zz3Var3.getAlpha());
+                            cn cnVar3 = zz3Var3.d;
+                            if (cnVar3 != null) {
+                                cnVar3.setColorFilter(porterDuffColorFilter);
+                            }
+                            zz3Var3.n = imageReceiver;
+                            if (imageReceiver.x() != null) {
+                                zz3Var3.n.x().R(currentTimeMillis);
+                            }
+                            if (zz3Var3.n.l() != null) {
+                                zz3Var3.n.l().D(currentTimeMillis);
+                            }
+                        }
+                        i6++;
+                    }
+                    if (arrayList2 != null) {
+                        canvas.save();
+                        canvas.translate(-wqVar.b, f);
+                        int i7 = 0;
+                        while (i7 < ((ArrayList) wqVar.c).size()) {
+                            zz3 zz3Var4 = (zz3) ((ArrayList) wqVar.c).get(i7);
+                            zz3Var4.getClass();
+                            float scale = zz3Var4.getScale();
+                            float alpha2 = zz3Var4.getAlpha() * alpha;
+                            Rect rect2 = nm.Q;
+                            int i8 = i7;
+                            rect2.set(zz3Var4.getPaddingLeft() + ((int) zz3Var4.getX()), zz3Var4.getPaddingTop(), (zz3Var4.getWidth() + ((int) zz3Var4.getX())) - zz3Var4.getPaddingRight(), zz3Var4.getHeight() - zz3Var4.getPaddingBottom());
+                            cn cnVar4 = zz3Var4.d;
+                            if (cnVar4 != null) {
+                                cnVar4.setBounds(rect2);
+                            }
+                            ImageReceiver imageReceiver2 = zz3Var4.f;
+                            if (imageReceiver2 != null) {
+                                imageReceiver2.h0(rect2);
+                            }
+                            if (porterDuffColorFilter != null && (cnVar = zz3Var4.d) != null) {
+                                cnVar.setColorFilter(porterDuffColorFilter);
+                            }
+                            if (scale != 1.0f) {
+                                canvas.save();
+                                canvas.scale(scale, scale, rect2.centerX(), rect2.centerY());
+                                wq.j(canvas, cnVar4, zz3Var4, alpha2);
+                                canvas.restore();
+                            } else {
+                                wq.j(canvas, cnVar4, zz3Var4, alpha2);
+                            }
+                            i7 = i8 + 1;
+                        }
+                        canvas.restore();
+                    }
+                }
+            }
+            canvas.restore();
+            i5++;
+            i2 = 0;
+            f = 0.0f;
+            i = 1;
+        }
+        wqVar.c = null;
+        for (int i9 = 0; i9 < getChildCount(); i9++) {
+            View childAt2 = getChildAt(i9);
+            if (childAt2 != null && !(childAt2 instanceof zz3) && childAt2.getY() <= getHeight() - getPaddingBottom() && childAt2.getY() + childAt2.getHeight() >= getPaddingTop()) {
+                canvas.save();
+                canvas.translate((int) childAt2.getX(), (int) childAt2.getY());
+                childAt2.draw(canvas);
+                canvas.restore();
+            }
+        }
+        canvas.restore();
+        canvas.restoreToCount(saveCount);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.H();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.J();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        int M;
-        ImageReceiver imageReceiver = this.c;
-        boolean A = imageReceiver.A();
-        if (A) {
-            f = 30.33f;
-        } else {
-            f = 11.33f;
+    public final void setLayoutManager(vf9 vf9Var) {
+        super.setLayoutManager(vf9Var);
+        this.i3 = null;
+        if (vf9Var instanceof tb6) {
+            m27 m27Var = new m27(this, (tb6) vf9Var);
+            this.i3 = m27Var;
+            m27Var.i = new xz3(this, (byte) 0);
+            m27Var.h = new tu3(this, (byte) 4);
         }
-        int M2 = an.M(19.0f) + ((int) Math.ceil(this.a.c)) + an.M(f);
-        int M3 = an.M(24.0f);
-        int width = (getWidth() - M2) / 2;
-        int height = getHeight() / 2;
-        int i = height - (M3 / 2);
-        int i2 = M2 + width;
-        Rect rect = this.d;
-        rect.set(width, i, i2, M3 + i);
-        rect.inset(-an.M(4.0f), -an.M(4.0f));
-        eo0 eo0Var = this.f;
-        if (eo0Var != null) {
-            eo0Var.setBounds(rect);
-            this.f.draw(canvas);
-        }
-        if (A) {
-            float f2 = height;
-            float M4 = (an.M(22.66f) / 2.0f) + f2;
-            RectF rectF = this.e;
-            rectF.set(an.M(0.66f) + width, f2 - (an.M(22.66f) / 2.0f), an.M(23.32f) + width, M4);
-            imageReceiver.j0(rectF);
-            imageReceiver.g(canvas);
-        }
-        this.a.c(width + M, height, 1.0f, -1, canvas);
-        Drawable drawable = this.b;
-        drawable.setBounds(i2 - an.M(17.0f), height - an.M(6.0f), i2 - an.M(5.0f), an.M(6.0f) + height);
-        drawable.draw(canvas);
-    }
-
-    public void setBlurredBackgroundDrawable(eo0 eo0Var) {
-        eo0Var.r(an.M(4.0f));
-        eo0Var.s(an.M(11.0f));
-        this.f = eo0Var;
-    }
-
-    public void setImage(String str) {
-        if (str == null) {
-            setImage((Bitmap) null);
-        } else {
-            Utilities.e.b(new uj3(this, str, (byte) 24));
-        }
-    }
-
-    public void setImage(Bitmap bitmap) {
-        this.c.e0(bitmap);
-        invalidate();
     }
 }

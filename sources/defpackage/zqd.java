@@ -1,50 +1,43 @@
 package defpackage;
-public final class zqd implements qhe {
-    public final byte a;
-    public final boolean b;
-    public final String c;
 
-    public zqd(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class zqd extends TLMethod {
+    public h2c channel;
+    public nub filter;
+    public long hash;
+    public int limit;
+    public int offset;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        l6d l6dVar;
+        if (i != -1699676497) {
+            if (i != -266911767) {
+                l6dVar = null;
+            } else {
+                l6dVar = new l6d();
+            }
+        } else {
+            l6dVar = new l6d();
+        }
+        return (l6d) TLObject.TLdeserialize("channels.ChannelParticipants", l6dVar, inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        mrd mrdVar = null;
-        jrd jrdVar = null;
-        String str = this.c;
-        boolean z = this.b;
-        f2f f2fVar = (f2f) obj;
-        switch (b) {
-            case 0:
-                if (f2fVar != null && z && ord.vm.add(str)) {
-                    nrd nrdVar = ord.I;
-                    if (nrdVar != null) {
-                        mrdVar = nrdVar.i(false);
-                    }
-                    if (mrdVar != null && str.equals(mrdVar.o)) {
-                        ord.t1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (f2fVar != null && z && ord.vm.add(str)) {
-                    nrd nrdVar2 = ord.I;
-                    if (nrdVar2 != null) {
-                        jrdVar = nrdVar2.m0;
-                    }
-                    if (jrdVar != null && str.equals(jrdVar.c)) {
-                        ord.t1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final String getName() {
+        return "channels.getParticipants";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2010044880);
+        this.channel.serializeToStream(outputSerializedData);
+        this.filter.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

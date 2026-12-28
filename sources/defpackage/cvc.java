@@ -2,27 +2,61 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cvc extends TLMethod {
-    public TLRPC.InputNotifyPeer peer;
-    public TLRPC.TL_inputPeerNotifySettings settings;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class cvc extends zsc {
+    public long chat_instance;
+    public byte[] data;
+    private int flags;
+    public tzb message;
+    public int msg_id;
+    public cic peer;
+    public long query_id;
+    public long user_id;
 
     @Override
     public final String getName() {
-        return "account.updateNotifySettings";
+        return "updateEphemeralBotCallbackQuery";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.query_id = inputSerializedData.readInt64(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.msg_id = inputSerializedData.readInt32(z);
+        this.data = inputSerializedData.readByteArray(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.chat_instance = inputSerializedData.readInt64(z);
+        }
+        this.message = tzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2067899501);
-        this.peer.serializeToStream(outputSerializedData);
-        this.settings.serializeToStream(outputSerializedData);
+        boolean z;
+        outputSerializedData.writeInt32(2081454550);
+        int i = this.flags;
+        if (this.peer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.query_id);
+        outputSerializedData.writeInt64(this.user_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeByteArray(this.data);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.chat_instance);
+        }
+        this.message.serializeToStream(outputSerializedData);
     }
 }

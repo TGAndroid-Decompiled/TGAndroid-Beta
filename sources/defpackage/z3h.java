@@ -1,32 +1,54 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class z3h extends c4 {
-    public static final Parcelable.Creator<z3h> CREATOR = new ltg((byte) 26);
-    public final String a;
-    public final joh b;
-    public final int c;
-    public final byte[] d;
+public final class z3h extends oph {
+    private static final z3h zzh;
+    private static volatile eyh zzi;
+    private int zzc;
+    private g3h zzd;
+    private int zze;
+    private q3h zzf;
+    private f3h zzg;
 
     static {
-        ArrayList arrayList = new ArrayList();
-        pbh[] pbhVarArr = (pbh[]) arrayList.toArray(new pbh[arrayList.size()]);
-    }
-
-    public z3h(java.lang.String r8, defpackage.joh r9, int r10, byte[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z3h.<init>(java.lang.String, joh, int, byte[]):void");
+        ?? ophVar = new oph();
+        zzh = ophVar;
+        oph.g(z3h.class, ophVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.l(parcel, 1, this.a);
-        g6h.k(parcel, 3, this.b, i);
-        g6h.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        g6h.c(parcel, 5, this.d);
-        g6h.s(parcel, r);
+    public final Object d(int i) {
+        eyh eyhVar;
+        switch (p4h.a[i - 1]) {
+            case 1:
+                return new oph();
+            case 2:
+                return new kph(zzh);
+            case 3:
+                return new tyh(zzh, "\u0001\u0004\u0000\u0001\u0001\u0011\u0004\u0000\u0000\u0000\u0001ဉ\u0000\u0002င\u0001\u0010ဉ\u0002\u0011ဉ\u0003", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg"});
+            case 4:
+                return zzh;
+            case 5:
+                eyh eyhVar2 = zzi;
+                if (eyhVar2 == null) {
+                    synchronized (z3h.class) {
+                        eyh eyhVar3 = zzi;
+                        eyhVar = eyhVar3;
+                        if (eyhVar3 == null) {
+                            ?? obj = new Object();
+                            zzi = obj;
+                            eyhVar = obj;
+                        }
+                    }
+                    return eyhVar;
+                }
+                return eyhVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                i1g.a();
+                break;
+        }
+        return null;
     }
 }

@@ -1,20 +1,28 @@
 package defpackage;
-public final class qv4 extends q13 {
-    public mv4 a;
-    public Object b;
-    public int c;
-    public final mv4 d;
-    public Object e;
 
-    public qv4(mv4 mv4Var, p13 p13Var) {
-        super(p13Var);
-        this.d = mv4Var;
+import android.util.Log;
+public abstract class qv4 {
+    public static final pv4 a = pv4.a;
+
+    public static pv4 a(zt4 zt4Var) {
+        while (zt4Var != null) {
+            if (zt4Var.t()) {
+                zt4Var.p();
+            }
+            zt4Var = zt4Var.Q;
+        }
+        return a;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+    public static void b(gv4 gv4Var) {
+        if (bv4.K(3)) {
+            Log.d("FragmentManager", "StrictMode violation in ".concat(gv4Var.a.getClass().getName()), gv4Var);
+        }
+    }
+
+    public static final void c(zt4 zt4Var, String str) {
+        str.getClass();
+        b(new gv4(zt4Var, "Attempting to reuse fragment " + zt4Var + " with previous ID " + str));
+        a(zt4Var).getClass();
     }
 }

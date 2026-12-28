@@ -1,126 +1,120 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class i61 implements of4 {
-    public static final q41 s = new Object();
-    public final mf4 a;
-    public final int b;
-    public final cx4 c;
-    public final SparseArray d = new SparseArray();
-    public boolean e;
-    public sa7 f;
-    public long h;
-    public aha n;
-    public cx4[] r;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class i61 {
+    public static volatile i61[] e = new i61[4];
+    public static final Object[] f = new Object[4];
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c = false;
+    public boolean d = false;
 
-    public i61(mf4 mf4Var, int i, cx4 cx4Var) {
-        this.a = mf4Var;
-        this.b = i;
-        this.c = cx4Var;
+    static {
+        for (int i = 0; i < 4; i++) {
+            f[i] = new Object();
+        }
     }
 
-    @Override
-    public final z5e E0(int i, int i2) {
-        boolean z;
-        cx4 cx4Var;
-        SparseArray sparseArray = this.d;
-        g61 g61Var = (g61) sparseArray.get(i);
-        if (g61Var == null) {
-            if (this.r == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            i4h.q(z);
-            if (i2 == this.b) {
-                cx4Var = this.c;
-            } else {
-                cx4Var = null;
-            }
-            g61Var = new g61(i, i2, cx4Var);
-            sa7 sa7Var = this.f;
-            long j = this.h;
-            if (sa7Var == null) {
-                g61Var.e = g61Var.c;
-            } else {
-                g61Var.f = j;
-                z5e K = sa7Var.K(i2);
-                g61Var.e = K;
-                cx4 cx4Var2 = g61Var.d;
-                if (cx4Var2 != null) {
-                    K.g(cx4Var2);
+    public i61(int i) {
+        this.a = i;
+    }
+
+    public static i61 d(int i) {
+        i61 i61Var;
+        i61 i61Var2 = e[i];
+        if (i61Var2 == null) {
+            synchronized (f[i]) {
+                i61Var = e[i];
+                if (i61Var == null) {
+                    i61[] i61VarArr = e;
+                    i61 i61Var3 = new i61(i);
+                    i61VarArr[i] = i61Var3;
+                    i61Var = i61Var3;
                 }
             }
-            sparseArray.put(i, g61Var);
+            return i61Var;
         }
-        return g61Var;
+        return i61Var2;
     }
 
-    @Override
-    public final void F0(aha ahaVar) {
-        this.n = ahaVar;
+    public final void a(e61 e61Var, String str) {
+        wrb c = c(str);
+        if (c != null) {
+            ArrayList arrayList = this.b;
+            int indexOf = arrayList.indexOf(c);
+            arrayList.remove(c);
+            yv7.f(this.a).k(yv7.L1, new Object[0]);
+            u41.b0(e61Var).U(ki6.M0(2131752658, null), true, new ll7(this, indexOf, c, (byte) 8), new fx0(this, str, c, (byte) 7)).j();
+        }
     }
 
-    @Override
-    public final void S() {
-        SparseArray sparseArray = this.d;
-        cx4[] cx4VarArr = new cx4[sparseArray.size()];
-        for (int i = 0; i < sparseArray.size(); i++) {
-            cx4 cx4Var = ((g61) sparseArray.valueAt(i)).d;
-            cx4Var.getClass();
-            cx4VarArr[i] = cx4Var;
+    public final void b(wrb wrbVar, d2c d2cVar, hx1 hx1Var) {
+        ?? tLMethod = new TLMethod();
+        tLMethod.slug = wrbVar.link;
+        if (!d2cVar.entities.isEmpty()) {
+            d2cVar.flags |= 1;
         }
-        this.r = cx4VarArr;
+        if (!TextUtils.isEmpty(d2cVar.title)) {
+            d2cVar.flags |= 2;
+        }
+        tLMethod.link = d2cVar;
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, new dp0(this, wrbVar, hx1Var, (byte) 9));
     }
 
-    public final zl2 a() {
-        aha ahaVar = this.n;
-        if (ahaVar instanceof zl2) {
-            return (zl2) ahaVar;
-        }
-        if (ahaVar instanceof mz6) {
-            return ((mz6) ahaVar).a;
-        }
-        return null;
-    }
-
-    public final void b(sa7 sa7Var, long j, long j2) {
-        this.f = sa7Var;
-        this.h = j2;
-        boolean z = this.e;
-        mf4 mf4Var = this.a;
-        if (!z) {
-            mf4Var.f(this);
-            if (j != -9223372036854775807L) {
-                mf4Var.d(0L, j);
-            }
-            this.e = true;
-            return;
-        }
-        if (j == -9223372036854775807L) {
-            j = 0;
-        }
-        mf4Var.d(0L, j);
+    public final wrb c(String str) {
+        wrb wrbVar;
         int i = 0;
         while (true) {
-            SparseArray sparseArray = this.d;
-            if (i < sparseArray.size()) {
-                g61 g61Var = (g61) sparseArray.valueAt(i);
-                if (sa7Var == null) {
-                    g61Var.e = g61Var.c;
-                } else {
-                    g61Var.f = j2;
-                    z5e K = sa7Var.K(g61Var.a);
-                    g61Var.e = K;
-                    cx4 cx4Var = g61Var.d;
-                    if (cx4Var != null) {
-                        K.g(cx4Var);
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                wrbVar = (wrb) arrayList.get(i);
+                if (!TextUtils.equals(wrbVar.link, str)) {
+                    String str2 = wrbVar.link;
+                    if (!TextUtils.equals(str2, "https://" + str)) {
+                        String str3 = wrbVar.link;
+                        if (!TextUtils.equals(str3, "https://t.me/m/" + str)) {
+                            String str4 = wrbVar.link;
+                            if (TextUtils.equals(str4, "tg://message?slug=" + str)) {
+                                break;
+                            }
+                            i++;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        break;
                     }
+                } else {
+                    break;
                 }
-                i++;
             } else {
-                return;
+                return null;
             }
         }
+        return wrbVar;
+    }
+
+    public final void e(boolean z, boolean z2) {
+        if (!this.c) {
+            if (!this.d || (z2 && !z)) {
+                this.c = true;
+                int i = this.a;
+                if (z) {
+                    xl7 b0 = xl7.b0(i);
+                    b0.a.b(new eg7(this, b0, z2, (byte) 6));
+                    return;
+                }
+                ConnectionsManager.getInstance(i).sendRequest(new hkd((byte) 4), new g61(this, (byte) 0));
+            }
+        }
+    }
+
+    public final void f() {
+        ArrayList arrayList = new ArrayList(this.b);
+        xl7 b0 = xl7.b0(this.a);
+        b0.a.b(new h61(b0, arrayList, (byte) 0));
     }
 }

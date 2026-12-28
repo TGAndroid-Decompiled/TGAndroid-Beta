@@ -1,32 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class fxc extends TLMethod {
-    public TLRPC.InputUser bot;
-    public String lang_code;
-    public ArrayList<TLRPC.InputMedia> media = new ArrayList<>();
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class fxc extends zsc {
+    public long channel_id;
+    public int read_max_id;
+    public int top_msg_id;
 
     @Override
     public final String getName() {
-        return "bots.deletePreviewMedia";
+        return "updateReadChannelDiscussionOutbox";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.top_msg_id = inputSerializedData.readInt32(z);
+        this.read_max_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(755054003);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.lang_code);
-        Vector.serialize(outputSerializedData, this.media);
+        outputSerializedData.writeInt32(1767677564);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt32(this.top_msg_id);
+        outputSerializedData.writeInt32(this.read_max_id);
     }
 }

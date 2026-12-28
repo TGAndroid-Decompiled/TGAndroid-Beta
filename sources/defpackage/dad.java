@@ -1,44 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class dad extends TLMethod {
-    public byte[] option;
-    public byte[] random_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2073059774) {
-            if (i != -1384544183) {
-                if (i != 1044107055) {
-                    tLObject = null;
-                } else {
-                    tLObject = new TLObject();
-                }
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.options = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (ric) TLObject.TLdeserialize("channels.SponsoredMessageReportResult", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class dad extends cad {
+    public int hash;
 
     @Override
     public final String getName() {
-        return "messages.reportSponsoredMessage";
+        return "messages.availableEffects";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.effects = Vector.deserialize(inputSerializedData, new y6d((byte) 19), z);
+        this.documents = Vector.deserialize(inputSerializedData, new wbe((byte) 11), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(315355332);
-        outputSerializedData.writeByteArray(this.random_id);
-        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeInt32(-1109696146);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.effects);
+        Vector.serialize(outputSerializedData, this.documents);
     }
 }

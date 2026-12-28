@@ -1,10 +1,4 @@
 package defpackage;
-public final class u57 {
-    public final byte[] a;
-    public final kn6 b;
-
-    public u57(us4 us4Var) {
-        this.a = (byte[]) us4Var.b;
-        this.b = (kn6) us4Var.c;
-    }
+public interface u57 {
+    Object h(d47 d47Var, c37 c37Var, int i);
 }

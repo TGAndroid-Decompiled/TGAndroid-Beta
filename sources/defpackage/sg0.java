@@ -1,39 +1,21 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class sg0 extends c26 {
-    public static final Pattern e = Pattern.compile("`+");
-    public static final Pattern f = Pattern.compile("^`+");
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class sg0 extends c4 {
+    public static final Parcelable.Creator<sg0> CREATOR = new sjh((byte) 9);
+    public double a;
+    public double b;
 
     @Override
-    public final ew6 b() {
-        String a;
-        String a2 = a(f);
-        if (a2 == null) {
-            return null;
-        }
-        int i = this.d;
-        do {
-            a = a(e);
-            if (a == null) {
-                this.d = i;
-                return e(a2);
-            }
-        } while (!a.equals(a2));
-        go2 go2Var = new go2((byte) 0);
-        String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
-        if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
-            int length = replace.length();
-            if (j3h.b(' ', replace, 0, length) != length) {
-                replace = sw2.n(1, 1, replace);
-            }
-        }
-        go2Var.h = replace;
-        return go2Var;
-    }
-
-    @Override
-    public final char c() {
-        return '`';
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        double d = this.a;
+        wwh.q(parcel, 2, 8);
+        parcel.writeDouble(d);
+        double d2 = this.b;
+        wwh.q(parcel, 3, 8);
+        parcel.writeDouble(d2);
+        wwh.s(parcel, r);
     }
 }

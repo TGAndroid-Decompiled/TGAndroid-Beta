@@ -1,19 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class hn implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class hn extends AnimatorListenerAdapter {
     public final byte a;
-    public final ln b;
-    public final ArrayList c;
+    public final nn b;
 
-    public hn(ln lnVar, ArrayList arrayList, byte b) {
+    public hn(nn nnVar, byte b) {
         this.a = b;
-        this.b = lnVar;
-        this.c = arrayList;
+        this.b = nnVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hn.run():void");
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        nn nnVar = this.b;
+        switch (b) {
+            case 0:
+                nn.e(nnVar);
+                nn.f();
+                return;
+            case 1:
+                nn.e(nnVar);
+                if (nn.a(nnVar) != null) {
+                    nn.a(nnVar).run();
+                    nn.d(nnVar);
+                    return;
+                }
+                return;
+            default:
+                nn.b(nnVar);
+                return;
+        }
     }
 }

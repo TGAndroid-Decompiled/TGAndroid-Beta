@@ -1,28 +1,42 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class j4e {
-    public TLRPC.TL_forumTopic a;
-    public hba b;
-    public final n4e c;
+public final class j4e extends TLMethod {
+    private int flags;
+    public TLRPC.Reaction reaction;
+    public String title;
 
-    public j4e(n4e n4eVar) {
-        this.c = n4eVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
-    public final long a() {
-        hba hbaVar = this.b;
-        if (hbaVar != null) {
-            return hbaVar.a;
+    @Override
+    public final String getName() {
+        return "messages.updateSavedReactionTag";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1613331948);
+        int i = this.flags;
+        if (this.title != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.reaction.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
         }
-        int i = n4e.u0;
-        if (this.c.c) {
-            return dm3.n(tL_forumTopic.from_id);
-        }
-        return tL_forumTopic.id;
     }
 }

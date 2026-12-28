@@ -1,35 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class jv implements Runnable {
-    public final byte a = 0;
-    public final yx b;
-    public final View c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.l;
+public final class jv extends AnimatorListenerAdapter {
+    public final byte a;
+    public final l b;
 
-    public jv(yx yxVar, View view) {
-        this.b = yxVar;
-        this.c = view;
+    public jv(l lVar, byte b) {
+        this.a = b;
+        this.b = lVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        View view = this.c;
-        yx yxVar = this.b;
-        switch (b) {
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
             case 0:
-                view.post(new jv(yxVar, view));
+                nm.h3(new b1(this, (byte) 23));
                 return;
             default:
-                yxVar.M.clear();
-                yxVar.O.set(null);
-                view.invalidate();
+                l lVar = this.b;
+                Runnable runnable = lVar.e0;
+                if (runnable != null) {
+                    runnable.run();
+                    lVar.e0 = null;
+                    return;
+                }
                 return;
         }
-    }
-
-    public jv(View view, yx yxVar) {
-        this.c = view;
-        this.b = yxVar;
     }
 }

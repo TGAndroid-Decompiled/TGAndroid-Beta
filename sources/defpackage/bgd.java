@@ -1,32 +1,35 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class bgd extends TLMethod {
-    public TLRPC.InputGroupCall call;
-    public int limit;
-    public int offset;
-    public int sub_chain_id;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stars;
+public final class bgd extends agd {
+    public ArrayList<tub> chats;
+    public ArrayList<TL_stars.StarGift> gifts;
+    public int hash;
+    public ArrayList<qzc> users;
 
     @Override
     public final String getName() {
-        return "phone.getGroupCallChainBlocks";
+        return "payments.starGifts";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.gifts = Vector.deserialize(inputSerializedData, new vce((byte) 16), z);
+        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-291534682);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.sub_chain_id);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(785918357);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.gifts);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

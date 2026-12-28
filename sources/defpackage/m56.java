@@ -1,68 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class m56 implements ii6 {
-    public final n56 a;
+import android.content.Context;
+import android.graphics.Bitmap;
+public final class m56 extends ui9 {
+    public final Bitmap I;
+    public final rk8 J;
 
-    public m56(n56 n56Var) {
-        this.a = n56Var;
+    public m56(rk8 rk8Var, Context context, i68 i68Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, i68Var, bitmap, null, null);
+        this.J = rk8Var;
+        this.I = bitmap2;
     }
 
     @Override
-    public final void a() {
-        s56 s56Var = this.a.c;
-        e eVar = s56Var.N1;
-        if (eVar instanceof jx6) {
-            jx6 jx6Var = (jx6) eVar;
-            TLRPC.TL_chatInviteExported tL_chatInviteExported = s56Var.k1;
-            wi6 wi6Var = new wi6(1, jx6Var.n);
-            wi6Var.W = jx6Var.w0;
-            wi6Var.l0(tL_chatInviteExported);
-            jx6Var.presentFragment(wi6Var);
-        } else {
-            wi6 wi6Var2 = new wi6(1, s56Var.Z1);
-            wi6Var2.l0(s56Var.k1);
-            wi6Var2.W = new l56(this);
-            s56Var.N1.presentFragment(wi6Var2);
+    public final void g(n21 n21Var) {
+        int indexOf = n21.a.indexOf(n21Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.I != null) {
+            indexOf = i;
         }
-        s56Var.dismiss();
-    }
-
-    @Override
-    public final void d() {
-        s56 s56Var = this.a.c;
-        e eVar = s56Var.N1;
-        if (eVar instanceof jx6) {
-            ((jx6) eVar).r0(s56Var.k1);
-        } else {
-            ?? tLMethod = new TLMethod();
-            tLMethod.link = s56Var.k1.link;
-            tLMethod.revoked = true;
-            tLMethod.peer = kq7.w1(s56Var.a).n1(-s56Var.Z1);
-            ConnectionsManager.getInstance(s56Var.a).sendRequest(tLMethod, new k56(this, (byte) 0));
-        }
-        s56Var.dismiss();
-    }
-
-    @Override
-    public final void f() {
-        s56 s56Var = this.a.c;
-        e eVar = s56Var.N1;
-        if (eVar instanceof jx6) {
-            ((jx6) eVar).m0(s56Var.k1);
-        } else {
-            ?? tLMethod = new TLMethod();
-            tLMethod.link = s56Var.k1.link;
-            tLMethod.peer = kq7.w1(s56Var.a).n1(-s56Var.Z1);
-            ConnectionsManager.getInstance(s56Var.a).sendRequest(tLMethod, new k56(this, (byte) 1));
-        }
-        s56Var.dismiss();
-    }
-
-    @Override
-    public final void e() {
+        rk8 rk8Var = this.J;
+        rk8Var.X0.b(indexOf);
+        rk8Var.s(n21Var);
     }
 }

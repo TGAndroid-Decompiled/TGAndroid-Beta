@@ -1,28 +1,63 @@
 package defpackage;
+public final class n64 {
+    public static final n64 H;
+    public static final n64[] I;
+    public static final n64 a;
+    public static final n64 b;
+    public static final n64 c;
+    public static final n64 d;
+    public static final n64 e;
+    public static final n64 f;
+    public static final n64 h;
+    public static final n64 n;
+    public static final n64 r;
+    public static final n64 s;
+    public static final n64 w;
+    public static final n64 x;
+    public static final n64 y;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class n64 extends FrameLayout {
-    public final j94 a;
-
-    public n64(j94 j94Var, Context context) {
-        super(context);
-        this.a = j94Var;
+    static {
+        ?? r0 = new Enum("ERROR_CORRECTION", 0);
+        a = r0;
+        ?? r1 = new Enum("CHARACTER_SET", 1);
+        b = r1;
+        Enum r3 = new Enum("DATA_MATRIX_SHAPE", 2);
+        Enum r5 = new Enum("DATA_MATRIX_COMPACT", 3);
+        Enum r7 = new Enum("MIN_SIZE", 4);
+        Enum r9 = new Enum("MAX_SIZE", 5);
+        ?? r11 = new Enum("MARGIN", 6);
+        c = r11;
+        ?? r13 = new Enum("PDF417_COMPACT", 7);
+        d = r13;
+        ?? r15 = new Enum("PDF417_COMPACTION", 8);
+        e = r15;
+        ?? r2 = new Enum("PDF417_DIMENSIONS", 9);
+        f = r2;
+        ?? r4 = new Enum("PDF417_AUTO_ECI", 10);
+        h = r4;
+        ?? r6 = new Enum("AZTEC_LAYERS", 11);
+        n = r6;
+        ?? r8 = new Enum("QR_VERSION", 12);
+        r = r8;
+        ?? r10 = new Enum("QR_MASK_PATTERN", 13);
+        s = r10;
+        ?? r12 = new Enum("QR_COMPACT", 14);
+        w = r12;
+        ?? r14 = new Enum("GS1_FORMAT", 15);
+        x = r14;
+        ?? r02 = new Enum("FORCE_CODE_SET", 16);
+        y = r02;
+        Enum r16 = new Enum("FORCE_C40", 17);
+        ?? r22 = new Enum("CODE128_COMPACT", 18);
+        H = r22;
+        I = new n64[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10, r12, r14, r02, r16, r22};
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        j94 j94Var = this.a;
-        q64 q64Var = j94Var.s0;
-        if (view == j94Var.l0) {
-            canvas.save();
-            canvas.clipRect(0.0f, q64Var.getY() + q64Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
+    public static n64 valueOf(String str) {
+        return (n64) Enum.valueOf(n64.class, str);
+    }
+
+    public static n64[] values() {
+        return (n64[]) I.clone();
     }
 }

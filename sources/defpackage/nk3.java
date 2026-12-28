@@ -1,246 +1,146 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class nk3 implements the, do9, us7 {
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.ThemeActivity;
+public final class nk3 implements Runnable {
     public final byte a;
-    public final tk3 b;
+    public final zm3 b;
 
-    public nk3(tk3 tk3Var, byte b) {
+    public nk3(zm3 zm3Var, byte b) {
         this.a = b;
-        this.b = tk3Var;
+        this.b = zm3Var;
     }
 
     @Override
-    public final void b(int r18, org.telegram.tgnet.TLObject r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nk3.b(int, org.telegram.tgnet.TLObject):void");
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, View view) {
-        boolean z;
-        boolean[] zArr;
-        tk3 tk3Var = this.b;
-        lce G = tk3Var.R1.G(i - 1);
-        if (G != null) {
-            sk3 sk3Var = tk3Var.e2;
-            sk3 sk3Var2 = tk3Var.d2;
-            sk3 sk3Var3 = tk3Var.c2;
-            sk3 sk3Var4 = tk3Var.f2;
-            TLRPC.TL_chatBannedRights tL_chatBannedRights = tk3Var.q2;
-            int i2 = G.d;
-            if (i2 == 103) {
-                boolean z2 = !tk3Var.j2;
-                tk3Var.j2 = z2;
-                ((kod) view).setChecked(z2);
+    public final void run() {
+        uue uueVar;
+        byte b = this.a;
+        zm3 zm3Var = this.b;
+        switch (b) {
+            case 0:
+                zm3Var.fragmentView.dispatchTouchEvent(nm.S());
                 return;
-            }
-            int i3 = G.a;
-            if (i3 == 37) {
-                int i4 = i2 >>> 24;
-                int i5 = 16777215 & i2;
-                if (i4 == 0) {
-                    sk3Var3.g(i5);
-                } else if (i4 == 1) {
-                    sk3Var2.g(i5);
-                    tk3Var.X0();
-                } else if (i2 == 3) {
-                    sk3Var.g(i5);
-                    tk3Var.X0();
-                } else if (i4 == 2) {
-                    sk3Var4.g(i5);
-                }
-            } else if (i3 != 36 && i3 != 35) {
-                if (i3 == 39) {
-                    if (G.u) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tk3Var.getContext());
-                        String M0 = qo6.M0(2131743168, null);
-                        df dfVar = alertDialog$Builder.a;
-                        dfVar.V = M0;
-                        dfVar.X = qo6.M0(2131743167, null);
-                        alertDialog$Builder.j(qo6.M0(2131747396, null), null);
-                        dfVar.show();
-                        return;
-                    }
-                    if (i2 == 2) {
-                        tL_chatBannedRights.invite_users = !tL_chatBannedRights.invite_users;
-                        tk3Var.Y0();
-                    } else if (i2 == 3) {
-                        tL_chatBannedRights.pin_messages = !tL_chatBannedRights.pin_messages;
-                        tk3Var.Y0();
-                    } else if (i2 == 4) {
-                        tL_chatBannedRights.change_info = !tL_chatBannedRights.change_info;
-                        tk3Var.Y0();
-                    } else if (i2 == 5) {
-                        tL_chatBannedRights.manage_topics = !tL_chatBannedRights.manage_topics;
-                        tk3Var.Y0();
-                    } else if (i2 == 0) {
-                        tL_chatBannedRights.send_plain = !tL_chatBannedRights.send_plain;
-                        tk3Var.Y0();
-                    }
-                    tk3Var.R1.O(true);
-                } else if (i3 == 40) {
-                    tk3Var.s2 = !tk3Var.s2;
-                    tk3Var.O0();
-                    tk3Var.R1.O(true);
-                    tk3Var.z0();
-                } else if (i2 == 100) {
-                    tk3Var.v2 = false;
-                    boolean z3 = !tk3Var.w2;
-                    tk3Var.w2 = z3;
-                    tk3Var.x2 = z3;
-                    tk3Var.O0();
-                    tk3Var.R1.O(true);
-                    tk3Var.z0();
-                    tk3Var.X0();
-                } else if (i3 == 38) {
-                    boolean z4 = tk3Var.a2;
-                    tk3Var.a2 = !z4;
-                    if (!z4) {
-                        zArr = tk3Var.h2;
-                    } else {
-                        zArr = tk3Var.g2;
-                    }
-                    if (sk3Var4.g != 0) {
-                        sk3Var4.e = zArr;
-                        sk3Var4.h();
-                        sk3Var4.i();
-                    }
-                    tk3Var.R1.O(true);
-                    tk3Var.Y0();
-                }
-            } else if (i2 == 0) {
-                sk3Var3.f();
-            } else if (i2 == 1) {
-                sk3Var2.f();
-                tk3Var.X0();
-            } else if (i2 == 3) {
-                sk3Var.f();
-                tk3Var.X0();
-            } else if (i2 == 2) {
-                sk3Var4.f();
-            } else if (i3 == 35) {
-                if (G.u) {
-                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(tk3Var.getContext());
-                    String M02 = qo6.M0(2131743168, null);
-                    df dfVar2 = alertDialog$Builder2.a;
-                    dfVar2.V = M02;
-                    dfVar2.X = qo6.M0(2131743167, null);
-                    alertDialog$Builder2.j(qo6.M0(2131747396, null), null);
-                    dfVar2.show();
+            case 1:
+                zm3Var.presentFragment(new ThemeActivity(1));
+                return;
+            case 2:
+                zm3Var.getMessagesController().d5(zm3Var.E3(), false);
+                return;
+            case 3:
+                if (LaunchActivity.R() != null) {
+                    zm3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
                     return;
                 }
-                if (i2 == 6) {
-                    z = true;
-                    tL_chatBannedRights.send_photos = !tL_chatBannedRights.send_photos;
-                    tk3Var.Y0();
-                } else {
-                    z = true;
-                    if (i2 == 7) {
-                        tL_chatBannedRights.send_videos = !tL_chatBannedRights.send_videos;
-                        tk3Var.Y0();
-                    } else if (i2 == 9) {
-                        tL_chatBannedRights.send_audios = !tL_chatBannedRights.send_audios;
-                        tk3Var.Y0();
-                    } else if (i2 == 8) {
-                        tL_chatBannedRights.send_docs = !tL_chatBannedRights.send_docs;
-                        tk3Var.Y0();
-                    } else if (i2 == 11) {
-                        tL_chatBannedRights.send_roundvideos = !tL_chatBannedRights.send_roundvideos;
-                        tk3Var.Y0();
-                    } else if (i2 == 10) {
-                        tL_chatBannedRights.send_voices = !tL_chatBannedRights.send_voices;
-                        tk3Var.Y0();
-                    } else if (i2 == 15) {
-                        tL_chatBannedRights.send_reactions = !tL_chatBannedRights.send_reactions;
-                        tk3Var.Y0();
-                    } else {
-                        if (i2 == 12) {
-                            boolean z5 = !tL_chatBannedRights.send_stickers;
-                            tL_chatBannedRights.send_inline = z5;
-                            tL_chatBannedRights.send_gifs = z5;
-                            tL_chatBannedRights.send_games = z5;
-                            tL_chatBannedRights.send_stickers = z5;
-                            tk3Var.Y0();
-                        } else if (i2 == 14) {
-                            if (!tL_chatBannedRights.send_plain && !tk3Var.p2.send_plain) {
-                                tL_chatBannedRights.embed_links = !tL_chatBannedRights.embed_links;
-                                tk3Var.Y0();
-                            } else {
-                                int i6 = 0;
-                                while (true) {
-                                    if (i6 >= tk3Var.R1.H.size()) {
-                                        break;
-                                    }
-                                    lce G2 = tk3Var.R1.G(i6);
-                                    if (G2.a == 39 && G2.d == 0) {
-                                        pp9 N = tk3Var.m1.N(i6 + 1);
-                                        if (N != null) {
-                                            View view2 = N.a;
-                                            float f3 = -tk3Var.z2;
-                                            tk3Var.z2 = f3;
-                                            an.F3(f3, view2, null);
-                                        }
-                                    } else {
-                                        i6++;
-                                    }
-                                }
-                                oz0.APP_ERROR.a();
-                                return;
-                            }
-                        } else if (i2 == 13) {
-                            z = true;
-                            tL_chatBannedRights.send_polls = !tL_chatBannedRights.send_polls;
-                            tk3Var.Y0();
-                        } else {
-                            z = true;
-                            if (i2 == 101) {
-                                tk3Var.w2 = !tk3Var.w2;
-                                tk3Var.X0();
-                            } else if (i2 == 102) {
-                                tk3Var.x2 = !tk3Var.x2;
-                                tk3Var.T0();
-                            }
-                        }
-                        z = true;
+                return;
+            case 4:
+                ym3[] ym3VarArr = zm3Var.i0;
+                if (ym3VarArr != null) {
+                    for (ym3 ym3Var : ym3VarArr) {
+                        ym3Var.a.requestLayout();
                     }
                 }
-                tk3Var.R1.O(z);
-            }
-        }
-    }
-
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        tk3 tk3Var = this.b;
-        switch (b) {
-            case 5:
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    R.presentFragment(rx1.ra(j));
+                zm3Var.w5();
+                View view = zm3Var.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    return;
                 }
-                tk3Var.dismiss();
+                return;
+            case 5:
+                hm3 hm3Var = zm3Var.G0;
+                if (hm3Var != null && hm3Var.E0) {
+                    hm3Var.R(false);
+                    return;
+                }
+                zm3Var.b0.r.getText().clear();
+                nm.x1(zm3Var.b0.r);
+                zm3Var.b0.r.clearFocus();
+                zm3Var.c0.b(false);
+                return;
+            case 6:
+                if (zm3Var.W0 != 10) {
+                    zm3Var.I3(false);
+                }
+                if (zm3Var.P && zm3Var.C3().H()) {
+                    zm3Var.I0.h();
+                    return;
+                } else {
+                    zm3Var.Z4(true, true);
+                    return;
+                }
+            case 7:
+                tb2 tb2Var = zm3Var.D1;
+                if (tb2Var != null) {
+                    tb2Var.d();
+                }
+                zm3Var.V2();
+                zm3Var.W2();
+                ll3 ll3Var = zm3Var.H1;
+                if (ll3Var != null) {
+                    ll3Var.setTranslationY(-zm3Var.w.d());
+                    return;
+                }
+                return;
+            case 8:
+                zm3Var.E4();
+                return;
+            case 9:
+                zm3Var.c4();
+                return;
+            case 10:
+                zm3Var.getNotificationCenter().k(24, new Object[0]);
+                return;
+            case 11:
+                zm3Var.p3();
+                return;
+            case 12:
+                zm3Var.y5();
+                return;
+            case 13:
+                zm3Var.Y3();
+                return;
+            case 14:
+                zm3Var.T3();
+                return;
+            case 15:
+                zm3Var.getMessagesController().C4(0L, "SETUP_LOGIN_EMAIL");
+                return;
+            case 16:
+                ym5 ym5Var = zm3Var.u0;
+                if (ym5Var != null) {
+                    ym5Var.f(true);
+                }
+                zm3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
+                return;
+            case 17:
+                zm3Var.i0[0].a.requestLayout();
+                tl3 tl3Var = zm3Var.K3;
+                if (tl3Var != null && (tl3Var.getFragment() instanceof uue)) {
+                    uueVar = (uue) zm3Var.K3.getFragment();
+                } else {
+                    uueVar = null;
+                }
+                if (uueVar != null) {
+                    uueVar.K0();
+                }
+                zm3Var.j3(false);
+                zm3Var.w5();
+                hm3 hm3Var2 = zm3Var.G0;
+                if (hm3Var2 != null) {
+                    hm3Var2.invalidate();
+                    return;
+                }
+                return;
+            case 18:
+                zm3Var.G5();
                 return;
             default:
-                e R2 = LaunchActivity.R();
-                if (R2 != null) {
-                    R2.presentFragment(rx1.ra(j));
-                }
-                tk3Var.dismiss();
+                n41.e();
+                zm3Var.presentFragment(new SessionsActivity(0));
                 return;
         }
-    }
-
-    @Override
-    public final boolean u(View view) {
-        return false;
-    }
-
-    @Override
-    public final void q(View view, float f, float f2) {
     }
 }

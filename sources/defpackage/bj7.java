@@ -1,68 +1,128 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.style.ImageSpan;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
 public final class bj7 {
-    public SpannableStringBuilder a;
-    public int b;
-    public Drawable c;
-    public float d;
-    public final int e;
-    public final int f;
-    public int g = -1;
-    public int h = -1;
-    public float i = 4.66f;
+    public final int a;
+    public final long b;
+    public final ArrayList c = new ArrayList();
+    public int d;
+    public boolean e;
+    public boolean f;
 
-    public bj7(int i, int i2) {
-        this.e = i;
-        this.f = i2;
+    public bj7(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    public final CharSequence a(Context context, krd krdVar) {
-        int M;
-        int M2;
-        SpannableStringBuilder spannableStringBuilder = this.a;
-        int i = this.f;
-        if (spannableStringBuilder != null && this.c != null && an.p == this.d) {
-            if (this.b != ord.u0(i, krdVar)) {
-                Drawable drawable = this.c;
-                int u0 = ord.u0(i, krdVar);
-                this.b = u0;
-                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-            }
-            return this.a;
-        } else if (context == null) {
+    public final TLRPC.Document a() {
+        xa7 xa7Var;
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty() || (xa7Var = (xa7) arrayList.get(0)) == null) {
             return null;
-        } else {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
-            this.d = an.p;
-            Drawable mutate = context.getResources().getDrawable(this.e).mutate();
-            this.c = mutate;
-            int u02 = ord.u0(i, krdVar);
-            this.b = u02;
-            mutate.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
-            int i2 = this.g;
-            if (i2 <= 0) {
-                M = this.c.getIntrinsicWidth();
-            } else {
-                M = an.M(i2);
-            }
-            int i3 = this.h;
-            if (i3 <= 0) {
-                M2 = this.c.getIntrinsicHeight();
-            } else {
-                M2 = an.M(i3);
-            }
-            int M3 = an.M(this.i);
-            this.c.setBounds(0, M3, M, M2 + M3);
-            spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
-            spannableStringBuilder2.setSpan(new tl3(an.M(2.0f)), 1, 2, 33);
-            this.a = spannableStringBuilder2;
-            return spannableStringBuilder2;
         }
+        return xa7Var.I0();
+    }
+
+    public final void b() {
+        if (!this.f && !this.e) {
+            this.f = true;
+            ?? tLMethod = new TLMethod();
+            int i = this.a;
+            tLMethod.id = gj7.w1(i).s1(this.b);
+            tLMethod.offset = this.c.size();
+            tLMethod.limit = 30;
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod, new wj5(this, (byte) 12));
+        }
+    }
+
+    public final void c(int i, int i2) {
+        xa7 xa7Var;
+        TLRPC.Document I0;
+        TLRPC.Document a = a();
+        ArrayList arrayList = this.c;
+        xa7 xa7Var2 = (xa7) arrayList.get(i);
+        arrayList.set(i, (xa7) arrayList.get(i2));
+        arrayList.set(i2, xa7Var2);
+        if (a() != a) {
+            e();
+        }
+        if (i2 == 0) {
+            xa7Var = null;
+        } else {
+            xa7Var = (xa7) arrayList.get(i2 - 1);
+        }
+        TLRPC.Document I02 = xa7Var2.I0();
+        if (xa7Var == null) {
+            I0 = null;
+        } else {
+            I0 = xa7Var.I0();
+        }
+        ?? tLMethod = new TLMethod();
+        if (I02 == null) {
+            return;
+        }
+        i3c i3cVar = new i3c((byte) 0);
+        tLMethod.id = i3cVar;
+        i3cVar.id = I02.id;
+        i3cVar.access_hash = I02.access_hash;
+        byte[] bArr = I02.file_reference;
+        i3cVar.file_reference = bArr;
+        if (bArr == null) {
+            i3cVar.file_reference = new byte[0];
+        }
+        if (I0 != null) {
+            i3c i3cVar2 = new i3c((byte) 0);
+            tLMethod.after_id = i3cVar2;
+            i3cVar2.id = I0.id;
+            i3cVar2.access_hash = I0.access_hash;
+            byte[] bArr2 = I0.file_reference;
+            i3cVar2.file_reference = bArr2;
+            if (bArr2 == null) {
+                i3cVar2.file_reference = new byte[0];
+            }
+        }
+        tLMethod.unsave = false;
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, null);
+    }
+
+    public final xa7 d(TLRPC.Document document) {
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = fna.p();
+        int i = this.a;
+        gj7 w1 = gj7.w1(i);
+        long j = this.b;
+        tL_message.peer_id = w1.C1(j);
+        tL_message.from_id = gj7.w1(i).C1(j);
+        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+        tL_message.media = tL_messageMediaDocument;
+        tL_messageMediaDocument.document = document;
+        xa7 xa7Var = new xa7(i, tL_message, false, false);
+        xa7Var.L(true);
+        return xa7Var;
+    }
+
+    public final void e() {
+        TLRPC.Document a = a();
+        int i = this.a;
+        gj7 w1 = gj7.w1(i);
+        long j = this.b;
+        rzc c2 = w1.c2(j);
+        if (c2 == null) {
+            return;
+        }
+        int i2 = c2.flags2;
+        if (a == null) {
+            c2.flags2 = i2 & (-2097153);
+            c2.saved_music = null;
+        } else {
+            c2.flags2 = i2 | 2097152;
+            c2.saved_music = a;
+        }
+        xl7.b0(i).q2(c2, false);
+        b6f.h(i).u(true);
+        yv7.f(i).k(yv7.c4, Long.valueOf(j));
     }
 }

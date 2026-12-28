@@ -1,16 +1,15 @@
 package defpackage;
+public final class jef {
+    public static final ne d = new ne(20, (byte) 11);
+    public int a;
+    public b99 b;
+    public b99 c;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class jef extends lnd {
-    public final knd d;
-
-    public jef(knd kndVar, ig4[] ig4VarArr, boolean z, int i) {
-        super(ig4VarArr, z, i);
-        this.d = kndVar;
-    }
-
-    @Override
-    public final void c(sb5 sb5Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(sb5Var, taskCompletionSource);
+    public static jef a() {
+        jef jefVar = (jef) d.c();
+        if (jefVar == null) {
+            return new Object();
+        }
+        return jefVar;
     }
 }

@@ -1,40 +1,41 @@
 package defpackage;
 
-import android.os.Build;
-public final class d00 extends eaf {
-    public final byte M;
-    public final Object N;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum d00 implements Parcelable {
+    NONE("none"),
+    INDIRECT("indirect"),
+    DIRECT("direct");
+    
+    public static final Parcelable.Creator<d00> CREATOR = new sbg((byte) 10);
+    public final String a;
 
-    public d00(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.M = b;
-        this.N = obj;
+    d00(String str) {
+        this.a = str;
+    }
+
+    public static d00 a(String str) {
+        d00[] values;
+        for (d00 d00Var : values()) {
+            if (str.equals(d00Var.a)) {
+                return d00Var;
+            }
+        }
+        throw new Exception(ss6.o("Attestation conveyance preference ", str, " not supported"));
     }
 
     @Override
-    public final w9f b(w9f w9fVar) {
-        m9f i9fVar;
-        byte b = this.M;
-        Object obj = this.N;
-        switch (b) {
-            case 0:
-                if (w9fVar != null && !((m00) obj).i(w9fVar)) {
-                    int i = Build.VERSION.SDK_INT;
-                    if (i >= 34) {
-                        i9fVar = new l9f(w9fVar);
-                    } else if (i >= 30) {
-                        i9fVar = new k9f(w9fVar);
-                    } else if (i >= 29) {
-                        i9fVar = new j9f(w9fVar);
-                    } else {
-                        i9fVar = new i9f(w9fVar);
-                    }
-                    i9fVar.c(8, t26.e);
-                    return i9fVar.b();
-                }
-                return w9fVar;
-            default:
-                return ((rx1) obj).a7(w9fVar);
-        }
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

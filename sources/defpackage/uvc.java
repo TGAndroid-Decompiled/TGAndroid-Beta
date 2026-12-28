@@ -2,25 +2,25 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_agent;
-public final class uvc extends TLMethod {
-    public String provider;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_agent.settings.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class uvc extends zsc {
+    public int id;
+    public long random_id;
 
     @Override
     public final String getName() {
-        return "agent.setActiveProvider";
+        return "updateMessageID";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
+        this.random_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1129164408);
-        outputSerializedData.writeString(this.provider);
+        outputSerializedData.writeInt32(1318109142);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

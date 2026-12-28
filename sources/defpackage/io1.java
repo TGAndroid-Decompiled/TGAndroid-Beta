@@ -1,35 +1,103 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class io1 implements ValueAnimator.AnimatorUpdateListener {
+import android.content.DialogInterface;
+public final class io1 implements Runnable {
     public final byte a;
-    public final rx1 b;
-    public final zn1 c;
+    public final yv1 b;
+    public final ze[] c;
+    public final int d;
 
-    public io1(rx1 rx1Var, zn1 zn1Var, byte b) {
+    public io1(yv1 yv1Var, ze[] zeVarArr, int i, byte b) {
         this.a = b;
-        this.b = rx1Var;
-        this.c = zn1Var;
+        this.b = yv1Var;
+        this.c = zeVarArr;
+        this.d = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        zn1 zn1Var = this.c;
-        rx1 rx1Var = this.b;
+        final int i = this.d;
+        ze[] zeVarArr = this.c;
+        final yv1 yv1Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rx1Var.ja = an.M(30.0f) * floatValue;
-                rx1Var.W7();
-                zn1Var.setAlpha(floatValue);
+                ze zeVar = zeVarArr[0];
+                if (zeVar != null) {
+                    zeVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            yv1 yv1Var2 = yv1Var;
+                            switch (b2) {
+                                case 0:
+                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                case 1:
+                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                default:
+                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                            }
+                        }
+                    });
+                    yv1Var.showDialog(zeVarArr[0]);
+                    return;
+                }
+                return;
+            case 1:
+                ze zeVar2 = zeVarArr[0];
+                if (zeVar2 != null) {
+                    zeVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            yv1 yv1Var2 = yv1Var;
+                            switch (b2) {
+                                case 0:
+                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                case 1:
+                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                default:
+                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                            }
+                        }
+                    });
+                    yv1Var.showDialog(zeVarArr[0]);
+                    return;
+                }
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rx1Var.ja = an.M(30.0f) * floatValue2;
-                rx1Var.W7();
-                rx1Var.Y7();
-                zn1Var.setAlpha(floatValue2);
+                ze zeVar3 = zeVarArr[0];
+                if (zeVar3 != null) {
+                    zeVar3.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            yv1 yv1Var2 = yv1Var;
+                            switch (b2) {
+                                case 0:
+                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                case 1:
+                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                default:
+                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                            }
+                        }
+                    });
+                    yv1Var.showDialog(zeVarArr[0]);
+                    return;
+                }
                 return;
         }
     }

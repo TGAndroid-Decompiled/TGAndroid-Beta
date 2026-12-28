@@ -2,22 +2,45 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_account;
-public final class psc extends TLMethod {
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_account.Password.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class psc extends TLObject {
+    private int flags;
+    public f2d icon;
+    public String name;
+    public String url;
 
     @Override
     public final String getName() {
-        return "account.getPassword";
+        return "tonConnectManifest";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.url = inputSerializedData.readString(z);
+        this.name = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.icon = f2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1418342645);
+        boolean z;
+        outputSerializedData.writeInt32(304255588);
+        int i = this.flags;
+        if (this.icon != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeString(this.name);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.icon.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,76 +1,82 @@
 package defpackage;
 
-import android.accounts.Account;
 import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.text.TextUtils;
-public final class zhf extends sb5 {
-    public final Context F;
-    public final byte G;
-    public final String H;
-    public final boolean I;
-    public final boolean J;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class zhf extends FrameLayout {
+    public String a;
+    public final ImageView b;
+    public final TextView c;
+    public boolean d;
+    public final jgf e;
+    public final RectF f;
 
-    public zhf(int i, tl4 tl4Var, yb5 yb5Var, zb5 zb5Var, Context context, Looper looper) {
-        super(4, tl4Var, yb5Var, zb5Var, context, looper);
-        this.F = context;
-        this.G = i;
-        this.H = null;
-        this.I = true;
-        this.J = true;
+    public zhf(Context context, jgf jgfVar, int i) {
+        super(context);
+        this.f = new RectF();
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        this.e = jgfVar;
+        jgfVar.a(this);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, nqh.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 14.0f);
+        addView(textView, nqh.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
     }
 
-    public final Bundle B() {
-        String packageName = this.F.getPackageName();
-        Bundle bundle = new Bundle();
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
-        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
-        bundle.putString("androidPackageName", packageName);
-        String str = this.H;
-        if (!TextUtils.isEmpty(str)) {
-            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Paint b;
+        Paint b2;
+        Paint b3;
+        RectF rectF = this.f;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) getParent()).getY() + getY();
+        jgf jgfVar = this.e;
+        jgfVar.d(x, y);
+        Paint paint = jgfVar.l;
+        if (this.d) {
+            b = paint;
+        } else {
+            b = jgfVar.b();
         }
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
-        return bundle;
-    }
-
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+        int alpha = b.getAlpha();
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
+        if (this.d) {
+            b2 = paint;
+        } else {
+            b2 = jgfVar.b();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
-        if (queryLocalInterface instanceof ooh) {
-            return (ooh) queryLocalInterface;
+        b2.setAlpha(255);
+        float M = nm.M(16.0f);
+        float M2 = nm.M(16.0f);
+        if (this.d) {
+            b3 = paint;
+        } else {
+            b3 = jgfVar.b();
         }
-        return new ooh(iBinder);
-    }
-
-    @Override
-    public final ig4[] f() {
-        return twf.b;
-    }
-
-    @Override
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.wallet.internal.IOwService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.wallet.service.BIND";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        canvas.drawRoundRect(rectF, M, M2, b3);
+        if (!this.d) {
+            paint = jgfVar.b();
+        }
+        paint.setAlpha(alpha);
+        if (jgfVar.e) {
+            int alpha2 = ((Paint) jgfVar.d.a).getAlpha();
+            ((Paint) jgfVar.d.a).setAlpha(255);
+            canvas.drawRoundRect(rectF, nm.M(16.0f), nm.M(16.0f), (Paint) jgfVar.d.a);
+            ((Paint) jgfVar.d.a).setAlpha(alpha2);
+        }
+        canvas.restore();
+        super.dispatchDraw(canvas);
     }
 }

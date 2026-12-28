@@ -2,25 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class g6d extends TLMethod {
-    public int hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_EmojiGroups.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class g6d extends r5d {
+    public i5d authorization;
 
     @Override
     public final String getName() {
-        return "messages.getEmojiStickerGroups";
+        return "auth.sentCodeSuccess";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.authorization = i5d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(500711669);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(596704836);
+        this.authorization.serializeToStream(outputSerializedData);
     }
 }

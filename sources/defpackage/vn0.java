@@ -1,121 +1,119 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.Utilities;
-public final class vn0 extends Drawable {
-    public final un0 b;
-    public Bitmap c;
-    public Canvas d;
-    public int e;
-    public float f;
-    public int g;
-    public int h;
-    public final Paint a = new Paint(2);
-    public int i = 255;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public final class vn0 implements View.OnAttachStateChangeListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public vn0(un0 un0Var) {
-        this.b = un0Var;
-    }
-
-    public final void a() {
-        Bitmap bitmap = this.c;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.c = null;
-        }
-    }
-
-    public final void b(int i, int i2, float f, int i3) {
-        int i4 = i3 << 1;
-        int i5 = (int) ((i + i4) / f);
-        int i6 = (int) ((i2 + i4) / f);
-        Bitmap bitmap = this.c;
-        if (bitmap != null && bitmap.getWidth() == i5 && this.c.getHeight() == i6) {
-            this.c.eraseColor(0);
-        } else {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            }
-            this.c = Bitmap.createBitmap(i5, i6, Bitmap.Config.ARGB_8888);
-            this.d = new Canvas(this.c);
-        }
-        this.f = f;
-        this.e = i3;
-        this.d.save();
-        float f2 = i3 / f;
-        this.d.translate(f2, f2);
-        float f3 = 1.0f / f;
-        this.d.scale(f3, f3);
-        this.b.l(this.d, 255);
-        Utilities.stackBlurBitmap(this.c, (int) f2);
-        this.d.restore();
+    public vn0(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i = this.i;
-        un0 un0Var = this.b;
-        if (i == 255) {
-            canvas.save();
-            canvas.translate(this.g, this.h);
-            un0Var.l(canvas, 255);
-            canvas.restore();
-        } else if (i != 0) {
-            double d = i / 255.0d;
-            double d2 = d / ((1.0d - d) * 6.0d);
-            double d3 = 1.0d + d2;
-            double sqrt = ((-d3) + Math.sqrt((d3 * d3) - (((-d2) * 4.0d) * (-d)))) / ((-2.0d) * d2);
-            int b = x0h.b((int) (d2 * sqrt * 255.0d), 0, 255);
-            int b2 = x0h.b((int) (sqrt * 255.0d), 0, 255);
-            if (b2 > 0 && this.c != null) {
-                Paint paint = this.a;
-                paint.setAlpha(b2);
-                canvas.save();
-                int i2 = this.g;
-                int i3 = this.e;
-                canvas.translate(i2 - i3, this.h - i3);
-                float f = this.f;
-                canvas.scale(f, f);
-                canvas.drawBitmap(this.c, 0.0f, 0.0f, paint);
-                canvas.restore();
-            }
-            if (b > 0) {
-                canvas.save();
-                canvas.translate(this.g, this.h);
-                un0Var.l(canvas, b);
-                canvas.restore();
-            }
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                tn0 tn0Var = (tn0) obj;
+                if (tn0Var != null) {
+                    tn0Var.d.add((xn0) obj2);
+                    return;
+                }
+                return;
+            case 1:
+                qfe qfeVar = (qfe) obj2;
+                qfeVar.k = nn.update(qfeVar.l, (View) obj, qfeVar.k, qfeVar.b);
+                return;
+            default:
+                gmf gmfVar = (gmf) obj2;
+                fmf fmfVar = gmfVar.m;
+                if (fmfVar != null) {
+                    fmfVar.setPaused(!gmfVar.n);
+                }
+                gmfVar.a.isAttachedToWindow();
+                int i = gmfVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        yv7.f(i).n(gmfVar.x0, 70);
+                    }
+                    gmfVar.v0 = -1;
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final int getAlpha() {
-        return this.i;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.i = i;
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        this.g = i;
-        this.h = i2;
-        super.setBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                xn0 xn0Var = (xn0) obj2;
+                tn0 tn0Var = (tn0) obj;
+                if (tn0Var != null) {
+                    ArrayList arrayList = tn0Var.d;
+                    arrayList.remove(xn0Var);
+                    if (tn0Var.e.isEmpty() && arrayList.isEmpty()) {
+                        tn0Var.n.a();
+                    }
+                }
+                xn0Var.n = null;
+                Paint paint = xn0Var.h;
+                xn0Var.o = null;
+                paint.setShader(null);
+                return;
+            case 1:
+                nn.release((View) obj, ((qfe) obj2).k);
+                return;
+            default:
+                gmf gmfVar = (gmf) obj2;
+                wh2 wh2Var = gmfVar.a;
+                gmfVar.o();
+                gmfVar.M = false;
+                gmfVar.N = 0L;
+                gmfVar.s();
+                xxa xxaVar = gmfVar.Z;
+                if (xxaVar != null) {
+                    xxaVar.d();
+                    gmfVar.Z = null;
+                }
+                gmfVar.a0 = 1.0f;
+                wh2Var.invalidate();
+                if (wh2Var.getParent() instanceof View) {
+                    ((View) wh2Var.getParent()).invalidate();
+                }
+                gmfVar.t();
+                qof qofVar = gmfVar.k;
+                WeakHashMap weakHashMap = qofVar.e;
+                weakHashMap.remove((wh2) obj);
+                if (weakHashMap.isEmpty()) {
+                    qofVar.a();
+                }
+                wh2Var.isAttachedToWindow();
+                int i = gmfVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        yv7.f(i).n(gmfVar.x0, 70);
+                    }
+                    gmfVar.v0 = -1;
+                }
+                fmf fmfVar = gmfVar.m;
+                if (fmfVar != null) {
+                    fmfVar.setPaused(true);
+                }
+                gmfVar.l.stop();
+                gmfVar.H = false;
+                return;
+        }
     }
 }

@@ -1,149 +1,162 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
-import android.util.Property;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class pn0 extends FrameLayout implements a38, hrd {
-    public boolean H;
-    public int I;
-    public int J;
-    public TextView a;
-    public TextView b;
-    public me c;
-    public me d;
-    public vj9 e;
-    public ScrollView f;
-    public AnimatorSet h;
-    public TLRPC.TL_help_appUpdate n;
-    public String r;
-    public int s;
-    public int w;
-    public GradientDrawable x;
-    public GradientDrawable y;
+import androidx.recyclerview.widget.RecyclerView;
+import org.scilab.forge.jlatexmath.ParseException;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.webrtc.CallSessionFileRotatingLogSink;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.audio.JavaAudioDeviceModule;
+public final class pn0 implements mn0, sy7, re, c8f, cua, dua, c11, bva, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, ji9, ksa, xe9, uff, ok {
+    public final byte a;
 
-    public final void a(boolean z) {
-        me meVar = this.d;
-        TextView textView = this.b;
-        me meVar2 = this.c;
-        AnimatorSet animatorSet = this.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        this.h = new AnimatorSet();
-        Property property = View.ALPHA;
-        Property property2 = View.SCALE_Y;
-        Property property3 = View.SCALE_X;
-        if (z) {
-            meVar2.setVisibility(0);
-            meVar.setEnabled(false);
-            this.h.playTogether(ObjectAnimator.ofFloat(textView, property3, 0.1f), ObjectAnimator.ofFloat(textView, property2, 0.1f), ObjectAnimator.ofFloat(textView, property, 0.0f), ObjectAnimator.ofFloat(meVar2, property3, 1.0f), ObjectAnimator.ofFloat(meVar2, property2, 1.0f), ObjectAnimator.ofFloat(meVar2, property, 1.0f));
-        } else {
-            textView.setVisibility(0);
-            meVar.setEnabled(true);
-            this.h.playTogether(ObjectAnimator.ofFloat(meVar2, property3, 0.1f), ObjectAnimator.ofFloat(meVar2, property2, 0.1f), ObjectAnimator.ofFloat(meVar2, property, 0.0f), ObjectAnimator.ofFloat(textView, property3, 1.0f), ObjectAnimator.ofFloat(textView, property2, 1.0f), ObjectAnimator.ofFloat(textView, property, 1.0f));
-        }
-        this.h.addListener(new a8((byte) 5, this, z));
-        this.h.setDuration(150L);
-        this.h.start();
+    public static RenderNode h(Object obj) {
+        return (RenderNode) obj;
+    }
+
+    public static Shader.TileMode j() {
+        return Shader.TileMode.DECAL;
+    }
+
+    public static void k(String str) {
+        throw new ParseException(str);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == e38.a2) {
-            String str = (String) objArr[0];
-            String str2 = this.r;
-            if (str2 != null && str2.equals(str)) {
-                a(false);
-                a.a.u((Activity) getContext(), this.n.document);
-            }
-        } else if (i == e38.b2) {
-            String str3 = (String) objArr[0];
-            String str4 = this.r;
-            if (str4 != null && str4.equals(str3)) {
-                a(false);
-            }
-        } else if (i == e38.Z1) {
-            String str5 = (String) objArr[0];
-            String str6 = this.r;
-            if (str6 != null && str6.equals(str5)) {
-                this.e.e(true, Math.min(1.0f, ((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue())));
-            }
+    public final void C(int i, int i2, boolean z) {
+        MediaController.x().A0(1, i, z, false);
+    }
+
+    @Override
+    public final void a(View view, RectF rectF) {
+        view.invalidate();
+    }
+
+    @Override
+    public final String b(int i) {
+        switch (this.a) {
+            case 1:
+                return String.valueOf(i);
+            default:
+                return String.format("%02d", Integer.valueOf(i * 5));
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        GradientDrawable gradientDrawable = this.x;
-        ScrollView scrollView = this.f;
-        gradientDrawable.setBounds(scrollView.getLeft(), scrollView.getTop(), scrollView.getRight(), an.M(16.0f) + scrollView.getTop());
-        gradientDrawable.draw(canvas);
-        GradientDrawable gradientDrawable2 = this.y;
-        gradientDrawable2.setBounds(scrollView.getLeft(), scrollView.getBottom() - an.M(18.0f), scrollView.getRight(), scrollView.getBottom());
-        gradientDrawable2.draw(canvas);
+    public final void c(Object obj, float f) {
+        ny0 ny0Var = (ny0) obj;
+        ny0Var.c = f;
+        ny0Var.f.invalidate();
+        ny0Var.b0.setAlpha(f);
+        ny0Var.J();
+        ny0Var.H();
     }
 
     @Override
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 8) {
-            e38.f(this.s).n(this, e38.a2);
-            e38.f(this.s).n(this, e38.b2);
-            e38.f(this.s).n(this, e38.Z1);
+    public final void mo5call() {
+        throw null;
+    }
+
+    @Override
+    public final void dispose(long j) {
+        CallSessionFileRotatingLogSink.lambda$dispose$0(j);
+    }
+
+    @Override
+    public final int e(wie wieVar, boolean z) {
+        switch (this.a) {
+            case 0:
+                return aje.q1(0.7f, aje.u0(aje.X5, wieVar));
+            default:
+                return Integer.MIN_VALUE;
         }
     }
 
     @Override
-    public final void updateColors() {
-        boolean z;
-        boolean z2;
-        GradientDrawable gradientDrawable = this.y;
-        GradientDrawable gradientDrawable2 = this.x;
-        try {
-            int v0 = ord.v0(null, ord.X5, false);
-            if (!this.H || v0 != this.I) {
-                this.I = v0;
-                if (gradientDrawable2 != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    gradientDrawable2.setColors(new int[]{v0, 0});
-                }
-                if (gradientDrawable != null) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (z2) {
-                    gradientDrawable.setColors(new int[]{v0, 0});
-                }
-            }
-            int v02 = ord.v0(null, ord.m8, false);
-            ScrollView scrollView = this.f;
-            if (scrollView != null && (!this.H || v02 != this.J)) {
-                this.J = v02;
-                an.z3(scrollView, v02);
-            }
-            this.H = true;
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
+    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
+        byte b = this.a;
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final float g(RecyclerView recyclerView) {
+        return msa.j(recyclerView);
+    }
+
+    @Override
+    public final float get(Object obj) {
+        return ((ny0) obj).c;
+    }
+
+    @Override
+    public final RecyclerView i(View view) {
+        return ((sk1) view).a;
+    }
+
+    @Override
+    public final void m(int i) {
+        if (i == 0) {
+            fna.B(3);
+        } else if (i == 1) {
+            fna.B(0);
+        } else if (i == 2) {
+            fna.B(1);
+        } else if (i == 3) {
+            fna.B(2);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void n(RecyclerView recyclerView) {
+        g59.a(recyclerView);
+    }
+
+    @Override
+    public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
+        CallAudioDevice.lambda$createJavaModule$0(audioSamples);
+    }
+
+    @Override
+    public final void u(ze zeVar, int i) {
+        switch (this.a) {
+            case 3:
+                zeVar.dismiss();
+                return;
+            case 4:
+                zeVar.dismiss();
+                return;
+            case 8:
+                zeVar.dismiss();
+                return;
+            case 9:
+                zeVar.dismiss();
+                return;
+            case 16:
+                zeVar.dismiss();
+                return;
+            default:
+                zeVar.dismiss();
+                return;
+        }
+    }
+
+    public pn0(byte b) {
+        this.a = b;
+    }
+
+    public pn0(Object obj, byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void cancel() {
+    }
+
+    @Override
+    public final void o() {
     }
 }

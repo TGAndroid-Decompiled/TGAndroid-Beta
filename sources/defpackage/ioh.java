@@ -1,18 +1,17 @@
 package defpackage;
+public final class ioh implements mz7 {
+    public static final ioh a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class ioh implements IInterface {
-    public final IBinder a;
-    public final String b;
-
-    public ioh(IBinder iBinder, String str) {
-        this.a = iBinder;
-        this.b = str;
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

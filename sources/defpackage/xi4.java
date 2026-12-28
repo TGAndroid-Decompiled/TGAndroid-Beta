@@ -1,87 +1,38 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.ui.ActionBar.e;
-public final class xi4 {
-    public final hg3 a;
-    public qi4 b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public e g;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class xi4 implements re {
+    public final byte a;
+    public final EditTextBoldCursor b;
 
-    public xi4(bv3 bv3Var, hg3 hg3Var) {
-        this.a = hg3Var;
+    public xi4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
-    public final void a(qi4 qi4Var, boolean z, boolean z2) {
-        boolean z3;
-        b();
-        this.b = qi4Var;
-        this.c = SystemClock.uptimeMillis();
-        this.d = z;
-        if (z && z2) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.e = z3;
-        this.g = null;
-        this.f = true;
-    }
-
-    public final void b() {
-        Integer num;
-        qi4 qi4Var = this.b;
-        if (qi4Var != null) {
-            this.b = null;
-            if (this.e) {
-                num = Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c));
-            } else {
-                num = null;
-            }
-            String str = this.a.b;
-            if (qi4Var == ni4.i) {
-                ni4.i = null;
-            }
-            qi4Var.i = num;
-            if (str != null) {
-                ni4.e.postRunnable(new hi4(str, qi4Var, (byte) 0));
-            }
-        }
-    }
-
-    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
-        boolean z4;
-        boolean z5 = false;
-        if (this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        qi4 qi4Var = this.b;
-        if (qi4Var != null && (!z || z4)) {
-            this.e = true;
-        }
-        if (qi4Var != null && !z && this.g == null) {
-            this.g = eVar;
-        }
-        e eVar2 = this.g;
-        if (eVar2 != null && eVar != eVar2) {
-            z5 = true;
-        }
-        if (qi4Var != null && this.e && (z4 || (!this.d ? !((!z2 || this.f) && !z5) : !z3))) {
-            b();
-        }
-        this.f = z2;
-    }
-
-    public final void d(long j) {
-        if (this.b != null) {
-            if ((!this.d || !this.e) && j >= this.c + 1000) {
-                b();
-            }
+    @Override
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                nm.x1(editTextBoldCursor);
+                return;
+            case 1:
+                nm.x1(editTextBoldCursor);
+                return;
+            case 2:
+                nm.x1(editTextBoldCursor);
+                return;
+            case 3:
+                nm.x1(editTextBoldCursor);
+                return;
+            case 4:
+                nm.x1(editTextBoldCursor);
+                return;
+            default:
+                nm.x1(editTextBoldCursor);
+                return;
         }
     }
 }

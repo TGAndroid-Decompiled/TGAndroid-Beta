@@ -1,58 +1,69 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.Locale;
-public abstract class x31 {
-    public static final int a = 0;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class x31 implements uc9 {
+    public final y31 a;
 
-    static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            y2b.g(30);
-            y2b.g(31);
-            y2b.g(33);
-            y2b.g(1000000);
-        }
+    public x31(y31 y31Var) {
+        this.a = y31Var;
     }
 
-    public static final boolean a() {
-        Integer num;
-        Integer num2 = 0;
-        int i = Build.VERSION.SDK_INT;
-        if (i < 33) {
-            if (i >= 32) {
-                String str = Build.VERSION.CODENAME;
-                str.getClass();
-                if (!"REL".equals(str)) {
-                    Locale locale = Locale.ROOT;
-                    String upperCase = str.toUpperCase(locale);
-                    upperCase.getClass();
-                    if (upperCase.equals("BAKLAVA")) {
-                        num = num2;
-                    } else {
-                        num = null;
-                    }
-                    String upperCase2 = "Tiramisu".toUpperCase(locale);
-                    upperCase2.getClass();
-                    if (!upperCase2.equals("BAKLAVA")) {
-                        num2 = null;
-                    }
-                    if (num != null) {
-                        if (num2 == null || num.intValue() >= num2.intValue()) {
-                            return true;
-                        }
-                    } else if (num2 == null) {
-                        String upperCase3 = str.toUpperCase(locale);
-                        upperCase3.getClass();
-                        String upperCase4 = "Tiramisu".toUpperCase(locale);
-                        upperCase4.getClass();
-                        if (upperCase3.compareTo(upperCase4) >= 0) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
+    @Override
+    public final void B(View view, id9 id9Var, boolean z, boolean z2) {
+        boolean z3;
+        y31 y31Var = this.a;
+        e eVar = y31Var.f;
+        if (y31Var.e == null) {
+            return;
         }
+        long e = b6f.h(eVar.getCurrentAccount()).e();
+        if ((eVar instanceof yv1) && ((yv1) eVar).a() == e) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < y31Var.e.size(); i2++) {
+            int keyAt = y31Var.e.keyAt(i2);
+            TLRPC.Message message = new TLRPC.Message();
+            message.dialog_id = eVar.getUserConfig().e();
+            message.id = keyAt;
+            xa7 xa7Var = new xa7(eVar.getCurrentAccount(), message, false, false);
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(id9Var);
+            eVar.getSendMessagesHelper().r0(xa7Var, arrayList, id9Var, false, false, y31Var.f, null);
+            i = message.id;
+        }
+        y31Var.j();
+        n41.e();
+        nm.i3(new w31(this, id9Var, !z3, eVar.getCurrentAccount(), i), 300L);
+    }
+
+    @Override
+    public final boolean J() {
         return true;
+    }
+
+    @Override
+    public final boolean L() {
+        return false;
+    }
+
+    @Override
+    public final boolean n0() {
+        return false;
+    }
+
+    @Override
+    public final void b0() {
+    }
+
+    @Override
+    public final void Z(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

@@ -1,58 +1,74 @@
 package defpackage;
+public final class nh9 extends uu5 {
+    public static final nh9 r = new nh9();
+    public final transient Object d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
+    public final transient nh9 n;
 
-import android.text.TextUtils;
-public final class nh9 implements qhe {
-    public final byte a;
-    public final vh9 b;
-    public final String c;
-
-    public nh9(vh9 vh9Var, String str, byte b) {
-        this.a = b;
-        this.b = vh9Var;
-        this.c = str;
+    public nh9(int i, Object[] objArr) {
+        int i2;
+        this.e = objArr;
+        this.h = i;
+        this.f = false;
+        if (i >= 2) {
+            i2 = pv5.o(i);
+        } else {
+            i2 = 0;
+        }
+        Object k = th9.k(objArr, i, i2, 0);
+        if (!(k instanceof Object[])) {
+            this.d = k;
+            Object k2 = th9.k(objArr, i, i2, 1);
+            if (!(k2 instanceof Object[])) {
+                this.n = new nh9(k2, objArr, i, this);
+                return;
+            }
+            throw ((gv5) ((Object[]) k2)[2]).a();
+        }
+        throw ((gv5) ((Object[]) k)[2]).a();
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        String str = this.c;
-        vh9 vh9Var = this.b;
-        fg9 fg9Var = (fg9) obj;
-        switch (b) {
-            case 0:
-                if (TextUtils.equals(vh9Var.d, str)) {
-                    if (vh9Var.x0 == null) {
-                        z = true;
-                    }
-                    vh9Var.x0 = fg9Var;
-                    if (!vh9Var.z0) {
-                        if (z) {
-                            vh9Var.w0.a(fg9Var);
-                            vh9Var.invalidate();
-                            return;
-                        }
-                        vh9Var.i1(fg9Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (TextUtils.equals(vh9Var.e, str)) {
-                    vh9Var.y0 = fg9Var;
-                    if (vh9Var.z0 && vh9Var.A0 && vh9Var.E0) {
-                        vh9Var.E0 = false;
-                        vh9Var.D0 = System.currentTimeMillis() + 60000;
-                        vh9Var.F2 = -1;
-                    }
-                    if (vh9Var.z0) {
-                        vh9Var.i1(fg9Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final pv5 c() {
+        boolean z = this.f;
+        return new qh9(this, this.e, z ? 1 : 0, this.h);
+    }
+
+    @Override
+    public final pv5 d() {
+        boolean z = this.f;
+        return new rh9(this, new sh9(z ? 1 : 0, this.h, this.e));
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Object l = th9.l(this.d, this.e, this.h, this.f ? 1 : 0, obj);
+        if (l == null) {
+            return null;
         }
+        return l;
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
+    }
+
+    public nh9() {
+        this.d = null;
+        this.e = new Object[0];
+        this.f = false;
+        this.h = 0;
+        this.n = this;
+    }
+
+    public nh9(Object obj, Object[] objArr, int i, nh9 nh9Var) {
+        this.d = obj;
+        this.e = objArr;
+        this.f = true;
+        this.h = i;
+        this.n = nh9Var;
     }
 }

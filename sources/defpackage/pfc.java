@@ -1,27 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class pfc extends x9c {
-    public TLRPC.EmojiStatus emoji_status;
-    public long user_id;
+import org.telegram.tgnet.Vector;
+public final class pfc extends mfc {
+    public ArrayList<byte[]> options;
 
     @Override
     public final String getName() {
-        return "updateUserEmojiStatus";
+        return "messagePeerVoteMultiple";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.emoji_status = TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.options = Vector.deserializeByteArray(inputSerializedData, z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(674706841);
-        outputSerializedData.writeInt64(this.user_id);
-        this.emoji_status.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(1177089766);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeByteArray(outputSerializedData, this.options);
+        outputSerializedData.writeInt32(this.date);
     }
 }

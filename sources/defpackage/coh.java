@@ -1,17 +1,17 @@
 package defpackage;
-public final class coh {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof coh)) {
-            return true;
+public final class coh implements mz7 {
+    public static final coh a = new Object();
+
+    static {
+        fhg.l(fhg.h(mkg.class, new hig(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -228219804;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
+        throw new ClassCastException();
     }
 }

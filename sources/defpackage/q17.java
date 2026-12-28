@@ -1,88 +1,128 @@
 package defpackage;
 
-import android.util.Pair;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.ImageButton;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-public final class q17 {
-    public final int a;
-    public TLRPC.TL_inputDocument b;
-    public long c = -9223372036854775807L;
-    public final ArrayList d = new ArrayList();
-    public final m46 e = new m46(this, (byte) 26);
+import java.util.Collections;
+public final class q17 extends pq {
+    public o27 H;
+    public final long I;
+    public long J;
+    public final c1 K;
+    public final q27 f;
+    public final s07 h;
+    public final Context n;
+    public i27 r;
+    public ArrayList s;
+    public p17 w;
+    public RecyclerView x;
+    public boolean y;
 
-    public q17(int i) {
-        this.a = i;
+    public q17(android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q17.<init>(android.content.Context):void");
     }
 
-    public final void a() {
-        if (this.b == null) {
+    public final void e() {
+        if (this.H == null && this.y) {
+            this.f.getClass();
+            q27.b();
+            ArrayList arrayList = new ArrayList(q27.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
+                }
+                o27 o27Var = (o27) arrayList.get(i);
+                if (o27Var.d() || !o27Var.g || !o27Var.h(this.r)) {
+                    arrayList.remove(i);
+                }
+                size = i;
+            }
+            Collections.sort(arrayList, u07.c);
+            long uptimeMillis = SystemClock.uptimeMillis() - this.J;
+            long j = this.I;
+            if (uptimeMillis >= j) {
+                this.J = SystemClock.uptimeMillis();
+                this.s.clear();
+                this.s.addAll(arrayList);
+                this.w.D();
+                return;
+            }
+            c1 c1Var = this.K;
+            c1Var.removeMessages(1);
+            c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.J + j);
+        }
+    }
+
+    public final void f(i27 i27Var) {
+        if (i27Var != null) {
+            if (!this.r.equals(i27Var)) {
+                this.r = i27Var;
+                if (this.y) {
+                    q27 q27Var = this.f;
+                    s07 s07Var = this.h;
+                    q27Var.h(s07Var);
+                    q27Var.a(i27Var, s07Var, 1);
+                }
+                e();
+                return;
+            }
             return;
         }
-        d();
-        this.b = null;
+        ji6.l("selector must not be null");
     }
 
-    public final long b() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        long j = 0;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Pair pair = (Pair) obj;
-            j += ((Long) pair.second).longValue() - ((Long) pair.first).longValue();
-        }
-        return j;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y = true;
+        this.f.a(this.r, this.h, 1);
+        e();
     }
 
-    public final void c(long j, long j2) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i >= arrayList.size() || ((Long) ((Pair) arrayList.get(i)).first).longValue() > j) {
-                break;
-            }
-            i++;
+    @Override
+    public final void onCreate(Bundle bundle) {
+        int i;
+        int a;
+        super.onCreate(bundle);
+        setContentView(2131492932);
+        View decorView = getWindow().getDecorView();
+        Context context = this.n;
+        if (csh.h(context)) {
+            i = 2131099761;
+        } else {
+            i = 2131099760;
         }
-        arrayList.add(i, new Pair(Long.valueOf(j), Long.valueOf(j2)));
-        int max = Math.max(0, i - 1);
-        while (max < arrayList.size() - 1) {
-            Pair pair = (Pair) arrayList.get(max);
-            int i2 = max + 1;
-            Pair pair2 = (Pair) arrayList.get(i2);
-            if (((Long) pair.second).longValue() >= ((Long) pair2.first).longValue()) {
-                arrayList.set(max, new Pair((Long) pair.first, Long.valueOf(Math.max(((Long) pair.second).longValue(), ((Long) pair2.second).longValue()))));
-                arrayList.remove(i2);
-            } else {
-                max = i2;
-            }
+        decorView.setBackgroundColor(context.getColor(i));
+        this.s = new ArrayList();
+        ((ImageButton) findViewById(2131296567)).setOnClickListener(new g6(this, (byte) 10));
+        this.w = new p17(this);
+        RecyclerView recyclerView = (RecyclerView) findViewById(2131296569);
+        this.x = recyclerView;
+        recyclerView.setAdapter(this.w);
+        this.x.setLayoutManager(new tb6());
+        int i2 = -1;
+        if (!context.getResources().getBoolean(2131034115)) {
+            a = -1;
+        } else {
+            a = bsh.a(context);
         }
+        if (context.getResources().getBoolean(2131034115)) {
+            i2 = -2;
+        }
+        getWindow().setLayout(a, i2);
     }
 
-    public final void d() {
-        an.r(this.e);
-        if (this.b == null || b() < 3000) {
-            return;
-        }
-        ?? tLMethod = new TLMethod();
-        tLMethod.id = this.b;
-        tLMethod.listened_duration = (int) Math.round(b() / 1000.0d);
-        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, null);
-        this.c = -9223372036854775807L;
-        this.d.clear();
-    }
-
-    public final void e(TLRPC.TL_inputDocument tL_inputDocument) {
-        an.r(this.e);
-        if (tL_inputDocument.id == 0) {
-            tL_inputDocument = null;
-        }
-        this.b = tL_inputDocument;
-        this.c = -9223372036854775807L;
-        this.d.clear();
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.y = false;
+        this.f.h(this.h);
+        this.K.removeMessages(1);
     }
 }

@@ -1,28 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class yfd extends TLMethod {
-    public TLRPC.InputGroupCall call;
-    public String title;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class yfd extends TLObject {
+    public ArrayList<jqc> next_prices;
+    public ArrayList<jqc> prices;
+    public ArrayList<fpc> sample_attributes;
 
     @Override
     public final String getName() {
-        return "phone.editGroupCallTitle";
+        return "payments.starGiftUpgradePreview";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.sample_attributes = Vector.deserialize(inputSerializedData, new vce((byte) 13), z);
+        this.prices = Vector.deserialize(inputSerializedData, new ncd((byte) 19), z);
+        this.next_prices = Vector.deserialize(inputSerializedData, new ncd((byte) 19), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(480685066);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(1038213101);
+        Vector.serialize(outputSerializedData, this.sample_attributes);
+        Vector.serialize(outputSerializedData, this.prices);
+        Vector.serialize(outputSerializedData, this.next_prices);
     }
 }

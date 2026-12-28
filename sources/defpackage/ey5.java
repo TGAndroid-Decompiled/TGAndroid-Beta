@@ -1,17 +1,9 @@
 package defpackage;
-public final class ey5 extends sb5 {
-    @Override
-    public final ig4[] f() {
-        return vqf.c;
-    }
+public final class ey5 extends kwf {
+    public final int b;
 
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public ey5(int i) {
+        super(20, "The end of the stream has been reached unexpectedly.");
+        this.b = i;
     }
 }

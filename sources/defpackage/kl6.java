@@ -1,53 +1,42 @@
 package defpackage;
+public final class kl6 implements Runnable {
+    public final byte a = 1;
+    public final po6 b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-import android.text.TextUtils;
-public final class kl6 extends na {
-    public final String c;
-    public final int d;
-    public final int e;
-    public final boolean f;
-
-    public kl6(int i, int i2, int i3, int i4, String str) {
-        super(i, false);
-        this.c = str;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    public kl6(po6 po6Var, int i, boolean z, boolean z2) {
+        this.b = po6Var;
+        this.c = i;
+        this.d = z;
+        this.e = z2;
     }
 
-    public static kl6 b(int i, String str) {
-        return new kl6(4, 0, i, 0, str);
-    }
-
-    public static kl6 c(int i, int i2, String str) {
-        return new kl6(3, i, i2, 0, str);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof kl6) {
-                kl6 kl6Var = (kl6) obj;
-                int i = kl6Var.a;
-                int i2 = this.a;
-                if (i == i2) {
-                    if (i2 != 3 || kl6Var.d == this.d) {
-                        if (i2 != 5 || kl6Var.f == this.f) {
-                            if ((i2 != 3 && i2 != 4) || kl6Var.e == this.e) {
-                                if ((i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) && !TextUtils.equals(kl6Var.c, this.c)) {
-                                    return false;
-                                }
-                                return true;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.e;
+        boolean z2 = this.d;
+        boolean z3 = this.c;
+        po6 po6Var = this.b;
+        switch (b) {
+            case 0:
+                po6Var.c2(z3, z2, z);
+                return;
+            default:
+                boolean z4 = po6Var.N;
+                po6Var.N = z3;
+                po6Var.c2(z2, z, true);
+                po6Var.N = z4;
+                return;
         }
-        return true;
+    }
+
+    public kl6(po6 po6Var, boolean z, boolean z2, boolean z3) {
+        this.b = po6Var;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

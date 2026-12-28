@@ -1,28 +1,27 @@
 package defpackage;
+
+import java.nio.ByteBuffer;
+import org.webrtc.JavaI420Buffer;
+import org.webrtc.YuvConverter;
 public final class e26 implements Runnable {
     public final byte a;
-    public final h26 b;
+    public final ByteBuffer b;
 
-    public e26(h26 h26Var, byte b) {
+    public e26(ByteBuffer byteBuffer, byte b) {
         this.a = b;
-        this.b = h26Var;
+        this.b = byteBuffer;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        h26 h26Var = this.b;
+        ByteBuffer byteBuffer = this.b;
         switch (b) {
             case 0:
-                p31 p31Var = h26Var.A;
-                if (p31Var != null) {
-                    h26Var.a.g(p31Var);
-                    h26Var.A = null;
-                    return;
-                }
+                JavaI420Buffer.a(byteBuffer);
                 return;
             default:
-                h26Var.a(null, true, null);
+                YuvConverter.a(byteBuffer);
                 return;
         }
     }

@@ -1,25 +1,24 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public abstract class h8f {
-    public static final ExecutorService a = Executors.newFixedThreadPool(4, new o50((byte) 11));
-    public static File b;
+import android.text.TextUtils;
+import java.util.regex.Pattern;
+public final class h8f {
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static h8f c;
+    public final k4i a;
 
-    public static String a(InputStream inputStream) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        byte[] bArr = new byte[16384];
-        while (true) {
-            int read = inputStream.read(bArr);
-            if (read != -1) {
-                byteArrayOutputStream.write(bArr, 0, read);
-            } else {
-                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
+    public h8f(k4i k4iVar) {
+        this.a = k4iVar;
+    }
+
+    public final boolean a(kc0 kc0Var) {
+        if (!TextUtils.isEmpty(kc0Var.c)) {
+            this.a.getClass();
+            if (kc0Var.f + kc0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
+                return true;
             }
+            return false;
         }
+        return true;
     }
 }

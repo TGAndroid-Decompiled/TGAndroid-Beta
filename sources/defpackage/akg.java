@@ -1,17 +1,34 @@
 package defpackage;
-public final class akg implements t68 {
-    public static final akg a = new Object();
 
-    static {
-        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)));
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class akg extends khg {
+    public final hkg c;
+
+    public akg(hkg hkgVar) {
+        this.c = hkgVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        hkg hkgVar = this.c;
+        t3i.a(i, hkgVar.e);
+        Object[] objArr = hkgVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.c.e;
     }
 }

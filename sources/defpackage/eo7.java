@@ -1,32 +1,61 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class eo7 implements Runnable {
-    public final kq7 a;
-    public final TLRPC.TL_messages_dialogs b;
-    public final ArrayList c;
-    public final TLRPC.TL_messages_dialogs d;
-    public final byte e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final Runnable r;
+import j$.util.Objects;
+public final class eo7 implements hm7 {
+    public final float a;
+    public final do7 b;
+    public final do7 c;
 
-    public eo7(kq7 kq7Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, ArrayList arrayList, TLRPC.TL_messages_dialogs tL_messages_dialogs2, int i, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, Runnable runnable) {
-        this.a = kq7Var;
-        this.b = tL_messages_dialogs;
-        this.c = arrayList;
-        this.d = tL_messages_dialogs2;
-        this.e = i;
-        this.f = arrayList2;
-        this.h = arrayList3;
-        this.n = arrayList4;
-        this.r = runnable;
+    public eo7(float f, do7 do7Var, do7 do7Var2) {
+        this.a = f;
+        this.b = do7Var;
+        this.c = do7Var2;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eo7.run():void");
+    public final dt4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof eo7)) {
+            return false;
+        }
+        eo7 eo7Var = (eo7) obj;
+        if (Float.compare(this.a, eo7Var.a) != 0 || !Objects.equals(this.b, eo7Var.b) || !Objects.equals(this.c, eo7Var.c)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
+        int i2 = 0;
+        do7 do7Var = this.b;
+        if (do7Var != null) {
+            i = do7Var.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = (floatToIntBits + i) * 31;
+        do7 do7Var2 = this.c;
+        if (do7Var2 != null) {
+            i2 = do7Var2.hashCode();
+        }
+        return i3 + i2;
+    }
+
+    public final String toString() {
+        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
+    }
+
+    @Override
+    public final void b(tz6 tz6Var) {
     }
 }

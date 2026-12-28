@@ -1,30 +1,17 @@
 package defpackage;
+public final class bqh implements mz7 {
+    public static final bqh a = new Object();
 
-import android.content.Context;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
-public final class bqh {
-    public static WeakReference b;
-    public final aj4 a;
-
-    public bqh(Context context) {
-        this.a = new vb5(context, a5g.a, wp.g, new ihh((byte) 20));
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
     }
 
-    public static synchronized bqh a(LaunchActivity launchActivity) {
-        bqh bqhVar;
-        synchronized (bqh.class) {
-            WeakReference weakReference = b;
-            if (weakReference == null) {
-                bqhVar = null;
-            } else {
-                bqhVar = (bqh) weakReference.get();
-            }
-            if (bqhVar == null) {
-                bqhVar = new bqh(launchActivity.getApplicationContext());
-                b = new WeakReference(bqhVar);
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return bqhVar;
+        throw new ClassCastException();
     }
 }

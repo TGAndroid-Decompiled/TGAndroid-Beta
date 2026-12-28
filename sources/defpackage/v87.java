@@ -1,10 +1,9 @@
 package defpackage;
-public final class v87 {
-    public final Object a;
-    public final byte b;
 
-    public v87(Object obj, int i) {
-        this.a = obj;
-        this.b = i;
+import android.graphics.Point;
+import android.view.Display;
+public abstract class v87 {
+    public static void a(Display display, Point point) {
+        display.getRealSize(point);
     }
 }

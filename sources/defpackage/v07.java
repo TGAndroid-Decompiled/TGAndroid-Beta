@@ -1,109 +1,290 @@
 package defpackage;
 
-import android.hardware.Sensor;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.content.pm.PackageManager;
 import android.hardware.SensorManager;
-import android.os.PowerManager;
-import android.telephony.TelephonyManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-public final class v07 implements Runnable {
-    public final byte a;
-    public final MediaController b;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.text.method.LinkMovementMethod;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.ListView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class v07 extends pq {
+    public TextView H;
+    public LinearLayout I;
+    public Button J;
+    public ProgressBar K;
+    public ListView L;
+    public t07 M;
+    public final gl N;
+    public boolean O;
+    public long P;
+    public final c1 Q;
+    public final q27 f;
+    public final s07 h;
+    public i27 n;
+    public ArrayList r;
+    public TextView s;
+    public TextView w;
+    public RelativeLayout x;
+    public TextView y;
 
-    public v07(MediaController mediaController, byte b) {
-        this.a = b;
-        this.b = mediaController;
+    public v07(android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v07.<init>(android.content.Context):void");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                try {
-                    mediaController.t0 = kq7.g1().getFloat("playbackSpeed", 1.0f);
-                    mediaController.u0 = kq7.g1().getFloat("musicPlaybackSpeed", 1.0f);
-                    mediaController.v0 = kq7.g1().getFloat("fastPlaybackSpeed", 1.8f);
-                    mediaController.w0 = kq7.g1().getFloat("fastMusicPlaybackSpeed", 1.8f);
-                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-                    mediaController.c = sensorManager;
-                    mediaController.h = sensorManager.getDefaultSensor(10);
-                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
-                    mediaController.n = defaultSensor;
-                    if (mediaController.h == null || defaultSensor == null) {
-                        if (a41.a) {
-                            mk4.b("gravity or linear sensor not found");
-                        }
-                        mediaController.f = mediaController.c.getDefaultSensor(1);
-                        mediaController.h = null;
-                        mediaController.n = null;
-                    }
-                    mediaController.e = mediaController.c.getDefaultSensor(8);
-                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
-                } catch (Exception e) {
-                    mk4.g(e, true);
+    public final void dismiss() {
+        try {
+            getContext().unregisterReceiver(this.N);
+        } catch (IllegalArgumentException unused) {
+        }
+        super.dismiss();
+    }
+
+    public final void e(List list) {
+        this.P = SystemClock.uptimeMillis();
+        this.r.clear();
+        this.r.addAll(list);
+        this.M.notifyDataSetChanged();
+        c1 c1Var = this.Q;
+        c1Var.removeMessages(3);
+        c1Var.removeMessages(2);
+        if (list.isEmpty()) {
+            i(0);
+            c1Var.sendMessageDelayed(c1Var.obtainMessage(2), 5000L);
+            return;
+        }
+        i(1);
+    }
+
+    public final void f() {
+        if (this.O) {
+            this.f.getClass();
+            q27.b();
+            ArrayList arrayList = new ArrayList(q27.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
                 }
-                try {
-                    g17 g17Var = new g17(mediaController);
-                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
-                    if (telephonyManager != null) {
-                        telephonyManager.listen(g17Var, 32);
+                o27 o27Var = (o27) arrayList.get(i);
+                if (o27Var.d() || !o27Var.g || !o27Var.h(this.n)) {
+                    arrayList.remove(i);
+                }
+                size = i;
+            }
+            Collections.sort(arrayList, u07.b);
+            if (SystemClock.uptimeMillis() - this.P >= 300) {
+                e(arrayList);
+                return;
+            }
+            c1 c1Var = this.Q;
+            c1Var.removeMessages(1);
+            c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.P + 300);
+        }
+    }
+
+    public final void h(i27 i27Var) {
+        if (i27Var != null) {
+            if (!this.n.equals(i27Var)) {
+                this.n = i27Var;
+                if (this.O) {
+                    q27 q27Var = this.f;
+                    s07 s07Var = this.h;
+                    q27Var.h(s07Var);
+                    q27Var.a(i27Var, s07Var, 1);
+                }
+                f();
+                return;
+            }
+            return;
+        }
+        ji6.l("selector must not be null");
+    }
+
+    public final void i(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
                         return;
                     }
+                    setTitle(2131689649);
+                    this.L.setVisibility(8);
+                    this.w.setVisibility(8);
+                    this.K.setVisibility(8);
+                    this.I.setVisibility(0);
+                    this.J.setVisibility(0);
+                    this.H.setVisibility(0);
+                    this.x.setVisibility(0);
                     return;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                    return;
                 }
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
-                for (int i = 0; i < 4; i++) {
-                    e38.f(i).a(mediaController, 145);
-                    e38.f(i).a(mediaController, 138);
-                    e38.f(i).a(mediaController, 1);
-                    e38.f(i).a(mediaController, 7);
-                    e38.f(i).a(mediaController, 44);
-                    e38.f(i).a(mediaController, 76);
-                    e38.f(i).a(mediaController, 35);
-                    e38.f(i).a(mediaController, 252);
-                    e38.e().a(mediaController, 294);
-                }
+                setTitle(2131689641);
+                this.L.setVisibility(8);
+                this.w.setVisibility(8);
+                this.K.setVisibility(0);
+                this.I.setVisibility(8);
+                this.J.setVisibility(8);
+                this.H.setVisibility(4);
+                this.x.setVisibility(0);
                 return;
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.N1;
-                Sensor sensor = mediaController.h;
-                if (sensor != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor);
-                }
-                Sensor sensor2 = mediaController.n;
-                if (sensor2 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor2);
-                }
-                Sensor sensor3 = mediaController.f;
-                if (sensor3 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor3);
-                }
-                mediaController.c.unregisterListener(mediaController, mediaController.e);
-                return;
-            default:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.N1;
-                Sensor sensor4 = mediaController.n;
-                if (sensor4 != null) {
-                    mediaController.c.registerListener(mediaController, sensor4, 30000);
-                }
-                Sensor sensor5 = mediaController.h;
-                if (sensor5 != null) {
-                    mediaController.c.registerListener(mediaController, sensor5, 30000);
-                }
-                Sensor sensor6 = mediaController.f;
-                if (sensor6 != null) {
-                    mediaController.c.registerListener(mediaController, sensor6, 30000);
-                }
-                mediaController.c.registerListener(mediaController, mediaController.e, 3);
-                return;
+            }
+            setTitle(2131689641);
+            this.L.setVisibility(0);
+            this.w.setVisibility(8);
+            this.K.setVisibility(8);
+            this.I.setVisibility(8);
+            this.J.setVisibility(8);
+            this.H.setVisibility(8);
+            this.x.setVisibility(8);
+            return;
         }
+        setTitle(2131689641);
+        this.L.setVisibility(8);
+        this.w.setVisibility(0);
+        this.K.setVisibility(0);
+        this.I.setVisibility(8);
+        this.J.setVisibility(8);
+        this.H.setVisibility(8);
+        this.x.setVisibility(8);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.O = true;
+        this.f.a(this.n, this.h, 1);
+        f();
+        c1 c1Var = this.Q;
+        c1Var.removeMessages(2);
+        c1Var.removeMessages(3);
+        c1Var.removeMessages(1);
+        c1Var.sendMessageDelayed(c1Var.obtainMessage(2), 5000L);
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        String string;
+        boolean z;
+        super.onCreate(bundle);
+        setContentView(2131492928);
+        this.r = new ArrayList();
+        this.M = new t07(getContext(), this.r);
+        this.s = (TextView) findViewById(2131296548);
+        this.w = (TextView) findViewById(2131296547);
+        this.x = (RelativeLayout) findViewById(2131296551);
+        this.y = (TextView) findViewById(2131296552);
+        this.H = (TextView) findViewById(2131296549);
+        this.I = (LinearLayout) findViewById(2131296541);
+        this.J = (Button) findViewById(2131296540);
+        this.K = (ProgressBar) findViewById(2131296546);
+        Context context = getContext();
+        Boolean bool = lhh.a;
+        boolean z2 = false;
+        if (bool == null) {
+            if (!lhh.c(context)) {
+                PackageManager packageManager = context.getPackageManager();
+                Boolean bool2 = lhh.e;
+                if (bool2 == null) {
+                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+                    lhh.e = bool2;
+                }
+                if (!bool2.booleanValue() && !lhh.a(context) && !lhh.d(context)) {
+                    z = true;
+                    bool = Boolean.valueOf(z);
+                    lhh.a = bool;
+                }
+            }
+            z = false;
+            bool = Boolean.valueOf(z);
+            lhh.a = bool;
+        }
+        if (!bool.booleanValue()) {
+            Boolean bool3 = lhh.c;
+            if (bool3 == null) {
+                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+                if (Build.VERSION.SDK_INT >= 30 && sensorManager != null && sensorManager.getDefaultSensor(36) != null) {
+                    z2 = true;
+                }
+                bool3 = Boolean.valueOf(z2);
+                lhh.c = bool3;
+            }
+            if (!bool3.booleanValue()) {
+                if (!lhh.c(context) && !lhh.b(context.getResources())) {
+                    if (lhh.d(context)) {
+                        string = context.getString(2131689646);
+                    } else {
+                        PackageManager packageManager2 = context.getPackageManager();
+                        Boolean bool4 = lhh.e;
+                        if (bool4 == null) {
+                            bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
+                            lhh.e = bool4;
+                        }
+                        if (bool4.booleanValue()) {
+                            string = context.getString(2131689648);
+                        } else if (lhh.a(context)) {
+                            string = context.getString(2131689643);
+                        } else {
+                            string = context.getString(2131689647);
+                        }
+                    }
+                } else {
+                    string = context.getString(2131689645);
+                }
+                this.y.setText(string);
+                this.H.setMovementMethod(LinkMovementMethod.getInstance());
+                this.J.setOnClickListener(new hq6(this, (byte) 2));
+                ListView listView = (ListView) findViewById(2131296539);
+                this.L = listView;
+                listView.setAdapter((ListAdapter) this.M);
+                this.L.setOnItemClickListener(this.M);
+                this.L.setEmptyView(findViewById(16908292));
+                getWindow().setLayout(bsh.a(getContext()), -2);
+                getContext().registerReceiver(this.N, new IntentFilter("android.intent.action.SCREEN_OFF"));
+            }
+        }
+        string = context.getString(2131689644);
+        this.y.setText(string);
+        this.H.setMovementMethod(LinkMovementMethod.getInstance());
+        this.J.setOnClickListener(new hq6(this, (byte) 2));
+        ListView listView2 = (ListView) findViewById(2131296539);
+        this.L = listView2;
+        listView2.setAdapter((ListAdapter) this.M);
+        this.L.setOnItemClickListener(this.M);
+        this.L.setEmptyView(findViewById(16908292));
+        getWindow().setLayout(bsh.a(getContext()), -2);
+        getContext().registerReceiver(this.N, new IntentFilter("android.intent.action.SCREEN_OFF"));
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.O = false;
+        this.f.h(this.h);
+        c1 c1Var = this.Q;
+        c1Var.removeMessages(1);
+        c1Var.removeMessages(2);
+        c1Var.removeMessages(3);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void setTitle(CharSequence charSequence) {
+        this.s.setText(charSequence);
+    }
+
+    @Override
+    public final void setTitle(int i) {
+        this.s.setText(i);
     }
 }

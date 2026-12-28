@@ -1,23 +1,33 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class hsc extends TLMethod {
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public abstract class hsc extends TLObject {
+    public int accent_color;
+    public fqb base_theme;
+    public int flags;
+    public ArrayList<Integer> message_colors = new ArrayList<>();
+    public boolean message_colors_animated;
+    public int outbox_accent_color;
+    public s1d wallpaper;
 
-    @Override
-    public final String getName() {
-        return "account.getContactSignUpNotification";
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1626880216);
+    public static hsc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject hscVar;
+        if (i != -1917524116) {
+            if (i != -1676371894) {
+                if (i != -94849324) {
+                    hscVar = null;
+                } else {
+                    hscVar = new hsc();
+                }
+            } else {
+                hscVar = new TLRPC.TL_themeSettings_layer131();
+            }
+        } else {
+            hscVar = new hsc();
+        }
+        return (hsc) TLObject.TLdeserialize("ThemeSettings", hscVar, inputSerializedData, i, z);
     }
 }

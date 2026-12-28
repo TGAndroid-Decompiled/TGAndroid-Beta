@@ -1,65 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public abstract class gt2 extends FrameLayout {
-    public a a;
-    public final i22 b;
-    public final FrameLayout c;
-    public cee d;
+import java.util.Iterator;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class gt2 {
+    public final byte a = 0;
+    public dv5 b;
+    public k4i c;
+    public qy3 d;
     public boolean e;
-    public final it2 f;
+    public boolean f;
 
-    public gt2(it2 it2Var, Context context) {
-        super(context);
-        this.f = it2Var;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        frameLayout.setPadding(0, 0, 0, 0);
-        frameLayout.setClipToPadding(true);
-        addView(frameLayout, tzg.e(-1, -1, 119));
-        i22 i22Var = new i22(getContext());
-        this.b = i22Var;
-        i22Var.setupColorKey(ord.U6);
-        i22Var.setFadeZoneBottom(an.M(72.0f) + an.n);
-        i22Var.setFadeHeightBottom(an.M(24.0f));
-        i22Var.setFadeZoneTop(an.M(64.0f) + an.m);
-        i22Var.a.b(-an.M(20.0f), false);
-        frameLayout.addView(i22Var, tzg.g());
+    public gt2(List list, k4i k4iVar, qy3 qy3Var, boolean z, boolean z2) {
+        boolean z3 = true;
+        Iterator it = list.iterator();
+        if (it.hasNext()) {
+            ((ky3) it.next()).getClass();
+        } else {
+            z3 = false;
+        }
+        evh.e("Composition must have at least one non-looping sequence.", z3);
+        this.b = dv5.q(list);
+        this.c = k4iVar;
+        this.d = qy3Var;
+        this.e = z;
+        this.f = z2;
     }
 
-    public final void a() {
-        this.d.l(new ts2(this, (byte) 2));
-        ft2 ft2Var = new ft2(this);
-        ft2Var.n(350L);
-        ft2Var.o(d93.h);
-        ft2Var.C = false;
-        ft2Var.m = false;
-        this.d.setItemAnimator(ft2Var);
+    public final gt2 a() {
+        return new gt2(this.b, this.c, this.d, this.e, this.f);
     }
 
-    public float b() {
-        float f = an.q.y;
-        for (int i = 0; i < this.d.getChildCount(); i++) {
-            View childAt = this.d.getChildAt(i);
-            pp9 W = this.d.W(childAt);
-            if (W != null) {
-                lce G = this.d.j3.G(W.b());
-                if (G != null && G.d != 99) {
-                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                dv5 dv5Var = this.b;
+                JSONObject jSONObject = new JSONObject();
+                try {
+                    JSONArray jSONArray = new JSONArray();
+                    for (int i = 0; i < dv5Var.size(); i++) {
+                        jSONArray.put(((ky3) dv5Var.get(i)).b());
+                    }
+                    jSONObject.put("sequences", jSONArray);
+                    jSONObject.put("effects", this.d.a());
+                    jSONObject.put("transmuxAudio", false);
+                    jSONObject.put("transmuxVideo", this.e);
+                    jSONObject.put("hdrMode", 0);
+                    jSONObject.put("retainHdrFromUltraHdrImage", this.f);
+                } catch (JSONException e) {
+                    cdg.h("Composition", "JSON conversion failed.", e);
+                    jSONObject = new JSONObject();
                 }
-            }
+                return jSONObject.toString();
+            default:
+                return super.toString();
         }
-        return f;
     }
 
-    public void c() {
-        float b = b();
-        a aVar = this.a;
-        if (aVar != null) {
-            aVar.setTranslationY(Math.max(an.m, b));
-        }
+    public gt2() {
     }
 }

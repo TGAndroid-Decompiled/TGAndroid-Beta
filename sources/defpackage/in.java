@@ -1,41 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-public final class in implements Runnable {
-    public final byte a;
-    public final ln b;
-    public final ArrayList c;
-    public final HashSet d;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.view.View;
+import java.lang.ref.WeakReference;
+public final class in implements kn {
+    public final WeakReference a;
+    public final boolean b;
+    public Layout c;
+    public nn d;
+    public Rect e;
+    public cn f;
+    public jz3 h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w;
 
-    public in(ln lnVar, ArrayList arrayList, HashSet hashSet, byte b) {
-        this.a = b;
-        this.b = lnVar;
-        this.c = arrayList;
-        this.d = hashSet;
+    public in(View view, boolean z) {
+        this.a = new WeakReference(view);
+        this.b = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        HashSet hashSet = this.d;
-        ArrayList arrayList = this.c;
-        ln lnVar = this.b;
-        switch (b) {
-            case 0:
-                an.h3(new in(lnVar, arrayList, hashSet, (byte) 1));
-                return;
-            default:
-                lnVar.d(arrayList);
-                if (!hashSet.isEmpty()) {
-                    ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
-                    u5d u5dVar = new u5d();
-                    u5dVar.document_id = arrayList2;
-                    ConnectionsManager.getInstance(lnVar.e).sendRequest(u5dVar, new jn(lnVar, arrayList2, (byte) 0));
-                    return;
-                }
-                return;
+    public final void invalidate() {
+        View view = (View) this.a.get();
+        if (view == null) {
+            return;
+        }
+        if (this.b && view.getParent() != null) {
+            ((View) view.getParent()).invalidate();
+        } else {
+            view.invalidate();
         }
     }
 }

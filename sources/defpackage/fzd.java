@@ -1,58 +1,29 @@
 package defpackage;
-public enum fzd extends u0e {
-    public fzd() {
-        super("BeforeAttributeName", 33);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class fzd extends TLMethod {
+    public long hash;
+    public int limit;
+    public int offset;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return xbd.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char d = in1Var.d();
-        gzd gzdVar = u0e.b0;
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        pyd pydVar = u0e.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                    case '=':
-                                        break;
-                                    case '>':
-                                        eydVar.k();
-                                        eydVar.c = pydVar;
-                                        return;
-                                    default:
-                                        eydVar.i.A();
-                                        in1Var.q();
-                                        eydVar.c = gzdVar;
-                                        return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            eydVar.l(this);
-                            eydVar.c = pydVar;
-                            return;
-                        }
-                    } else {
-                        eydVar.c = u0e.i0;
-                        return;
-                    }
-                }
-                eydVar.m(this);
-                eydVar.i.A();
-                eydVar.i.u(d);
-                eydVar.c = gzdVar;
-                return;
-            }
-            return;
-        }
-        eydVar.m(this);
-        eydVar.i.A();
-        in1Var.q();
-        eydVar.c = gzdVar;
+    public final String getName() {
+        return "messages.getOldFeaturedStickers";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2127598753);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

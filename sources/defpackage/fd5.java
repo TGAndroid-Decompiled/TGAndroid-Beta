@@ -1,32 +1,25 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class fd5 implements Runnable {
-    public final byte a;
-    public final e b;
-    public final TwoStepVerificationActivity c;
+import android.os.SystemClock;
+public final class fd5 {
+    public final or7 a;
+    public final dd5 b;
+    public final long c = SystemClock.uptimeMillis();
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public Runnable g;
+    public k23 h;
 
-    public fd5(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = twoStepVerificationActivity;
+    public fd5(or7 or7Var, dd5 dd5Var) {
+        this.a = or7Var;
+        this.b = dd5Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(twoStepVerificationActivity);
-                return;
-            default:
-                ?? obj = new Object();
-                obj.a = true;
-                eVar.showAsSheet(twoStepVerificationActivity, obj);
-                return;
+    public final boolean a() {
+        if (SystemClock.uptimeMillis() - this.c < 700) {
+            return true;
         }
+        return false;
     }
 }

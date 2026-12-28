@@ -1,48 +1,35 @@
 package defpackage;
 
-import android.graphics.Point;
-public final class std extends k0g {
-    public final byte a;
-    public final a38 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class std extends TLMethod {
+    private int flags;
+    public ArrayList<p5c> id;
+    public int limit;
+    public boolean my_stories_from;
 
-    public std(a38 a38Var, byte b) {
-        this.a = b;
-        this.b = a38Var;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((yqe) this.b).w.invalidate();
-                return;
-            default:
-                return;
-        }
+    public final String getName() {
+        return "contacts.setBlocked";
     }
 
     @Override
-    public final void b(int i, int i2) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                Point point = an.q;
-                boolean z2 = false;
-                if (point.x <= point.y) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (i <= i2) {
-                    z2 = true;
-                }
-                if (z == z2) {
-                    ((jud) this.b).C0.invalidate();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1798939530);
+        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

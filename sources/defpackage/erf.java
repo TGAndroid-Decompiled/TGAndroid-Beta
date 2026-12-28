@@ -1,17 +1,32 @@
 package defpackage;
-public final class erf implements t68 {
-    public static final erf a = new Object();
 
-    static {
-        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+import org.telegram.tgnet.tl.TL_wallet;
+public final class erf implements d8f {
+    public final byte a;
+    public final nrf b;
+
+    public erf(nrf nrfVar, byte b) {
+        this.a = b;
+        this.b = nrfVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final void a(Object obj) {
+        byte b = this.a;
+        nrf nrfVar = this.b;
+        switch (b) {
+            case 0:
+                nrfVar.z0((String) obj);
+                return;
+            case 1:
+                nrfVar.u0 = (TL_wallet.walletTransaction) obj;
+                return;
+            case 2:
+                nrfVar.u0 = (TL_wallet.walletTransaction) obj;
+                return;
+            default:
+                nrfVar.u0 = (TL_wallet.walletTransaction) obj;
+                return;
         }
-        throw new ClassCastException();
     }
 }

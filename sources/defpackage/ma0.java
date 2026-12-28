@@ -1,17 +1,26 @@
 package defpackage;
-public final class ma0 implements t68 {
-    public static final ma0 a = new Object();
-    public static final cj4 b = cj4.c("eventType");
-    public static final cj4 c = cj4.c("sessionData");
-    public static final cj4 d = cj4.c("applicationInfo");
+public final class ma0 extends c13 {
+    public final na0 a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        isa isaVar = (isa) obj;
-        u68 u68Var = (u68) obj2;
-        isaVar.getClass();
-        u68Var.a(b, ec4.SESSION_START);
-        u68Var.a(c, isaVar.a);
-        u68Var.a(d, isaVar.b);
+    public ma0(na0 na0Var) {
+        this.a = na0Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof c13) {
+            return this.a.equals(((ma0) ((c13) obj)).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
     }
 }

@@ -1,77 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-public abstract class kj6 extends i5b {
-    public final mj6 R0;
-    public final Paint S0;
-    public qj6 T0;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class kj6 extends m8 {
+    public final qj6 p;
 
-    public kj6(Context context) {
-        super(context);
-        this.R0 = new mj6(this);
-        this.S0 = new Paint(1);
-    }
-
-    private int getLinkColor() {
-        return gr2.p(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
+    public kj6(qj6 qj6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = qj6Var;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        if (isClickable()) {
-            RectF rectF = an.P;
-            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
-            int linkColor = getLinkColor();
-            Paint paint = this.S0;
-            paint.setColor(linkColor);
-            canvas.drawRoundRect(rectF, an.M(4.0f), an.M(4.0f), paint);
-        }
-        super.onDraw(canvas);
-        if (isClickable() && this.R0.g(canvas)) {
-            invalidate();
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!isClickable()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        mj6 mj6Var = this.R0;
-        if (mj6Var != null) {
-            if (motionEvent.getAction() == 0) {
-                qj6 qj6Var = new qj6(null, null, motionEvent.getX(), motionEvent.getY(), 0);
-                qj6Var.d(getLinkColor());
-                this.T0 = qj6Var;
-                mj6Var.a(qj6Var, null);
-                fj6 b = this.T0.b();
-                b.e(null, 0, 0.0f, 0.0f);
-                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
-                an.i3(new hc6(this, qj6Var, (byte) 16), ViewConfiguration.getLongPressTimeout());
-                return true;
-            } else if (motionEvent.getAction() == 1) {
-                mj6Var.e(true);
-                if (this.T0 != null) {
-                    performClick();
-                }
-                this.T0 = null;
-                return true;
-            } else if (motionEvent.getAction() == 3) {
-                mj6Var.e(true);
-                this.T0 = null;
-                return true;
-            }
-        }
-        if (this.T0 == null && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
+    public final void dismiss() {
+        d(true);
+        this.p.S0 = null;
     }
 }

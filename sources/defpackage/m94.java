@@ -1,42 +1,34 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-public abstract class m94 implements Application.ActivityLifecycleCallbacks {
-    @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-    }
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public interface m94 {
+    k94 A0(byte[] bArr, List list, int i, HashMap hashMap);
 
-    @Override
-    public void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
+    int F0();
 
-    @Override
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-    }
+    void G(byte[] bArr, byte[] bArr2);
 
-    @Override
-    public void onActivityResumed(Activity activity) {
-        activity.getClass();
-    }
+    void I0(byte[] bArr, uo8 uo8Var);
 
-    @Override
-    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
+    boolean N0(String str, byte[] bArr);
 
-    @Override
-    public void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
+    void S(byte[] bArr);
 
-    @Override
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-    }
+    byte[] a0(byte[] bArr, byte[] bArr2);
+
+    Map e(byte[] bArr);
+
+    l94 g();
+
+    void q0(byte[] bArr);
+
+    void release();
+
+    void s(pp6 pp6Var);
+
+    pw4 x(byte[] bArr);
+
+    byte[] y();
 }

@@ -1,132 +1,135 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class g06 extends FrameLayout {
-    public final f06 a;
-    public final vg0 b;
-    public AnimatorSet c;
-    public boolean d;
-    public boolean e;
-    public final boolean f;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+public final class g06 implements Runnable {
+    public final byte a;
+    public final e42 b;
+    public final String c;
 
-    public g06(Activity activity) {
-        super(activity);
-        f06 f06Var = new f06(an.M(104.0f), an.M(111.0f), an.M(12.0f), 8);
-        this.a = f06Var;
-        f06Var.b(3.0d);
-        if (!f06Var.e) {
-            invalidate();
-        }
-        f06Var.e = true;
-        vg0 vg0Var = new vg0(activity);
-        this.b = vg0Var;
-        addView(vg0Var, tzg.e(135, 135, 17));
-        setWillNotDraw(false);
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.c = animatorSet;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
-        this.c.setInterpolator(d93.g);
-        this.c.setDuration(3000L);
-        boolean e = il6.e(512);
-        this.f = e;
-        if (e) {
-            this.c.start();
-        }
-        setClipChildren(false);
-    }
-
-    public final void a() {
-        if (this.d) {
-            return;
-        }
-        AnimatorSet animatorSet = this.c;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        this.d = true;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.c = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
-        this.c.setInterpolator(d93.g);
-        this.c.setDuration(400L);
-        this.c.start();
-    }
-
-    public final void b(boolean z, boolean z2) {
-        ValueAnimator ofFloat;
-        if (this.e != z) {
-            this.e = z;
-            f06 f06Var = this.a;
-            if (z) {
-                f06Var.b(3.0d);
-            }
-            if (f06Var.h != z) {
-                f06Var.h = z;
-                ValueAnimator valueAnimator = f06Var.j;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllUpdateListeners();
-                    f06Var.j.cancel();
-                }
-                if (z) {
-                    ofFloat = ValueAnimator.ofFloat(f06Var.i, 0.0f);
-                    f06Var.j = ofFloat;
-                    f06Var.k = (int) (2000.0f / an.t);
-                } else {
-                    f06Var.k = 0;
-                    ofFloat = ValueAnimator.ofFloat(f06Var.i, 1.0f);
-                    f06Var.j = ofFloat;
-                }
-                ofFloat.addUpdateListener(new gh4(f06Var, (byte) 24));
-                ValueAnimator valueAnimator2 = f06Var.j;
-                if (z2) {
-                    valueAnimator2.setDuration(150L);
-                } else {
-                    valueAnimator2.setDuration(1000L);
-                }
-                f06Var.j.start();
-                invalidate();
-            }
-        }
+    public g06(e42 e42Var, String str, byte b) {
+        this.a = b;
+        this.b = e42Var;
+        this.c = str;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.f) {
-            f06 f06Var = this.a;
-            f06Var.c();
-            f06Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
+    public final void run() {
+        boolean z;
+        boolean z2;
+        int i;
+        String K;
+        String str;
+        char c;
+        ?? r3 = 0;
+        switch (this.a) {
+            case 0:
+                e42 e42Var = this.b;
+                String str2 = this.c;
+                e42Var.getClass();
+                nm.h3(new g06(e42Var, str2, (byte) 1));
+                return;
+            case 1:
+                e42 e42Var2 = this.b;
+                String str3 = this.c;
+                v3a v3aVar = (v3a) e42Var2.h;
+                tu3 tu3Var = ((k06) e42Var2.r).f2;
+                if (tu3Var != null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (tu3Var != null) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                v3aVar.g(str3, true, z, true, z2, 0L, false, 0, 0);
+                is3 is3Var = Utilities.g;
+                g06 g06Var = new g06(e42Var2, str3, (byte) 2);
+                e42Var2.n = g06Var;
+                is3Var.b(g06Var);
+                return;
+            default:
+                e42 e42Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = ((k06) e42Var3.r).X1;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() == 0) {
+                    nm.h3(new oz5(e42Var3, new ArrayList(), new ArrayList(), (byte) 3));
+                    return;
+                }
+                String S0 = ki6.D0().S0(lowerCase, true, false);
+                S0 = (lowerCase.equals(S0) || S0.length() == 0) ? null : null;
+                if (S0 != null) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                int i2 = i + 1;
+                String[] strArr = new String[i2];
+                strArr[0] = lowerCase;
+                if (S0 != null) {
+                    strArr[1] = S0;
+                }
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                int i3 = 0;
+                while (i3 < arrayList.size()) {
+                    TLObject tLObject = (TLObject) arrayList.get(i3);
+                    boolean z3 = tLObject instanceof qzc;
+                    if (z3) {
+                        qzc qzcVar = (qzc) tLObject;
+                        str = hx2.m(r3, qzcVar.first_name, qzcVar.last_name).toLowerCase();
+                        K = n6f.p(qzcVar);
+                    } else {
+                        tub tubVar = (tub) tLObject;
+                        String str5 = tubVar.title;
+                        K = pe2.K(tubVar, r3);
+                        str = str5;
+                    }
+                    String S02 = ki6.D0().S0(str, true, r3);
+                    if (str.equals(S02)) {
+                        S02 = null;
+                    }
+                    char c2 = r3;
+                    int i4 = r3;
+                    while (true) {
+                        if (i4 < i2) {
+                            String str6 = strArr[i4];
+                            if (!str.startsWith(str6) && !g59.s(" ", str6, str) && (S02 == null || (!S02.startsWith(str6) && !g59.s(" ", str6, S02)))) {
+                                if (K != null && K.startsWith(str6)) {
+                                    c = 2;
+                                } else {
+                                    c = c2;
+                                }
+                            } else {
+                                c = 1;
+                            }
+                            if (c != 0) {
+                                if (c == 1) {
+                                    if (z3) {
+                                        qzc qzcVar2 = (qzc) tLObject;
+                                        arrayList3.add(nm.s0(qzcVar2.first_name, qzcVar2.last_name, str6));
+                                    } else {
+                                        arrayList3.add(nm.s0(((tub) tLObject).title, null, str6));
+                                    }
+                                } else {
+                                    arrayList3.add(nm.s0(h50.i("@", K), null, "@" + str6));
+                                }
+                                arrayList2.add(tLObject);
+                            } else {
+                                c2 = c;
+                                i4++;
+                            }
+                        }
+                    }
+                    i3++;
+                    r3 = 0;
+                }
+                nm.h3(new oz5(e42Var3, arrayList2, arrayList3, (byte) 3));
+                return;
         }
-        super.onDraw(canvas);
-    }
-
-    public void setAmplitude(double d) {
-        if (this.e) {
-            return;
-        }
-        int i = (d > 1.5d ? 1 : (d == 1.5d ? 0 : -1));
-        f06 f06Var = this.a;
-        if (i > 0) {
-            f06Var.b(d);
-        } else {
-            f06Var.b(0.0d);
-        }
-    }
-
-    public void setRoundRadius(int i) {
-        this.b.setRoundRadius(i);
-    }
-
-    public void setShowWaves(boolean z) {
-        f06 f06Var = this.a;
-        if (f06Var.e != z) {
-            invalidate();
-        }
-        f06Var.e = z;
     }
 }

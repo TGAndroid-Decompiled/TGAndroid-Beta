@@ -1,36 +1,27 @@
 package defpackage;
-public class gmd {
-    public int a;
-    public int b;
-    public int c;
 
-    public gmd() {
-        c();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class gmd extends TLMethod {
+    public String phone_number;
+    public lxb settings;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return r5d.a(inputSerializedData, i, z);
     }
 
-    public int a(pmd pmdVar, imd imdVar, bmd bmdVar, int i, boolean z) {
-        return this.a - bmdVar.a(imdVar, i);
+    @Override
+    public final String getName() {
+        return "account.sendChangePhoneCode";
     }
 
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = Integer.MIN_VALUE;
-        this.b = Integer.MIN_VALUE;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            bmd bmdVar = pmd.a0;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
-        }
-        return this.a + this.b;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2108208411);
+        outputSerializedData.writeString(this.phone_number);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

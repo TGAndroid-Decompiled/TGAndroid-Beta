@@ -1,49 +1,42 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class vgd extends TLMethod {
-    public long allow_paid_stars;
-    public TLRPC.InputGroupCall call;
-    public int flags;
-    public TLRPC.TL_textWithEntities message;
-    public long random_id;
-    public TLRPC.InputPeer send_as;
+import org.telegram.tgnet.Vector;
+public final class vgd extends TLObject {
+    public TLRPC.Photo photo;
+    public ArrayList<qzc> users;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    public static vgd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (539045032 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (vgd) TLObject.TLdeserialize("photos.photo", tLObject, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "phone.sendGroupCallMessage";
+        return "photos.photo";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1311697904);
-        int i = this.flags;
-        if (this.send_as != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag = TLObject.setFlag(i, 2, z);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.random_id);
-        this.message.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.allow_paid_stars);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.send_as.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(539045032);
+        this.photo.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

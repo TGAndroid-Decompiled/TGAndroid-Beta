@@ -1,8 +1,18 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-public interface e6 {
-    void i(Canvas canvas, float f, Rect rect, Paint paint);
+import android.content.Context;
+import android.widget.TextView;
+public final class e6 extends TextView implements gi3 {
+    public final f6 a;
+
+    public e6(f6 f6Var, Context context) {
+        super(context);
+        this.a = f6Var;
+    }
+
+    @Override
+    public final void a() {
+        nm.F2(this);
+        this.a.b.J(this);
+    }
 }

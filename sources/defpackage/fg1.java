@@ -1,26 +1,35 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.cast.CastDevice;
-import java.util.Arrays;
-import java.util.UUID;
-public final class fg1 implements wp {
-    public final CastDevice a;
-    public final nth b;
-    public final Bundle c;
-    public final String d = UUID.randomUUID().toString();
+import android.app.Activity;
+import android.content.Context;
+public final class fg1 extends ig1 {
+    public final byte O = 0;
+    public final jf9 P;
 
-    public fg1(ta7 ta7Var) {
-        this.a = (CastDevice) ta7Var.b;
-        this.b = (nth) ta7Var.c;
-        this.c = (Bundle) ta7Var.d;
+    public fg1(vc vcVar, Activity activity, wie wieVar) {
+        super(activity, wieVar);
+        this.P = vcVar;
+        this.a = true;
     }
 
-    public final boolean equals(java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg1.equals(java.lang.Object):boolean");
+    @Override
+    public final String getUsernameEditable() {
+        byte b = this.O;
+        jf9 jf9Var = this.P;
+        switch (b) {
+            case 0:
+                return ((mg1) ((vc) jf9Var).d).r;
+            default:
+                l7 l7Var = ((mb2) ((vc) jf9Var).d).l3.b;
+                if (l7Var == null) {
+                    return null;
+                }
+                return l7Var.getText().toString();
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
+    public fg1(vc vcVar, Context context, wie wieVar) {
+        super(context, wieVar);
+        this.P = vcVar;
     }
 }

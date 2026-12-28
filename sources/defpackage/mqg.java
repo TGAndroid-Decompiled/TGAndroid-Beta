@@ -1,17 +1,21 @@
 package defpackage;
-public final class mqg implements t68 {
-    public static final mqg a = new Object();
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)), 4)), 5)));
-    }
+import java.nio.charset.Charset;
+public final class mqg {
+    public static final ykg b = new ykg((byte) 1);
+    public final arg a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public mqg() {
+        ssg ssgVar;
+        try {
+            ssgVar = (ssg) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            ssgVar = b;
         }
-        throw new ClassCastException();
+        ssg[] ssgVarArr = {ykg.b, ssgVar};
+        ?? obj = new Object();
+        obj.a = ssgVarArr;
+        Charset charset = klg.a;
+        this.a = obj;
     }
 }

@@ -1,37 +1,44 @@
 package defpackage;
+public final class eqf {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-import java.util.Iterator;
-public final class eqf extends wmf {
-    public final transient kqf h;
-    public final transient hqf n;
-
-    public eqf(kqf kqfVar, hqf hqfVar) {
-        super((byte) 0);
-        this.h = kqfVar;
-        this.n = hqfVar;
+    public eqf(float f, float f2, float f3) {
+        this.b = f;
+        this.a = f;
+        this.d = f2;
+        this.e = f3;
     }
 
-    @Override
-    public final int c(Object[] objArr) {
-        return this.n.c(objArr);
+    public final void a(float f) {
+        this.b = f;
+        this.a = f;
+        this.c = 0.0f;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public final boolean b(float f) {
+        boolean z;
+        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
+        while (f > 0.0f) {
+            float min = Math.min(f, 0.0020833334f);
+            float f2 = this.c;
+            float f3 = this.a;
+            float f4 = ((((f3 - this.b) * (-this.d)) - (sqrt * f2)) * min) + f2;
+            this.c = f4;
+            this.a = (f4 * min) + f3;
+            f -= min;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+        if (Math.abs(this.a - this.b) <= 0.002f && Math.abs(this.c) <= 0.02f) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!z) {
+            a(this.b);
+        }
+        return z;
     }
 }

@@ -1,37 +1,42 @@
 package defpackage;
-public abstract class heg {
-    public static final int[] a;
+public final class heg implements bi1 {
+    public final czf a;
 
-    static {
-        int[] iArr = new int[7];
-        a = iArr;
-        try {
-            iArr[3] = 1;
-        } catch (NoSuchFieldError unused) {
+    public heg(czf czfVar) {
+        this.a = czfVar;
+    }
+
+    @Override
+    public final void a(tgg tggVar) {
+        dvh.i(tggVar, "channel must not be null");
+    }
+
+    @Override
+    public final void b(tgg tggVar) {
+        dvh.i(tggVar, "channel must not be null");
+    }
+
+    @Override
+    public final void c(tgg tggVar) {
+        dvh.i(tggVar, "channel must not be null");
+    }
+
+    @Override
+    public final void d(tgg tggVar) {
+        dvh.i(tggVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        try {
-            a[4] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (obj != null && heg.class == obj.getClass() && this.a == ((heg) obj).a) {
+            return true;
         }
-        try {
-            a[2] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[5] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[6] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[1] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

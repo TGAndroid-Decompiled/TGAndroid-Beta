@@ -1,48 +1,66 @@
 package defpackage;
 
-import android.view.View;
-public final class io implements zj6, dl3 {
-    public final View a;
-    public boolean b;
-    public boolean c;
-    public byte d;
-    public int e;
+import android.animation.ObjectAnimator;
+import android.graphics.drawable.AnimationDrawable;
+public final class io extends rog {
+    public final ObjectAnimator a;
+    public final boolean b;
 
-    public io(View view) {
-        this.a = view;
-    }
-
-    @Override
-    public final void a() {
-        if (!this.b) {
-            this.a.setVisibility(8);
+    public io(AnimationDrawable animationDrawable, boolean z, boolean z2) {
+        int i;
+        int i2;
+        int numberOfFrames = animationDrawable.getNumberOfFrames() - 1;
+        if (z) {
+            i = numberOfFrames;
+            numberOfFrames = 0;
+        } else {
+            i = 0;
         }
-        this.c = false;
-    }
-
-    @Override
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof io) {
-            return this.a.equals(((io) obj).a);
+        ?? obj = new Object();
+        int numberOfFrames2 = animationDrawable.getNumberOfFrames();
+        obj.b = numberOfFrames2;
+        int[] iArr = obj.a;
+        if (iArr == null || iArr.length < numberOfFrames2) {
+            iArr = new int[numberOfFrames2];
+            obj.a = iArr;
         }
-        return false;
+        int i3 = 0;
+        for (int i4 = 0; i4 < numberOfFrames2; i4++) {
+            if (z) {
+                i2 = (numberOfFrames2 - i4) - 1;
+            } else {
+                i2 = i4;
+            }
+            int duration = animationDrawable.getDuration(i2);
+            iArr[i4] = duration;
+            i3 += duration;
+        }
+        obj.c = i3;
+        ObjectAnimator ofInt = ObjectAnimator.ofInt(animationDrawable, "currentIndex", i, numberOfFrames);
+        or2.a(ofInt, true);
+        ofInt.setDuration(obj.c);
+        ofInt.setInterpolator(obj);
+        this.b = z2;
+        this.a = ofInt;
     }
 
     @Override
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
+    public final boolean a() {
+        return this.b;
     }
 
     @Override
-    public final int getWidth() {
-        return this.a.getMeasuredWidth();
+    public final void b() {
+        this.a.reverse();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final void c() {
+        this.a.start();
+    }
+
+    @Override
+    public final void d() {
+        this.a.cancel();
     }
 }

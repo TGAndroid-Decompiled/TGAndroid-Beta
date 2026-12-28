@@ -1,30 +1,47 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class tj2 implements rh2 {
-    public final TLObject a;
-    public final hk2 b;
-
-    public tj2(hk2 hk2Var, TLObject tLObject) {
-        this.b = hk2Var;
-        this.a = tLObject;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
+import java.util.ArrayList;
+public final class tj2 extends c4 {
+    public static final Parcelable.Creator<tj2> CREATOR = new oig((byte) 2);
+    public LatLng a;
+    public double b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public ArrayList r;
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.b.E0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.M0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = wwh.r(parcel, 20293);
+        wwh.k(parcel, 2, this.a, i);
+        double d = this.b;
+        wwh.q(parcel, 3, 8);
+        parcel.writeDouble(d);
+        float f = this.c;
+        wwh.q(parcel, 4, 4);
+        parcel.writeFloat(f);
+        int i2 = this.d;
+        wwh.q(parcel, 5, 4);
+        parcel.writeInt(i2);
+        int i3 = this.e;
+        wwh.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        float f2 = this.f;
+        wwh.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        wwh.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        wwh.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        wwh.p(parcel, 10, this.r);
+        wwh.s(parcel, r);
     }
 }

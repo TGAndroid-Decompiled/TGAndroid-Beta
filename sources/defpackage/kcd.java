@@ -1,39 +1,39 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class kcd extends TLMethod {
-    private int flags;
-    public int id;
-    public TLRPC.InputPeer peer;
-    public boolean pm_oneside;
-    public boolean silent;
-    public boolean unpin;
+import org.telegram.tgnet.Vector;
+public final class kcd extends TLObject {
+    public ArrayList<mgc> missing_invitees = new ArrayList<>();
+    public ezc updates;
 
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    public static kcd a(InputSerializedData inputSerializedData, int i, boolean z) {
+        kcd kcdVar;
+        if (2136862630 != i) {
+            kcdVar = null;
+        } else {
+            kcdVar = new kcd();
+        }
+        return (kcd) TLObject.TLdeserialize("messages.invitedUsers", kcdVar, inputSerializedData, i, z);
     }
 
     @Override
     public final String getName() {
-        return "messages.updatePinnedMessage";
+        return "messages.invitedUsers";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.updates = ezc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.missing_invitees = Vector.deserialize(inputSerializedData, new y6d((byte) 29), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-760547348);
-        int flag = TLObject.setFlag(this.flags, 1, this.silent);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.unpin);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.pm_oneside);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(2136862630);
+        this.updates.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.missing_invitees);
     }
 }

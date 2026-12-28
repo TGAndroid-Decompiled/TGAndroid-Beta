@@ -2,25 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ntc extends TLMethod {
-    public TLRPC.TL_codeSettings settings;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class ntc extends zsc {
+    public long channel_id;
+    public int forwards;
+    public int id;
 
     @Override
     public final String getName() {
-        return "account.requestSimBind";
+        return "updateChannelMessageForwards";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.forwards = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1882636409);
-        this.settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-761649164);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(this.forwards);
     }
 }

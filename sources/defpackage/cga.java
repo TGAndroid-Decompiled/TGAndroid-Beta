@@ -1,65 +1,43 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class cga implements Runnable {
-    public final byte a;
-    public final iga b;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class cga extends LinearLayout {
+    public final xta a;
+    public final TextView b;
+    public final TextView c;
 
-    public cga(iga igaVar, byte b) {
-        this.a = b;
-        this.b = igaVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        iga igaVar = this.b;
-        switch (b) {
-            case 0:
-                cga cgaVar = igaVar.e0;
-                rle rleVar = igaVar.x;
-                if (rleVar != null) {
-                    igaVar.f0 = ((float) rleVar.S()) / ((float) igaVar.x.U());
-                    hga hgaVar = igaVar.R;
-                    if (hgaVar != null) {
-                        hgaVar.Zc = (igaVar.x.U() - igaVar.x.S()) / 1000;
-                        igaVar.R.o4();
-                        yga seekBarWaveform = igaVar.R.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = igaVar.f0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            wf2 wf2Var = seekBarWaveform.n;
-                            if (wf2Var != null) {
-                                wf2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (igaVar.x.c0()) {
-                        an.r(cgaVar);
-                        an.i3(cgaVar, 16L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                igaVar.c();
-                return;
-            case 2:
-                igaVar.b();
-                return;
-            default:
-                if (igaVar.d == null) {
-                    an.h3(new cga(igaVar, (byte) 2));
-                    wf2 wf2Var2 = igaVar.S;
-                    if (wf2Var2 != null) {
-                        wf2Var2.setVisibility(0);
-                        igaVar.S.invalidate();
-                    }
-                }
-                MediaController.x().D0();
-                return;
-        }
+    public cga(Context context, wie wieVar) {
+        super(context);
+        setLayoutParams(new wf9(-1, -2));
+        setOrientation(0);
+        setGravity(16);
+        int M = nm.M(14.0f);
+        int i = M / 2;
+        setPadding(M, i, M, i);
+        xta xtaVar = new xta(context);
+        this.a = xtaVar;
+        addView(xtaVar, nqh.c(40.0f, 40));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, nqh.m(1.0f, 0, -1, 12, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i2 = aje.y8;
+        cke.X(textView, i2, wieVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setTag(textView);
+        textView.setMaxLines(1);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        cke.Y(textView2, cke.g(i2, 102), wieVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTag(textView2);
+        textView2.setMaxLines(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        linearLayout.addView(textView2);
     }
 }

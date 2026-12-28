@@ -1,13 +1,17 @@
 package defpackage;
+public abstract class ak2 extends p38 {
+    public abstract int j();
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public interface ak2 {
-    void a(TLRPC.User user);
-
-    void b(long j);
-
-    void c(long j, TLObject tLObject);
-
-    void d(long j);
+    public final int k(int i) {
+        int size = ((r19) this).c.size();
+        int j = j();
+        if (i < j) {
+            return ((size - (j << 1)) - ((j - i) - 1)) - 1;
+        }
+        int i2 = size - j;
+        if (i >= i2) {
+            return i - i2;
+        }
+        return i - j;
+    }
 }

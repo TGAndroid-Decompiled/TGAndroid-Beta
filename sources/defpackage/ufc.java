@@ -3,39 +3,40 @@ package defpackage;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-public final class ufc extends x9c {
-    public boolean available;
-    private int flags;
-    public int left;
-    public long min_amount;
-    public String relayer_address;
-    public int reset_at;
+public class ufc extends tfc {
+    public static final int constructor = 1269016922;
 
     @Override
-    public final String getName() {
-        return "updateWalletGaslessInfo";
+    public String getName() {
+        return "messageReactor";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.available = TLObject.hasFlag(readInt32, 1);
-        this.left = inputSerializedData.readInt32(z);
-        this.reset_at = inputSerializedData.readInt32(z);
-        this.min_amount = inputSerializedData.readInt64(z);
-        this.relayer_address = inputSerializedData.readString(z);
+        this.top = TLObject.hasFlag(readInt32, 1);
+        this.my = TLObject.hasFlag(this.flags, 2);
+        this.anonymous = TLObject.hasFlag(this.flags, 4);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.count = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1464984404);
-        int flag = TLObject.setFlag(this.flags, 1, this.available);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1269016922);
+        int flag = TLObject.setFlag(this.flags, 1, this.top);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.left);
-        outputSerializedData.writeInt32(this.reset_at);
-        outputSerializedData.writeInt64(this.min_amount);
-        outputSerializedData.writeString(this.relayer_address);
+        int flag2 = TLObject.setFlag(flag, 2, this.my);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.anonymous);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.peer_id.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.count);
     }
 }

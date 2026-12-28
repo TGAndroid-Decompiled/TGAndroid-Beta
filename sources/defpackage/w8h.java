@@ -1,22 +1,26 @@
 package defpackage;
+public final class w8h extends y5h {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-public abstract class w8h {
-    public static final Object a(Task task, u26 u26Var) {
-        if (task.isComplete()) {
-            Exception exception = task.getException();
-            if (exception == null) {
-                if (!task.isCanceled()) {
-                    return task.getResult();
-                }
-                throw new CancellationException("Task " + task + " was cancelled normally.");
-            }
-            throw exception;
-        }
-        td1 td1Var = new td1(1, uxg.a(u26Var));
-        td1Var.s();
-        task.addOnCompleteListener(dv3.b, new zl8(td1Var, (byte) 26));
-        return td1Var.q();
+    public w8h(int i, int i2, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        t5i.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.w;
     }
 }

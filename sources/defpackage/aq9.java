@@ -1,80 +1,101 @@
 package defpackage;
 
-import java.lang.ref.Reference;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
-public final class aq9 implements Iterator {
-    public int a;
-    public Object b;
-    public final bq9 c;
+public final class aq9 extends che {
+    public final kq9 F0;
+    public final mq9 G0;
 
-    public aq9(bq9 bq9Var) {
-        this.c = bq9Var;
-        this.a = bq9Var.b.size();
+    public aq9(mq9 mq9Var, kq9 kq9Var) {
+        this.G0 = mq9Var;
+        this.F0 = kq9Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        Object obj;
-        int i;
-        synchronized (this.c.b) {
-            this.b = null;
-            while (true) {
-                obj = this.b;
-                if (obj != null || (i = this.a) <= 0) {
-                    break;
-                }
-                ArrayList arrayList = this.c.b;
-                int i2 = i - 1;
-                this.a = i2;
-                Reference reference = (Reference) arrayList.get(i2);
-                Object obj2 = reference.get();
-                if (obj2 != null && !this.c.c.contains(reference)) {
-                    this.b = obj2;
-                    obj = obj2;
-                    break;
-                }
-            }
-            if (obj == null) {
-                bq9 bq9Var = this.c;
-                if (bq9Var.a) {
-                    ArrayList arrayList2 = bq9Var.b;
-                    ArrayList arrayList3 = bq9Var.d;
-                    ArrayList arrayList4 = bq9Var.c;
-                    if (bq9Var.e) {
-                        bq9Var.e = false;
-                        if (!arrayList4.isEmpty()) {
-                            arrayList2.removeAll(arrayList4);
-                            arrayList4.clear();
-                        }
-                        if (!arrayList3.isEmpty()) {
-                            arrayList2.addAll(arrayList3);
-                            arrayList3.clear();
-                        }
-                    } else {
-                        throw new IllegalStateException();
-                    }
-                }
-            }
-        }
-        if (this.b == null) {
-            Semaphore semaphore = this.c.f;
-            if (semaphore != null) {
-                semaphore.release();
-            }
-            return false;
+    public final boolean B() {
+        mq9 mq9Var = this.G0;
+        CharSequence q = mq9Var.y3.q();
+        if (q != null && q.length() != 0) {
+            mq9Var.o5(q);
+            return true;
         }
         return true;
     }
 
     @Override
-    public final Object next() {
-        Object obj = this.b;
-        if (obj != null) {
-            return obj;
+    public final void C() {
+        mq9 mq9Var = this.G0;
+        CharSequence q = mq9Var.y3.q();
+        if (q != null && q.length() > 0) {
+            mq9Var.o5(q);
         }
-        ye5.p();
-        return null;
+        mq9Var.J2();
+    }
+
+    @Override
+    public final void E() {
+        super.E();
+        this.F0.w();
+    }
+
+    @Override
+    public final void G() {
+        this.G0.l4();
+    }
+
+    @Override
+    public final boolean I() {
+        if (Z()) {
+            return true;
+        }
+        return this.G0.e5();
+    }
+
+    @Override
+    public final void J(float f, float f2) {
+        mq9 mq9Var = this.G0;
+        mq9Var.D3 = true;
+        mq9Var.E3 = f;
+        mq9Var.F3 = f2;
+    }
+
+    @Override
+    public final boolean i() {
+        int size;
+        String str;
+        int length;
+        mq9 mq9Var = this.G0;
+        aq9 aq9Var = mq9Var.y3;
+        ArrayList arrayList = mq9Var.w3;
+        boolean z = false;
+        if (!arrayList.isEmpty() && aq9Var.w() && aq9Var.p0 == 0 && aq9Var.q0 == 0 && aq9Var.r0 <= 0 && aq9Var.s0 == (size = arrayList.size() - 1)) {
+            nm0 nm0Var = (nm0) arrayList.get(size);
+            if (hu9.n(nm0Var.b)) {
+                str = ju9.l(hu9.i(nm0Var.b));
+            } else {
+                str = "";
+            }
+            int i = !str.isEmpty();
+            if (aq9Var.t0 == i) {
+                if (i == 1) {
+                    length = str.length();
+                } else {
+                    length = hu9.y(nm0Var.b).length();
+                }
+                if (aq9Var.u0 >= length) {
+                    z = true;
+                }
+            }
+        }
+        return !z;
+    }
+
+    @Override
+    public final int n() {
+        return this.G0.getPaddingBottom();
+    }
+
+    @Override
+    public final int o() {
+        return this.G0.getPaddingTop();
     }
 }

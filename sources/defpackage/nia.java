@@ -1,104 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-public final class nia extends sia {
-    public final int o3;
-    public final pja p3;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class nia extends c4 {
+    public static final Parcelable.Creator<nia> CREATOR = new urg((byte) 4);
+    public final sz6 a;
+    public String b;
+    public final JSONObject c;
 
-    public nia(pja pjaVar, Context context, int i) {
-        super(pjaVar, context);
-        this.p3 = pjaVar;
-        this.o3 = i;
+    public nia(sz6 sz6Var, JSONObject jSONObject) {
+        this.a = sz6Var;
+        this.c = jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof nia)) {
+            return false;
+        }
+        nia niaVar = (nia) obj;
+        if (!w36.a(this.c, niaVar.c)) {
+            return false;
+        }
+        return tth.a(this.a, niaVar.a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
     }
 
     @Override
-    public final void p0(int i) {
-        int i2;
-        pja pjaVar = this.p3;
-        hia hiaVar = pjaVar.j0;
-        if (i == 0) {
-            pjaVar.B1 = false;
-            if (pjaVar.a != -1 && hiaVar.getVisibility() == 0 && hiaVar.getTranslationY() > (-an.M(51.0f))) {
-                if (hiaVar.getTranslationY() > (-an.M(16.0f))) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                pjaVar.t(i2, 0);
-            }
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.c;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
         }
-    }
-
-    @Override
-    public final void q0(int i) {
-        int i2;
-        x74 x74Var;
-        int min;
-        int i3;
-        int i4;
-        pja pjaVar = this.p3;
-        pjaVar.f();
-        boolean z = false;
-        if (!pjaVar.B1) {
-            int H0 = pjaVar.v0.H0();
-            ArrayList arrayList = pjaVar.H0;
-            SparseIntArray sparseIntArray = pjaVar.A0;
-            if (H0 != -1) {
-                int i5 = 40;
-                if (arrayList.size() <= 40 || pjaVar.G0) {
-                    i5 = arrayList.size() + (pjaVar.R0 ? 1 : 0);
-                }
-                if (H0 > i5 && H0 > pjaVar.M0.size()) {
-                    int i6 = 0;
-                    while (true) {
-                        if (i6 >= sparseIntArray.size()) {
-                            break;
-                        }
-                        int keyAt = sparseIntArray.keyAt(i6);
-                        int valueAt = sparseIntArray.valueAt(i6);
-                        if (valueAt >= 0) {
-                            x74Var = (x74) pjaVar.Q0.get(valueAt);
-                        } else {
-                            x74Var = null;
-                        }
-                        if (x74Var != null) {
-                            boolean z2 = x74Var.h;
-                            ArrayList arrayList2 = x74Var.c;
-                            if (z2) {
-                                min = arrayList2.size();
-                            } else {
-                                min = Math.min(24, arrayList2.size());
-                            }
-                            if (H0 > keyAt && H0 <= keyAt + 1 + min) {
-                                u54 u54Var = pjaVar.h0;
-                                if (u54Var.y != null) {
-                                    i3 = 1;
-                                } else {
-                                    i3 = 0;
-                                }
-                                if (u54Var.H != null && u54Var.e0) {
-                                    i4 = 1;
-                                } else {
-                                    i4 = 0;
-                                }
-                                u54Var.j(i4 + i3 + valueAt, true);
-                            }
-                        }
-                        i6++;
-                    }
-                } else {
-                    pjaVar.h0.j(0, true);
-                }
-            }
-        }
-        pjaVar.B();
-        iia iiaVar = pjaVar.i0;
-        if (pjaVar.l0.computeVerticalScrollOffset() != 0 || (i2 = this.o3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6) {
-            z = true;
-        }
-        an.Y3(iiaVar, z, 1.0f, true, true);
-        pjaVar.k();
+        this.b = jSONObject;
+        int r = wwh.r(parcel, 20293);
+        wwh.k(parcel, 2, this.a, i);
+        wwh.l(parcel, 3, this.b);
+        wwh.s(parcel, r);
     }
 }

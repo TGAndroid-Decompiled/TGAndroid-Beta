@@ -1,54 +1,37 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLMethod;
-public final class unb extends d76 {
-    public int f;
-    public final bob g;
-
-    public unb(bob bobVar) {
-        this.g = bobVar;
-        this.e = (byte) 15;
-        this.f = -1;
-    }
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+public class unb extends cj3 {
+    public AlertDialog E0;
+    public DialogInterface.OnCancelListener F0;
+    public AlertDialog G0;
 
     @Override
-    public final boolean o(RecyclerView recyclerView, pp9 pp9Var, pp9 pp9Var2) {
-        int i = pp9Var.f;
-        if (i != 3 && i == pp9Var2.f) {
-            bob bobVar = this.g;
-            if (bobVar.L1 == null) {
-                return false;
+    public final Dialog P() {
+        AlertDialog alertDialog = this.E0;
+        if (alertDialog == null) {
+            this.v0 = false;
+            AlertDialog alertDialog2 = this.G0;
+            if (alertDialog2 == null) {
+                Context n = n();
+                dvh.h(n);
+                AlertDialog create = new AlertDialog.Builder(n).create();
+                this.G0 = create;
+                return create;
             }
-            int b = pp9Var.b();
-            int b2 = pp9Var2.b();
-            bobVar.L1.documents.add(b2, bobVar.L1.documents.remove(b));
-            bobVar.m1.j(b, b2);
-            this.f = b2;
-            return true;
+            return alertDialog2;
         }
-        return false;
+        return alertDialog;
     }
 
     @Override
-    public final void q(pp9 pp9Var, int i) {
-        bob bobVar = this.g;
-        if (i == 0 && bobVar.o1 != null && this.f > 0) {
-            ?? tLMethod = new TLMethod();
-            tLMethod.position = this.f;
-            tLMethod.sticker = q57.d0(bobVar.o1, "").document;
-            this.f = -1;
-            bobVar.o1 = null;
-        } else if (i == 2) {
-            bobVar.o1 = ((fmb) pp9Var.a).getSticker();
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.F0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
         }
-    }
-
-    @Override
-    public final void r(pp9 pp9Var) {
-    }
-
-    @Override
-    public final void p(RecyclerView recyclerView, pp9 pp9Var, pp9 pp9Var2, int i, int i2, int i3) {
     }
 }

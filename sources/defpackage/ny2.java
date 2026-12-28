@@ -1,63 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ny2 implements Runnable {
-    public final byte a = 1;
-    public final byte b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+import java.util.concurrent.CopyOnWriteArraySet;
+public final class ny2 implements v1h {
+    public final byte a;
+    public Object b;
+    public volatile Object c;
 
-    public ny2(ty2 ty2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = ty2Var;
-        this.d = fileLocation;
-        this.f = inputFile;
-        this.h = tLObject;
-        this.e = fileLocation2;
-        this.b = i;
+    public ny2() {
+        this.a = (byte) 0;
+        this.b = new CopyOnWriteArraySet();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
-        switch (b) {
-            case 0:
-                ((ty2) obj5).o0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
-                return;
-            default:
-                q57 q57Var = (q57) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                Context context = (Context) obj2;
-                e eVar = (e) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        q57Var.l2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
-                    }
-                    return;
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                Object obj = (v1h) this.c;
+                if (obj == gn7.e) {
+                    obj = ss6.o("<supplier that returned ", String.valueOf(this.b), ">");
                 }
-                return;
+                return ss6.o("Suppliers.memoize(", String.valueOf(obj), ")");
+            default:
+                return super.toString();
         }
     }
 
-    public ny2(q57 q57Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = q57Var;
-        this.d = zArr;
-        this.e = arrayList;
-        this.f = context;
-        this.h = eVar;
-        this.b = i;
+    @Override
+    public final Object zza() {
+        v1h v1hVar = (v1h) this.c;
+        gn7 gn7Var = gn7.e;
+        if (v1hVar != gn7Var) {
+            synchronized (this) {
+                if (((v1h) this.c) != gn7Var) {
+                    Object zza = ((v1h) this.c).zza();
+                    this.b = zza;
+                    this.c = gn7Var;
+                    return zza;
+                }
+            }
+        }
+        return this.b;
+    }
+
+    public ny2(byte b) {
+        this.a = b;
     }
 }

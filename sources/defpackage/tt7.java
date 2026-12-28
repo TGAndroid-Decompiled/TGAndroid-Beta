@@ -1,50 +1,30 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class tt7 extends c4 {
-    public static final Parcelable.Creator<tt7> CREATOR = new bdf((byte) 13);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
+public final class tt7 {
+    public final long a;
+    public final bpc b;
+    public final String c;
+    public final String d;
+    public final String e;
     public final String f;
+    public final String g;
     public final String h;
-    public final int n;
-    public final int r;
+    public String i;
+    public boolean j;
+    public boolean k;
 
-    public tt7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = j2;
-        this.f = str;
-        this.h = str2;
-        this.n = i4;
-        this.r = i5;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        g6h.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        g6h.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        g6h.q(parcel, 5, 8);
-        parcel.writeLong(this.e);
-        g6h.l(parcel, 6, this.f);
-        g6h.l(parcel, 7, this.h);
-        g6h.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        g6h.q(parcel, 9, 4);
-        parcel.writeInt(this.r);
-        g6h.s(parcel, r);
+    public tt7(bpc bpcVar) {
+        long j = eeg.b;
+        eeg.b = 1 + j;
+        this.a = j;
+        this.b = bpcVar;
+        String str = bpcVar.title;
+        this.c = str == null ? "" : str;
+        String str2 = bpcVar.message;
+        this.d = str2 == null ? "" : str2;
+        String str3 = bpcVar.button_text;
+        this.e = str3 != null ? str3 : "";
+        this.f = bpcVar.url;
+        this.g = bpcVar.sponsor_info;
+        this.h = bpcVar.additional_info;
     }
 }

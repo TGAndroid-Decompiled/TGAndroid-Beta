@@ -1,17 +1,19 @@
 package defpackage;
-public final class tmg implements t68 {
-    public static final tmg a = new Object();
 
-    static {
-        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class tmg extends bph {
+    public final TaskCompletionSource b;
+
+    public tmg(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(a8h a8hVar) {
+        wzh.a(a8hVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

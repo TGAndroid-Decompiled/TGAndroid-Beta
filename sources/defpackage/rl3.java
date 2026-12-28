@@ -1,14 +1,29 @@
 package defpackage;
-public interface rl3 {
-    void k(vl3 vl3Var);
 
-    boolean l();
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class rl3 extends sn0 {
+    @Override
+    public final int I1() {
+        return nm.M(48.0f);
+    }
 
-    void o(vl3 vl3Var);
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
 
-    void r();
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
 
-    void u(vl3 vl3Var);
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
 
-    void v(vl3 vl3Var);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+    }
 }

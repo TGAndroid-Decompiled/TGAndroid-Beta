@@ -1,40 +1,45 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ywc extends TLMethod {
-    public boolean auto_code_entry;
-    public String first_name;
+import org.telegram.tgnet.Vector;
+public final class ywc extends zsc {
     private int flags;
-    public String last_name;
-    public boolean no_joined_notifications;
-    public String phone_code_hash;
-    public String phone_number;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.auth_Authorization.TLdeserialize(inputSerializedData, i, z);
-    }
+    public ArrayList<Integer> order;
+    public cic peer;
 
     @Override
     public final String getName() {
-        return "auth.signUp";
+        return "updatePinnedForumTopics";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.order = Vector.deserializeInt(inputSerializedData, z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1429752041);
-        int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
+        boolean z;
+        outputSerializedData.writeInt32(-554613808);
+        int i = this.flags;
+        if (this.order != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.auto_code_entry);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
-        outputSerializedData.writeString(this.first_name);
-        outputSerializedData.writeString(this.last_name);
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serializeInt(outputSerializedData, this.order);
+        }
     }
 }

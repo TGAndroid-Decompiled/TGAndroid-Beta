@@ -1,10 +1,4 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class up3 extends TLRPC.Dialog {
-    public final byte a;
-
-    public up3(int i) {
-        this.a = i;
-    }
+public interface up3 extends AutoCloseable {
+    int c(int i, int i2, float[] fArr);
 }

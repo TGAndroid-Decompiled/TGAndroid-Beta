@@ -1,156 +1,56 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public abstract class lof extends ykf implements List, RandomAccess {
-    public static final cof f = new cof(frf.r, 0);
+import android.content.Context;
+import android.graphics.Canvas;
+import j$.util.Objects;
+public final class lof extends vo {
+    public final byte s;
+    public final oof w;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public lof(oof oofVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = oofVar;
+    }
+
+    public final void e(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    public final void f(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public int c(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (gih.a(get(i), list.get(i))) {
-                            }
-                        }
-                        return true;
-                    }
-                    cof listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (it.hasNext()) {
-                                if (!gih.a(listIterator.next(), it.next())) {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
+    public final void onDraw(Canvas canvas) {
+        float f;
+        byte b = this.s;
+        oof oofVar = this.w;
+        switch (b) {
+            case 0:
+                float c = getDrawable().c();
+                float a = oofVar.a();
+                if (c > 0.0f) {
+                    f = Math.min(1.0f, oofVar.c0 / c);
+                } else {
+                    f = 1.0f;
                 }
-            }
-            return false;
+                float f2 = ((f - a) * oofVar.b0) + a;
+                oofVar.b = f2;
+                int save = canvas.save();
+                canvas.scale(f2, f2, 0.0f, getHeight() / 2.0f);
+                float f3 = (1.0f - oofVar.b0) * oofVar.k0.f(false, oofVar.i0);
+                uo drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                oofVar.c(f3, new uce(drawable, (byte) 29), new qkf(this, canvas, (byte) 12));
+                canvas.restoreToCount(save);
+                return;
+            default:
+                float f4 = (1.0f - oofVar.b0) * oofVar.k0.f(false, oofVar.i0);
+                uo drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                oofVar.c(f4, new uce(drawable2, (byte) 29), new qkf(this, canvas, (byte) 13));
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public lof subList(int i, int i2) {
-        nih.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return frf.r;
-        }
-        return new iof(this, i, i3);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final cof listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return f;
-            }
-            return new cof(this, i);
-        }
-        bv3.d(nih.c(i, size, "index"));
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

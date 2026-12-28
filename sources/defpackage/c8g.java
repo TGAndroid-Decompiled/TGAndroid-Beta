@@ -1,17 +1,37 @@
 package defpackage;
-public final class c8g implements t68 {
-    public static final c8g a = new Object();
 
-    static {
-        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
+import java.util.Iterator;
+public final class c8g extends jji {
+    public final transient n8g h;
+    public final transient e8g n;
+
+    public c8g(n8g n8gVar, e8g e8gVar) {
+        super((byte) 3);
+        this.h = n8gVar;
+        this.n = e8gVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

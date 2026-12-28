@@ -1,23 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pwc extends TLMethod {
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.TL_auth_loggedOut.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class pwc extends zsc {
+    public ArrayList<eic> peers;
 
     @Override
     public final String getName() {
-        return "auth.logOut";
+        return "updatePeerLocated";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peers = Vector.deserialize(inputSerializedData, new vsc((byte) 3), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1047706137);
+        outputSerializedData.writeInt32(-1263546448);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

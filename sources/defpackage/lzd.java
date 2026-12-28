@@ -1,31 +1,29 @@
 package defpackage;
-public enum lzd extends u0e {
-    public lzd() {
-        super("Rcdata", 2);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class lzd extends TLMethod {
+    public int msg_id;
+    public p5c peer;
+    public long poll_hash;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char i = in1Var.i();
-        if (i != 0) {
-            if (i != '&') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        eydVar.h(in1Var.g('&', '<', 0));
-                        return;
-                    } else {
-                        eydVar.g(new wxd());
-                        return;
-                    }
-                }
-                eydVar.a(u0e.s);
-                return;
-            }
-            eydVar.a(u0e.d);
-            return;
-        }
-        eydVar.m(this);
-        in1Var.a();
-        eydVar.f((char) 65533);
+    public final String getName() {
+        return "messages.getPollResults";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-308026565);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt64(this.poll_hash);
     }
 }

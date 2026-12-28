@@ -1,63 +1,96 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class mv1 extends st8 {
-    public final vh7 a;
-    public final t17 b;
-    public final rx1 c;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Collections;
+public final class mv1 extends View {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final yv1 c;
 
-    public mv1(rx1 rx1Var, vh7 vh7Var, t17 t17Var) {
-        this.c = rx1Var;
-        this.a = vh7Var;
-        this.b = t17Var;
+    public mv1(yv1 yv1Var, Context context) {
+        super(context);
+        this.c = yv1Var;
+        this.a = new ArrayList();
+        this.b = new ArrayList();
+    }
+
+    public final void a() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        yv1 yv1Var = this.c;
+        arrayList.add(yv1Var.d2);
+        arrayList.add(yv1Var.E0);
+        arrayList.add(yv1Var.d0);
+        arrayList.add(yv1Var.d4);
+        arrayList.add(yv1Var.b2);
+        arrayList.add(yv1Var.q3);
+        arrayList.add(yv1Var.e0);
+        arrayList.add(yv1Var.C1);
+        arrayList.add(yv1Var.Y);
+        arrayList.add(yv1Var.k2);
+        arrayList.removeAll(Collections.singleton(null));
     }
 
     @Override
-    public final void L(int i, sje sjeVar, boolean z, int i2, int i3, boolean z2) {
-        rx1 rx1Var = this.c;
-        if (rx1Var.M5 != this.a) {
-            return;
-        }
-        t17 t17Var = this.b;
-        if (!t17Var.w && !t17Var.v && !t17Var.u && sjeVar == null) {
-            rx1Var.e0.x0();
-        } else {
-            rx1Var.K(t17Var, sjeVar, z, i2, z2, 0L);
-        }
-    }
-
-    @Override
-    public final zt8 M(vh7 vh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.c.m7(this.a, null, i, z, true);
-    }
-
-    @Override
-    public final boolean P() {
-        rx1 rx1Var = this.c;
-        if (rx1Var.e0 != null && rx1Var.g8()) {
-            rx1Var.e0.W();
-            return true;
-        }
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
     @Override
-    public final vh7 V() {
-        vh7 vh7Var = this.c.M5;
-        vh7 vh7Var2 = this.a;
-        if (vh7Var == vh7Var2) {
-            return vh7Var2;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yv1 yv1Var = this.c;
+        yv1Var.Id = true;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).setVisibility(0);
         }
-        return null;
+        arrayList.clear();
+        yv1Var.Id = false;
     }
 
     @Override
-    public final void f(CharSequence charSequence) {
-        this.c.e0.W1(charSequence, false);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        a();
+        yv1 yv1Var = this.c;
+        yv1Var.Id = true;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view.getVisibility() == 0) {
+                view.setVisibility(8);
+                this.b.add(view);
+            }
+        }
+        yv1Var.Id = false;
     }
 
     @Override
-    public final boolean h() {
-        return false;
+    public void setTranslationX(float f) {
+        super.setTranslationX(f);
+        a();
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view != null) {
+                view.setTranslationX(f);
+            }
+        }
     }
 }

@@ -1,204 +1,423 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.Canvas;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class s79 extends rp {
-    public final byte b;
-    public final ProfileActivity c;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class s79 extends FrameLayout implements uv7 {
+    public static final long[] O = {5449505950283078474L, 5420315771991497307L, 5373141891321699086L, 5373026167722876724L, 5435957248314579621L, 5440354006335495210L, 5436040291507247633L, 5445284980978621387L, 5442983582882601962L, 5409008750893734809L, 5371017798065592581L, 5472030678633684592L, 5467583879948803288L, 5471952986970267163L, 5415696465945173620L, 5397915559037785261L, 5283020991981693429L, 5283051451889756068L, 5282816560128336499L, 5465449362807070392L, 5470012829983580233L};
+    public static final PorterDuffColorFilter P = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+    public TLRPC.TL_messages_stickerSet H;
+    public boolean I;
+    public boolean J;
+    public final HashSet K;
+    public final HashSet L;
+    public ArrayList M;
+    public boolean N;
+    public final int a;
+    public final f89 b;
+    public final n79 c;
+    public final nd5 d;
+    public final l79 e;
+    public final m27 f;
+    public final r79 h;
+    public final ArrayList n;
+    public int r;
+    public int s;
+    public boolean w;
+    public final boolean x;
+    public int y;
 
-    public s79(ProfileActivity profileActivity, byte b) {
-        super("headerShadow", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = profileActivity;
-                super("avatarAnimationProgress", (byte) 0);
-                return;
-            default:
-                this.c = profileActivity;
-                return;
+    public s79(Activity activity, int i, f89 f89Var) {
+        super(activity);
+        g89 g89Var = (g89) this;
+        l79 l79Var = new l79(g89Var);
+        this.e = l79Var;
+        this.n = new ArrayList();
+        this.r = 7;
+        this.y = -1711276033;
+        this.K = new HashSet();
+        this.L = new HashSet();
+        this.a = i;
+        this.b = f89Var;
+        this.x = b6f.h(i).p();
+        ?? kf9Var = new kf9(activity, null);
+        this.c = kf9Var;
+        nd5 nd5Var = new nd5(this.r);
+        this.d = nd5Var;
+        nd5Var.O = new ts0(g89Var, (byte) 15);
+        kf9Var.setLayoutManager(nd5Var);
+        m27 m27Var = new m27(kf9Var, nd5Var);
+        this.f = m27Var;
+        m27Var.i = new xz3(g89Var, (byte) 3);
+        kf9Var.setAdapter(l79Var);
+        kf9Var.setSelectorDrawableColor(0);
+        kf9Var.setOnItemClickListener(new i79(f89Var, (byte) 0));
+        kf9Var.setItemAnimator(null);
+        kf9Var.setOverScrollMode(2);
+        kf9Var.setVerticalScrollBarEnabled(false);
+        kf9Var.setClipToPadding(false);
+        kf9Var.l(new rc7(g89Var, (byte) 12));
+        addView((View) kf9Var, nqh.c(-1.0f, -1));
+        r79 r79Var = new r79(g89Var, activity);
+        this.h = r79Var;
+        addView(r79Var, nqh.e(-1, 36, 48));
+        e();
+    }
+
+    public static void b(Canvas canvas, Drawable drawable) {
+        boolean d = d(drawable);
+        if (d) {
+            drawable.setColorFilter(P);
+        }
+        drawable.draw(canvas);
+        if (d) {
+            drawable.setColorFilter(null);
         }
     }
 
+    public static boolean d(Drawable drawable) {
+        if ((drawable instanceof cn) && xa7.O4(((cn) drawable).e)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final ArrayList a() {
+        String[] split;
+        if (this.M == null) {
+            this.M = new ArrayList();
+            for (String str : gj7.w1(this.a).d4.getString("qrAppliedEmoji", "").split(",")) {
+                try {
+                    if (!str.isEmpty()) {
+                        this.M.add(Long.valueOf(Long.parseLong(str)));
+                    }
+                } catch (NumberFormatException unused) {
+                }
+            }
+        }
+        return this.M;
+    }
+
+    public final int c() {
+        int U;
+        n79 n79Var = this.c;
+        int paddingTop = n79Var.getPaddingTop();
+        int i = Integer.MAX_VALUE;
+        int i2 = -1;
+        for (int i3 = 0; i3 < n79Var.getChildCount(); i3++) {
+            View childAt = n79Var.getChildAt(i3);
+            this.d.getClass();
+            int y = vf9.y(childAt);
+            if (y >= paddingTop && y < i && (U = RecyclerView.U(childAt)) != -1) {
+                i2 = U;
+                i = y;
+            }
+        }
+        if (i2 == -1) {
+            return 0;
+        }
+        return i2;
+    }
+
     @Override
-    public final void c(Object obj, float f) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        ea5 ea5Var;
-        int u0;
-        int u02;
-        a aVar;
-        int u03;
-        a aVar2;
-        u4b u4bVar;
-        int u04;
-        int i;
-        float f2;
-        int N1;
-        byte b = this.b;
-        ProfileActivity profileActivity = this.c;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity2 = (ProfileActivity) obj;
-                profileActivity.e1 = f;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yv7.z0 && objArr.length > 0) {
+            Object obj = objArr[0];
+            if ((obj instanceof Integer) && ((Integer) obj).intValue() != 5) {
                 return;
-            default:
-                a aVar3 = (a) obj;
-                if (profileActivity.i6 > 0.0f) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (f > 0.0f) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (z != z2) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                profileActivity.i6 = f;
-                ea5Var = ((e) profileActivity).glassEngine;
-                ea5Var.g();
-                if (z3) {
-                    profileActivity.U1();
-                }
-                profileActivity.p4();
-                profileActivity.q4();
-                p79 p79Var = profileActivity.r;
-                if (p79Var != null && !profileActivity.t2) {
-                    Object tag = p79Var.getTag();
-                    if (tag instanceof Integer) {
-                        N1 = profileActivity.N1(ord.u0(((Integer) tag).intValue(), profileActivity.D0), Boolean.valueOf(profileActivity.N0[0]));
-                    } else {
-                        N1 = profileActivity.N1(ord.u0(ord.v8, profileActivity.D0), Boolean.TRUE);
+            }
+        }
+        e();
+    }
+
+    public final void e() {
+        String str;
+        String str2;
+        long j;
+        long j2;
+        long j3;
+        ArrayList<qrc> arrayList;
+        ArrayList<Long> arrayList2;
+        ArrayList<TLRPC.Document> arrayList3;
+        int i;
+        int i2;
+        boolean z;
+        ArrayList arrayList4;
+        int i3;
+        TLRPC.Document document;
+        ArrayList<TLRPC.Document> arrayList5;
+        int i4 = this.a;
+        sy6 e0 = sy6.e0(i4);
+        ArrayList<p79> arrayList6 = this.n;
+        arrayList6.clear();
+        ArrayList arrayList7 = new ArrayList();
+        ArrayList u0 = e0.u0(5);
+        int size = u0.size();
+        int i5 = 0;
+        while (true) {
+            str = "application/x-tgsticker";
+            if (i5 >= size) {
+                break;
+            }
+            Object obj = u0.get(i5);
+            i5++;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+            if (tL_messages_stickerSet != null && tL_messages_stickerSet.set != null && tL_messages_stickerSet.documents != null) {
+                ArrayList arrayList8 = new ArrayList();
+                ArrayList<TLRPC.Document> arrayList9 = tL_messages_stickerSet.documents;
+                int size2 = arrayList9.size();
+                int i6 = 0;
+                while (i6 < size2) {
+                    TLRPC.Document document2 = arrayList9.get(i6);
+                    i6++;
+                    TLRPC.Document document3 = document2;
+                    if (document3 != null && "application/x-tgsticker".equals(document3.mime_type)) {
+                        arrayList8.add(document3);
                     }
-                    p79Var.setTextColor(gr2.f(f, N1, ord.u0(ord.yj, profileActivity.D0)));
                 }
-                profileActivity.s4();
-                q79 q79Var = profileActivity.y0;
-                if (q79Var != null) {
-                    q79Var.setActionBarActionMode(f);
+                if (!arrayList8.isEmpty()) {
+                    arrayList7.add(new p79(2, tL_messages_stickerSet.set.title, arrayList8));
                 }
-                rb9 rb9Var = profileActivity.z0;
-                if (rb9Var != null) {
-                    rb9Var.setActionBarActionMode(f);
-                }
-                profileActivity.g1.invalidate();
-                int i2 = -1;
-                if (profileActivity.B6 != null) {
-                    u0 = -1;
-                } else {
-                    u0 = ord.u0(ord.ei, profileActivity.D0);
-                }
-                int i3 = ord.xj;
-                int u05 = ord.u0(i3, profileActivity.D0);
-                int U0 = an.U0(f, 1.0f, u0, u05);
-                profileActivity.f.setTextColor(U0);
-                Drawable drawable = profileActivity.x;
-                if (drawable != null) {
-                    if (profileActivity.B6 != null) {
-                        U0 = -1;
+            }
+        }
+        if (this.H == null && !this.I) {
+            this.I = true;
+            ?? tLObject = new TLObject();
+            tLObject.short_name = "RestrictedEmoji";
+            TLRPC.TL_messages_stickerSet n0 = sy6.e0(i4).n0(tLObject, null, false, true, new gb7(this, (byte) 22));
+            if (n0 != null && (arrayList5 = n0.documents) != null && !arrayList5.isEmpty()) {
+                this.H = n0;
+            }
+        }
+        ArrayList arrayList10 = new ArrayList(21);
+        HashSet hashSet = this.L;
+        hashSet.clear();
+        if (this.H == null && !this.J) {
+            for (int i7 = 0; i7 < 21; i7++) {
+                arrayList10.add(new TLRPC.TL_documentEmpty());
+            }
+            str2 = "application/x-tgsticker";
+        } else {
+            HashMap hashMap = new HashMap();
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = this.H;
+            if (tL_messages_stickerSet2 != null && (arrayList3 = tL_messages_stickerSet2.documents) != null) {
+                int size3 = arrayList3.size();
+                int i8 = 0;
+                while (i8 < size3) {
+                    TLRPC.Document document4 = arrayList3.get(i8);
+                    i8++;
+                    TLRPC.Document document5 = document4;
+                    String str3 = str;
+                    if (document5 != null) {
+                        hashMap.put(Long.valueOf(document5.id), document5);
                     }
-                    drawable.setColorFilter(U0, PorterDuff.Mode.MULTIPLY);
+                    str = str3;
                 }
-                if (profileActivity.O != null) {
-                    profileActivity.O.b(an.U0(f, 1.0f, ord.u0(ord.b8, profileActivity.D0), u05));
-                }
-                if (profileActivity.B6 != null) {
-                    u02 = -1;
-                } else {
-                    u02 = ord.u0(ord.p8, profileActivity.D0);
-                }
-                int u06 = ord.u0(ord.s8, profileActivity.D0);
-                aVar = ((e) profileActivity).actionBar;
-                aVar.L(an.U0(f, 1.0f, u02, u06), false);
-                aq7 aq7Var = profileActivity.B6;
-                if (aq7Var != null) {
-                    u03 = 1090519039;
-                } else if (aq7Var != null) {
-                    u03 = 553648127;
-                } else {
-                    u03 = ord.u0(ord.Z7, profileActivity.D0);
-                }
-                int u07 = ord.u0(ord.t8, profileActivity.D0);
-                aVar2 = ((e) profileActivity).actionBar;
-                aVar2.K(an.U0(f, 1.0f, u03, u07), false);
-                profileActivity.g1.invalidate();
-                if (profileActivity.y != null) {
-                    aq7 aq7Var2 = profileActivity.B6;
-                    if (aq7Var2 != null) {
-                        int g = aq7Var2.g();
-                        boolean o = profileActivity.B6.o(ord.I.o());
-                        aq7 aq7Var3 = profileActivity.B6;
-                        if (o) {
-                            i = aq7Var3.k();
-                        } else {
-                            i = aq7Var3.i();
+            }
+            str2 = str;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = this.H;
+            if (tL_messages_stickerSet3 != null && (arrayList = tL_messages_stickerSet3.packs) != null) {
+                int size4 = arrayList.size();
+                int i9 = 0;
+                while (i9 < size4) {
+                    qrc qrcVar = arrayList.get(i9);
+                    i9++;
+                    qrc qrcVar2 = qrcVar;
+                    if (qrcVar2 != null) {
+                        j = 0;
+                        String str4 = qrcVar2.emoticon;
+                        if (str4 != null && str4.replace("️", "").equals("❄") && (arrayList2 = qrcVar2.documents) != null && !arrayList2.isEmpty()) {
+                            j2 = qrcVar2.documents.get(0).longValue();
+                            break;
                         }
-                        int f3 = gr2.f(0.4f, g, i);
-                        if (ord.I.o()) {
-                            f2 = -0.1f;
-                        } else {
-                            f2 = -0.08f;
-                        }
-                        u04 = ord.a(0.1f, f2, f3);
-                    } else {
-                        u04 = ord.u0(ord.ii, profileActivity.D0);
                     }
-                    profileActivity.y.setColorFilter(an.U0(f, 1.0f, u04, ord.u0(i3, profileActivity.D0)), PorterDuff.Mode.MULTIPLY);
                 }
-                if (profileActivity.L != null) {
-                    if (profileActivity.B6 == null) {
-                        i2 = ord.u0(ord.ji, profileActivity.D0);
-                    }
-                    profileActivity.L.setColorFilter(an.U0(f, 1.0f, i2, ord.u0(ord.X5, profileActivity.D0)), PorterDuff.Mode.MULTIPLY);
-                }
-                if (profileActivity.H != null) {
-                    profileActivity.H.setColorFilter(an.U0(f, 1.0f, ord.u0(ord.ii, profileActivity.D0), ord.u0(i3, profileActivity.D0)), PorterDuff.Mode.MULTIPLY);
-                }
-                profileActivity.j4();
-                e99 e99Var = profileActivity.s0;
-                int i4 = e99.r;
-                ProfileActivity profileActivity3 = e99Var.n;
-                if (profileActivity3.P0) {
-                    u4bVar = profileActivity3.T0;
-                } else if (profileActivity3.R0) {
-                    u4bVar = profileActivity3.V0;
+            }
+            j = 0;
+            j2 = 0;
+            for (int i10 = 0; i10 < 21; i10++) {
+                if (i10 == 4 && j2 != j && hashMap.containsKey(Long.valueOf(j2))) {
+                    j3 = j2;
                 } else {
-                    u4bVar = profileActivity3.X0;
-                    if (u4bVar == null) {
-                        u4bVar = null;
-                    }
+                    j3 = O[i10];
                 }
-                if (u4bVar != null) {
-                    if (profileActivity.Q0 || profileActivity.R0 || profileActivity.P0) {
-                        profileActivity.l3(0, profileActivity.Q1(), true);
-                        return;
+                TLRPC.Document document6 = (TLRPC.Document) hashMap.get(Long.valueOf(j3));
+                if (document6 == null) {
+                    document6 = cn.e(i4, j3);
+                }
+                if (document6 != null) {
+                    arrayList10.add(document6);
+                    hashSet.add(Long.valueOf(document6.id));
+                } else if (this.K.add(Long.valueOf(j3))) {
+                    cn.g(i4).b(j3, new na7(this, (byte) 1));
+                }
+            }
+        }
+        if (!arrayList10.isEmpty()) {
+            arrayList6.add(new p79(0, ki6.M0(2131746061, null), arrayList10));
+        }
+        ArrayList arrayList11 = new ArrayList();
+        HashSet hashSet2 = new HashSet();
+        int i11 = this.r * 3;
+        ArrayList a = a();
+        int i12 = 0;
+        while (i12 < a.size() && arrayList11.size() < i11) {
+            long longValue = ((Long) a.get(i12)).longValue();
+            int size5 = arrayList10.size();
+            int i13 = 0;
+            while (true) {
+                if (i13 < size5) {
+                    Object obj2 = arrayList10.get(i13);
+                    i13++;
+                    document = (TLRPC.Document) obj2;
+                    arrayList4 = a;
+                    i3 = i12;
+                    if (document.id == longValue) {
+                        break;
                     }
+                    a = arrayList4;
+                    i12 = i3;
+                } else {
+                    arrayList4 = a;
+                    i3 = i12;
+                    document = null;
+                    break;
+                }
+            }
+            if (document == null) {
+                document = cn.e(i4, longValue);
+            }
+            if (document != null && str2.equals(document.mime_type) && hashSet2.add(Long.valueOf(document.id))) {
+                arrayList11.add(document);
+            }
+            i12 = i3 + 1;
+            a = arrayList4;
+        }
+        int i14 = 0;
+        while (true) {
+            ArrayList arrayList12 = nz3.i;
+            if (i14 >= arrayList12.size() || arrayList11.size() >= i11) {
+                break;
+            }
+            String str5 = (String) arrayList12.get(i14);
+            if (str5 != null && str5.startsWith("animated_")) {
+                try {
+                    TLRPC.Document e = cn.e(i4, Long.parseLong(str5.substring(9)));
+                    if (e != null && str2.equals(e.mime_type)) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (z && hashSet2.add(Long.valueOf(e.id))) {
+                        arrayList11.add(e);
+                    }
+                } catch (NumberFormatException unused) {
+                }
+            }
+            i14++;
+        }
+        if (!arrayList11.isEmpty()) {
+            i = 1;
+            arrayList6.add(new p79(1, ki6.M0(2131745925, null), arrayList11));
+        } else {
+            i = 1;
+        }
+        arrayList6.addAll(arrayList7);
+        int size6 = arrayList6.size();
+        int i15 = 0;
+        int i16 = 0;
+        while (i15 < size6) {
+            p79 p79Var = arrayList6.get(i15);
+            i15++;
+            p79 p79Var2 = p79Var;
+            p79Var2.d = i16;
+            if (p79Var2.b != null) {
+                i2 = i;
+            } else {
+                i2 = 0;
+            }
+            i16 += p79Var2.c.size() + i2;
+        }
+        this.s = i16;
+        this.e.f();
+        r79 r79Var = this.h;
+        r79Var.setSections(arrayList6);
+        r79Var.a(f(c()), false);
+    }
+
+    public final int f(int i) {
+        ArrayList arrayList = this.n;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (((p79) arrayList.get(size)).d <= i) {
+                return size;
+            }
+        }
+        return 0;
+    }
+
+    public n79 getGrid() {
+        return this.c;
+    }
+
+    public r79 getTabs() {
+        return this.h;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = this.a;
+        yv7.f(i).b(this, yv7.z0);
+        yv7.f(i).b(this, yv7.D0);
+        e();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.a;
+        yv7.f(i).n(this, yv7.z0);
+        yv7.f(i).n(this, yv7.D0);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        n79 n79Var = this.c;
+        int max = Math.max(5, ((i - n79Var.getPaddingLeft()) - n79Var.getPaddingRight()) / nm.M(46.0f));
+        if (max != this.r) {
+            this.r = max;
+            this.d.x1(max);
+            post(new h79(this));
+        }
+    }
+
+    public void setHeaderColor(int i) {
+        if (this.y != i) {
+            this.y = i;
+            int i2 = 0;
+            while (true) {
+                n79 n79Var = this.c;
+                if (i2 < n79Var.getChildCount()) {
+                    View childAt = n79Var.getChildAt(i2);
+                    if (childAt instanceof o79) {
+                        ((o79) childAt).a.setTextColor(i);
+                    }
+                    i2++;
+                } else {
                     return;
                 }
-                return;
-        }
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        byte b = this.b;
-        ProfileActivity profileActivity = this.c;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity2 = (ProfileActivity) obj;
-                return Float.valueOf(profileActivity.e1);
-            default:
-                a aVar = (a) obj;
-                return Float.valueOf(profileActivity.i6);
+            }
         }
     }
 }

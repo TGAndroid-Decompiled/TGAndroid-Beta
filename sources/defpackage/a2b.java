@@ -1,34 +1,96 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.LinkedHashSet;
-import java.util.Set;
-public final class a2b {
-    public final tc3 a;
-    public final b2b b;
-    public final Context c;
-    public final String d;
-    public final w0c e;
-    public final LinkedHashSet f;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class a2b extends Drawable {
+    public Drawable g;
+    public int h;
+    public int i;
+    public final Paint b = new Paint(1);
+    public final Shader[] c = new Shader[2];
+    public final Matrix d = new Matrix();
+    public final sn e = new sn(1.0f, new zya(this, (byte) 7), 0, 420, h63.h);
+    public final RectF f = new RectF();
+    public final boolean a = true;
 
-    public a2b(Context context, String str, Set set, tc3 tc3Var, b2b b2bVar) {
-        LinkedHashSet linkedHashSet;
-        set.getClass();
-        w09 w09Var = new w09((byte) 1, context, str);
-        this.a = tc3Var;
-        this.b = b2bVar;
-        this.c = context;
-        this.d = str;
-        this.e = new w0c(w09Var);
-        if (set == d2b.a) {
-            linkedHashSet = null;
-        } else {
-            linkedHashSet = new LinkedHashSet(set);
+    public final void a(int i, int i2) {
+        if (this.h == i && this.i == i2) {
+            return;
         }
-        this.f = linkedHashSet;
+        Shader[] shaderArr = this.c;
+        shaderArr[0] = shaderArr[1];
+        if (!this.a) {
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        } else {
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new RadialGradient(0.0f, 0.0f, nm.M(340.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        }
+        this.e.f(true, 0.0f);
+        invalidateSelf();
     }
 
-    public final java.lang.Object a(java.lang.Object r5, defpackage.q13 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a2b.a(java.lang.Object, q13):java.lang.Object");
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.f;
+        rectF.set(bounds);
+        rectF.right = rectF.width() + rectF.left;
+        int i = 0;
+        float f = this.e.f(false, 1.0f);
+        while (true) {
+            Shader[] shaderArr = this.c;
+            if (i >= shaderArr.length) {
+                break;
+            }
+            if (shaderArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.25d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.d;
+                    matrix.reset();
+                    if (this.a) {
+                        matrix.postTranslate(rectF.centerX(), nm.M(145.0f));
+                    } else {
+                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
+                    }
+                    shaderArr[i].setLocalMatrix(matrix);
+                    Shader shader = shaderArr[i];
+                    Paint paint = this.b;
+                    paint.setShader(shader);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
+                }
+            }
+            i++;
+        }
+        if (this.g != null) {
+            canvas.save();
+            canvas.translate(rectF.centerX(), nm.M(145.0f));
+            xya.a(canvas, 0, this.g, rectF.width(), nm.M(290.0f), 2.0f, 1.0f);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,67 +1,66 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class kk3 extends c5b implements kyb {
-    public final String r;
-    public final uyb s;
+import android.text.TextUtils;
+public final class kk3 implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public final int e;
+    public final Object f;
+    public final Object h;
 
-    public kk3(String str, uyb uybVar) {
-        super(new pyb[2], new qyb[2]);
-        this.r = str;
-        q(1024);
-        this.s = uybVar;
+    public kk3(zm3 zm3Var, int i, long j, tub tubVar, boolean z, boolean z2) {
+        this.f = zm3Var;
+        this.e = i;
+        this.b = j;
+        this.h = tubVar;
+        this.c = z;
+        this.d = z2;
     }
 
     @Override
-    public final te3 f() {
-        return new pyb();
-    }
-
-    @Override
-    public final ve3 g() {
-        return new h5b(this);
-    }
-
-    @Override
-    public final String getName() {
-        return this.r;
-    }
-
-    @Override
-    public final re3 h(Throwable th) {
-        return new Exception("Unexpected decode error", th);
-    }
-
-    @Override
-    public final re3 i(te3 te3Var, ve3 ve3Var, boolean z) {
-        pyb pybVar = (pyb) te3Var;
-        qyb qybVar = (qyb) ve3Var;
-        try {
-            ByteBuffer byteBuffer = pybVar.c;
-            byteBuffer.getClass();
-            byte[] array = byteBuffer.array();
-            int limit = byteBuffer.limit();
-            uyb uybVar = this.s;
-            if (z) {
-                uybVar.reset();
-            }
-            jyb p = uybVar.p(0, limit, array);
-            long j = pybVar.e;
-            long j2 = pybVar.r;
-            qybVar.timeUs = j;
-            qybVar.a = p;
-            if (j2 != Long.MAX_VALUE) {
-                j = j2;
-            }
-            qybVar.b = j;
-            qybVar.shouldBeSkipped = false;
-            return null;
-        } catch (lyb e) {
-            return e;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ((zm3) this.f).R4(this.e, this.b, (tub) this.h, this.c, this.d);
+                return;
+            default:
+                eta etaVar = (eta) this.f;
+                long j = this.b;
+                boolean z = this.c;
+                boolean z2 = this.d;
+                String str = (String) this.h;
+                int i = this.e;
+                synchronized (etaVar) {
+                    if (j > etaVar.e) {
+                        etaVar.e = j;
+                        etaVar.z().edit().putLong("simb_seq", etaVar.e).commit();
+                    }
+                }
+                etaVar.R.i = etaVar.j("login");
+                if (z) {
+                    if (z2 || etaVar.q(etaVar.a())) {
+                        if (!TextUtils.equals(str, etaVar.a())) {
+                            i = -1;
+                        }
+                        etaVar.Q = i;
+                        etaVar.M = z2;
+                        etaVar.u(null);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void b(long j) {
+    public kk3(eta etaVar, long j, boolean z, boolean z2, String str, int i) {
+        this.f = etaVar;
+        this.b = j;
+        this.c = z;
+        this.d = z2;
+        this.h = str;
+        this.e = i;
     }
 }

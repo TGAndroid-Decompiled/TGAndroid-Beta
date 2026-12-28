@@ -1,154 +1,229 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.util.Log;
-import com.android.billingclient.api.Purchase;
-import java.util.ArrayList;
-import org.json.JSONException;
-public abstract class vsf {
-    public static final int a = Runtime.getRuntime().availableProcessors();
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+public final class vsf extends View {
+    public float H;
+    public ObjectAnimator I;
+    public final View J;
+    public int[] K;
+    public final w30 L;
+    public final Paint M;
+    public float N;
+    public final wie a;
+    public final dha b;
+    public final Paint c;
+    public final Paint d;
+    public final TextPaint e;
+    public final Paint f;
+    public String h;
+    public int n;
+    public int r;
+    public final RectF s;
+    public boolean w;
+    public final Canvas x;
+    public final Bitmap y;
 
-    public static int a(String str, Bundle bundle) {
-        if (bundle == null) {
-            h(str, "Unexpected null bundle received!");
-            return 6;
+    public vsf(Context context, boolean z, View view, wie wieVar) {
+        super(context);
+        this.K = new int[4];
+        this.L = new w30(this);
+        this.M = new Paint(1);
+        this.a = wieVar;
+        this.b = new dha(wieVar);
+        this.s = new RectF();
+        if (z) {
+            Bitmap createBitmap = Bitmap.createBitmap(nm.M(18.0f), nm.M(18.0f), Bitmap.Config.ARGB_4444);
+            this.y = createBitmap;
+            this.x = new Canvas(createBitmap);
         }
-        Object obj = bundle.get("RESPONSE_CODE");
-        if (obj == null) {
-            g(str, "getResponseCodeFromBundle() got null response code, assuming OK");
-            return 0;
-        } else if (obj instanceof Integer) {
-            return ((Integer) obj).intValue();
-        } else {
-            h(str, "Unexpected type for bundle response code: ".concat(obj.getClass().getName()));
-            return 6;
-        }
+        this.J = view;
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setTextSize(nm.M(14.0f));
+        textPaint.setTypeface(nm.o());
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(nm.M(2.0f));
+        paint.setColor(0);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        paint2.setColor(0);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.f = new Paint(1);
     }
 
-    public static void b(Bundle bundle, String str, String str2, long j) {
-        bundle.putString("playBillingLibraryVersion", str);
-        if (str2 != null) {
-            bundle.putString("playBillingLibraryWrapperVersion", str2);
+    private void setProgress(float f) {
+        if (this.H == f) {
+            return;
         }
-        bundle.putLong("billingClientSessionId", j);
+        this.H = f;
+        invalidate();
     }
 
-    public static Bundle c(int i, yk0 yk0Var) {
-        Bundle bundle = new Bundle();
-        bundle.putInt("RESPONSE_CODE", yk0Var.a);
-        bundle.putString("DEBUG_MESSAGE", yk0Var.c);
-        bundle.putInt("LOG_REASON", kuf.c(i));
-        return bundle;
-    }
-
-    public static Bundle d(String str, String str2, ArrayList arrayList, vgf vgfVar, long j) {
-        Bundle bundle = new Bundle();
-        b(bundle, str, str2, j);
-        bundle.putBoolean("enablePendingPurchases", true);
-        bundle.putString("SKU_DETAILS_RESPONSE_FORMAT", "PRODUCT_DETAILS");
-        qqf qqfVar = crf.b;
-        Object[] objArr = {"subs", "inapp"};
-        ndh.a(2, objArr);
-        bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_MULTIPLE_OFFERS", new ArrayList<>(crf.o(2, objArr)));
-        Object[] objArr2 = {"inapp"};
-        ndh.a(1, objArr2);
-        bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_RENT_OFFERS", new ArrayList<>(crf.o(1, objArr2)));
-        bundle.putBoolean("SHOULD_RETURN_UNFETCHED_PRODUCTS", true);
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList<String> arrayList3 = new ArrayList<>();
-        ArrayList arrayList4 = new ArrayList();
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            arrayList2.add(null);
-            arrayList4.add(null);
-            if (((zh9) arrayList.get(i)).b.equals("first_party")) {
-                yaf.i("Serialized DocId is required for constructing ExtraParams to query ProductDetails for all first party products.");
-                return null;
+    public final void a(boolean z, boolean z2) {
+        if (z == this.w) {
+            return;
+        }
+        this.w = z;
+        float f = 0.0f;
+        if (z2) {
+            if (z) {
+                f = 1.0f;
             }
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.L, f);
+            this.I = ofFloat;
+            ofFloat.setDuration(300L);
+            this.I.start();
+            return;
         }
-        if (!arrayList3.isEmpty()) {
-            bundle.putStringArrayList("SKU_SERIALIZED_DOCID_LIST", arrayList3);
+        ObjectAnimator objectAnimator = this.I;
+        if (objectAnimator != null) {
+            objectAnimator.cancel();
         }
-        return bundle;
+        if (z) {
+            f = 1.0f;
+        }
+        this.H = f;
+        invalidate();
     }
 
-    public static yk0 e(String str, Intent intent) {
-        if (intent == null) {
-            h("BillingHelper", "Got null intent!");
-            g1 a2 = yk0.a();
-            a2.a = 6;
-            a2.c = "An internal error occurred.";
-            return a2.a();
+    public final void b(int i, int i2) {
+        int[] iArr = this.K;
+        if (iArr == null) {
+            iArr = new int[4];
+            this.K = iArr;
         }
-        g1 a3 = yk0.a();
-        a3.a = a(str, intent.getExtras());
-        a3.c = f(str, intent.getExtras());
-        return a3.a();
+        iArr[i] = i2;
+        invalidate();
     }
 
-    public static String f(String str, Bundle bundle) {
-        if (bundle == null) {
-            h(str, "Unexpected null bundle received!");
-            return "";
+    public TextPaint getTextPaint() {
+        return this.e;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        Canvas canvas2 = canvas;
+        RectF rectF = this.s;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        View view = this.J;
+        dha dhaVar = this.b;
+        aje.H1(this, view, dhaVar);
+        canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, dhaVar.b(1.0f, 1));
+        if (this.N > 0.0f) {
+            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.M);
         }
-        Object obj = bundle.get("DEBUG_MESSAGE");
-        if (obj == null) {
-            g(str, "getDebugMessageFromBundle() got null response code, assuming OK");
-            return "";
-        } else if (obj instanceof String) {
-            return (String) obj;
+        int i = aje.Tc;
+        wie wieVar = this.a;
+        int u0 = aje.u0(i, wieVar);
+        TextPaint textPaint = this.e;
+        textPaint.setColor(u0);
+        int E = vs8.E(28.0f, getMeasuredWidth() - this.n, 2);
+        canvas2.drawText(this.h, nm.M(28.0f) + E, nm.M(21.0f), textPaint);
+        canvas2.save();
+        canvas2.translate(E, nm.M(7.0f));
+        Bitmap bitmap = this.y;
+        int i2 = 0;
+        Paint paint = this.f;
+        if (bitmap != null) {
+            float f4 = this.H;
+            int i3 = (f4 > 0.5f ? 1 : (f4 == 0.5f ? 0 : -1));
+            float f5 = f4 / 0.5f;
+            if (i3 <= 0) {
+                f = f5;
+                f2 = 1.0f;
+            } else {
+                f5 = 2.0f - f5;
+                f = 1.0f;
+                f2 = 1.0f;
+            }
+            float M = nm.M(f2) * f5;
+            rectF.set(M, M, nm.M(18.0f) - M, nm.M(18.0f) - M);
+            bitmap.eraseColor(0);
+            paint.setColor(aje.u0(i, wieVar));
+            Canvas canvas3 = this.x;
+            canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
+            if (f != f2) {
+                float min = Math.min(nm.M(7.0f), (nm.M(7.0f) * f) + M);
+                rectF.set(nm.M(2.0f) + min, nm.M(2.0f) + min, nm.M(16.0f) - min, nm.M(16.0f) - min);
+                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.c);
+            }
+            if (this.H > 0.5f) {
+                Paint paint2 = this.d;
+                canvas3.drawLine(nm.M(7.3f), nm.M(13.0f), (int) (nm.M(7.3f) - (nm.M(2.5f) * f3)), (int) (nm.M(13.0f) - (nm.M(2.5f) * (f2 - f5))), paint2);
+                canvas3.drawLine(nm.M(7.3f), nm.M(13.0f), (int) ((nm.M(6.0f) * f3) + nm.M(7.3f)), (int) (nm.M(13.0f) - (nm.M(6.0f) * f3)), paint2);
+            }
+            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
         } else {
-            h(str, "Unexpected type for debug message: ".concat(obj.getClass().getName()));
-            return "";
-        }
-    }
-
-    public static void g(String str, String str2) {
-        if (Log.isLoggable(str, 2)) {
-            if (!str2.isEmpty()) {
-                int i = 40000;
-                while (!str2.isEmpty() && i > 0) {
-                    int min = Math.min(str2.length(), Math.min(4000, i));
-                    Log.v(str, str2.substring(0, min));
-                    str2 = str2.substring(min);
-                    i -= min;
+            rectF.set(0.0f, 0.0f, nm.M(18.0f), nm.M(18.0f));
+            int[] iArr = this.K;
+            if (iArr[3] != 0) {
+                while (i2 < 4) {
+                    paint.setColor(this.K[i2]);
+                    RectF rectF2 = rectF;
+                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint);
+                    i2++;
+                    rectF = rectF2;
+                    canvas2 = canvas;
                 }
-                return;
-            }
-            Log.v(str, str2);
-        }
-    }
-
-    public static void h(String str, String str2) {
-        if (Log.isLoggable(str, 5)) {
-            Log.w(str, str2);
-        }
-    }
-
-    public static void i(String str, String str2, Throwable th) {
-        try {
-            if (Log.isLoggable(str, 5)) {
-                if (th == null) {
-                    Log.w(str, str2);
+            } else {
+                RectF rectF3 = rectF;
+                if (iArr[2] != 0) {
+                    while (i2 < 3) {
+                        paint.setColor(this.K[i2]);
+                        RectF rectF4 = rectF3;
+                        canvas.drawArc(rectF4, (i2 * 120) - 90, 120.0f, true, paint);
+                        rectF3 = rectF4;
+                        i2++;
+                    }
+                } else if (iArr[1] != 0) {
+                    while (i2 < 2) {
+                        paint.setColor(this.K[i2]);
+                        RectF rectF5 = rectF3;
+                        canvas.drawArc(rectF5, (i2 * 180) - 90, 180.0f, true, paint);
+                        i2++;
+                        rectF3 = rectF5;
+                    }
                 } else {
-                    Log.w(str, str2, th);
+                    canvas2 = canvas;
+                    paint.setColor(iArr[0]);
+                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint);
                 }
             }
-        } catch (Throwable unused) {
+            canvas2 = canvas;
         }
+        canvas2.restore();
     }
 
-    public static Purchase j(String str, String str2) {
-        if (str != null && str2 != null) {
-            try {
-                return new Purchase(str, str2);
-            } catch (JSONException e) {
-                h("BillingHelper", "Got JSONException while parsing purchase data: ".concat(e.toString()));
-                return null;
-            }
-        }
-        g("BillingHelper", "Received a null purchase data.");
-        return null;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(56.0f) + this.r, 1073741824), View.MeasureSpec.makeMeasureSpec(nm.M(32.0f), 1073741824));
+    }
+
+    public void setDimAmount(float f) {
+        this.N = f;
+        this.M.setColor(ro2.p(-16777216, (int) (f * 255.0f)));
+        invalidate();
     }
 }

@@ -1,22 +1,37 @@
 package defpackage;
 
-import android.app.Activity;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import j$.util.Objects;
-public abstract class uq {
-    public static OnBackInvokedDispatcher a(Activity activity) {
-        return activity.getOnBackInvokedDispatcher();
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.widget.TextView;
+public final class uq {
+    public final TextView a;
+    public final bf3 b;
+
+    public uq(TextView textView) {
+        this.a = textView;
+        this.b = new bf3(textView);
     }
 
-    public static OnBackInvokedCallback b(Object obj, ar arVar) {
-        Objects.requireNonNull(arVar);
-        tq tqVar = new tq(arVar, (byte) 0);
-        vh.a(obj).registerOnBackInvokedCallback(1000000, tqVar);
-        return tqVar;
+    public final void a(AttributeSet attributeSet, int i) {
+        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, ka9.i, i, 0);
+        try {
+            boolean z = true;
+            if (obtainStyledAttributes.hasValue(14)) {
+                z = obtainStyledAttributes.getBoolean(14, true);
+            }
+            obtainStyledAttributes.recycle();
+            c(z);
+        } catch (Throwable th) {
+            obtainStyledAttributes.recycle();
+            throw th;
+        }
     }
 
-    public static void c(Object obj, Object obj2) {
-        vh.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    public final void b(boolean z) {
+        ((djh) this.b.b).b(z);
+    }
+
+    public final void c(boolean z) {
+        ((djh) this.b.b).c(z);
     }
 }

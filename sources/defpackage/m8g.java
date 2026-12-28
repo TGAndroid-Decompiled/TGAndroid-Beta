@@ -1,23 +1,79 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class m8g extends c4 {
-    public static final Parcelable.Creator<m8g> CREATOR = new n1g((byte) 27);
-    public final int a;
-    public final ukg b;
+import java.util.ListIterator;
+public final class m8g extends b5f implements ListIterator {
+    public final int b;
+    public int c;
+    public final a9g d;
 
-    public m8g(int i, ukg ukgVar) {
-        this.a = i;
-        this.b = ukgVar;
+    public m8g(a9g a9gVar, int i) {
+        super((byte) 6);
+        int size = a9gVar.size();
+        v9i.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = a9gVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = g6h.r(parcel, 20293);
-        g6h.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        g6h.k(parcel, 3, this.b, i);
-        g6h.s(parcel, r);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ua5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ua5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

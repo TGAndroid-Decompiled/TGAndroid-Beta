@@ -1,63 +1,30 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.util.Log;
-public final class qag extends rgf {
-    public final IBinder g;
-    public final aj0 h;
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class qag extends a9g {
+    public final uag r;
 
-    public qag(aj0 aj0Var, int i, IBinder iBinder, Bundle bundle) {
-        super(aj0Var, i, bundle);
-        this.h = aj0Var;
-        this.g = iBinder;
+    public qag(uag uagVar) {
+        super((byte) 2);
+        this.r = uagVar;
     }
 
     @Override
-    public final boolean a() {
-        IBinder iBinder = this.g;
-        try {
-            g4h.h(iBinder);
-            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-            aj0 aj0Var = this.h;
-            String l = aj0Var.l();
-            g9a g9aVar = aj0Var.t;
-            if (!l.equals(interfaceDescriptor)) {
-                String l2 = aj0Var.l();
-                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
-                sb.append("service descriptor mismatch: ");
-                sb.append(l2);
-                sb.append(" vs. ");
-                sb.append(interfaceDescriptor);
-                Log.w("GmsClient", sb.toString());
-                return false;
-            }
-            IInterface b = aj0Var.b(iBinder);
-            if (b == null || (!aj0Var.y(2, 4, b) && !aj0Var.y(3, 4, b))) {
-                return false;
-            }
-            aj0Var.z = null;
-            Bundle g = aj0Var.g();
-            if (g9aVar != null) {
-                ((yb5) g9aVar.b).onConnected(g);
-                return true;
-            }
-            return true;
-        } catch (RemoteException unused) {
-            Log.w("GmsClient", "service probably died");
-            return false;
-        }
+    public final Object get(int i) {
+        uag uagVar = this.r;
+        v9i.a(i, uagVar.w);
+        Object[] objArr = uagVar.s;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
-    public final void b(nx2 nx2Var) {
-        aj0 aj0Var = this.h;
-        tee teeVar = aj0Var.u;
-        if (teeVar != null) {
-            ((zb5) teeVar.b).onConnectionFailed(nx2Var);
-        }
-        aj0Var.s(nx2Var);
+    public final int size() {
+        return this.r.w;
     }
 }

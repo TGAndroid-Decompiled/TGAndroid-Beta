@@ -1,106 +1,213 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
+import android.graphics.RectF;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public final class l65 extends FrameLayout {
-    public final byte a = 0;
-    public float b;
-    public final KeyEvent.Callback c;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class l65 implements s87 {
+    public final di0 a;
+    public final an0 b;
+    public final wie c;
+    public final int d;
+    public FrameLayout e;
+    public View f;
+    public vta h;
+    public boolean n;
 
-    public l65(Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = 1.0f;
-        this.c = linearLayout;
-        addView(linearLayout);
-    }
-
-    public final void a(float f) {
-        this.b = f;
-        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
-        requestLayout();
-        invalidate();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                float f = this.b;
-                if (f >= 1.0f) {
-                    return super.drawChild(canvas, view, j);
-                }
-                float max = Math.max(0.01f, f);
-                canvas.save();
-                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    public l65(di0 di0Var, an0 an0Var, wie wieVar, int i) {
+        this.a = di0Var;
+        this.b = an0Var;
+        this.c = wieVar;
+        this.d = i;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                super.onAttachedToWindow();
-                q51.a(((olb) this.c).c, new i00(this, (byte) 22));
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
+    public final boolean a() {
+        return false;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                super.onDetachedFromWindow();
-                q51.h(((olb) this.c).c);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
+    public final void b(vta vtaVar, r7 r7Var) {
+        boolean z;
+        int i = 0;
+        if (vtaVar != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        this.n = z;
+        FrameLayout frameLayout = this.e;
+        if (z) {
+            i = 4;
+        }
+        frameLayout.setVisibility(i);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int round = Math.round(an.M(4.0f) * this.b);
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
+    public final boolean c(r7 r7Var, RectF rectF) {
+        int i = this.d;
+        rectF.set(i, i, this.e.getWidth() - i, this.e.getHeight() - i);
+        return true;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
-                setMeasuredDimension(Math.round((an.M(4.0f) + linearLayout.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final boolean d() {
+        return false;
     }
 
-    public l65(olb olbVar, Context context, float f) {
-        super(context);
-        this.c = olbVar;
-        this.b = f;
+    public final boolean e(FrameLayout frameLayout, View view, vta vtaVar, g16 g16Var) {
+        FrameLayout frameLayout2;
+        if (vtaVar == null || vtaVar.L || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(g16Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
+            return false;
+        }
+        if (this.n && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
+            frameLayout2.setVisibility(0);
+        }
+        this.e = frameLayout;
+        this.f = view;
+        this.h = vtaVar;
+        g16Var.p = new sy0(vtaVar, (byte) 2);
+        vtaVar.h(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) g16Var.H);
+        return true;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final boolean g(r7 r7Var) {
+        return false;
+    }
+
+    @Override
+    public final int getButtonsGlassBackgroundColor() {
+        return this.b.l();
+    }
+
+    @Override
+    public final an0 getButtonsGlassColorProvider() {
+        return this.b;
+    }
+
+    @Override
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuDimAlpha() {
+        return -1;
+    }
+
+    @Override
+    public final int getMenuExtraBelow() {
+        return 0;
+    }
+
+    @Override
+    public final an0 getMenuGlassColorProvider() {
+        return this.b;
+    }
+
+    @Override
+    public final View getMenuHostView() {
+        return this.e;
+    }
+
+    @Override
+    public final int getMenuLiftedClipTop() {
+        return 0;
+    }
+
+    @Override
+    public final View getMenuLiftedView() {
+        return null;
+    }
+
+    @Override
+    public final int getMenuMaxHeight() {
+        return 0;
+    }
+
+    @Override
+    public final wie getMenuResourcesProvider() {
+        return this.c;
+    }
+
+    @Override
+    public final int getMenuRise() {
+        return nm.M(8.0f);
+    }
+
+    @Override
+    public final int getMenuShiftX() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuShiftY() {
+        return 0;
+    }
+
+    @Override
+    public final View getMenuView() {
+        return this.f;
+    }
+
+    @Override
+    public final vta getOpenMenuOverlay() {
+        if (this.n) {
+            return this.h;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final float j(RectF rectF) {
+        ss6.a(this, rectF);
+        return 0.0f;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l(r7 r7Var) {
+        return true;
+    }
+
+    @Override
+    public final in0 m(vta vtaVar) {
+        in0 c = this.a.e.c(vtaVar, null, false);
+        c.q(this.b);
+        vs8.s(c, nm.M(23.0f), 6.0f);
+        return c;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    @Override
+    public final void setMenuGlassFrostedProgress(float f) {
+        a75 a75Var = this.a.f;
+        if (a75Var != null) {
+            a75Var.k(f);
+        }
     }
 }

@@ -1,31 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-public final class luc extends TLMethod {
-    public p4c key;
-    public ArrayList<TLRPC.InputPrivacyRule> rules = new ArrayList<>();
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_account.privacyRules.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class luc extends zsc {
+    public int shortcut_id;
 
     @Override
     public final String getName() {
-        return "account.setPrivacy";
+        return "updateDeleteQuickReply";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.shortcut_id = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-906486552);
-        this.key.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.rules);
+        outputSerializedData.writeInt32(1407644140);
+        outputSerializedData.writeInt32(this.shortcut_id);
     }
 }

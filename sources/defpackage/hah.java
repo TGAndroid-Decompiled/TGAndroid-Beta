@@ -1,46 +1,17 @@
 package defpackage;
+public final class hah implements mz7 {
+    public static final hah a = new Object();
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-public abstract class hah {
-    public static boolean a(Context context, int i) {
-        if (b(i, context, "com.google.android.gms")) {
-            try {
-                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
-                vc5 a = vc5.a(context);
-                if (packageInfo != null) {
-                    if (!vc5.b(packageInfo, false)) {
-                        if (vc5.b(packageInfo, true)) {
-                            if (!rc5.b(a.a)) {
-                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
-                                return false;
-                            }
-                        }
-                    }
-                    return true;
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                if (Log.isLoggable("UidVerifier", 3)) {
-                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
-                }
-            }
-        }
-        return false;
+    static {
+        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)));
     }
 
-    public static boolean b(int i, Context context, String str) {
-        try {
-            AppOpsManager appOpsManager = (AppOpsManager) qaf.a(context).a.getSystemService("appops");
-            if (appOpsManager != null) {
-                appOpsManager.checkPackage(i, str);
-                return true;
-            }
-            throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
-        } catch (SecurityException unused) {
-            return false;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

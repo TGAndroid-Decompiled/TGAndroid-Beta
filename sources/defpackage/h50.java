@@ -1,153 +1,189 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Build;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ProfileActivity;
-public final class h50 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final Object b;
-
-    public h50(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.drawable.Drawable;
+import android.opengl.GLUtils;
+import android.view.WindowManager;
+import android.view.animation.OvershootInterpolator;
+import j$.util.DesugarCollections;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import javax.microedition.khronos.egl.EGL10;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.webrtc.TextureBufferImpl;
+public abstract class h50 {
+    public static float A(float f, float f2, float f3, float f4) {
+        return ((f * f2) + f3) / f4;
     }
 
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        u50 u50Var;
-        String str;
-        byte b = this.a;
-        int i2 = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                z6a z6aVar = (z6a) obj;
-                gb4 gb4Var = dpf.a;
-                if (i == 0) {
-                    u50Var = u50.a;
-                } else {
-                    u50Var = u50.b;
-                }
-                gb4Var.b(u50Var);
-                ((i50) z6aVar.c).g(1);
-                return;
+    public static float B(float f, float f2, float f3, float f4) {
+        return ((f / f2) * f3) + f4;
+    }
+
+    public static String C(int i) {
+        switch (i) {
             case 1:
-                zp3 zp3Var = (zp3) obj;
-                if (i == 0) {
-                    at7 messagesStorage = zp3Var.getMessagesStorage();
-                    messagesStorage.a.b(new rq7(messagesStorage, 1, (byte) 2));
-                    return;
-                } else if (i != 1 || zp3Var.i0 == null) {
-                    return;
-                } else {
-                    while (true) {
-                        yp3[] yp3VarArr = zp3Var.i0;
-                        if (i2 < yp3VarArr.length) {
-                            yp3 yp3Var = yp3VarArr[i2];
-                            if (yp3Var.s == 0 && yp3Var.getVisibility() == 0) {
-                                vl3 u3 = zp3.u3(zp3Var.i0[i2]);
-                                vp3 vp3Var = zp3Var.i0[i2].a;
-                                int i3 = vp3.F3;
-                                vp3Var.L1(true, u3);
-                            }
-                            i2++;
-                        } else {
-                            return;
-                        }
-                    }
-                }
-                break;
+                return "IDLE";
             case 2:
-                wu6 wu6Var = (wu6) obj;
-                if (i == 0) {
-                    a41.a = !a41.a;
-                    a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", a41.a).commit();
-                    x51 b0 = x51.b0(wu6Var.m0);
-                    if (a41.a) {
-                        str = "Logs enabled.";
-                    } else {
-                        str = "Logs disabled.";
-                    }
-                    b0.Q(2131623982, 36, str).j();
-                    if (a41.a) {
-                        g19.r(a.s, new StringBuilder("app start time = "));
-                        try {
-                            mk4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
-                            return;
-                        } catch (Exception e) {
-                            mk4.g(e, true);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                ProfileActivity.J3(wu6Var.m0.getParentActivity(), false);
-                return;
+                return "STARTING";
             case 3:
-                rh8 rh8Var = (rh8) obj;
-                if (i == 0) {
-                    rh8Var.x = "male";
-                    rh8Var.c0[4].setText(qo6.M0(2131747073, null));
-                    return;
-                } else if (i == 1) {
-                    rh8Var.x = "female";
-                    rh8Var.c0[4].setText(qo6.M0(2131747134, null));
-                    return;
-                } else {
-                    return;
-                }
+                return "RECORDING";
             case 4:
-                ((VoIPService) obj).lambda$toggleSpeakerphoneOrShowRouteSheet$90(dialogInterface, i);
-                return;
+                return "PAUSING";
+            case 5:
+                return "PREVIEWING";
+            case 6:
+                return "RESUMING";
+            case 7:
+                return "FINISHING";
+            case 8:
+                return "COMPLETED";
+            case 9:
+                return "ERROR";
+            case 10:
+                return "RELEASED";
             default:
-                jq2 jq2Var = (jq2) obj;
-                z2f z2fVar = (z2f) jq2Var.e;
-                Activity activity = (Activity) jq2Var.c;
-                try {
-                    if (i == 0) {
-                        try {
-                            Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
-                            File r0 = an.r0(null, false);
-                            if (r0 != null) {
-                                if (Build.VERSION.SDK_INT >= 24) {
-                                    a.d();
-                                    intent.putExtra("output", FileProvider.c(activity, "org.telegram.messenger.beta.provider", r0));
-                                    intent.addFlags(2);
-                                    intent.addFlags(1);
-                                } else {
-                                    intent.putExtra("output", Uri.fromFile(r0));
-                                }
-                                jq2Var.b = r0.getAbsolutePath();
-                            }
-                            activity.startActivityForResult(intent, 10);
-                            return;
-                        } catch (Exception e2) {
-                            mk4.g(e2, true);
-                            return;
-                        }
-                    } else if (i == 1) {
-                        jq2Var.B();
-                        return;
-                    } else if (i == 2) {
-                        z2fVar.a();
-                        return;
-                    } else if (i == 3) {
-                        z2fVar.b(null, null, false);
-                        return;
-                    } else {
-                        return;
-                    }
-                } catch (Exception e3) {
-                    mk4.g(e3, true);
-                    return;
-                }
+                return "null";
         }
+    }
+
+    public static TextureBufferImpl a(TextureBufferImpl textureBufferImpl, boolean z, int i) {
+        Matrix matrix = new Matrix();
+        matrix.preTranslate(0.5f, 0.5f);
+        if (z) {
+            matrix.preScale(-1.0f, 1.0f);
+        }
+        matrix.preRotate(i);
+        matrix.preTranslate(-0.5f, -0.5f);
+        return textureBufferImpl.applyTransformMatrix(matrix, textureBufferImpl.getWidth(), textureBufferImpl.getHeight());
+    }
+
+    public static int b(Context context) {
+        int rotation = ((WindowManager) context.getSystemService("window")).getDefaultDisplay().getRotation();
+        if (rotation != 1) {
+            if (rotation != 2) {
+                if (rotation != 3) {
+                    return 0;
+                }
+                return 270;
+            }
+            return 180;
+        }
+        return 90;
+    }
+
+    public static float c(float f, float f2, float f3, float f4) {
+        return (f3 - (f * f2)) / f4;
+    }
+
+    public static int d(float f, int i, int i2) {
+        return Math.max(i2, i - nm.M(f));
+    }
+
+    public static Drawable e(Context context, int i) {
+        return context.getResources().getDrawable(i).mutate();
+    }
+
+    public static CharSequence f(hua huaVar, String str, boolean z, int[] iArr, int i) {
+        return nz3.m(str, huaVar.getPaint().getFontMetricsInt(), z, iArr, i);
+    }
+
+    public static Object g(int i, ArrayList arrayList) {
+        return arrayList.get(arrayList.size() - i);
+    }
+
+    public static String h(int i, int i2, String str, String str2) {
+        return str + i + str2 + i2;
+    }
+
+    public static String i(String str, String str2) {
+        return str + str2;
+    }
+
+    public static String j(String str, String str2, String str3, String str4, String str5) {
+        return str + str2 + str3 + str4 + str5;
+    }
+
+    public static String k(StringBuilder sb, String str, String str2) {
+        sb.append(str);
+        sb.append(str2);
+        return sb.toString();
+    }
+
+    public static StringBuilder l(String str, String str2) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(str2);
+        return sb;
+    }
+
+    public static FloatBuffer m(ByteBuffer byteBuffer) {
+        return byteBuffer.order(ByteOrder.nativeOrder()).asFloatBuffer();
+    }
+
+    public static HashMap n(Class cls, hz hzVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, hzVar);
+        return hashMap;
+    }
+
+    public static Map o(HashMap hashMap) {
+        return DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+    }
+
+    public static void p(float f, ValueAnimator valueAnimator) {
+        valueAnimator.setInterpolator(new OvershootInterpolator(f));
+    }
+
+    public static void q(int i, StringBuilder sb) {
+        sb.append(i);
+        tg4.b(sb.toString());
+    }
+
+    public static void r(int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
+        arrayList.add(ki6.M0(i, null));
+        arrayList2.add(num);
+    }
+
+    public static void s(int i, HashMap hashMap, String str, int i2, String str2) {
+        hashMap.put(Integer.valueOf(i), str);
+        hashMap.put(Integer.valueOf(i2), str2);
+    }
+
+    public static void t(String str, int i, ArrayList arrayList, int i2, ArrayList arrayList2) {
+        arrayList.add(ki6.M0(i, str));
+        arrayList2.add(Integer.valueOf(i2));
+    }
+
+    public static void u(String str, int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
+        arrayList.add(ki6.M0(i, str));
+        arrayList2.add(num);
+    }
+
+    public static void v(String str, int i, AlertDialog$Builder alertDialog$Builder, re reVar) {
+        alertDialog$Builder.j(ki6.M0(i, str), reVar);
+        alertDialog$Builder.o();
+    }
+
+    public static void w(String str, u41 u41Var, int i, int i2) {
+        u41Var.Q(i, i2, nm.X2(str)).j();
+    }
+
+    public static void x(EGL10 egl10, StringBuilder sb) {
+        sb.append(GLUtils.getEGLErrorString(egl10.eglGetError()));
+        tg4.d(sb.toString());
+    }
+
+    public static float y(float f, float f2, float f3, float f4) {
+        return (f * f2 * f3) + f4;
+    }
+
+    public static int z(float f, int i, int i2) {
+        return Math.min(i2, i - nm.M(f));
     }
 }

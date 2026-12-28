@@ -16,37 +16,37 @@ public final class k implements Runnable {
         EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                an.x1(editTextBoldCursor);
+                nm.x1(editTextBoldCursor);
                 return;
             case 1:
                 editTextBoldCursor.requestFocus();
-                an.J3(editTextBoldCursor);
+                nm.J3(editTextBoldCursor);
                 return;
             case 2:
                 editTextBoldCursor.requestFocus();
-                an.J3(editTextBoldCursor);
+                nm.J3(editTextBoldCursor);
                 return;
             case 3:
-                an.J3(editTextBoldCursor);
+                nm.J3(editTextBoldCursor);
                 return;
             case 4:
-                an.J3(editTextBoldCursor);
+                nm.J3(editTextBoldCursor);
                 return;
             case 5:
                 editTextBoldCursor.requestFocus();
-                an.J3(editTextBoldCursor);
+                nm.J3(editTextBoldCursor);
                 return;
             case 6:
-                an.J3(editTextBoldCursor);
+                nm.J3(editTextBoldCursor);
                 return;
             case 7:
                 editTextBoldCursor.requestFocus();
-                an.J3(editTextBoldCursor);
+                nm.J3(editTextBoldCursor);
                 return;
             default:
                 editTextBoldCursor.requestFocus();
                 editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                an.J3(editTextBoldCursor);
+                nm.J3(editTextBoldCursor);
                 return;
         }
     }

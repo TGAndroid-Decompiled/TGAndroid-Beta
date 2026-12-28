@@ -58,7 +58,7 @@ public class NumberTextView extends View {
         }
         float height = ((StaticLayout) arrayList.get(0)).getHeight();
         if (this.h) {
-            f = an.M(4.0f);
+            f = nm.M(4.0f);
         } else {
             f = height;
         }
@@ -128,7 +128,7 @@ public class NumberTextView extends View {
             if (staticLayout2 != null) {
                 lineWidth = staticLayout2.getLineWidth(0);
             } else {
-                lineWidth = staticLayout.getLineWidth(0) + an.M(1.0f);
+                lineWidth = staticLayout.getLineWidth(0) + nm.M(1.0f);
             }
             canvas.translate(lineWidth, 0.0f);
             if (staticLayout2 != null && staticLayout != null) {
@@ -156,7 +156,7 @@ public class NumberTextView extends View {
     }
 
     public void setTextSize(int i) {
-        this.c.setTextSize(an.M(i));
+        this.c.setTextSize(nm.M(i));
         this.b.clear();
         this.a.clear();
         a(this.f, false);
@@ -169,6 +169,6 @@ public class NumberTextView extends View {
         a(this.f, false);
     }
 
-    public void setOnTextWidthProgressChangedListener(d68 d68Var) {
+    public void setOnTextWidthProgressChangedListener(xy7 xy7Var) {
     }
 }

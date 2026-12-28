@@ -1,156 +1,115 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class im7 implements Runnable {
-    public final byte a;
-    public final kq7 b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final ArrayList f;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.util.Log;
+import java.util.List;
+public final class im7 {
+    public byte a;
+    public int b;
+    public String c;
+    public Object d;
+    public Object e;
 
-    public im7(kq7 kq7Var, long j, int i, long j2, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = kq7Var;
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = arrayList;
+    public static String b(dn4 dn4Var) {
+        dn4Var.a();
+        sn4 sn4Var = dn4Var.c;
+        String str = sn4Var.e;
+        if (str != null) {
+            return str;
+        }
+        dn4Var.a();
+        String str2 = sn4Var.b;
+        if (!str2.startsWith("1:")) {
+            return str2;
+        }
+        String[] split = str2.split(":");
+        if (split.length < 2) {
+            return null;
+        }
+        String str3 = split[1];
+        if (str3.isEmpty()) {
+            return null;
+        }
+        return str3;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        kq7 kq7Var = this.b;
-        switch (b) {
-            case 0:
-                long j = this.c;
-                int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                long j2 = this.d;
-                int i2 = this.e;
-                if (i == 0) {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) kq7Var.W.f(j2);
-                    if (dialog == null) {
-                        kq7Var.getMessagesStorage().W1(j2, i2, true, false);
-                        return;
-                    }
-                    int i3 = dialog.unread_poll_votes_count + i2;
-                    dialog.unread_poll_votes_count = i3;
-                    if (i3 < 0) {
-                        dialog.unread_poll_votes_count = 0;
-                    }
-                    kq7Var.getMessagesStorage().o2(dialog.unread_poll_votes_count, j2, 0L, false);
-                    kq7Var.getNotificationCenter().k(312, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(dialog.unread_poll_votes_count), arrayList);
-                    return;
-                }
-                int C = kq7Var.getMessagesController().m4.C(i2, j2, j, true);
-                if (C >= 0) {
-                    kq7Var.getMessagesStorage().o2(C, j2, j, true);
-                    kq7Var.getNotificationCenter().k(312, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(C), arrayList);
-                    return;
-                }
-                return;
-            case 1:
-                long j3 = this.c;
-                int i4 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
-                long j4 = this.d;
-                int i5 = this.e;
-                if (i4 == 0) {
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) kq7Var.W.f(j4);
-                    if (dialog2 == null) {
-                        kq7Var.getMessagesStorage().W1(j4, i5, true, true);
-                        return;
-                    }
-                    int i6 = dialog2.unread_reactions_count + i5;
-                    dialog2.unread_reactions_count = i6;
-                    if (i6 < 0) {
-                        dialog2.unread_reactions_count = 0;
-                    }
-                    kq7Var.getMessagesStorage().p2(dialog2.unread_reactions_count, j4, 0L, false);
-                    if (kq7Var.z2(j4) || kq7Var.F2(j4) || j4 > 0) {
-                        kq7Var.getNotificationCenter().k(311, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(dialog2.unread_reactions_count), arrayList);
-                        return;
-                    }
-                    return;
-                }
-                int D = kq7Var.getMessagesController().m4.D(i5, j4, j3, true);
-                if (D >= 0) {
-                    kq7Var.getMessagesStorage().p2(D, j4, j3, true);
-                    if (kq7Var.z2(j4) || kq7Var.F2(j4) || j4 > 0) {
-                        kq7Var.getNotificationCenter().k(311, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(D), arrayList);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                fv6 fv6Var = kq7Var.W;
-                long j5 = this.c;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) fv6Var.f(j5);
-                int i7 = this.e;
-                if (dialog3 == null) {
-                    kq7Var.getMessagesStorage().W1(j5, i7, false, true);
-                    return;
-                }
-                dialog3.unread_reactions_count = i7;
-                at7 messagesStorage = kq7Var.getMessagesStorage();
-                long j6 = this.d;
-                messagesStorage.p2(i7, j5, j6, false);
-                kq7Var.getNotificationCenter().k(311, Long.valueOf(j5), Long.valueOf(j6), Integer.valueOf(i7), arrayList);
-                return;
-            case 3:
-                fv6 fv6Var2 = kq7Var.W;
-                long j7 = this.c;
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) fv6Var2.f(j7);
-                int i8 = this.e;
-                if (dialog4 == null) {
-                    kq7Var.getMessagesStorage().W1(j7, i8, false, false);
-                    return;
-                }
-                dialog4.unread_poll_votes_count = i8;
-                at7 messagesStorage2 = kq7Var.getMessagesStorage();
-                long j8 = this.d;
-                messagesStorage2.o2(i8, j7, j8, false);
-                kq7Var.getNotificationCenter().k(312, Long.valueOf(j7), Long.valueOf(j8), Integer.valueOf(i8), arrayList);
-                return;
-            case 4:
-                u2e u2eVar = kq7Var.getMessagesController().m4;
-                int i9 = this.e;
-                long j9 = this.c;
-                long j10 = this.d;
-                u2eVar.C(i9, j9, j10, false);
-                kq7Var.getMessagesStorage().o2(i9, j9, j10, false);
-                kq7Var.getNotificationCenter().k(312, Long.valueOf(j9), Long.valueOf(j10), Integer.valueOf(i9), arrayList);
-                return;
-            case 5:
-                u2e u2eVar2 = kq7Var.getMessagesController().m4;
-                int i10 = this.e;
-                long j11 = this.c;
-                long j12 = this.d;
-                u2eVar2.D(i10, j11, j12, false);
-                kq7Var.getMessagesStorage().p2(i10, j11, j12, false);
-                kq7Var.getNotificationCenter().k(311, Long.valueOf(j11), Long.valueOf(j12), Integer.valueOf(i10), arrayList);
-                return;
-            default:
-                u2e u2eVar3 = kq7Var.getMessagesController().m4;
-                int i11 = this.e;
-                long j13 = this.c;
-                long j14 = this.d;
-                u2eVar3.D(i11, j13, j14, false);
-                kq7Var.getMessagesStorage().p2(i11, j13, j14, false);
-                kq7Var.getNotificationCenter().k(311, Long.valueOf(j13), Long.valueOf(j14), Integer.valueOf(i11), arrayList);
-                return;
+    public final synchronized String a() {
+        if (this.c == null) {
+            f();
+        }
+        return this.c;
+    }
+
+    public final synchronized int c() {
+        PackageInfo d;
+        if (this.b == 0 && (d = d("com.google.android.gms")) != null) {
+            this.b = d.versionCode;
+        }
+        return this.b;
+    }
+
+    public final PackageInfo d(String str) {
+        try {
+            return ((Context) this.d).getPackageManager().getPackageInfo(str, 0);
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w("FirebaseMessaging", "Failed to find package " + e);
+            return null;
         }
     }
 
-    public im7(kq7 kq7Var, long j, long j2, int i, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = kq7Var;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
-        this.f = arrayList;
+    public final boolean e() {
+        byte b;
+        synchronized (this) {
+            b = this.a;
+            if (b == 0) {
+                PackageManager packageManager = ((Context) this.d).getPackageManager();
+                if (packageManager.checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
+                    Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
+                    b = 0;
+                } else {
+                    if (!suh.a()) {
+                        Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+                        intent.setPackage("com.google.android.gms");
+                        List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
+                        if (queryIntentServices != null && queryIntentServices.size() > 0) {
+                            this.a = (byte) 1;
+                            b = 1;
+                        }
+                    }
+                    Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
+                    intent2.setPackage("com.google.android.gms");
+                    List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
+                    if (queryBroadcastReceivers != null && queryBroadcastReceivers.size() > 0) {
+                        this.a = (byte) 2;
+                        b = 2;
+                    } else {
+                        Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
+                        if (suh.a()) {
+                            this.a = (byte) 2;
+                            b = 2;
+                        } else {
+                            this.a = (byte) 1;
+                            b = 1;
+                        }
+                    }
+                }
+            }
+        }
+        if (b != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final synchronized void f() {
+        PackageInfo d = d(((Context) this.d).getPackageName());
+        if (d != null) {
+            this.c = Integer.toString(d.versionCode);
+            this.e = d.versionName;
+        }
     }
 }

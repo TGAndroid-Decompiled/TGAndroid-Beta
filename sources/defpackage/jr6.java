@@ -1,38 +1,24 @@
 package defpackage;
 
-import android.util.Log;
-import java.io.Writer;
-public final class jr6 extends Writer {
-    public final StringBuilder b = new StringBuilder(128);
-    public final String a = "FragmentManager";
+import java.util.Map;
+public final class jr6 extends n3 {
+    public final Map.Entry b;
+    public final mr6 c;
 
-    public final void a() {
-        StringBuilder sb = this.b;
-        if (sb.length() > 0) {
-            Log.d(this.a, sb.toString());
-            sb.delete(0, sb.length());
-        }
+    public jr6(Map.Entry entry, mr6 mr6Var) {
+        super((byte) 0, false);
+        this.b = entry;
+        this.c = mr6Var;
     }
 
     @Override
-    public final void close() {
-        a();
+    public final Object getKey() {
+        return this.b.getKey();
     }
 
     @Override
-    public final void flush() {
-        a();
-    }
-
-    @Override
-    public final void write(char[] cArr, int i, int i2) {
-        for (int i3 = 0; i3 < i2; i3++) {
-            char c = cArr[i + i3];
-            if (c == '\n') {
-                a();
-            } else {
-                this.b.append(c);
-            }
-        }
+    public final Object getValue() {
+        Map.Entry entry = this.b;
+        return this.c.e(entry.getKey(), entry.getValue());
     }
 }

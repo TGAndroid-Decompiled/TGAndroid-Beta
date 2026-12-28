@@ -1,10 +1,12 @@
 package defpackage;
+public final class eob {
+    public final float a;
+    public final float b;
+    public final float c;
 
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class eob extends EditTextBoldCursor {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(50.0f), 1073741824));
+    public eob(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

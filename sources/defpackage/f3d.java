@@ -2,26 +2,32 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class f3d extends TLMethod {
-    public String lang_code;
-    public String lang_pack;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return v5c.a(inputSerializedData, i, z);
-    }
+public final class f3d extends TLObject {
+    private int flags;
+    public boolean sensitive_can_change;
+    public boolean sensitive_enabled;
 
     @Override
     public final String getName() {
-        return "langpack.getLangPack";
+        return "account.contentSettings";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.sensitive_enabled = TLObject.hasFlag(readInt32, 1);
+        this.sensitive_can_change = TLObject.hasFlag(this.flags, 2);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-219008246);
-        outputSerializedData.writeString(this.lang_pack);
-        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(1474462241);
+        int flag = TLObject.setFlag(this.flags, 1, this.sensitive_enabled);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.sensitive_can_change);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

@@ -2,34 +2,48 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class x0d extends TLMethod {
+public final class x0d extends TLObject {
+    public String address;
+    public long balance;
     private int flags;
-    public TLRPC.InputPeer id;
-    public boolean my_stories_from;
-    public int until_date;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+    public byte[] public_key;
+    public byte[] state_init;
 
     @Override
     public final String getName() {
-        return "contacts.block";
+        return "userWallet";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.address = inputSerializedData.readString(z);
+        this.balance = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.public_key = inputSerializedData.readByteArray(z);
+            this.state_init = inputSerializedData.readByteArray(z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1959740670);
-        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
+        boolean z;
+        outputSerializedData.writeInt32(1162684215);
+        int i = this.flags;
+        if (this.public_key != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.until_date);
+        outputSerializedData.writeString(this.address);
+        outputSerializedData.writeInt64(this.balance);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.public_key);
+            outputSerializedData.writeByteArray(this.state_init);
         }
-        this.id.serializeToStream(outputSerializedData);
     }
 }

@@ -1,14 +1,16 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ViewGroup;
-public final class o91 extends l91 {
-    public final x91 d;
+import android.widget.FrameLayout;
+public final class o91 extends FrameLayout {
+    public final kf9 a;
 
-    public o91(x91 x91Var, Context context) {
+    public o91(kf9 kf9Var, Context context) {
         super(context);
-        this.d = x91Var;
-        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = an.M(5.0f);
-        this.a.setOnClickListener(new j1(this, (byte) 29));
+        this.a = kf9Var;
+        setClipChildren(false);
+        setClipToPadding(false);
+        setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        addView(kf9Var, new FrameLayout.LayoutParams(-1, -1));
     }
 }

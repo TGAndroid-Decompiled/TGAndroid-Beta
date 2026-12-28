@@ -1,35 +1,28 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 public final class gkd extends TLMethod {
-    private int flags;
-    public boolean inbound;
-    public int limit;
-    public String offset;
-    public boolean outbound;
+    public ArrayList<rnc> types = new ArrayList<>();
 
     @Override
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return crc.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
     }
 
     @Override
     public final String getName() {
-        return "wallet.getTransactions";
+        return "account.deleteSecureValue";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1467807101);
-        int flag = TLObject.setFlag(this.flags, 1, this.inbound);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.outbound);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-1199522741);
+        Vector.serializeEnum(outputSerializedData, this.types);
     }
 }

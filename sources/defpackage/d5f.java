@@ -1,33 +1,112 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class d5f extends TLObject {
-    public final ArrayList a = new ArrayList();
+import android.os.Build;
+import android.text.Spannable;
+import android.text.SpannableString;
+import j$.util.stream.IntStream;
+import java.util.stream.IntStream;
+public final class d5f implements Spannable {
+    public boolean a = false;
+    public Spannable b;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        for (int i = 0; i < readInt32; i++) {
-            e5f e5fVar = new e5f();
-            e5fVar.readParams(inputSerializedData, z);
-            if (!TextUtils.isEmpty(e5fVar.b)) {
-                this.a.add(e5fVar);
+    public d5f(CharSequence charSequence) {
+        this.b = new SpannableString(charSequence);
+    }
+
+    public final void a() {
+        k1i k1iVar;
+        Spannable spannable = this.b;
+        if (!this.a) {
+            if (Build.VERSION.SDK_INT < 28) {
+                k1iVar = new k1i((byte) 29);
             } else {
-                return;
+                k1iVar = new k1i((byte) 29);
+            }
+            if (k1iVar.i(spannable)) {
+                this.b = new SpannableString(spannable);
             }
         }
+        this.a = true;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        ArrayList arrayList = this.a;
-        outputSerializedData.writeInt32(arrayList.size());
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((e5f) arrayList.get(i)).serializeToStream(outputSerializedData);
-        }
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override
+    public final IntStream chars() {
+        return IntStream.Wrapper.convert(chars());
+    }
+
+    @Override
+    public final java.util.stream.IntStream codePoints() {
+        return IntStream.Wrapper.convert(codePoints());
+    }
+
+    @Override
+    public final int getSpanEnd(Object obj) {
+        return this.b.getSpanEnd(obj);
+    }
+
+    @Override
+    public final int getSpanFlags(Object obj) {
+        return this.b.getSpanFlags(obj);
+    }
+
+    @Override
+    public final int getSpanStart(Object obj) {
+        return this.b.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        return this.b.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return this.b.nextSpanTransition(i, i2, cls);
+    }
+
+    @Override
+    public final void removeSpan(Object obj) {
+        a();
+        this.b.removeSpan(obj);
+    }
+
+    @Override
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        a();
+        this.b.setSpan(obj, i, i2, i3);
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    @Override
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final j$.util.stream.IntStream chars() {
+        return kj0.b(this.b);
+    }
+
+    @Override
+    public final j$.util.stream.IntStream codePoints() {
+        return kj0.c(this.b);
+    }
+
+    public d5f(Spannable spannable) {
+        this.b = spannable;
     }
 }

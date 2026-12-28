@@ -1,13 +1,41 @@
 package defpackage;
 
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-public final class vda extends FrameLayout {
-    public rxa a;
+import org.telegram.tgnet.TLRPC;
+public final class vda implements Runnable {
+    public final byte a;
+    public final vfa b;
+    public final TLRPC.Message c;
+    public final int d;
+
+    public vda(vfa vfaVar, TLRPC.Message message, int i, byte b) {
+        this.a = b;
+        this.b = vfaVar;
+        this.c = message;
+        this.d = i;
+    }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        vfa vfaVar = this.b;
+        boolean z = true;
+        switch (b) {
+            case 0:
+                message.send_state = 2;
+                vfaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                vfaVar.c0(message.id);
+                int i2 = message.id;
+                if (i == 0) {
+                    z = false;
+                }
+                vfaVar.h0(i2, z);
+                return;
+            default:
+                message.send_state = 0;
+                vfaVar.getNotificationCenter().k(20, Integer.valueOf(i));
+                return;
+        }
     }
 }

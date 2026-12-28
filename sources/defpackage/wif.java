@@ -1,46 +1,28 @@
 package defpackage;
-public final class wif extends cjf {
-    public final transient int r;
-    public final transient int s;
-    public final cjf w;
 
-    public wif(cjf cjfVar, int i, int i2) {
-        super((byte) 3);
-        this.w = cjfVar;
-        this.r = i;
-        this.s = i2;
+import org.telegram.messenger.voip.VoIPService;
+public final class wif implements w7f {
+    public final byte a;
+    public final VoIPService b;
+
+    public wif(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
     @Override
-    public final Object get(int i) {
-        iih.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final cjf subList(int i, int i2) {
-        iih.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        switch (b) {
+            case 0:
+                voIPService.lambda$switchToSpeaker$88(bool, bool2);
+                return;
+            default:
+                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
+                return;
+        }
     }
 }

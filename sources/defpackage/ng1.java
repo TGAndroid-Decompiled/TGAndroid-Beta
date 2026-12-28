@@ -1,15 +1,5 @@
 package defpackage;
-
-import com.google.android.gms.cast.MediaError;
-public final class ng1 extends er9 {
-    @Override
-    public final void b(MediaError mediaError) {
-        mk4.d("Chromecast Media Error: " + mediaError);
-    }
-
-    @Override
-    public final void g() {
-        mk4.b("onStatusUpdated");
-        fq.E();
-    }
+public final class ng1 {
+    public static final ng1 a = new Object();
+    public static final int b = (int) izh.a("kotlinx.coroutines.channels.defaultBuffer", 64, 1, 2147483646);
 }

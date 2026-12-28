@@ -1,22 +1,55 @@
 package defpackage;
-public final class zi0 implements yi0 {
-    public final l3b a;
 
-    public zi0(l3b l3bVar) {
-        this.a = l3bVar;
-    }
+import java.nio.ByteBuffer;
+public final class zi0 extends wb3 {
+    public long r;
+    public int s;
+    public byte w;
 
     @Override
-    public final void a(nx2 nx2Var) {
-        boolean d = nx2Var.d();
-        l3b l3bVar = this.a;
-        if (d) {
-            l3bVar.j(null, l3bVar.E);
-            return;
+    public final void clear() {
+        super.clear();
+        this.s = 0;
+    }
+
+    public final boolean d(wb3 wb3Var) {
+        ByteBuffer byteBuffer;
+        evh.f(!wb3Var.getFlag(1073741824));
+        evh.f(!wb3Var.hasSupplementalData());
+        evh.f(!wb3Var.isEndOfStream());
+        if (e()) {
+            if (this.s < this.w) {
+                ByteBuffer byteBuffer2 = wb3Var.c;
+                if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
+                    if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
+                        return false;
+                    }
+                }
+            } else {
+                return false;
+            }
         }
-        tee teeVar = l3bVar.u;
-        if (teeVar != null) {
-            ((zb5) teeVar.b).onConnectionFailed(nx2Var);
+        int i = this.s;
+        this.s = i + 1;
+        if (i == 0) {
+            this.e = wb3Var.e;
+            if (wb3Var.isKeyFrame()) {
+                setFlags(1);
+            }
         }
+        ByteBuffer byteBuffer3 = wb3Var.c;
+        if (byteBuffer3 != null) {
+            b(byteBuffer3.remaining());
+            this.c.put(byteBuffer3);
+        }
+        this.r = wb3Var.e;
+        return true;
+    }
+
+    public final boolean e() {
+        if (this.s > 0) {
+            return true;
+        }
+        return false;
     }
 }

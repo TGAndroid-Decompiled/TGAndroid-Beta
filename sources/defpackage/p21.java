@@ -1,16 +1,12 @@
 package defpackage;
 public final class p21 {
-    public final String a;
+    public final long a;
     public final int b;
     public final int c;
-    public final byte[] d;
-    public final int e;
 
-    public p21(String str, int i, int i2, byte[] bArr, int i3) {
-        this.a = str;
+    public p21(long j, int i, int i2) {
+        this.a = j;
         this.b = i;
         this.c = i2;
-        this.d = bArr;
-        this.e = i3;
     }
 }

@@ -1,37 +1,39 @@
 package defpackage;
+public final class jq1 implements Runnable {
+    public final byte a = 1;
+    public final byte b;
+    public final yv1 c;
+    public final boolean d;
 
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.function.ToIntFunction;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ProfileActivity;
-public final class jq1 implements ToIntFunction {
-    public final byte a;
-    public final Object b;
-
-    public jq1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public jq1(int i, yv1 yv1Var, boolean z) {
+        this.b = i;
+        this.c = yv1Var;
+        this.d = z;
     }
 
     @Override
-    public final int applyAsInt(Object obj) {
+    public final void run() {
         byte b = this.a;
-        Object obj2 = this.b;
+        boolean z = this.d;
+        yv1 yv1Var = this.c;
+        byte b2 = this.b;
         switch (b) {
             case 0:
-                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
-            case 1:
-                RectF rectF = ProfileActivity.o7;
-                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
-            case 2:
-                return ((SpannableStringBuilder) obj2).getSpanStart((j2a) obj);
+                yv1Var.zd(b2, z);
+                return;
             default:
-                return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
+                if (b2 != 2) {
+                    yv1Var.ua();
+                    yv1Var.Tc();
+                }
+                cr2.f(u41.b0(yv1Var), b2, z);
+                return;
         }
+    }
+
+    public jq1(yv1 yv1Var, boolean z, int i) {
+        this.c = yv1Var;
+        this.d = z;
+        this.b = i;
     }
 }

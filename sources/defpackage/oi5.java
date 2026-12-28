@@ -1,100 +1,73 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class oi5 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.ProfileActivity;
+public final class oi5 extends RadialProgressView {
+    public final byte R = 1;
+    public final Paint S;
+    public final Object T;
 
-    public oi5(bj6 bj6Var, TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
-        this.a = (byte) 12;
-        this.b = bj6Var;
-        this.d = tLObject;
-        this.c = hashSet;
-        this.e = tL_error;
-    }
-
-    private final void a() {
-        ArrayList arrayList = (ArrayList) this.b;
-        ArrayList arrayList2 = (ArrayList) this.c;
-        aia aiaVar = (aia) this.d;
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        String lowerCase = ((String) this.e).toLowerCase();
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords != null) {
-                ArrayList<n9c> arrayList5 = ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords;
-                for (int i2 = 0; i2 < arrayList5.size(); i2++) {
-                    for (int i3 = 0; i3 < arrayList5.get(i2).keyword.size(); i3++) {
-                        String str = arrayList5.get(i2).keyword.get(i3);
-                        if (lowerCase.equals(str)) {
-                            arrayList3.add(Long.valueOf(arrayList5.get(i2).document_id));
-                        } else if (lowerCase.contains(str) || str.contains(lowerCase)) {
-                            arrayList4.add(Long.valueOf(arrayList5.get(i2).document_id));
-                        }
-                    }
-                }
-            }
-        }
-        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-            if ((arrayList2.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords != null) {
-                ArrayList<n9c> arrayList6 = ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords;
-                for (int i5 = 0; i5 < arrayList6.size(); i5++) {
-                    for (int i6 = 0; i6 < arrayList6.get(i5).keyword.size(); i6++) {
-                        String str2 = arrayList6.get(i5).keyword.get(i6);
-                        if (lowerCase.equals(str2)) {
-                            arrayList3.add(Long.valueOf(arrayList6.get(i5).document_id));
-                        } else if (lowerCase.contains(str2) || str2.contains(lowerCase)) {
-                            arrayList4.add(Long.valueOf(arrayList6.get(i5).document_id));
-                        }
-                    }
-                }
-            }
-        }
-        arrayList3.addAll(arrayList4);
-        aiaVar.a(arrayList3);
+    public oi5(si5 si5Var, Context context) {
+        super(context, null);
+        this.T = si5Var;
+        Paint paint = new Paint(1);
+        this.S = paint;
+        paint.setColor(1426063360);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oi5.run():void");
+    public final void onDraw(Canvas canvas) {
+        byte b = this.R;
+        Object obj = this.T;
+        Paint paint = this.S;
+        switch (b) {
+            case 0:
+                si5 si5Var = (si5) obj;
+                cg0 cg0Var = si5Var.b;
+                if (cg0Var.getImageReceiver().D() && cg0Var.getAlpha() > 0.0f) {
+                    paint.setAlpha((int) (cg0Var.getAlpha() * cg0Var.getImageReceiver().l1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                si5Var.y.setProgressColor(ro2.p(-1, (int) (cg0Var.getAlpha() * cg0Var.getImageReceiver().l1 * 255.0f)));
+                super.onDraw(canvas);
+                return;
+            case 1:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                yy8 yy8Var = profileActivity.i0;
+                if (yy8Var != null && yy8Var.getImageReceiver().D()) {
+                    paint.setAlpha((int) (profileActivity.i0.getImageReceiver().l1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
+                return;
+            default:
+                zja zjaVar = (zja) obj;
+                cg0 cg0Var2 = zjaVar.K;
+                if (cg0Var2 != null && cg0Var2.getImageReceiver().D()) {
+                    paint.setAlpha((int) (zjaVar.K.getImageReceiver().l1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
+                return;
+        }
     }
 
-    public oi5(bt6 bt6Var, TLObject tLObject, String str, TLRPC.TL_error tL_error) {
-        this.a = (byte) 16;
-        this.b = bt6Var;
-        this.c = tLObject;
-        this.e = str;
-        this.d = tL_error;
+    public oi5(zja zjaVar, Context context) {
+        super(context, null);
+        this.T = zjaVar;
+        Paint paint = new Paint(1);
+        this.S = paint;
+        paint.setColor(1426063360);
     }
 
-    public oi5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    public oi5(Object obj, String str, Serializable serializable, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.e = str;
-        this.c = serializable;
-        this.d = obj2;
-    }
-
-    public oi5(String str, ArrayList arrayList, ArrayList arrayList2, aia aiaVar) {
-        this.a = (byte) 28;
-        this.e = str;
-        this.b = arrayList;
-        this.c = arrayList2;
-        this.d = aiaVar;
+    public oi5(ProfileActivity profileActivity, Context context) {
+        super(context, null);
+        this.T = profileActivity;
+        Paint paint = new Paint(1);
+        this.S = paint;
+        paint.setColor(1426063360);
     }
 }

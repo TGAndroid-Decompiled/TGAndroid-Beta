@@ -1,38 +1,39 @@
 package defpackage;
 
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.ActionBar.a;
-public final class s5 implements View.OnClickListener {
+public final class s5 extends AnimatorListenerAdapter {
     public final byte a;
-    public final a b;
+    public final boolean b;
+    public final a c;
 
-    public s5(a aVar, byte b) {
+    public s5(a aVar, boolean z, byte b) {
         this.a = b;
-        this.b = aVar;
+        this.c = aVar;
+        this.b = z;
     }
 
     @Override
-    public final void onClick(View view) {
-        Runnable runnable;
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        a aVar = this.b;
+        float f = 0.0f;
+        boolean z = this.b;
+        a aVar = this.c;
         switch (b) {
             case 0:
-                if (!aVar.r0 && (runnable = aVar.n0) != null) {
-                    runnable.run();
-                    return;
+                if (z) {
+                    f = 1.0f;
                 }
+                aVar.J1 = f;
+                aVar.o();
                 return;
             default:
-                if (!aVar.N && aVar.r0) {
-                    aVar.t(true);
-                    return;
+                if (z) {
+                    f = 1.0f;
                 }
-                d6 d6Var = aVar.y0;
-                if (d6Var != null) {
-                    d6Var.b(-1);
-                    return;
-                }
+                aVar.J1 = f;
+                aVar.o();
                 return;
         }
     }

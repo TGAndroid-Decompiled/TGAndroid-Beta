@@ -1,40 +1,63 @@
 package defpackage;
+
+import java.util.Arrays;
 public abstract class kxg {
-    public static void a(fod fodVar, fod fodVar2, int i) {
-        if (fodVar != null && fodVar2 != null && fodVar != fodVar2) {
-            StringBuilder sb = new StringBuilder(i);
-            sb.append(fodVar.g);
-            ew6 ew6Var = (ew6) fodVar2.f;
-            for (ew6 ew6Var2 = (ew6) fodVar.f; ew6Var2 != ew6Var; ew6Var2 = (ew6) ew6Var2.f) {
-                sb.append(((fod) ew6Var2).g);
-                ew6Var2.g();
-            }
-            fodVar.g = sb.toString();
+    public static final Class a;
+    public static final n0h b;
+    public static final n0h c;
+    public static final n0h d;
+
+    static {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
         }
+        a = cls;
+        b = b(false);
+        c = b(true);
+        d = new Object();
     }
 
-    public static void b(ew6 ew6Var, ew6 ew6Var2) {
-        fod fodVar = null;
-        fod fodVar2 = null;
-        int i = 0;
-        while (ew6Var != null) {
-            if (ew6Var instanceof fod) {
-                fodVar2 = (fod) ew6Var;
-                if (fodVar == null) {
-                    fodVar = fodVar2;
-                }
-                i = fodVar2.g.length() + i;
-            } else {
-                a(fodVar, fodVar2, i);
-                fodVar = null;
-                fodVar2 = null;
-                i = 0;
-            }
-            if (ew6Var == ew6Var2) {
-                break;
-            }
-            ew6Var = (ew6) ew6Var.f;
+    public static void a(n0h n0hVar, blg blgVar, blg blgVar2) {
+        n0hVar.getClass();
+        h0h h0hVar = blgVar.zzjp;
+        h0h h0hVar2 = blgVar2.zzjp;
+        if (!h0hVar2.equals(h0h.e)) {
+            int i = h0hVar.a + h0hVar2.a;
+            int[] copyOf = Arrays.copyOf(h0hVar.b, i);
+            System.arraycopy(h0hVar2.b, 0, copyOf, h0hVar.a, h0hVar2.a);
+            Object[] copyOf2 = Arrays.copyOf(h0hVar.c, i);
+            System.arraycopy(h0hVar2.c, 0, copyOf2, h0hVar.a, h0hVar2.a);
+            h0hVar = new h0h(i, copyOf, copyOf2, true);
         }
-        a(fodVar, fodVar2, i);
+        blgVar.zzjp = h0hVar;
+    }
+
+    public static n0h b(boolean z) {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        if (cls != null) {
+            try {
+                return (n0h) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
+            } catch (Throwable unused2) {
+            }
+        }
+        return null;
+    }
+
+    public static boolean c(Object obj, Object obj2) {
+        if (obj != obj2) {
+            if (obj == null || !obj.equals(obj2)) {
+                return false;
+            }
+            return true;
+        }
+        return true;
     }
 }

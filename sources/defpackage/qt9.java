@@ -1,26 +1,54 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
-public final class qt9 implements ohe, pcb {
-    public final uu9 a;
+import android.graphics.Rect;
+import android.text.Layout;
+public final class qt9 implements mhe {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final qhc e;
 
-    public qt9(uu9 uu9Var) {
-        this.a = uu9Var;
+    public qt9(Layout layout, int i, int i2, int i3, qhc qhcVar) {
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = qhcVar;
     }
 
     @Override
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        this.a.q0(tL_starGiftUnique, j, z);
+    public final Layout a() {
+        return this.a;
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.u0((lce) obj);
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return this.d;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        return hee.h(this.e);
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

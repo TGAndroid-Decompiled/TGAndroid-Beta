@@ -1,25 +1,14 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class x8d extends TLMethod {
-    public String hash;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return dlc.a(inputSerializedData, i, z);
-    }
-
+public final class x8d extends v8d {
     @Override
     public final String getName() {
-        return "messages.importChatInvite";
+        return "help.deepLinkInfoEmpty";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-560905362);
-        outputSerializedData.writeString(this.hash);
+        outputSerializedData.writeInt32(1722786150);
     }
 }

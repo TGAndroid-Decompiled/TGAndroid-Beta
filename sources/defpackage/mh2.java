@@ -1,29 +1,26 @@
 package defpackage;
-public final class mh2 implements Runnable {
-    public final byte a;
-    public final uh2 b;
-    public final long c;
 
-    public mh2(uh2 uh2Var, long j, byte b) {
-        this.a = b;
+import java.util.ArrayList;
+public final class mh2 implements dj5 {
+    public final jj5 a;
+    public final uh2 b;
+
+    public mh2(uh2 uh2Var, jj5 jj5Var) {
         this.b = uh2Var;
-        this.c = j;
+        this.a = jj5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        uh2 uh2Var = this.b;
-        switch (b) {
-            case 0:
-                uh2Var.n = j;
-                uh2Var.r = true;
-                uh2Var.l0();
-                return;
-            default:
-                uh2Var.q0(j);
-                return;
+    public final void e(qzc qzcVar) {
+        this.b.F0(qzcVar.id, null, null, null, "", true, 0, false);
+    }
+
+    @Override
+    public final void g(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
         }
+        uh2 uh2Var = this.b;
+        uh2Var.getMessagesController().l(uh2Var.n, uh2Var, arrayList, i, new px(this, (byte) 6), new b62((byte) 1), null);
     }
 }

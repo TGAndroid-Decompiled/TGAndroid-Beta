@@ -1,44 +1,59 @@
 package defpackage;
+public abstract class z49 extends ib1 implements c46 {
+    public final boolean a;
 
-import android.animation.ValueAnimator;
-public final class z49 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final f59 b;
-
-    public z49(f59 f59Var, byte b) {
-        this.a = b;
-        this.b = f59Var;
+    public z49(java.lang.Object r9, java.lang.Class r10, java.lang.String r11, java.lang.String r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z49.<init>(java.lang.Object, java.lang.Class, java.lang.String, java.lang.String, int):void");
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        f59 f59Var = this.b;
-        switch (b) {
-            case 0:
-                f59Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f59Var.invalidate();
-                return;
-            case 1:
-                f59Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = f59Var.M + an.M(28.0f);
-                float M2 = f59Var.N + an.M(52.0f);
-                float f = f59Var.H;
-                f59Var.K = M - (M * f);
-                f59Var.L = M2 - (f * M2);
-                f59Var.invalidate();
-                return;
-            case 2:
-                f59Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M3 = (an.q.x - an.M(36.0f)) - an.M(52.0f);
-                c59 c59Var = f59Var.c;
-                c59Var.getLayoutParams().width = an.M(52.0f) + ((int) (M3 * f59Var.I));
-                c59Var.requestLayout();
-                return;
-            default:
-                f59Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f59Var.e();
-                return;
+    public final c46 getReflected() {
+        if (!this.a) {
+            z36 compute = compute();
+            if (compute != this) {
+                return (c46) compute;
+            }
+            throw new Error("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
         }
+        qwf.c("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
+        return null;
+    }
+
+    @Override
+    public final z36 compute() {
+        if (this.a) {
+            return this;
+        }
+        return super.compute();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof z49) {
+            z49 z49Var = (z49) obj;
+            if (getOwner().equals(z49Var.getOwner()) && getName().equals(z49Var.getName()) && getSignature().equals(z49Var.getSignature()) && uy5.a(getBoundReceiver(), z49Var.getBoundReceiver())) {
+                return true;
+            }
+            return false;
+        } else if (!(obj instanceof c46)) {
+            return false;
+        } else {
+            return obj.equals(compute());
+        }
+    }
+
+    public final int hashCode() {
+        int hashCode = getName().hashCode();
+        return getSignature().hashCode() + ((hashCode + (getOwner().hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        z36 compute = compute();
+        if (compute != this) {
+            return compute.toString();
+        }
+        return "property " + getName() + " (Kotlin reflection is not available)";
     }
 }

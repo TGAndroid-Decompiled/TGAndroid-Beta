@@ -1,49 +1,31 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-public final class wpb implements Runnable {
-    public final byte a;
-    public final ypb b;
-    public final long c;
-    public final int d;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class wpb extends upb {
+    public long hash;
+    public ArrayList<ppb> bots = new ArrayList<>();
+    public ArrayList<qzc> users = new ArrayList<>();
 
-    public wpb(ypb ypbVar, long j, int i, byte b) {
-        this.a = b;
-        this.b = ypbVar;
-        this.c = j;
-        this.d = i;
+    @Override
+    public final String getName() {
+        return "attachMenuBots";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        ypb ypbVar = this.b;
-        switch (b) {
-            case 0:
-                at7 at7Var = ypbVar.b;
-                SQLiteDatabase sQLiteDatabase = at7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
-                    return;
-                } catch (Throwable th) {
-                    at7Var.p(th, true);
-                    return;
-                }
-            default:
-                at7 at7Var2 = ypbVar.b;
-                SQLiteDatabase sQLiteDatabase2 = at7Var2.b;
-                try {
-                    Locale locale2 = Locale.US;
-                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
-                    return;
-                } catch (Throwable th2) {
-                    at7Var2.p(th2, true);
-                    return;
-                }
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.bots = Vector.deserialize(inputSerializedData, new dpb((byte) 2), z);
+        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1011024320);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.bots);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

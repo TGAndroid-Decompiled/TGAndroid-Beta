@@ -1,33 +1,26 @@
 package defpackage;
-public final class xpf extends ppf {
-    public final mf9 a;
 
-    public xpf(mf9 mf9Var) {
-        this.a = mf9Var;
+import android.view.animation.OvershootInterpolator;
+public final class xpf implements Runnable {
+    public final byte a;
+    public final upf b;
+
+    public xpf(upf upfVar, byte b) {
+        this.a = b;
+        this.b = upfVar;
     }
 
     @Override
-    public final Object a() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof xpf) {
-            return this.a.equals(((xpf) obj).a);
+    public final void run() {
+        byte b = this.a;
+        upf upfVar = this.b;
+        switch (b) {
+            case 0:
+                upfVar.animate().rotation(0.0f).setDuration(120L).start();
+                return;
+            default:
+                upfVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 1502476572;
-    }
-
-    public final String toString() {
-        return qz6.n("Optional.of(", this.a.toString(), ")");
     }
 }

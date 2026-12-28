@@ -1,174 +1,81 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.app.Activity;
 import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ik1 extends FrameLayout implements hrd {
-    public i5b a;
-    public eod b;
-    public nn c;
-    public krd d;
-    public boolean e;
-    public int f;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class ik1 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public final void a(int i, int i2, boolean z) {
-        bq7 bq7Var;
-        aq7 aq7Var = null;
-        if (i2 < 0) {
-            b(null);
-        } else if (i2 < 7) {
-            this.f = ord.u0(ord.l8[i2], this.d);
-        } else {
-            kq7 w1 = kq7.w1(i);
-            if (z) {
-                bq7Var = w1.K3;
-            } else {
-                bq7Var = w1.L3;
-            }
-            if (bq7Var != null) {
-                aq7Var = bq7Var.d(i2);
-            }
-            b(aq7Var);
-        }
-        invalidate();
+    public ik1(c04 c04Var, boolean z, wyd wydVar, String str) {
+        this.a = (byte) 4;
+        this.c = c04Var;
+        this.b = z;
+        this.d = wydVar;
+        this.e = str;
     }
 
-    public final void b(aq7 aq7Var) {
-        krd krdVar = this.d;
-        if (aq7Var == null) {
-            int i = ord.m8;
-            if (an.B(ord.u0(i, krdVar)) > 0.8f) {
-                this.f = ord.u0(ord.h6, krdVar);
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.e;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                nm.h3(new qea((yk1) obj3, tL_error, (TwoStepVerificationActivity) obj, (Activity) obj2, this.b, tLObject, (byte) 2));
                 return;
-            } else if (an.B(ord.u0(i, krdVar)) < 0.2f) {
-                this.f = ord.q1(0.5f, ord.u0(ord.u8, krdVar));
+            case 1:
+                nm.h3(new gh7((Object) ((yv1) obj3), (Object) ((kr1) obj), (Object) tLObject, (Object) ((zn1) obj2), this.b, (byte) 7));
                 return;
-            } else {
-                this.f = ord.s(ord.u0(ord.X5, krdVar), ord.q1(0.7f, yk8.H0(ord.u0(i, krdVar))));
+            case 2:
+                nm.h3(new qea((lb2) obj3, (zrd) obj, tLObject, (g1d) obj2, this.b, tL_error));
                 return;
-            }
-        }
-        this.f = aq7Var.e(0, krdVar);
-    }
-
-    public final void c(long j, boolean z, boolean z2) {
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        nn nnVar = this.c;
-        if (i == 0) {
-            nnVar.g(null, z2);
-            if (this.b == null) {
-                this.b = new eod(qo6.M0(2131752236, null), 16.0f, null);
-            }
-        } else {
-            nnVar.j(j, z2);
-            this.b = null;
-        }
-        nnVar.m(z, z2);
-    }
-
-    public final void d(TLRPC.Document document) {
-        nn nnVar = this.c;
-        if (document == null) {
-            nnVar.g(null, false);
-            if (this.b == null) {
-                this.b = new eod(qo6.M0(2131752236, null), 16.0f, null);
-            }
-        } else {
-            nnVar.i(document, false);
-            this.b = null;
-        }
-        nnVar.m(false, false);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        Paint paint;
-        float M;
-        int i;
-        krd krdVar = this.d;
-        super.dispatchDraw(canvas);
-        f();
-        nn nnVar = this.c;
-        nnVar.k(Integer.valueOf(this.f));
-        eod eodVar = this.b;
-        if (eodVar != null) {
-            canvas2 = canvas;
-            eodVar.c((getMeasuredWidth() - this.b.j()) - an.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, ord.u0(ord.k6, krdVar), canvas2);
-        } else {
-            canvas2 = canvas;
-            nnVar.draw(canvas2);
-        }
-        if (this.e) {
-            if (krdVar != null) {
-                paint = krdVar.c("paintDivider");
-            } else {
-                paint = ord.h0;
-            }
-            Paint paint2 = paint;
-            if (paint2 != null) {
-                if (qo6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = an.M(23.0f);
-                }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (qo6.a0) {
-                    i = an.M(23.0f);
-                } else {
-                    i = 0;
-                }
-                canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
-            }
+            case 3:
+                nm.h3(new qea((e33) obj3, tLObject, (v61) obj, this.b, (HashSet) obj2, tL_error));
+                return;
+            case 4:
+                nm.h3(new gh7((c04) obj3, tLObject, this.b, (wyd) obj, (String) obj2, (byte) 11));
+                return;
+            case 5:
+                nm.h3(new gh7((c54) obj3, (String) obj, this.b, (String) obj2, tLObject, (byte) 12));
+                return;
+            case 6:
+                nm.h3(new gh7((ic4) obj3, tLObject, (TLRPC.TL_textWithEntities) obj, this.b, (ze) obj2, (byte) 13));
+                return;
+            default:
+                nm.h3(new qea((c3b) obj3, tL_error, (kc5) obj2, (TwoStepVerificationActivity) obj, this.b, tLObject, (byte) 14));
+                return;
         }
     }
 
-    public final void e(int i) {
-        i5b i5bVar = this.a;
-        if (i <= 0) {
-            i5bVar.i(null);
-            return;
-        }
-        i5bVar.i(new ud(i, this.d, getContext(), false));
-        i5bVar.setDrawablePadding(an.M(6.0f));
+    public ik1(c3b c3bVar, kc5 kc5Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.a = (byte) 7;
+        this.c = c3bVar;
+        this.e = kc5Var;
+        this.d = twoStepVerificationActivity;
+        this.b = z;
     }
 
-    public final void f() {
-        nn nnVar = this.c;
-        nnVar.setBounds((getWidth() - nnVar.s) - an.M(21.0f), (getHeight() - nnVar.s) / 2, getWidth() - an.M(21.0f), (getHeight() + nnVar.s) / 2);
+    public ik1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        i5b i5bVar = this.a;
-        if (i5bVar != null) {
-            i5bVar.setTextColor(ord.u0(ord.A6, this.d));
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public ik1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

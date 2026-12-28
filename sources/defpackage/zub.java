@@ -1,108 +1,80 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import java.util.Arrays;
-public final class zub extends FrameLayout {
-    public final Rect a;
-    public final Rect b;
-    public RenderNode c;
-    public final lvb d;
-
-    public zub(lvb lvbVar, Activity activity) {
-        super(activity);
-        this.d = lvbVar;
-        this.a = new Rect();
-        this.b = new Rect();
-    }
-
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class zub extends wub {
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        RecordingCanvas recordingCanvas;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 31 && canvas.isHardwareAccelerated() && !an.n0) {
-            RenderNode renderNode = this.c;
-            if (renderNode == null) {
-                renderNode = new RenderNode("StoryRecorder.PreviewView");
-                this.c = renderNode;
-            }
-            renderNode.setPosition(0, 0, getWidth(), getHeight());
-            recordingCanvas = this.c.beginRecording();
-            z = true;
-        } else {
-            z = false;
-            recordingCanvas = canvas;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-2130706433);
+        this.flags = readInt32;
+        this.can_view_participants = TLObject.hasFlag(readInt32, 8);
+        this.can_set_username = TLObject.hasFlag(this.flags, 64);
+        this.can_set_stickers = TLObject.hasFlag(this.flags, 128);
+        this.hidden_prehistory = TLObject.hasFlag(this.flags, 1024);
+        this.can_set_location = TLObject.hasFlag(this.flags, 65536);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 524288);
+        this.can_view_stats = TLObject.hasFlag(this.flags, 1048576);
+        this.blocked = TLObject.hasFlag(this.flags, 4194304);
+        this.id = inputSerializedData.readInt32(z);
+        this.about = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.participants_count = inputSerializedData.readInt32(z);
         }
-        super.dispatchDraw(recordingCanvas);
-        if (z && i >= 31) {
-            this.c.endRecording();
-            po0 po0Var = this.d.v0;
-            if (po0Var != null) {
-                po0Var.g(this, this.c);
-            }
-            canvas.drawRenderNode(this.c);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.admins_count = inputSerializedData.readInt32(z);
         }
-    }
-
-    @Override
-    public final void invalidate() {
-        ValueAnimator valueAnimator = this.d.I;
-        if (valueAnimator != null && valueAnimator.isRunning()) {
-            return;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.kicked_count = inputSerializedData.readInt32(z);
+            this.banned_count = inputSerializedData.readInt32(z);
         }
-        super.invalidate();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i5 = i3 - i;
-            int i6 = i4 - i2;
-            int M = an.M(40.0f);
-            Rect rect = this.a;
-            rect.set(0, i6 - an.M(120.0f), M, i6);
-            Rect rect2 = this.b;
-            rect2.set(i5 - an.M(40.0f), i6 - an.M(120.0f), i5, i6);
-            setSystemGestureExclusionRects(Arrays.asList(rect, rect2));
+        if (TLObject.hasFlag(this.flags, 8192)) {
+            this.online_count = inputSerializedData.readInt32(z);
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        lvb lvbVar = this.d;
-        kp8 kp8Var = lvbVar.J1;
-        if (kp8Var != null) {
-            mn9 mn9Var = kp8Var.e;
-            mn9Var.a = 0.0f;
-            mn9Var.b = 0.0f;
-            mn9Var.c = kp8Var.getMeasuredWidth();
-            mn9Var.d = lvbVar.J1.getMeasuredHeight();
+        this.read_inbox_max_id = inputSerializedData.readInt32(z);
+        this.read_outbox_max_id = inputSerializedData.readInt32(z);
+        this.unread_count = inputSerializedData.readInt32(z);
+        this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8388608)) {
+            this.exported_invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        ip8 ip8Var = lvbVar.I1;
-        if (ip8Var != null) {
-            v5b v5bVar = ip8Var.d;
-            v5bVar.a = ip8Var.getMeasuredWidth();
-            v5bVar.b = lvbVar.I1.getMeasuredHeight();
+        this.bot_info = Vector.deserialize(inputSerializedData, new wbe((byte) 3), z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.migrated_from_chat_id = inputSerializedData.readInt32(z);
+            this.migrated_from_max_id = inputSerializedData.readInt32(z);
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ivb ivbVar = this.d.z2;
-        if (ivbVar != null) {
-            ivbVar.h(motionEvent);
-            return true;
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
         }
-        return super.onTouchEvent(motionEvent);
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.stickerset = TLRPC.StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.available_min_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16384)) {
+            this.linked_chat_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.location = iub.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.slowmode_seconds = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.slowmode_next_send_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4096)) {
+            this.stats_dc = inputSerializedData.readInt32(z);
+        }
+        this.pts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2097152)) {
+            this.call = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 }

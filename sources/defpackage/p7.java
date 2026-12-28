@@ -1,50 +1,73 @@
 package defpackage;
 
-import android.animation.Animator;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class p7 {
-    public boolean a() {
-        return true;
+import android.view.View;
+import android.widget.TextView;
+public final class p7 {
+    public final byte a;
+    public byte b;
+    public int c;
+    public pa9 d;
+    public CharSequence e;
+    public boolean f;
+    public View g;
+    public hq1 h;
+    public byte i;
+    public View j;
+    public eq1 k;
+    public byte l = 0;
+    public byte m = 0;
+    public Integer n;
+    public Integer o;
+
+    public p7(int i) {
+        this.a = i;
     }
 
-    public boolean b() {
-        return true;
+    public final void a(int i, int i2) {
+        Integer num = this.n;
+        if (num == null || this.o == null || num.intValue() != i || this.o.intValue() != i2) {
+            this.n = Integer.valueOf(i);
+            this.o = Integer.valueOf(i2);
+            View view = this.j;
+            if (view instanceof a8) {
+                ((a8) view).d(i, i2);
+            }
+        }
     }
 
-    public boolean c() {
-        return true;
+    public final void b(int i) {
+        if (i != this.c) {
+            this.c = i;
+            View view = this.j;
+            if (view instanceof a8) {
+                ((a8) view).setIcon(i);
+            }
+        }
     }
 
-    public boolean d() {
-        return false;
+    public final void c(eq1 eq1Var) {
+        this.k = eq1Var;
+        View view = this.j;
+        if (view != null) {
+            view.setOnClickListener(eq1Var);
+        }
     }
 
-    public Animator e() {
-        return null;
+    public final void d(CharSequence charSequence) {
+        this.e = charSequence;
+        View view = this.j;
+        if (view instanceof a8) {
+            ((a8) view).setText(charSequence);
+        } else if (view instanceof TextView) {
+            ((TextView) view).setText(charSequence);
+        }
     }
 
-    public boolean m() {
-        return true;
-    }
-
-    public void f() {
-    }
-
-    public void g() {
-    }
-
-    public void h() {
-    }
-
-    public void i() {
-    }
-
-    public void j(eq4 eq4Var) {
-    }
-
-    public void k(EditTextBoldCursor editTextBoldCursor) {
-    }
-
-    public void l(EditTextBoldCursor editTextBoldCursor) {
+    public final void e(int i) {
+        this.l = i;
+        View view = this.j;
+        if (view != null) {
+            view.setVisibility(i);
+        }
     }
 }

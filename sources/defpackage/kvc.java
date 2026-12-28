@@ -2,29 +2,28 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class kvc extends TLMethod {
-    public TLRPC.InputFile file;
-    public String file_name;
-    public String mime_type;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class kvc extends zsc {
+    public h4c call;
+    public byte[] encrypted_message;
+    public cic from_id;
 
     @Override
     public final String getName() {
-        return "account.uploadRingtone";
+        return "updateGroupCallEncryptedMessage";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.call = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.encrypted_message = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2095414366);
-        this.file.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.file_name);
-        outputSerializedData.writeString(this.mime_type);
+        outputSerializedData.writeInt32(-917002394);
+        this.call.serializeToStream(outputSerializedData);
+        this.from_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.encrypted_message);
     }
 }

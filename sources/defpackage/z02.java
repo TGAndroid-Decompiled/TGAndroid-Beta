@@ -1,392 +1,296 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.RectF;
+import android.graphics.PointF;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Interpolator;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-import org.telegram.ui.LaunchActivity;
-public final class z02 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final int n;
-    public final Object r;
-    public final Object s;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class z02 extends FrameLayout implements kc4 {
+    public static final int[] s = {2131232201, 2131232539, 2131231773, 2131232703, 2131231861, 2131232539, 2131232539};
+    public final String[] a;
+    public final wie b;
+    public final bn0 c;
+    public final kn0 d;
+    public final w37[] e;
+    public final y02[] f;
+    public p61 h;
+    public q61 n;
+    public int r;
 
-    public z02(hu6 hu6Var, TLObject tLObject, TLRPC.TL_error tL_error, t59 t59Var, int i, w59 w59Var, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, tcd tcdVar) {
-        this.a = (byte) 4;
-        this.b = hu6Var;
-        this.e = tLObject;
-        this.d = tL_error;
-        this.c = t59Var;
-        this.n = i;
-        this.s = w59Var;
-        this.f = tL_inputStorePaymentAuthCode;
-        this.h = str;
-        this.r = tcdVar;
+    public z02(Context context, wie wieVar, bn0 bn0Var, kn0 kn0Var) {
+        super(context);
+        this.a = new String[]{ki6.M0(2131753906, null), ki6.M0(2131754810, null), ki6.M0(2131754837, null), ki6.M0(2131754785, null), ki6.M0(2131754799, null), ki6.M0(2131754773, null), ki6.M0(2131754774, null)};
+        this.e = new w37[7];
+        this.f = new y02[7];
+        this.r = 83;
+        this.d = kn0Var;
+        this.c = bn0Var;
+        this.b = wieVar;
     }
 
     @Override
-    public final void run() {
-        int[] iArr;
-        int[] iArr2;
-        eo0 eo0Var;
-        char c;
-        boolean z;
-        hue hueVar;
-        String str;
-        boolean z2;
-        eue eueVar;
-        t65 t65Var;
-        bue bueVar;
-        c cVar;
-        int i;
-        ChatActivityEnterView chatActivityEnterView;
-        hue hueVar2;
-        float f;
-        float f2;
-        eo0 eo0Var2;
-        wn0 wn0Var;
-        String H;
-        byte b = this.a;
-        int i2 = this.n;
-        Object obj = this.r;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.s;
-        Object obj5 = this.c;
-        Object obj6 = this.d;
-        Object obj7 = this.e;
-        Object obj8 = this.b;
-        switch (b) {
-            case 0:
-                c cVar2 = (c) obj8;
-                bue bueVar2 = (bue) obj7;
-                FrameLayout frameLayout = (FrameLayout) obj6;
-                a12 a12Var = (a12) obj5;
-                RectF rectF = (RectF) obj4;
-                cVar2.getClass();
-                bueVar2.getLocationInWindow(new int[2]);
-                frameLayout.getLocationInWindow(new int[2]);
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) a12Var.getLayoutParams();
-                layoutParams.leftMargin = Math.round((rectF.left + iArr[0]) - iArr2[0]);
-                layoutParams.topMargin = Math.round((rectF.top + iArr[1]) - iArr2[1]);
-                a12Var.setLayoutParams(layoutParams);
-                a12Var.post(new z02(cVar2, a12Var, frameLayout, bueVar2, layoutParams, (ArrayList) obj3, (ArrayList) obj2, this.n, (eue) obj));
-                return;
-            case 1:
-                c cVar3 = (c) obj8;
-                a12 a12Var2 = (a12) obj5;
-                FrameLayout frameLayout2 = (FrameLayout) obj6;
-                bue bueVar3 = (bue) obj7;
-                FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                ArrayList arrayList2 = (ArrayList) obj2;
-                eue eueVar2 = (eue) obj;
-                cVar3.getClass();
-                ChatActivityEnterView chatActivityEnterView2 = cVar3.a;
-                Context context = chatActivityEnterView2.getContext();
-                rx1 rx1Var = chatActivityEnterView2.H3;
-                t65 t65Var2 = new t65(context, a12Var2, chatActivityEnterView2.N4, new w02(cVar3, frameLayout2, (byte) 0));
-                t65Var2.f0 = true;
-                t65Var2.d0 = true;
-                t65Var2.P = an.M(220.0f);
-                t65Var2.O = 0;
-                float f3 = ChatActivityEnterView.s9;
-                wd2 I0 = chatActivityEnterView2.I0();
-                go0 go0Var = chatActivityEnterView2.N1;
-                if (go0Var != null && I0 != null && (eo0Var2 = I0.r) != null && (wn0Var = eo0Var2.w) != null) {
-                    eo0Var = go0Var.c(t65Var2, wn0Var, false);
-                } else {
-                    eo0Var = null;
+    public final void G(int i, float f, float f2, lc4 lc4Var) {
+        int i2 = i >> 16;
+        int i3 = i & 65535;
+        if (i2 >= 0) {
+            w37[] w37VarArr = this.e;
+            if (i2 < w37VarArr.length && w37VarArr[i2] != null) {
+                if (i3 == 1 || i3 == 2) {
+                    a();
                 }
-                t65Var2.V = eo0Var;
-                t65Var2.c0 = new a31(t65Var2, bueVar3, (byte) 22);
-                t65Var2.b0 = new dr1(bueVar3, frameLayout2, a12Var2, (byte) 8);
-                bueVar3.setLanguageMenuUp(true);
-                int M0 = chatActivityEnterView2.M0(ord.A6);
-                int M = layoutParams2.topMargin - an.M(28.0f);
-                int i3 = 0;
-                for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                    if (i4 < arrayList2.size() && arrayList2.get(i4) != null) {
-                        f2 = 54.0f;
-                    } else {
-                        f2 = 44.0f;
-                    }
-                    i3 += an.M(f2);
-                }
-                int[] iArr3 = new int[2];
-                int[] iArr4 = new int[2];
-                frameLayout2.getLocationInWindow(iArr3);
-                chatActivityEnterView2.getLocationInWindow(iArr4);
-                int M2 = an.M(8.0f);
-                if (rx1Var != null && rx1Var.getActionBar() != null) {
-                    int[] iArr5 = new int[2];
-                    rx1Var.getActionBar().getLocationInWindow(iArr5);
-                    c = 1;
-                    M2 = an.M(8.0f) + rx1Var.getActionBar().getHeight() + (iArr5[1] - iArr3[1]);
-                } else {
-                    c = 1;
-                }
-                int i5 = M2;
-                int M3 = (iArr4[c] - iArr3[c]) - an.M(8.0f);
-                int M4 = (M3 - i5) - an.M(12.0f);
-                if (M < an.M(198.0f) && M4 > M) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    t65Var2.W = i5;
-                    t65Var2.a0 = M3;
-                }
-                int min = Math.min(i3, an.M(286.0f));
-                int M5 = an.M(44.0f) * 3;
-                if (z) {
-                    M = M4;
-                }
-                int min2 = Math.min(min, Math.max(M5, M));
-                ScrollView scrollView = new ScrollView(chatActivityEnterView2.getContext());
-                scrollView.setPadding(0, an.M(6.0f), 0, an.M(6.0f));
-                scrollView.setClipToPadding(false);
-                scrollView.setVerticalScrollBarEnabled(false);
-                scrollView.setOverScrollMode(2);
-                scrollView.setOnTouchListener(new s8((byte) 27));
-                LinearLayout linearLayout = new LinearLayout(chatActivityEnterView2.getContext());
-                linearLayout.setOrientation(1);
-                int i6 = 0;
-                while (i6 < arrayList.size()) {
-                    if (i6 < arrayList2.size()) {
-                        hueVar = (hue) arrayList2.get(i6);
-                    } else {
-                        hueVar = null;
-                    }
-                    Context context2 = chatActivityEnterView2.getContext();
-                    CharSequence charSequence = (CharSequence) arrayList.get(i6);
-                    if (hueVar != null) {
-                        str = hueVar.a;
-                    } else {
-                        str = null;
-                    }
-                    if (i6 == i2) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    d93 d93Var = nt3.M0;
-                    m7 m7Var = new m7(context2, charSequence, str, M0, z2);
-                    int i7 = M0;
-                    FrameLayout frameLayout3 = frameLayout2;
-                    c cVar4 = cVar3;
-                    m7Var.setBackground(ord.d0(ord.q1(0.08f, i7), 2, -1));
-                    if (hueVar == null) {
-                        m7Var.setOnClickListener(new vf(t65Var2, eueVar2, i6, (byte) 4));
-                        eueVar = eueVar2;
-                        t65Var = t65Var2;
-                        M0 = i7;
-                        bueVar = bueVar3;
-                        cVar = cVar4;
-                        i = -1;
-                        chatActivityEnterView = chatActivityEnterView2;
-                        hueVar2 = hueVar;
-                    } else {
-                        eueVar = eueVar2;
-                        M0 = i7;
-                        t65Var = t65Var2;
-                        bueVar = bueVar3;
-                        cVar = cVar4;
-                        i = -1;
-                        chatActivityEnterView = chatActivityEnterView2;
-                        hueVar2 = hueVar;
-                        m7Var.setOnClickListener(new dh(cVar, hueVar2, M0, t65Var, (byte) 3));
-                    }
-                    if (hueVar2 != null) {
-                        f = 54.0f;
-                    } else {
-                        f = 44.0f;
-                    }
-                    linearLayout.addView(m7Var, new LinearLayout.LayoutParams(i, an.M(f)));
-                    i6++;
-                    eueVar2 = eueVar;
-                    cVar3 = cVar;
-                    t65Var2 = t65Var;
-                    frameLayout2 = frameLayout3;
-                    chatActivityEnterView2 = chatActivityEnterView;
-                    bueVar3 = bueVar;
-                }
-                FrameLayout frameLayout4 = frameLayout2;
-                ChatActivityEnterView chatActivityEnterView3 = chatActivityEnterView2;
-                bue bueVar4 = bueVar3;
-                t65 t65Var3 = t65Var2;
-                c cVar5 = cVar3;
-                scrollView.addView(linearLayout);
-                FrameLayout frameLayout5 = new FrameLayout(chatActivityEnterView3.getContext());
-                frameLayout5.addView(scrollView, new FrameLayout.LayoutParams(-1, -1));
-                t65Var3.a(frameLayout5, Math.round(min2 / an.p) + 12, null);
-                frameLayout5.setBackground(null);
-                if (frameLayout5.getParent() instanceof View) {
-                    ((View) frameLayout5.getParent()).setPadding(0, 0, 0, 0);
-                }
-                if (i2 > 0) {
-                    scrollView.post(new av(scrollView, i2, min2, (byte) 2));
-                }
-                chatActivityEnterView3.z6 = t65Var3;
-                t65Var3.U = new xq1(cVar5, t65Var3, bueVar4, frameLayout4, (byte) 5);
-                frameLayout4.addView(t65Var3, new FrameLayout.LayoutParams(-1, -1));
-                t65Var3.setFocusableInTouchMode(true);
-                t65Var3.setOnKeyListener(new x02(t65Var3, (byte) 0));
-                t65Var3.requestFocus();
-                t65Var3.g();
-                return;
-            case 2:
-                LaunchActivity launchActivity = (LaunchActivity) obj8;
-                hc6 hc6Var = (hc6) obj7;
-                TLObject tLObject = (TLObject) obj6;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) obj5;
-                csc cscVar = (csc) obj4;
-                String str2 = (String) obj3;
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                String str5 = LaunchActivity.I1;
-                try {
-                    hc6Var.run();
-                } catch (Exception e) {
-                    mk4.g(e, true);
-                }
-                if (tLObject != null) {
-                    kq7.w1(i2).q4(authorizationform.users, false);
-                    launchActivity.u0(new rh8(5, cscVar.bot_id, cscVar.scope, cscVar.public_key, str2, str3, str4, authorizationform, (TL_account.Password) tLObject));
-                    return;
-                }
-                return;
-            case 3:
-                LaunchActivity launchActivity2 = (LaunchActivity) obj8;
-                TLObject tLObject2 = (TLObject) obj7;
-                int[] iArr6 = (int[]) obj6;
-                hc6 hc6Var2 = (hc6) obj5;
-                Integer num = (Integer) obj4;
-                Integer num2 = (Integer) obj3;
-                Long l = (Long) obj2;
-                Integer num3 = (Integer) obj;
-                String str6 = LaunchActivity.I1;
-                if (tLObject2 instanceof hlc) {
-                    hlc hlcVar = (hlc) tLObject2;
-                    if (!hlcVar.chats.isEmpty()) {
-                        kq7.w1(launchActivity2.S).j4(hlcVar.chats, false);
-                        iArr6[0] = launchActivity2.A0(this.n, hc6Var2, num, num2, l, num3, null, hlcVar.chats.get(0), null, null, 0, -1);
-                        return;
-                    }
-                }
-                try {
-                    hc6Var2.run();
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                }
-                launchActivity2.G0(dl.E(launchActivity2, qo6.M0(2131751377, null), qo6.M0(2131748534, null)));
-                return;
-            case 4:
-                hu6 hu6Var = (hu6) obj8;
-                TLObject tLObject3 = (TLObject) obj7;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj6;
-                t59 t59Var = (t59) obj5;
-                w59 w59Var = (w59) obj4;
-                TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = (TLRPC.TL_inputStorePaymentAuthCode) obj3;
-                String str7 = (String) obj2;
-                tcd tcdVar = (tcd) obj;
-                xu6 xu6Var = hu6Var.w;
-                z71 z71Var = hu6Var.b;
-                mk4.b("LoginBilling canPurchaseStore returned " + tLObject3 + " " + tL_error);
-                if (tLObject3 instanceof TLRPC.TL_boolTrue) {
-                    z71Var.i(qo6.a0(null, null, 2131745529, t59Var.a), false, true);
-                    if (i2 == 7) {
-                        H = qo6.M0(2131745533, null);
-                    } else {
-                        H = qo6.H(',', "SMSFeePurchaseTextDays", i2);
-                    }
-                    z71Var.g(H, false);
-                    z71Var.setLoading(false);
-                    z71Var.setOnClickListener(new hj(hu6Var, w59Var, tL_inputStorePaymentAuthCode, str7, tcdVar, (byte) 9));
-                    return;
-                } else if (tLObject3 instanceof TLRPC.TL_boolFalse) {
-                    hu6Var.e = "RESPONSE_FALSE";
-                    new x51(xu6Var.d0, null).H(2131624012, qo6.a0(null, null, 2131743327, "RESPONSE_FALSE"));
-                    return;
-                } else if (tL_error != null) {
-                    hu6Var.e = tL_error.text;
-                    new x51(xu6Var.d0, null).g0(tL_error, false);
-                    return;
-                } else {
-                    return;
-                }
-            default:
-                sgb sgbVar = (sgb) obj8;
-                ((boolean[]) obj7)[0] = true;
-                sgbVar.Y((vh7) obj6, (TLRPC.InputInvoice) obj5, (TLRPC.TL_payments_paymentFormStars) obj4, new bfb(sgbVar, (boolean[]) obj3, this.n, (qhe) obj2, (qhe) obj));
-                return;
+            }
         }
     }
 
-    public z02(sgb sgbVar, boolean[] zArr, vh7 vh7Var, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars, boolean[] zArr2, int i, qhe qheVar, qhe qheVar2) {
-        this.a = (byte) 5;
-        this.b = sgbVar;
-        this.e = zArr;
-        this.d = vh7Var;
-        this.c = inputInvoice;
-        this.s = tL_payments_paymentFormStars;
-        this.f = zArr2;
-        this.n = i;
-        this.h = qheVar;
-        this.r = qheVar2;
+    public final void a() {
+        int i;
+        float f = 0.0f;
+        int i2 = 0;
+        while (true) {
+            w37[] w37VarArr = this.e;
+            if (i2 < w37VarArr.length) {
+                w37 w37Var = w37VarArr[i2];
+                if (w37Var != null) {
+                    cw1 cw1Var = (cw1) w37Var.b;
+                    float f2 = ((fo0) w37Var.c).e;
+                    float f3 = ((fo0) w37Var.d).e;
+                    if (f2 > 0.0f) {
+                        i = 0;
+                    } else {
+                        i = 8;
+                    }
+                    cw1Var.setVisibility(i);
+                    cw1Var.setAlpha(f2);
+                    cw1Var.setScaleX(nm.V1(0.7f, 1.0f, f2));
+                    cw1Var.setScaleY(nm.V1(0.7f, 1.0f, f2));
+                    if (i2 != 0) {
+                        cw1Var.setTranslationY(((1.0f - f2) * nm.M(80.0f)) - f);
+                    }
+                    f += (nm.M((f3 * 10.0f) + 10.0f) + nm.M(44.0f)) * f2;
+                }
+                i2++;
+            } else {
+                return;
+            }
+        }
     }
 
-    public z02(c cVar, a12 a12Var, FrameLayout frameLayout, bue bueVar, FrameLayout.LayoutParams layoutParams, ArrayList arrayList, ArrayList arrayList2, int i, eue eueVar) {
-        this.a = (byte) 1;
-        this.b = cVar;
-        this.c = a12Var;
-        this.d = frameLayout;
-        this.e = bueVar;
-        this.s = layoutParams;
-        this.f = arrayList;
-        this.h = arrayList2;
-        this.n = i;
-        this.r = eueVar;
+    public final y02 b(int i) {
+        y02[] y02VarArr = this.f;
+        if (y02VarArr[i] == 0) {
+            ?? obj = new Object();
+            obj.a = 0;
+            obj.b = false;
+            obj.c = true;
+            y02VarArr[i] = obj;
+        }
+        return y02VarArr[i];
     }
 
-    public z02(c cVar, bue bueVar, FrameLayout frameLayout, a12 a12Var, RectF rectF, ArrayList arrayList, ArrayList arrayList2, int i, eue eueVar) {
-        this.a = (byte) 0;
-        this.b = cVar;
-        this.e = bueVar;
-        this.d = frameLayout;
-        this.c = a12Var;
-        this.s = rectF;
-        this.f = arrayList;
-        this.h = arrayList2;
-        this.n = i;
-        this.r = eueVar;
+    public final void c(int i, int i2, boolean z) {
+        boolean z2;
+        b(i).a = i2;
+        w37 w37Var = this.e[i];
+        if (w37Var != null) {
+            ((cw1) w37Var.b).a(i2, z);
+            fo0 fo0Var = (fo0) w37Var.d;
+            if (i2 > 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            fo0Var.a(z2, z);
+        }
     }
 
-    public z02(LaunchActivity launchActivity, Object obj, Object obj2, int i, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-        this.e = obj;
-        this.d = obj2;
-        this.n = i;
-        this.c = obj3;
-        this.s = obj4;
-        this.f = obj5;
-        this.h = obj6;
-        this.r = obj7;
+    public final void d(boolean z) {
+        b(1).b = z;
+        w37 w37Var = this.e[1];
+        if (w37Var != null) {
+            ((cw1) w37Var.b).c(z, true);
+        }
+    }
+
+    public final void e(final int i, boolean z, boolean z2) {
+        Interpolator interpolator;
+        long j;
+        Interpolator interpolator2;
+        long j2;
+        int i2;
+        int i3;
+        w37[] w37VarArr = this.e;
+        w37 w37Var = w37VarArr[i];
+        if (w37Var == null && !z) {
+            return;
+        }
+        if (w37Var == null) {
+            int i4 = i << 16;
+            int i5 = i4 | 1;
+            if (i == 0) {
+                interpolator = h63.h;
+                j = 300;
+            } else {
+                interpolator = hp.a;
+                j = 280;
+            }
+            fo0 fo0Var = new fo0(i5, this, interpolator, j, false);
+            int i6 = i4 | 2;
+            if (i == 0) {
+                interpolator2 = h63.h;
+                j2 = 300;
+            } else {
+                interpolator2 = hp.a;
+                j2 = 280;
+            }
+            fo0 fo0Var2 = new fo0(i6, this, interpolator2, j2, false);
+            if (i == 0) {
+                i2 = 50;
+                i3 = 32;
+            } else {
+                i2 = 56;
+                i3 = 48;
+            }
+            int i7 = i3;
+            Context context = getContext();
+            int i8 = s[i];
+            wie wieVar = this.b;
+            cw1 cw1Var = new cw1(context, wieVar);
+            bw1 d = bw1.d(context, this.d, this.c, wieVar, i8, i7);
+            cw1Var.b = d;
+            cw1Var.addView(d, nqh.e(i2, i2, 80));
+            d.setIconPadding(nm.M(2.0f));
+            cxh.b(cw1Var, 0.13f, 2.0f);
+            float f = i2 / 2.0f;
+            cw1Var.setPivotX(nm.M(f));
+            cw1Var.setPivotY(nm.M(f + 8.0f));
+            cw1Var.setVisibility(8);
+            cw1Var.setContentDescription(this.a[i]);
+            cw1Var.setOnClickListener(new jb(this, i, (byte) 2));
+            cw1Var.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
+                public final boolean onLongClick(View view) {
+                    gn1 gn1Var;
+                    boolean z3;
+                    String M0;
+                    q61 q61Var = z02.this.n;
+                    if (q61Var != null) {
+                        yv1 yv1Var = ((qm1) q61Var).b;
+                        byte b = i;
+                        if (b == 2) {
+                            gn1Var = new gn1(yv1Var, (byte) 2);
+                            z3 = true;
+                        } else if (b == 3) {
+                            gn1Var = new gn1(yv1Var, (byte) 3);
+                            z3 = false;
+                        } else if (b == 4) {
+                            gn1Var = new gn1(yv1Var, (byte) 4);
+                            z3 = true;
+                        } else {
+                            return false;
+                        }
+                        Activity parentActivity = yv1Var.getParentActivity();
+                        jr5 parentLayout = yv1Var.getParentLayout();
+                        pu1 pu1Var = yv1Var.q1;
+                        wie resourceProvider = yv1Var.getResourceProvider();
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(parentActivity, null);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setMinimumWidth(nm.M(200.0f));
+                        a8 a8Var = new a8(0, resourceProvider, parentActivity, true, true);
+                        a8Var.setMinimumWidth(nm.M(200.0f));
+                        if (!z3) {
+                            M0 = ki6.M0(2131745936, null);
+                        } else if (z3) {
+                            M0 = ki6.M0(2131745938, null);
+                        } else {
+                            M0 = ki6.M0(2131745937, null);
+                        }
+                        a8Var.k(M0, 2131232371, null);
+                        a8Var.setOnClickListener(new jo3(gn1Var, (byte) 8));
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
+                        m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+                        m8Var.e = true;
+                        m8Var.c = (short) 220;
+                        m8Var.setOutsideTouchable(true);
+                        m8Var.setClippingEnabled(true);
+                        m8Var.setAnimationStyle(2131755192);
+                        m8Var.setFocusable(true);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(nm.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(1000.0f), Integer.MIN_VALUE));
+                        m8Var.setInputMethodMode(2);
+                        m8Var.setSoftInputMode(0);
+                        m8Var.getContentView().setFocusableInTouchMode(true);
+                        PointF pointF = new PointF();
+                        wff.b(view, pu1Var, pointF);
+                        float width = ((pointF.x + view.getWidth()) - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + nm.M(8.0f);
+                        float measuredHeight = pointF.y - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
+                        if (nm.S1()) {
+                            ViewGroup view2 = parentLayout.getView();
+                            width += view2.getX() + view2.getPaddingLeft();
+                            measuredHeight += view2.getY() + view2.getPaddingTop();
+                        }
+                        m8Var.showAtLocation(pu1Var, 51, (int) width, (int) measuredHeight);
+                        yv1Var.p9 = m8Var;
+                        yv1Var.E6(yv1Var.C1, false);
+                        yv1Var.p9.setOnDismissListener(new y6(yv1Var, (byte) 2));
+                        try {
+                            view.performHapticFeedback(0, 2);
+                        } catch (Exception unused) {
+                        }
+                        return true;
+                    }
+                    return false;
+                }
+            });
+            if (i == 6) {
+                bw1 bw1Var = cw1Var.b;
+                bw1Var.h = -1.0f;
+                bw1Var.a();
+            }
+            boolean z3 = true;
+            if (i == 1) {
+                cw1Var.d = true;
+                zz2 zz2Var = cw1Var.c;
+                if (zz2Var != null) {
+                    zz2Var.setReverse(true);
+                }
+            }
+            addView(cw1Var, nqh.e(i2, i2 + 8, this.r));
+            w37VarArr[i] = new w37(cw1Var, fo0Var, fo0Var2, false, (byte) 23);
+            y02 y02Var = this.f[i];
+            if (y02Var != null) {
+                cw1Var.a(y02Var.a, false);
+                fo0Var.a(false, false);
+                if (y02Var.a <= 0) {
+                    z3 = false;
+                }
+                fo0Var2.a(z3, false);
+                cw1Var.c(y02Var.b, false);
+                cw1Var.b(y02Var.c, false);
+            }
+            a();
+        }
+        ((fo0) w37VarArr[i].c).a(z, z2);
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    public void setGravity(int i) {
+        this.r = i;
+    }
+
+    public void setOnClickListener(p61 p61Var) {
+        this.h = p61Var;
+    }
+
+    public void setOnLongClickListener(q61 q61Var) {
+        this.n = q61Var;
+    }
+
+    @Override
+    public final void a0(float f, int i) {
     }
 }

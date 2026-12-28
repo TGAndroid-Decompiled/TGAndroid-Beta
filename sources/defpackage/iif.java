@@ -1,98 +1,110 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-public abstract class iif {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final sh8 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile uhf e = null;
+import org.telegram.messenger.voip.VoIPService;
+public final class iif implements Runnable {
+    public final byte a;
+    public final VoIPService b;
 
-    public iif(sh8 sh8Var, String str, Object obj) {
-        String str2;
-        String str3;
-        if (((Uri) sh8Var.b) != null) {
-            this.a = sh8Var;
-            String valueOf = String.valueOf((String) sh8Var.c);
-            if (str.length() != 0) {
-                str2 = valueOf.concat(str);
-            } else {
-                str2 = new String(valueOf);
-            }
-            this.c = str2;
-            String valueOf2 = String.valueOf((String) sh8Var.d);
-            if (str.length() != 0) {
-                str3 = valueOf2.concat(str);
-            } else {
-                str3 = new String(valueOf2);
-            }
-            this.b = str3;
-            this.d = obj;
-            return;
+    public iif(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$endConnectionServiceCall$124();
+                return;
+            case 1:
+                voIPService.lambda$onCallUpdated$19();
+                return;
+            case 2:
+                voIPService.lambda$onCallUpdated$20();
+                return;
+            case 3:
+                voIPService.lambda$onCallUpdated$21();
+                return;
+            case 4:
+                voIPService.lambda$playStartRecordSound$117();
+                return;
+            case 5:
+                voIPService.lambda$playAllowTalkSound$118();
+                return;
+            case 6:
+                voIPService.lambda$getConnectionAndStartCall$103();
+                return;
+            case 7:
+                voIPService.lambda$callFailed$112();
+                return;
+            case 8:
+                voIPService.lambda$callFailed$113();
+                return;
+            case 9:
+                voIPService.lambda$onGroupCallUpdated$16();
+                return;
+            case 10:
+                voIPService.lambda$callEnded$120();
+                return;
+            case 11:
+                voIPService.lambda$callEnded$121();
+                return;
+            case 12:
+                voIPService.lambda$callEnded$122();
+                return;
+            case 13:
+                voIPService.lambda$setMicMute$0();
+                return;
+            case 14:
+                voIPService.lambda$callEnded$123();
+                return;
+            case 15:
+                voIPService.lambda$switchToSpeaker$89();
+                return;
+            case 16:
+                voIPService.lambda$convertToConferenceCall$33();
+                return;
+            case 17:
+                voIPService.updateBroadcastVideoRequests();
+                return;
+            case 18:
+                voIPService.lambda$initiateActualEncryptedCall$81();
+                return;
+            case 19:
+                voIPService.lambda$loadResources$106();
+                return;
+            case 20:
+                voIPService.lambda$setupCaptureDevice$14();
+                return;
+            case 21:
+                voIPService.lambda$startOutgoingCall$8();
+                return;
+            case 22:
+                voIPService.lambda$onStartCommand$2();
+                return;
+            case 23:
+                voIPService.lambda$onStartCommand$3();
+                return;
+            case 24:
+                voIPService.lambda$createFirstGroupInstance$69();
+                return;
+            case 25:
+                voIPService.lambda$declineIncomingCall$101();
+                return;
+            case 26:
+                voIPService.callFailed();
+                return;
+            case 27:
+                voIPService.lambda$startGroupCheckShortpoll$68();
+                return;
+            case 28:
+                voIPService.lambda$onDestroy$96();
+                return;
+            default:
+                voIPService.lambda$startConnectingSound$86();
+                return;
         }
-        po6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
-        throw null;
     }
-
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
-        }
-    }
-
-    public static Object c(ikf ikfVar) {
-        try {
-            return ikfVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return ikfVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
-        }
-    }
-
-    public static boolean e() {
-        String str;
-        if (h == null) {
-            Context context = g;
-            boolean z = false;
-            if (context == null) {
-                return false;
-            }
-            if (Binder.getCallingPid() == Process.myPid()) {
-                str = context.getPackageName();
-            } else {
-                str = null;
-            }
-            if (n3h.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
-        }
-        return h.booleanValue();
-    }
-
-    public final java.lang.Object a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iif.a():java.lang.Object");
-    }
-
-    public abstract Object d(String str);
 }

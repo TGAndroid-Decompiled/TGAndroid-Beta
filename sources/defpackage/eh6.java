@@ -1,25 +1,37 @@
 package defpackage;
-public class eh6 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final int e;
-    public boolean f;
 
-    public eh6(int i, int i2, int i3, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.e = i3;
+import android.net.Uri;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
+public final class eh6 {
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final n93 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
+
+    public eh6(dh6 dh6Var) {
+        this.a = dh6Var.a;
+        this.b = dh6Var.b;
+        this.c = dh6Var.d;
+        this.d = dh6Var.e;
+        this.e = dh6Var.c;
+        this.f = dh6Var.f;
+        this.g = dh6Var.g;
     }
 
-    public static eh6 a(int i, int i2) {
-        return new eh6(i, i2, -1, null, null);
-    }
-
-    public static eh6 b(int i, int i2, String str) {
-        return new eh6(i, -1, i2, null, str);
+    public final dh6 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.d = this.c;
+        obj.e = this.d;
+        obj.c = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        return obj;
     }
 }

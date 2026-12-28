@@ -1,90 +1,82 @@
 package defpackage;
-public final class esa implements d45 {
-    public static final esa a;
-    private static final xqa descriptor;
 
-    static {
-        ?? obj = new Object();
-        a = obj;
-        qx8 qx8Var = new qx8("com.google.firebase.sessions.SessionDetails", obj, 4);
-        qx8Var.j("sessionId", false);
-        qx8Var.j("firstSessionId", false);
-        qx8Var.j("sessionIndex", false);
-        qx8Var.j("sessionStartTimestampUs", false);
-        descriptor = qx8Var;
+import java.util.Arrays;
+import java.util.Random;
+public final class esa {
+    public final Random a;
+    public final int[] b;
+    public final int[] c;
+
+    public esa(int[] iArr, Random random) {
+        this.b = iArr;
+        this.a = random;
+        this.c = new int[iArr.length];
+        for (int i = 0; i < iArr.length; i++) {
+            this.c[iArr[i]] = i;
+        }
     }
 
-    @Override
-    public final aa6[] a() {
-        twb twbVar = twb.a;
-        return new aa6[]{twbVar, twbVar, x36.a, ev6.a};
+    public final esa a() {
+        return new esa(new Random(this.a.nextLong()));
     }
 
-    @Override
-    public final void b(s50 s50Var, Object obj) {
-        gsa gsaVar = (gsa) obj;
-        gsaVar.getClass();
-        xqa xqaVar = descriptor;
-        s50 a2 = s50Var.a(xqaVar);
-        String str = gsaVar.a;
-        str.getClass();
-        a2.c(xqaVar, 0);
-        a2.k(str);
-        String str2 = gsaVar.b;
-        str2.getClass();
-        a2.c(xqaVar, 1);
-        a2.k(str2);
-        int i = gsaVar.c;
-        a2.c(xqaVar, 2);
-        a2.d(i);
-        a2.f(xqaVar, 3, gsaVar.d);
-        a2.l(xqaVar);
-    }
-
-    @Override
-    public final Object c(bsh bshVar) {
-        xqa xqaVar = descriptor;
-        bsh b = bshVar.b(xqaVar);
-        int i = 0;
-        int i2 = 0;
-        String str = null;
-        String str2 = null;
-        long j = 0;
-        boolean z = true;
-        while (z) {
-            int c = b.c(xqaVar);
-            if (c != -1) {
-                if (c != 0) {
-                    if (c != 1) {
-                        if (c != 2) {
-                            if (c == 3) {
-                                j = b.h(xqaVar, 3);
-                                i |= 8;
-                            } else {
-                                throw new r96(c);
-                            }
-                        } else {
-                            i2 = b.e(xqaVar, 2);
-                            i |= 4;
-                        }
-                    } else {
-                        str2 = b.n(xqaVar, 1);
-                        i |= 2;
-                    }
-                } else {
-                    str = b.n(xqaVar, 0);
-                    i |= 1;
-                }
+    public final esa b(int i, int i2) {
+        int[] iArr;
+        Random random;
+        int[] iArr2 = new int[i2];
+        int[] iArr3 = new int[i2];
+        int i3 = 0;
+        while (true) {
+            iArr = this.b;
+            random = this.a;
+            if (i3 >= i2) {
+                break;
+            }
+            iArr2[i3] = random.nextInt(iArr.length + 1);
+            int i4 = i3 + 1;
+            int nextInt = random.nextInt(i4);
+            iArr3[i3] = iArr3[nextInt];
+            iArr3[nextInt] = i3 + i;
+            i3 = i4;
+        }
+        Arrays.sort(iArr2);
+        int[] iArr4 = new int[iArr.length + i2];
+        int i5 = 0;
+        int i6 = 0;
+        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
+            if (i5 < i2 && i6 == iArr2[i5]) {
+                iArr4[i7] = iArr3[i5];
+                i5++;
             } else {
-                z = false;
+                int i8 = i6 + 1;
+                int i9 = iArr[i6];
+                iArr4[i7] = i9;
+                if (i9 >= i) {
+                    iArr4[i7] = i9 + i2;
+                }
+                i6 = i8;
             }
         }
-        b.o(xqaVar);
-        return new gsa(i, str, str2, i2, j);
+        return new esa(iArr4, new Random(random.nextLong()));
     }
 
-    @Override
-    public final xqa d() {
-        return descriptor;
+    public final int c() {
+        return this.b.length;
+    }
+
+    public final int d(int i) {
+        int i2 = this.c[i] - 1;
+        if (i2 < 0) {
+            return -1;
+        }
+        return this.b[i2];
+    }
+
+    public esa() {
+        this(new Random());
+    }
+
+    public esa(Random random) {
+        this(new int[0], random);
     }
 }

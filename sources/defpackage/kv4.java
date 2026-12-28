@@ -1,13 +1,30 @@
 package defpackage;
-public final class kv4 extends q13 {
-    public zp9 a;
-    public Object b;
-    public int c;
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class kv4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final lv4 b;
+
+    public kv4(lv4 lv4Var, byte b) {
+        this.a = b;
+        this.b = lv4Var;
+    }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return uug.a(null, null, this);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        lv4 lv4Var = this.b;
+        switch (b) {
+            case 0:
+                yv7.f(lv4Var.r.a).j(lv4Var.f);
+                lv4Var.requestLayout();
+                return;
+            default:
+                lv4Var.d = null;
+                lv4Var.a = null;
+                lv4Var.b = false;
+                return;
+        }
     }
 }

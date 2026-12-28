@@ -1,73 +1,51 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class tt8 extends ImageView {
-    public static final int r = 0;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public rle e;
-    public final d93 f;
-    public ValueAnimator h;
-    public final PhotoViewer n;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
+import android.view.KeyEvent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class tt8 implements jd6 {
+    public final byte a;
+    public final KeyEvent.Callback b;
 
-    public tt8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.n = photoViewer;
-        this.a = 0;
-        this.b = false;
-        this.c = false;
-        this.d = false;
-        this.f = d93.i;
-        setAlpha(0.0f);
+    public tt8(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
-    public final void a() {
-        PhotoViewer photoViewer = this.n;
-        rle rleVar = photoViewer.J2;
-        if (rleVar != null && rleVar.U() != -9223372036854775807L) {
-            long max = Math.max(0L, photoViewer.J2.U() - photoViewer.J2.S());
-            float max2 = 1.0f - Math.max(Math.min(((float) max) / 250.0f, 1.0f), 0.0f);
-            if (max2 <= 0.0f) {
-                ValueAnimator valueAnimator = this.h;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.h = null;
+    @Override
+    public final void a(ClickableSpan clickableSpan) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                xt8 xt8Var = (xt8) callback;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(xt8Var.w2);
+                hw0 hw0Var = new hw0(xt8Var, (byte) 10);
+                e eVar = xt8Var.n2;
+                if (eVar != null) {
+                    hw0Var.setParentFragment(eVar);
                 }
-                setAlpha(0.0f);
+                new wq1(xt8Var, hw0Var, xt8Var.getContext(), xt8Var.K0, arrayList, (byte) 2).show();
                 return;
-            }
-            boolean c0 = photoViewer.J2.c0();
-            ValueAnimator valueAnimator2 = this.h;
-            if (c0) {
-                if (valueAnimator2 == null) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
-                    this.h = ofFloat;
-                    ofFloat.addUpdateListener(new lg6(this, (byte) 21));
-                    this.h.setDuration(max);
-                    this.h.setInterpolator(this.f);
-                    this.h.start();
-                    setAlpha(max2);
+            case 1:
+                nfe nfeVar = (nfe) callback;
+                if (clickableSpan instanceof URLSpan) {
+                    e21.o(nfeVar.getContext(), ((URLSpan) clickableSpan).getURL(), false, null);
+                    return;
+                } else {
+                    clickableSpan.onClick(nfeVar.a);
+                    return;
+                }
+            default:
+                ize izeVar = (ize) callback;
+                if (clickableSpan != null) {
+                    clickableSpan.onClick(izeVar.b);
                     return;
                 }
                 return;
-            }
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.h = null;
-            }
-            setAlpha(max2);
-            return;
         }
-        ValueAnimator valueAnimator3 = this.h;
-        if (valueAnimator3 != null) {
-            valueAnimator3.cancel();
-            this.h = null;
-        }
-        setAlpha(0.0f);
     }
 }

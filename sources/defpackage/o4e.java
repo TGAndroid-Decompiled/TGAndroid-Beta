@@ -1,40 +1,25 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.regex.Pattern;
-public final class o4e {
-    public static WeakReference d;
-    public final SharedPreferences a;
-    public sh8 b;
-    public final ScheduledThreadPoolExecutor c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class o4e extends TLMethod {
+    public String slug;
 
-    public o4e(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.c = scheduledThreadPoolExecutor;
-        this.a = sharedPreferences;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
-    public final synchronized c2e a() {
-        c2e c2eVar;
-        String U = this.b.U();
-        Pattern pattern = c2e.d;
-        c2eVar = null;
-        if (!TextUtils.isEmpty(U)) {
-            String[] split = U.split("!", -1);
-            if (split.length == 2) {
-                c2eVar = new c2e(split[0], split[1]);
-            }
-        }
-        return c2eVar;
+    @Override
+    public final String getName() {
+        return "payments.applyGiftCode";
     }
 
-    public final synchronized void b() {
-        this.b = sh8.F(this.a, this.c);
-    }
-
-    public final synchronized void c(c2e c2eVar) {
-        this.b.Y(c2eVar.c);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-152934316);
+        outputSerializedData.writeString(this.slug);
     }
 }

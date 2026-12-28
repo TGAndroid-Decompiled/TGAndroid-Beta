@@ -1,144 +1,127 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 public final class pf6 extends Drawable {
-    public static final Paint k = new Paint();
-    public static TextPaint l;
-    public static TextPaint m;
-    public static TextPaint n;
-    public StaticLayout b;
-    public float c;
+    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
     public float d;
-    public float e;
-    public final boolean g;
-    public final TextPaint h;
-    public final krd j;
-    public final RectF a = new RectF();
-    public final StringBuilder f = new StringBuilder(5);
-    public float i = 1.0f;
+    public boolean e;
+    public ValueAnimator f;
+    public int g;
 
-    public pf6(int i, krd krdVar) {
-        this.g = i;
-        this.j = krdVar;
-        if (i == 0) {
-            TextPaint textPaint = l;
-            if (textPaint == null) {
-                textPaint = new TextPaint(1);
-                l = textPaint;
-            }
-            textPaint.setTextSize(an.M(28.0f));
-            k.setColor(ord.u0(ord.si, krdVar));
-            l.setColor(ord.u0(ord.ti, krdVar));
-            this.h = l;
-        } else if (i == 1) {
-            TextPaint textPaint2 = m;
-            if (textPaint2 == null) {
-                textPaint2 = new TextPaint(1);
-                m = textPaint2;
-            }
-            textPaint2.setColor(-1);
-            m.setTextSize(an.M(13.0f));
-            m.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-            this.h = m;
+    public pf6(boolean z) {
+        float f;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new RectF();
+        this.g = 255;
+        this.e = z;
+        if (z) {
+            f = 1.0f;
         } else {
-            TextPaint textPaint3 = n;
-            if (textPaint3 == null) {
-                textPaint3 = new TextPaint(1);
-                n = textPaint3;
-            }
-            textPaint3.setColor(-1);
-            n.setTextSize(ord.X2.getTextSize() * 0.75f);
-            n.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-            this.h = n;
+            f = 0.0f;
         }
+        this.d = f;
+        paint.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    public final void a(String str) {
-        StringBuilder sb = this.f;
-        sb.setLength(0);
-        if (str != null && str.length() > 0) {
-            sb.append(str.substring(0, 1));
-        }
-        if (sb.length() > 0) {
-            try {
-                StaticLayout staticLayout = new StaticLayout(sb.toString().toUpperCase(), this.h, an.M(100.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                this.b = staticLayout;
-                if (staticLayout.getLineCount() > 0) {
-                    this.e = this.b.getLineLeft(0);
-                    this.c = this.b.getLineWidth(0);
-                    this.d = this.b.getLineBottom(0);
+    public final void a(boolean z, boolean z2) {
+        long j;
+        float f;
+        float f2 = 0.0f;
+        if (this.e == z) {
+            if (this.f == null) {
+                float f3 = this.d;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                if (f3 == f) {
                     return;
                 }
-                return;
-            } catch (Exception e) {
-                mk4.g(e, true);
+            } else {
                 return;
             }
         }
-        this.b = null;
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
+        }
+        if (!z2) {
+            if (z) {
+                f2 = 1.0f;
+            }
+            this.d = f2;
+            invalidateSelf();
+            return;
+        }
+        float f4 = this.d;
+        if (z) {
+            f2 = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f4, f2);
+        this.f = ofFloat;
+        if (z) {
+            j = 420;
+        } else {
+            j = 340;
+        }
+        ofFloat.setDuration(j);
+        this.f.setInterpolator(h63.h);
+        this.f.addUpdateListener(new ja6(this, (byte) 1));
+        this.f.start();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds == null) {
-            return;
-        }
-        if (!this.g) {
-            int i = ord.si;
-            krd krdVar = this.j;
-            int u0 = ord.u0(i, krdVar);
-            Paint paint = k;
-            paint.setColor(u0);
-            this.h.setColor(ord.u0(ord.ti, krdVar));
-            RectF rectF = this.a;
-            rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-            canvas.drawRoundRect(rectF, an.M(8.0f), an.M(8.0f), paint);
-        }
-        canvas.save();
-        float f = this.i;
-        if (f != 1.0f) {
-            canvas.scale(f, f, bounds.centerX(), bounds.centerY());
-        }
-        if (this.b != null) {
-            float width = bounds.width();
-            canvas.translate(xr1.x(width, this.c, 2.0f, bounds.left) - this.e, xr1.x(width, this.d, 2.0f, bounds.top));
-            this.b.draw(canvas);
-        }
-        canvas.restore();
+    public final void draw(android.graphics.Canvas r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pf6.draw(android.graphics.Canvas):void");
     }
 
     @Override
     public final int getIntrinsicHeight() {
-        return 0;
+        return nm.M(24.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return 0;
+        return nm.M(24.0f);
     }
 
     @Override
     public final int getOpacity() {
-        return -2;
+        return -3;
     }
 
     @Override
     public final void setAlpha(int i) {
-        this.h.setAlpha(i);
-        k.setAlpha(i);
+        this.g = i;
+        invalidateSelf();
     }
 
     @Override
     public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

@@ -1,115 +1,76 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public class lm2 extends Drawable {
-    public static final fg4 h = new fg4((byte) 1);
-    public float a;
-    public final float b;
-    public long c;
-    public final float[] d;
-    public final Paint e;
-    public float f;
-    public final RectF g;
+import android.util.Pair;
+import j$.util.Objects;
+import java.util.Locale;
+import java.util.regex.Pattern;
+public abstract class lm2 {
+    public static final byte[] a = {0, 0, 0, 1};
+    public static final String[] b = {"", "A", "B", "C"};
+    public static final Pattern c = Pattern.compile("^\\D?(\\d+)$");
+    public static final byte[] d = {-75, 0, -112, 0, 1};
 
-    public lm2(float f, float f2, int i) {
-        this.a = an.M(18.0f);
-        this.b = an.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        this.a = f;
-        this.b = f2;
-        b(i);
-    }
-
-    public static void a(float f, float[] fArr) {
-        int i;
-        float f2 = (1520.0f * f) / 5400.0f;
-        fArr[0] = Math.max(0.0f, f2 - 20.0f);
-        fArr[1] = f2;
-        for (int i2 = 0; i2 < 4; i2++) {
-            fg4 fg4Var = h;
-            fArr[1] = (fg4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
-            fArr[0] = (fg4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
+    public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
+        char c2;
+        String str = b[i];
+        Integer valueOf = Integer.valueOf(i2);
+        Integer valueOf2 = Integer.valueOf(i3);
+        if (z) {
+            c2 = 'H';
+        } else {
+            c2 = 'L';
         }
-    }
-
-    public final void b(int i) {
-        this.e.setColor(i);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.c < 0) {
-            this.c = SystemClock.elapsedRealtime();
+        Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
+        String str2 = t7f.a;
+        StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
+        int length = iArr.length;
+        while (length > 0 && iArr[length - 1] == 0) {
+            length--;
         }
-        float[] fArr = this.d;
-        a((float) ((SystemClock.elapsedRealtime() - this.c) % 5400), fArr);
-        float f = this.f;
-        float f2 = fArr[0];
-        Paint paint = this.e;
-        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, paint);
-        invalidateSelf();
+        for (int i5 = 0; i5 < length; i5++) {
+            sb.append(String.format(".%02X", Integer.valueOf(iArr[i5])));
+        }
+        return sb.toString();
     }
 
-    @Override
-    public int getIntrinsicHeight() {
-        return (int) (this.a + this.b);
+    public static byte[] b(java.nio.ByteBuffer r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lm2.b(java.nio.ByteBuffer):byte[]");
     }
 
-    @Override
-    public int getIntrinsicWidth() {
-        return (int) (this.a + this.b);
+    public static Pair c(dt4 dt4Var) {
+        boolean z;
+        km2 e = e(dt4Var);
+        if (e != null && (z = e.c)) {
+            evh.q(z);
+            Integer valueOf = Integer.valueOf(e.a);
+            evh.q(z);
+            return new Pair(valueOf, Integer.valueOf(e.b));
+        }
+        return null;
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public static defpackage.km2 d(java.lang.String r12, java.lang.String[] r13, defpackage.wn2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lm2.d(java.lang.String, java.lang.String[], wn2):km2");
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.e.setAlpha(i);
+    public static defpackage.km2 e(defpackage.dt4 r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lm2.e(dt4):km2");
     }
 
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        float f = i;
-        float f2 = i3 - i;
-        float f3 = this.b;
-        float f4 = this.a;
-        float f5 = i2;
-        float f6 = i4 - i2;
-        this.g.set(xr1.x(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
-        super.setBounds(i, i2, i3, i4);
-        this.e.setStrokeWidth(f3);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public lm2(int i) {
-        this.a = an.M(18.0f);
-        this.b = an.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        b(i);
+    public static boolean f(dt4 dt4Var) {
+        if (Objects.equals(dt4Var.t, "application/x-itut-t35")) {
+            for (byte[] bArr : dt4Var.w) {
+                int length = bArr.length;
+                byte[] bArr2 = d;
+                if (length >= bArr2.length) {
+                    for (int i = 0; i < bArr2.length; i++) {
+                        if (bArr[i] == bArr2[i]) {
+                        }
+                    }
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

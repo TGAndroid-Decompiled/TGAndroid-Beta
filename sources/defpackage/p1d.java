@@ -1,35 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class p1d extends TLMethod {
-    private int flags;
-    public ArrayList<TLRPC.InputPeer> id;
-    public int limit;
-    public boolean my_stories_from;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.TLParseException;
+public final class p1d extends l1d {
+    public j1d shape;
 
     @Override
     public final String getName() {
-        return "contacts.setBlocked";
+        return "videoMessageTrackEventDataShape";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        j1d j1dVar;
+        int readInt32 = inputSerializedData.readInt32(z);
+        switch (readInt32) {
+            case -613324265:
+                j1dVar = j1d.videoMessageShapeHeart;
+                break;
+            case -405400550:
+                j1dVar = j1d.videoMessageShapeSquircle;
+                break;
+            case -350921608:
+                j1dVar = j1d.videoMessageShapeCircle;
+                break;
+            case 1065266307:
+                j1dVar = j1d.videoMessageShapeHexagon;
+                break;
+            default:
+                j1dVar = null;
+                break;
+        }
+        if (j1dVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "VideoMessageShape", readInt32, z);
+        }
+        this.shape = j1dVar;
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1798939530);
-        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        Vector.serialize(outputSerializedData, this.id);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(395493234);
+        this.shape.serializeToStream(outputSerializedData);
     }
 }

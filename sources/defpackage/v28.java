@@ -1,29 +1,40 @@
 package defpackage;
-public final class v28 implements Runnable {
-    public final byte a;
-    public final e38 b;
+public final class v28 implements n59 {
+    public static final yl7 c = new yl7((byte) 14);
+    public static final rs2 d = new rs2((byte) 6);
+    public bh3 a;
+    public volatile n59 b;
 
-    public v28(e38 e38Var, byte b) {
-        this.a = b;
-        this.b = e38Var;
+    public v28(yl7 yl7Var, n59 n59Var) {
+        this.a = yl7Var;
+        this.b = n59Var;
+    }
+
+    public final void a(bh3 bh3Var) {
+        n59 n59Var;
+        n59 n59Var2;
+        n59 n59Var3 = this.b;
+        rs2 rs2Var = d;
+        if (n59Var3 != rs2Var) {
+            bh3Var.g(n59Var3);
+            return;
+        }
+        synchronized (this) {
+            n59Var = this.b;
+            if (n59Var != rs2Var) {
+                n59Var2 = n59Var;
+            } else {
+                this.a = new ln6(this.a, bh3Var, (byte) 16);
+                n59Var2 = null;
+            }
+        }
+        if (n59Var2 != null) {
+            bh3Var.g(n59Var);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e38 e38Var = this.b;
-        switch (b) {
-            case 0:
-            case 2:
-                e38Var.c();
-                return;
-            case 1:
-                e38Var.getClass();
-                e38Var.i = new v28(e38Var, (byte) 2);
-                return;
-            default:
-                e38Var.o();
-                return;
-        }
+    public final Object get() {
+        return this.b.get();
     }
 }

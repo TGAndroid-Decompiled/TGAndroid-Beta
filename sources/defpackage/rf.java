@@ -1,53 +1,65 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-public final class rf implements Runnable {
+import android.view.View;
+import j$.util.function.Predicate$CC;
+import java.util.Map;
+import java.util.function.Predicate;
+import org.telegram.tgnet.TLObject;
+public final class rf implements Predicate {
     public final byte a;
-    public final df b;
-    public final Context c;
+    public final long b;
 
-    public rf(df dfVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = dfVar;
+    public rf(byte b, long j) {
+        this.a = b;
+        this.b = j;
+    }
+
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final void run() {
+    public final boolean test(Object obj) {
         byte b = this.a;
-        df dfVar = this.b;
-        Context context = this.c;
+        long j = this.b;
         switch (b) {
             case 0:
-                if (dfVar != null) {
-                    dfVar.dismiss();
-                }
-                g31.u(context, qo6.M0(2131752838, null));
-                return;
-            case 1:
-                if (dfVar != null) {
-                    dfVar.dismiss();
-                }
-                g31.u(context, qo6.M0(2131752838, null));
-                return;
-            default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        dfVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        mk4.g(e, true);
-                        return;
+                TLObject tLObject = (TLObject) obj;
+                if (tLObject instanceof qzc) {
+                    if (((qzc) tLObject).id != j) {
+                        return true;
                     }
+                } else if (tLObject instanceof tub) {
+                    return true ^ pe2.N((tub) tLObject);
                 }
-                return;
+                return false;
+            case 1:
+                if (((qzc) obj).id == j) {
+                    return true;
+                }
+                return false;
+            case 2:
+                if (((qzc) obj).id == j) {
+                    return true;
+                }
+                return false;
+            default:
+                Map.Entry entry = (Map.Entry) obj;
+                if (!((View) entry.getKey()).isAttachedToWindow() || !((View) entry.getKey()).isShown() || ((View) entry.getKey()).getWindowVisibility() != 0 || j - ((Long) entry.getValue()).longValue() > 300) {
+                    return true;
+                }
+                return false;
         }
-    }
-
-    public rf(df dfVar, Context context, byte b) {
-        this.a = b;
-        this.b = dfVar;
-        this.c = context;
     }
 }

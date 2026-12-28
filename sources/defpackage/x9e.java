@@ -1,25 +1,28 @@
 package defpackage;
-public final class x9e implements a6b {
-    public int a;
-    public boolean b;
-    public final y9e c;
 
-    public x9e(y9e y9eVar) {
-        this.c = y9eVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class x9e extends TLMethod {
+    public TLRPC.TL_inputStickerSetItem new_sticker;
+    public h3c sticker;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void Q(int i, boolean z) {
-        if (this.a != i || this.b != z) {
-            this.a = i;
-            this.b = z;
-            if (i > an.M(20.0f)) {
-                y9e y9eVar = this.c;
-                if (!y9eVar.b0) {
-                    y9eVar.i0.s0 = false;
-                    y9eVar.b0 = true;
-                }
-            }
-        }
+    public final String getName() {
+        return "stickers.replaceSticker";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1184253338);
+        this.sticker.serializeToStream(outputSerializedData);
+        this.new_sticker.serializeToStream(outputSerializedData);
     }
 }

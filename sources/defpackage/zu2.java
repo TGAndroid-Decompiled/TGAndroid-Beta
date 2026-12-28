@@ -1,53 +1,38 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.View;
-public abstract class zu2 extends Activity implements fg6, ia6 {
-    public final hg6 a = new hg6(this);
+import org.telegram.tgnet.ConnectionsManager;
+public final class zu2 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+
+    public zu2(boolean z, int i, int i2) {
+        this.a = (byte) 2;
+        this.c = z;
+        this.b = i;
+        this.d = i2;
+    }
 
     @Override
-    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (sne.d(decorView, keyEvent)) {
-            return true;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.lambda$onPremiumFloodWait$21(this.b, this.c, this.d);
+                return;
+            case 1:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$16(this.b, this.c, this.d);
+                return;
+            default:
+                ConnectionsManager.lambda$onPremiumFloodWait$20(this.c, this.b, this.d);
+                return;
         }
-        return lzg.a(this, decorView, this, keyEvent);
     }
 
-    @Override
-    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (sne.d(decorView, keyEvent)) {
-            return true;
-        }
-        return super.dispatchKeyShortcutEvent(keyEvent);
-    }
-
-    @Override
-    public final boolean i(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        int i = ct9.b;
-        at9.b(this);
-    }
-
-    @Override
-    public void onSaveInstanceState(Bundle bundle) {
-        bundle.getClass();
-        hg6 hg6Var = this.a;
-        hg6Var.d("setCurrentState");
-        hg6Var.f(wf6.c);
-        super.onSaveInstanceState(bundle);
+    public zu2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
     }
 }

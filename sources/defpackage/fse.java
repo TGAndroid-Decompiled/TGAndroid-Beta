@@ -1,38 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
+import androidx.appcompat.widget.Toolbar;
 public final class fse implements Runnable {
     public final byte a;
-    public final VoIPService b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final String f;
+    public final Toolbar b;
 
-    public fse(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
+    public fse(Toolbar toolbar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = arrayList3;
-        this.f = str;
+        this.b = toolbar;
     }
 
     @Override
     public final void run() {
+        n87 n87Var;
         byte b = this.a;
-        String str = this.f;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        ArrayList arrayList3 = this.c;
-        VoIPService voIPService = this.b;
+        Toolbar toolbar = this.b;
         switch (b) {
             case 0:
-                VoIPService.x1(voIPService, arrayList3, arrayList2, arrayList, str);
+                hse hseVar = toolbar.i0;
+                if (hseVar == null) {
+                    n87Var = null;
+                } else {
+                    n87Var = hseVar.b;
+                }
+                if (n87Var != null) {
+                    n87Var.collapseActionView();
+                    return;
+                }
                 return;
             default:
-                VoIPService.D0(voIPService, arrayList3, arrayList2, arrayList, str);
+                toolbar.m();
                 return;
         }
     }

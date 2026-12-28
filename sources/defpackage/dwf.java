@@ -1,15 +1,15 @@
 package defpackage;
+
+import org.telegram.tgnet.RequestTimeDelegate;
 public final class dwf {
-    public static final dwf a;
-    public static final dwf[] b;
+    public final zn2 a;
+    public final y59 b;
+    public final RequestTimeDelegate c;
+    public int d;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new dwf[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
-    }
-
-    public static dwf[] values() {
-        return (dwf[]) b.clone();
+    public dwf(zn2 zn2Var, y59 y59Var, RequestTimeDelegate requestTimeDelegate) {
+        this.a = zn2Var;
+        this.b = y59Var;
+        this.c = requestTimeDelegate;
     }
 }

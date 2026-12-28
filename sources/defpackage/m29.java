@@ -1,34 +1,48 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class m29 extends pja {
-    public final en7 i2;
-    public final gja[] j2;
-    public final PremiumPreviewFragment k2;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class m29 implements d8f {
+    public final byte a;
+    public final q29 b;
+    public final dmc c;
 
-    public m29(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, krd krdVar, int i2, en7 en7Var, gja[] gjaVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, krdVar, i2);
-        this.k2 = premiumPreviewFragment;
-        this.i2 = en7Var;
-        this.j2 = gjaVarArr;
+    public m29(q29 q29Var, dmc dmcVar, byte b) {
+        this.a = b;
+        this.b = q29Var;
+        this.c = dmcVar;
     }
 
     @Override
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.i2.a(l, num);
-        gja gjaVar = this.j2[0];
-        if (gjaVar != null) {
-            this.k2.y0 = null;
-            gjaVar.dismiss();
+    public final void a(Object obj) {
+        byte b = this.a;
+        dmc dmcVar = this.c;
+        q29 q29Var = this.b;
+        switch (b) {
+            case 0:
+                q29Var.a.e.b(new m29(q29Var, dmcVar, (byte) 1), (String) obj);
+                return;
+            default:
+                iqc iqcVar = (iqc) obj;
+                loa loaVar = q29Var.a;
+                e5b e5bVar = loaVar.e;
+                int i = iqcVar.collection_id;
+                e5bVar.getClass();
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(dmcVar);
+                e5bVar.a(i, arrayList);
+                loaVar.f(true);
+                sff sffVar = loaVar.n;
+                int i2 = iqcVar.collection_id;
+                sffVar.f(i2, loaVar.e.f(i2) + 1);
+                e eVar = loaVar.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).H3(true);
+                }
+                loaVar.r();
+                u41.b0(eVar).R(dmcVar.gift.getDocument(), nm.X2(ki6.a0(null, null, 2131750273, c3b.s1(dmcVar.gift), iqcVar.title))).j();
+                return;
         }
     }
 }

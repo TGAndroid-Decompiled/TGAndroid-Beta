@@ -1,57 +1,81 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class meh {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class meh extends c4 {
+    public static final Parcelable.Creator<meh> CREATOR = new sjh((byte) 4);
+    public final boolean a;
+    public final rch b;
+
+    public meh(boolean z, rch rchVar) {
+        this.a = z;
+        this.b = rchVar;
+    }
+
+    public final JSONObject b() {
+        byte[] p;
+        try {
+            JSONObject jSONObject = new JSONObject();
+            if (this.a) {
+                jSONObject.put("enabled", true);
             }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
+            rch rchVar = this.b;
+            if (rchVar == null) {
+                p = null;
             } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String n = qz6.n(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(n), (Throwable) e);
-                    j = w50.j("<", n, " threw ", e.getClass().getName(), ">");
+                p = rchVar.p();
+            }
+            if (p != null) {
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
+                if (p.length == 64) {
+                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
                 }
+                jSONObject.put("results", jSONObject2);
             }
-            objArr[i2] = j;
-            i2++;
+            return jSONObject;
+        } catch (JSONException e) {
+            wte.i("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
+            return null;
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof meh) {
+            meh mehVar = (meh) obj;
+            if (this.a == mehVar.a && tth.a(this.b, mehVar.b)) {
+                return true;
             }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+            return false;
         }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    }
+
+    public final String toString() {
+        return ss6.o("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        byte[] p;
+        int r = wwh.r(parcel, 20293);
+        wwh.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        rch rchVar = this.b;
+        if (rchVar == null) {
+            p = null;
+        } else {
+            p = rchVar.p();
         }
-        return sb.toString();
+        wwh.c(parcel, 2, p);
+        wwh.s(parcel, r);
     }
 }

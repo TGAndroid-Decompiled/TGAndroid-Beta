@@ -1,59 +1,68 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-public final class qz5 {
-    public String a;
-    public final boolean b;
-    public Bitmap c;
-    public Drawable d;
-    public int e;
+import android.content.Context;
+import android.view.View;
+public final class qz5 extends kf9 {
+    public final byte i3;
+    public int j3;
+    public final Object k3;
 
-    public qz5(Bitmap bitmap, String str, int i) {
-        this.c = bitmap;
-        this.a = str;
-        this.e = i;
-        if (str != null) {
-            nz5.z().D(this.a);
-        }
+    public qz5(byte b, Context context, Object obj) {
+        super(context, null);
+        this.i3 = b;
+        this.k3 = obj;
     }
 
-    public final void a() {
-        Bitmap bitmap;
-        if (this.a == null) {
-            if (this.b && (bitmap = this.c) != null) {
-                bitmap.recycle();
-            }
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        boolean l = nz5.z().l(this.a);
-        if (!nz5.z().F(this.a, false) && l) {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            } else {
-                Drawable drawable = this.d;
-                if (drawable != null) {
-                    if (drawable instanceof qj9) {
-                        ((qj9) drawable).y(false);
-                    } else if (drawable instanceof fo) {
-                        ((fo) drawable).u();
-                    } else if (drawable instanceof BitmapDrawable) {
-                        ((BitmapDrawable) drawable).getBitmap().recycle();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        f9b f9bVar;
+        byte b = this.i3;
+        Object obj = this.k3;
+        switch (b) {
+            case 0:
+                b06 b06Var = (b06) obj;
+                qz5 qz5Var = b06Var.O1;
+                if (this.j3 != View.MeasureSpec.getSize(i2)) {
+                    this.j3 = View.MeasureSpec.getSize(i2);
+                    b06Var.T1 = true;
+                    qz5Var.setPadding(0, 0, 0, 0);
+                    b06Var.T1 = false;
+                    measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
+                    int measuredHeight = getMeasuredHeight();
+                    int i3 = this.j3;
+                    int i4 = (int) ((i3 / 5.0f) * 2.0f);
+                    if (i4 < nm.M(60.0f) + (i3 - measuredHeight)) {
+                        i4 = this.j3 - measuredHeight;
                     }
+                    b06Var.T1 = true;
+                    qz5Var.setPadding(0, i4, 0, 0);
+                    b06Var.T1 = false;
+                    measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
                 }
-            }
+                super.onMeasure(i, i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                if (this.j3 != getMeasuredHeight() && (f9bVar = ((z9b) obj).a0) != null) {
+                    f9bVar.f();
+                }
+                this.j3 = getMeasuredHeight();
+                return;
         }
-        this.a = null;
-        this.c = null;
-        this.d = null;
     }
 
-    public qz5(Bitmap bitmap) {
-        this.c = bitmap;
-        this.b = true;
+    @Override
+    public final void requestLayout() {
+        switch (this.i3) {
+            case 0:
+                if (!((b06) this.k3).T1) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                super.requestLayout();
+                return;
+        }
     }
 }

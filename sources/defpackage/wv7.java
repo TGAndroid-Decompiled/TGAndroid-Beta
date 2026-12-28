@@ -1,80 +1,72 @@
 package defpackage;
-public final class wv7 implements z14 {
-    public String e;
-    public z5e f;
-    public boolean i;
-    public int k;
-    public int l;
-    public int n;
-    public int o;
-    public int s;
-    public boolean u;
-    public byte d = 0;
-    public final te8 a = new te8(2, new byte[15]);
-    public final xg1 b = new xg1();
-    public final te8 c = new te8();
-    public final j21 p = new j21();
-    public int q = -2147483647;
-    public int r = -1;
-    public long t = -1;
-    public boolean j = true;
-    public boolean m = true;
-    public double g = -9.223372036854776E18d;
-    public double h = -9.223372036854776E18d;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+public final class wv7 extends ArrayList {
+    public HashSet a;
 
     @Override
-    public final void a(defpackage.te8 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wv7.a(te8):void");
-    }
-
-    @Override
-    public final void c() {
-        this.d = (byte) 0;
-        this.l = 0;
-        this.a.K(2);
-        this.n = 0;
-        this.o = 0;
-        this.q = -2147483647;
-        this.r = -1;
-        this.s = 0;
-        this.t = -1L;
-        this.u = false;
-        this.i = false;
-        this.m = true;
-        this.j = true;
-        this.g = -9.223372036854776E18d;
-        this.h = -9.223372036854776E18d;
-    }
-
-    @Override
-    public final void f(int i, long j) {
-        this.k = i;
-        if (!this.j && (this.o != 0 || !this.m)) {
-            this.i = true;
+    public final boolean add(Object obj) {
+        if (this.a.add(obj)) {
+            return super.add(obj);
         }
-        if (j != -9223372036854775807L) {
-            if (this.i) {
-                this.h = j;
-            } else {
-                this.g = j;
+        return false;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        boolean z = false;
+        for (Object obj : collection) {
+            if (add(obj)) {
+                z = true;
             }
         }
+        return z;
     }
 
     @Override
-    public final void g(of4 of4Var, vae vaeVar) {
-        vaeVar.a();
-        vaeVar.b();
-        this.e = vaeVar.e;
-        vaeVar.b();
-        this.f = of4Var.E0(vaeVar.d, 1);
+    public final void clear() {
+        this.a.clear();
+        super.clear();
     }
 
     @Override
-    public final void d() {
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj);
     }
 
     @Override
-    public final void e() {
+    public final boolean remove(Object obj) {
+        if (this.a.remove(obj)) {
+            return super.remove(obj);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        if (this.a.add(obj)) {
+            super.add(i, obj);
+        }
+    }
+
+    @Override
+    public final Object remove(int i) {
+        Object remove = super.remove(i);
+        if (remove != null) {
+            this.a.remove(remove);
+        }
+        return remove;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 }

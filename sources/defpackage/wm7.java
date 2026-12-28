@@ -1,62 +1,48 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class wm7 implements RequestDelegate {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final Object d;
-    public final Object e;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
+public abstract class wm7 {
+    public static final SecureRandom a = new SecureRandom();
 
-    public wm7(Object obj, int i, int i2, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
-        this.e = obj2;
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException unused) {
+            return null;
+        }
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                kq7 kq7Var = (kq7) obj2;
-                il7 il7Var = (il7) obj;
-                if (tL_error == null) {
-                    TLRPC.messages_Dialogs messages_dialogs = (TLRPC.messages_Dialogs) tLObject;
-                    kq7Var.a4(messages_dialogs, null, null, this.b, 0, this.c, 0, false, false, false);
-                    if (il7Var != null && messages_dialogs.dialogs.isEmpty()) {
-                        an.h3(il7Var);
-                        return;
-                    }
-                    return;
+    public static String b(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        while (true) {
+            int read = inputStream.read();
+            if (read == -1) {
+                if (byteArrayOutputStream.size() == 0) {
+                    return null;
                 }
-                return;
-            case 1:
-                p0b p0bVar = (p0b) obj2;
-                String str = (String) obj;
-                ArrayList arrayList = new ArrayList();
-                if (tL_error == null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    for (int i = 0; i < messages_messages.messages.size(); i++) {
-                        TLRPC.Message message = messages_messages.messages.get(i);
-                        int i2 = this.b;
-                        if (i2 == 0 || message.id <= i2) {
-                            arrayList.add(new vh7(p0bVar.w.k1.getCurrentAccount(), message, false, true));
-                        }
-                    }
+            } else if (read == 10) {
+                break;
+            } else if (read != 13) {
+                byteArrayOutputStream.write(read);
+            } else {
+                int read2 = inputStream.read();
+                if (read2 == -1) {
+                    byteArrayOutputStream.write(read);
+                    break;
+                } else if (read2 == 10) {
+                    break;
+                } else {
+                    byteArrayOutputStream.write(read);
+                    byteArrayOutputStream.write(read2);
                 }
-                an.h3(new ixa(p0bVar, this.c, arrayList, str, (byte) 4));
-                return;
-            default:
-                an.h3(new a21(tLObject, (pu9) obj2, this.b, this.c, (String) obj));
-                return;
+            }
         }
+        return byteArrayOutputStream.toString("UTF-8");
     }
 }

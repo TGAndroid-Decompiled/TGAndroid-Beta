@@ -1,14 +1,24 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class z7c extends w7c {
+public class z7c extends x7c {
+    public static final int constructor = -427863538;
+    public String emoticon;
+
     @Override
-    public final String getName() {
-        return "securePasswordKdfAlgoUnknown";
+    public String getName() {
+        return "inputStickerSetDice";
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(4883767);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.emoticon = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-427863538);
+        outputSerializedData.writeString(this.emoticon);
     }
 }

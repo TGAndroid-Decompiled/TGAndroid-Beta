@@ -1,188 +1,102 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.widget.ImageView;
-import org.json.JSONObject;
+import android.content.Context;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import android.view.View;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.b;
-import org.telegram.ui.Wallet.c;
-public final class xq1 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+public final class xq1 extends p38 {
+    public final int c;
+    public final SparseArray d;
+    public final boolean e;
+    public final List f;
+    public final xa7 g;
+    public final qb9 h;
+    public final xa7 i;
+    public final SparseIntArray j;
+    public final int k;
+    public final dff l;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout m;
+    public final int[] n;
+    public final int o;
+    public final yv1 p;
 
-    public xq1(e eVar, TLRPC.TL_error tL_error, f31 f31Var, df dfVar) {
-        this.a = (byte) 21;
-        this.c = eVar;
-        this.d = tL_error;
-        this.b = f31Var;
-        this.e = dfVar;
-    }
-
-    private final void a() {
-        ((wn1) this.d).X0(((j55) this.c).a, (TLRPC.TL_premiumGiftOption) this.e, (String) this.b);
-    }
-
-    private final void b() {
-        e eVar = (e) this.c;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
-        f31 f31Var = (f31) this.b;
-        df dfVar = (df) this.e;
-        if (eVar != null && tL_error != null) {
-            x51.b0(eVar).g0(tL_error, false);
-        }
-        if ((eVar instanceof rx1) && tL_error == null) {
-            ((rx1) eVar).Tc();
-        }
-        f31Var.c(false);
-        dfVar.dismiss();
-    }
-
-    private final void c() {
-        TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.e;
-        b bVar = (b) this.b;
-        ((re5) this.d).close();
-        c.V("disable backup: fail!");
-        wallettransaction.pending = false;
-        wallettransaction.failed = true;
-        bVar.l();
-        bVar.j();
-        bVar.h();
-        ((c) this.c).g0();
-    }
-
-    private final void d() {
-        me5 me5Var;
-        c cVar = (c) this.c;
-        TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.d;
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.e;
-        b bVar = (b) this.b;
-        if (!wallettransaction.pending && !wallettransaction.failed && !TextUtils.isEmpty(wallettransaction.id)) {
-            return;
-        }
-        wallettransaction.pending = false;
-        wallettransaction.failed = true;
-        cVar.r.remove(wallettransaction);
-        qhe qheVar = (qhe) cVar.q.remove(wallettransaction);
-        if (qheVar != null) {
-            qheVar.a(Boolean.FALSE);
-        }
-        if (nftitem != null && (me5Var = cVar.o) != null) {
-            me5Var.i(wallettransaction);
-        }
-        bVar.l();
-        bVar.j();
-        bVar.h();
-        cVar.g0();
-    }
-
-    private final void e() {
-        byte[] bArr = (byte[]) this.c;
-        ee5 ee5Var = (ee5) this.d;
-        String str = (String) this.e;
-        pg5 pg5Var = (pg5) this.b;
-        if (bArr == null) {
-            ee5Var.a(str);
-        } else {
-            pg5Var.a(bArr);
-        }
-    }
-
-    private final void f() {
-        String h;
-        JSONObject jSONObject;
-        wg5 wg5Var = (wg5) this.c;
-        re5 re5Var = (re5) this.d;
-        tg5 tg5Var = (tg5) this.e;
-        ee5 ee5Var = (ee5) this.b;
-        try {
-            jSONObject = WalletEngine2.signData(re5Var, tg5Var.a, tg5Var.h, tg5Var.g, d6h.c(tg5Var.k), wg5.n(tg5Var.a.manifest.url), wg5Var.f.getCurrentTime());
-            h = null;
-        } catch (Exception e) {
-            h = wg5.h("sign data", e);
-            jSONObject = null;
-        }
-        an.h3(new ul7(wg5Var, tg5Var, re5Var, ee5Var, jSONObject, h, (byte) 16));
-    }
-
-    private final void g() {
-        ((wg5) this.c).l((TL_wallet.tonConnectSession) this.d, (String) this.e, (z92) this.b);
-    }
-
-    private final void h() {
-        byte[] bArr;
-        wg5 wg5Var = (wg5) this.c;
-        sg5 sg5Var = (sg5) this.d;
-        eq3 eq3Var = (eq3) this.e;
-        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) this.b;
-        c cVar = wg5Var.b;
-        String A = cVar.A();
-        byte[] G = cVar.G();
-        if (G == null) {
-            bArr = null;
-        } else {
-            bArr = (byte[]) G.clone();
-        }
-        byte[] bArr2 = bArr;
-        ee5 ee5Var = new ee5(sg5Var, eq3Var, (byte) 4);
-        if (A != null && bArr2 != null) {
-            cVar.H(true, false, false, new uf5(wg5Var, ee5Var, tonconnectsession, A, bArr2, sg5Var, (byte) 0));
-        } else {
-            ee5Var.a("Wallet is not ready");
-        }
-    }
-
-    private final void i() {
-        int i;
-        boolean z;
-        int i2;
-        jh5 jh5Var = (jh5) this.c;
-        z71 z71Var = (z71) this.d;
-        int[] iArr = (int[]) this.e;
-        z71 z71Var2 = (z71) this.b;
-        boolean a = jh5Var.a();
-        boolean z2 = false;
-        if (iArr[0] == 2) {
-            i = 2131742350;
-        } else {
-            i = 2131742611;
-        }
-        z71Var.setText(qo6.M0(i, null));
-        if (!a && !jh5Var.d && ((i2 = iArr[0]) == 1 || i2 == 2)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        z71Var.setEnabled(z);
-        if (!a && !jh5Var.d) {
-            z2 = true;
-        }
-        z71Var2.setEnabled(z2);
+    public xq1(yv1 yv1Var, int i, SparseArray sparseArray, boolean z, List list, xa7 xa7Var, qb9 qb9Var, xa7 xa7Var2, SparseIntArray sparseIntArray, int i2, dff dffVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
+        this.p = yv1Var;
+        this.c = i;
+        this.d = sparseArray;
+        this.e = z;
+        this.f = list;
+        this.g = xa7Var;
+        this.h = qb9Var;
+        this.i = xa7Var2;
+        this.j = sparseIntArray;
+        this.k = i2;
+        this.l = dffVar;
+        this.m = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.n = iArr;
+        this.o = i3;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xq1.run():void");
+    public final void a(dff dffVar, Object obj) {
+        dffVar.removeView((View) obj);
     }
 
-    public xq1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = obj4;
+    @Override
+    public final int b() {
+        return this.c;
     }
 
-    public xq1(long[] jArr, boolean[] zArr, ImageView imageView, ImageView imageView2) {
-        this.a = (byte) 1;
-        this.c = jArr;
-        this.b = zArr;
-        this.d = imageView;
-        this.e = imageView2;
+    @Override
+    public final Object e(dff dffVar, int i) {
+        int i2;
+        TLRPC.ReactionCount reactionCount;
+        int i3;
+        SparseArray sparseArray = this.d;
+        View view = (View) sparseArray.get(i);
+        if (view != null) {
+            dffVar.addView(view);
+            return view;
+        }
+        if (this.e) {
+            i2 = i - 1;
+        } else {
+            i2 = i;
+        }
+        if (i2 >= 0) {
+            reactionCount = (TLRPC.ReactionCount) this.f.get(i2);
+        } else {
+            reactionCount = null;
+        }
+        TLRPC.ReactionCount reactionCount2 = reactionCount;
+        Context context = dffVar.getContext();
+        yv1 yv1Var = this.p;
+        wv1 wv1Var = yv1Var.Na;
+        i3 = ((e) yv1Var).currentAccount;
+        dc9 dc9Var = new dc9(context, wv1Var, i3, this.g, reactionCount2, true);
+        qb9 qb9Var = this.h;
+        dc9Var.d(qb9Var.getSeenUsers());
+        dc9Var.K = new ld1(this, (byte) 8);
+        dc9Var.I = new y11(this, this.i, (byte) 16);
+        dc9Var.H = new qo0(this.j, i, this.k, this.l, this.m, this.n);
+        if (i2 < 0) {
+            dc9Var.setPredictiveCount(this.o);
+            qb9Var.setSeenCallback(new px(dc9Var, (byte) 3));
+        }
+        dffVar.addView(dc9Var);
+        sparseArray.put(i, dc9Var);
+        return dc9Var;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
+        }
+        return false;
     }
 }

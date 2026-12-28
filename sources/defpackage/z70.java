@@ -1,10 +1,10 @@
 package defpackage;
-public final class z70 implements t68 {
+public final class z70 implements mz7 {
     public static final z70 a = new Object();
-    public static final cj4 b = cj4.c("logRequest");
+    public static final kf4 b = kf4.c("trigger");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((u68) obj2).a(b, ((qa0) ((tj0) obj)).a);
+        ((nz7) obj2).e(b, ((na0) ((b13) obj)).a);
     }
 }

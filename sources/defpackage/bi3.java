@@ -1,49 +1,74 @@
 package defpackage;
+public final class bi3 {
+    public final z89 a;
+    public final byte b;
+    public final byte c;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.ArrayList;
-public class bi3 implements cs9 {
-    public final Context a;
-    public final qa3 b;
-    public boolean c = false;
-
-    public bi3(Context context) {
-        this.a = context;
-        this.b = new qa3(context);
+    public bi3(z89 z89Var, int i, int i2) {
+        hvh.a(z89Var, "Null dependency anInterface.");
+        this.a = z89Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void a(nj0 nj0Var) {
-        byte b = nj0Var.b;
+    public static bi3 a(z89 z89Var) {
+        return new bi3(z89Var, 1, 0);
     }
 
-    @Override
-    public final nj0[] b(Handler handler, nd4 nd4Var, nd4 nd4Var2, nd4 nd4Var3, nd4 nd4Var4) {
-        ArrayList arrayList = new ArrayList();
-        e(this.a, this.c ? 1 : 0, handler, nd4Var, arrayList);
-        Context context = this.a;
-        c(this.a, this.c ? 1 : 0, d(context), handler, nd4Var2, arrayList);
-        arrayList.add(new lpd(nd4Var3, handler.getLooper()));
-        Looper looper = handler.getLooper();
-        for (int i = 0; i < 4; i++) {
-            arrayList.add(new rt7(nd4Var4, looper));
+    public static bi3 b(Class cls) {
+        return new bi3(1, 0, cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof bi3) {
+            bi3 bi3Var = (bi3) obj;
+            if (this.a.equals(bi3Var.a) && this.b == bi3Var.b && this.c == bi3Var.c) {
+                return true;
+            }
+            return false;
         }
-        arrayList.add(new ad1());
-        arrayList.add(new yz5(new om0(context, (byte) 0)));
-        return (nj0[]) arrayList.toArray(new nj0[0]);
+        return false;
     }
 
-    public void c(android.content.Context r14, int r15, defpackage.p60 r16, android.os.Handler r17, defpackage.nd4 r18, java.util.ArrayList r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bi3.c(android.content.Context, int, p60, android.os.Handler, nd4, java.util.ArrayList):void");
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c;
     }
 
-    public of3 d(Context context) {
-        return new s50(context, (byte) 2).b();
+    public final String toString() {
+        String str;
+        String str2;
+        StringBuilder sb = new StringBuilder("Dependency{anInterface=");
+        sb.append(this.a);
+        sb.append(", type=");
+        byte b = this.b;
+        if (b == 1) {
+            str = "required";
+        } else if (b == 0) {
+            str = "optional";
+        } else {
+            str = "set";
+        }
+        sb.append(str);
+        sb.append(", injection=");
+        byte b2 = this.c;
+        if (b2 != 0) {
+            if (b2 != 1) {
+                if (b2 == 2) {
+                    str2 = "deferred";
+                } else {
+                    yl7.j(emb.j(b2, "Unsupported injection: "));
+                    return null;
+                }
+            } else {
+                str2 = "provider";
+            }
+        } else {
+            str2 = "direct";
+        }
+        return h50.k(sb, str2, "}");
     }
 
-    public void e(android.content.Context r18, int r19, android.os.Handler r20, defpackage.nd4 r21, java.util.ArrayList r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bi3.e(android.content.Context, int, android.os.Handler, nd4, java.util.ArrayList):void");
+    public bi3(int i, int i2, Class cls) {
+        this(z89.a(cls), i, i2);
     }
 }

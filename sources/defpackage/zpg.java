@@ -1,6 +1,12 @@
 package defpackage;
+
+import java.io.IOException;
 public abstract class zpg {
-    public static defpackage.ow4 a(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zpg.a(android.content.Context):ow4");
+    public static void a(Appendable appendable, char c) {
+        try {
+            appendable.append(c);
+        } catch (IOException e) {
+            wte.l(e);
+        }
     }
 }

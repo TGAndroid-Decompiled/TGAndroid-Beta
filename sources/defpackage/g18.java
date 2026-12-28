@@ -1,29 +1,35 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
-import android.widget.LinearLayout;
-public final class g18 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final LinearLayout a;
-    public final int[] b;
-    public final int c;
-    public final int d;
-    public final ValueAnimator[] e;
-    public final float[] f;
-    public final y66 h;
+import android.content.DialogInterface;
+public final class g18 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final boolean[] b;
+    public final long c;
 
-    public g18(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, y66 y66Var) {
-        this.a = linearLayout;
-        this.b = iArr;
-        this.c = i;
-        this.d = i2;
-        this.e = valueAnimatorArr;
-        this.f = fArr;
-        this.h = y66Var;
+    public g18(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
     }
 
     @Override
-    public final void onGlobalLayout() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g18.onGlobalLayout():void");
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        long j = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    l18.g(j);
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    l18.g(j);
+                    return;
+                }
+                return;
+        }
     }
 }

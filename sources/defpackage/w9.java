@@ -1,50 +1,51 @@
 package defpackage;
-
-import android.content.Intent;
-import java.util.ArrayList;
-import java.util.Iterator;
 public final class w9 {
     public final byte a;
+    public final String b;
+    public final u9 c;
+    public final fs2 d;
 
-    public final Object a(Intent intent, int i) {
-        boolean z;
-        switch (this.a) {
+    public w9(fs2 fs2Var, String str, u9 u9Var, byte b) {
+        this.a = b;
+        this.d = fs2Var;
+        this.b = str;
+        this.c = u9Var;
+    }
+
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.b;
+        fs2 fs2Var = this.d;
+        u9 u9Var = this.c;
+        switch (b) {
             case 0:
-                if (i == -1 && intent != null) {
-                    String[] stringArrayExtra = intent.getStringArrayExtra("androidx.activity.result.contract.extra.PERMISSIONS");
-                    int[] intArrayExtra = intent.getIntArrayExtra("androidx.activity.result.contract.extra.PERMISSION_GRANT_RESULTS");
-                    if (intArrayExtra != null && stringArrayExtra != null) {
-                        ArrayList arrayList = new ArrayList(intArrayExtra.length);
-                        for (int i2 : intArrayExtra) {
-                            if (i2 == 0) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            arrayList.add(Boolean.valueOf(z));
-                        }
-                        ArrayList arrayList2 = new ArrayList();
-                        for (String str : stringArrayExtra) {
-                            if (str != null) {
-                                arrayList2.add(str);
-                            }
-                        }
-                        Iterator it = arrayList2.iterator();
-                        Iterator it2 = arrayList.iterator();
-                        ArrayList arrayList3 = new ArrayList(Math.min(dq2.c(arrayList2, 10), dq2.c(arrayList, 10)));
-                        while (it.hasNext() && it2.hasNext()) {
-                            arrayList3.add(new ge8(it.next(), it2.next()));
-                        }
-                        return ny6.e(arrayList3);
+                Integer num = (Integer) fs2Var.b.get(str);
+                if (num != null) {
+                    fs2Var.d.add(str);
+                    try {
+                        fs2Var.b(num.intValue(), u9Var, obj);
+                        return;
+                    } catch (Exception e) {
+                        fs2Var.d.remove(str);
+                        throw e;
                     }
                 }
-                return t94.a;
-            case 1:
-                return new t9(intent, i);
-            case 2:
-                return new t9(intent, i);
+                fn4.h("Attempting to launch an unregistered ActivityResultLauncher with contract ", u9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
+                return;
             default:
-                return new t9(intent, i);
+                Integer num2 = (Integer) fs2Var.b.get(str);
+                if (num2 != null) {
+                    fs2Var.d.add(str);
+                    try {
+                        fs2Var.b(num2.intValue(), u9Var, obj);
+                        return;
+                    } catch (Exception e2) {
+                        fs2Var.d.remove(str);
+                        throw e2;
+                    }
+                }
+                fn4.h("Attempting to launch an unregistered ActivityResultLauncher with contract ", u9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
+                return;
         }
     }
 }

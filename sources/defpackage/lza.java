@@ -1,17 +1,15 @@
 package defpackage;
+public final class lza implements Runnable {
+    public final byte a;
+    public final c3b b;
 
-import android.content.Context;
-public final class lza extends hmb {
-    public final s1b O;
-
-    public lza(s1b s1bVar, Context context, jza jzaVar, krd krdVar) {
-        super(context, jzaVar, 1, krdVar);
-        this.O = s1bVar;
+    public lza(c3b c3bVar, byte b) {
+        this.a = b;
+        this.b = c3bVar;
     }
 
     @Override
-    public final void a() {
-        invalidate();
-        this.O.Q0();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lza.run():void");
     }
 }

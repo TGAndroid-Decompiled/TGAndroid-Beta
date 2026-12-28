@@ -1,18 +1,32 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class vof implements qv9 {
-    public final byte a;
-    public final Status b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class vof extends AnimatorListenerAdapter {
+    public final v22 a;
+    public final hpf b;
+    public final wof c;
 
-    public vof(Status status, byte b) {
-        this.a = b;
-        this.b = status;
+    public vof(wof wofVar, v22 v22Var, hpf hpfVar) {
+        this.c = wofVar;
+        this.a = v22Var;
+        this.b = hpfVar;
     }
 
     @Override
-    public final Status a() {
-        byte b = this.a;
-        return this.b;
+    public final void onAnimationCancel(Animator animator) {
+        this.c.a(false);
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        this.c.a(true);
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            nm.x1(this.b);
+        }
     }
 }

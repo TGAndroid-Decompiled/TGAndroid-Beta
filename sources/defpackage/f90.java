@@ -1,19 +1,18 @@
 package defpackage;
-public final class f90 implements t68 {
+public final class f90 implements mz7 {
     public static final f90 a = new Object();
-    public static final cj4 b = cj4.c("rolloutVariant");
-    public static final cj4 c = cj4.c("parameterKey");
-    public static final cj4 d = cj4.c("parameterValue");
-    public static final cj4 e = cj4.c("templateVersion");
+    public static final kf4 b = new kf4("window", h50.o(h50.n(e59.class, new hz(1))));
+    public static final kf4 c = new kf4("logSourceMetrics", h50.o(h50.n(e59.class, new hz(2))));
+    public static final kf4 d = new kf4("globalMetrics", h50.o(h50.n(e59.class, new hz(3))));
+    public static final kf4 e = new kf4("appNamespace", h50.o(h50.n(e59.class, new hz(4))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        m43 m43Var = (m43) obj;
-        u68 u68Var = (u68) obj2;
-        u68Var.a(b, ((ac0) m43Var).a);
-        ac0 ac0Var = (ac0) m43Var;
-        u68Var.a(c, ac0Var.b);
-        u68Var.a(d, ac0Var.c);
-        u68Var.g(e, ac0Var.d);
+        al2 al2Var = (al2) obj;
+        nz7 nz7Var = (nz7) obj2;
+        nz7Var.a(b, al2Var.a);
+        nz7Var.a(c, al2Var.b);
+        nz7Var.a(d, al2Var.c);
+        nz7Var.a(e, al2Var.d);
     }
 }

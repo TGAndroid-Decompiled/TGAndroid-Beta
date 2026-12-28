@@ -1,166 +1,77 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.SweepGradient;
-import android.os.Build;
-public final class x3a {
-    public static float i;
-    public static float j;
-    public final Paint a = new Paint(1);
-    public final Paint b;
-    public final SweepGradient[] c;
-    public int d;
-    public final Matrix e;
-    private final Path f;
-    public final RectF g;
-    public final RectF h;
+import java.util.ArrayList;
+public final class x3a implements Runnable {
+    public final byte a = 1;
+    public final e4a b;
+    public final String c;
+    public final ArrayList d;
+    public final ArrayList e;
 
-    public x3a() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new SweepGradient[4];
-        this.d = -1;
-        this.e = new Matrix();
-        this.f = new Path();
-        this.g = new RectF();
-        this.h = new RectF();
-        paint.setStyle(Paint.Style.STROKE);
+    public x3a(e4a e4aVar, String str, ArrayList arrayList, ArrayList arrayList2) {
+        this.b = e4aVar;
+        this.c = str;
+        this.d = arrayList;
+        this.e = arrayList2;
     }
 
-    public final void a(float f, float f2, int i2, Canvas canvas, RectF rectF) {
-        int i3;
-        float f3;
-        float f4;
-        float f5;
-        float f6 = 0.004f;
-        if (f2 > 0.004f && !ug9.a(f, f2, i2, canvas, rectF)) {
-            int i4 = this.d;
-            float[][] fArr = wof.a;
-            int i5 = 4;
-            SweepGradient[] sweepGradientArr = this.c;
-            int i6 = 1;
-            if (i4 != 1) {
-                this.d = 1;
-                int i7 = 0;
-                while (i7 < i5) {
-                    float[] fArr2 = fArr[i7];
-                    int[] iArr = new int[73];
-                    float f7 = f6;
-                    float[] fArr3 = new float[73];
-                    int i8 = i5;
-                    int i9 = 0;
-                    for (int i10 = 73; i9 < i10; i10 = 73) {
-                        int i11 = i6;
-                        double radians = Math.toRadians(i9 * 5);
-                        int[] iArr2 = iArr;
-                        SweepGradient[] sweepGradientArr2 = sweepGradientArr;
-                        float pow = (float) Math.pow(Math.abs(Math.cos(radians)), fArr2[6]);
-                        if (((float) Math.sin(radians)) < 0.0f) {
-                            f5 = fArr2[11];
-                        } else {
-                            f5 = fArr2[12];
-                        }
-                        float f8 = f5 / 100.0f;
-                        iArr2[i9] = ((int) ((Math.max(0.0f, Math.min(1.0f, (((fArr2[5] / 100.0f) - f8) * pow) + f8)) * 255.0f) + 0.5f)) << 24;
-                        fArr3[i9] = i9 / 72.0f;
-                        i9++;
-                        i6 = i11;
-                        iArr = iArr2;
-                        sweepGradientArr = sweepGradientArr2;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        String str = this.c;
+        e4a e4aVar = this.b;
+        switch (b) {
+            case 0:
+                int i = e4aVar.d;
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    String D = og4.D(((xa7) arrayList2.get(i2)).I0());
+                    if (D != null && D.toLowerCase().contains(str)) {
+                        xa7 xa7Var = new xa7(i, ((xa7) arrayList2.get(i2)).k, false, false);
+                        xa7Var.z0 = ((xa7) arrayList2.get(i2)).z0;
+                        xa7Var.Z5(e4aVar.O, true);
+                        arrayList3.add(xa7Var);
                     }
-                    SweepGradient[] sweepGradientArr3 = sweepGradientArr;
-                    sweepGradientArr3[i7] = new SweepGradient(0.0f, 0.0f, iArr, fArr3);
-                    i7++;
-                    f6 = f7;
-                    i5 = i8;
-                    sweepGradientArr = sweepGradientArr3;
                 }
-            }
-            float f9 = f6;
-            int i12 = i5;
-            SweepGradient[] sweepGradientArr4 = sweepGradientArr;
-            int i13 = i6;
-            float[] fArr4 = fArr[i2];
-            float f10 = i;
-            float f11 = j;
-            float O = an.O(fArr4[8]);
-            RectF rectF2 = this.g;
-            rectF2.set(rectF);
-            rectF2.inset(O, O);
-            float max = Math.max(0.0f, f - O);
-            Matrix matrix = this.e;
-            matrix.setRotate(f10);
-            matrix.postScale(rectF2.width() / Math.max(1.0f, rectF2.height()), 1.0f);
-            matrix.postTranslate(rectF2.centerX(), rectF2.centerY());
-            float O2 = an.O(fArr4[i12]);
-            int i14 = (O2 > 0.05f ? 1 : (O2 == 0.05f ? 0 : -1));
-            RectF rectF3 = this.h;
-            if (i14 > 0) {
-                sweepGradientArr4[i2].setLocalMatrix(matrix);
-                SweepGradient sweepGradient = sweepGradientArr4[i2];
-                Paint paint = this.b;
-                paint.setShader(sweepGradient);
-                paint.setColor(-1);
-                paint.setAlpha((int) (f2 * 255.0f));
-                paint.setStrokeWidth(O2);
-                rectF3.set(rectF2);
-                float f12 = (-O2) / 2.0f;
-                rectF3.inset(f12, f12);
-                float f13 = (O2 / 2.0f) + max;
-                canvas.drawRoundRect(rectF3, f13, f13, paint);
-                paint.setShader(null);
-            }
-            double radians2 = Math.toRadians(f10);
-            float f14 = (float) (-Math.sin(radians2));
-            float cos = (float) Math.cos(radians2);
-            float O3 = an.O(fArr4[0]);
-            float O4 = an.O(fArr4[2]);
-            float min = Math.min(1.0f, (fArr4[i13] / 100.0f) * (f11 + 1.0f));
-            float min2 = Math.min(1.0f, (1.0f - f11) * (fArr4[3] / 100.0f));
-            if (Build.VERSION.SDK_INT >= 29) {
-                i3 = i13;
-            } else {
-                i3 = 0;
-            }
-            float min3 = Math.min(max, Math.min(rectF2.width(), rectF2.height()) / 2.0f);
-            int i15 = 0;
-            for (int i16 = 2; i15 < i16; i16 = 2) {
-                if (i15 == 0) {
-                    f3 = O3;
-                    f4 = min;
-                } else {
-                    f3 = -O4;
-                    f4 = min2;
-                }
-                if (f4 > f9 && Math.abs(f3) >= 0.1f) {
-                    rectF3.set(rectF2);
-                    rectF3.offset(f14 * f3, f3 * cos);
-                    this.f.rewind();
-                    this.f.addRoundRect(rectF3, min3, min3, Path.Direction.CW);
-                    canvas.save();
-                    k00.f(canvas, this.f);
-                    Paint paint2 = this.a;
-                    if (i3 != 0) {
-                        int round = Math.round(Math.min(1.0f, f4) * 255.0f);
-                        paint2.setColor((round << 16) | (-16777216) | (round << 8) | round);
-                        paint2.setAlpha((int) (f2 * 255.0f));
-                        k00.w(i13, paint2);
-                    } else {
-                        paint2.setColor(-1);
-                        paint2.setAlpha((int) (f4 * 255.0f * f2));
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    String D2 = og4.D(((xa7) arrayList.get(i3)).I0());
+                    if (D2 != null && D2.toLowerCase().contains(str)) {
+                        xa7 xa7Var2 = new xa7(i, ((xa7) arrayList.get(i3)).k, false, false);
+                        xa7Var2.z0 = ((xa7) arrayList.get(i3)).z0;
+                        xa7Var2.Z5(e4aVar.O, true);
+                        arrayList4.add(xa7Var2);
                     }
-                    canvas.drawRoundRect(rectF2, min3, min3, paint2);
-                    if (i3 != 0) {
-                        k00.w(0, paint2);
-                    }
-                    canvas.restore();
                 }
-                i15++;
-            }
+                nm.h3(new x3a(e4aVar, str, arrayList3, arrayList4));
+                return;
+            default:
+                zab zabVar = e4aVar.a;
+                if (str.equals(e4aVar.P)) {
+                    if (e4aVar.r == 0) {
+                        e4aVar.R.b(0);
+                    }
+                    e4aVar.e(arrayList2, arrayList, true);
+                    if (e4aVar.r == 0) {
+                        zabVar.e(false, true);
+                        kd6 kd6Var = zabVar.e;
+                        zabVar.d.setText(ki6.M0(2131745362, null));
+                        kd6Var.setVisibility(0);
+                        kd6Var.setText(ki6.M0(2131745369, null));
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
+    }
+
+    public x3a(e4a e4aVar, ArrayList arrayList, String str, ArrayList arrayList2) {
+        this.b = e4aVar;
+        this.d = arrayList;
+        this.c = str;
+        this.e = arrayList2;
     }
 }

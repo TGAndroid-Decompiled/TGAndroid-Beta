@@ -79,7 +79,7 @@ public class TL_keyboard {
 
     public static abstract class KeyboardButton extends TLObject implements KeyboardButtonProto {
         protected int flags;
-        public t5c style;
+        public lac style;
         public String text;
         public ButtonType type;
 
@@ -136,12 +136,12 @@ public class TL_keyboard {
 
         @Override
         public final byte[] getData() {
-            return ayb.b(this);
+            return emb.b(this);
         }
 
         @Override
         public final String getUrl() {
-            return ayb.c(this);
+            return emb.c(this);
         }
     }
 
@@ -159,7 +159,7 @@ public class TL_keyboard {
 
     public static abstract class KeyboardInlineButton extends TLObject implements KeyboardButtonProto {
         public int flags;
-        public t5c style;
+        public lac style;
         public String text;
         public InlineButtonType type;
 
@@ -241,12 +241,12 @@ public class TL_keyboard {
 
         @Override
         public final byte[] getData() {
-            return ayb.b(this);
+            return emb.b(this);
         }
 
         @Override
         public final String getUrl() {
-            return ayb.c(this);
+            return emb.c(this);
         }
     }
 
@@ -265,49 +265,6 @@ public class TL_keyboard {
                 return new TL_keyboardInlineButtonRow_layer228(0);
             }
             return new TL_keyboardInlineButtonRow();
-        }
-    }
-
-    public static class RichButtonStyle extends TLObject {
-        public static final int constructor = 63312061;
-        public boolean bg_danger;
-        public boolean bg_primary;
-        public boolean bg_success;
-        public int flags;
-        public boolean link;
-
-        public static RichButtonStyle TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            RichButtonStyle richButtonStyle;
-            if (i != 63312061) {
-                richButtonStyle = null;
-            } else {
-                richButtonStyle = new RichButtonStyle();
-            }
-            return (RichButtonStyle) TLObject.TLdeserialize(RichButtonStyle.class, richButtonStyle, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.bg_primary = TLObject.hasFlag(readInt32, 1);
-            this.bg_danger = TLObject.hasFlag(this.flags, 2);
-            this.bg_success = TLObject.hasFlag(this.flags, 4);
-            this.link = TLObject.hasFlag(this.flags, 8);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(63312061);
-            int flag = TLObject.setFlag(this.flags, 1, this.bg_primary);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.bg_danger);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 4, this.bg_success);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 8, this.link);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
         }
     }
 
@@ -419,7 +376,7 @@ public class TL_keyboard {
     public static class TL_inlineButtonTypeSwitchInline extends InlineButtonType {
         public static final int constructor = -1820901387;
         public int flags;
-        public ArrayList<p3c> peer_types;
+        public ArrayList<p1c> peer_types;
         public String query;
         public boolean same_peer;
 
@@ -430,7 +387,7 @@ public class TL_keyboard {
             this.same_peer = TLObject.hasFlag(readInt32, 1);
             this.query = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.peer_types = Vector.deserializeEnum(inputSerializedData, new dld((byte) 1), z);
+                this.peer_types = Vector.deserializeEnum(inputSerializedData, new vce((byte) 9), z);
             }
         }
 
@@ -558,7 +515,7 @@ public class TL_keyboard {
             this.mType.username_requested = TLObject.hasFlag(this.flags, 2);
             this.mType.photo_requested = TLObject.hasFlag(this.flags, 4);
             if (TLObject.hasFlag(this.flags, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.mType.button_id = inputSerializedData.readInt32(z);
@@ -614,7 +571,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             boolean z3 = true;
             this.mType.request_write_access = TLObject.hasFlag(this.flags, 1);
@@ -623,7 +580,7 @@ public class TL_keyboard {
                 this.mType.fwd_text = inputSerializedData.readString(z);
             }
             this.mType.url = inputSerializedData.readString(z);
-            this.mType.bot = TLRPC.InputUser.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.mType.bot = b9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             TL_inputInlineButtonTypeUrlAuth tL_inputInlineButtonTypeUrlAuth = this.mType;
             tL_inputInlineButtonTypeUrlAuth.flags = TLObject.setFlag(tL_inputInlineButtonTypeUrlAuth.flags, 1, tL_inputInlineButtonTypeUrlAuth.request_write_access);
             TL_inputInlineButtonTypeUrlAuth tL_inputInlineButtonTypeUrlAuth2 = this.mType;
@@ -682,10 +639,10 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
-            this.mType.user_id = TLRPC.InputUser.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.mType.user_id = b9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -727,7 +684,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.type = ButtonType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -770,7 +727,7 @@ public class TL_keyboard {
             this.flags = readInt32;
             this.mType.requires_password = TLObject.hasFlag(readInt32, 1);
             if (TLObject.hasFlag(this.flags, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.mType.data = inputSerializedData.readByteArray(z);
@@ -813,7 +770,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.mType.copy_text = inputSerializedData.readString(z);
@@ -855,7 +812,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.mType.button_id = inputSerializedData.readInt32(z);
@@ -901,7 +858,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             TL_buttonTypeRequestPoll tL_buttonTypeRequestPoll = this.mType;
             int i = this.flags;
@@ -950,7 +907,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.mType.url = inputSerializedData.readString(z);
@@ -992,14 +949,14 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             boolean z2 = true;
             this.mType.same_peer = TLObject.hasFlag(this.flags, 1);
             this.text = inputSerializedData.readString(z);
             this.mType.query = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.mType.peer_types = Vector.deserializeEnum(inputSerializedData, new dld((byte) 1), z);
+                this.mType.peer_types = Vector.deserializeEnum(inputSerializedData, new vce((byte) 9), z);
             }
             TL_inlineButtonTypeSwitchInline tL_inlineButtonTypeSwitchInline = this.mType;
             tL_inlineButtonTypeSwitchInline.flags = TLObject.setFlag(tL_inlineButtonTypeSwitchInline.flags, 1, tL_inlineButtonTypeSwitchInline.same_peer);
@@ -1028,7 +985,7 @@ public class TL_keyboard {
             }
             outputSerializedData.writeString(this.text);
             outputSerializedData.writeString(this.mType.query);
-            ArrayList<p3c> arrayList = this.mType.peer_types;
+            ArrayList<p1c> arrayList = this.mType.peer_types;
             if (arrayList != null) {
                 Vector.serializeEnum(outputSerializedData, arrayList);
             }
@@ -1050,7 +1007,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 1)) {
@@ -1107,7 +1064,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.mType.url = inputSerializedData.readString(z);
@@ -1149,7 +1106,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.mType.user_id = inputSerializedData.readInt64(z);
@@ -1191,7 +1148,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.mType.url = inputSerializedData.readString(z);
@@ -1236,7 +1193,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.type = InlineButtonType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -1268,7 +1225,7 @@ public class TL_keyboard {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.buttons = Vector.deserialize(inputSerializedData, new dld((byte) 2), z);
+            this.buttons = Vector.deserialize(inputSerializedData, new vce((byte) 10), z);
         }
 
         @Override
@@ -1286,7 +1243,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.type = InlineButtonType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -1378,7 +1335,7 @@ public class TL_keyboard {
 
     public static class TL_inputInlineButtonTypeUrlAuth extends InlineButtonType {
         public static final int constructor = -1721647948;
-        public TLRPC.InputUser bot;
+        public b9c bot;
         public int flags;
         public String fwd_text;
         public boolean request_write_access;
@@ -1398,7 +1355,7 @@ public class TL_keyboard {
             }
             this.url = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.bot = TLRPC.InputUser.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.bot = b9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 
@@ -1437,7 +1394,7 @@ public class TL_keyboard {
 
     public static class TL_inputInlineButtonTypeUserProfile extends InlineButtonType {
         public static final int constructor = 1408487002;
-        public TLRPC.InputUser user_id;
+        public b9c user_id;
 
         public TL_inputInlineButtonTypeUserProfile(int i) {
             this();
@@ -1445,7 +1402,7 @@ public class TL_keyboard {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.user_id = TLRPC.InputUser.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.user_id = b9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1523,7 +1480,7 @@ public class TL_keyboard {
                 this.mType.fwd_text = inputSerializedData.readString(z);
             }
             this.mType.url = inputSerializedData.readString(z);
-            this.mType.bot = TLRPC.InputUser.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.mType.bot = b9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             TL_inputInlineButtonTypeUrlAuth tL_inputInlineButtonTypeUrlAuth = this.mType;
             tL_inputInlineButtonTypeUrlAuth.flags = TLObject.setFlag(tL_inputInlineButtonTypeUrlAuth.flags, 1, tL_inputInlineButtonTypeUrlAuth.request_write_access);
             TL_inputInlineButtonTypeUrlAuth tL_inputInlineButtonTypeUrlAuth2 = this.mType;
@@ -1571,7 +1528,7 @@ public class TL_keyboard {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.text = inputSerializedData.readString(z);
-            this.mType.user_id = TLRPC.InputUser.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.mType.user_id = b9c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
         @Override
@@ -1598,7 +1555,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
         }
@@ -1719,7 +1676,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
         }
@@ -1760,7 +1717,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
         }
@@ -1855,7 +1812,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
         }
@@ -1987,7 +1944,7 @@ public class TL_keyboard {
             this.text = inputSerializedData.readString(z);
             this.mType.query = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.mType.peer_types = Vector.deserializeEnum(inputSerializedData, new dld((byte) 1), z);
+                this.mType.peer_types = Vector.deserializeEnum(inputSerializedData, new vce((byte) 9), z);
             }
             TL_inlineButtonTypeSwitchInline tL_inlineButtonTypeSwitchInline = this.mType;
             tL_inlineButtonTypeSwitchInline.flags = TLObject.setFlag(tL_inlineButtonTypeSwitchInline.flags, 1, tL_inlineButtonTypeSwitchInline.same_peer);
@@ -2007,7 +1964,7 @@ public class TL_keyboard {
             outputSerializedData.writeInt32(flag);
             outputSerializedData.writeString(this.text);
             outputSerializedData.writeString(this.mType.query);
-            ArrayList<p3c> arrayList = this.mType.peer_types;
+            ArrayList<p1c> arrayList = this.mType.peer_types;
             if (arrayList != null) {
                 Vector.serializeEnum(outputSerializedData, arrayList);
             }
@@ -2159,7 +2116,7 @@ public class TL_keyboard {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1024)) {
-                this.style = t5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.style = lac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.text = inputSerializedData.readString(z);
             this.type = new TL_buttonTypeDefault();
@@ -2224,7 +2181,7 @@ public class TL_keyboard {
     public static class PageButton extends TLObject implements KeyboardButtonProto {
         public static final int constructor = 1764381832;
         public int flags;
-        public RichButtonStyle style;
+        public xlc style;
         public TL_iv.RichText text;
         public InlineButtonType type;
 
@@ -2240,7 +2197,7 @@ public class TL_keyboard {
 
         @Override
         public final byte[] getData() {
-            return ayb.b(this);
+            return emb.b(this);
         }
 
         @Override
@@ -2254,16 +2211,23 @@ public class TL_keyboard {
 
         @Override
         public final String getUrl() {
-            return ayb.c(this);
+            return emb.c(this);
         }
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            TLObject tLObject;
             this.flags = inputSerializedData.readInt32(z);
             this.text = TL_iv.RichText.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.type = InlineButtonType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.style = RichButtonStyle.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                int readInt32 = inputSerializedData.readInt32(z);
+                if (63312061 != readInt32) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+                this.style = (xlc) TLObject.TLdeserialize("richButtonStyle", tLObject, inputSerializedData, readInt32, z);
             }
         }
 

@@ -1,45 +1,51 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class dqd implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final eqd b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class dqd extends TLMethod {
+    public String about;
+    public String address;
+    public boolean broadcast;
+    public int flags;
+    public boolean for_import;
+    public boolean forum;
+    public f4c geo_point;
+    public boolean megagroup;
+    public String title;
+    public int ttl_period;
 
-    public dqd(eqd eqdVar, byte b) {
-        this.a = b;
-        this.b = eqdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ezc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        eqd eqdVar = this.b;
-        switch (b) {
-            case 0:
-                eqdVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                eqdVar.invalidate();
-                return;
-            case 1:
-                eqdVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                eqdVar.invalidate();
-                return;
-            case 2:
-                eqdVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                eqdVar.invalidate();
-                return;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                eqdVar.s = floatValue;
-                eqdVar.x = (int) ((eqdVar.h * floatValue) + 0.0f);
-                eqdVar.invalidate();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                eqdVar.w = floatValue2;
-                int i = eqdVar.r;
-                eqdVar.y = i + ((int) Math.ceil((eqdVar.n - i) * floatValue2));
-                eqdVar.invalidate();
-                return;
+    public final String getName() {
+        return "channels.createChannel";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1862244601);
+        int flag = TLObject.setFlag(this.flags, 1, this.broadcast);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.megagroup);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 8, this.for_import);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 32, this.forum);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeString(this.about);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.geo_point.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.address);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeInt32(this.ttl_period);
         }
     }
 }

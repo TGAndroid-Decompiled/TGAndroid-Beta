@@ -1,44 +1,17 @@
 package defpackage;
-public final class zzg extends ydg {
-    private static final zzg zzb;
-    private int zzd;
-    private weg zze = jmg.e;
-    private String zzf = "";
-    private boolean zzg;
+public final class zzg implements mz7 {
+    public static final zzg a = new Object();
 
     static {
-        zzg zzgVar = new zzg();
-        zzb = zzgVar;
-        ydg.k(zzg.class, zzgVar);
-    }
-
-    public static void n(zzg zzgVar, boolean z) {
-        zzgVar.zzd |= 2;
-        zzgVar.zzg = z;
-    }
-
-    public static zzg o() {
-        return zzb;
+        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new acg(zzb);
-                }
-                return new zzg();
-            }
-            return new pmg(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", pzg.class, "zzf", "zzg"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

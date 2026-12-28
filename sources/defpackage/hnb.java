@@ -1,26 +1,10 @@
 package defpackage;
+public final class hnb {
+    public final qfe a;
+    public final qfe b;
 
-import org.telegram.ui.StickersActivity;
-public final class hnb implements Runnable {
-    public final byte a;
-    public final StickersActivity b;
-
-    public hnb(StickersActivity stickersActivity, byte b) {
-        this.a = b;
-        this.b = stickersActivity;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        StickersActivity stickersActivity = this.b;
-        switch (b) {
-            case 0:
-                stickersActivity.x0();
-                return;
-            default:
-                stickersActivity.n--;
-                return;
-        }
+    public hnb(qfe qfeVar, qfe qfeVar2) {
+        this.a = qfeVar;
+        this.b = qfeVar2;
     }
 }

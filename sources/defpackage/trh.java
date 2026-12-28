@@ -1,30 +1,22 @@
 package defpackage;
-public final class trh implements wrh {
-    public final wrh[] a;
-
-    public trh(wrh... wrhVarArr) {
-        this.a = wrhVarArr;
+public abstract class trh {
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
+        }
+        if (f > f3) {
+            return f3;
+        }
+        return f;
     }
 
-    @Override
-    public final lsh zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            wrh wrhVar = this.a[i];
-            if (wrhVar.zzc(cls)) {
-                return wrhVar.zzb(cls);
-            }
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
         }
-        y5f.c("No factory is available for message type: ".concat(cls.getName()));
-        return null;
-    }
-
-    @Override
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
+        if (i > i3) {
+            return i3;
         }
-        return false;
+        return i;
     }
 }

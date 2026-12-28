@@ -13,13 +13,13 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
-public class Switch extends View implements hrd {
+public class Switch extends View implements tie {
     public int H;
     public int I;
     public Drawable J;
     public int K;
     public boolean L;
-    public e4a M;
+    public wu9 M;
     public final int[] N;
     public byte O;
     public boolean P;
@@ -30,12 +30,12 @@ public class Switch extends View implements hrd {
     public float U;
     public float V;
     public float W;
-    public final bp0 a;
+    public final fo0 a;
     public Paint a0;
     public final RectF b;
     public Paint b0;
     public float c;
-    public final krd c0;
+    public final wie c0;
     public ObjectAnimator d;
     public int d0;
     public ObjectAnimator e;
@@ -48,24 +48,24 @@ public class Switch extends View implements hrd {
     public int x;
     public int y;
 
-    public Switch(Context context, krd krdVar) {
+    public Switch(Context context, wie wieVar) {
         super(context);
-        this.a = new bp0(0, new tg0(this, (byte) 5), d93.h, 380L, true);
+        this.a = new fo0(0, new ag0(this, (byte) 5), h63.h, 380L, true);
         this.w = 1.0f;
-        this.x = ord.l7;
-        this.y = ord.P6;
-        int i = ord.X5;
+        this.x = aje.l7;
+        this.y = aje.P6;
+        int i = aje.X5;
         this.H = i;
         this.I = i;
         this.N = new int[]{16842910, 16842919};
-        this.c0 = krdVar;
+        this.c0 = wieVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
         this.r = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(an.M(2.0f));
+        paint.setStrokeWidth(nm.M(2.0f));
         setHapticFeedbackEnabled(true);
     }
 
@@ -85,7 +85,7 @@ public class Switch extends View implements hrd {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f2);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new p0c(this, (byte) 0));
+                this.d.addListener(new rob(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -115,7 +115,7 @@ public class Switch extends View implements hrd {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", f3);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new p0c(this, (byte) 1));
+                this.e.addListener(new rob(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -194,7 +194,7 @@ public class Switch extends View implements hrd {
                 } else {
                     i2 = this.x;
                 }
-                int u0 = ord.u0(i2, this.c0);
+                int u0 = aje.u0(i2, this.c0);
                 this.K = u0;
                 mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
             }
@@ -262,8 +262,8 @@ public class Switch extends View implements hrd {
     @Override
     public final boolean verifyDrawable(Drawable drawable) {
         if (!super.verifyDrawable(drawable)) {
-            e4a e4aVar = this.M;
-            if (e4aVar == null || drawable != e4aVar) {
+            wu9 wu9Var = this.M;
+            if (wu9Var == null || drawable != wu9Var) {
                 return false;
             }
             return true;
@@ -279,6 +279,6 @@ public class Switch extends View implements hrd {
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(q0c q0cVar) {
+    public void setOnCheckedChangeListener(sob sobVar) {
     }
 }

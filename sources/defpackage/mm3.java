@@ -1,41 +1,28 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class mm3 implements qhe {
-    public final byte a;
-    public final int b;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class mm3 extends iv4 {
+    public final byte O;
 
-    public mm3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public mm3(Context context, wie wieVar, byte b) {
+        super(context, wieVar);
+        this.O = b;
     }
 
     @Override
-    public final void a(Object obj) {
-        ArrayList<TLRPC.EmojiGroup> arrayList;
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.O) {
             case 0:
-                wm3 wm3Var = (wm3) ((View) obj);
-                wm3Var.invalidate();
-                wm3Var.H.setTextColor(i);
-                return;
-            default:
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
-                        i2++;
-                        pn.g(i).b(emojiGroup.icon_emoji_id, null);
-                    }
-                    return;
+                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
+                    return false;
                 }
-                return;
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
         }
     }
 }

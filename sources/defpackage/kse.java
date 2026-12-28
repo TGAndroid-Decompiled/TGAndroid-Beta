@@ -1,28 +1,28 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class kse implements jhe {
-    public final byte a;
-    public final VoIPService b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kse extends w1 {
+    public static final Parcelable.Creator<kse> CREATOR = new v1((byte) 3);
+    public int c;
+    public boolean d;
 
-    public kse(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public kse(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        boolean z;
+        this.c = parcel.readInt();
+        if (parcel.readInt() != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
-        switch (b) {
-            case 0:
-                voIPService.lambda$switchToSpeaker$88(bool, bool2);
-                return;
-            default:
-                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d ? 1 : 0);
     }
 }

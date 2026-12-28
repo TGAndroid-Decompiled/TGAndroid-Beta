@@ -1,25 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
-public final class nbc extends x9c {
-    public ArrayList<Integer> order;
+public final class nbc extends ibc {
+    public long new_creator_id;
 
     @Override
     public final String getName() {
-        return "updateDialogFilterOrder";
+        return "messageActionChangeCreator";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.order = Vector.deserializeInt(inputSerializedData, z);
+        this.new_creator_id = inputSerializedData.readInt64(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1512627963);
-        Vector.serializeInt(outputSerializedData, this.order);
+        outputSerializedData.writeInt32(-511160261);
+        outputSerializedData.writeInt64(this.new_creator_id);
     }
 }

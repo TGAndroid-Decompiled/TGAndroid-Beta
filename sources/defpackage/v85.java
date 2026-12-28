@@ -1,24 +1,19 @@
 package defpackage;
+public final class v85 extends ot8 {
+    public final byte r;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.NinePatchDrawable;
-import java.util.Arrays;
-public final class v85 {
-    public NinePatchDrawable b;
-    public NinePatchDrawable d;
-    public NinePatchDrawable f;
-    public final float[] g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public final Bitmap[] a = new Bitmap[1];
-    public final Bitmap[] c = new Bitmap[1];
-    public final Bitmap[] e = new Bitmap[1];
+    public v85(int i, int i2, int i3, int i4, wie wieVar, byte b) {
+        super(i, i2, i3, i4, wieVar);
+        this.r = b;
+    }
 
-    public v85() {
-        float[] fArr = new float[8];
-        this.g = fArr;
-        Arrays.fill(fArr, an.M(11.0f));
+    @Override
+    public final int c(int i) {
+        switch (this.r) {
+            case 0:
+                return aje.D0(i);
+            default:
+                return aje.D0(i);
+        }
     }
 }

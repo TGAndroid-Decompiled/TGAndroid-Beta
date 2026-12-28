@@ -1,45 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-public final class u7d extends TLMethod {
-    public boolean attached;
-    private int flags;
-    public long hash;
-
+import org.telegram.tgnet.Vector;
+public final class u7d extends t7d {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1999405994) {
-            if (i != 186120336) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.packs = new ArrayList<>();
-            tLObject2.stickers = new ArrayList<>();
-            tLObject2.dates = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (wmc) TLObject.TLdeserialize("messages.RecentStickers", tLObject, inputSerializedData, i, z);
+    public final String getName() {
+        return "ephemeral.welcomeMessages";
     }
 
     @Override
-    public final String getName() {
-        return "messages.getRecentStickers";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.messages = Vector.deserialize(inputSerializedData, new j57((byte) 29), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1649852357);
-        int flag = TLObject.setFlag(this.flags, 1, this.attached);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(273664114);
         outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.messages);
     }
 }

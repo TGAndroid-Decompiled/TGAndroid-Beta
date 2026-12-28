@@ -1,128 +1,92 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.OldVideoPlayerRewinder;
-import org.telegram.ui.PhotoViewer;
-public final class nf2 extends OldVideoPlayerRewinder {
-    public final byte a;
-    public final Object b;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public abstract class nf2 extends LinearLayout {
+    public vc9 a;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public FrameLayout c;
+    public int d;
+    public float e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-    public nf2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void a() {
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY(this.h + this.n + this.r);
+        }
     }
 
-    @Override
-    public final void onRewindCanceled() {
-        mu4 mu4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                wf2 wf2Var = (wf2) obj;
-                wf2Var.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                wf2Var.nc.d(false);
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                Drawable[] drawableArr = PhotoViewer.i9;
-                photoViewer.i1(obtain);
-                photoViewer.D1.d(false);
-                hv8 hv8Var = photoViewer.Z8;
-                if (hv8Var != null && (mu4Var = hv8Var.e) != null) {
-                    mu4Var.J.d(false);
-                    return;
-                }
-                return;
+    public final void b() {
+        float f = (1.0f - this.f) * this.e;
+        this.b.setTranslationX(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationX(f);
         }
     }
 
     @Override
-    public final void onRewindStart(boolean z) {
-        mu4 mu4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                wf2 wf2Var = (wf2) obj;
-                yje yjeVar = wf2Var.nc;
-                yjeVar.n = new xv6(this);
-                yjeVar.c(false);
-                wf2Var.nc.b(!z);
-                wf2Var.nc.d(true);
-                wf2Var.invalidate();
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.D1.c(false);
-                boolean z2 = !z;
-                photoViewer.D1.b(z2);
-                photoViewer.D1.d(true);
-                photoViewer.i0.invalidate();
-                hv8 hv8Var = photoViewer.Z8;
-                if (hv8Var != null && (mu4Var = hv8Var.e) != null) {
-                    yje yjeVar2 = mu4Var.J;
-                    yjeVar2.c(false);
-                    yjeVar2.b(z2);
-                    yjeVar2.d(true);
-                    dd ddVar = mu4Var.r;
-                    if (ddVar != null) {
-                        ddVar.invalidate();
-                    }
-                    eu4 eu4Var = mu4Var.p;
-                    if (eu4Var != null) {
-                        eu4Var.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
     }
 
     @Override
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        mu4 mu4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                wf2 wf2Var = (wf2) obj;
-                wf2Var.nc.e(Math.abs(j));
-                if (z) {
-                    wf2Var.W5.b0 = f;
-                    wf2Var.o4();
-                    return;
-                }
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.D1.e(Math.abs(j));
-                if (z) {
-                    photoViewer.t3.h(false, f);
-                    photoViewer.u3.invalidate();
-                }
-                hv8 hv8Var = photoViewer.Z8;
-                if (hv8Var != null && (mu4Var = hv8Var.e) != null) {
-                    mu4Var.J.e(0L);
-                    if (z) {
-                        mu4Var.M = f;
-                        dd ddVar = mu4Var.r;
-                        if (ddVar != null) {
-                            ddVar.invalidate();
-                        }
-                        eu4 eu4Var = mu4Var.p;
-                        if (eu4Var != null) {
-                            eu4Var.invalidate();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void onMeasure(int r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nf2.onMeasure(int, int):void");
+    }
+
+    public void setExpandSize(float f) {
+        this.b.setTranslationY(f);
+        this.n = f;
+        a();
+    }
+
+    public void setMaxHeight(int i) {
+        this.d = i;
+    }
+
+    public void setPopupAlpha(float f) {
+        this.b.setAlpha(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
+        }
+    }
+
+    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new e92(this, actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+            tr8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
+            swipeBack.y.add(new mf2(this, (byte) 0));
+        }
+    }
+
+    public void setReactionsLayout(vc9 vc9Var) {
+        this.a = vc9Var;
+        if (vc9Var != null) {
+            vc9Var.setChatScrimView(this);
+        }
+    }
+
+    public void setReactionsTransitionProgress(float f) {
+        this.b.setReactionsTransitionProgress(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
+            float f2 = (f * 0.5f) + 0.5f;
+            FrameLayout frameLayout2 = this.c;
+            frameLayout2.setPivotX(frameLayout2.getMeasuredWidth());
+            this.c.setPivotY(0.0f);
+            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
+            a();
+            this.c.setScaleX(f2);
+            this.c.setScaleY(f2);
         }
     }
 }

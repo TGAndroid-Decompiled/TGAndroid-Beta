@@ -1,88 +1,47 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class ko8 implements zp8 {
-    public final byte a;
-    public final HashMap b;
-    public final ArrayList c;
-    public final no8 d;
+import android.util.SparseBooleanArray;
+public final class ko8 {
+    public static final cp4 b;
+    public static final cp4 c;
+    public final e51 a;
 
-    public ko8(no8 no8Var, HashMap hashMap, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.d = no8Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    static {
+        int[] iArr;
+        int[] iArr2;
+        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
+        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
+            evh.q(!false);
+            sparseBooleanArray.append(i, true);
+        }
+        evh.q(!false);
+        b = new cp4(sparseBooleanArray);
+        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
+        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
+            evh.q(!false);
+            sparseBooleanArray2.append(i2, true);
+        }
+        evh.q(!false);
+        c = new cp4(sparseBooleanArray2);
     }
 
-    @Override
-    public final void Q() {
-        byte b = this.a;
+    public ko8(lo8 lo8Var) {
+        e51 e51Var = new e51();
+        this.a = e51Var;
+        e51Var.e(lo8Var.a);
     }
 
-    @Override
-    public final void U(int i, boolean z, boolean z2) {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        HashMap hashMap = this.b;
-        no8 no8Var = this.d;
-        switch (b) {
-            case 0:
-                no8Var.removeSelfFromStack();
-                if (!z) {
-                    no8Var.i0(hashMap, arrayList, z2, i);
-                    return;
-                }
-                return;
-            default:
-                no8Var.removeSelfFromStack();
-                if (!z) {
-                    no8Var.i0(hashMap, arrayList, z2, i);
-                    return;
-                }
-                return;
+    public final void a(int i, boolean z) {
+        if (z) {
+            this.a.c(i);
         }
     }
 
-    @Override
-    public final boolean g() {
-        byte b = this.a;
-        return true;
+    public final lo8 b() {
+        return new lo8(this.a.h());
     }
 
-    @Override
-    public final void u() {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void x(Editable editable) {
-        byte b = this.a;
-        no8 no8Var = this.d;
-        switch (b) {
-            case 0:
-                b14 b14Var = no8Var.S;
-                no8Var.a = editable;
-                b14Var.setText(editable);
-                return;
-            default:
-                b14 b14Var2 = no8Var.S;
-                no8Var.a = editable;
-                b14Var2.setText(editable);
-                return;
-        }
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
+    public ko8() {
+        this.a = new e51();
     }
 }

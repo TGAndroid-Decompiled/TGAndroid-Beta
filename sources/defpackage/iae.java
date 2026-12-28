@@ -1,43 +1,53 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class iae implements znb {
-    public final TLRPC.InputStickerSet a;
-    public final nae b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class iae extends TLMethod {
+    private int flags;
+    public boolean hidden;
+    public boolean next;
+    public String state;
 
-    public iae(nae naeVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = naeVar;
-        this.a = inputStickerSet;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 291044926) {
+            if (i != 1862033025) {
+                tLObject = null;
+            } else {
+                tLObject = new phd();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ohd) TLObject.TLdeserialize("stories.AllStories", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void a() {
-        nae naeVar = this.b;
-        to9 adapter = naeVar.n.getAdapter();
-        mae maeVar = naeVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == maeVar) {
-            while (i < maeVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) maeVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    maeVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
-            return;
+    public final String getName() {
+        return "stories.getAllStories";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-290400731);
+        int flag = TLObject.setFlag(this.flags, 2, this.next);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.hidden);
+        this.flags = flag2;
+        if (this.state != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        iob iobVar = naeVar.w;
-        ArrayList arrayList = iobVar.I;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                iobVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
+        int flag3 = TLObject.setFlag(flag2, 1, z);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.state);
         }
     }
 }

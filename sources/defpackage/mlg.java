@@ -1,12 +1,17 @@
 package defpackage;
+public final class mlg implements mz7 {
+    public static final mlg a = new Object();
 
-import android.content.res.Configuration;
-import android.os.Build;
-public abstract class mlg {
-    public static so6 a(Configuration configuration) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new so6(new vo6(dk0.j(configuration)));
+    static {
+        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        return so6.a(configuration.locale);
+        throw new ClassCastException();
     }
 }

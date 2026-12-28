@@ -1,165 +1,92 @@
 package defpackage;
 
-import android.util.SparseArray;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-public class fm4 extends xh6 {
-    public final SparseArray I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public final oo9 N;
-    public boolean O;
-    public boolean P;
-    public final boolean Q;
-    public boolean R;
-    public int S;
-    public final boolean T;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class fm4 extends FrameLayout implements tie {
+    public hua a;
+    public ImageView b;
+    public vo2 c;
+    public int d;
+    public int e;
 
-    public fm4(int i, int i2, oo9 oo9Var) {
-        super(1, false);
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = oo9Var;
-        this.M = i;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(aje.H6));
+        hashSet.add(Integer.valueOf(aje.e7));
     }
 
     @Override
-    public final void O(View view) {
-        pp9 W;
-        if (this.T) {
-            oo9 oo9Var = this.N;
-            View I = oo9Var.I(view);
-            if (I == null) {
-                W = null;
-            } else {
-                W = oo9Var.W(I);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        int measuredWidth;
+        ImageView imageView = this.b;
+        int i5 = i3 - i;
+        hua huaVar = this.a;
+        int textHeight = ((i4 - i2) - huaVar.getTextHeight()) / 2;
+        float f = 23.0f;
+        if (ki6.a0) {
+            int measuredWidth2 = getMeasuredWidth() - huaVar.getMeasuredWidth();
+            if (imageView.getVisibility() == 0) {
+                f = 64.0f;
             }
-            if (W.b() == A() - 1) {
-                ((ViewGroup.MarginLayoutParams) ((bp9) view.getLayoutParams())).height = Math.max(this.J, 0);
-            }
-        }
-        super.O(view);
-    }
-
-    @Override
-    public final void P() {
-        this.I.clear();
-        o1();
-    }
-
-    @Override
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override
-    public final void V(RecyclerView recyclerView) {
-        this.I.clear();
-        o1();
-    }
-
-    @Override
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override
-    public final void Y() {
-        o1();
-    }
-
-    @Override
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        o1();
-        o1();
-    }
-
-    @Override
-    public final void c0(vl2 vl2Var, mp9 mp9Var, int i, int i2) {
-        int i3 = this.K;
-        this.L = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.K = size;
-        if (i3 != size) {
-            o1();
-        }
-        super.c0(vl2Var, mp9Var, i, i2);
-    }
-
-    @Override
-    public final boolean e() {
-        return this.Q;
-    }
-
-    public final void o1() {
-        oo9 oo9Var;
-        to9 adapter;
-        if (this.K <= 0 || (adapter = (oo9Var = this.N).getAdapter()) == null) {
-            return;
-        }
-        int b = adapter.b() - 1;
-        int i = 0;
-        int i2 = 0;
-        for (int i3 = this.O; i3 < b; i3++) {
-            int d = adapter.d(i3);
-            SparseArray sparseArray = this.I;
-            pp9 pp9Var = (pp9) sparseArray.get(d, null);
-            if (pp9Var == null) {
-                pp9Var = adapter.a(oo9Var, d);
-                View view = pp9Var.a;
-                sparseArray.put(d, pp9Var);
-                if (view.getLayoutParams() == null) {
-                    view.setLayoutParams(n());
-                }
-            }
-            View view2 = pp9Var.a;
-            if (this.P) {
-                adapter.t(pp9Var, i3);
-            }
-            bp9 bp9Var = (bp9) view2.getLayoutParams();
-            view2.measure(ap9.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) bp9Var).leftMargin + ((ViewGroup.MarginLayoutParams) bp9Var).rightMargin, ((ViewGroup.MarginLayoutParams) bp9Var).width), ap9.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) bp9Var).topMargin + ((ViewGroup.MarginLayoutParams) bp9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) bp9Var).height));
-            i += view2.getMeasuredHeight();
-            if (i3 == 0) {
-                i2 = view2.getMeasuredHeight();
-            }
-            boolean z = this.R;
-            int i4 = this.K;
-            if (z) {
-                if (i >= i4 + i2) {
-                    break;
-                }
-            } else if (i >= i4) {
-                break;
-            }
-        }
-        boolean z2 = this.R;
-        int i5 = this.S;
-        int i6 = this.K - i;
-        if (z2) {
-            this.J = Math.max(i5, ((i6 - this.M) - oo9Var.getPaddingBottom()) + i2);
+            M = measuredWidth2 - nm.M(f);
         } else {
-            this.J = Math.max(i5, (i6 - this.M) - oo9Var.getPaddingBottom());
+            if (imageView.getVisibility() == 0) {
+                f = 64.0f;
+            }
+            M = nm.M(f);
         }
+        huaVar.layout(M, textHeight, huaVar.getMeasuredWidth() + M, huaVar.getMeasuredHeight() + textHeight);
+        if (!ki6.a0) {
+            measuredWidth = nm.M(20.0f);
+        } else {
+            measuredWidth = (i5 - imageView.getMeasuredWidth()) - nm.M(20.0f);
+        }
+        imageView.layout(measuredWidth, 0, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight());
     }
 
-    public fm4(int i, oo9 oo9Var) {
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = oo9Var;
-        this.M = i;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = nm.a;
+        this.a.measure(vs8.g(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), 1073741824));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), 1073741824));
+        setMeasuredDimension(size, nm.M(50.0f));
+    }
+
+    @Override
+    public final void updateColors() {
+        ImageView imageView = this.b;
+        if (imageView != null) {
+            try {
+                if (imageView.getDrawable() instanceof vo2) {
+                    vo2 vo2Var = (vo2) imageView.getDrawable();
+                    int v0 = aje.v0(null, aje.H6, false);
+                    int v02 = aje.v0(null, aje.e7, false);
+                    if (vo2Var != this.c || v0 != this.d || v02 != this.e) {
+                        this.c = vo2Var;
+                        this.d = v0;
+                        this.e = v02;
+                        Drawable drawable = vo2Var.a;
+                        if (drawable != null) {
+                            drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+                        }
+                        Drawable drawable2 = vo2Var.b;
+                        if (drawable2 != null) {
+                            drawable2.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
+                        }
+                        imageView.invalidate();
+                    }
+                }
+            } catch (Exception e) {
+                tg4.g(e, true);
+            }
+        }
     }
 }

@@ -1,20 +1,16 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class bzf {
-    public static final int a = 0;
+import android.text.TextPaint;
+import java.util.ArrayList;
+public final class bzf {
+    public static final TextPaint b = new TextPaint();
+    public final ArrayList a;
 
-    static {
-        bzf.class.getClassLoader();
+    public bzf(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+    public static defpackage.bzf a(java.lang.String r38, defpackage.fqf r39, float r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bzf.a(java.lang.String, fqf, float):bzf");
     }
 }

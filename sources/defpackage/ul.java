@@ -1,45 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ul {
-    public static final Uri g = Uri.parse("content://androidx.car.app.connection");
-    public final Context a;
-    public final bb7 b;
-    public final Executor c;
-    public final tl d;
-    public final AtomicBoolean e;
-    public final AtomicBoolean f;
+import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class ul implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final View b;
 
-    public ul(Context context, bb7 bb7Var) {
-        this.a = context.getApplicationContext();
-        this.b = bb7Var;
-        Executor a = ig0.a();
-        this.c = a;
-        this.d = new tl(this, (byte) 0);
-        this.e = new AtomicBoolean();
-        this.f = new AtomicBoolean();
-        a.execute(new sl(this, (byte) 1));
+    public ul(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    public final void a() {
-        IntentFilter intentFilter = new IntentFilter("androidx.car.app.connection.action.CAR_CONNECTION_UPDATED");
-        int i = Build.VERSION.SDK_INT;
-        tl tlVar = this.d;
-        Context context = this.a;
-        if (i >= 33) {
-            context.registerReceiver(tlVar, intentFilter, 2);
-        } else {
-            te.w(context, tlVar, intentFilter, 2);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                double sin = Math.sin(floatValue * 3.141592653589793d * 4.0d);
+                view.setTranslationX((float) (sin * (1.0f - floatValue) * floatValue * 4.0f * nm.M(4.0f)));
+                return;
+            case 1:
+                float f = ChatActivityEnterView.s9;
+                view.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                float sin2 = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
+                view.setScaleX(sin2);
+                view.setScaleY(sin2);
+                return;
         }
-        b();
-    }
-
-    public final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ul.b():void");
     }
 }

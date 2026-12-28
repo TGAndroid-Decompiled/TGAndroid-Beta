@@ -1,32 +1,43 @@
 package defpackage;
-public final class kd9 implements Runnable {
-    public final byte a;
-    public final qd9 b;
 
-    public kd9(qd9 qd9Var, byte b) {
-        this.a = b;
-        this.b = qd9Var;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class kd9 implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final e c;
+
+    public kd9(long j, e eVar) {
+        this.b = j;
+        this.c = eVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        qd9 qd9Var = this.b;
+        e eVar = this.c;
+        long j = this.b;
         switch (b) {
             case 0:
-                qd9Var.h0 = true;
-                return;
-            case 1:
-                qd9Var.w();
+                eVar.presentFragment(z9b.m0(eVar.getMessagesController().O0(Long.valueOf(-j)), true));
                 return;
             default:
-                if (!qd9Var.n0) {
-                    b77 b77Var = qd9Var.M;
-                    b77Var.getClass();
-                    b77Var.b0(qd9Var);
-                    return;
+                Bundle bundle = new Bundle();
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
                 }
+                bundle.putBoolean("my_profile", true);
+                bundle.putBoolean("open_gifts", true);
+                eVar.presentFragment(new ProfileActivity(bundle, null));
                 return;
         }
+    }
+
+    public kd9(e eVar, long j) {
+        this.c = eVar;
+        this.b = j;
     }
 }

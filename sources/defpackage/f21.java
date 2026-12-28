@@ -1,22 +1,33 @@
 package defpackage;
-public interface f21 {
-    void a(String str);
 
-    void b(float f);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class f21 extends TLObject {
+    public long a;
+    public long b;
+    public String c;
+    public ovf d;
 
-    void c(m21 m21Var);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readInt64(z);
+        this.c = inputSerializedData.readString(z);
+        ovf ovfVar = new ovf();
+        this.d = ovfVar;
+        ovfVar.readParams(inputSerializedData, z);
+    }
 
-    void d(long j);
-
-    void e(w11 w11Var);
-
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    qi i(j21 j21Var, i21 i21Var);
-
-    e21 j(Runnable runnable, long j);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt64(this.a);
+        outputSerializedData.writeInt64(this.b);
+        String str = this.c;
+        if (str == null) {
+            str = "";
+        }
+        outputSerializedData.writeString(str);
+        this.d.serializeToStream(outputSerializedData);
+    }
 }

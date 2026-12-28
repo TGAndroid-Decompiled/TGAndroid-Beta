@@ -1,20 +1,12 @@
 package defpackage;
 
-import android.net.Uri;
-public abstract class o5g {
-    public static Uri a(Uri uri) {
-        if (uri.isHierarchical() && uri.getQueryParameter("CMCD") != null) {
-            Uri.Builder buildUpon = uri.buildUpon();
-            buildUpon.clearQuery();
-            for (String str : uri.getQueryParameterNames()) {
-                if (!str.equals("CMCD")) {
-                    for (String str2 : uri.getQueryParameters(str)) {
-                        buildUpon.appendQueryParameter(str, str2);
-                    }
-                }
-            }
-            return buildUpon.build();
-        }
-        return uri;
+import android.app.AlertDialog;
+public final class o5g extends c3i {
+    public final AlertDialog a;
+    public final uaa b;
+
+    public o5g(uaa uaaVar, AlertDialog alertDialog) {
+        this.a = alertDialog;
+        this.b = uaaVar;
     }
 }

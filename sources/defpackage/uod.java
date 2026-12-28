@@ -1,19 +1,30 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class uod {
-    public static final Pattern d = Pattern.compile("\\s+");
-    public static final f16 e = f16.p(2, "auto", "none");
-    public static final f16 f = f16.p(3, "dot", "sesame", "circle");
-    public static final f16 g = f16.p(2, "filled", "open");
-    public static final f16 h = f16.p(3, "after", "before", "outside");
-    public final int a;
-    public final byte b;
-    public final int c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class uod extends TLMethod {
+    public String mnc;
+    public String phone_code_hash;
+    public String phone_number;
 
-    public uod(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+    }
+
+    @Override
+    public final String getName() {
+        return "auth.reportMissingCode";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-878841866);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeString(this.mnc);
     }
 }

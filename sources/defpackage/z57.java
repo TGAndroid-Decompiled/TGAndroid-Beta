@@ -1,20 +1,10 @@
 package defpackage;
-public final class z57 {
-    public long a;
-    public long b = Long.MIN_VALUE;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
+public interface z57 {
+    z57 a();
 
-    public final void a(long j) {
-        boolean z;
-        if (j != Long.MIN_VALUE && j < 0) {
-            z = false;
-        } else {
-            z = true;
-        }
-        i4h.f(z);
-        this.b = j;
-    }
+    z57 b();
+
+    z57 c(egi egiVar);
+
+    ri0 d(nz6 nz6Var);
 }

@@ -1,23 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-public enum p3c implements TLEnum {
-    inlineQueryPeerTypeBotPM(238759180),
-    inlineQueryPeerTypeBroadcast(1664413338),
-    inlineQueryPeerTypeChat(-681130742),
-    inlineQueryPeerTypeMegagroup(1589952067),
-    inlineQueryPeerTypePM(-2093215828),
-    inlineQueryPeerTypeSameBotPM(813821341);
-    
-    private final int constructor;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+public abstract class p3c extends TLObject {
+    public long id;
+    public String md5_checksum;
+    public String name;
+    public int parts;
 
-    p3c(int i) {
-        this.constructor = i;
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+    public static p3c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -181407105) {
+            if (i != -95482955) {
+                if (i != 1658620744) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (p3c) TLObject.TLdeserialize("InputFile", tLObject, inputSerializedData, i, z);
     }
 }

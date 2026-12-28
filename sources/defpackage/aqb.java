@@ -1,217 +1,90 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public class aqb {
-    public int A;
-    public boolean D;
-    public final boolean E;
-    public float G;
-    public p71 H;
-    public krd J;
-    public float K;
-    public boolean L;
-    public float M;
-    public boolean N;
-    public float O;
-    public float P;
-    public lpb Q;
-    public View R;
-    public int c;
-    public TL_stories.StoryItem d;
-    public boolean l;
-    public boolean m;
-    public byte n;
-    public boolean o;
-    public boolean p;
-    public int q;
-    public boolean r;
-    public long s;
-    public float t;
-    public boolean v;
-    public boolean w;
-    public long x;
-    public int y;
-    public int z;
-    public boolean a = true;
-    public boolean b = true;
-    public float e = 1.0f;
-    public float f = 0.0f;
-    public float g = 0.0f;
-    public float h = 0.0f;
-    public float i = 0.0f;
-    public float j = 0.0f;
-    public boolean k = true;
-    public float u = 1.0f;
-    public float B = 1.0f;
-    public boolean C = false;
-    public final RectF F = new RectF();
-    public boolean I = false;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class aqb extends TLObject {
+    public static final int a = 0;
+    public int api_id;
+    public String app_name;
+    public String app_version;
+    public boolean call_requests_disabled;
+    public String country;
+    public boolean current;
+    public int date_active;
+    public int date_created;
+    public String device_model;
+    public boolean encrypted_requests_disabled;
+    public int flags;
+    public long hash;
+    public String ip;
+    public boolean official_app;
+    public boolean password_pending;
+    public String platform;
+    public String region;
+    public boolean sim_bind_primary;
+    public String system_version;
+    public boolean unconfirmed;
 
-    public aqb(krd krdVar, boolean z) {
-        this.E = z;
-        this.J = krdVar;
+    @Override
+    public final String getName() {
+        return "authorization";
     }
 
-    public final boolean a(View view, MotionEvent motionEvent) {
-        TLRPC.TL_recentStory tL_recentStory;
-        TLRPC.TL_recentStory tL_recentStory2;
-        TLRPC.User user;
-        TLRPC.TL_recentStory tL_recentStory3;
-        boolean z;
-        TLRPC.TL_recentStory tL_recentStory4;
-        this.R = view;
-        npb S1 = kq7.w1(mfe.w0).S1();
-        boolean z2 = false;
-        if (motionEvent.getAction() == 0) {
-            if (this.F.contains(motionEvent.getX(), motionEvent.getY())) {
-                int i = (this.x > 0L ? 1 : (this.x == 0L ? 0 : -1));
-                int i2 = mfe.w0;
-                TLRPC.Chat chat = null;
-                if (i > 0) {
-                    user = kq7.w1(i2).b2(Long.valueOf(this.x));
-                } else {
-                    chat = kq7.w1(i2).O0(Long.valueOf(-this.x));
-                    user = null;
-                }
-                if (c(chat, user)) {
-                    z = true;
-                } else if (this.r) {
-                    z = !S1.h.isEmpty();
-                } else {
-                    int i3 = (this.x > 0L ? 1 : (this.x == 0L ? 0 : -1));
-                    int i4 = mfe.w0;
-                    if (i3 <= 0 ? kq7.w1(i4).S1().J(this.x) || (chat != null && !chat.stories_unavailable && (tL_recentStory3 = chat.stories_max_id) != null && tL_recentStory3.max_id > 0) : kq7.w1(i4).S1().J(this.x) || (user != null && !user.stories_unavailable && (tL_recentStory4 = user.stories_max_id) != null && tL_recentStory4.max_id > 0)) {
-                        z2 = true;
-                    }
-                    z = z2;
-                }
-                if (this.x != mfe.h(mfe.w0).n && z) {
-                    p71 p71Var = this.H;
-                    if (p71Var == null) {
-                        this.H = new p71(view, 1.5f, 5.0f);
-                    } else {
-                        p71Var.a = view;
-                    }
-                    view.getParent().requestDisallowInterceptTouchEvent(true);
-                    this.H.c(true);
-                    this.N = true;
-                    this.O = motionEvent.getX();
-                    this.P = motionEvent.getY();
-                    if (this.I) {
-                        lpb lpbVar = this.Q;
-                        if (lpbVar != null) {
-                            an.r(lpbVar);
-                        }
-                        lpb lpbVar2 = new lpb(this, view, (byte) 9);
-                        this.Q = lpbVar2;
-                        an.i3(lpbVar2, ViewConfiguration.getLongPressTimeout());
-                    }
-                }
-                return this.N;
-            }
-        }
-        if (motionEvent.getAction() == 2 && this.N) {
-            if (Math.abs(this.O - motionEvent.getX()) > an.e || Math.abs(this.P - motionEvent.getY()) > an.e) {
-                p71 p71Var2 = this.H;
-                if (p71Var2 != null) {
-                    p71Var2.a = view;
-                    p71Var2.c(false);
-                }
-                lpb lpbVar3 = this.Q;
-                if (lpbVar3 != null) {
-                    an.r(lpbVar3);
-                }
-                view.getParent().requestDisallowInterceptTouchEvent(false);
-                this.N = false;
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            p71 p71Var3 = this.H;
-            if (p71Var3 != null) {
-                p71Var3.a = view;
-                p71Var3.c(false);
-            }
-            if (this.N && motionEvent.getAction() == 1 && !d(this.x)) {
-                kq7 w1 = kq7.w1(mfe.w0);
-                npb S12 = w1.S1();
-                if (this.r) {
-                    f(0L);
-                } else if (this.x != mfe.h(mfe.w0).e()) {
-                    boolean J = S12.J(this.x);
-                    long j = this.x;
-                    if (J) {
-                        f(j);
-                    } else if (j > 0) {
-                        TLRPC.User b2 = w1.b2(Long.valueOf(j));
-                        if (b2 != null && !b2.stories_unavailable && (tL_recentStory2 = b2.stories_max_id) != null && tL_recentStory2.max_id > 0) {
-                            new cqb().a(this.x, view, this);
-                        }
-                    } else {
-                        TLRPC.Chat O0 = w1.O0(Long.valueOf(-j));
-                        if (O0 != null && !O0.stories_unavailable && (tL_recentStory = O0.stories_max_id) != null && tL_recentStory.max_id > 0) {
-                            new cqb().a(this.x, view, this);
-                        }
-                    }
-                }
-            }
-            ViewParent parent = view.getParent();
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).requestDisallowInterceptTouchEvent(false);
-            }
-            this.N = false;
-            lpb lpbVar4 = this.Q;
-            if (lpbVar4 != null) {
-                an.r(lpbVar4);
-            }
-        }
-        return this.N;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.current = TLObject.hasFlag(readInt32, 1);
+        this.official_app = TLObject.hasFlag(this.flags, 2);
+        this.password_pending = TLObject.hasFlag(this.flags, 4);
+        this.encrypted_requests_disabled = TLObject.hasFlag(this.flags, 8);
+        this.call_requests_disabled = TLObject.hasFlag(this.flags, 16);
+        this.unconfirmed = TLObject.hasFlag(this.flags, 32);
+        this.sim_bind_primary = TLObject.hasFlag(this.flags, 64);
+        this.hash = inputSerializedData.readInt64(z);
+        this.device_model = inputSerializedData.readString(z);
+        this.platform = inputSerializedData.readString(z);
+        this.system_version = inputSerializedData.readString(z);
+        this.api_id = inputSerializedData.readInt32(z);
+        this.app_name = inputSerializedData.readString(z);
+        this.app_version = inputSerializedData.readString(z);
+        this.date_created = inputSerializedData.readInt32(z);
+        this.date_active = inputSerializedData.readInt32(z);
+        this.ip = inputSerializedData.readString(z);
+        this.country = inputSerializedData.readString(z);
+        this.region = inputSerializedData.readString(z);
     }
 
-    public final float b() {
-        p71 p71Var = this.H;
-        if (p71Var == null) {
-            return 1.0f;
-        }
-        return p71Var.a(0.08f);
-    }
-
-    public boolean c(TLRPC.Chat chat, TLRPC.User user) {
-        return false;
-    }
-
-    public boolean d(long j) {
-        return false;
-    }
-
-    public void f(long j) {
-        vpb vpbVar;
-        e R = LaunchActivity.R();
-        if (R != null && this.R != null) {
-            R.getOrCreateStoryViewer().getClass();
-            ViewParent parent = this.R.getParent();
-            if (parent instanceof RecyclerView) {
-                vpbVar = vpb.a((oo9) parent);
-            } else {
-                vpbVar = null;
-            }
-            R.getOrCreateStoryViewer().H(R.getContext(), j, vpbVar);
-        }
-    }
-
-    public final void g() {
-        this.H = null;
-        this.N = false;
-    }
-
-    public void e() {
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1392388579);
+        int flag = TLObject.setFlag(this.flags, 1, this.current);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.official_app);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.password_pending);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.encrypted_requests_disabled);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 16, this.call_requests_disabled);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 32, this.unconfirmed);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 64, this.sim_bind_primary);
+        this.flags = flag7;
+        outputSerializedData.writeInt32(flag7);
+        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeString(this.device_model);
+        outputSerializedData.writeString(this.platform);
+        outputSerializedData.writeString(this.system_version);
+        outputSerializedData.writeInt32(this.api_id);
+        outputSerializedData.writeString(this.app_name);
+        outputSerializedData.writeString(this.app_version);
+        outputSerializedData.writeInt32(this.date_created);
+        outputSerializedData.writeInt32(this.date_active);
+        outputSerializedData.writeString(this.ip);
+        outputSerializedData.writeString(this.country);
+        outputSerializedData.writeString(this.region);
     }
 }

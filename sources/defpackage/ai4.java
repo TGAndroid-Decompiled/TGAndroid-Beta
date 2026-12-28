@@ -1,192 +1,109 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.TextView;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.io.File;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
-public final class ai4 extends TextView implements hrd {
-    public nn a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public ValueAnimator e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public int s;
-    public final fi4 w;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicMarkableReference;
+public final class ai4 implements l59 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
-    public ai4(fi4 fi4Var, Context context) {
-        super(context);
-        this.w = fi4Var;
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = new RectF();
-        this.h = -1.0f;
-        int M = an.M(14.0f);
-        int q1 = ord.q1(0.25f, ord.u0(ord.h6, fi4Var.a));
-        setForeground(ord.h0(M, M, M, M, 0, q1, q1));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z2 && isSelected() == z) {
-            return;
-        }
-        setSelected(z);
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f = 0.0f;
-        if (!z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            this.f = f;
-            b();
-            invalidate();
-            return;
-        }
-        float f2 = this.f;
-        if (z) {
-            f = 1.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.e = ofFloat;
-        ofFloat.setDuration(280L);
-        this.e.setInterpolator(d93.h);
-        this.e.addUpdateListener(new gh4(this, (byte) 4));
-        this.e.start();
-    }
-
-    public final void b() {
-        this.r = true;
-        int i = ord.h6;
-        krd krdVar = this.w.a;
-        int f = gr2.f(this.f, ord.u0(i, krdVar), ord.u0(ord.Bi, krdVar));
-        if (getCurrentTextColor() != f) {
-            setTextColor(f);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        nn nnVar = this.a;
-        if (nnVar != null) {
-            nnVar.a();
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        float f;
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (isSelected()) {
-            f = 1.0f;
+    public ai4(Set set, bu buVar, String str, String str2, psa psaVar) {
+        Set unmodifiableSet;
+        if (set == null) {
+            unmodifiableSet = Collections.EMPTY_SET;
         } else {
-            f = 0.0f;
+            unmodifiableSet = DesugarCollections.unmodifiableSet(set);
         }
-        this.f = f;
-        b();
-        nn nnVar = this.a;
-        if (nnVar != null) {
-            nnVar.b();
+        this.b = unmodifiableSet;
+        bu buVar2 = buVar == null ? Collections.EMPTY_MAP : buVar;
+        this.d = buVar2;
+        this.a = str;
+        this.e = str2;
+        this.f = psaVar == null ? psa.a : psaVar;
+        HashSet hashSet = new HashSet(unmodifiableSet);
+        Iterator it = buVar2.values().iterator();
+        if (!it.hasNext()) {
+            this.c = DesugarCollections.unmodifiableSet(hashSet);
+            return;
         }
-        super.onDetachedFromWindow();
+        throw ss6.l(it);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        int i = ord.h6;
-        krd krdVar = this.w.a;
-        int u0 = ord.u0(i, krdVar);
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.c.rewind();
-        Path.Direction direction = Path.Direction.CW;
-        this.c.addRoundRect(rectF, an.M(14.0f), an.M(14.0f), direction);
-        canvas.save();
-        canvas.clipPath(this.c);
-        int q1 = ord.q1(0.1f, u0);
-        Paint paint = this.b;
-        paint.setColor(q1);
-        canvas.drawRect(rectF, paint);
-        if (this.f > 0.0f) {
-            float f2 = this.h;
-            if (f2 < 0.0f) {
-                f2 = getWidth() / 2.0f;
+    public static synchronized void c(File file) {
+        synchronized (ai4.class) {
+            if (file.exists()) {
+                if (file.isDirectory()) {
+                    return;
+                }
+                String str = "Unexpected non-directory file: " + file + "; deleting file and creating new directory.";
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", str, null);
+                }
+                file.delete();
             }
-            if (this.h < 0.0f) {
-                f = getHeight() / 2.0f;
-            } else {
-                f = this.n;
+            if (!file.mkdirs()) {
+                Log.e("FirebaseCrashlytics", "Could not create Crashlytics-specific directory: " + file, null);
             }
-            this.c.rewind();
-            this.c.addCircle(f2, f, ((float) Math.hypot(Math.max(f2, getWidth() - f2), Math.max(f, getHeight() - f))) * this.f, direction);
-            canvas.clipPath(this.c);
-            paint.setColor(ord.u0(ord.xi, krdVar));
-            canvas.drawRect(rectF, paint);
         }
-        canvas.restore();
-        super.onDraw(canvas);
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(isSelected());
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            this.h = motionEvent.getX();
-            this.n = motionEvent.getY();
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            if (this.r) {
-                b();
+    public static boolean d(File file) {
+        File[] listFiles = file.listFiles();
+        if (listFiles != null) {
+            for (File file2 : listFiles) {
+                d(file2);
             }
-            int q1 = ord.q1(0.25f, ord.u0(ord.h6, this.w.a));
-            if (q1 != this.s) {
-                this.s = q1;
-                ord.G1(getForeground(), q1, true);
+        }
+        return file.delete();
+    }
+
+    public static List e(Object[] objArr) {
+        if (objArr == null) {
+            return Collections.EMPTY_LIST;
+        }
+        return Arrays.asList(objArr);
+    }
+
+    public final void a(String str) {
+        File file = new File((File) this.b, str);
+        if (file.exists() && d(file)) {
+            String str2 = "Deleted previous Crashlytics file system: " + file.getPath();
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", str2, null);
             }
-            invalidate();
-        } catch (Exception e) {
-            mk4.g(e, true);
         }
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final File b(String str, String str2) {
+        File file = new File((File) this.d, str);
+        file.mkdirs();
+        return new File(file, str2);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final Object mo6get() {
+        return new mra((hja) ((l59) this.a).mo6get(), (fia) ((l59) this.b).mo6get(), (eia) ((l59) this.c).mo6get(), (tme) ((l59) this.d).mo6get(), (o93) ((l59) this.e).mo6get(), (ww8) ((l59) this.f).mo6get(), (hz2) ((yd3) this.h).b);
+    }
+
+    public ai4(String str, ai4 ai4Var, w37 w37Var) {
+        this.d = new sm4(this, false);
+        this.e = new sm4(this, true);
+        this.f = new kj2((byte) 3);
+        this.h = new AtomicMarkableReference(null, false);
+        this.a = str;
+        this.b = new fm7(ai4Var);
+        this.c = w37Var;
     }
 }

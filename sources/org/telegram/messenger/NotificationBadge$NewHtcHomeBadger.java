@@ -3,19 +3,19 @@ package org.telegram.messenger;
 import android.content.Intent;
 import java.util.Arrays;
 import java.util.List;
-public class NotificationBadge$NewHtcHomeBadger implements r28 {
+public class NotificationBadge$NewHtcHomeBadger implements mv7 {
     @Override
     public final void a(int i) {
         Intent intent = new Intent("com.htc.launcher.action.SET_NOTIFICATION");
-        intent.putExtra("com.htc.launcher.extra.COMPONENT", u28.d.flattenToShortString());
+        intent.putExtra("com.htc.launcher.extra.COMPONENT", ov7.d.flattenToShortString());
         intent.putExtra("com.htc.launcher.extra.COUNT", i);
         Intent intent2 = new Intent("com.htc.launcher.action.UPDATE_SHORTCUT");
-        intent2.putExtra("packagename", u28.d.getPackageName());
+        intent2.putExtra("packagename", ov7.d.getPackageName());
         intent2.putExtra("count", i);
-        if (!u28.a(intent) && !u28.a(intent2)) {
+        if (!ov7.a(intent) && !ov7.a(intent2)) {
             return;
         }
-        an.h3(new y18(intent, intent2, (byte) 3));
+        nm.h3(new wu7(intent, intent2, (byte) 2));
     }
 
     @Override

@@ -1,31 +1,12 @@
 package defpackage;
+public interface cv3 {
+    void J(int i, a67 a67Var);
 
-import java.util.concurrent.Executor;
-public final class cv3 implements Executor {
-    public static final cv3 a;
-    public static final cv3[] b;
+    void a(int i, a67 a67Var, Exception exc);
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new cv3[]{r0};
-    }
+    void n(int i, a67 a67Var, int i2);
 
-    public static cv3 valueOf(String str) {
-        return (cv3) Enum.valueOf(cv3.class, str);
-    }
+    void x(int i, a67 a67Var, gn7 gn7Var);
 
-    public static cv3[] values() {
-        return (cv3[]) b.clone();
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
-    }
+    void z(int i, a67 a67Var);
 }

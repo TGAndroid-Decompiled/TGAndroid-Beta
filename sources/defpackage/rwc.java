@@ -2,29 +2,46 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rwc extends TLMethod {
-    public String mnc;
-    public String phone_code_hash;
-    public String phone_number;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class rwc extends zsc {
+    private int flags;
+    public cic peer;
+    public s1d wallpaper;
+    public boolean wallpaper_overridden;
 
     @Override
     public final String getName() {
-        return "auth.reportMissingCode";
+        return "updatePeerWallpaper";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.wallpaper_overridden = TLObject.hasFlag(readInt32, 2);
+        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.wallpaper = s1d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-878841866);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
-        outputSerializedData.writeString(this.mnc);
+        boolean z;
+        outputSerializedData.writeInt32(-1371598819);
+        int flag = TLObject.setFlag(this.flags, 2, this.wallpaper_overridden);
+        this.flags = flag;
+        if (this.wallpaper != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.wallpaper.serializeToStream(outputSerializedData);
+        }
     }
 }

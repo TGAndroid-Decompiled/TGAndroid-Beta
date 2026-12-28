@@ -1,6 +1,13 @@
 package defpackage;
+public enum cl9 {
+    b(2131745700, "BY_PRICE"),
+    c(2131745700, "BY_PRICE_DESC"),
+    d(2131745704, "BY_DATE"),
+    e(2131745702, "BY_NUMBER");
+    
+    public final int a;
 
-import org.telegram.tgnet.TLRPC;
-public interface cl9 {
-    void i(long j, TLRPC.MessagePeerReaction messagePeerReaction);
+    cl9(int i, String str) {
+        this.a = r2;
+    }
 }

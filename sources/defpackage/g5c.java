@@ -2,23 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class g5c extends e5c {
-    public TLRPC.InputPhoto id;
+public final class g5c extends c5c {
+    public p5c peer;
 
     @Override
     public final String getName() {
-        return "inputStickeredMediaPhoto";
+        return "inputNotifyPeer";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = TLRPC.InputPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1251549527);
-        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1195615476);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

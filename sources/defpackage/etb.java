@@ -1,50 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class etb extends mtb {
-    public final ktb Q;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class etb extends esb {
+    public xzb new_invite;
+    public xzb prev_invite;
 
-    public etb(ktb ktbVar, Context context, krd krdVar, btb btbVar) {
-        super(context, krdVar, btbVar);
-        this.Q = ktbVar;
+    @Override
+    public final String getName() {
+        return "channelAdminLogEventActionExportedInviteEdit";
     }
 
     @Override
-    public final void setContainerHeight(float f) {
-        int paddingTop;
-        super.setContainerHeight(f);
-        ktb ktbVar = this.Q;
-        mh5 mh5Var = ktbVar.H;
-        float y = getY();
-        FrameLayout frameLayout = ktbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        mh5Var.setTranslationY((Math.min(an.M(150.0f), this.N) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.prev_invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_invite = xzb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        int paddingTop;
-        super.setTranslationY(f);
-        ktb ktbVar = this.Q;
-        mh5 mh5Var = ktbVar.H;
-        float y = getY();
-        FrameLayout frameLayout = ktbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        mh5Var.setTranslationY((Math.min(an.M(150.0f), this.N) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-384910503);
+        this.prev_invite.serializeToStream(outputSerializedData);
+        this.new_invite.serializeToStream(outputSerializedData);
     }
 }

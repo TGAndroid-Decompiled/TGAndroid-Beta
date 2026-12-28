@@ -1,41 +1,21 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class jid extends TLMethod {
-    public long hash;
-    public TLRPC.InputPeer peer;
-
+public final class jid extends fid {
     @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1013417414) {
-            if (i != 1448008427) {
-                tLObject = null;
-            } else {
-                tLObject = new TLObject();
-            }
-        } else {
-            ?? tLObject2 = new TLObject();
-            tLObject2.albums = new ArrayList<>();
-            tLObject = tLObject2;
-        }
-        return (vpc) TLObject.TLdeserialize("stories.Albums", tLObject, inputSerializedData, i, z);
+    public final String getName() {
+        return "updates.differenceTooLong";
     }
 
     @Override
-    public final String getName() {
-        return "stories.getAlbums";
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.pts = inputSerializedData.readInt32(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(632548039);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(1258196845);
+        outputSerializedData.writeInt32(this.pts);
     }
 }

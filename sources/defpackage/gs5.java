@@ -1,17 +1,50 @@
 package defpackage;
-public abstract class gs5 {
-    public static int[] a() {
-        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, 280, 10, -2013375, -1482439, -7666429, 500, 900, 200, 7, -1214690, -1214690, -6606592, 250, 600, 150, 4, -1926647, -1926647, -6668800, 100, 300, 110, 3, -12539616, -12539616, -15244800, 50, 120, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
+
+import java.util.Arrays;
+public final class gs5 implements hm7 {
+    public final byte[] a;
+    public final String b;
+    public final String c;
+
+    public gs5(byte[] bArr, String str, String str2) {
+        this.a = bArr;
+        this.b = str;
+        this.c = str2;
     }
 
-    public static int b(int i, int i2, int i3) {
-        int[] iArr = kq7.w1(i).Z3;
-        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
-            int i5 = i4 * 7;
-            if (i2 >= iArr[i5]) {
-                return iArr[i5 + 1 + i3];
-            }
+    @Override
+    public final dt4 a() {
+        return null;
+    }
+
+    @Override
+    public final void b(tz6 tz6Var) {
+        String str = this.b;
+        if (str != null) {
+            tz6Var.a = str;
         }
-        return 0;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && gs5.class == obj.getClass()) {
+            return Arrays.equals(this.a, ((gs5) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return emb.k(emb.n("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
     }
 }

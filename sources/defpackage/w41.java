@@ -1,78 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class w41 extends pj6 {
-    public final byte P;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.RemoteException;
+import java.util.List;
+public final class w41 extends Binder {
+    public final dv5 a;
 
-    public w41(Context context, krd krdVar, byte b) {
-        super(context, krdVar);
-        this.P = b;
+    public w41(List list) {
+        this.a = dv5.q(list);
     }
 
-    @Override
-    public final int a() {
-        switch (this.P) {
-            case 5:
-                return 3;
-            default:
-                return super.a();
+    public static dv5 a(IBinder iBinder) {
+        int readInt;
+        if (iBinder instanceof w41) {
+            return ((w41) iBinder).a;
         }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.P) {
-            case 3:
-                if (getAlpha() < 0.95f) {
-                    return false;
+        bv5 p = dv5.p();
+        int i = 0;
+        int i2 = 1;
+        while (i2 != 0) {
+            Parcel obtain = Parcel.obtain();
+            Parcel obtain2 = Parcel.obtain();
+            try {
+                obtain.writeInt(i);
+                try {
+                    iBinder.transact(1, obtain, obtain2, 0);
+                    while (true) {
+                        readInt = obtain2.readInt();
+                        if (readInt == 1) {
+                            Bundle readBundle = obtain2.readBundle();
+                            readBundle.getClass();
+                            p.c(readBundle);
+                            i++;
+                        }
+                    }
+                    obtain2.recycle();
+                    obtain.recycle();
+                    i2 = readInt;
+                } catch (RemoteException e) {
+                    throw new RuntimeException(e);
                 }
-                return super.dispatchTouchEvent(motionEvent);
-            case 4:
-                if (getAlpha() < 0.95f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 5:
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-            case 6:
-                if (getAlpha() < 0.9f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+            } catch (Throwable th) {
+                obtain2.recycle();
+                obtain.recycle();
+                throw th;
+            }
         }
+        return p.g();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.P) {
-            case 7:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
         }
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.P) {
-            case 0:
-                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 1:
-                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 2:
-                super.setText(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            default:
-                super.setText(charSequence, bufferType);
-                return;
+        int i3 = 0;
+        if (parcel2 == null) {
+            return false;
         }
+        dv5 dv5Var = this.a;
+        int size = dv5Var.size();
+        int readInt = parcel.readInt();
+        while (true) {
+            if (readInt < size) {
+                if (parcel2.dataSize() < h71.a) {
+                    parcel2.writeInt(1);
+                    parcel2.writeBundle((Bundle) dv5Var.get(readInt));
+                    readInt++;
+                } else {
+                    i3 = 2;
+                    break;
+                }
+            } else {
+                break;
+            }
+        }
+        parcel2.writeInt(i3);
+        return true;
     }
 }

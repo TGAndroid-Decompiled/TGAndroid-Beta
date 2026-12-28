@@ -1,24 +1,14 @@
 package defpackage;
-public final class ge2 implements Runnable {
-    public final byte a;
-    public final he2 b;
+public interface ge2 {
+    void dismiss();
 
-    public ge2(he2 he2Var, byte b) {
-        this.a = b;
-        this.b = he2Var;
-    }
+    void n();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        he2 he2Var = this.b;
-        switch (b) {
-            case 0:
-                he2Var.y.d.T = false;
-                return;
-            default:
-                he2Var.y.d.T = false;
-                return;
-        }
-    }
+    void p();
+
+    void r();
+
+    void w();
+
+    void z(int i);
 }

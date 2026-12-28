@@ -1,44 +1,68 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class yb2 extends LinearLayout {
-    public final krd a;
-    public final TextView b;
-    public final ArrayList c;
-    public final ArrayList d;
+import org.telegram.ui.ActionBar.e;
+public final class yb2 implements dke {
+    public final byte a;
 
-    public yb2(android.app.Activity r24, android.view.View r25, int r26, defpackage.krd r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yb2.<init>(android.app.Activity, android.view.View, int, krd):void");
+    public yb2(e eVar, byte b) {
+        this.a = b;
     }
 
-    public void setStatusText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void a(float f) {
+        byte b = this.a;
     }
 
-    public void setTextColor(int i) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i3 >= arrayList.size()) {
-                break;
-            }
-            ((TextView) arrayList.get(i3)).setTextColor(i);
-            i3++;
-        }
-        while (true) {
-            ArrayList arrayList2 = this.d;
-            if (i2 < arrayList2.size()) {
-                ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(ord.u0(ord.Tc, this.a), PorterDuff.Mode.MULTIPLY));
-                i2++;
-            } else {
-                return;
-            }
-        }
+    @Override
+    public final void b() {
+        byte b = this.a;
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i() {
+    }
+
+    private final void j() {
+    }
+
+    private final void k(float f) {
+    }
+
+    private final void l(float f) {
+    }
+
+    private final void m(float f) {
+    }
+
+    private final void n(float f) {
+    }
+
+    private final void o(float f) {
+    }
+
+    private final void p(float f) {
+    }
+
+    private final void q(float f) {
+    }
+
+    private final void r(float f) {
     }
 }

@@ -1,33 +1,24 @@
 package defpackage;
-public final class s73 implements Runnable {
-    public final byte a;
-    public final a73 b;
-    public final r45 c;
+public final class s73 {
+    public final z89 a;
+    public final boolean b;
 
-    public s73(a73 a73Var, r45 r45Var, byte b) {
-        this.a = b;
-        this.b = a73Var;
-        this.c = r45Var;
+    public s73(z89 z89Var, boolean z) {
+        this.a = z89Var;
+        this.b = z;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        a73 a73Var = this.b;
-        switch (b) {
-            case 0:
-                a73Var.v(obj);
-                return;
-            case 1:
-                if (obj == null) {
-                    obj = new q45("No provider data returned", (byte) 2);
-                }
-                a73Var.v(obj);
-                return;
-            default:
-                a73Var.v(obj);
-                return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof s73) {
+            s73 s73Var = (s73) obj;
+            if (s73Var.a.equals(this.a) && s73Var.b == this.b) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
     }
 }

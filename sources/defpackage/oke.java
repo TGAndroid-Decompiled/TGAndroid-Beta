@@ -1,62 +1,91 @@
 package defpackage;
 
-import android.hardware.display.DisplayManager;
-import android.os.Handler;
-import android.view.Choreographer;
-import android.view.Choreographer$VsyncCallback;
-public final class oke extends mke implements Choreographer$VsyncCallback {
-    public final Handler e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class oke implements RequestDelegate {
+    public final byte a;
+    public final ple b;
 
-    public oke(Choreographer choreographer, DisplayManager displayManager) {
-        super(choreographer, displayManager);
-        this.e = ghe.r(null);
+    public oke(ple pleVar, byte b) {
+        this.a = b;
+        this.b = pleVar;
     }
 
     @Override
-    public final void a() {
-        this.b.registerDisplayListener(this, ghe.r(null));
-        Choreographer choreographer = this.a;
-        choreographer.removeVsyncCallback(this);
-        choreographer.postVsyncCallback(this);
-    }
-
-    @Override
-    public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.e.removeCallbacksAndMessages(null);
-        this.a.removeVsyncCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
-    }
-
-    public final void c() {
-        this.a.postVsyncCallback(this);
-    }
-
-    @Override
-    public final void onDisplayChanged(int i) {
-        if (i == 0) {
-            this.e.removeCallbacksAndMessages(null);
-            Choreographer choreographer = this.a;
-            choreographer.removeVsyncCallback(this);
-            choreographer.postVsyncCallback(this);
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final ple pleVar = this.b;
+        switch (b) {
+            case 0:
+                pleVar.getClass();
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        ple pleVar2 = pleVar;
+                        switch (b2) {
+                            case 0:
+                                pleVar2.i1(tLObject2);
+                                return;
+                            default:
+                                pleVar2.getClass();
+                                if (tLObject2 instanceof w1d) {
+                                    w1d w1dVar = (w1d) tLObject2;
+                                    if (w1dVar.pattern) {
+                                        pleVar2.b1 = w1dVar;
+                                        pleVar2.o1(false);
+                                        pleVar2.w1();
+                                        pleVar2.Z0.add(0, pleVar2.b1);
+                                        nle nleVar = pleVar2.V0;
+                                        if (nleVar != null) {
+                                            nleVar.f();
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                nm.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        ple pleVar2 = pleVar;
+                        switch (b2) {
+                            case 0:
+                                pleVar2.i1(tLObject2);
+                                return;
+                            default:
+                                pleVar2.getClass();
+                                if (tLObject2 instanceof w1d) {
+                                    w1d w1dVar = (w1d) tLObject2;
+                                    if (w1dVar.pattern) {
+                                        pleVar2.b1 = w1dVar;
+                                        pleVar2.o1(false);
+                                        pleVar2.w1();
+                                        pleVar2.Z0.add(0, pleVar2.b1);
+                                        nle nleVar = pleVar2.V0;
+                                        if (nleVar != null) {
+                                            nleVar.f();
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-    }
-
-    public final void onVsync(Choreographer.FrameData frameData) {
-        this.c = frameData.getFrameTimeNanos();
-        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
-        long j = -9223372036854775807L;
-        if (frameTimelines.length >= 2) {
-            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
-            if (expectedPresentationTimeNanos != 0) {
-                j = expectedPresentationTimeNanos;
-            }
-            this.d = j;
-        } else {
-            this.d = -9223372036854775807L;
-        }
-        this.e.removeCallbacksAndMessages(null);
-        this.e.postDelayed(new g8e(this, (byte) 13), 500L);
     }
 }

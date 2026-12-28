@@ -1,3 +1,6 @@
 package defpackage;
-public final class cu5 {
+
+import org.telegram.messenger.ImageReceiver;
+public abstract class cu5 {
+    public abstract void a(ImageReceiver imageReceiver);
 }

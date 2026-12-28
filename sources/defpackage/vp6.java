@@ -1,78 +1,99 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class vp6 extends b6b implements dz7 {
-    public final ai9 a0;
-    public boolean b0;
-    public final xp6 c0;
+import java.io.DataInputStream;
+import java.io.EOFException;
+public final class vp6 extends wp6 {
+    public final byte g;
 
-    public vp6(xp6 xp6Var, Context context) {
-        super(context, null);
-        this.c0 = xp6Var;
-        this.b0 = true;
-        this.a0 = new ai9((byte) 3);
+    public vp6(b71 b71Var, wp6 wp6Var, String str, byte b) {
+        super(b71Var, wp6Var, str);
+        this.g = b;
     }
 
-    @Override
-    public final void k(int i, View view) {
-        this.a0.b = 0;
-    }
-
-    @Override
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        qp6 qp6Var;
-        xp6 xp6Var = this.c0;
-        try {
-            if (view == xp6Var.U && (qp6Var = xp6Var.U0) != null && qp6Var.isAttachedToWindow()) {
-                oo9 currentListView = xp6Var.U0.getCurrentListView();
-                int top = xp6Var.U0.getTop();
-                if (currentListView != null && top == 0) {
-                    iArr[1] = i4;
-                    currentListView.scrollBy(0, i4);
-                }
-            }
-        } catch (Throwable th) {
-            mk4.g(th, true);
-            an.h3(new m46(this, (byte) 15));
+    public static void h(StringBuffer stringBuffer, wp6 wp6Var) {
+        wp6 wp6Var2 = (wp6) wp6Var.c;
+        if (wp6Var2 != null) {
+            h(stringBuffer, wp6Var2);
+            stringBuffer.append("/");
         }
+        stringBuffer.append((String) wp6Var.d);
     }
 
-    @Override
-    public final boolean n(View view, View view2, int i, int i2) {
-        if (this.c0.U0 != null && i == 2) {
+    public final long i() {
+        return ((bb9) ((b71) this.b)).f();
+    }
+
+    public final boolean j() {
+        long j;
+        vp6 vp6Var = (vp6) this.f;
+        if (vp6Var != null) {
+            j = vp6Var.i();
+        } else {
+            j = 0;
+        }
+        if (j < i()) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        xp6 xp6Var = this.c0;
-        if (z) {
-            xp6Var.v0(this.b0);
-            this.b0 = false;
-            return;
+    public final vp6 k(String str) {
+        while (i() > 0) {
+            vp6 c = c();
+            if (((String) c.d).matches(str)) {
+                return c;
+            }
         }
-        xp6Var.V0(true);
+        as3.d("atom type mismatch, not found: ".concat(str));
+        return null;
+    }
+
+    public final short l() {
+        return ((DataInputStream) this.e).readShort();
+    }
+
+    public final String m() {
+        byte[] bArr = new byte[(int) i()];
+        ((DataInputStream) this.e).readFully(bArr);
+        String str = new String(bArr, "UTF-8");
+        int indexOf = str.indexOf(0);
+        if (indexOf < 0) {
+            return str;
+        }
+        return str.substring(0, indexOf);
+    }
+
+    public final void n(int i) {
+        int i2 = 0;
+        while (i2 < i) {
+            int skipBytes = ((DataInputStream) this.e).skipBytes(i - i2);
+            if (skipBytes > 0) {
+                i2 += skipBytes;
+            } else {
+                throw new EOFException();
+            }
+        }
     }
 
     @Override
-    public final void q(View view, View view2, int i, int i2) {
-        this.a0.b = i;
-    }
-
-    @Override
-    public final void r(android.view.View r5, int r6, int r7, int[] r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vp6.r(android.view.View, int, int, int[], int):void");
-    }
-
-    @Override
-    public final void onStopNestedScroll(View view) {
-    }
-
-    @Override
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
+    public final String toString() {
+        switch (this.g) {
+            case 0:
+                StringBuffer stringBuffer = new StringBuffer();
+                h(stringBuffer, this);
+                stringBuffer.append("[off=");
+                long j = ((b71) ((wp6) this.c).b).b;
+                b71 b71Var = (b71) this.b;
+                stringBuffer.append(j - b71Var.b);
+                stringBuffer.append(",pos=");
+                stringBuffer.append(b71Var.b);
+                stringBuffer.append(",len=");
+                bb9 bb9Var = (bb9) b71Var;
+                stringBuffer.append(bb9Var.f() + bb9Var.b);
+                stringBuffer.append("]");
+                return stringBuffer.toString();
+            default:
+                return ss6.r(new StringBuilder("mp4[pos="), ((b71) this.b).b, "]");
+        }
     }
 }

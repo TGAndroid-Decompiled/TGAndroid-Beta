@@ -1,27 +1,72 @@
 package defpackage;
 
-import android.graphics.drawable.ColorDrawable;
-import android.view.View;
-public final class u55 extends lh3 {
-    public final ColorDrawable F;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Iterator;
+public final class u55 {
+    public final c65 a;
 
-    public u55(d65 d65Var) {
-        this.F = new ColorDrawable(d65Var.z1);
+    public u55(c65 c65Var) {
+        this.a = c65Var;
     }
 
-    @Override
-    public final boolean r(pp9 pp9Var, ai9 ai9Var, int i, int i2, int i3, int i4) {
-        View view = pp9Var.a;
-        if (view instanceof a65) {
-            view.setBackground(this.F);
-            view.setTranslationZ(Math.abs(i4 - i2) / an.M(44.0f));
+    public final void a() {
+        int i;
+        c65 c65Var = this.a;
+        ArrayList arrayList = c65Var.c;
+        ArrayList arrayList2 = c65Var.G;
+        long j = c65Var.v;
+        long j2 = c65.I;
+        if (j != j2) {
+            c65Var.v = j2;
+            c65Var.f = true;
+            i = 32;
+        } else {
+            i = 0;
         }
-        return super.r(pp9Var, ai9Var, i, i2, i3, i4);
+        long j3 = aje.wm + cke.b;
+        if (c65Var.u != j3) {
+            c65Var.u = j3;
+            i |= 16;
+        }
+        Iterator it = c65Var.n.iterator();
+        while (it.hasNext()) {
+            if (((kf9) it.next()).f0()) {
+                c65Var.i++;
+            }
+        }
+        if (i == 0) {
+            return;
+        }
+        if (esg.a(i, 16)) {
+            int size = arrayList2.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                a65 a65Var = (a65) arrayList2.get(i2);
+                a65Var.a.a(a65Var.b.k());
+            }
+        }
+        int size2 = arrayList.size();
+        for (int i3 = 0; i3 < size2; i3++) {
+            b65 b65Var = (b65) arrayList.get(i3);
+            if (esg.a(i, 32)) {
+                s55 s55Var = b65Var.b;
+                t65 t65Var = c65.H;
+                if (!Objects.equals(s55Var.b, t65Var)) {
+                    s55Var.b = t65Var;
+                    s55Var.g(t65Var);
+                }
+            }
+            if (esg.a(i, 16)) {
+                b65Var.b.updateColors();
+            }
+            b65Var.b.invalidateSelf();
+            b65Var.a.invalidate();
+            b65Var.h = true;
+        }
+        c65Var.w |= i;
     }
 
-    @Override
-    public final void x(pp9 pp9Var) {
-        pp9Var.a.setTranslationZ(0.0f);
-        pp9Var.a.setBackground(null);
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u55.b():void");
     }
 }

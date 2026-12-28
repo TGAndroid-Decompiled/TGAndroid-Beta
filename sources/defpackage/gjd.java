@@ -1,58 +1,29 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class gjd extends TLMethod {
-    public String endpoint;
-    private int flags;
-    public String payload;
-    public boolean post;
-    public String query;
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (-1399980519 != i) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (cqc) TLObject.TLdeserialize("toncenter.apiResponse", tLObject, inputSerializedData, i, z);
-    }
+import org.telegram.tgnet.Vector;
+public final class gjd extends TLObject {
+    public ArrayList<Integer> dcs;
+    public String token;
 
     @Override
     public final String getName() {
-        return "toncenter.performApiRequest";
+        return "wallet.secretPhraseParts";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.token = inputSerializedData.readString(z);
+        this.dcs = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(-1921262239);
-        boolean z2 = true;
-        int flag = TLObject.setFlag(this.flags, 1, this.post);
-        this.flags = flag;
-        if (this.query != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int flag2 = TLObject.setFlag(flag, 2, z);
-        this.flags = flag2;
-        if (this.payload == null) {
-            z2 = false;
-        }
-        int flag3 = TLObject.setFlag(flag2, 4, z2);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeString(this.endpoint);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.query);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.payload);
-        }
+        outputSerializedData.writeInt32(-422514943);
+        outputSerializedData.writeString(this.token);
+        Vector.serializeInt(outputSerializedData, this.dcs);
     }
 }

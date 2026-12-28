@@ -1,60 +1,186 @@
 package defpackage;
-public final class jgh extends oqh {
-    private static final jgh zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
 
-    static {
-        ?? oqhVar = new oqh();
-        zzb = oqhVar;
-        oqh.e(jgh.class, oqhVar);
+import java.util.Arrays;
+public final class jgh {
+    public static final jgh f = new jgh(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public int d = -1;
+    public boolean e;
+
+    public jgh(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.e = z;
     }
 
-    public static hgh l() {
-        return (hgh) zzb.j();
+    public static jgh b() {
+        return new jgh(0, new int[8], new Object[8], true);
     }
 
-    public static void m(jgh jghVar, int i) {
-        jghVar.zzd |= 2;
-        jghVar.zzf = i;
-    }
-
-    public static void n(jgh jghVar, int i) {
-        jghVar.zzd |= 4;
-        jghVar.zzg = i;
-    }
-
-    public static void o(jgh jghVar, int i) {
-        jghVar.zzd |= 8;
-        jghVar.zzh = i;
-    }
-
-    public static void p(jgh jghVar, int i) {
-        jghVar.zze = i - 1;
-        jghVar.zzd |= 1;
-    }
-
-    @Override
-    public final Object h(int i, oqh oqhVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+    public final int a() {
+        int b;
+        int c;
+        int b2;
+        int i = this.d;
+        if (i == -1) {
+            int i2 = 0;
+            for (int i3 = 0; i3 < this.a; i3++) {
+                int i4 = this.b[i3];
+                int i5 = i4 >>> 3;
+                int i6 = i4 & 7;
+                if (i6 != 0) {
+                    if (i6 != 1) {
+                        if (i6 != 2) {
+                            if (i6 != 3) {
+                                if (i6 == 5) {
+                                    ((Integer) this.c[i3]).getClass();
+                                    b2 = gyg.b(i5 << 3) + 4;
+                                } else {
+                                    t6a.q(new r5h());
+                                    return 0;
+                                }
+                            } else {
+                                b = gyg.b(i5 << 3) << 1;
+                                c = ((jgh) this.c[i3]).a();
+                            }
+                        } else {
+                            int b3 = gyg.b(i5 << 3);
+                            int h = ((dxg) this.c[i3]).h();
+                            i2 = fhg.e(h, h, b3, i2);
                         }
-                        return zzb;
+                    } else {
+                        ((Long) this.c[i3]).getClass();
+                        b2 = gyg.b(i5 << 3) + 8;
                     }
-                    return new nqh(zzb);
+                    i2 = b2 + i2;
+                } else {
+                    long longValue = ((Long) this.c[i3]).longValue();
+                    b = gyg.b(i5 << 3);
+                    c = gyg.c(longValue);
                 }
-                return new oqh();
+                i2 = c + b + i2;
             }
-            return new lsh(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", yhg.w, "zzf", "zzg", "zzh"});
+            this.d = i2;
+            return i2;
         }
-        return (byte) 1;
+        return i;
+    }
+
+    public final void c(int i, Object obj) {
+        if (this.e) {
+            e(this.a + 1);
+            int[] iArr = this.b;
+            int i2 = this.a;
+            iArr[i2] = i;
+            this.c[i2] = obj;
+            this.a = i2 + 1;
+            return;
+        }
+        i1g.a();
+    }
+
+    public final void d(vrf vrfVar) {
+        if (this.a != 0) {
+            for (int i = 0; i < this.a; i++) {
+                int i2 = this.b[i];
+                Object obj = this.c[i];
+                int i3 = i2 & 7;
+                int i4 = i2 >>> 3;
+                if (i3 != 0) {
+                    if (i3 != 1) {
+                        if (i3 != 2) {
+                            if (i3 != 3) {
+                                if (i3 == 5) {
+                                    ((gyg) vrfVar.b).f(i4, ((Integer) obj).intValue());
+                                } else {
+                                    wte.l(new r5h());
+                                    return;
+                                }
+                            } else {
+                                ((gyg) vrfVar.b).m(i4, 3);
+                                ((jgh) obj).d(vrfVar);
+                                ((gyg) vrfVar.b).m(i4, 4);
+                            }
+                        } else {
+                            ((gyg) vrfVar.b).e(i4, (dxg) obj);
+                        }
+                    } else {
+                        ((gyg) vrfVar.b).h(i4, ((Long) obj).longValue());
+                    }
+                } else {
+                    ((gyg) vrfVar.b).p(i4, ((Long) obj).longValue());
+                }
+            }
+        }
+    }
+
+    public final void e(int i) {
+        int[] iArr = this.b;
+        if (i > iArr.length) {
+            int i2 = this.a;
+            int i3 = (i2 / 2) + i2;
+            if (i3 >= i) {
+                i = i3;
+            }
+            if (i < 8) {
+                i = 8;
+            }
+            this.b = Arrays.copyOf(iArr, i);
+            this.c = Arrays.copyOf(this.c, i);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && (obj instanceof jgh)) {
+                jgh jghVar = (jgh) obj;
+                int i = this.a;
+                if (i == jghVar.a) {
+                    int[] iArr = this.b;
+                    int[] iArr2 = jghVar.b;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < i) {
+                            if (iArr[i2] != iArr2[i2]) {
+                                break;
+                            }
+                            i2++;
+                        } else {
+                            Object[] objArr = this.c;
+                            Object[] objArr2 = jghVar.c;
+                            int i3 = this.a;
+                            for (int i4 = 0; i4 < i3; i4++) {
+                                if (objArr[i4].equals(objArr2[i4])) {
+                                }
+                            }
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        int i2 = i + 527;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
+        }
+        int i6 = ((i2 * 31) + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
+        }
+        return i6 + i3;
     }
 }

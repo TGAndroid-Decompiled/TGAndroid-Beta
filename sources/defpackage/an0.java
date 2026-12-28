@@ -1,10 +1,20 @@
 package defpackage;
-public final class an0 {
-    public final int a;
-    public int b;
-    public int c;
+public interface an0 {
+    int D0();
 
-    public an0(int i) {
-        this.a = i;
-    }
+    int M1();
+
+    int O0();
+
+    float Q0();
+
+    float R0();
+
+    int l();
+
+    int l0();
+
+    float u1();
+
+    int v1();
 }

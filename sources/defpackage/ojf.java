@@ -1,5 +1,7 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface ojf extends IInterface {
+import java.nio.ByteBuffer;
+public final class ojf {
+    public ByteBuffer a;
+    public int[] b;
 }

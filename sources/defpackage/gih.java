@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class gih {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
+public final class gih implements mz7 {
+    public static final gih a = new Object();
+
+    static {
+        fhg.l(fhg.i(qmg.class, new ilg(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
         }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

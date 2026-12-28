@@ -1,35 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class rmc extends qmc {
-    public ArrayList<TLRPC.Chat> chats;
-    public ArrayList<TLRPC.Message> messages;
-    public ArrayList<i7c> quick_replies;
-    public ArrayList<TLRPC.User> users;
+public class rmc extends qmc {
+    public long access_hash;
+    public int date;
+    public int dc_id;
+    public byte[] file_hash;
+    public long id;
+    public byte[] secret;
+    public long size;
 
     @Override
     public final String getName() {
-        return "messages.quickReplies";
+        return "secureFile";
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.quick_replies = Vector.deserialize(inputSerializedData, new b1c((byte) 11), z);
-        this.messages = Vector.deserialize(inputSerializedData, new ald((byte) 14), z);
-        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
-        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+        this.size = inputSerializedData.readInt64(z);
+        this.dc_id = inputSerializedData.readInt32(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.file_hash = inputSerializedData.readByteArray(z);
+        this.secret = inputSerializedData.readByteArray(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-963811691);
-        Vector.serialize(outputSerializedData, this.quick_replies);
-        Vector.serialize(outputSerializedData, this.messages);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(2097791614);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
+        outputSerializedData.writeInt64(this.size);
+        outputSerializedData.writeInt32(this.dc_id);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeByteArray(this.file_hash);
+        outputSerializedData.writeByteArray(this.secret);
     }
 }

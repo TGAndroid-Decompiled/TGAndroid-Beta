@@ -1,35 +1,66 @@
 package defpackage;
 
-import android.animation.LayoutTransition;
-import android.view.View;
-import android.view.ViewGroup;
-public final class uu1 implements LayoutTransition.TransitionListener {
-    public gc a;
-    public int b;
-    public final s6 c;
-    public final rx1 d;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
+public final class uu1 implements Runnable {
+    public final byte a;
+    public final kv1 b;
 
-    public uu1(rx1 rx1Var, s6 s6Var) {
-        this.d = rx1Var;
-        this.c = s6Var;
+    public uu1(kv1 kv1Var, byte b) {
+        this.a = b;
+        this.b = kv1Var;
     }
 
     @Override
-    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        int i2 = this.b - 1;
-        this.b = i2;
-        if (i2 == 0 && this.a != null) {
-            this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
-            this.a = null;
+    public final void run() {
+        byte b = this.a;
+        kv1 kv1Var = this.b;
+        switch (b) {
+            case 0:
+                yv1 yv1Var = kv1Var.a;
+                yv1Var.A5 = null;
+                yv1Var.B5 = null;
+                return;
+            case 1:
+                yv1 yv1Var2 = kv1Var.a;
+                new lt8((e) yv1Var2, 8, true).show();
+                yv1Var2.getMessagesController().V3();
+                return;
+            case 2:
+                yv1 yv1Var3 = kv1Var.a;
+                new lt8((e) yv1Var3, 8, true).show();
+                yv1Var3.getMessagesController().V3();
+                return;
+            case 3:
+                yv1 yv1Var4 = kv1Var.a;
+                new lt8((e) yv1Var4, 8, true).show();
+                yv1Var4.getMessagesController().V3();
+                return;
+            case 4:
+                kv1Var.a.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
+                return;
+            case 5:
+                yv1 yv1Var5 = kv1Var.a;
+                yv1Var5.showDialog(new lt8((e) yv1Var5, 39, false));
+                return;
+            case 6:
+                yv1 yv1Var6 = kv1Var.a;
+                yv1Var6.A5 = null;
+                yv1Var6.B5 = null;
+                return;
+            case 7:
+                kv1Var.a.e0.u1();
+                return;
+            case 8:
+                kv1Var.a.e0.u1();
+                return;
+            default:
+                yv1 yv1Var7 = kv1Var.a;
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.b1 = true;
+                yv1Var7.presentFragment(themeActivity);
+                return;
         }
-    }
-
-    @Override
-    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        if (this.b == 0 && this.a == null) {
-            this.a = new gc(this, (byte) 3);
-            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
-        }
-        this.b++;
     }
 }

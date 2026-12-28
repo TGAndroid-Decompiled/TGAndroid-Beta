@@ -1,12 +1,20 @@
 package defpackage;
-public final class yu3 {
-    public final int a;
-    public int b;
-    public final boolean c;
 
-    public yu3(int i, int i2, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-    }
+import java.util.UUID;
+public interface yu3 {
+    UUID a();
+
+    boolean b();
+
+    void c(bv3 bv3Var);
+
+    void d(bv3 bv3Var);
+
+    int e();
+
+    boolean f(String str);
+
+    xu3 g();
+
+    pw4 h();
 }

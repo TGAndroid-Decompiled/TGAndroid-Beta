@@ -1,57 +1,70 @@
 package defpackage;
 
-import android.view.View;
-public final class cx1 extends i5h {
-    public vh7 a;
-    public int b = 0;
-    public boolean c = true;
-    public int d = 0;
-    public int e;
-    public boolean f;
-    public int g;
-    public final rx1 h;
+import android.text.InputFilter;
+import android.text.Spanned;
+import java.math.BigDecimal;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class cx1 implements InputFilter {
+    public final byte a;
 
-    public cx1(rx1 rx1Var) {
-        this.h = rx1Var;
+    public cx1(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void a() {
-        vh7 vh7Var = this.a;
-        rx1 rx1Var = this.h;
-        zv1 zv1Var = rx1Var.H0;
-        if (vh7Var != null) {
-            zv1Var.O();
-            int indexOf = rx1Var.R6.indexOf(this.a) + rx1Var.H0.N;
-            if (indexOf >= 0) {
-                rx1Var.G0.h1(indexOf, (int) ((this.e + this.g) - rx1Var.Y9), this.f);
-            }
-        } else {
-            zv1Var.O();
-            rx1Var.G0.h1(this.b, this.d, this.c);
-        }
-        this.a = null;
-        rx1Var.F3 = true;
-        rx1Var.Zd(false);
-        an.h3(new tq1(this, (byte) 12));
-    }
-
-    @Override
-    public final void c() {
-        rx1 rx1Var = this.h;
-        rx1Var.ra = rx1Var.getNotificationCenter().p(rx1.ee, rx1Var.ra, true);
-        mu1 mu1Var = rx1Var.fb;
-        if (mu1Var.n) {
-            mu1Var.e();
-        }
-    }
-
-    @Override
-    public final void d(View view) {
-        if (view instanceof wf2) {
-            wf2 wf2Var = (wf2) view;
-            wf2Var.setDelegate(null);
-            wf2Var.setResourcesProvider(null);
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        StringBuilder sb = null;
+        switch (this.a) {
+            case 0:
+                float f = ChatActivityEnterView.s9;
+                for (int i5 = i; i5 < i2; i5++) {
+                    char charAt = charSequence.charAt(i5);
+                    if (charAt == '\n' || charAt == '\r') {
+                        sb = new StringBuilder(i2 - i);
+                        while (i < i2) {
+                            char charAt2 = charSequence.charAt(i);
+                            if (charAt2 != '\n' && charAt2 != '\r') {
+                                sb.append(charAt2);
+                            }
+                            i++;
+                        }
+                        return sb;
+                    }
+                }
+                return sb;
+            default:
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(spanned.subSequence(0, i3).toString());
+                sb2.append((Object) charSequence.subSequence(i, i2));
+                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
+                String sb3 = sb2.toString();
+                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
+                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (dsf.u0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (i == i2) {
+                    return null;
+                }
+                boolean z = false;
+                for (int i6 = 0; i6 < sb3.length(); i6++) {
+                    char charAt3 = sb3.charAt(i6);
+                    if (charAt3 == '.' || charAt3 == ',') {
+                        if (z) {
+                            return spanned.subSequence(i3, i4);
+                        }
+                        z = true;
+                    }
+                }
+                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
+                    return "0" + ((Object) charSequence.subSequence(i, i2));
+                } else if (!sb3.startsWith("00")) {
+                    return null;
+                } else {
+                    return spanned.subSequence(i3, i4);
+                }
         }
     }
 }

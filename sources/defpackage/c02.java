@@ -1,40 +1,92 @@
 package defpackage;
 
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import j$.util.Objects;
 import org.telegram.ui.Components.l;
-public final class c02 implements in9, bl {
-    public final ChatActivityEnterView a;
+import org.telegram.utils.twidget.z;
+import org.webrtc.RenderSynchronizer;
+public final class c02 implements Choreographer.FrameCallback {
+    public final byte a;
+    public final Object b;
 
-    public c02(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public c02(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void D(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.L1(z, i, i2, 0L, true);
-        vj7 vj7Var = chatActivityEnterView.P0;
-        if (vj7Var != null) {
-            vj7Var.g();
-            chatActivityEnterView.P0 = null;
-        }
-    }
-
-    public final void a(boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        wd wdVar = chatActivityEnterView.Z1;
-        l lVar = chatActivityEnterView.G2;
-        if (lVar != null) {
-            lVar.invalidate();
-        }
-        if (!z) {
-            uue uueVar = chatActivityEnterView.V1;
-            if (uueVar != null) {
-                jn9 jn9Var = chatActivityEnterView.l1;
-                uueVar.c(Math.round(Math.max(1.0f, (jn9Var.w - jn9Var.s) * jn9Var.r)));
-            }
-            an.r(wdVar);
-            an.i3(wdVar, 300L);
+    public final void doFrame(long j) {
+        boolean z;
+        boolean z2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                yz1 yz1Var = ((l) obj).n1.R3;
+                Objects.requireNonNull(yz1Var);
+                nm.h3(new ep1(yz1Var, (byte) 19));
+                return;
+            case 1:
+                nw4 nw4Var = (nw4) obj;
+                if (nw4Var.J.get()) {
+                    long j2 = nw4Var.b;
+                    if (j2 == 0) {
+                        nw4Var.b = j;
+                    } else {
+                        int i = ((j - j2) > 1000000000L ? 1 : ((j - j2) == 1000000000L ? 0 : -1));
+                        int i2 = nw4Var.a;
+                        if (i >= 0) {
+                            nw4Var.c = i2;
+                            nw4Var.f = nw4Var.e.getAndSet(0);
+                            nw4Var.a = 0;
+                            nw4Var.b = j;
+                        } else {
+                            nw4Var.a = i2 + 1;
+                        }
+                    }
+                    Choreographer.getInstance().postFrameCallback(nw4Var.d);
+                    return;
+                }
+                return;
+            case 2:
+                er6 er6Var = (er6) obj;
+                er6Var.j = false;
+                er6Var.e();
+                return;
+            case 3:
+                ((Runnable) obj).run();
+                return;
+            case 4:
+                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
+                return;
+            default:
+                z zVar = (z) obj;
+                zVar.J = false;
+                long j3 = zVar.v;
+                if (!zVar.A && j3 != 0 && zVar.o.compareAndSet(false, true)) {
+                    if (zVar.L && (zVar.r.getAndSet(false) | zVar.q.get())) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (zVar.L && zVar.p.getAndSet(false)) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (z2) {
+                        zVar.c0 = j;
+                    }
+                    zVar.Z = SystemClock.uptimeMillis();
+                    if (!zVar.a0) {
+                        zVar.a0 = true;
+                        zVar.a.postDelayed(zVar.b0, 5000L);
+                    }
+                    zVar.c.j(j3, ((float) (j - zVar.m)) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
+                    return;
+                }
+                return;
         }
     }
 }

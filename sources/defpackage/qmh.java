@@ -1,10 +1,17 @@
 package defpackage;
-public final class qmh {
-    public final ghh a;
-    public final goh b;
+public final class qmh implements mz7 {
+    public static final qmh a = new Object();
 
-    public qmh(x5b x5bVar) {
-        this.a = (ghh) x5bVar.b;
-        this.b = (goh) x5bVar.c;
+    static {
+        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            nz7 nz7Var = (nz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

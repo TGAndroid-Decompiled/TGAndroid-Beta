@@ -1,13 +1,10 @@
 package defpackage;
 
-import android.text.Layout;
-import android.view.View;
-public interface jw7 {
-    Layout a();
-
-    boolean e();
-
-    View f();
-
-    String g();
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
+public final class jw7 {
+    public PendingIntent a;
+    public IconCompat b;
+    public int c;
+    public int d;
 }

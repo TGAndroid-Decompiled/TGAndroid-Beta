@@ -1,60 +1,90 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class p74 extends u54 {
-    public final j94 j0;
+import java.io.Serializable;
+public final class p74 extends y2 implements o74, Serializable {
+    public final Enum[] a;
 
-    public p74(j94 j94Var, Context context, krd krdVar, boolean z, d64 d64Var, boolean z2) {
-        super(context, krdVar, true, false, true, z, 0, d64Var, ord.u0(ord.p6, krdVar), z2);
-        this.j0 = j94Var;
+    public p74(Enum[] enumArr) {
+        enumArr.getClass();
+        this.a = enumArr;
     }
 
     @Override
-    public final boolean d() {
-        return this.j0.Y0;
+    public final int c() {
+        return this.a.length;
     }
 
     @Override
-    public final void e() {
-        j94 j94Var = this.j0;
-        ArrayList arrayList = j94Var.r1;
-        if (arrayList.size() > 0 && ((TLRPC.StickerSetCovered) arrayList.get(0)).set != null && kq7.w1(j94Var.g1).e4.getLong("emoji_featured_hidden", 0L) != ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id) {
-            mfe.h(mfe.w0);
-        }
-    }
-
-    @Override
-    public final boolean g(x74 x74Var) {
-        if (!x74Var.f && !this.j0.t1.contains(Long.valueOf(x74Var.b.id))) {
+    public final boolean contains(Object obj) {
+        Enum r2;
+        if (obj instanceof Enum) {
+            Enum r3 = (Enum) obj;
+            int ordinal = r3.ordinal();
+            Enum[] enumArr = this.a;
+            enumArr.getClass();
+            if (ordinal >= 0 && ordinal < enumArr.length) {
+                r2 = enumArr[ordinal];
+            } else {
+                r2 = null;
+            }
+            if (r2 == r3) {
+                return true;
+            }
             return false;
         }
-        return true;
+        return false;
     }
 
     @Override
-    public final ColorFilter getEmojiColorFilter() {
-        return this.j0.h2;
-    }
-
-    @Override
-    public final boolean h(int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p74.h(int):boolean");
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            j94 j94Var = this.j0;
-            View view = j94Var.S;
-            if (view != null) {
-                view.setTranslationY(f);
-            }
-            j94Var.N.invalidate();
+    public final Object get(int i) {
+        Enum[] enumArr = this.a;
+        int length = enumArr.length;
+        if (i >= 0 && i < length) {
+            return enumArr[i];
         }
+        as3.f(h50.h(i, length, "index: ", ", size: "));
+        return null;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        Enum r3;
+        if (!(obj instanceof Enum)) {
+            return -1;
+        }
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (ordinal >= 0 && ordinal < enumArr.length) {
+            r3 = enumArr[ordinal];
+        } else {
+            r3 = null;
+        }
+        if (r3 != r4) {
+            return -1;
+        }
+        return ordinal;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        Enum r3;
+        if (!(obj instanceof Enum)) {
+            return -1;
+        }
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (ordinal >= 0 && ordinal < enumArr.length) {
+            r3 = enumArr[ordinal];
+        } else {
+            r3 = null;
+        }
+        if (r3 != r4) {
+            return -1;
+        }
+        return ordinal;
     }
 }

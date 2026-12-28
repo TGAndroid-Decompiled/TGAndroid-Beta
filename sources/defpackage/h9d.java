@@ -3,26 +3,26 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class h9d extends TLMethod {
-    public ArrayList<Long> id = new ArrayList<>();
-
-    @Override
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-    }
+public final class h9d extends g9d {
+    public ArrayList<c9d> colors;
+    public int hash;
 
     @Override
     public final String getName() {
-        return "messages.readFeaturedStickers";
+        return "help.peerColors";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.colors = Vector.deserialize(inputSerializedData, new y6d((byte) 14), z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1527873830);
-        Vector.serializeLong(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(16313608);
+        outputSerializedData.writeInt32(this.hash);
+        Vector.serialize(outputSerializedData, this.colors);
     }
 }

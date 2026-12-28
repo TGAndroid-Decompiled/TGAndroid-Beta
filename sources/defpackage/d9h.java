@@ -1,24 +1,26 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class d9h {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof d9h)) {
-            return false;
-        }
-        d9h d9hVar = (d9h) obj;
-        if (a3h.a(null, null) && a3h.a(this.a, d9hVar.a) && a3h.a(null, null)) {
-            return true;
-        }
-        return false;
+public final class d9h extends o9h {
+    public d9h(java.lang.String r2, java.lang.String r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d9h.<init>(java.lang.String, java.lang.String):void");
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        y3i.b(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
+            r8h r8hVar = this.a;
+            char[] cArr = r8hVar.b;
+            char[] cArr2 = r8hVar.b;
+            sb.append(cArr[i4 >>> 18]);
+            sb.append(cArr2[(i4 >>> 12) & 63]);
+            sb.append(cArr2[(i4 >>> 6) & 63]);
+            sb.append(cArr2[i4 & 63]);
+            i2 += 3;
+        }
+        if (i2 < i) {
+            b(i2, i - i2, sb, bArr);
+        }
     }
 }

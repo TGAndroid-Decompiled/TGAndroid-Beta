@@ -1,12 +1,15 @@
 package defpackage;
+public final class ogf implements Runnable {
+    public final cie a;
 
-import java.util.Arrays;
-public final class ogf implements wp {
-    public final boolean equals(Object obj) {
-        return obj instanceof ogf;
+    public ogf(cie cieVar) {
+        this.a = cieVar;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{ogf.class});
+    @Override
+    public final void run() {
+        synchronized (this.a.c) {
+            this.a.d = null;
+        }
     }
 }

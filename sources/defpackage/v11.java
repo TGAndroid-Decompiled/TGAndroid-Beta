@@ -1,66 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public abstract class v11 extends FrameLayout {
-    public final byte a;
-    public final ImageView b;
-    public final ImageView c;
-    public final u11 d;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.NativeInstance;
+public final class v11 {
+    public final NativeInstance a;
+    public volatile boolean f;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
+    public volatile Set d = Collections.EMPTY_SET;
+    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
+    public final HashMap g = new HashMap();
+    public final HashMap h = new HashMap();
+    public final HashMap i = new HashMap();
+    public final HashSet j = new HashSet();
 
-    public v11(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, tzg.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
-        u11 u11Var = new u11(context, true, null, (byte) 0);
-        this.d = u11Var;
-        u11Var.setReportChanges(true);
-        u11Var.setDelegate(new xv6(this));
-        u11Var.setImportantForAccessibility(2);
-        addView(u11Var, tzg.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        addView(imageView2, tzg.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
-        imageView.setImageResource(2131232090);
-        imageView2.setImageResource(2131232089);
-        this.a = (byte) 48;
+    public v11(NativeInstance nativeInstance) {
+        this.a = nativeInstance;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = ord.g6;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        qsd.s(this.b, i, null, mode);
-        qsd.s(this.c, i, null, mode);
+    public static java.lang.String c(java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v11.c(java.lang.String):java.lang.String");
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    public final boolean a(long r11, defpackage.n11 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v11.a(long, n11):boolean");
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(this.a), 1073741824));
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (!super.performAccessibilityAction(i, bundle) && !this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
-            return false;
+    public final void b(String str, Throwable th) {
+        if (y21.a) {
+            tg4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
         }
-        return true;
+        this.c.add(str);
+        HashSet hashSet = new HashSet(this.d);
+        hashSet.remove(str);
+        this.d = hashSet;
+        e(str);
     }
 
-    public void setProgress(float f) {
-        this.d.setProgress(f);
+    public final void d(long j, int i, long j2) {
+        long[] jArr = {j, j2, i};
+        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
+        copyOnWriteArrayList.add(jArr);
+        long nanoTime = System.nanoTime() / 1000000;
+        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
+            copyOnWriteArrayList.remove(0);
+        }
+        Iterator it = copyOnWriteArrayList.iterator();
+        long[] jArr2 = null;
+        while (it.hasNext()) {
+            long[] jArr3 = (long[]) it.next();
+            if (jArr3[1] > nanoTime) {
+                break;
+            }
+            jArr2 = jArr3;
+        }
+        if (jArr2 != null) {
+            HashSet hashSet = this.j;
+            ArrayList arrayList = new ArrayList(hashSet);
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                String str = (String) obj;
+                HashMap hashMap = this.h;
+                Long l = (Long) hashMap.get(str);
+                if (l == null || jArr2[0] > l.longValue()) {
+                    hashSet.remove(str);
+                    hashMap.remove(str);
+                    this.i.remove(str);
+                    e(str);
+                }
+            }
+        }
+    }
+
+    public final void e(String str) {
+        u11 u11Var = (u11) this.b.remove(str);
+        if (u11Var != null) {
+            u11Var.c.post(new s11(u11Var, (byte) 0));
+        }
     }
 }

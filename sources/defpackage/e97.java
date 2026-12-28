@@ -1,168 +1,150 @@
 package defpackage;
 
 import android.content.ComponentName;
-import android.content.Context;
 import android.content.Intent;
-import android.os.RemoteException;
-import android.util.Log;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
 import j$.util.Objects;
-public abstract class e97 {
-    public final Context a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object h;
-    public Object n;
+public final class e97 implements Menu {
+    public final g16 a;
+    public final uw0 b;
+    public final Runnable c;
+    public final wh0 d;
 
-    public e97(Context context, kc5 kc5Var) {
-        this.e = new c1(this, (byte) 10);
-        if (context != null) {
-            this.a = context;
-            if (kc5Var == null) {
-                this.d = new kc5(new ComponentName(context, getClass()), (byte) 10);
-                return;
-            } else {
-                this.d = kc5Var;
-                return;
-            }
-        }
-        po6.j("context must not be null");
-        throw null;
+    public e97(g16 g16Var, nx3 nx3Var) {
+        Objects.requireNonNull(nx3Var);
+        uw0 uw0Var = new uw0(nx3Var, (byte) 1);
+        Runnable onPremiumMenuLockClickListener = nx3Var.getOnPremiumMenuLockClickListener();
+        wh0 wh0Var = new wh0(nx3Var, (byte) 4);
+        this.a = g16Var;
+        this.b = uw0Var;
+        this.c = onPremiumMenuLockClickListener;
+        this.d = wh0Var;
     }
 
-    public c97 c(String str) {
-        if (str != null) {
-            return null;
+    @Override
+    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
+        if (i2 != 2131296504 || ((Boolean) this.d.run()).booleanValue()) {
+            Runnable runnable = this.c;
+            if ((i2 != 2131296505 || runnable == null) && (runnable == null || !dr4.r.contains(Integer.valueOf(i2)) || !gj7.w1(b6f.w0).T3())) {
+                k23 k23Var = new k23(this, i2, (byte) 25);
+                g16 g16Var = this.a;
+                g16Var.b(0, charSequence, k23Var, false);
+                if (runnable != null && dr4.r.contains(Integer.valueOf(i2))) {
+                    g16Var.P(runnable);
+                }
+            }
         }
-        po6.j("initialMemberRouteId cannot be null.");
         return null;
     }
 
-    public abstract d97 d(String str);
+    @Override
+    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
+        return 0;
+    }
 
-    public d97 e(String str, String str2) {
-        if (str != null) {
-            if (str2 != null) {
-                return d(str);
-            }
-            po6.j("routeGroupId cannot be null");
-            return null;
-        }
-        po6.j("routeId cannot be null");
+    @Override
+    public final SubMenu addSubMenu(CharSequence charSequence) {
         return null;
     }
 
-    public abstract void f(j87 j87Var);
-
-    public final void g(xw4 xw4Var) {
-        n97.b();
-        if (((xw4) this.n) != xw4Var) {
-            this.n = xw4Var;
-            if (!this.c) {
-                this.c = true;
-                ((c1) this.e).sendEmptyMessage(1);
-            }
-        }
+    @Override
+    public final MenuItem findItem(int i) {
+        return null;
     }
 
-    public final void h(j87 j87Var) {
-        n97.b();
-        if (!Objects.equals((j87) this.h, j87Var)) {
-            this.h = j87Var;
-            if (!this.b) {
-                this.b = true;
-                ((c1) this.e).sendEmptyMessage(2);
-            }
-        }
+    @Override
+    public final MenuItem getItem(int i) {
+        return null;
     }
 
-    public abstract Object i(lz3 lz3Var, Context context);
-
-    public abstract void j();
-
-    public final boolean k() {
-        if (m() != null) {
-            return true;
-        }
+    @Override
+    public final boolean hasVisibleItems() {
         return false;
     }
 
-    public final void l() {
-        synchronized (this.d) {
-            if (this.n == null) {
-                return;
-            }
-            try {
-                j();
-            } catch (RemoteException e) {
-                Log.e((String) this.e, "Could not finalize native handle", e);
-            }
-        }
+    @Override
+    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
+        return false;
     }
 
-    public final Object m() {
-        lz3 lz3Var;
-        synchronized (this.d) {
-            Object obj = this.n;
-            if (obj != null) {
-                return obj;
-            }
-            try {
-                lz3Var = lz3.c(this.a, lz3.c, (String) this.f);
-            } catch (iz3 unused) {
-                String concat = "com.google.android.gms.vision.".concat((String) this.h);
-                if (Log.isLoggable("Vision", 3)) {
-                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
-                }
-                try {
-                    lz3Var = lz3.c(this.a, lz3.b, concat);
-                } catch (iz3 e) {
-                    mzg.a(e, "Error loading optional module %s", concat);
-                    if (!this.b) {
-                        String str = (String) this.h;
-                        if (Log.isLoggable("Vision", 3)) {
-                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
-                        }
-                        Intent intent = new Intent();
-                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", (String) this.h);
-                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-                        this.a.sendBroadcast(intent);
-                        this.b = true;
-                    }
-                    lz3Var = null;
-                }
-            }
-            if (lz3Var != null) {
-                try {
-                    this.n = i(lz3Var, this.a);
-                } catch (RemoteException | iz3 e2) {
-                    Log.e((String) this.e, "Error creating remote native handle", e2);
-                }
-            }
-            boolean z = this.c;
-            Object obj2 = this.n;
-            if (!z) {
-                if (obj2 == null) {
-                    Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
-                    this.c = true;
-                }
-            } else if (obj2 != null) {
-                Log.w((String) this.e, "Native handle is now available.");
-            }
-            return this.n;
-        }
+    @Override
+    public final boolean performIdentifierAction(int i, int i2) {
+        return false;
     }
 
-    public e97(Context context, String str, String str2) {
-        this.d = new Object();
-        this.b = false;
-        this.c = false;
-        this.a = context;
-        this.e = str;
-        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
-        this.h = str2;
+    @Override
+    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i) {
+        return null;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
+        return null;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
+        return null;
+    }
+
+    @Override
+    public final void clear() {
+    }
+
+    @Override
+    public final void close() {
+    }
+
+    @Override
+    public final void removeGroup(int i) {
+    }
+
+    @Override
+    public final void removeItem(int i) {
+    }
+
+    @Override
+    public final void setQwertyMode(boolean z) {
+    }
+
+    @Override
+    public final void setGroupEnabled(int i, boolean z) {
+    }
+
+    @Override
+    public final void setGroupVisible(int i, boolean z) {
+    }
+
+    @Override
+    public final void setGroupCheckable(int i, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final MenuItem add(CharSequence charSequence) {
+        return null;
+    }
+
+    @Override
+    public final MenuItem add(int i) {
+        return null;
+    }
+
+    @Override
+    public final MenuItem add(int i, int i2, int i3, int i4) {
+        add(i, i2, i3, ki6.M0(i4, null));
+        return null;
     }
 }

@@ -1,38 +1,26 @@
 package defpackage;
 
-import org.telegram.messenger.camera.CameraView;
-public final class md1 implements Runnable {
-    public final byte a;
-    public final CameraView.CameraGLThread b;
+import android.content.Context;
+import org.telegram.messenger.camera.CameraController;
+public final class md1 extends vw9 {
+    public final od1 J;
 
-    public md1(CameraView.CameraGLThread cameraGLThread, byte b) {
-        this.a = b;
-        this.b = cameraGLThread;
+    public md1(od1 od1Var, Context context) {
+        super(context);
+        this.J = od1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        CameraView.CameraGLThread cameraGLThread = this.b;
-        switch (b) {
-            case 0:
-                cameraGLThread.lambda$onDraw$4();
-                return;
-            case 1:
-                cameraGLThread.lambda$onDraw$5();
-                return;
-            case 2:
-                cameraGLThread.lambda$new$0();
-                return;
-            case 3:
-                cameraGLThread.lambda$new$1();
-                return;
-            case 4:
-                cameraGLThread.lambda$new$2();
-                return;
-            default:
-                cameraGLThread.lambda$new$3();
-                return;
+    public final void c() {
+        nm.r(this.h);
+        if (this.c <= 0) {
+            a(true);
+        } else {
+            CameraController.getInstance().stopVideoRecording(this.a.getCameraSessionRecording(), false, false);
+        }
+        od1 od1Var = this.J;
+        if (od1Var.R1) {
+            od1Var.z(true, false);
         }
     }
 }

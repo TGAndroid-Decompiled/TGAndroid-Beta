@@ -1,3 +1,10 @@
 package defpackage;
-public interface ez {
+
+import android.media.MediaCodec;
+public final class ez {
+    public int a;
+    public int b;
+    public final MediaCodec.CryptoInfo c = new MediaCodec.CryptoInfo();
+    public long d;
+    public int e;
 }

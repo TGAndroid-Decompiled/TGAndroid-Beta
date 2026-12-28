@@ -2,25 +2,22 @@ package defpackage;
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class eac extends x9c {
-    public long bot_id;
-    public String chat_data;
+public final class eac extends y9c {
+    public String value;
 
     @Override
     public final String getName() {
-        return "updateBotProfileWidgetData";
+        return "jsonString";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.bot_id = inputSerializedData.readInt64(z);
-        this.chat_data = inputSerializedData.readString(z);
+        this.value = inputSerializedData.readString(z);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-389670232);
-        outputSerializedData.writeInt64(this.bot_id);
-        outputSerializedData.writeString(this.chat_data);
+        outputSerializedData.writeInt32(-1222740358);
+        outputSerializedData.writeString(this.value);
     }
 }

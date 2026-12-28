@@ -1,16 +1,28 @@
 package defpackage;
+public final class te6 {
+    public final Object a;
+    public final String b;
 
-import j$.util.function.Consumer$CC;
-import java.util.function.Consumer;
-import org.telegram.ui.LaunchActivity;
-public final class te6 implements Consumer {
-    @Override
-    public final void accept(Object obj) {
-        ((Boolean) obj).getClass();
-        String str = LaunchActivity.I1;
+    public te6(Object obj, String str) {
+        this.a = obj;
+        this.b = str;
     }
 
-    public final Consumer andThen(Consumer consumer) {
-        return Consumer$CC.$default$andThen(this, consumer);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof te6) {
+                te6 te6Var = (te6) obj;
+                if (this.a == te6Var.a && this.b.equals(te6Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
     }
 }

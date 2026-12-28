@@ -1,42 +1,9 @@
 package defpackage;
-public abstract class ft5 implements Comparable {
-    public final String a;
-    public final et5 b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final xx3 f;
-    public final String h;
-    public final String n;
-    public final long r;
-    public final long s;
-    public final boolean w;
 
-    public ft5(String str, et5 et5Var, long j, int i, long j2, xx3 xx3Var, String str2, String str3, long j3, long j4, boolean z) {
-        this.a = str;
-        this.b = et5Var;
-        this.c = j;
-        this.d = i;
-        this.e = j2;
-        this.f = xx3Var;
-        this.h = str2;
-        this.n = str3;
-        this.r = j3;
-        this.s = j4;
-        this.w = z;
-    }
-
+import android.graphics.drawable.BitmapDrawable;
+public final class ft5 extends ur {
     @Override
-    public final int compareTo(Object obj) {
-        Long l = (Long) obj;
-        long longValue = l.longValue();
-        long j = this.e;
-        if (j > longValue) {
-            return 1;
-        }
-        if (j < l.longValue()) {
-            return -1;
-        }
-        return 0;
+    public final int v(Object obj) {
+        return xt5.a0((BitmapDrawable) obj);
     }
 }

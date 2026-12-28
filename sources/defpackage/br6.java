@@ -1,161 +1,149 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
-public final class br6 {
-    public static final dy2 e;
-    public static final long f;
-    public static final long g;
-    private volatile Object _next$volatile;
-    private volatile long _state$volatile;
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final AtomicReferenceArray d;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class br6 extends LinkedHashMap {
+    public static final br6 b;
+    public boolean a = true;
 
     static {
-        Unsafe unsafe = cz.a;
-        f = unsafe.objectFieldOffset(br6.class.getDeclaredField("_next$volatile"));
-        g = unsafe.objectFieldOffset(br6.class.getDeclaredField("_state$volatile"));
-        e = new dy2("REMOVE_FROZEN", (byte) 3);
+        br6 br6Var = new br6();
+        b = br6Var;
+        br6Var.a = false;
     }
 
-    public br6(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-        int i2 = i - 1;
-        this.c = i2;
-        this.d = new AtomicReferenceArray(i);
-        if (i2 <= 1073741823) {
-            if ((i & i2) == 0) {
-                return;
-            }
-            dld.b("Check failed.");
-            throw null;
+    public final void b() {
+        if (this.a) {
+            return;
         }
-        dld.b("Check failed.");
-        throw null;
-    }
-
-    public final int a(Runnable runnable) {
-        br6 br6Var = this;
-        while (true) {
-            Unsafe unsafe = cz.a;
-            long j = g;
-            long longVolatile = unsafe.getLongVolatile(br6Var, j);
-            if ((3458764513820540928L & longVolatile) != 0) {
-                if ((longVolatile & 2305843009213693952L) != 0) {
-                    return 2;
-                }
-                return 1;
-            }
-            int i = (int) (1073741823 & longVolatile);
-            int i2 = (int) ((1152921503533105152L & longVolatile) >> 30);
-            int i3 = br6Var.c;
-            if (((i2 + 2) & i3) != (i & i3)) {
-                boolean z = br6Var.b;
-                AtomicReferenceArray atomicReferenceArray = br6Var.d;
-                if (!z && atomicReferenceArray.get(i2 & i3) != null) {
-                    int i4 = br6Var.a;
-                    if (i4 < 1024 || ((i2 - i) & 1073741823) > (i4 >> 1)) {
-                        return 1;
-                    }
-                } else {
-                    if (unsafe.compareAndSwapLong(br6Var, g, longVolatile, ((-1152921503533105153L) & longVolatile) | (((i2 + 1) & 1073741823) << 30))) {
-                        atomicReferenceArray.set(i3 & i2, runnable);
-                        br6 br6Var2 = this;
-                        while ((cz.a.getLongVolatile(br6Var2, j) & 1152921504606846976L) != 0) {
-                            br6Var2 = br6Var2.c();
-                            AtomicReferenceArray atomicReferenceArray2 = br6Var2.d;
-                            int i5 = br6Var2.c & i2;
-                            Object obj = atomicReferenceArray2.get(i5);
-                            if ((obj instanceof ar6) && ((ar6) obj).a == i2) {
-                                atomicReferenceArray2.set(i5, runnable);
-                                continue;
-                            } else {
-                                br6Var2 = null;
-                                continue;
-                            }
-                            if (br6Var2 == null) {
-                                return 0;
-                            }
-                        }
-                        return 0;
-                    }
-                    br6Var = this;
-                }
-            } else {
-                return 1;
-            }
-        }
-    }
-
-    public final boolean b() {
-        while (true) {
-            long longVolatile = cz.a.getLongVolatile(this, g);
-            if ((longVolatile & 2305843009213693952L) != 0) {
-                return true;
-            }
-            if ((1152921504606846976L & longVolatile) != 0) {
-                return false;
-            }
-            br6 br6Var = this;
-            if (cz.a.compareAndSwapLong(br6Var, g, longVolatile, longVolatile | 2305843009213693952L)) {
-                return true;
-            }
-            this = br6Var;
-        }
+        i1g.a();
     }
 
     public final br6 c() {
-        long j;
-        Unsafe unsafe;
-        while (true) {
-            Unsafe unsafe2 = cz.a;
-            long j2 = g;
-            long longVolatile = unsafe2.getLongVolatile(this, j2);
-            if ((longVolatile & 1152921504606846976L) != 0) {
-                j = longVolatile;
-                break;
-            }
-            j = 1152921504606846976L | longVolatile;
-            if (unsafe2.compareAndSwapLong(this, j2, longVolatile, j)) {
-                break;
-            }
+        if (isEmpty()) {
+            return new br6();
         }
-        while (true) {
-            Unsafe unsafe3 = cz.a;
-            long j3 = f;
-            br6 br6Var = (br6) unsafe3.getObjectVolatile(this, j3);
-            if (br6Var != null) {
-                return br6Var;
-            }
-            br6 br6Var2 = new br6(this.a << 1, this.b);
-            int i = (int) (1073741823 & j);
-            int i2 = (int) ((1152921503533105152L & j) >> 30);
-            while (true) {
-                int i3 = this.c;
-                int i4 = i & i3;
-                if (i4 == (i3 & i2)) {
-                    break;
-                }
-                Object obj = this.d.get(i4);
-                if (obj == null) {
-                    obj = new ar6(i);
-                }
-                br6Var2.d.set(br6Var2.c & i, obj);
-                i++;
-            }
-            cz.a.putLongVolatile(br6Var2, g, j & (-1152921504606846977L));
-            do {
-                unsafe = cz.a;
-                if (!unsafe.compareAndSwapObject(this, f, (Object) null, br6Var2)) {
-                }
-            } while (unsafe.getObjectVolatile(this, j3) == null);
-        }
+        ?? linkedHashMap = new LinkedHashMap(this);
+        linkedHashMap.a = true;
+        return linkedHashMap;
     }
 
-    public final java.lang.Object d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.br6.d():java.lang.Object");
+    @Override
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return super.entrySet();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        if (obj instanceof Map) {
+            Map map = (Map) obj;
+            if (this != map) {
+                if (size() == map.size()) {
+                    for (Map.Entry entry : entrySet()) {
+                        if (map.containsKey(entry.getKey())) {
+                            Object value = entry.getValue();
+                            Object obj2 = map.get(entry.getKey());
+                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
+                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
+                                continue;
+                            } else {
+                                equals = value.equals(obj2);
+                                continue;
+                            }
+                            if (!equals) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            Object key = entry.getKey();
+            int i2 = 1;
+            if (key instanceof byte[]) {
+                byte[] bArr = (byte[]) key;
+                int length = bArr.length;
+                Charset charset = py5.a;
+                hashCode = length;
+                for (byte b2 : bArr) {
+                    hashCode = (hashCode * 31) + b2;
+                }
+                if (hashCode == 0) {
+                    hashCode = 1;
+                }
+            } else {
+                hashCode = key.hashCode();
+            }
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr2 = (byte[]) value;
+                int length2 = bArr2.length;
+                Charset charset2 = py5.a;
+                int i3 = length2;
+                for (byte b3 : bArr2) {
+                    i3 = (i3 * 31) + b3;
+                }
+                if (i3 != 0) {
+                    i2 = i3;
+                }
+            } else {
+                i2 = value.hashCode();
+            }
+            i += hashCode ^ i2;
+        }
+        return i;
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = py5.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = py5.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

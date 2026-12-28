@@ -1,56 +1,38 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
-public final class ks3 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final t6e c;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+public final class ks3 {
+    public static ArrayList j;
+    public static ks3 k;
+    public static final ArrayList l = new ArrayList();
+    public static final bx m = new bx((byte) 6);
+    public ArrayList a;
+    public SparseIntArray b;
+    public ArrayList c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean h;
+    public o1 i;
 
-    public ks3(boolean[] zArr, t6e t6eVar, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = t6eVar;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                boolean[] zArr = this.b;
-                t6e t6eVar = this.c;
-                ys3[] ys3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    t6eVar.a(null, null, true);
-                    return;
-                }
-                return;
-            case 1:
-                boolean[] zArr2 = this.b;
-                t6e t6eVar2 = this.c;
-                ys3[] ys3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    t6eVar2.a(null, null, true);
-                    return;
-                }
-                return;
-            case 2:
-                boolean[] zArr3 = this.b;
-                t6e t6eVar3 = this.c;
-                ys3[] ys3VarArr3 = DictationAsr.a;
-                if (!zArr3[0]) {
-                    t6eVar3.a(null, null, true);
-                    return;
-                }
-                return;
-            default:
-                boolean[] zArr4 = this.b;
-                t6e t6eVar4 = this.c;
-                ys3[] ys3VarArr4 = DictationAsr.a;
-                if (!zArr4[0]) {
-                    t6eVar4.a(null, null, true);
-                    return;
-                }
-                return;
+    public static void a(Runnable runnable) {
+        if (Thread.currentThread() != a.d.getLooper().getThread()) {
+            boolean z = y21.a;
+            tg4.g(new RuntimeException("wrong thread"), true);
+            return;
         }
+        if (j == null) {
+            ArrayList arrayList = l;
+            if (!arrayList.isEmpty()) {
+                j = (ArrayList) rh4.n(1, arrayList);
+            } else {
+                j = new ArrayList(100);
+            }
+            nm.h3(m);
+        }
+        j.add(runnable);
     }
 }

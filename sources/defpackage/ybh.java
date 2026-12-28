@@ -1,139 +1,44 @@
 package defpackage;
+public final class ybh extends vgi {
+    private static final ybh zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private int zzi;
+    private int zzj;
+    private int zzk;
+    private int zzl;
+    private int zzm;
+    private int zzn;
+    private int zzo;
+    private boolean zzp;
 
-import sun.misc.Unsafe;
-public final class ybh extends qee {
-    public final byte b;
-
-    public ybh(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        ?? vgiVar = new vgi();
+        zzb = vgiVar;
+        vgi.e(ybh.class, vgiVar);
     }
 
     @Override
-    public final byte j(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (cch.g) {
-                    return cch.n(j, obj);
-                }
-                return cch.o(j, obj);
-            default:
-                if (cch.g) {
-                    return cch.n(j, obj);
-                }
-                return cch.o(j, obj);
-        }
-    }
-
-    @Override
-    public final void l(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (cch.g) {
-                    cch.h(j, obj, b);
-                    return;
-                } else {
-                    cch.j(obj, j, b);
-                    return;
-                }
-            default:
-                if (cch.g) {
-                    cch.h(j, obj, b);
-                    return;
-                } else {
-                    cch.j(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (cch.g) {
-                    cch.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    cch.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (cch.g) {
-                    cch.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    cch.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final boolean q(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (cch.g) {
-                    if (cch.n(j, obj) == 0) {
-                        return false;
+    public final Object h(int i, vgi vgiVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
                     }
-                } else if (cch.o(j, obj) == 0) {
-                    return false;
+                    return new ugi(zzb);
                 }
-                return true;
-            default:
-                if (cch.g) {
-                    if (cch.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (cch.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
+                return new vgi();
+            }
+            return new sii(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", egi.h, "zzh", chi.h, "zzi", k4i.h, "zzj", kl2.h, "zzk", dm5.h, "zzl", k1i.h, "zzm", "zzn", "zzo", "zzp"});
         }
-    }
-
-    @Override
-    public final float r(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final double t(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
+        return (byte) 1;
     }
 }

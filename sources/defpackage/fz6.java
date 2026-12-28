@@ -1,60 +1,91 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class fz6 extends ReplacementSpan {
-    public static final int h = 0;
-    public final String a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Paint f;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
+public final class fz6 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final UUID a;
+    public final Uri b;
+    public final hv5 c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final dv5 g;
+    public final byte[] h;
 
-    public fz6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        Paint paint = new Paint(3);
-        this.f = paint;
-        this.a = str;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i4;
-        paint.setColor(i3);
+    static {
+        String str = t7f.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
-    public static fz6 a(String str, int i, float f) {
-        mc6 a;
-        if (str != null && !str.isEmpty() && (a = mc6.a(str, f, true)) != null) {
-            return new fz6(str, a.a, a.b, a.c, i, a.d);
+    public fz6(ez6 ez6Var) {
+        boolean z;
+        byte[] bArr;
+        if (ez6Var.f && ez6Var.b == null) {
+            z = false;
+        } else {
+            z = true;
         }
-        return null;
+        evh.q(z);
+        UUID uuid = ez6Var.a;
+        uuid.getClass();
+        this.a = uuid;
+        this.b = ez6Var.b;
+        this.c = ez6Var.c;
+        this.d = ez6Var.d;
+        this.f = ez6Var.f;
+        this.e = ez6Var.e;
+        this.g = ez6Var.g;
+        byte[] bArr2 = ez6Var.h;
+        if (bArr2 != null) {
+            bArr = Arrays.copyOf(bArr2, bArr2.length);
+        } else {
+            bArr = null;
+        }
+        this.h = bArr;
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Bitmap bitmap = this.b;
-        if (bitmap == null) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int color = paint.getColor();
-        Paint paint2 = this.f;
-        paint2.setColor(color);
-        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
+        if (!(obj instanceof fz6)) {
+            return false;
+        }
+        fz6 fz6Var = (fz6) obj;
+        if (this.a.equals(fz6Var.a) && Objects.equals(this.b, fz6Var.b) && Objects.equals(this.c, fz6Var.c) && this.d == fz6Var.d && this.f == fz6Var.f && this.e == fz6Var.e && this.g.equals(fz6Var.g) && Arrays.equals(this.h, fz6Var.h)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            int i3 = this.d;
-            int i4 = this.e;
-            int i5 = -(i3 - i4);
-            fontMetricsInt.ascent = i5;
-            fontMetricsInt.top = i5;
-            fontMetricsInt.descent = i4;
-            fontMetricsInt.bottom = i4;
+    public final int hashCode() {
+        int i2;
+        int hashCode = this.a.hashCode() * 31;
+        Uri uri = this.b;
+        if (uri != null) {
+            i2 = uri.hashCode();
+        } else {
+            i2 = 0;
         }
-        return this.c;
+        int hashCode2 = this.c.hashCode();
+        int hashCode3 = this.g.hashCode();
+        return Arrays.hashCode(this.h) + ((hashCode3 + ((((((((hashCode2 + ((hashCode + i2) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
     }
 }

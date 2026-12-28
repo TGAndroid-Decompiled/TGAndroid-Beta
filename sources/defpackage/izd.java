@@ -1,67 +1,33 @@
 package defpackage;
-public enum izd extends u0e {
-    public izd() {
-        super("BeforeAttributeValue", 36);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class izd extends TLMethod {
+    public ArrayList<d3c> peers = new ArrayList<>();
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        vcd vcdVar;
+        if (-1488325659 != i) {
+            vcdVar = null;
+        } else {
+            vcdVar = new vcd();
+        }
+        return (vcd) TLObject.TLdeserialize("messages.peerDialogs", vcdVar, inputSerializedData, i, z);
     }
 
     @Override
-    public final void c(eyd eydVar, in1 in1Var) {
-        char d = in1Var.d();
-        mzd mzdVar = u0e.g0;
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"') {
-                    if (d != '`') {
-                        pyd pydVar = u0e.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                if (d != '&') {
-                                    if (d != '\'') {
-                                        switch (d) {
-                                            case '<':
-                                            case '=':
-                                                break;
-                                            case '>':
-                                                eydVar.m(this);
-                                                eydVar.k();
-                                                eydVar.c = pydVar;
-                                                return;
-                                            default:
-                                                in1Var.q();
-                                                eydVar.c = mzdVar;
-                                                return;
-                                        }
-                                    } else {
-                                        eydVar.c = u0e.f0;
-                                        return;
-                                    }
-                                } else {
-                                    in1Var.q();
-                                    eydVar.c = mzdVar;
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            eydVar.l(this);
-                            eydVar.k();
-                            eydVar.c = pydVar;
-                            return;
-                        }
-                    }
-                    eydVar.m(this);
-                    eydVar.i.v(d);
-                    eydVar.c = mzdVar;
-                    return;
-                }
-                eydVar.c = u0e.e0;
-                return;
-            }
-            return;
-        }
-        eydVar.m(this);
-        eydVar.i.v((char) 65533);
-        eydVar.c = mzdVar;
+    public final String getName() {
+        return "messages.getPeerDialogs";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-462373635);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

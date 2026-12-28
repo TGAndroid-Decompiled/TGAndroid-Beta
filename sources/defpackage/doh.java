@@ -1,14 +1,18 @@
 package defpackage;
-public final class doh {
-    public final Integer a;
-    public final Integer b;
-    public final Integer c;
-    public final Integer d;
 
-    public doh(t5f t5fVar) {
-        this.a = (Integer) t5fVar.b;
-        this.b = (Integer) t5fVar.c;
-        this.c = (Integer) t5fVar.d;
-        this.d = (Integer) t5fVar.e;
+import java.util.ArrayList;
+public abstract class doh {
+    public static final Object a(Object obj, Object obj2) {
+        if (obj == null) {
+            return obj2;
+        }
+        if (obj instanceof ArrayList) {
+            ((ArrayList) obj).add(obj2);
+            return obj;
+        }
+        ArrayList arrayList = new ArrayList(4);
+        arrayList.add(obj);
+        arrayList.add(obj2);
+        return arrayList;
     }
 }

@@ -1,17 +1,33 @@
 package defpackage;
-public final class egg implements t68 {
-    public static final egg a = new Object();
+public final class egg extends vfg {
+    public final m69 a;
 
-    static {
-        ayb.w(ayb.o(ijf.class, new hif(1)));
+    public egg(m69 m69Var) {
+        this.a = m69Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            u68 u68Var = (u68) obj2;
-            throw null;
+    public final Object a() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof egg) {
+            return this.a.equals(((egg) obj).a);
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
+    }
+
+    public final String toString() {
+        return ss6.o("Optional.of(", this.a.toString(), ")");
     }
 }

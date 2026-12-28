@@ -1,90 +1,109 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
-public class gaa implements Iterable {
-    public daa a;
-    public daa b;
-    public final WeakHashMap c = new WeakHashMap();
-    public int d = 0;
+import org.telegram.tgnet.TLObject;
+public final class gaa implements Runnable {
+    public final byte a = 1;
+    public final a8 b;
+    public final a8 c;
+    public final a8 d;
+    public final a8 e;
+    public final a8 f;
+    public final boolean h;
+    public final a8 n;
+    public final a8 r;
+    public final Object s;
 
-    public daa c(Object obj) {
-        daa daaVar = this.a;
-        while (daaVar != null && !daaVar.a.equals(obj)) {
-            daaVar = daaVar.c;
-        }
-        return daaVar;
-    }
-
-    public final boolean equals(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gaa.equals(java.lang.Object):boolean");
-    }
-
-    public Object g(Object obj) {
-        daa c = c(obj);
-        if (c == null) {
-            return null;
-        }
-        this.d--;
-        WeakHashMap weakHashMap = this.c;
-        if (!weakHashMap.isEmpty()) {
-            for (faa faaVar : weakHashMap.keySet()) {
-                faaVar.a(c);
-            }
-        }
-        daa daaVar = c.d;
-        daa daaVar2 = c.c;
-        if (daaVar != null) {
-            daaVar.c = daaVar2;
-        } else {
-            this.a = daaVar2;
-        }
-        daa daaVar3 = c.c;
-        if (daaVar3 != null) {
-            daaVar3.d = daaVar;
-        } else {
-            this.b = daaVar;
-        }
-        c.c = null;
-        c.d = null;
-        return c.b;
-    }
-
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (true) {
-            caa caaVar = (caa) it;
-            if (caaVar.hasNext()) {
-                i += ((Map.Entry) caaVar.next()).hashCode();
-            } else {
-                return i;
-            }
-        }
+    public gaa(a8 a8Var, f5b f5bVar, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
+        this.b = a8Var;
+        this.s = f5bVar;
+        this.c = a8Var2;
+        this.d = a8Var3;
+        this.e = a8Var4;
+        this.f = a8Var5;
+        this.h = z;
+        this.n = a8Var6;
+        this.r = a8Var7;
     }
 
     @Override
-    public final Iterator iterator() {
-        caa caaVar = new caa(this.a, this.b, (byte) 0);
-        this.c.put(caaVar, Boolean.FALSE);
-        return caaVar;
+    public final void run() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        byte b = this.a;
+        a8 a8Var = this.r;
+        a8 a8Var2 = this.n;
+        boolean z = this.h;
+        a8 a8Var3 = this.f;
+        a8 a8Var4 = this.e;
+        a8 a8Var5 = this.d;
+        a8 a8Var6 = this.c;
+        Object obj = this.s;
+        a8 a8Var7 = this.b;
+        switch (b) {
+            case 0:
+                f5b f5bVar = ((haa) obj).c.S1;
+                if (f5bVar.e) {
+                    i = 2131750075;
+                } else {
+                    i = 2131750076;
+                }
+                String M0 = ki6.M0(i, null);
+                if (f5bVar.e) {
+                    i2 = 2131231903;
+                } else {
+                    i2 = 2131231901;
+                }
+                a8Var7.k(M0, i2, null);
+                a8Var6.setChecked(TLObject.hasFlag(f5bVar.g, 1));
+                a8Var5.setChecked(TLObject.hasFlag(f5bVar.g, 2));
+                a8Var4.setChecked(TLObject.hasFlag(f5bVar.g, 4));
+                a8Var3.setChecked(TLObject.hasFlag(f5bVar.g, 8));
+                if (z) {
+                    a8Var2.setChecked(TLObject.hasFlag(f5bVar.g, 256));
+                    a8Var.setChecked(TLObject.hasFlag(f5bVar.g, 512));
+                    return;
+                }
+                return;
+            default:
+                f5b f5bVar2 = (f5b) obj;
+                if (a8Var7 != null) {
+                    if (f5bVar2.e) {
+                        i3 = 2131750075;
+                    } else {
+                        i3 = 2131750076;
+                    }
+                    String M02 = ki6.M0(i3, null);
+                    if (f5bVar2.e) {
+                        i4 = 2131231903;
+                    } else {
+                        i4 = 2131231901;
+                    }
+                    a8Var7.k(M02, i4, null);
+                }
+                a8Var6.setChecked(TLObject.hasFlag(f5bVar2.g, 1));
+                a8Var5.setChecked(TLObject.hasFlag(f5bVar2.g, 2));
+                a8Var4.setChecked(TLObject.hasFlag(f5bVar2.g, 4));
+                a8Var3.setChecked(TLObject.hasFlag(f5bVar2.g, 8));
+                if (z) {
+                    a8Var2.setChecked(TLObject.hasFlag(f5bVar2.g, 256));
+                    a8Var.setChecked(TLObject.hasFlag(f5bVar2.g, 512));
+                    return;
+                }
+                return;
+        }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        Iterator it = iterator();
-        while (true) {
-            caa caaVar = (caa) it;
-            if (caaVar.hasNext()) {
-                sb.append(((Map.Entry) caaVar.next()).toString());
-                if (caaVar.hasNext()) {
-                    sb.append(", ");
-                }
-            } else {
-                sb.append("]");
-                return sb.toString();
-            }
-        }
+    public gaa(haa haaVar, a8 a8Var, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
+        this.s = haaVar;
+        this.b = a8Var;
+        this.c = a8Var2;
+        this.d = a8Var3;
+        this.e = a8Var4;
+        this.f = a8Var5;
+        this.h = z;
+        this.n = a8Var6;
+        this.r = a8Var7;
     }
 }

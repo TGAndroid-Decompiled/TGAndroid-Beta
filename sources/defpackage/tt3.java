@@ -1,188 +1,317 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.Resources;
-import android.icu.util.ULocale;
-import android.os.Build;
-import android.os.LocaleList;
-import android.provider.Settings;
-import android.text.TextUtils;
-import android.view.inputmethod.InputMethodInfo;
-import android.view.inputmethod.InputMethodManager;
-import android.view.inputmethod.InputMethodSubtype;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-public abstract class tt3 {
-    public static final HashMap a = new HashMap();
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+public final class tt3 extends View {
+    public float H;
+    public boolean I;
+    public final sn J;
+    public boolean K;
+    public float L;
+    public final sn M;
+    public final sn N;
+    public final RectF O;
+    public final RectF P;
+    public final RectF Q;
+    public final RectF R;
+    public boolean S;
+    public st3 T;
+    public Runnable U;
+    public final Paint a;
+    public final TextPaint b;
+    public final TextPaint c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    public final l61 h;
+    public pa9 n;
+    public final StaticLayout r;
+    public final float s;
+    public final float w;
+    public StaticLayout x;
+    public float y;
 
-    public static void a(LinkedHashMap linkedHashMap, Locale locale) {
-        if (locale != null) {
-            String language = locale.getLanguage();
-            if (!TextUtils.isEmpty(language) && !"und".equals(language) && !linkedHashMap.containsKey(language)) {
-                String country = locale.getCountry();
-                if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
-                    country = ULocale.addLikelySubtags(a3.a(language)).getCountry();
-                }
-                if (country == null) {
-                    country = "";
-                }
-                linkedHashMap.put(language, new Locale(language, country).toLanguageTag());
-            }
-        }
-    }
-
-    public static void b(LinkedHashMap linkedHashMap) {
-        try {
-            no6 no6Var = qo6.D0().B;
-            if (no6Var != null && !TextUtils.isEmpty(no6Var.c)) {
-                a(linkedHashMap, Locale.forLanguageTag(no6Var.c.replace('_', '-')));
-            }
-            a(linkedHashMap, qo6.D0().y);
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    public static void c(LinkedHashMap linkedHashMap, Context context) {
-        try {
-            InputMethodManager inputMethodManager = (InputMethodManager) context.getSystemService("input_method");
-            if (inputMethodManager != null) {
-                a(linkedHashMap, j(inputMethodManager.getCurrentInputMethodSubtype()));
-                String string = Settings.Secure.getString(context.getContentResolver(), "default_input_method");
-                for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
-                    if (TextUtils.equals(inputMethodInfo.getId(), string)) {
-                        for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true)) {
-                            a(linkedHashMap, j(inputMethodSubtype));
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    public static void d(LinkedHashMap linkedHashMap, int i) {
-        TLRPC.User f;
-        uc1 e;
-        ArrayList arrayList;
-        try {
-            if (mfe.q(i) && (f = mfe.h(i).f()) != null && !TextUtils.isEmpty(f.phone) && (e = wn8.g().e(f.phone)) != null && (arrayList = e.a) != null) {
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    String str = (String) obj;
-                    if (!TextUtils.isEmpty(str)) {
-                        if (Build.VERSION.SDK_INT >= 24) {
-                            ULocale addLikelySubtags = ULocale.addLikelySubtags(new ULocale("und-" + str));
-                            if (!TextUtils.isEmpty(addLikelySubtags.getLanguage()) && !"und".equals(addLikelySubtags.getLanguage())) {
-                                a(linkedHashMap, new Locale(addLikelySubtags.getLanguage(), str));
-                            }
-                        } else {
-                            Locale[] availableLocales = Locale.getAvailableLocales();
-                            int length = availableLocales.length;
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 < length) {
-                                    Locale locale = availableLocales[i3];
-                                    if (str.equalsIgnoreCase(locale.getCountry())) {
-                                        a(linkedHashMap, locale);
-                                        break;
-                                    }
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        } catch (Exception e2) {
-            mk4.g(e2, true);
-        }
-    }
-
-    public static void e(LinkedHashMap linkedHashMap) {
-        try {
-            if (Build.VERSION.SDK_INT >= 24) {
-                LocaleList locales = Resources.getSystem().getConfiguration().getLocales();
-                for (int i = 0; i < locales.size(); i++) {
-                    a(linkedHashMap, locales.get(i));
-                }
-            }
-            a(linkedHashMap, Locale.getDefault());
-        } catch (Exception e) {
-            mk4.g(e, true);
-        }
-    }
-
-    public static ArrayList f(Context context, int i, long j) {
-        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
-        if (arrayList != null && !arrayList.isEmpty()) {
-            return new ArrayList(arrayList);
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        c(linkedHashMap, context);
-        if (linkedHashMap.isEmpty()) {
-            e(linkedHashMap);
-            b(linkedHashMap);
-            d(linkedHashMap, i);
-        }
-        return new ArrayList(linkedHashMap.values());
-    }
-
-    public static ArrayList g(long j) {
-        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
-        if (arrayList != null) {
-            return new ArrayList(arrayList);
-        }
-        return new ArrayList();
-    }
-
-    public static ArrayList h(Context context) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        c(linkedHashMap, context);
-        if (linkedHashMap.isEmpty()) {
-            int i = mfe.w0;
-            e(linkedHashMap);
-            b(linkedHashMap);
-            d(linkedHashMap, i);
-        }
-        return new ArrayList(linkedHashMap.values());
-    }
-
-    public static boolean i(String str, String str2) {
-        if (str != null && str2 != null) {
-            return Locale.forLanguageTag(str.replace('_', '-')).getLanguage().equals(Locale.forLanguageTag(str2.replace('_', '-')).getLanguage());
-        }
-        return false;
-    }
-
-    public static Locale j(InputMethodSubtype inputMethodSubtype) {
-        String str;
-        if (inputMethodSubtype == null || !"keyboard".equals(inputMethodSubtype.getMode())) {
-            return null;
-        }
-        if (Build.VERSION.SDK_INT >= 24) {
-            str = inputMethodSubtype.getLanguageTag();
+    public tt3(Context context, String str) {
+        super(context);
+        float f;
+        float f2;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.c = textPaint2;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        Paint paint4 = new Paint(1);
+        this.f = paint4;
+        this.h = new l61(this);
+        this.I = false;
+        this.J = new sn(0.0f, this, 0L, 350L, h63.h);
+        this.K = true;
+        this.L = 0.0f;
+        this.M = new sn(this);
+        this.N = new sn(this);
+        this.O = new RectF();
+        this.P = new RectF();
+        this.Q = new RectF();
+        this.R = new RectF();
+        paint.setColor(1509949440);
+        textPaint.setColor(-1);
+        textPaint2.setColor(-1);
+        paint2.setColor(-869783512);
+        paint3.setColor(-1);
+        paint4.setColor(872415231);
+        Paint.Style style = Paint.Style.STROKE;
+        paint3.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint3.setStrokeCap(cap);
+        paint3.setStrokeWidth(nm.M(4.0f));
+        paint4.setStyle(style);
+        paint4.setStrokeCap(cap);
+        paint4.setStrokeWidth(nm.M(4.0f));
+        textPaint.setTextSize(nm.M(14.0f));
+        textPaint2.setTextSize(nm.O(14.66f));
+        StaticLayout staticLayout = new StaticLayout(str, textPaint, nm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.r = staticLayout;
+        if (staticLayout.getLineCount() > 0) {
+            f = staticLayout.getLineWidth(0);
         } else {
-            str = null;
+            f = 0.0f;
         }
-        if (TextUtils.isEmpty(str)) {
-            String locale = inputMethodSubtype.getLocale();
-            if (locale == null) {
-                str = null;
-            } else {
-                str = locale.replace('_', '-');
+        this.s = f;
+        if (staticLayout.getLineCount() > 0) {
+            f2 = staticLayout.getLineLeft(0);
+        } else {
+            f2 = 0.0f;
+        }
+        this.w = f2;
+        this.I = true;
+        invalidate();
+    }
+
+    public final void a() {
+        st3 st3Var = this.T;
+        if (st3Var != null) {
+            nm.r(st3Var);
+            this.T = null;
+        }
+        this.I = false;
+        invalidate();
+    }
+
+    public final void b(int i, int i2, String str) {
+        float f;
+        pa9 pa9Var = this.n;
+        if (pa9Var != null) {
+            pa9Var.setCallback(null);
+            this.n.y(true);
+        }
+        pa9 pa9Var2 = new pa9(i, nm.M(36.0f), nm.M(36.0f));
+        this.n = pa9Var2;
+        pa9Var2.setCallback(this);
+        this.n.start();
+        StaticLayout staticLayout = new StaticLayout(str, this.c, nm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.x = staticLayout;
+        float f2 = 0.0f;
+        if (staticLayout.getLineCount() > 0) {
+            f = this.x.getLineWidth(0);
+        } else {
+            f = 0.0f;
+        }
+        this.y = f;
+        if (this.x.getLineCount() > 0) {
+            f2 = this.x.getLineLeft(0);
+        }
+        this.H = f2;
+        this.K = false;
+        invalidate();
+        st3 st3Var = this.T;
+        if (st3Var != null) {
+            nm.r(st3Var);
+        }
+        st3 st3Var2 = new st3(this, (byte) 1);
+        this.T = st3Var2;
+        nm.i3(st3Var2, i2);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        RectF rectF;
+        float f6;
+        int saveCount = canvas.getSaveCount();
+        if (this.I) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f7 = this.J.f(false, f);
+        if (this.K) {
+            f2 = 0.0f;
+        } else {
+            f2 = 1.0f;
+        }
+        float f8 = this.M.f(false, f2);
+        float f9 = 1.0f - f8;
+        Paint paint = this.a;
+        paint.setAlpha((int) (90.0f * f9 * f7));
+        Canvas canvas2 = canvas;
+        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        float max = Math.max(this.s, nm.M(54.0f)) + nm.M(42.0f);
+        int M = nm.M(111.0f);
+        StaticLayout staticLayout = this.r;
+        float height = staticLayout.getHeight() + M;
+        RectF rectF2 = this.O;
+        rectF2.set((getWidth() - max) / 2.0f, (getHeight() - height) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + height) / 2.0f);
+        float M2 = nm.M(74.0f) + this.y;
+        float M3 = nm.M(48.0f);
+        RectF rectF3 = this.P;
+        rectF3.set((getWidth() - M2) / 2.0f, (getHeight() - M3) / 2.0f, (getWidth() + M2) / 2.0f, (getHeight() + M3) / 2.0f);
+        RectF rectF4 = this.Q;
+        nm.Z1(f8, rectF2, rectF3, rectF4);
+        int i = (f7 > 1.0f ? 1 : (f7 == 1.0f ? 0 : -1));
+        if (i < 0 && this.K) {
+            f3 = 42.0f;
+            RectF rectF5 = this.R;
+            rectF5.set(getWidth() / 2.0f, getHeight() / 2.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+            nm.Z1(f7, rectF5, rectF4, rectF4);
+        } else {
+            f3 = 42.0f;
+        }
+        if (i < 0 && !this.K) {
+            canvas2.scale(nm.V1(0.8f, 1.0f, f7), nm.V1(0.8f, 1.0f, f7), rectF4.centerX(), rectF4.centerY());
+        }
+        Paint paint2 = this.d;
+        paint2.setAlpha((int) (204.0f * f7));
+        canvas2.drawRoundRect(rectF4, nm.M(10.0f), nm.M(10.0f), paint2);
+        canvas2.save();
+        canvas2.clipRect(rectF4);
+        if (f8 < 1.0f) {
+            float f10 = f9 * f7;
+            float f11 = this.N.f(false, this.L);
+            float centerX = rectF2.centerX();
+            float M4 = rectF2.top + nm.M(48.0f);
+            float M5 = nm.M(25.0f);
+            Paint paint3 = this.f;
+            paint3.setAlpha((int) (51.0f * f10));
+            canvas2.drawCircle(centerX, M4, M5, paint3);
+            RectF rectF6 = nm.P;
+            f6 = 255.0f;
+            rectF6.set(centerX - M5, M4 - M5, centerX + M5, M5 + M4);
+            int i2 = (int) (f10 * 255.0f);
+            Paint paint4 = this.e;
+            paint4.setAlpha(i2);
+            paint4.setStrokeWidth(nm.M(4.0f));
+            f4 = f7;
+            f5 = 2.0f;
+            rectF = rectF3;
+            canvas.drawArc(rectF6, -90.0f, 360.0f * f11, false, paint4);
+            float a = this.h.a(0.15f);
+            canvas.save();
+            canvas.scale(a, a, centerX, M4);
+            paint4.setStrokeWidth(nm.M(3.4f));
+            canvas.drawLine(centerX - nm.M(7.0f), M4 - nm.M(7.0f), nm.M(7.0f) + centerX, nm.M(7.0f) + M4, paint4);
+            canvas2 = canvas;
+            canvas2.drawLine(centerX - nm.M(7.0f), M4 + nm.M(7.0f), centerX + nm.M(7.0f), M4 - nm.M(7.0f), paint4);
+            canvas2.restore();
+            canvas2.save();
+            canvas2.translate((rectF2.left + nm.M(21.0f)) - this.w, (rectF2.bottom - nm.M(18.0f)) - staticLayout.getHeight());
+            this.b.setAlpha(i2);
+            staticLayout.draw(canvas2);
+            canvas2.restore();
+        } else {
+            f4 = f7;
+            f5 = 2.0f;
+            rectF = rectF3;
+            f6 = 255.0f;
+        }
+        if (f8 > 0.0f) {
+            float f12 = f4 * f8;
+            pa9 pa9Var = this.n;
+            if (pa9Var != null) {
+                pa9Var.setAlpha((int) (f12 * f6));
+                this.n.setBounds((int) (rectF.left + nm.M(9.0f)), (int) (rectF.top + nm.M(6.0f)), (int) (rectF.left + nm.M(45.0f)), (int) (rectF.top + nm.M(f3)));
+                this.n.draw(canvas2);
+            }
+            if (this.x != null) {
+                canvas2.save();
+                g59.m(this.x.getHeight(), f5, rectF.centerY(), (rectF.left + nm.M(52.0f)) - this.H, canvas2);
+                this.c.setAlpha((int) (f12 * f6));
+                this.x.draw(canvas2);
+                canvas2.restore();
             }
         }
-        if (TextUtils.isEmpty(str)) {
-            return null;
+        canvas2.restoreToCount(saveCount);
+        if (f4 <= 0.0f && !this.I && !this.S) {
+            this.S = true;
+            post(new st3(this, (byte) 0));
         }
-        return Locale.forLanguageTag(str);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean contains = this.Q.contains(motionEvent.getX(), motionEvent.getY());
+        int action = motionEvent.getAction();
+        l61 l61Var = this.h;
+        if (action == 0 && (this.K || contains)) {
+            l61Var.c(contains);
+            return true;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (l61Var.i) {
+                if (contains) {
+                    if (this.K) {
+                        Runnable runnable = this.U;
+                        if (runnable != null) {
+                            runnable.run();
+                        }
+                    } else {
+                        a();
+                    }
+                }
+                l61Var.c(false);
+                return true;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            l61Var.c(false);
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setOnCancelListener(Runnable runnable) {
+        this.U = runnable;
+    }
+
+    public void setProgress(float f) {
+        this.L = f;
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.n && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
+    }
+
+    public tt3(Context context) {
+        this(context, ki6.M0(2131746484, null));
     }
 }

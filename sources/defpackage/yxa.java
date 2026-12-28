@@ -1,151 +1,110 @@
 package defpackage;
+public final class yxa {
+    public double a;
+    public double b;
+    public boolean c;
+    public double d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public final r1 j;
 
-import android.os.Bundle;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class yxa implements Runnable {
-    public final byte a;
-    public final s1b b;
-
-    public yxa(s1b s1bVar, byte b) {
-        this.a = b;
-        this.b = s1bVar;
+    public yxa() {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.i = Double.MAX_VALUE;
+        this.j = new Object();
     }
 
-    @Override
-    public final void run() {
-        bza bzaVar;
-        byte b = this.a;
-        int i = 0;
-        s1b s1bVar = this.b;
-        switch (b) {
-            case 0:
-                s1bVar.e2 = (int) s1bVar.G0.c(s1b.l2);
-                s1bVar.n();
-                if (s1bVar.O != null) {
-                    s1bVar.J1();
-                }
-                o0b[] o0bVarArr = s1bVar.b0;
-                if (o0bVarArr != null) {
-                    for (o0b o0bVar : o0bVarArr) {
-                        if (o0bVar != null) {
-                            int paddingTop = o0bVar.h.getPaddingTop();
-                            bza bzaVar2 = o0bVar.h;
-                            int paddingLeft = bzaVar2.getPaddingLeft();
-                            int U = s1bVar.U(o0bVar.y);
-                            int paddingRight = o0bVar.h.getPaddingRight();
-                            bza bzaVar3 = o0bVar.h;
-                            int T = s1bVar.T(s1bVar.y0());
-                            bzaVar3.l3 = T;
-                            bzaVar2.setPadding(paddingLeft, U, paddingRight, T);
-                            an.K(o0bVar.h, new bya(o0bVar, paddingTop - o0bVar.h.getPaddingTop(), (byte) 0));
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                s1bVar.setVisibleHeight(s1bVar.D1);
-                return;
-            case 2:
-                dl.P(s1bVar.getContext(), s1bVar.k1, s1bVar.u1, new zxa(s1bVar));
-                return;
-            case 3:
-                Bundle i2 = de9.i(2, "type");
-                i2.putLong("dialog_id", -s1bVar.W0.id);
-                xz6 xz6Var = new xz6(i2, null);
-                xz6Var.c = s1bVar.W0;
-                s1bVar.k1.presentFragment(xz6Var);
-                return;
-            case 4:
-                e eVar = s1bVar.k1;
-                lvb D = lvb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
-                long j = s1bVar.c1;
-                String currentLang = s1bVar.N.getCurrentLang();
-                D.z0 = j;
-                D.A0 = currentLang;
-                D.R(null);
-                D.z0 = j;
-                D.A0 = currentLang;
-                return;
-            case 5:
-                s1bVar.N.f();
-                return;
-            case 6:
-                tya tyaVar = s1bVar.N;
-                if (tyaVar.d()) {
-                    tyaVar.h();
-                    return;
-                } else {
-                    tyaVar.f();
-                    return;
-                }
-            case 7:
-                tya tyaVar2 = s1bVar.N;
-                tyaVar2.b(tyaVar2.getCurrentLang());
-                return;
-            case 8:
-                e eVar2 = s1bVar.k1;
-                eVar2.getMessagesController().i5(false);
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", eVar2.getUserConfig().e());
-                eVar2.presentFragment(new rx1(bundle), true);
-                return;
-            case 9:
-                e eVar3 = s1bVar.k1;
-                try {
-                    q57 mediaDataController = eVar3.getMediaDataController();
-                    long e = eVar3.getUserConfig().e();
-                    Pattern pattern = q57.X1;
-                    mediaDataController.A0(e, 0, null);
-                    return;
-                } catch (Exception e2) {
-                    mk4.g(e2, true);
-                    return;
-                }
-            case 10:
-                e eVar4 = s1bVar.k1;
-                TLRPC.User f = eVar4.getUserConfig().f();
-                dl.r(eVar4, false, null, f, false, true, false, true, new m6a(s1bVar, f, (byte) 9));
-                return;
-            case 11:
-                uya uyaVar = s1bVar.O;
-                uyaVar.getClass();
-                uyaVar.i(new ta9(uyaVar, (byte) 1), null);
-                return;
-            case 12:
-                s1bVar.O.setReordering(true);
-                return;
-            case 13:
-                break;
-            case 14:
-                s1bVar.r1(false);
-                n4b n4bVar = s1bVar.f;
-                if (n4bVar != null) {
-                    n4bVar.y(true);
-                } else {
-                    s1bVar.e.t(true);
-                }
-                s1bVar.T0 = 0;
-                return;
-            default:
-                s1bVar.j0();
-                return;
+    public final void a(float f) {
+        if (f >= 0.0f) {
+            this.b = f;
+            this.c = false;
+            return;
         }
-        while (true) {
-            o0b[] o0bVarArr2 = s1bVar.b0;
-            if (i < o0bVarArr2.length) {
-                o0b o0bVar2 = o0bVarArr2[i];
-                if (o0bVar2 == null || (bzaVar = o0bVar2.h) == null || !bzaVar.g0()) {
-                    i++;
-                } else {
-                    return;
+        ji6.l("Damping ratio must be non-negative");
+    }
+
+    public final void b(float f) {
+        if (f > 0.0f) {
+            this.a = Math.sqrt(f);
+            this.c = false;
+            return;
+        }
+        ji6.l("Spring stiffness constant must be positive.");
+    }
+
+    public final r1 c(double d, double d2, long j) {
+        double sin;
+        double cos;
+        if (!this.c) {
+            if (this.i != Double.MAX_VALUE) {
+                double d3 = this.b;
+                if (d3 > 1.0d) {
+                    double d4 = this.a;
+                    this.f = (Math.sqrt((d3 * d3) - 1.0d) * d4) + ((-d3) * d4);
+                    double d5 = this.b;
+                    double d6 = this.a;
+                    this.g = ((-d5) * d6) - (Math.sqrt((d5 * d5) - 1.0d) * d6);
+                } else if (d3 >= 0.0d && d3 < 1.0d) {
+                    this.h = Math.sqrt(1.0d - (d3 * d3)) * this.a;
                 }
+                this.c = true;
             } else {
-                s1bVar.G1();
-                return;
+                vce.b("Error: Final position of the spring must be set before the animation starts");
+                return null;
             }
         }
+        double d7 = j / 1000.0d;
+        double d8 = d - this.i;
+        double d9 = this.b;
+        int i = (d9 > 1.0d ? 1 : (d9 == 1.0d ? 0 : -1));
+        if (i > 0) {
+            double d10 = this.g;
+            double d11 = ((d10 * d8) - d2) / (d10 - this.f);
+            double d12 = d8 - d11;
+            sin = (Math.pow(2.718281828459045d, this.f * d7) * d11) + (Math.pow(2.718281828459045d, d10 * d7) * d12);
+            double d13 = this.g;
+            double pow = Math.pow(2.718281828459045d, d13 * d7) * d12 * d13;
+            double d14 = this.f;
+            cos = (Math.pow(2.718281828459045d, d14 * d7) * d11 * d14) + pow;
+        } else if (i == 0) {
+            double d15 = this.a;
+            double d16 = (d15 * d8) + d2;
+            double d17 = (d16 * d7) + d8;
+            double pow2 = Math.pow(2.718281828459045d, (-d15) * d7) * d17;
+            double pow3 = Math.pow(2.718281828459045d, (-this.a) * d7) * d17;
+            double d18 = -this.a;
+            cos = (Math.pow(2.718281828459045d, d18 * d7) * d16) + (pow3 * d18);
+            sin = pow2;
+        } else {
+            double d19 = 1.0d / this.h;
+            double d20 = this.a;
+            double d21 = ((d9 * d20 * d8) + d2) * d19;
+            sin = ((Math.sin(this.h * d7) * d21) + (Math.cos(this.h * d7) * d8)) * Math.pow(2.718281828459045d, (-d9) * d20 * d7);
+            double d22 = this.a;
+            double d23 = this.b;
+            double d24 = (-d22) * sin * d23;
+            double pow4 = Math.pow(2.718281828459045d, (-d23) * d22 * d7);
+            double d25 = this.h;
+            double sin2 = Math.sin(d25 * d7) * (-d25) * d8;
+            double d26 = this.h;
+            cos = (((Math.cos(d26 * d7) * d21 * d26) + sin2) * pow4) + d24;
+        }
+        r1 r1Var = this.j;
+        r1Var.a = (float) (sin + this.i);
+        r1Var.b = (float) cos;
+        return r1Var;
+    }
+
+    public yxa(float f) {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.j = new Object();
+        this.i = f;
     }
 }

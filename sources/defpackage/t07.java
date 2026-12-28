@@ -1,67 +1,57 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import android.os.SystemClock;
-import android.view.Surface;
-public final class t07 implements Handler.Callback {
-    public final Handler a;
-    public final u07 b;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import java.util.ArrayList;
+public final class t07 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    public t07(u07 u07Var, c07 c07Var) {
-        this.b = u07Var;
-        Handler r = ghe.r(this);
-        this.a = r;
-        c07Var.s(this, r);
-    }
-
-    public final void a(long j) {
-        boolean z;
-        Surface surface;
-        u07 u07Var = this.b;
-        l8b l8bVar = u07Var.f1;
-        if (this == u07Var.T1 && u07Var.f0 != null) {
-            if (j == Long.MAX_VALUE) {
-                u07Var.P0 = true;
-                return;
-            }
-            try {
-                u07Var.I0(j);
-                rme rmeVar = u07Var.O1;
-                if (!rmeVar.equals(rme.d) && !rmeVar.equals(u07Var.P1)) {
-                    u07Var.P1 = rmeVar;
-                    l8bVar.E(rmeVar);
-                }
-                u07Var.R0.e++;
-                kke kkeVar = u07Var.i1;
-                if (kkeVar.e != 3) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                kkeVar.e = 3;
-                kkeVar.k.getClass();
-                kkeVar.g = ghe.X(SystemClock.elapsedRealtime());
-                if (z && (surface = u07Var.y1) != null) {
-                    l8bVar.C(surface);
-                    u07Var.B1 = true;
-                }
-                u07Var.n0(j);
-            } catch (cd4 e) {
-                u07Var.Q0 = e;
-            }
-        }
+    public t07(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
+        this.b = ypg.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = ypg.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = ypg.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = ypg.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
-        if (message.what != 0) {
-            return false;
+    public final boolean areAllItemsEnabled() {
+        return false;
+    }
+
+    @Override
+    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t07.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
+    }
+
+    @Override
+    public final boolean isEnabled(int i) {
+        return ((o27) getItem(i)).g;
+    }
+
+    @Override
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        o27 o27Var = (o27) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(2131296543);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
         }
-        int i = message.arg1;
-        int i2 = message.arg2;
-        String str = ghe.a;
-        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
-        return true;
+        o27Var.l();
     }
 }
